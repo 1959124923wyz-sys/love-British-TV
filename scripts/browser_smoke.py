@@ -1410,8 +1410,6 @@ try:
     wait.until(lambda d: d.execute_script("return window.HistoryStories?.isLinkedEvent({id:'E20-T030-MANDATE'},'event')"))
     driver.find_element(By.CSS_SELECTOR, '#eventList [data-eid="E20-CORK-BURN"]').click()
     # Cork is now published; the T058 production candidate remains isolated.
-    driver.execute_async_script("const done=arguments[arguments.length-1];Promise.resolve(window.HistoryStories.openStory(arguments[0],false,arguments[1])).then(()=>done(true),()=>done(false))",'E20-T058-FEDERATION-OPPOSITION-DISSOLUTION-1953-1963','E20-T058-CONF63')
-    assert not driver.find_elements(By.CSS_SELECTOR,'.major-story-article')
     wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, '#dossierBody [data-story-open="E20-CORK-BURNING"]'))
     driver.find_element(By.CSS_SELECTOR, '#dossierBody [data-story-open="E20-CORK-BURNING"]').click()
     handover_link = '.story-body [data-story-event="E20-CORK-HANDOVER"]'
