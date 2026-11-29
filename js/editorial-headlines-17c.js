@@ -73,6 +73,8 @@
  '1690S-E132':'Albion Frigate号船上反抗'
  };
  const storyTitles={
+ 'E20-T052-GOLD-COAST-MINING-COCOA-1902-1957':'黄金海岸矿权、可可经济与殖民镇压',
+ 'E20-T056-NYASALAND-LAND-LABOUR-1900-1964':'尼亚萨兰土地剥夺、强制劳役与镇压',
  'E20-T068-CARIBBEAN-LABOUR-1934-1939':'英属加勒比劳工抗争与殖民镇压',
  'E20-T069-GUIANA-SUGAR-LAND-1900-1966':'英属圭亚那糖业与劳工镇压',
  'E20-T090-EASTER-RISING-DETENTION-1916-1919':'爱尔兰复活节起义与行政拘禁',
