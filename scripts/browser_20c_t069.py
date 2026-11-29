@@ -16,9 +16,6 @@ try:
  wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:'E20-T030-MANDATE'},'event')"))
  wait.until(lambda _:js("return window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",first))
  assert js("return window.atlasStoryBridge.activeSpatialHasEvent(arguments[0])",first)
- pending='E20-T058-FEDERATION-OPPOSITION-DISSOLUTION-1953-1963'
- driver.execute_async_script("const done=arguments[arguments.length-1];Promise.resolve(window.HistoryStories.openStory(arguments[0],false,arguments[1])).then(()=>done(true),()=>done(false))",pending,'E20-T058-CONF63')
- assert not driver.find_elements(By.CSS_SELECTOR,'.major-story-article')
  driver.get(base+'?year=1948')
  wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",first))
  assert js("return window.atlasStoryBridge.activeSpatialHasEvent(arguments[0])",first)

@@ -12,13 +12,40 @@ out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
 base=os.environ.get('ATLAS_TEST_URL','http://127.0.0.1:8765/')
 topic="E20-T058-FEDERATION-OPPOSITION-DISSOLUTION-1953-1963";first='E20-T058-CONF63'
 try:
+ # The last 20C candidate is being published. Exercise its old gate with
+ # one browser-local registry response before checking the unmodified site.
+ script_id = driver.execute_cdp_cmd('Page.addScriptToEvaluateOnNewDocument', {
+  'source': """
+((topicId) => {
+  const fetchOriginal = window.fetch.bind(window);
+  window.fetch = async (input, options) => {
+    const response = await fetchOriginal(input, options);
+    const url = new URL(input instanceof Request ? input.url : input, location.href);
+    if (!response.ok || url.origin !== location.origin || !url.pathname.endsWith('/data/stories/serial/index.json')) {
+      return response;
+    }
+    const registry = await response.json();
+    const candidate = registry.topics.find(item => item.id === topicId);
+    candidate.status = 'editorial_review';
+    candidate.publication_review = 'not_submitted';
+    return new Response(JSON.stringify(registry), {headers: {'Content-Type': 'application/json'}});
+  };
+})("E20-T058-FEDERATION-OPPOSITION-DISSOLUTION-1953-1963");
+"""
+ })['identifier']
  driver.get(base+'?year=1963')
  wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:'E20-T030-MANDATE'},'event')"))
  assert not js("return !!window.atlasStoryBridge.eventById(arguments[0])",first)
  assert not js("return window.atlasStoryBridge.activeSpatialHasEvent(arguments[0])",first)
  driver.execute_async_script("const done=arguments[arguments.length-1];Promise.resolve(window.HistoryStories.openStory(arguments[0],false,arguments[1])).then(()=>done(true),()=>done(false))",topic,first)
  assert not driver.find_elements(By.CSS_SELECTOR,'.major-story-article')
+ assert js("return !window.HistoryStories.isLinkedEvent({id:arguments[0]},'event')",first)
+ assert js("return !!window.atlasStoryBridge.eventById('E20-EXIT-FEDERATION')")
  driver.get(base+'?review20c=1&year=1963')
+ wait.until(lambda _:js("return window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",first))
+ assert js("return window.atlasStoryBridge.activeSpatialHasEvent(arguments[0])",first)
+ driver.execute_cdp_cmd('Page.removeScriptToEvaluateOnNewDocument', {'identifier': script_id})
+ driver.get(base+'?year=1963')
  wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",first))
  assert js("return window.atlasStoryBridge.activeSpatialHasEvent(arguments[0])",first)
  js("window.atlasStoryBridge.openEvent(window.atlasStoryBridge.eventById(arguments[0]))",first)
@@ -35,6 +62,6 @@ try:
  wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,'[data-story-back]'))>0)
  js("document.querySelector('[data-story-back]').click()")
  wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,'.major-story-article [data-story-event="'+first+'"]'))>0)
- print('PASS T058 real desktop candidate chronology, coordinates and event return')
+ print('PASS T058 ordinary-entry chronology, event return and simulated withdrawal')
 finally:
  driver.quit()
