@@ -68,9 +68,98 @@
       "label": "GeoNames｜Mahé island",
       "url": "https://www.geonames.org/search.html?country=SC&q=Mahe",
       "access": "岛屿现代点-4.67643,55.47426"
+    },
+    {
+      "id": "E20-T065-SRC-GAZ",
+      "publisher": "The London Gazette",
+      "title": "20 October 1903, issue 27607, p.6369",
+      "label": "The London Gazette｜20 October 1903, issue 27607, p.6369",
+      "url": "https://www.thegazette.co.uk/London/issue/27607/page/6369/data.pdf#page=1",
+      "access": "刊殖民部公告；与特许状签署及地方宣誓日期分开。"
+    },
+    {
+      "id": "E20-T065-SRC-TRNU",
+      "publisher": "Seychelles TRNU Commission / National Assembly",
+      "title": "Volume II: Historical Context and Overview of Main Evidence",
+      "label": "Seychelles TRNU Commission / National Assembly｜Volume II: Historical Context and Overview of Main Evidence",
+      "url": "https://www.nationalassembly.sc/sites/default/files/2023-05/Volume%20II%20Historical%20Context%20and%20Overview%20of%20Main%20Evidence%209%20August%202022.pdf#page=12",
+      "access": "第12个PDF页面区分1963年SIUP、1964年SPUP；原委员会报告。"
+    },
+    {
+      "id": "E20-T065-SRC-ASSY",
+      "publisher": "National Assembly of Seychelles",
+      "title": "History of the National Assembly",
+      "label": "National Assembly of Seychelles｜History of the National Assembly",
+      "url": "https://www.nationalassembly.sc/history-national-assembly",
+      "access": "当地议会沿革，记1964年SPUP与SDP及政制发展。"
+    },
+    {
+      "id": "E20-T065-SRC-TABLE",
+      "publisher": "UK Parliament",
+      "title": "Seychelles (Wages and Cost of Living), 12 April 1956",
+      "label": "UK Parliament｜Seychelles (Wages and Cost of Living), 12 April 1956",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/1956/apr/12/seychelles-wages-and-cost-of-living",
+      "access": "议会书面表，卢比/月、时数、性别与1956年住宿口径；另有生活成本指数。"
+    },
+    {
+      "id": "E20-T065-SRC-TAX",
+      "publisher": "UK Parliament",
+      "title": "Seychelles (Copra Industry), 1 July 1953",
+      "label": "UK Parliament｜Seychelles (Copra Industry), 1 July 1953",
+      "url": "https://hansard.parliament.uk/Commons/1953-07-01/debates/480c67e0-9d2e-482a-a2d2-9cf780a14f61/Seychelles(CopraIndustry)",
+      "access": "部长确认椰干出口税下调与农业所得税并行；问答的利润与工资口径有别。"
+    },
+    {
+      "id": "E20-T065-SRC-PRISON",
+      "publisher": "Cambridge University Press",
+      "title": "Imperial Incarceration, Introduction",
+      "label": "Cambridge University Press｜Imperial Incarceration, Introduction",
+      "url": "https://www.cambridge.org/core/books/imperial-incarceration/introduction/DB8E55DBEA7AA4624244F8A2C5A17ECF",
+      "access": "档案研究第32页附近，区分1900年提议、1901年遣往塞舌尔。"
+    },
+    {
+      "id": "E20-T065-SRC-UGLOC",
+      "publisher": "Seychelles Nation",
+      "title": "Ernest Bickham Sweet-Escott, the first governor of Seychelles",
+      "label": "Seychelles Nation｜Ernest Bickham Sweet-Escott, the first governor of Seychelles",
+      "url": "https://www.nation.sc/archive/244866/-ernest-bickham-sweet-escott-the-first-governor-of-seychelles",
+      "access": "塞舌尔当地历史回顾，载1901年两名乌干达王室人物被送到塞舌尔。"
+    },
+    {
+      "id": "E20-T065-SRC-ACT",
+      "publisher": "UK Parliament",
+      "title": "Seychelles Act 1976, section 1",
+      "label": "UK Parliament｜Seychelles Act 1976, section 1",
+      "url": "https://www.legislation.gov.uk/ukpga/1976/19/body/enacted",
+      "access": "原始公布法，1976年6月29日起英国政府不再负责塞舌尔治理。"
     }
   ],
   "events": [
+    {
+      "id": "E20-T065-EXILE01",
+      "year": 1901,
+      "start_year": 1901,
+      "end_year": 1901,
+      "visible_from": 1901,
+      "date_label": "1901年",
+      "name": "英方将姆万加与卡巴雷加流放到塞舌尔",
+      "description": "布干达的姆万加与布尼奥罗的卡巴雷加在被英国拘禁后，于1901年被送至塞舌尔。",
+      "short_description": "布干达的姆万加与布尼奥罗的卡巴雷加在被英国拘禁后，于1901年被送至塞舌尔。",
+      "category": "political",
+      "icon_code": "DOC",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T065-SRC-PRISON",
+        "E20-T065-SRC-UGLOC"
+      ],
+      "responsibility": "英国殖民当局、布干达与布尼奥罗王室",
+      "geo_precision": "non_spatial",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null
+    },
     {
       "id": "E20-T065-CROWN03",
       "year": 1903,
@@ -78,16 +167,17 @@
       "end_year": 1903,
       "visible_from": 1903,
       "date_label": "1903年8月31日",
-      "name": "塞舌尔由毛里求斯属地转为单独王室殖民地",
-      "description": "当地历史回顾记载英王颁发文书，11月首任总督宣誓就任。殖民经济继续依靠种植园。",
-      "short_description": "当地历史回顾记载英王颁发文书，11月首任总督宣誓就任。殖民经济继续依靠种植园。",
+      "name": "塞舌尔成为单独的英国王室殖民地",
+      "description": "英国颁发特许状，将塞舌尔由毛里求斯属地改为单设殖民地，并设总督职位。",
+      "short_description": "英国颁发特许状，将塞舌尔由毛里求斯属地改为单设殖民地，并设总督职位。",
       "category": "law",
       "icon_code": "DOC",
       "lat": null,
       "lng": null,
       "source_ids": [
         "E20-T065-SRC-HIST",
-        "E20-T065-SRC-OX"
+        "E20-T065-SRC-OX",
+        "E20-T065-SRC-GAZ"
       ],
       "responsibility": "英国政府及殖民行政",
       "geo_precision": "unlocated",
@@ -152,15 +242,16 @@
       "end_year": 1951,
       "visible_from": 1951,
       "date_label": "1951年",
-      "name": "出口价格上涨与种植园工资争议",
-      "description": "同一答复列出1951年规定最低工资约18.50卢比，8月政府雇工提高到22.20卢比；原网页单位转录异常，数值待印本复核。椰干年均价格84英镑16先令每吨。",
-      "short_description": "同一答复列出1951年规定最低工资约18.50卢比，8月政府雇工提高到22.20卢比；原网页单位转录异常，数值待印本复核。椰干年均价格84英镑16先令每吨。",
+      "name": "椰干价格上涨与种植园工资争议",
+      "description": "英国议会答复记椰干价格由1947年每吨40镑10先令升至1951年每吨84镑16先令。殖民部长同时讨论工资和粮食补贴。",
+      "short_description": "英国议会答复记椰干价格由1947年每吨40镑10先令升至1951年每吨84镑16先令。殖民部长同时讨论工资和粮食补贴。",
       "category": "economic",
       "icon_code": "TRADE",
       "lat": null,
       "lng": null,
       "source_ids": [
-        "E20-T065-SRC-WAGE"
+        "E20-T065-SRC-WAGE",
+        "E20-T065-SRC-TABLE"
       ],
       "responsibility": "殖民政府及雇主",
       "geo_precision": "unlocated",
@@ -188,6 +279,30 @@
       ],
       "responsibility": "英国殖民部",
       "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null
+    },
+    {
+      "id": "E20-T065-TAX53",
+      "year": 1953,
+      "start_year": 1953,
+      "end_year": 1953,
+      "visible_from": 1953,
+      "date_label": "1953年",
+      "name": "塞舌尔调整椰干出口税与农业所得税",
+      "description": "殖民部长称椰干出口税下调的同时，对包括椰干在内的农业收入开征所得税，议员追问税制变化是否惠及工人。",
+      "short_description": "殖民部长称椰干出口税下调的同时，对包括椰干在内的农业收入开征所得税，议员追问税制变化是否惠及工人。",
+      "category": "economic",
+      "icon_code": "DOC",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T065-SRC-TAX"
+      ],
+      "responsibility": "塞舌尔殖民政府与英国殖民部",
+      "geo_precision": "non_spatial",
       "historical_control_boundary_verified": false,
       "territorial_claim": false,
       "fill_authorized": false,
@@ -243,6 +358,30 @@
       "area_sqkm": null
     },
     {
+      "id": "E20-T065-WAGETABLE56",
+      "year": 1956,
+      "start_year": 1956,
+      "end_year": 1956,
+      "visible_from": 1956,
+      "date_label": "1956年",
+      "name": "议会公布最低工资的性别与住房差异",
+      "description": "议会书面表按工作时数和性别列法定最低月工资，1956年另按有无免费住房分列。每周不超过33.5小时并有免费住房时，男工22卢比、女工11卢比。",
+      "short_description": "议会书面表按工作时数和性别列法定最低月工资，1956年另按有无免费住房分列。每周不超过33.5小时并有免费住房时，男工22卢比、女工11卢比。",
+      "category": "social",
+      "icon_code": "DOC",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T065-SRC-TABLE"
+      ],
+      "responsibility": "英国殖民部与塞舌尔殖民政府",
+      "geo_precision": "non_spatial",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null
+    },
+    {
       "id": "E20-T065-COPRA58",
       "year": 1958,
       "start_year": 1958,
@@ -274,17 +413,43 @@
       "visible_from": 1963,
       "date_label": "1963年4月9日",
       "name": "塞舌尔岛民联合党成立",
-      "description": "当地回顾记录该组织成立，诉求包括改善居民生活水平及民主行动。",
-      "short_description": "当地回顾记录该组织成立，诉求包括改善居民生活水平及民主行动。",
+      "description": "塞舌尔岛民联合党由里夫内德·朱梅奥和哈里·帕耶等组建，成为后来人民联合党的一项组织基础。",
+      "short_description": "塞舌尔岛民联合党由里夫内德·朱梅奥和哈里·帕耶等组建，成为后来人民联合党的一项组织基础。",
       "category": "political",
       "icon_code": "DOC",
       "lat": null,
       "lng": null,
       "source_ids": [
-        "E20-T065-SRC-HIST"
+        "E20-T065-SRC-HIST",
+        "E20-T065-SRC-TRNU"
       ],
       "responsibility": "塞舌尔本地政治组织",
       "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null
+    },
+    {
+      "id": "E20-T065-PARTY64",
+      "year": 1964,
+      "start_year": 1964,
+      "end_year": 1964,
+      "visible_from": 1964,
+      "date_label": "1964年",
+      "name": "塞舌尔人民联合党与民主党成立",
+      "description": "勒内领导的塞舌尔人民联合党与曼卡姆领导的塞舌尔民主党分别成立，后来就塞舌尔与英国的关系展开竞争。",
+      "short_description": "勒内领导的塞舌尔人民联合党与曼卡姆领导的塞舌尔民主党分别成立，后来就塞舌尔与英国的关系展开竞争。",
+      "category": "political",
+      "icon_code": "DOC",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T065-SRC-TRNU",
+        "E20-T065-SRC-ASSY"
+      ],
+      "responsibility": "塞舌尔人民联合党、塞舌尔民主党",
+      "geo_precision": "non_spatial",
       "historical_control_boundary_verified": false,
       "territorial_claim": false,
       "fill_authorized": false,
@@ -295,7 +460,12 @@
     "E20-T027-EXILE2",
     "E20-T032-EXILE",
     "E20-T032-RELEASE",
-    "E20-EXIT-SEYCHELLES"
+    "E20-EXIT-SEYCHELLES",
+    "E20-T051-EXILE00",
+    "E20-T051-YAA01",
+    "E20-T040-EX56",
+    "E20-T040-MA56",
+    "E20-T040-REL57"
   ],
   "cross_topic_research_event_ids": [
     "E20-T051-EXILE00",
