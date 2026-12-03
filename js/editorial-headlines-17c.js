@@ -73,6 +73,7 @@
  '1690S-E132':'Albion Frigate号船上反抗'
  };
  const storyTitles={
+ 'E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965':'冈比亚：花生贸易、殖民税收与劳工抗争',
  'E20-T071-BRITISH-HONDURAS-FOREST-LAND-LABOUR-1900-1981':'英属洪都拉斯：林业、土地与劳工抗争',
  'E20-T053-SIERRA-LEONE-TAX-MINING-LABOUR-1900-1961':'塞拉利昂：殖民税收、矿权与劳工抗争',
  'E20-T057-COPPERBELT-MINERAL-RIGHTS-1922-1964':'北罗得西亚铜带：矿权、矿工与殖民收益',
