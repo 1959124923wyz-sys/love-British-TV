@@ -21,6 +21,33 @@ wait = WebDriverWait(driver, 100)
 js = driver.execute_script
 ready = "return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:'E20-T030-MANDATE'},'event')"
 try:
+    if published:
+        interception = driver.execute_cdp_cmd('Page.addScriptToEvaluateOnNewDocument', {
+            'source': '''
+            ((topic) => {
+                const original = window.fetch.bind(window);
+                window.fetch = async (input, init) => {
+                    const response = await original(input, init);
+                    const url = new URL(input instanceof Request ? input.url : input, location.href);
+                    if (!response.ok || url.origin !== location.origin || !url.pathname.endsWith('/data/stories/serial/index.json')) return response;
+                    const registry = await response.json();
+                    const entry = registry.topics.find(item => item.id === topic);
+                    entry.status = 'editorial_review';
+                    entry.publication_review = 'not_submitted';
+                    return new Response(JSON.stringify(registry), {headers:{'Content-Type':'application/json'}});
+                };
+            })('E20-T071-BRITISH-HONDURAS-FOREST-LAND-LABOUR-1900-1981');
+            '''
+        })['identifier']
+        driver.get(base+'?year=1934')
+        wait.until(lambda _:js(ready))
+        assert not js("return !!window.atlasStoryBridge.eventById(arguments[0])", first)
+        assert not js("return window.atlasStoryBridge.activeSpatialHasEvent(arguments[0])", first)
+        driver.execute_async_script("const done=arguments[arguments.length-1];Promise.resolve(window.HistoryStories.openStory(arguments[0],false,arguments[1])).then(()=>done(true),()=>done(false))", topic, first)
+        assert not driver.find_elements(By.CSS_SELECTOR, '.major-story-article')
+        driver.get(base+'?year=1981')
+        wait.until(lambda _: js(ready) and js("return !!window.atlasStoryBridge.eventById('E20-EXIT-BELIZE')"))
+        driver.execute_cdp_cmd('Page.removeScriptToEvaluateOnNewDocument', {'identifier': interception})
     driver.get(base+'?year=1934')
     wait.until(lambda _: js(ready))
     assert js("return !!window.atlasStoryBridge.eventById(arguments[0])", first) == published
