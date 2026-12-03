@@ -1,0 +1,9 @@
+# T067 加勒比印度契约劳工｜补证与接力
+
+关联 #578。候审证据；不修改主站或已发布的圭亚那、加勒比劳工专题。
+
+- **处罚与行动限制。** McNeill 与 Chimman Lal 向印度政府提交、1915年印行的[契约劳工报告第一册](https://omeka.reed.edu/files/original/2f0d4712724dda32a9b100e6027939b19ef70630.pdf#page=27)已下载核读。印刷页23–24（PDF第27–28页）载特立尼达定居印度社群向调查员反映的诉讼障碍，包括无力聘请律师、同庄园证人担忧及翻译和巡视不足；印刷页32（PDF第36页）列离园许可、投诉及婚姻。说清由谁陈述和调查员如何记录，不能作为每起诉讼自动成立的结论。原报告后附罗斯霍尔调查材料，其中是殖民调查对证据的判断，不等同于当地工人记忆。当地纪念资料和英方公文可共同核实致命镇压；不复述攻击时间、策略或工具，不把不同口径强并成一个数字。
+- **劳工反契约诉求。** [1916年西印度委员会会刊](https://westindiacommittee.org/historyheritageculture/wp-content/uploads/2024/05/Circular-1916.pdf#page=199)转载印度总督对马拉维亚废除契约制度动议的回应；[马拉维亚基金会刊载的发言](https://www.malaviyamission.org/Speeches-Writings/Speeches-Writings-Detail.php?id=88)可补印度一侧。动议、政府答复、1917年停止出境新招募是不同事件。结合殖民政府战时解释与地方档案馆所载社会反契约行动，不把结束制度单归因于行政决定。
+- **末班移民船的原卷。** [特立尼达和多巴哥国家档案馆 R 卷扫描](https://natt.gov.tt/sites/default/files/pdfs/General%20Register%20R%20Ganges%2022%20April%201917.pdf#page=1)已打开检查字迹：首跨页表题 Ganges、Calcutta、22 April 1917，有“订立契约日期”“分配庄园”“转配庄园”“解约证明”“返乡船年”等栏。仅用栏目与日期，不转抄整页个人名册。最后抵达在3月12日停止契约移民之后，写成已在途最后一批。国家信托与档案馆说明纳尔逊岛用于登陆、检疫与接收；两机构对后来作为返乡集合地的最后年份表述不一，正文只写确实在契约制度结束后继续用于返乡，不录末年。
+- **可绘空间。** [国家信托的纳尔逊岛遗址说明](https://nationaltrust.tt/heritage-sites/nelson-island/) + [官方航标名录](https://www.mowt.gov.tt/MOWT/media/General/Documents/Maritime%20Forms/Navigational%20Plan/NATIONAL-REGISTER-AMENDED-28-12-FINAL.pdf#page=1)的岛名航标（N10°39.49′、W61°35.92′，经纬约 `[-61.598667,10.658167]`）可用于岛址参照，不是1917年具体泊位和检疫地界。围绕迁移路线的档案不全，暂不画航线。不要把不同国家今天的边界直接作为1917年的契约或庄园范围。
+- **三地不同统计。** [英国议会1920年2月答复](https://api.parliament.uk/historic-hansard/written-answers/1920/feb/24/indentured-labour-crown-colonies-and)不同实查年：英属圭亚那1917年仍受契约约4,818；特立尼达1918年3,359；牙买加1919年872。不能合计为“1920年仍受契约”。[牙买加原档目录](https://www.nlj.gov.jm/caribbeanregister/docs/The%20Indentureship%20Collection.pdf#page=1)和[圭亚那国家档案](https://nationalarchives.gov.gy/indian-immigration/)证明船簿、移民证明、返乡及后续管理档案类型，不作各殖民地最后解除法令。特立尼达由国家档案的展览口径可明确为1920年1月1日；牙买加和圭亚那各地最终解除日期暂不写死。
