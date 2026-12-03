@@ -36,6 +36,10 @@ try:
     js("window.atlasStoryBridge.openEvent(window.atlasStoryBridge.eventById(arguments[0]))", first)
     wait.until(lambda _: driver.find_elements(By.CSS_SELECTOR, '[data-story-open="'+topic+'"]'))
     js('window.HistoryStories.openStory(arguments[0],false,arguments[1])', topic, first)
+    article = wait.until(lambda _: driver.find_element(By.CSS_SELECTOR, '.major-story-article'))
+    rendered = article.get_attribute('textContent')
+    assert '不支持计算交地面积' not in rendered and '可用于绘图的历史边界' not in rendered
+    assert '国际决议要求推动独立进程，却不是独立日。' in rendered
     for eid,year in [('E20-T071-LAB34',1934),('E20-T071-LAW35',1935),('E20-T071-LAND44',1944),('E20-T071-JOB50',1950),('E20-T071-SELF64',1964),('E20-T071-UN80',1980),('E20-EXIT-BELIZE',1981)]:
         el=wait.until(lambda _:driver.find_element(By.CSS_SELECTOR,'.major-story-article [data-story-event="'+eid+'"]'))
         js("arguments[0].scrollIntoView({block:'center'});arguments[0].click()",el)
