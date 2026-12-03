@@ -73,6 +73,7 @@
  '1690S-E132':'Albion Frigate号船上反抗'
  };
  const storyTitles={
+ 'E20-T053-SIERRA-LEONE-TAX-MINING-LABOUR-1900-1961':'塞拉利昂：殖民税收、矿权与劳工抗争',
  'E20-T057-COPPERBELT-MINERAL-RIGHTS-1922-1964':'北罗得西亚铜带：矿权、矿工与殖民收益',
  'E20-T058-FEDERATION-OPPOSITION-DISSOLUTION-1953-1963':'中非联邦的强制整合、政治拘押与解体',
  'E20-T052-GOLD-COAST-MINING-COCOA-1902-1957':'黄金海岸矿权、可可经济与殖民镇压',
