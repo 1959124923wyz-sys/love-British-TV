@@ -9,7 +9,9 @@
  else root.AtlasReaderCopy=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
+ const mapProductionOnly=/(?:不支持(?:据此)?计算[^。！？；，、]{0,14}面积(?=[、，,]画出)|^\s*画出(?:被|已)(?:收回|交还)的地块|可用于绘图的历史边界)/;
  const authoringOnly=[
+  mapProductionOnly,
   /(?:仍需原卷确认|仍需要地方档案及工资账册检验|仍须分开说明)/,
   /(?:现有地理资料.{0,45}(?:城市参考点|精确范围)|不以现代国界或整个岛屿表示警务行动覆盖范围|目前仅作为具年事件|地理点仅用于.{0,35}定位|不支持绘出.{0,35}精确范围)/,
   /(?:目前Frome总督电报原件尚未读取|保存原始工资单位与研究证据边界)/,
@@ -85,6 +87,7 @@
  }
  // Public prose: remove editorial process and defensive prose, not historical negation.
  const readerOnly=[
+  mapProductionOnly,
   /(?:仍需原卷确认|仍需要地方档案及工资账册检验|仍须分开说明)/,
   /(?:现有地理资料.{0,45}(?:城市参考点|精确范围)|不以现代国界或整个岛屿表示警务行动覆盖范围|目前仅作为具年事件|地理点仅用于.{0,35}定位|不支持绘出.{0,35}精确范围)/,
   /(?:目前Frome总督电报原件尚未读取|保存原始工资单位与研究证据边界)/,

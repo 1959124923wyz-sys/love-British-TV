@@ -5378,6 +5378,84 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t053-iron38-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t071-lab34-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.19756,
+          17.49952
+        ]
+      },
+      "properties": {
+        "name": "伯利兹城 · 伯利兹城劳工组织抗争",
+        "start_year": 1934,
+        "end_year": 1934,
+        "display_kind": "social",
+        "summary_zh": "彼得·阿什当的研究摘要记载，劳工与失业者协会在伯利兹城组织动员。当地发生骚乱后，殖民当局拘押协会领导人安东尼奥·索韦拉尼斯。按阿什当的叙述，索韦拉尼斯没有亲身参与骚乱。",
+        "source_ids": [
+          "E20-T071-SRC-ARCH",
+          "E20-T071-SRC-GEO"
+        ],
+        "source_urls": [
+          "https://archives.gov.bz/belizean-studies-index/",
+          "https://www.geonames.org/3582677/belize-city.html"
+        ],
+        "named_anchors": [
+          "伯利兹城"
+        ],
+        "mapping_method": "伯利兹城现代具名地点参考，不标记具体抗议或拘押现场。",
+        "related_event_ids": [
+          "E20-T071-LAB34"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t071-lab34-reference"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t071-law35-corozal-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.38849,
+          18.39375
+        ]
+      },
+      "properties": {
+        "name": "科罗萨尔 · 依殖民刑法条例定罪",
+        "start_year": 1935,
+        "end_year": 1935,
+        "display_kind": "social",
+        "summary_zh": "档案馆索引记述Soberanis依据1935年刑法修正条例在Corozal被简易定罪；1936年司法审查对相关法律范围提出批评。具体罪名与原判决待核。",
+        "source_ids": [
+          "E20-T071-SRC-ARCH",
+          "E20-T071-SRC-GEO-COR"
+        ],
+        "source_urls": [
+          "https://archives.gov.bz/belizean-studies-index/",
+          "https://www.geonames.org/3582305/corozal.html"
+        ],
+        "named_anchors": [
+          "科罗萨尔"
+        ],
+        "mapping_method": "原定罪程序的现代城镇参考，不指认法庭建筑或1936年复核事件地点。",
+        "related_event_ids": [
+          "E20-T071-LAW35"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t071-law35-corozal-reference"
+      }
     }
   ]
 }
