@@ -38,6 +38,9 @@ try:
         el=wait.until(lambda _:driver.find_element(By.CSS_SELECTOR,'.major-story-article [data-story-event="'+eid+'"]'))
         js("arguments[0].scrollIntoView({block:'center'});arguments[0].click()",el)
         wait.until(lambda _:js("return window.atlasStoryBridge.currentYear()===arguments[0]",year))
+        if eid == 'E20-T053-LAB55':
+            wait.until(lambda _:js("const c=window.atlasReadViewport().center;return Math.abs(c.lat-8.48714)<0.4&&Math.abs(((c.lng+13.2356)%360+540)%360-180)<0.4"))
+            assert js("return window.atlasStoryBridge.activeSpatialHasEvent(arguments[0])", eid)
         if eid == first:
             wait.until(lambda _:js("const c=window.atlasReadViewport().center;return Math.abs(c.lat-8.678692)<2&&Math.abs(((c.lng+12.514747)%360+540)%360-180)<2"))
     el=driver.find_element(By.CSS_SELECTOR,'.major-story-article [data-story-event="'+first+'"]')

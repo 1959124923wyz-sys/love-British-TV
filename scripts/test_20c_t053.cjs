@@ -33,7 +33,12 @@ for(const y of years){
  }
 }
 assert.deepEqual(new Set(t.review_feature_ids),new Set(points.keys()));
-assert.equal(points.size,2);
+assert.equal(points.size,3);
+const freetown=points.get('e20-t053-lab55-freetown-reference');
+assert.deepEqual(freetown.geometry.coordinates,[-13.2356,8.48714]);
+assert.deepEqual(freetown.properties.related_event_ids,['E20-T053-LAB55']);
+assert(freetown.properties.source_ids.includes('19C-T35-GEO-F'));
+assert.equal(events.get('E20-T053-LAB55').geo_precision,'modern_named_locality_reference_not_historic_site');
 assert.equal(events.size,12);
 assert(linkIds.every(id=>events.has(id)));
 const body=fs.readFileSync('app.js','utf8');
