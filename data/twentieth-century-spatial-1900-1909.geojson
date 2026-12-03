@@ -4171,6 +4171,86 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t051-yaa01-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t064-depot00-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          57.503167,
+          -20.158639
+        ]
+      },
+      "properties": {
+        "name": "阿普拉瓦西·加特 · 路易港移民站",
+        "start_year": 1900,
+        "end_year": 1909,
+        "display_kind": "social",
+        "summary_zh": "20世纪初，路易港的阿普拉瓦西·加特负责接收、登记契约移民，并把他们分派到不同雇主处。",
+        "source_ids": [
+          "E20-T064-SRC-UNESCO",
+          "E20-T064-SRC-AG",
+          "E20-T064-SRC-AG-MAP"
+        ],
+        "source_urls": [
+          "https://whc.unesco.org/en/list/1227/",
+          "https://aapravasi.govmu.org/aapravasi/?page_id=794",
+          "https://whc.unesco.org/en/list/1227/maps/"
+        ],
+        "named_anchors": [
+          "阿普拉瓦西·加特"
+        ],
+        "mapping_method": "UNESCO遗产条目所列存址参考坐标；不是历史移民站的地块、缓冲区或殖民疆域",
+        "related_event_ids": [
+          "E20-T064-DEPOT00"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t064-depot00-reference"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t065-cin08-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.47426,
+          -4.67643
+        ]
+      },
+      "properties": {
+        "name": "马埃岛 · 肉桂出口与王室土地租赁",
+        "start_year": 1908,
+        "end_year": 1908,
+        "display_kind": "economic",
+        "summary_zh": "塞舌尔于1908年出口首批肉桂。产业随后扩展，马埃岛与普拉兰岛的王室土地也出租用于种植。",
+        "source_ids": [
+          "E20-T065-SRC-HIST",
+          "E20-T065-SRC-GEO"
+        ],
+        "source_urls": [
+          "https://www.nation.sc/articles/9541/let-us-revisit-seychelles-from-1811-to-1976",
+          "https://www.geonames.org/241274/mahe.html"
+        ],
+        "named_anchors": [
+          "马埃岛"
+        ],
+        "mapping_method": "现代具名岛屿参考；非具体机构或历史土地范围",
+        "related_event_ids": [
+          "E20-T065-CIN08"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t065-cin08-reference"
+      }
     }
   ]
 }
