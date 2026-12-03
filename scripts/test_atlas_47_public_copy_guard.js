@@ -167,3 +167,28 @@ assert.match(reader.narrative('英国于1894年建立保护地，[[E19-TEST|英�
  const rendered=a.sections.flatMap(s=>s.paragraphs.map(p=>guard.strip(reader.narrative(p)))).join('\n');
  for(const fact of ['工资','Clement Payne','1937年7月26日遭驱逐'])assert(rendered.includes(fact),fact);
 }
+
+// T071: keep source text in the archive, but filter cartography in every reader path.
+const t071=JSON.parse(read('data/stories/serial/e20-t071-british-honduras-forest-land-labour-1900-1981.json'));
+const productionNotes=[
+ '现有议会记录不支持计算交地面积、画出被收回的地块，或把全部税款拖欠归到某一族群。',
+ '原资料没有划出一条可用于绘图的历史边界。'
+];
+const prose071=t071.sections.flatMap(section=>section.paragraphs).join('');
+for(const note of productionNotes){
+ assert(prose071.includes(note),'retain raw evidence limitations');
+ assert(guard.isWarning(note),note);
+ assert.equal(reader.clean(note),'',note);
+ assert.equal(reader.narrative(note),'',note);
+ assert.equal(guard.strip(note),'',note);
+}
+for(const fact of [
+ '国际决议要求推动独立进程，却不是独立日。',
+ '英国议会质询没有提供交还土地的面积。',
+ '殖民地测量人员画出了已收回的地块。',
+ '联合国大会重申伯利兹人民的自决、独立和领土完整。'
+]){
+ assert(!guard.isWarning(fact),fact);
+ assert.equal(reader.narrative(fact+productionNotes[1]),fact);
+ assert.equal(guard.strip(fact),fact);
+}
