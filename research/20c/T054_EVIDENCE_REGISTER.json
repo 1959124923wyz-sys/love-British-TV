@@ -92,6 +92,22 @@
       "label": "UK Parliament｜Gambia Independence Act 1964",
       "url": "https://www.legislation.gov.uk/ukpga/1964/93/body/enacted?view=plain",
       "access": "第1(1)条原始成文法检索文本：1965-02-18英国不再承担政府责任"
+    },
+    {
+      "id": "E20-T054-SRC-UN49",
+      "publisher": "United Nations",
+      "title": "Information from Non-Self-Governing Territories: Gambia, A/1269/Add.1",
+      "label": "United Nations｜Information from Non-Self-Governing Territories: Gambia, A/1269/Add.1",
+      "url": "https://digitallibrary.un.org/nanna/record/4072414/files/A_1269_Add.1-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=13",
+      "access": "核印刷页12—13的冈比亚表；1947、1948年冈比亚劳工工会人数分别630、1400，1949年未报。邻接贝专纳表不可混用。"
+    },
+    {
+      "id": "E20-T054-SRC-GOV59",
+      "publisher": "UK Colonial Office",
+      "title": "Gambia: Report for the Years 1958 and 1959",
+      "label": "UK Colonial Office｜Gambia: Report for the Years 1958 and 1959",
+      "url": "https://iiif.wellcomecollection.org/pdf/b31829399#page=25",
+      "access": "核印刷页10—11、21—22：劳工办公室与两个登记工会、季节性外来农民口径、花生采购链、巴瑟斯特与内河两港。该报告把委员会成立写作1949年，与1948年同期议院答复的筹办说法及后期不同记年分列。"
     }
   ],
   "events": [
@@ -411,6 +427,54 @@
       "territorial_claim": false,
       "fill_authorized": false,
       "area_sqkm": null
+    },
+    {
+      "id": "E20-T054-MEM47",
+      "year": 1947,
+      "start_year": 1947,
+      "end_year": 1949,
+      "visible_from": 1947,
+      "date_label": "1947—1949年",
+      "name": "冈比亚劳工工会的登记人数",
+      "description": "联合国汇集的英国殖民行政资料分别列出1947年、1948年冈比亚劳工工会人数630和1400，1949栏未报。统计不代表所有工人、罢工人数或全部组织成员。",
+      "short_description": "联合国汇集的英国殖民行政资料分别列出1947年、1948年冈比亚劳工工会人数630和1400，1949栏未报。统计不代表所有工人、罢工人数或全部组织成员。",
+      "category": "social",
+      "icon_code": "DOC",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T054-SRC-UN49"
+      ],
+      "responsibility": "冈比亚劳工工会；英国殖民行政报送",
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null
+    },
+    {
+      "id": "E20-T054-MIG58",
+      "year": 1958,
+      "start_year": 1958,
+      "end_year": 1959,
+      "visible_from": 1958,
+      "date_label": "1958—1959年",
+      "name": "季节性农民参与保护国花生生产",
+      "description": "殖民行政报告登记1958年和1959年进入冈比亚保护国的季节性外来种植者分别为9015和5757人，多来自邻近的法国属地。据报告，提供土地、食宿和约定替地主劳动是常见安排，部分另议现金报酬。",
+      "short_description": "殖民行政报告登记1958年和1959年进入冈比亚保护国的季节性外来种植者分别为9015和5757人，多来自邻近的法国属地。据报告，提供土地、食宿和约定替地主劳动是常见安排，部分另议现金报酬。",
+      "category": "social",
+      "icon_code": "DOC",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T054-SRC-GOV59"
+      ],
+      "responsibility": "季节性种植者、本地地主与英国殖民行政",
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null
     }
   ],
   "reused_event_ids": [
@@ -470,6 +534,42 @@
       "scope": "1961年议员所报营销委员会宣布的新价格，非实际成交均价",
       "source_id": "E20-T054-SRC-REV",
       "locator": "议员发言"
+    },
+    {
+      "id": "E20-T054-Q-MEM47",
+      "year": 1947,
+      "value": 630,
+      "unit": "人",
+      "scope": "冈比亚劳工工会报送会员人数；非所有工人或所有工会",
+      "source_id": "E20-T054-SRC-UN49",
+      "locator": "印刷页13"
+    },
+    {
+      "id": "E20-T054-Q-MEM48",
+      "year": 1948,
+      "value": 1400,
+      "unit": "人",
+      "scope": "同一张表中冈比亚劳工工会会员；1949未报",
+      "source_id": "E20-T054-SRC-UN49",
+      "locator": "印刷页13"
+    },
+    {
+      "id": "E20-T054-Q-MIG58",
+      "year": 1958,
+      "value": 9015,
+      "unit": "人",
+      "scope": "报告所记到访保护国的季节性外来花生种植者",
+      "source_id": "E20-T054-SRC-GOV59",
+      "locator": "印刷页21"
+    },
+    {
+      "id": "E20-T054-Q-MIG59",
+      "year": 1959,
+      "value": 5757,
+      "unit": "人",
+      "scope": "同报表口径；不等于永久移入的人数或全部花生农民",
+      "source_id": "E20-T054-SRC-GOV59",
+      "locator": "印刷页21"
     }
   ],
   "limitations": [
