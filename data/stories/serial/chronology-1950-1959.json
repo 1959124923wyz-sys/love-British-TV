@@ -6929,6 +6929,90 @@
         "level": 6,
         "rationale": "英属洪都拉斯劳工、土地、林业及自治史"
       }
+    },
+    {
+      "id": "E20-T054-BUD55",
+      "year": 1955,
+      "start_year": 1955,
+      "end_year": 1956,
+      "visible_from": 1955,
+      "date_label": "1955—1956年",
+      "name": "出口税与稳定基金政策",
+      "description": "殖民政府宣布下调收购价格，并拟减少花生出口税、动用稳定基金及采用赤字预算。议会随后讨论跨境价格差异。",
+      "short_description": "殖民政府宣布下调收购价格，并拟减少花生出口税、动用稳定基金及采用赤字预算。议会随后讨论跨境价格差异。",
+      "category": "economic",
+      "icon_code": "TRADE",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T054-SRC-BUD"
+      ],
+      "responsibility": "冈比亚殖民政府",
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "冈比亚花生贸易、殖民税收、农民合作与劳工组织"
+      }
+    },
+    {
+      "id": "E20-T054-UNION56",
+      "year": 1956,
+      "start_year": 1956,
+      "end_year": 1956,
+      "visible_from": 1956,
+      "date_label": "1956年",
+      "name": "冈比亚工人联盟成立",
+      "description": "当地劳工研究记载由M.E. Jallow组织的综合性工会成立。",
+      "short_description": "当地劳工研究记载由M.E. Jallow组织的综合性工会成立。",
+      "category": "political",
+      "icon_code": "DOC",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T054-SRC-UNION"
+      ],
+      "responsibility": "当地工人",
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "冈比亚花生贸易、殖民税收、农民合作与劳工组织"
+      }
+    },
+    {
+      "id": "E20-T054-MIG58",
+      "year": 1958,
+      "start_year": 1958,
+      "end_year": 1959,
+      "visible_from": 1958,
+      "date_label": "1958—1959年",
+      "name": "季节性农民参与保护国花生生产",
+      "description": "殖民行政报告登记1958年和1959年进入冈比亚保护国的季节性外来种植者分别为9015和5757人，多来自邻近的法国属地。据报告，提供土地、食宿和约定替地主劳动是常见安排，部分另议现金报酬。",
+      "short_description": "殖民行政报告登记1958年和1959年进入冈比亚保护国的季节性外来种植者分别为9015和5757人，多来自邻近的法国属地。据报告，提供土地、食宿和约定替地主劳动是常见安排，部分另议现金报酬。",
+      "category": "social",
+      "icon_code": "DOC",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T054-SRC-GOV59"
+      ],
+      "responsibility": "季节性种植者、本地地主与英国殖民行政",
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "冈比亚花生贸易、殖民税收、农民合作与劳工组织"
+      }
     }
   ],
   "routes": [
@@ -11796,6 +11880,30 @@
       "label": "英国议会｜Employment, 29 Nov 1950",
       "url": "https://api.parliament.uk/historic-hansard/commons/1950/nov/29/employment",
       "access": "同期答复，失业登记及救济"
+    },
+    {
+      "id": "E20-T054-SRC-BUD",
+      "publisher": "UK Parliament",
+      "title": "The Gambia, 29 February 1956",
+      "label": "UK Parliament｜The Gambia, 29 February 1956",
+      "url": "https://hansard.parliament.uk/Commons/1956-02-29/debates/af62cf3d-4318-4791-a14d-cf2b3c1030ad/TheGambia",
+      "access": "同期答复正文，1955政策声明及1956预算"
+    },
+    {
+      "id": "E20-T054-SRC-UNION",
+      "publisher": "AfricaBib",
+      "title": "Trade Unionism in the Gambia",
+      "label": "AfricaBib｜Trade Unionism in the Gambia",
+      "url": "https://www.africabib.org/rec.php?DB=p&RID=061283770",
+      "access": "期刊论文摘要全文，1929、1935、1956及1961"
+    },
+    {
+      "id": "E20-T054-SRC-GOV59",
+      "publisher": "UK Colonial Office",
+      "title": "Gambia: Report for the Years 1958 and 1959",
+      "label": "UK Colonial Office｜Gambia: Report for the Years 1958 and 1959",
+      "url": "https://iiif.wellcomecollection.org/pdf/b31829399#page=25",
+      "access": "核印刷页10—11、21—22：劳工办公室与两个登记工会、季节性外来农民口径、花生采购链、巴瑟斯特与内河两港。该报告把委员会成立写作1949年，与1948年同期议院答复的筹办说法及后期不同记年分列。"
     }
   ]
 }
