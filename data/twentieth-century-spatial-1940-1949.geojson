@@ -7173,6 +7173,45 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t052-cross48-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.24071,
+          -12.54982
+        ]
+      },
+      "properties": {
+        "name": "穆富利拉 · 矿工罢工要求加薪",
+        "start_year": 1940,
+        "end_year": 1940,
+        "display_kind": "social",
+        "summary_zh": "1940年，穆富利拉与恩卡纳的非洲矿工要求提高工资。",
+        "source_ids": [
+          "E20-T057-SRC-STR40",
+          "E20-T057-SRC-MU"
+        ],
+        "source_urls": [
+          "https://api.parliament.uk/historic-hansard/commons/1940/apr/10/northern-rhodesia-industrial-dispute",
+          "https://www.geonames.org/905395/mufulira.html"
+        ],
+        "named_anchors": [
+          "穆富利拉"
+        ],
+        "mapping_method": "现代具名矿区或城市参考点，非历史范围或具体镇压现场",
+        "related_event_ids": [
+          "E20-T057-STR40"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t057-str40-reference"
+      },
+      "id": "e20-t057-str40-reference"
     }
   ]
 }
