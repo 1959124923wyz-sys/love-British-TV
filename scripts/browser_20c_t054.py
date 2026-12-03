@@ -30,6 +30,15 @@ try:
         assert not driver.find_elements(By.CSS_SELECTOR, '.major-story-article')
         driver.get(base+'?year=1965')
         wait.until(lambda _: js(ready) and js("return !!window.atlasStoryBridge.eventById('E20-EXIT-GAMBIA')"))
+        for eid,year,fact,note in [
+            ('E20-T054-TRADE00',1900,'农产品贸易','各设施具体建造日期待原卷核查'),
+            ('E20-T054-TAX14',1914,'外来农民人头税','具体各法令年份待核')
+        ]:
+            driver.get(base+f'?review20c=1&year={year}')
+            wait.until(lambda _: js(ready) and js("return !!window.atlasStoryBridge.eventById(arguments[0])", eid))
+            js("window.atlasStoryBridge.openEvent(window.atlasStoryBridge.eventById(arguments[0]))",eid)
+            wait.until(lambda _: js("return document.getElementById('dossierBody').textContent.includes(arguments[0])",fact))
+            assert not js("return document.getElementById('dossierBody').textContent.includes(arguments[0])",note)
         driver.get(base+'?review20c=1&year=1929')
     wait.until(lambda _: js("return window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])", first))
     assert js("return window.atlasStoryBridge.activeSpatialHasEvent(arguments[0])", first)
@@ -37,7 +46,8 @@ try:
     wait.until(lambda _: driver.find_elements(By.CSS_SELECTOR, '[data-story-open="'+topic+'"]'))
     js('window.HistoryStories.openStory(arguments[0],false,arguments[1])', topic, first)
     article = wait.until(lambda _: driver.find_element(By.CSS_SELECTOR, '.major-story-article'))
-    assert '农民合作营销组织' in article.get_attribute('textContent')
+    assert '农户也争取决定交易办法' in article.get_attribute('textContent')
+    assert article.find_elements(By.CSS_SELECTOR, '.story-body [data-story-event="E20-T054-COOP31"]')
     for eid,year in [('E20-T054-STR29',1929),('E20-T054-TAX14',1914),('E20-T054-TRADE00',1900),('E20-T054-COOP31',1931),('E20-T054-UNION35',1935),('E20-T054-DEV49',1949),('E20-T054-MIG58',1958),('E20-T054-PRICE61',1961),('E20-EXIT-GAMBIA',1965)]:
         el=wait.until(lambda _:driver.find_element(By.CSS_SELECTOR,'.major-story-article [data-story-event="'+eid+'"]'))
         js("arguments[0].scrollIntoView({block:'center'});arguments[0].click()",el)
@@ -52,6 +62,6 @@ try:
     wait.until(lambda _:driver.find_elements(By.CSS_SELECTOR,'.major-story-article [data-story-event="'+first+'"]'))
     out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
     driver.save_screenshot(str(out/'T054-reader.png'))
-    print('PASS T054 desktop: correct public/review entry, five cross-decade links, spatial focus and return')
+    print('PASS T054 desktop: correct public/review entry, seven tested decades, article links, clean dossiers, spatial focus and return')
 finally:
     driver.quit()

@@ -192,3 +192,20 @@ for(const fact of [
  assert.equal(reader.narrative(fact+productionNotes[1]),fact);
  assert.equal(guard.strip(fact),fact);
 }
+
+// T054: bare archive-verification sentences are not public dossier prose.
+for(const [id,file,fact,note] of [
+ ['E20-T054-TRADE00','chronology-1900-1909.json','以支持农产品贸易','各设施具体建造日期待原卷核查'],
+ ['E20-T054-TAX14','chronology-1910-1919.json','外来农民人头税','具体各法令年份待核']
+]){
+ const event=JSON.parse(read('data/stories/serial/'+file)).events.find(e=>e.id===id);
+ for(const raw of [event.description,event.short_description]){
+  assert(raw.includes(note),'preserve the complete raw source description');
+  assert(guard.isWarning(raw),note);
+  for(const display of [reader.clean,reader.narrative,guard.strip]){
+   assert(display(raw).includes(fact),fact);
+   assert(!display(raw).includes(note),note);
+  }
+ }
+}
+assert.equal(guard.strip('1933年各区建立种用花生储备规则。'),'1933年各区建立种用花生储备规则。');
