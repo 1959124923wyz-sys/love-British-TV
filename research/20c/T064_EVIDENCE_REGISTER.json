@@ -100,6 +100,54 @@
       "label": "UNESCO World Heritage Centre｜Aapravasi Ghat maps",
       "url": "https://whc.unesco.org/en/list/1227/maps/",
       "access": "世界遗产条目坐标 S20°09′31.1″ E57°30′11.4″，转换为十进制度；只用于移民站存址参考，不将2005年遗产范围转绘为历史范围。"
+    },
+    {
+      "id": "E20-T064-SRC-ORD22",
+      "publisher": "Aapravasi Ghat Trust Fund",
+      "title": "History of Indenture, pp. 5–6",
+      "label": "Aapravasi Ghat Trust Fund｜History of Indenture, pp. 5–6",
+      "url": "https://aapravasi.govmu.org/aapravasi/wp-content/uploads/2020/10/History-of-Indenture.pdf#page=8",
+      "access": "研究文本引用1922年第12号劳工条例；并非原法全文。"
+    },
+    {
+      "id": "E20-T064-SRC-IND23",
+      "publisher": "Indian Legislative Assembly",
+      "title": "Legislative Assembly Debates, 8 March 1923",
+      "label": "Indian Legislative Assembly｜Legislative Assembly Debates, 8 March 1923",
+      "url": "https://eparlib.sansad.in/bitstream/123456789/760615/1/clad_03_08-03-1923.pdf#page=5",
+      "access": "第5—6个PDF页：刊载拟议通知及移民条件，区分实际实施。"
+    },
+    {
+      "id": "E20-T064-SRC-ARCH24",
+      "publisher": "Mauritius National Archives",
+      "title": "Sections A–F, Immigration Square, entries 909 and 912",
+      "label": "Mauritius National Archives｜Sections A–F, Immigration Square, entries 909 and 912",
+      "url": "https://nationalarchives.govmu.org/nationalarchives/wp-content/uploads/2020/12/Sections-a-f.pdf#page=622",
+      "access": "抵达登记及雇用、解约卷延至1924年。"
+    },
+    {
+      "id": "E20-T064-SRC-LAND",
+      "publisher": "Mauritius Truth and Justice Commission",
+      "title": "Report, Volume I, sharecropping and small cane planters",
+      "label": "Mauritius Truth and Justice Commission｜Report, Volume I, sharecropping and small cane planters",
+      "url": "https://catruthandhealing.com/wp-content/uploads/2021/05/mauritius-truth-and-justice.pdf#page=206",
+      "access": "报告第206个PDF页：佃种与小蔗农、1920年代后佃种相对衰落；原报告镜像。"
+    },
+    {
+      "id": "E20-T064-SRC-EOC",
+      "publisher": "Mauritius Equal Opportunities Commission",
+      "title": "Annual Report, Belle Vue Harel and Anjalay Coopen",
+      "label": "Mauritius Equal Opportunities Commission｜Annual Report, Belle Vue Harel and Anjalay Coopen",
+      "url": "https://eoc.govmu.org/eoc/?mdocs-file=1433#page=53",
+      "access": "第53个PDF页记工资诉求、糖园及劳工纪念；不采用攻击时刻或死亡比较。"
+    },
+    {
+      "id": "E20-T064-SRC-MOODY",
+      "publisher": "UK Parliament",
+      "title": "Mauritius (Disturbance), 28 November 1944",
+      "label": "UK Parliament｜Mauritius (Disturbance), 28 November 1944",
+      "url": "https://hansard.parliament.uk/commons/1944-11-28/debates/31ab9e1c-cb0c-4332-ba61-716cd91903ed/Mauritius(Disturbance)",
+      "access": "政府称将调查报告及落实措施简报放在议会图书馆；未取得报告正文。"
     }
   ],
   "events": [
@@ -124,6 +172,103 @@
       ],
       "responsibility": "英国殖民行政及种植园",
       "geo_precision": "named_historical_site_reference",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null
+    },
+    {
+      "id": "E20-T064-LAND20",
+      "year": 1920,
+      "start_year": 1920,
+      "end_year": 1920,
+      "visible_from": 1920,
+      "date_label": "1920年代",
+      "name": "糖园分成佃种逐渐减少",
+      "description": "毛里求斯真相与正义委员会追溯，部分长期蔗园雇工曾以分成方式经营蔗地；分成佃种自1920年代起相对衰落。",
+      "short_description": "毛里求斯真相与正义委员会追溯，部分长期蔗园雇工曾以分成方式经营蔗地；分成佃种自1920年代起相对衰落。",
+      "category": "economic",
+      "icon_code": "DOC",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T064-SRC-LAND"
+      ],
+      "responsibility": "糖园经营者、分成佃户与小蔗农",
+      "geo_precision": "non_spatial",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null
+    },
+    {
+      "id": "E20-T064-ORD22",
+      "year": 1922,
+      "start_year": 1922,
+      "end_year": 1922,
+      "visible_from": 1922,
+      "date_label": "1922年",
+      "name": "殖民劳工条例取消契约违约刑责",
+      "description": "毛里求斯的阿普拉瓦西·加特信托基金研究指出，1922年第12号条例取消了契约违约刑责，限制了劳务契约期限。",
+      "short_description": "毛里求斯的阿普拉瓦西·加特信托基金研究指出，1922年第12号条例取消了契约违约刑责，限制了劳务契约期限。",
+      "category": "social",
+      "icon_code": "DOC",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T064-SRC-ORD22",
+        "E20-T064-SRC-IND23"
+      ],
+      "responsibility": "毛里求斯殖民政府",
+      "geo_precision": "non_spatial",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null
+    },
+    {
+      "id": "E20-T064-IND23",
+      "year": 1923,
+      "start_year": 1923,
+      "end_year": 1923,
+      "visible_from": 1923,
+      "date_label": "1923年",
+      "name": "印度立法议会讨论赴毛里求斯移民条件",
+      "description": "议会记录所载拟议通知限制工作约定期限，提出由毛里求斯设立的基金承担招工运输费用，并规定有条件的返乡安排。",
+      "short_description": "议会记录所载拟议通知限制工作约定期限，提出由毛里求斯设立的基金承担招工运输费用，并规定有条件的返乡安排。",
+      "category": "social",
+      "icon_code": "DOC",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T064-SRC-IND23"
+      ],
+      "responsibility": "印度殖民政府与毛里求斯殖民政府",
+      "geo_precision": "non_spatial",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null
+    },
+    {
+      "id": "E20-T064-ARCH24",
+      "year": 1924,
+      "start_year": 1924,
+      "end_year": 1924,
+      "visible_from": 1924,
+      "date_label": "1924年",
+      "name": "移民抵达和解约档案延续至1924年",
+      "description": "国家档案目录的印度移民抵达登记、移民保护官与蔗园雇用和解约卷都延续至1924年。",
+      "short_description": "国家档案目录的印度移民抵达登记、移民保护官与蔗园雇用和解约卷都延续至1924年。",
+      "category": "social",
+      "icon_code": "DOC",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T064-SRC-ARCH24"
+      ],
+      "responsibility": "殖民政府移民保护官",
+      "geo_precision": "non_spatial",
       "historical_control_boundary_verified": false,
       "territorial_claim": false,
       "fill_authorized": false,
@@ -207,16 +352,17 @@
       "start_year": 1943,
       "end_year": 1943,
       "visible_from": 1943,
-      "date_label": "1943年9月",
+      "date_label": "1943年",
       "name": "糖业劳资争议与警察镇压",
-      "description": "工资争议引发罢工及冲突，英国政府确认殖民警察使用致命武力；议员提问与总督报告的伤亡口径不同，保留原始文本待核。",
-      "short_description": "工资争议引发罢工及冲突，英国政府确认殖民警察使用致命武力；议员提问与总督报告的伤亡口径不同，保留原始文本待核。",
+      "description": "贝尔维阿雷尔糖园劳工争取改善工资和生活条件；殖民警察实施致命镇压。劳工安贾莱·库彭死于事件，后来成为当地工运纪念的重要人物。",
+      "short_description": "贝尔维阿雷尔糖园劳工争取改善工资和生活条件；殖民警察实施致命镇压。劳工安贾莱·库彭死于事件，后来成为当地工运纪念的重要人物。",
       "category": "social",
       "icon_code": "DOC",
       "lat": null,
       "lng": null,
       "source_ids": [
-        "E20-T064-SRC-DIS"
+        "E20-T064-SRC-DIS",
+        "E20-T064-SRC-EOC"
       ],
       "responsibility": "毛里求斯殖民警察",
       "geo_precision": "unlocated",
@@ -244,6 +390,30 @@
       ],
       "responsibility": "殖民行政",
       "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null
+    },
+    {
+      "id": "E20-T064-MOODY44",
+      "year": 1944,
+      "start_year": 1944,
+      "end_year": 1944,
+      "visible_from": 1944,
+      "date_label": "1944年11月28日",
+      "name": "英国议会收到毛里求斯调查报告",
+      "description": "英国殖民大臣确认，北部糖业劳工冲突的调查报告及措施简报已经放入议会图书馆。",
+      "short_description": "英国殖民大臣确认，北部糖业劳工冲突的调查报告及措施简报已经放入议会图书馆。",
+      "category": "political",
+      "icon_code": "DOC",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T064-SRC-MOODY"
+      ],
+      "responsibility": "毛里求斯调查委员会与英国殖民部",
+      "geo_precision": "non_spatial",
       "historical_control_boundary_verified": false,
       "territorial_claim": false,
       "fill_authorized": false,
