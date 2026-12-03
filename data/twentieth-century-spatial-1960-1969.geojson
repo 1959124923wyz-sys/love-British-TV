@@ -586,6 +586,45 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t058-conf63-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t055-tiko61-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.36005,
+          4.075
+        ]
+      },
+      "properties": {
+        "name": "蒂科 · 香蕉种植园与开发资金",
+        "start_year": 1961,
+        "end_year": 1961,
+        "display_kind": "economic",
+        "summary_zh": "英国下议院讨论托管退出时，约翰·蒂尔尼提到蒂科香蕉种植园，并提出喀麦隆发展公司之后能否继续获得英国的开发资金。",
+        "source_ids": [
+          "E20-T055-SRC-C61",
+          "E20-T055-SRC-GEO"
+        ],
+        "source_urls": [
+          "https://api.parliament.uk/historic-hansard/commons/1961/feb/20/the-cameroons",
+          "https://www.geonames.org/advanced-search.html?country=CM&featureClass=P&q=&startRow=0"
+        ],
+        "named_anchors": [
+          "蒂科"
+        ],
+        "mapping_method": "现代蒂科地名参考点；非种植园范围及议会地点",
+        "related_event_ids": [
+          "E20-T055-TIKO61"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t055-tiko61-reference"
+      }
     }
   ]
 }
