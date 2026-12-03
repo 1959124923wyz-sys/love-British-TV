@@ -21,6 +21,43 @@ wait = WebDriverWait(driver, 100)
 js = driver.execute_script
 ready = "return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:'E20-T030-MANDATE'},'event')"
 try:
+    if published:
+        interception = driver.execute_cdp_cmd('Page.addScriptToEvaluateOnNewDocument', {
+            'source': '''
+            ((topic) => {
+                const original = window.fetch.bind(window);
+                window.fetch = async (input, init) => {
+                    const response = await original(input, init);
+                    const url = new URL(input instanceof Request ? input.url : input, location.href);
+                    if (!response.ok || url.origin !== location.origin || !url.pathname.endsWith('/data/stories/serial/index.json')) return response;
+                    const registry = await response.json();
+                    const entry = registry.topics.find(item => item.id === topic);
+                    entry.status = 'editorial_review';
+                    entry.publication_review = 'not_submitted';
+                    return new Response(JSON.stringify(registry), {headers:{'Content-Type':'application/json'}});
+                };
+            })('E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965');
+            '''
+        })['identifier']
+        driver.get(base+'?year=1929')
+        wait.until(lambda _:js(ready))
+        assert not js("return !!window.atlasStoryBridge.eventById(arguments[0])", first)
+        assert not js("return window.atlasStoryBridge.activeSpatialHasEvent(arguments[0])", first)
+        driver.execute_async_script("const done=arguments[arguments.length-1];Promise.resolve(window.HistoryStories.openStory(arguments[0],false,arguments[1])).then(()=>done(true),()=>done(false))", topic, first)
+        assert not driver.find_elements(By.CSS_SELECTOR, '.major-story-article')
+        driver.get(base+'?year=1965')
+        wait.until(lambda _: js(ready) and js("return !!window.atlasStoryBridge.eventById('E20-EXIT-GAMBIA')"))
+        driver.execute_cdp_cmd('Page.removeScriptToEvaluateOnNewDocument', {'identifier': interception})
+    mode = '' if published else 'review20c=1&'
+    for eid,year,fact,note in [
+        ('E20-T054-TRADE00',1900,'农产品贸易','各设施具体建造日期待原卷核查'),
+        ('E20-T054-TAX14',1914,'外来农民人头税','具体各法令年份待核')
+    ]:
+        driver.get(base+f'?{mode}year={year}')
+        wait.until(lambda _: js(ready) and js("return !!window.atlasStoryBridge.eventById(arguments[0])", eid))
+        js("window.atlasStoryBridge.openEvent(window.atlasStoryBridge.eventById(arguments[0]))",eid)
+        wait.until(lambda _: js("return document.getElementById('dossierBody').textContent.includes(arguments[0])",fact))
+        assert not js("return document.getElementById('dossierBody').textContent.includes(arguments[0])",note)
     driver.get(base+'?year=1929')
     wait.until(lambda _: js(ready))
     assert js("return !!window.atlasStoryBridge.eventById(arguments[0])", first) == published
@@ -30,15 +67,6 @@ try:
         assert not driver.find_elements(By.CSS_SELECTOR, '.major-story-article')
         driver.get(base+'?year=1965')
         wait.until(lambda _: js(ready) and js("return !!window.atlasStoryBridge.eventById('E20-EXIT-GAMBIA')"))
-        for eid,year,fact,note in [
-            ('E20-T054-TRADE00',1900,'农产品贸易','各设施具体建造日期待原卷核查'),
-            ('E20-T054-TAX14',1914,'外来农民人头税','具体各法令年份待核')
-        ]:
-            driver.get(base+f'?review20c=1&year={year}')
-            wait.until(lambda _: js(ready) and js("return !!window.atlasStoryBridge.eventById(arguments[0])", eid))
-            js("window.atlasStoryBridge.openEvent(window.atlasStoryBridge.eventById(arguments[0]))",eid)
-            wait.until(lambda _: js("return document.getElementById('dossierBody').textContent.includes(arguments[0])",fact))
-            assert not js("return document.getElementById('dossierBody').textContent.includes(arguments[0])",note)
         driver.get(base+'?review20c=1&year=1929')
     wait.until(lambda _: js("return window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])", first))
     assert js("return window.atlasStoryBridge.activeSpatialHasEvent(arguments[0])", first)
