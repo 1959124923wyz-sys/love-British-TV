@@ -125,6 +125,90 @@
         "area_sqkm": null,
         "exclude_from_area_aggregation": true
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t105-london-parliament",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.12574,
+          51.50853
+        ]
+      },
+      "properties": {
+        "name": "伦敦｜英国议会与斯科特调查文书",
+        "start_year": 1992,
+        "end_year": 1999,
+        "display_kind": "political",
+        "summary_zh": "伦敦仅作为议会与政策记录的城市参照；不标任何交易或运输。",
+        "source_ids": [
+          "E20-T105-SRC-G",
+          "E20-T105-SRC-REM",
+          "E20-T105-SRC-PUB"
+        ],
+        "source_urls": [
+          "https://www.geonames.org/2643743/london.html",
+          "https://api.parliament.uk/historic-hansard/written-answers/1992/nov/16/iraq-2",
+          "https://hansard.parliament.uk/Commons/1996-02-15/debates/3e65a186-26e7-4f0c-8857-8e3d12bfb98c/ScottReport"
+        ],
+        "named_anchors": [
+          "伦敦"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T105-REM",
+          "E20-T105-PUB"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t105-london-parliament"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t108-pristina-civic",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.16688,
+          42.67272
+        ]
+      },
+      "properties": {
+        "name": "普里什蒂纳｜人道和民政记录",
+        "start_year": 1999,
+        "end_year": 1999,
+        "display_kind": "political",
+        "summary_zh": "城市位置供阅读民事记录，不标受害地或声称任何历史主权。",
+        "source_ids": [
+          "E20-T108-SRC-G",
+          "E20-T108-SRC-R",
+          "E20-T108-SRC-U124"
+        ],
+        "source_urls": [
+          "https://www.geonames.org/786714/pristina.html",
+          "https://www.unhcr.org/news/kosovo-crisis-update-75",
+          "https://digitallibrary.un.org/record/285560"
+        ],
+        "named_anchors": [
+          "普里什蒂纳"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T108-R",
+          "E20-T108-U124"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t108-pristina-civic"
+      }
     }
   ]
 }
