@@ -7251,6 +7251,128 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t054-dev49-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t093-london-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.12574,
+          51.50853
+        ]
+      },
+      "properties": {
+        "name": "伦敦 · 英国议会公布殖民强征授权",
+        "start_year": 1943,
+        "end_year": 1943,
+        "display_kind": "political",
+        "summary_zh": "只标相关英国议会问答所在城市，并非任何劳工招募地或运输路线上。",
+        "source_ids": [
+          "E20-T093-SRC-IMP43",
+          "E20-T093-SRC-GEO"
+        ],
+        "source_urls": [
+          "https://hansard.parliament.uk/commons/1943-05-19/debates/dd63be88-c5e0-4fe8-a53e-1a232be6cc7a/ColonialEmpire%28ConscriptedLabour%29",
+          "https://www.geonames.org/2643743/london.html"
+        ],
+        "named_anchors": [
+          "伦敦"
+        ],
+        "mapping_method": "有出处的具名参考点；非历史范围或事件现场",
+        "related_event_ids": [
+          "E20-T093-I43"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t093-london-reference"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t109-london-housing",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.12574,
+          51.50853
+        ]
+      },
+      "properties": {
+        "name": "伦敦｜战时住房修缮的公共档案",
+        "start_year": 1944,
+        "end_year": 1945,
+        "display_kind": "political",
+        "summary_zh": "现代城市参照，连接住房政策，不标伤害点或军事对象。",
+        "source_ids": [
+          "E20-T109-SRC-GUK",
+          "E20-T109-SRC-HR44",
+          "E20-T109-SRC-HR45"
+        ],
+        "source_urls": [
+          "https://www.geonames.org/2643743/london.html",
+          "https://api.parliament.uk/historic-hansard/written-answers/1944/oct/12/bomb-damage-repairs-london",
+          "https://api.parliament.uk/historic-hansard/commons/1945/apr/10/repair-of-bomb-damaged-houses"
+        ],
+        "named_anchors": [
+          "伦敦"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T109-HOUSE",
+          "E20-T109-REP45"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t109-london-housing"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t109-dresden-recovery",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.73832,
+          51.05089
+        ]
+      },
+      "properties": {
+        "name": "德累斯顿｜战后公共档案与城市重建",
+        "start_year": 1945,
+        "end_year": 1945,
+        "display_kind": "political",
+        "summary_zh": "现代城市参照，关联战后重建记录；不是袭击现场，不表示任何行动路线。",
+        "source_ids": [
+          "E20-T109-SRC-GDE",
+          "E20-T109-SRC-DD",
+          "E20-T109-SRC-DP"
+        ],
+        "source_urls": [
+          "https://www.geonames.org/2935022/dresden.html",
+          "https://www.dresden.de/media/pdf/stadtarchiv/Historikerkommission_Dresden1945_Abschlussbericht_V1_14a.pdf",
+          "https://www.dresden.de/media/pdf/stadtplanung/verkehr/VEP_Tafeln_History_of_Dresden_Transport_Planning_en.pdf#page=3"
+        ],
+        "named_anchors": [
+          "德累斯顿"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T109-REC"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t109-dresden-recovery"
+      }
     }
   ]
 }

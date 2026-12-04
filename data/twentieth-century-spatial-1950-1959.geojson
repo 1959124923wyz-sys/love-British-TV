@@ -6208,6 +6208,45 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t053-lab55-freetown-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t036-tehran-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.422,
+          35.694
+        ]
+      },
+      "properties": {
+        "name": "德黑兰 · 伊朗中央政府与国有化外交",
+        "start_year": 1951,
+        "end_year": 1951,
+        "display_kind": "political",
+        "summary_zh": "德黑兰为伊朗政府所在地，此点用于进入摩萨台的国家主权及外交文献，不判定其致函的建筑或某一行动现场。",
+        "source_ids": [
+          "E20-T036-SRC-I1",
+          "E20-T036-SRC-G"
+        ],
+        "source_urls": [
+          "https://history.state.gov/historicaldocuments/frus1952-54v10/d34",
+          "https://www.geonames.org/IR/largest-cities-in-iran.html"
+        ],
+        "named_anchors": [
+          "德黑兰"
+        ],
+        "mapping_method": "有史料的具名地理参考点；仅示现代地名坐标，不表示历史边界或具体现场",
+        "related_event_ids": [
+          "E20-T036-LETTER51"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t036-tehran-reference"
+      }
     }
   ]
 }
