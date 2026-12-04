@@ -7251,6 +7251,48 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t054-dev49-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t100-athens-institutions",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.72784,
+          37.98376
+        ]
+      },
+      "properties": {
+        "name": "雅典｜选举行政与英国外交",
+        "start_year": 1946,
+        "end_year": 1949,
+        "display_kind": "political",
+        "summary_zh": "仅现代首都参照，连接希腊民政和英国外交的资料，不指认拘禁现场或军事过程。",
+        "source_ids": [
+          "E20-T100-SRC-G",
+          "E20-T100-SRC-ELE",
+          "E20-T100-SRC-P46"
+        ],
+        "source_urls": [
+          "https://www.geonames.org/264371/athens.html",
+          "https://www.hellenicparliament.gr/UserFiles/f3c70a23-7696-49db-9148-f24dce6a27c8/1929-1974.pdf#page=43",
+          "https://api.parliament.uk/historic-hansard/commons/1946/may/22/electoral-register"
+        ],
+        "named_anchors": [
+          "雅典"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T100-ELE",
+          "E20-T100-REG"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t100-athens-institutions"
+      }
     }
   ]
 }

@@ -4212,6 +4212,88 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t064-depot00-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t049-kano-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.51672,
+          12.00012
+        ]
+      },
+      "properties": {
+        "name": "卡诺 · 埃米尔机构与殖民监督",
+        "start_year": 1903,
+        "end_year": 1903,
+        "display_kind": "political",
+        "summary_zh": "城市参考点，供阅读地方司法机构与殖民监督的变化；不表示卡诺城历史边界。",
+        "source_ids": [
+          "E20-T049-SRC-A",
+          "E20-T049-SRC-ARCH",
+          "E20-T049-SRC-H"
+        ],
+        "source_urls": [
+          "https://artsandculture.google.com/story/4gUBxi_M6RwA8A?hl=en",
+          "https://searcharchives.bl.uk/catalog/032-002250564",
+          "https://www.geonames.org/2335204"
+        ],
+        "named_anchors": [
+          "卡诺"
+        ],
+        "mapping_method": "有史料的具名地理参考点；仅示现代地名坐标，不表示历史边界或具体现场",
+        "related_event_ids": [
+          "E20-T049-KANO"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t049-kano-reference"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t049-sokoto-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.24322,
+          13.06269
+        ]
+      },
+      "properties": {
+        "name": "索科托 · 哈里发政权的政治转折",
+        "start_year": 1903,
+        "end_year": 1903,
+        "display_kind": "political",
+        "summary_zh": "索科托城市参考点，不能用来圈定原哈里发国边线或后来保护国面积。",
+        "source_ids": [
+          "E20-T049-SRC-B",
+          "E20-T049-SRC-C",
+          "E20-T049-SRC-G"
+        ],
+        "source_urls": [
+          "https://www.cambridge.org/core/journals/history-in-africa/article/writing-a-colonial-legal-history-of-northern-nigeria-an-analysis-of-methods-and-sources/2A31B7490AC9E3EC7D22F7BBEB09F62F",
+          "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/revolutionary-mahdism-and-resistance-to-colonial-rule-in-the-sokoto-caliphate-190561/FBF363CDAA6BB969116AB2E5651BC51C",
+          "https://www.geonames.org/2322911"
+        ],
+        "named_anchors": [
+          "索科托"
+        ],
+        "mapping_method": "有史料的具名地理参考点；仅示现代地名坐标，不表示历史边界或具体现场",
+        "related_event_ids": [
+          "E20-T049-SOKOTO"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t049-sokoto-reference"
+      }
     }
   ]
 }
