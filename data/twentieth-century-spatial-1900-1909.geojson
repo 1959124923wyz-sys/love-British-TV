@@ -4212,6 +4212,88 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t064-depot00-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t060-jac04-locality",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9797823,
+          -29.9274353
+        ]
+      },
+      "properties": {
+        "name": "雅各布斯（接收站附近地区）",
+        "start_year": 1904,
+        "end_year": 1904,
+        "display_kind": "social",
+        "summary_zh": "矿工在德班一带登陆后分批登记和转往兰德。德兰士瓦矿业商会使用德班南部雅各布斯的接收站暂住华工，接收与最终进矿是不同环节。",
+        "source_ids": [
+          "E20-T060-SRC-ORDPAPER",
+          "E20-T060-SRC-JACARCH",
+          "E20-T060-SRC-JACLOC"
+        ],
+        "source_urls": [
+          "https://www.scielo.org.za/j/kronos/a/Js5hVj3GTtHt5tNfsTfHWjd/?lang=en",
+          "https://scielo.org.za/scielo.php?pid=S1021-545X2019000200007&script=sci_arttext",
+          "https://csp.treasury.gov.za/DocumentsToolbox/Jacobs%20BRE%20Report%20Final_Aug_2021.pdf#page=8"
+        ],
+        "named_anchors": [
+          "雅各布斯（接收站附近地区）"
+        ],
+        "mapping_method": "使用财政部调查的现代工业片区参照；不指原接收站建筑、码头或铁路线。",
+        "related_event_ids": [
+          "E20-T060-JAC04"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t060-jac04-locality"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t060-petlab06-mine",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.145556,
+          -26.210278
+        ]
+      },
+      "properties": {
+        "name": "西默与杰克金矿",
+        "start_year": 1906,
+        "end_year": 1906,
+        "display_kind": "resistance",
+        "summary_zh": "西默与杰克矿一名契约华工在呈交外籍劳工部门的请愿中说明，他赴德兰士瓦工作是为增加收入、养活家人。",
+        "source_ids": [
+          "E20-T060-SRC-PET",
+          "E20-T060-SRC-SJVIC",
+          "E20-T060-SRC-SJHIST"
+        ],
+        "source_urls": [
+          "https://uir.unisa.ac.za/bitstream/10500/16907/1/thesis_harris_kl.pdf#page=181",
+          "https://www.mindat.org/loc-261179.html",
+          "https://ora.ox.ac.uk/objects/uuid%3Ab24dfca3-e042-40a7-8e20-f2f199a2f2e1/files/s6969z317g#page=6"
+        ],
+        "named_anchors": [
+          "西默与杰克金矿"
+        ],
+        "mapping_method": "具名矿址参照点，不标示呈送请愿的办公室、工棚或矿界。",
+        "related_event_ids": [
+          "E20-T060-PETLAB06"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t060-petlab06-mine"
+      }
     }
   ]
 }

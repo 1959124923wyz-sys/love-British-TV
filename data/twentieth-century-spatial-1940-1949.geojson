@@ -7251,6 +7251,47 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t054-dev49-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t043-juba-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.58247,
+          4.85165
+        ]
+      },
+      "properties": {
+        "name": "朱巴 · 关于苏丹南部政治发展的会议",
+        "start_year": 1947,
+        "end_year": 1947,
+        "display_kind": "political",
+        "summary_zh": "朱巴为档案所列会议地点；点位只代表现代城市参考，不确认会议建筑或区域边线。",
+        "source_ids": [
+          "E20-T043-SRC-DUR",
+          "E20-T043-SRC-MIN",
+          "E20-T043-SRC-JUB"
+        ],
+        "source_urls": [
+          "https://reed.dur.ac.uk/xtf/view?docId=ark%2F32150_s1n009w2355.xml",
+          "https://paanluelwel.com/2011/07/24/juba-conference-1947/",
+          "https://www.geonames.org/373303/juba.html"
+        ],
+        "named_anchors": [
+          "朱巴"
+        ],
+        "mapping_method": "有史料的具名地理参考点；仅示现代地名坐标，不表示历史边界或具体现场",
+        "related_event_ids": [
+          "E20-T043-JUBA"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t043-juba-reference"
+      }
     }
   ]
 }
