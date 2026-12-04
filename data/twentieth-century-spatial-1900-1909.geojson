@@ -4212,6 +4212,84 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t064-depot00-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t081-mill03-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          177.45049,
+          -17.61686
+        ]
+      },
+      "properties": {
+        "name": "劳托卡 · 劳托卡糖厂投产",
+        "start_year": 1903,
+        "end_year": 1903,
+        "display_kind": "economic",
+        "summary_zh": "斐济糖业公司历史记载澳大利亚殖民糖业炼制公司（CSR）的劳托卡糖厂开始压榨甘蔗。",
+        "source_ids": [
+          "E20-T081-SRC-FSC",
+          "E20-T081-SRC-G"
+        ],
+        "source_urls": [
+          "https://fsc.com.fj/history/",
+          "https://www.geonames.org/search.html?country=FJ&q="
+        ],
+        "named_anchors": [
+          "劳托卡"
+        ],
+        "mapping_method": "现代具名地理参考点；不定位历史设施或事件现场，不主张范围",
+        "related_event_ids": [
+          "E20-T081-MILL03"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t081-mill03-reference"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t017-peak-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.14443,
+          22.27325
+        ]
+      },
+      "properties": {
+        "name": "太平山 · 山顶种族居住限制",
+        "start_year": 1904,
+        "end_year": 1904,
+        "display_kind": "political",
+        "summary_zh": "只标太平山现代地名参考；条例的历史法规边界和个别住宅不据此划定。",
+        "source_ids": [
+          "E20-T017-SRC-PEAK",
+          "E20-T017-SRC-GEO"
+        ],
+        "source_urls": [
+          "https://oelawhk.lib.hku.hk/archive/files/24f2010e0de63d845e7551701de18300.pdf",
+          "https://www.geonames.org/advanced-search.html?q=Victoria%2F&startRow=100"
+        ],
+        "named_anchors": [
+          "太平山"
+        ],
+        "mapping_method": "有出处的具名参考点；非历史范围或事件现场",
+        "related_event_ids": [
+          "E20-T017-PEAK04"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t017-peak-reference"
+      }
     }
   ]
 }
