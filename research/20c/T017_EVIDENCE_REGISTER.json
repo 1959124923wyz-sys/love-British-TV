@@ -1,0 +1,621 @@
+{
+  "schema": "research/20c-candidate-evidence-v1",
+  "topics": [
+    "E20-T017"
+  ],
+  "publication_status": "research_only",
+  "sources": [
+    {
+      "id": "E20-T017-SRC-NT",
+      "publisher": "香港立法会资料研究组",
+      "title": "Tso and Tong in the New Territories",
+      "label": "香港立法会资料研究组｜Tso and Tong in the New Territories",
+      "url": "https://www.legco.gov.hk/research-publications/english/essentials-2022ise08-tso-and-tong-in-the-new-territories.htm",
+      "access": "概述新界土地法庭、丈量与集体批租，区别殖民法与祖堂习惯权利。"
+    },
+    {
+      "id": "E20-T017-SRC-LAND",
+      "publisher": "香港地政总署",
+      "title": "香港的土地租用制度和土地政策",
+      "label": "香港地政总署｜香港的土地租用制度和土地政策",
+      "url": "https://www.landsd.gov.hk/sc/resources/land-info-stat/land-tenure-system-land-policy.html",
+      "access": "港九、新界历史租期，联合声明生效及批租政策。"
+    },
+    {
+      "id": "E20-T017-SRC-PEAK",
+      "publisher": "香港大学历史法律馆藏",
+      "title": "Peak District Reservation Ordinance, revised edition",
+      "label": "香港大学历史法律馆藏｜Peak District Reservation Ordinance, revised edition",
+      "url": "https://oelawhk.lib.hku.hk/archive/files/24f2010e0de63d845e7551701de18300.pdf",
+      "access": "1904条例后来的汇编，核查种族条文及豁免；不是疗养等各项申请的执行名册。"
+    },
+    {
+      "id": "E20-T017-SRC-GEO",
+      "publisher": "GeoNames",
+      "title": "Victoria Peak / Tai Ping Shan",
+      "label": "GeoNames｜Victoria Peak / Tai Ping Shan",
+      "url": "https://www.geonames.org/advanced-search.html?q=Victoria%2F&startRow=100",
+      "access": "太平山地名点，坐标约22.27325N、114.14443E；不表示施法边界。"
+    },
+    {
+      "id": "E20-T017-SRC-R18",
+      "publisher": "香港大学历史法律馆藏",
+      "title": "Peak District (Residence) Ordinance 1918",
+      "label": "香港大学历史法律馆藏｜Peak District (Residence) Ordinance 1918",
+      "url": "https://oelawhk.lib.hku.hk/items/show/1553",
+      "access": "1918条例后来的版本，须保留修订版本区别。"
+    },
+    {
+      "id": "E20-T017-SRC-BILL",
+      "publisher": "香港立法局",
+      "title": "Proceedings, 19 July 1946, Peak District (Residence) Repeal Bill",
+      "label": "香港立法局｜Proceedings, 19 July 1946, Peak District (Residence) Repeal Bill",
+      "url": "https://www.legco.gov.hk/1946/h460719.pdf#page=11",
+      "access": "官方立法记录；当日为法案阶段，不能等同最终生效。"
+    },
+    {
+      "id": "E20-T017-SRC-IND",
+      "publisher": "康文署香港记忆",
+      "title": "Prewar Industries: Legislation",
+      "label": "康文署香港记忆｜Prewar Industries: Legislation",
+      "url": "https://www.hkmemory.hk/en/collections-prewar_industry-topics-topic4.html",
+      "access": "工业童工、安全和夜间雇用的法规沿革。"
+    },
+    {
+      "id": "E20-T017-SRC-GZ",
+      "publisher": "香港大学图书馆",
+      "title": "Hong Kong Government Gazette for 1923",
+      "label": "香港大学图书馆｜Hong Kong Government Gazette for 1923",
+      "url": "https://digitalrepository.lib.hku.hk/catalog/hm512452b",
+      "access": "政府宪报档案目录：1922年童工法例与1923年女役立法。"
+    },
+    {
+      "id": "E20-T017-SRC-MUI",
+      "publisher": "UK Parliament",
+      "title": "Colonial Office, 11 May 1931",
+      "label": "UK Parliament｜Colonial Office, 11 May 1931",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1931/may/11/colonial-office",
+      "access": "英国议会回顾1923年条例及1929年延迟实施的注册、检查和发薪安排。"
+    },
+    {
+      "id": "E20-T017-SRC-TK",
+      "publisher": "大馆",
+      "title": "Gender & Space: Domestic Service",
+      "label": "大馆｜Gender & Space: Domestic Service",
+      "url": "https://www.taikwun.hk/gender-and-space/3-7-domestic-service/",
+      "access": "香港机构展览：妹仔生活和雇佣历史、改革背景。"
+    },
+    {
+      "id": "E20-T017-SRC-R46",
+      "publisher": "香港殖民政府",
+      "title": "Annual Report for 1946, Legislation",
+      "label": "香港殖民政府｜Annual Report for 1946, Legislation",
+      "url": "https://www.histsyn.com/2023/01/EYB1946.html",
+      "access": "年报转录：1946年废除山顶及长洲居住条例。"
+    },
+    {
+      "id": "E20-T017-SRC-UNION",
+      "publisher": "香港大学历史法律馆藏",
+      "title": "Trade Unions and Trade Disputes Ordinance",
+      "label": "香港大学历史法律馆藏｜Trade Unions and Trade Disputes Ordinance",
+      "url": "https://oelawhk.lib.hku.hk/items/show/1756",
+      "access": "法例汇编标1948年4月1日，阅读登记和劳资争议条文须辨修订。"
+    },
+    {
+      "id": "E20-T017-SRC-LAB",
+      "publisher": "香港劳工处",
+      "title": "Employment Ordinance, Chapter 57",
+      "label": "香港劳工处｜Employment Ordinance, Chapter 57",
+      "url": "https://www.labour.gov.hk/eng/legislat/content2.htm",
+      "access": "官方确认1968年制定；网页所列现行权益不能用于重写原版。"
+    },
+    {
+      "id": "E20-T017-SRC-RES",
+      "publisher": "香港房屋委员会",
+      "title": "Public Housing Development",
+      "label": "香港房屋委员会｜Public Housing Development",
+      "url": "https://housingauthority.gov.hk/en/about-us/public-housing-heritage/public-housing-development/index.html",
+      "access": "1954年石硖尾首批徙置楼落成及后续发展。"
+    },
+    {
+      "id": "E20-T017-SRC-RENT",
+      "publisher": "UK Parliament",
+      "title": "Hong Kong (Conditions), 8 November 1956",
+      "label": "UK Parliament｜Hong Kong (Conditions), 8 November 1956",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1956/nov/08/hong-kong-conditions",
+      "access": "英国议会关于住房条件、徙置租金和李郑屋的讨论。"
+    },
+    {
+      "id": "E20-T017-SRC-REG",
+      "publisher": "香港土地注册处",
+      "title": "Land Registration in the New Territories",
+      "label": "香港土地注册处｜Land Registration in the New Territories",
+      "url": "https://www.landreg.gov.hk/en/about/nt.htm",
+      "access": "城市与新界原来分属不同机关，1982年起转接登记。"
+    },
+    {
+      "id": "E20-T017-SRC-JD",
+      "publisher": "香港政制及内地事务局",
+      "title": "中英联合声明附件三：土地契约",
+      "label": "香港政制及内地事务局｜中英联合声明附件三：土地契约",
+      "url": "https://www.cmab.gov.hk/sc/issues/jd5.htm",
+      "access": "官方载文，说明生效后至1997年交接前的契约和权利承接。"
+    }
+  ],
+  "events": [
+    {
+      "id": "E20-T017-NT00",
+      "year": 1900,
+      "start_year": 1900,
+      "end_year": 1900,
+      "visible_from": 1900,
+      "date_label": "1900年",
+      "name": "殖民政府设新界土地法庭制度",
+      "description": "法庭和后续丈量服务于殖民政府确认地权，集体批约不自动取消所有习惯安排。",
+      "short_description": "法庭和后续丈量服务于殖民政府确认地权，集体批约不自动取消所有习惯安排。",
+      "category": "law",
+      "icon_code": "LAW",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T017-SRC-NT",
+        "E20-T017-SRC-LAND"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "香港殖民时期的地权、居住限制与劳动法"
+      }
+    },
+    {
+      "id": "E20-T017-PEAK04",
+      "year": 1904,
+      "start_year": 1904,
+      "end_year": 1904,
+      "visible_from": 1904,
+      "date_label": "1904年",
+      "name": "山顶居住实行种族限制",
+      "description": "山顶历史条例把华人居住与许可、职业等例外分开规定；仅标地名不划边界。",
+      "short_description": "山顶历史条例把华人居住与许可、职业等例外分开规定；仅标地名不划边界。",
+      "category": "law",
+      "icon_code": "LAW",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T017-SRC-PEAK"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "香港殖民时期的地权、居住限制与劳动法"
+      }
+    },
+    {
+      "id": "E20-T017-R18",
+      "year": 1918,
+      "start_year": 1918,
+      "end_year": 1918,
+      "visible_from": 1918,
+      "date_label": "1918年",
+      "name": "殖民政府改订山顶居住条例",
+      "description": "后续汇编载1918年条例，区分居住许可与若干豁免。",
+      "short_description": "后续汇编载1918年条例，区分居住许可与若干豁免。",
+      "category": "law",
+      "icon_code": "LAW",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T017-SRC-R18",
+        "E20-T017-SRC-PEAK"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "香港殖民时期的地权、居住限制与劳动法"
+      }
+    },
+    {
+      "id": "E20-T017-CH22",
+      "year": 1922,
+      "start_year": 1922,
+      "end_year": 1922,
+      "visible_from": 1922,
+      "date_label": "1922年",
+      "name": "工业雇童条例制定",
+      "description": "香港记忆和宪报分别载殖民地第一项工业童工规例及编号，非一般家庭雇佣。",
+      "short_description": "香港记忆和宪报分别载殖民地第一项工业童工规例及编号，非一般家庭雇佣。",
+      "category": "law",
+      "icon_code": "LAW",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T017-SRC-IND",
+        "E20-T017-SRC-GZ"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "香港殖民时期的地权、居住限制与劳动法"
+      }
+    },
+    {
+      "id": "E20-T017-MUI23",
+      "year": 1923,
+      "start_year": 1923,
+      "end_year": 1923,
+      "visible_from": 1923,
+      "date_label": "1923年",
+      "name": "殖民政府制定女役条例",
+      "description": "条例限制新增妹仔及部分低龄女童雇用；注册和检查相关的规定未立即实施。",
+      "short_description": "条例限制新增妹仔及部分低龄女童雇用；注册和检查相关的规定未立即实施。",
+      "category": "law",
+      "icon_code": "LAW",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T017-SRC-GZ",
+        "E20-T017-SRC-MUI",
+        "E20-T017-SRC-TK"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "香港殖民时期的地权、居住限制与劳动法"
+      }
+    },
+    {
+      "id": "E20-T017-MUI29",
+      "year": 1929,
+      "start_year": 1929,
+      "end_year": 1929,
+      "visible_from": 1929,
+      "date_label": "1929年",
+      "name": "妹仔相关注册和监督规定实施",
+      "description": "英国议会回顾迟至1929年才启用第三部分，另有修订安排。",
+      "short_description": "英国议会回顾迟至1929年才启用第三部分，另有修订安排。",
+      "category": "law",
+      "icon_code": "LAW",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T017-SRC-MUI",
+        "E20-T017-SRC-TK"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "香港殖民时期的地权、居住限制与劳动法"
+      }
+    },
+    {
+      "id": "E20-T017-FACT32",
+      "year": 1932,
+      "start_year": 1932,
+      "end_year": 1932,
+      "visible_from": 1932,
+      "date_label": "1932年",
+      "name": "殖民工场法规合并",
+      "description": "工厂及工场条例合并此前部分工业保护规定。",
+      "short_description": "工厂及工场条例合并此前部分工业保护规定。",
+      "category": "law",
+      "icon_code": "LAW",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T017-SRC-IND"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "香港殖民时期的地权、居住限制与劳动法"
+      }
+    },
+    {
+      "id": "E20-T017-END46",
+      "year": 1946,
+      "start_year": 1946,
+      "end_year": 1946,
+      "visible_from": 1946,
+      "date_label": "1946年",
+      "name": "香港政府废除山顶、长洲居住条例",
+      "description": "殖民政府年报确认两项条例在1946年废除；具体日期区别于废除法案讨论。",
+      "short_description": "殖民政府年报确认两项条例在1946年废除；具体日期区别于废除法案讨论。",
+      "category": "law",
+      "icon_code": "LAW",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T017-SRC-R46",
+        "E20-T017-SRC-BILL"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "香港殖民时期的地权、居住限制与劳动法"
+      }
+    },
+    {
+      "id": "E20-T017-UN48",
+      "year": 1948,
+      "start_year": 1948,
+      "end_year": 1948,
+      "visible_from": 1948,
+      "date_label": "1948年",
+      "name": "香港制定工会与劳资纠纷条例",
+      "description": "法例汇编记载工会及劳资纠纷的法定框架，不等于全体雇员获得同等谈判权。",
+      "short_description": "法例汇编记载工会及劳资纠纷的法定框架，不等于全体雇员获得同等谈判权。",
+      "category": "law",
+      "icon_code": "LAW",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T017-SRC-UNION"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "香港殖民时期的地权、居住限制与劳动法"
+      }
+    },
+    {
+      "id": "E20-T017-RES54",
+      "year": 1954,
+      "start_year": 1954,
+      "end_year": 1954,
+      "visible_from": 1954,
+      "date_label": "1954年",
+      "name": "石硖尾首批徙置楼落成",
+      "description": "香港房屋机构记述首批徙置屋邨；战后住房政策及后续租金争论须分别阅读。",
+      "short_description": "香港房屋机构记述首批徙置屋邨；战后住房政策及后续租金争论须分别阅读。",
+      "category": "political",
+      "icon_code": "POL",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T017-SRC-RES",
+        "E20-T017-SRC-RENT"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "香港殖民时期的地权、居住限制与劳动法"
+      }
+    },
+    {
+      "id": "E20-T017-LAB68",
+      "year": 1968,
+      "start_year": 1968,
+      "end_year": 1968,
+      "visible_from": 1968,
+      "date_label": "1968年",
+      "name": "香港制定《雇佣条例》",
+      "description": "劳工处确认立法年份；此处不倒推后来新增雇员保障。",
+      "short_description": "劳工处确认立法年份；此处不倒推后来新增雇员保障。",
+      "category": "law",
+      "icon_code": "LAW",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T017-SRC-LAB"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "香港殖民时期的地权、居住限制与劳动法"
+      }
+    },
+    {
+      "id": "E20-T017-REG82",
+      "year": 1982,
+      "start_year": 1982,
+      "end_year": 1982,
+      "visible_from": 1982,
+      "date_label": "1982年",
+      "name": "新界各区土地登记开始分阶段转接",
+      "description": "注册总署开始接管新界各区登记职责，不代表每块土地改变权属。",
+      "short_description": "注册总署开始接管新界各区登记职责，不代表每块土地改变权属。",
+      "category": "political",
+      "icon_code": "POL",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T017-SRC-REG",
+        "E20-T017-SRC-NT"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "香港殖民时期的地权、居住限制与劳动法"
+      }
+    },
+    {
+      "id": "E20-T017-JD85",
+      "year": 1985,
+      "start_year": 1985,
+      "end_year": 1985,
+      "visible_from": 1985,
+      "date_label": "1985年",
+      "name": "联合声明附件三开始规范过渡期批租",
+      "description": "中英联合声明生效后，符合附件三安排的有关权利可延续到1997年后。",
+      "short_description": "中英联合声明生效后，符合附件三安排的有关权利可延续到1997年后。",
+      "category": "law",
+      "icon_code": "LAW",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T017-SRC-JD",
+        "E20-T017-SRC-LAND"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "香港殖民时期的地权、居住限制与劳动法"
+      }
+    }
+  ],
+  "chapter_support": [
+    {
+      "section_id": "e20-t017-1",
+      "claim": "新界丈量与集体批契",
+      "source_keys": [
+        "E20-T017-SRC-NT",
+        "E20-T017-SRC-LAND"
+      ],
+      "verification_depth": "出处和核读深度见各资料的说明。"
+    },
+    {
+      "section_id": "e20-t017-2",
+      "claim": "山顶的种族居住限制",
+      "source_keys": [
+        "E20-T017-SRC-PEAK",
+        "E20-T017-SRC-GEO"
+      ],
+      "verification_depth": "出处和核读深度见各资料的说明。"
+    },
+    {
+      "section_id": "e20-t017-3",
+      "claim": "后续修订仍应逐版阅读",
+      "source_keys": [
+        "E20-T017-SRC-R18",
+        "E20-T017-SRC-PEAK",
+        "E20-T017-SRC-BILL"
+      ],
+      "verification_depth": "出处和核读深度见各资料的说明。"
+    },
+    {
+      "section_id": "e20-t017-4",
+      "claim": "工业童工保护的起点及范围",
+      "source_keys": [
+        "E20-T017-SRC-IND",
+        "E20-T017-SRC-GZ"
+      ],
+      "verification_depth": "出处和核读深度见各资料的说明。"
+    },
+    {
+      "section_id": "e20-t017-5",
+      "claim": "1923年女役法：通过与执行分开",
+      "source_keys": [
+        "E20-T017-SRC-MUI",
+        "E20-T017-SRC-TK",
+        "E20-T017-SRC-GZ"
+      ],
+      "verification_depth": "出处和核读深度见各资料的说明。"
+    },
+    {
+      "section_id": "e20-t017-6",
+      "claim": "1929年的登记与工资监督",
+      "source_keys": [
+        "E20-T017-SRC-MUI",
+        "E20-T017-SRC-TK"
+      ],
+      "verification_depth": "出处和核读深度见各资料的说明。"
+    },
+    {
+      "section_id": "e20-t017-7",
+      "claim": "工场条例整合了哪些保护",
+      "source_keys": [
+        "E20-T017-SRC-IND",
+        "E20-T017-SRC-GZ"
+      ],
+      "verification_depth": "出处和核读深度见各资料的说明。"
+    },
+    {
+      "section_id": "e20-t017-8",
+      "claim": "1946年废除居住条例",
+      "source_keys": [
+        "E20-T017-SRC-R46",
+        "E20-T017-SRC-BILL"
+      ],
+      "verification_depth": "出处和核读深度见各资料的说明。"
+    },
+    {
+      "section_id": "e20-t017-9",
+      "claim": "工会法规与雇佣保障不同途",
+      "source_keys": [
+        "E20-T017-SRC-UNION",
+        "E20-T017-SRC-LAB"
+      ],
+      "verification_depth": "出处和核读深度见各资料的说明。"
+    },
+    {
+      "section_id": "e20-t017-10",
+      "claim": "战后住房：徙置与可负担性的争议",
+      "source_keys": [
+        "E20-T017-SRC-RES",
+        "E20-T017-SRC-RENT"
+      ],
+      "verification_depth": "出处和核读深度见各资料的说明。"
+    },
+    {
+      "section_id": "e20-t017-11",
+      "claim": "城市与新界登记逐步由同一部门管理",
+      "source_keys": [
+        "E20-T017-SRC-REG",
+        "E20-T017-SRC-NT",
+        "E20-T017-SRC-LAND"
+      ],
+      "verification_depth": "出处和核读深度见各资料的说明。"
+    },
+    {
+      "section_id": "e20-t017-12",
+      "claim": "土地契约怎样跨越1997年",
+      "source_keys": [
+        "E20-T017-SRC-JD",
+        "E20-T017-SRC-LAND"
+      ],
+      "verification_depth": "出处和核读深度见各资料的说明。"
+    }
+  ]
+}

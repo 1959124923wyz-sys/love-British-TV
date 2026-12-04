@@ -587,6 +587,90 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t092-bs72-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t079-bast77-headland-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.824,
+          -36.8455
+        ]
+      },
+      "properties": {
+        "name": "塔卡帕劳法／Bastion Point",
+        "start_year": 1977,
+        "end_year": 1977,
+        "display_kind": "resistance",
+        "summary_zh": "Ōrākei 毛利行动委员会及支持者反对新西兰政府开发塔卡帕劳法一带剩余土地，发起持续占据。",
+        "source_ids": [
+          "E20-T079-SRC-ORA",
+          "E20-T079-SRC-BAST",
+          "E20-T079-SRC-IWIMEM",
+          "E20-T079-SRC-CAPEGEO"
+        ],
+        "source_urls": [
+          "https://www.waitangitribunal.govt.nz/en/publications/education/orakei/new-section-page-4",
+          "https://nzhistory.govt.nz/occupation-bastion-point-begins",
+          "https://ngatiwhatuaorakei.com/media/zaall3nw/te-pou-o-ka-hu-po-kere-the-iwi-management-plan-for-nga-ti-wha-tua-o-rakei-2018.pdf#page=8",
+          "https://legislation.govt.nz/secondary-legislation/pco-drafted/1986/216/en/2013-07-01.pdf#page=40"
+        ],
+        "named_anchors": [
+          "塔卡帕劳法／Bastion Point"
+        ],
+        "mapping_method": "新西兰渔业规例所载海岬位置，用作具名地区参照，不表示占据或旧村地块边界。",
+        "related_event_ids": [
+          "E20-T079-BAST77"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t079-bast77-headland-reference"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t082-suva70-parliament-city",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          178.42531,
+          -18.13683
+        ]
+      },
+      "properties": {
+        "name": "苏瓦 · 独立后的首届斐济议会",
+        "start_year": 1970,
+        "end_year": 1970,
+        "display_kind": "political",
+        "summary_zh": "斐济议会记录其首届独立后议会在苏瓦政府建筑开会；仅标城市参照。",
+        "source_ids": [
+          "E20-T082-SRC-PARL",
+          "E20-T082-SRC-SUVA",
+          "E20-T082-SRC-IND"
+        ],
+        "source_urls": [
+          "https://www.parliament.gov.fj/our-story/",
+          "https://www.geonames.org/search.html?country=FJ&q=Suva",
+          "https://www.legislation.gov.uk/ukpga/1970/50/enacted/data.xht?view=snippet&wrap=true"
+        ],
+        "named_anchors": [
+          "苏瓦"
+        ],
+        "mapping_method": "现代城市地名参照，非建筑坐标或历史土地边界。",
+        "related_event_ids": [
+          "E20-EXIT-FIJI"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t082-suva70-parliament-city"
+      }
     }
   ]
 }
