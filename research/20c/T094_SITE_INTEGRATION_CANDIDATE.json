@@ -1,0 +1,1038 @@
+{
+  "schema": "atlas-20c-candidate-integration-v1",
+  "topic": "E20-T094",
+  "status": "not_applied_to_main",
+  "registry": {
+    "file": "data/stories/serial/index.json",
+    "append_topic": {
+      "id": "E20-T094-EMPIRE-OPIUM-MONOPOLIES-PUBLIC-REVENUE-1900-1947",
+      "title": "英国帝国的鸦片收入与殖民地专卖",
+      "origin_year": 1900,
+      "historical_end_year": 1947,
+      "period": "1900—1947年",
+      "region": "英属印度、中国、香港与海峡殖民地",
+      "research_window": {
+        "start_year": 1900,
+        "end_year": 1947
+      },
+      "status": "editorial_review",
+      "publication_review": "not_submitted",
+      "review_chapter_start": 1900,
+      "article_file": "data/stories/serial/e20-t094-empire-opium-monopolies-public-revenue-1900-1947.json",
+      "event_ids": [
+        "E20-T094-IND13",
+        "E20-T094-QING06",
+        "E20-T094-ACT06",
+        "E20-T094-RULE10",
+        "E20-T094-PACT11",
+        "E20-T094-HALT13",
+        "E20-T094-FUND25",
+        "E20-T094-STRAIT26",
+        "E20-T094-HK26",
+        "E20-T094-END45",
+        "E20-T094-BAN46",
+        "E20-T094-ASK46",
+        "E20-T094-EST47"
+      ],
+      "segments": [],
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "source_register_path": "research/20c/T094_EVIDENCE_REGISTER.json",
+      "source_register_state": "candidate_production_pending_independent_review",
+      "review_entry_required": true,
+      "review_event_ids": [
+        "E20-T094-IND13",
+        "E20-T094-QING06",
+        "E20-T094-ACT06",
+        "E20-T094-RULE10",
+        "E20-T094-PACT11",
+        "E20-T094-HALT13",
+        "E20-T094-FUND25",
+        "E20-T094-STRAIT26",
+        "E20-T094-HK26",
+        "E20-T094-END45",
+        "E20-T094-BAN46",
+        "E20-T094-ASK46",
+        "E20-T094-EST47"
+      ],
+      "review_feature_ids": [
+        "e20-t094-singapore-fund-reference"
+      ],
+      "review_route_ids": []
+    }
+  },
+  "article": {
+    "file": "data/stories/serial/e20-t094-empire-opium-monopolies-public-revenue-1900-1947.json",
+    "contents": {
+      "schema": "atlas-major-story-v1",
+      "id": "E20-T094-EMPIRE-OPIUM-MONOPOLIES-PUBLIC-REVENUE-1900-1947",
+      "title": "英国帝国的鸦片收入与殖民地专卖",
+      "subtitle": "英属印度、海峡殖民地与香港的财政账本及当地反对",
+      "region": "英属印度、中国、香港与海峡殖民地",
+      "start_year": 1900,
+      "end_year": 1947,
+      "period": "1900—1947年",
+      "lead": "进入二十世纪后，英国帝国仍通过鸦片贸易和政府专卖获得收入，但钱不总是进同一个账。英属印度政府统计的是净收入和估算的对华份额，香港和海峡殖民地另有自己的专卖账，后来还有管理长期资产的储备基金。把各地的账、政府交涉与当地禁烟倡议分别展出，才能看清英国殖民财政怎样受益，以及改变制度时谁有机会决定剩余的钱用在哪里。",
+      "sections": [
+        {
+          "id": "e20-t094-1",
+          "heading": "政府收了什么钱",
+          "period_start_year": 1900,
+          "period_end_year": 1913,
+          "source_keys": [
+            "E20-T094-SRC-IND"
+          ],
+          "paragraphs": [
+            "[[E20-T094-IND13|英属印度的净收入后来由英国政府在议会公布]]。答复给出的1900至1906年七年总额为2,433又三分之一万英镑，1907至1912年六年总额为2,866又三分之二万英镑。这里记录的是英属印度政府的原币名义净收入，不是中国购买者支付的全部金额。",
+            "英国政府分别估计两期对华贸易所贡献的收入约为1,850万和1,650万英镑，并说明不能精确拆分。两个统计期长度不同，也不是对华贸易收入增长或下降的逐年序列。除非查到同口径年表，不能根据这四个数判断某一个财政年度的情况。",
+            "议会答复之所以重要，是因为它保留了估算与记账结果的差别。若把两个对华估算精确到个位，或把净收入当成殖民地全部税收，读者看到的虽仍是原始数字，意义却已被改变。"
+          ]
+        },
+        {
+          "id": "e20-t094-2",
+          "heading": "中国禁烟政策先于新的双边协定",
+          "period_start_year": 1906,
+          "period_end_year": 1906,
+          "source_keys": [
+            "E20-T094-SRC-QING",
+            "E20-T094-SRC-QING2"
+          ],
+          "paragraphs": [
+            "[[E20-T094-QING06|清政府公布逐步禁烟计划]]。同期档案存有美国使节转呈的诏令英文译件，其中记录清廷为政策设定期限并要求拟定办法。中国外务部后来解释，外国鸦片来自境外，需要与相关外国政府进行交涉。",
+            "这两件材料分别呈现国内施政与外交权限制约。只看英国在议会后来如何解释禁烟，会把中国写成被动接受决定的一方。这里明确标示是清政府文书译件；没有核过中文原卷，不用英文译本反造一句看似正式的中文诏令。"
+          ]
+        },
+        {
+          "id": "e20-t094-3",
+          "heading": "新加坡、槟城、吉打的当地反对",
+          "period_start_year": 1906,
+          "period_end_year": 1908,
+          "source_keys": [
+            "E20-T094-SRC-NLB",
+            "E20-T094-SRC-LIM"
+          ],
+          "paragraphs": [
+            "[[E20-T094-ACT06|海峡地区华人社会提出禁烟诉求]]。利用殖民委员会记录的历史研究指出，新加坡、槟城和吉打可见反对声音，但官员质疑这些意见是否由当地社会独立产生。这个怀疑是殖民官员的说法，不能写成华人群体实际上没有反对。",
+            "以当地居民谋生为背景的研究还说明，消费和财政收益不属于完全同一群体。部分商人可从承包制度获利，也有医师与社团指出对社区的损害。保留这种差别，比把整个群体描绘成同质受害者或获利者更接近现存记录。",
+            "林文庆和宋旺相公开反对鸦片给社区带来的伤害，伍连德还于1907年在伦敦禁烟会议提出这个问题。新加坡国家图书馆刊载的研究能够指名这些倡议者；与此相对，殖民委员会中官员的概括把本地反对归因于少数精英或传教士，未能解释这些人实际提出的政策要求。"
+          ]
+        },
+        {
+          "id": "e20-t094-4",
+          "heading": "公营替代承包，政府财政仍依赖收入",
+          "period_start_year": 1910,
+          "period_end_year": 1910,
+          "source_keys": [
+            "E20-T094-SRC-NLB",
+            "E20-T094-SRC-SG",
+            "E20-T094-SRC-UN"
+          ],
+          "paragraphs": [
+            "[[E20-T094-RULE10|海峡殖民地改行政府专卖]]。在旧制度下，承包方以获得某种排他权为条件向殖民当局缴费；在新制度下，政府以经营主体身份列入专卖收入。两种方式都使殖民财政获益，但前者的承包收入与后者的专卖净收入不能直接连成一张同口径表。",
+            "英方讨论的难题是若大项收入减弱，靠什么维持开支。新加坡国家图书馆刊载的研究显示，殖民官员评估过多种税种和替代制度。本展记录财政依赖这一制度事实，不把官方声称预算离不开这项收入视为继续政策的正当理由。",
+            "国际调查文件为1910年的专卖制度提供了核对，而1926年英国议会答复记录该制度下的收入。两种材料分属制度和财政结果，时间也相距多年；不宜把前者当成后者整条趋势的证明，或按一纸条例估算所有承包商后续收入。"
+          ]
+        },
+        {
+          "id": "e20-t094-5",
+          "heading": "中英协定把义务分别写给两国",
+          "period_start_year": 1907,
+          "period_end_year": 1911,
+          "source_keys": [
+            "E20-T094-SRC-QING2",
+            "E20-T094-SRC-TREATY"
+          ],
+          "paragraphs": [
+            "[[E20-T094-PACT11|1911年中英就鸦片问题签订后续协定]]。文件回溯此前从1908年开始的安排，将中国国内政策与英属印度出口减限分别列为义务。这个二十世纪外交节点与十九世纪战争、条约口岸形成的历史有联系，但不是对那些旧事件的重复记录。",
+            "协定所定时间表不是地方已经执行的证明。核实政策效果应查两地记录是否就执行达成一致，官员说法是否和通关统计相符。中国外务部较早函件说明为什么要与外国谈判，1911年正式文本则说明后来哪些义务进入了双边文书。"
+          ]
+        },
+        {
+          "id": "e20-t094-6",
+          "heading": "宣布停止新销售之后，还有旧账",
+          "period_start_year": 1913,
+          "period_end_year": 1913,
+          "source_keys": [
+            "E20-T094-SRC-STOP",
+            "E20-T094-SRC-IND"
+          ],
+          "paragraphs": [
+            "[[E20-T094-HALT13|英国政府在议会宣布当年停止对华新销售]]。辩论也讨论此前存货以及中国能否禁止其入境。停止政府新销售、消化既有存货和国内法规实施属于不同问题，不能以一项政策宣布让所有其他环节在年表上同时结束。",
+            "同一议会记录里，提出动议的议员批评对华贸易，也有政府答复解释此前协议和停售条件。把说话者身份标出，可以看到这并非同一口径的政府总结。另一本关于收入的议会问答不能作为证明某港口库存清零的依据。"
+          ]
+        },
+        {
+          "id": "e20-t094-7",
+          "heading": "1925年：设立替代财政收入的基金",
+          "period_start_year": 1925,
+          "period_end_year": 1925,
+          "source_keys": [
+            "E20-T094-SRC-NLB",
+            "E20-T094-SRC-GEO"
+          ],
+          "paragraphs": [
+            "[[E20-T094-FUND25|海峡殖民机关设立替代鸦片收入的储备基金]]。新加坡国家图书馆所载研究援引地方议会记录，讨论用货币盈余和投资收益替代日后专卖收入的构想。与当年财政收入不同，基金资产可以在多年里累积、持有或者改换用途。",
+            "地方商界对搁置当代公共支出提出批评；研究也指出伦敦殖民部对基金规模和控制方式有所疑虑。出资背景、负责投资的机构、最终受益者与税收的发生地彼此不必一致。地图在这里仅提供新加坡的财政治理节点，不把资金去向画成殖民控制区。",
+            "有些款项由伦敦的皇家代理人经管，研究将投资和地区项目分别辨认。由伦敦经管并不自动等于同额上缴英国中央财政，要把基金的保管、证券投资和成为政府可支配收入区分开。",
+            "财政顾问在议会提出拟从货币盈余中拨出3,000万当地元作为安排起点。这个数首先是议案所指的金额，不能改称同一年用专卖赢利筹集的现款。研究还追踪了基金后续投资，说明原来的财政目标怎样在机构与年度之间被改变。"
+          ]
+        },
+        {
+          "id": "e20-t094-8",
+          "heading": "海峡殖民地账：连续三年的净收入",
+          "period_start_year": 1922,
+          "period_end_year": 1926,
+          "source_keys": [
+            "E20-T094-SRC-ACCT",
+            "E20-T094-SRC-NLB"
+          ],
+          "paragraphs": [
+            "[[E20-T094-STRAIT26|英国政府向议会公布海峡殖民地专卖账]]。1922、1923、1924年净收入依次为当地账面元14,730,724、15,047,419和11,564,457。部长当时尚未收到1925年报告。表上缺一项不能补零，也不能把下降直接解释成吸食人数下降。",
+            "海峡殖民地不是马来半岛所有英属行政单位的总称。问答只给全殖民地数，不能按新加坡一个城市的贸易体量分摊给槟城等地，也不能把这一组数据直接当作伦敦收款记录。要计算预算依赖程度，需要另找同年度财政总额作为分母。"
+          ]
+        },
+        {
+          "id": "e20-t094-9",
+          "heading": "香港同期账与海峡账分开展示",
+          "period_start_year": 1923,
+          "period_end_year": 1926,
+          "source_keys": [
+            "E20-T094-SRC-ACCT",
+            "E20-T094-SRC-HK"
+          ],
+          "paragraphs": [
+            "[[E20-T094-HK26|英国同日在议会提供香港政府专卖净收入]]。香港1923、1924、1925年的账面元依次为4,946,150、4,459,756、2,567,670。两组表都用了美元符号，但这不足以认定是同一历史币种或同一货币价值。",
+            "横向比较应分别注明年度、币种、记账机构和可否折算。原文给的是两地各自的净收入，不能将两个数直接相加成英国帝国总收益，也不能凭香港三年下降判断其他地方变化。香港海关史有助于校验本地制度节点，但也不提供与所有殖民地相同的货币分母。",
+            "栏目的地名也有助于识别英国责任。殖民大臣在伦敦提供了同一套问答，但明确把入账机关写成海峡殖民地政府及香港政府。一个公布地点不等于一个收款机构，因此只把伦敦列作材料产生和阅读地点，不拿它直接作为财政归属。"
+          ]
+        },
+        {
+          "id": "e20-t094-10",
+          "heading": "香港和新加坡先后改变法律",
+          "period_start_year": 1945,
+          "period_end_year": 1946,
+          "source_keys": [
+            "E20-T094-SRC-HK",
+            "E20-T094-SRC-SG"
+          ],
+          "paragraphs": [
+            "[[E20-T094-END45|香港在1945年废除政府鸦片专卖]]，见香港海关的机构史。[[E20-T094-BAN46|新加坡在英国复治后实施禁令]]，新加坡国家图书馆资料列在1946年。这两地分别处理公共卫生与殖民财政的旧制度，不宜记作同一份适用于全帝国的法令。",
+            "专卖收入停止与存续的储备资产是两条不同时间线。当地政府不再用旧制度获取日常收入，不意味着旧基金在同一时点已经清算。同样，颁布禁令不是当地已经没有依赖问题的证明，后者需要单独的公共卫生记录。"
+          ]
+        },
+        {
+          "id": "e20-t094-11",
+          "heading": "新加坡居民要求说明钱在哪里",
+          "period_start_year": 1946,
+          "period_end_year": 1947,
+          "source_keys": [
+            "E20-T094-SRC-NLB"
+          ],
+          "paragraphs": [
+            "[[E20-T094-ASK46|新加坡律师罗兰·布拉德尔提出储备基金账目问题]]。研究引述他在1946年的质询，认为积累的资金属于公众，外界却不了解准确余额。这个地方声音将讨论从税收政策转向资金的知情与决定权。",
+            "[[E20-T094-EST47|新加坡协会委员会随后估计约有900万当地元的缺口]]。该说法是协会估计，并不是已经用完整账册确认的短缺，也没有凭此认定某账户的拨款违法。若找到历年审计记录，要将可证的资金流和公共争论所提出的金额分开对待。"
+          ]
+        },
+        {
+          "id": "e20-t094-12",
+          "heading": "怎样读这份跨殖民地的账",
+          "period_start_year": 1900,
+          "period_end_year": 1947,
+          "source_keys": [
+            "E20-T094-SRC-IND",
+            "E20-T094-SRC-ACCT",
+            "E20-T094-SRC-NLB",
+            "E20-T094-SRC-QING"
+          ],
+          "paragraphs": [
+            "英属印度议会答复的两期汇总、海峡殖民地和香港不同币种的收入、新加坡储备基金某一天的资产，回答的不是同一问题。前两类主要是一个期间的收入，最后一类是持有的资产。把它们合成一个通俗的大数字会丢掉出处特意保留的区分。",
+            "殖民财政受益可以从账中检验，健康伤害和家庭损失却不能用同一列财政数字代替。已有中国禁烟文件和当地社团反对意见可以交代社会诉求；至于各地执行、资金的最终受益人以及家庭负担，仍需对当地原账和记录做进一步查证。",
+            "未核到的逐笔基金原账在展览中留白。英国政府的税收机关、各殖民地预算及代表当地居民的委员会，各留下了部分记录。保留相互制约的说法，读者才可以把已经证实的财政收入和仍应追查的资产用途分别检索。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "E20-T094-SRC-IND",
+          "publisher": "UK Parliament",
+          "title": "Opium (Receipts in India), 30 April 1913",
+          "label": "UK Parliament｜Opium (Receipts in India), 30 April 1913",
+          "url": "https://hansard.parliament.uk/Commons/1913-04-30/debates/90c08cf4-87ff-4fb1-8530-b3c4e990e6f8/Opium%28ReceiptsInIndia%29",
+          "access": "议会问答36：两期净收入及对华贸易估算，不能精确拆分。"
+        },
+        {
+          "id": "E20-T094-SRC-STOP",
+          "publisher": "UK Parliament",
+          "title": "Opium Traffic, 7 May 1913",
+          "label": "UK Parliament｜Opium Traffic, 7 May 1913",
+          "url": "https://hansard.parliament.uk/commons/1913-05-07/debates/54e1dc7f-7ff2-4fe7-9631-e60d2d8a79dc/OpiumTraffic",
+          "access": "下议院辩论、英印销售承诺及既有库存争论；政府与动议方主张分别标记。"
+        },
+        {
+          "id": "E20-T094-SRC-QING",
+          "publisher": "Qing Government / FRUS",
+          "title": "Imperial edict enclosed in dispatch 401, September 1906",
+          "label": "Qing Government / FRUS｜Imperial edict enclosed in dispatch 401, September 1906",
+          "url": "https://history.state.gov/historicaldocuments/frus1906p1/d335",
+          "access": "清朝禁烟诏令的同期外交英文译件，非中文原档。"
+        },
+        {
+          "id": "E20-T094-SRC-QING2",
+          "publisher": "Chinese Foreign Office / FRUS",
+          "title": "Chinese Foreign Office communication on opium regulations",
+          "label": "Chinese Foreign Office / FRUS｜Chinese Foreign Office communication on opium regulations",
+          "url": "https://history.state.gov/historicaldocuments/frus1907p1/d116",
+          "access": "外务部函件的同期译件，说明外来鸦片属对外交涉事项。"
+        },
+        {
+          "id": "E20-T094-SRC-TREATY",
+          "publisher": "UK Foreign Office",
+          "title": "Agreement between the United Kingdom and China relating to opium, Treaty Series 1911 No. 13",
+          "label": "UK Foreign Office｜Agreement between the United Kingdom and China relating to opium, Treaty Series 1911 No. 13",
+          "url": "https://treaties.fcdo.gov.uk/data/Library2/pdf/1911-TS0013.pdf",
+          "access": "协定扫描件，区分1908起的安排及1911年后续协议。"
+        },
+        {
+          "id": "E20-T094-SRC-NLB",
+          "publisher": "Diana S. Kim / National Library Board Singapore",
+          "title": "The Sticky Problem of Opium Revenue",
+          "label": "Diana S. Kim / National Library Board Singapore｜The Sticky Problem of Opium Revenue",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-16-issue-3-oct-dec-2020-opium-revenue/",
+          "access": "已读正文和注释；当地反对、财政基金建立、伦敦管理及战后争议。"
+        },
+        {
+          "id": "E20-T094-SRC-ACCT",
+          "publisher": "UK Parliament",
+          "title": "Opium Revenue, 20 July 1926",
+          "label": "UK Parliament｜Opium Revenue, 20 July 1926",
+          "url": "https://hansard.parliament.uk/Commons/1926-07-20/debates/d1c5fb66-cf36-44c5-8cea-45d74233f107/OPIUMREVENUE",
+          "access": "原问答：海峡殖民地1922–24与香港1923–25，均为本地政府净收入。"
+        },
+        {
+          "id": "E20-T094-SRC-HK",
+          "publisher": "Hong Kong Customs and Excise Department",
+          "title": "Historical Highlights",
+          "label": "Hong Kong Customs and Excise Department｜Historical Highlights",
+          "url": "https://www.customs.gov.hk/en/about-us/historical-highlights/index.html",
+          "access": "香港海关官方回顾1945年废除政府专卖；不据此标具体实施日。"
+        },
+        {
+          "id": "E20-T094-SRC-SG",
+          "publisher": "Gracie Lee / National Library Board Singapore",
+          "title": "Chasing the Dragon: The Scourge of Opium",
+          "label": "Gracie Lee / National Library Board Singapore｜Chasing the Dragon: The Scourge of Opium",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-11-issue-3-oct-dec-2015-scourge-of-opium/#the-economic-importance-of-opium",
+          "access": "此处仅引殖民财政制度与1946年禁令背景。"
+        },
+        {
+          "id": "E20-T094-SRC-GEO",
+          "publisher": "GeoNames",
+          "title": "Singapore, 1880252",
+          "label": "GeoNames｜Singapore, 1880252",
+          "url": "https://www.geonames.org/1880252/singapore.html",
+          "access": "城市参考点，非财库或议事厅的具体坐标。"
+        },
+        {
+          "id": "E20-T094-SRC-LIM",
+          "publisher": "Ian Tan / National Library Board Singapore",
+          "title": "All Smoke? Opium Propaganda in the Syonan Shimbun",
+          "label": "Ian Tan / National Library Board Singapore｜All Smoke? Opium Propaganda in the Syonan Shimbun",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-20-issue-4-jan-mar-2025-japanese-opium-propaganda-syonan-shimbun/",
+          "access": "背景段介绍林文庆、宋旺相及伍连德的禁烟活动；仅引当地反对及公开会议。"
+        },
+        {
+          "id": "E20-T094-SRC-UN",
+          "publisher": "League of Nations / United Nations Digital Library",
+          "title": "Commission of Enquiry into the Control of Opium Smoking in the Far East",
+          "label": "League of Nations / United Nations Digital Library｜Commission of Enquiry into the Control of Opium Smoking in the Far East",
+          "url": "https://digitallibrary.un.org/nanna/record/1297179/files/unodc0022e.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=43",
+          "access": "同期国际调查，核对海峡殖民地1910年政府专卖。"
+        }
+      ],
+      "topic_source_claims": [
+        {
+          "section_id": "e20-t094-1",
+          "claim": "政府收了什么钱",
+          "source_keys": [
+            "E20-T094-SRC-IND"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t094-2",
+          "claim": "中国禁烟政策先于新的双边协定",
+          "source_keys": [
+            "E20-T094-SRC-QING",
+            "E20-T094-SRC-QING2"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t094-3",
+          "claim": "新加坡、槟城、吉打的当地反对",
+          "source_keys": [
+            "E20-T094-SRC-NLB",
+            "E20-T094-SRC-LIM"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t094-4",
+          "claim": "公营替代承包，政府财政仍依赖收入",
+          "source_keys": [
+            "E20-T094-SRC-NLB",
+            "E20-T094-SRC-SG",
+            "E20-T094-SRC-UN"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t094-5",
+          "claim": "中英协定把义务分别写给两国",
+          "source_keys": [
+            "E20-T094-SRC-QING2",
+            "E20-T094-SRC-TREATY"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t094-6",
+          "claim": "宣布停止新销售之后，还有旧账",
+          "source_keys": [
+            "E20-T094-SRC-STOP",
+            "E20-T094-SRC-IND"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t094-7",
+          "claim": "1925年：设立替代财政收入的基金",
+          "source_keys": [
+            "E20-T094-SRC-NLB",
+            "E20-T094-SRC-GEO"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t094-8",
+          "claim": "海峡殖民地账：连续三年的净收入",
+          "source_keys": [
+            "E20-T094-SRC-ACCT",
+            "E20-T094-SRC-NLB"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t094-9",
+          "claim": "香港同期账与海峡账分开展示",
+          "source_keys": [
+            "E20-T094-SRC-ACCT",
+            "E20-T094-SRC-HK"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t094-10",
+          "claim": "香港和新加坡先后改变法律",
+          "source_keys": [
+            "E20-T094-SRC-HK",
+            "E20-T094-SRC-SG"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t094-11",
+          "claim": "新加坡居民要求说明钱在哪里",
+          "source_keys": [
+            "E20-T094-SRC-NLB"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t094-12",
+          "claim": "怎样读这份跨殖民地的账",
+          "source_keys": [
+            "E20-T094-SRC-IND",
+            "E20-T094-SRC-ACCT",
+            "E20-T094-SRC-NLB",
+            "E20-T094-SRC-QING"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        }
+      ],
+      "related_story_ids": []
+    }
+  },
+  "chronology": [
+    {
+      "file": "data/stories/serial/chronology-1900-1909.json",
+      "add_events": [
+        {
+          "id": "E20-T094-QING06",
+          "year": 1906,
+          "start_year": 1906,
+          "end_year": 1906,
+          "visible_from": 1906,
+          "date_label": "1906年",
+          "name": "清政府公布逐步禁烟计划",
+          "description": "清廷诏令要求在限定期限内消除鸦片造成的危害，外务部另就进口问题与外国展开交涉。",
+          "short_description": "清廷诏令要求在限定期限内消除鸦片造成的危害，外务部另就进口问题与外国展开交涉。",
+          "category": "law",
+          "icon_code": "LAW",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T094-SRC-QING",
+            "E20-T094-SRC-QING2"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "英国帝国的鸦片收入与殖民地专卖"
+          }
+        },
+        {
+          "id": "E20-T094-ACT06",
+          "year": 1906,
+          "start_year": 1906,
+          "end_year": 1906,
+          "visible_from": 1906,
+          "date_label": "1906年",
+          "name": "海峡地区华人社会提出禁烟诉求",
+          "description": "新加坡国家图书馆研究追述新加坡、槟城、吉打的反对活动和英方殖民官员的回应。",
+          "short_description": "新加坡国家图书馆研究追述新加坡、槟城、吉打的反对活动和英方殖民官员的回应。",
+          "category": "political",
+          "icon_code": "POL",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T094-SRC-NLB"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "英国帝国的鸦片收入与殖民地专卖"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "id": "E20-T094-SRC-QING",
+          "publisher": "Qing Government / FRUS",
+          "title": "Imperial edict enclosed in dispatch 401, September 1906",
+          "label": "Qing Government / FRUS｜Imperial edict enclosed in dispatch 401, September 1906",
+          "url": "https://history.state.gov/historicaldocuments/frus1906p1/d335",
+          "access": "清朝禁烟诏令的同期外交英文译件，非中文原档。"
+        },
+        {
+          "id": "E20-T094-SRC-QING2",
+          "publisher": "Chinese Foreign Office / FRUS",
+          "title": "Chinese Foreign Office communication on opium regulations",
+          "label": "Chinese Foreign Office / FRUS｜Chinese Foreign Office communication on opium regulations",
+          "url": "https://history.state.gov/historicaldocuments/frus1907p1/d116",
+          "access": "外务部函件的同期译件，说明外来鸦片属对外交涉事项。"
+        },
+        {
+          "id": "E20-T094-SRC-NLB",
+          "publisher": "Diana S. Kim / National Library Board Singapore",
+          "title": "The Sticky Problem of Opium Revenue",
+          "label": "Diana S. Kim / National Library Board Singapore｜The Sticky Problem of Opium Revenue",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-16-issue-3-oct-dec-2020-opium-revenue/",
+          "access": "已读正文和注释；当地反对、财政基金建立、伦敦管理及战后争议。"
+        }
+      ]
+    },
+    {
+      "file": "data/stories/serial/chronology-1910-1919.json",
+      "add_events": [
+        {
+          "id": "E20-T094-IND13",
+          "year": 1913,
+          "start_year": 1913,
+          "end_year": 1913,
+          "visible_from": 1913,
+          "date_label": "1913年",
+          "name": "英国公布英属印度的两期鸦片净收入",
+          "description": "议会回顾1900–1906、1907–1912的净收入，注明对华金额仅为估算。",
+          "short_description": "议会回顾1900–1906、1907–1912的净收入，注明对华金额仅为估算。",
+          "category": "economic",
+          "icon_code": "ECO",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T094-SRC-IND"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "英国帝国的鸦片收入与殖民地专卖"
+          }
+        },
+        {
+          "id": "E20-T094-RULE10",
+          "year": 1910,
+          "start_year": 1910,
+          "end_year": 1910,
+          "visible_from": 1910,
+          "date_label": "1910年",
+          "name": "海峡殖民政府调整鸦片经营制度",
+          "description": "海峡殖民地在20世纪初从私人承包转为由殖民政府专卖，收入仍进入殖民地财政。",
+          "short_description": "海峡殖民地在20世纪初从私人承包转为由殖民政府专卖，收入仍进入殖民地财政。",
+          "category": "economic",
+          "icon_code": "ECO",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T094-SRC-NLB",
+            "E20-T094-SRC-SG",
+            "E20-T094-SRC-UN"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "英国帝国的鸦片收入与殖民地专卖"
+          }
+        },
+        {
+          "id": "E20-T094-PACT11",
+          "year": 1911,
+          "start_year": 1911,
+          "end_year": 1911,
+          "visible_from": 1911,
+          "date_label": "1911年",
+          "name": "中英另订鸦片交涉协定",
+          "description": "1911年协定列明其承接从1908年开始的安排，区分中英各自的义务。",
+          "short_description": "1911年协定列明其承接从1908年开始的安排，区分中英各自的义务。",
+          "category": "law",
+          "icon_code": "LAW",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T094-SRC-TREATY",
+            "E20-T094-SRC-QING2"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "英国帝国的鸦片收入与殖民地专卖"
+          }
+        },
+        {
+          "id": "E20-T094-HALT13",
+          "year": 1913,
+          "start_year": 1913,
+          "end_year": 1913,
+          "visible_from": 1913,
+          "date_label": "1913年",
+          "name": "英国政府宣布当年停止对华新销售",
+          "description": "议会声明区分英属印度政府销售、停止条件与既有库存争议；不能把停售当作所有存货已经消失。",
+          "short_description": "议会声明区分英属印度政府销售、停止条件与既有库存争议；不能把停售当作所有存货已经消失。",
+          "category": "economic",
+          "icon_code": "ECO",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T094-SRC-STOP"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "英国帝国的鸦片收入与殖民地专卖"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "id": "E20-T094-SRC-IND",
+          "publisher": "UK Parliament",
+          "title": "Opium (Receipts in India), 30 April 1913",
+          "label": "UK Parliament｜Opium (Receipts in India), 30 April 1913",
+          "url": "https://hansard.parliament.uk/Commons/1913-04-30/debates/90c08cf4-87ff-4fb1-8530-b3c4e990e6f8/Opium%28ReceiptsInIndia%29",
+          "access": "议会问答36：两期净收入及对华贸易估算，不能精确拆分。"
+        },
+        {
+          "id": "E20-T094-SRC-NLB",
+          "publisher": "Diana S. Kim / National Library Board Singapore",
+          "title": "The Sticky Problem of Opium Revenue",
+          "label": "Diana S. Kim / National Library Board Singapore｜The Sticky Problem of Opium Revenue",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-16-issue-3-oct-dec-2020-opium-revenue/",
+          "access": "已读正文和注释；当地反对、财政基金建立、伦敦管理及战后争议。"
+        },
+        {
+          "id": "E20-T094-SRC-SG",
+          "publisher": "Gracie Lee / National Library Board Singapore",
+          "title": "Chasing the Dragon: The Scourge of Opium",
+          "label": "Gracie Lee / National Library Board Singapore｜Chasing the Dragon: The Scourge of Opium",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-11-issue-3-oct-dec-2015-scourge-of-opium/#the-economic-importance-of-opium",
+          "access": "此处仅引殖民财政制度与1946年禁令背景。"
+        },
+        {
+          "id": "E20-T094-SRC-UN",
+          "publisher": "League of Nations / United Nations Digital Library",
+          "title": "Commission of Enquiry into the Control of Opium Smoking in the Far East",
+          "label": "League of Nations / United Nations Digital Library｜Commission of Enquiry into the Control of Opium Smoking in the Far East",
+          "url": "https://digitallibrary.un.org/nanna/record/1297179/files/unodc0022e.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=43",
+          "access": "同期国际调查，核对海峡殖民地1910年政府专卖。"
+        },
+        {
+          "id": "E20-T094-SRC-TREATY",
+          "publisher": "UK Foreign Office",
+          "title": "Agreement between the United Kingdom and China relating to opium, Treaty Series 1911 No. 13",
+          "label": "UK Foreign Office｜Agreement between the United Kingdom and China relating to opium, Treaty Series 1911 No. 13",
+          "url": "https://treaties.fcdo.gov.uk/data/Library2/pdf/1911-TS0013.pdf",
+          "access": "协定扫描件，区分1908起的安排及1911年后续协议。"
+        },
+        {
+          "id": "E20-T094-SRC-QING2",
+          "publisher": "Chinese Foreign Office / FRUS",
+          "title": "Chinese Foreign Office communication on opium regulations",
+          "label": "Chinese Foreign Office / FRUS｜Chinese Foreign Office communication on opium regulations",
+          "url": "https://history.state.gov/historicaldocuments/frus1907p1/d116",
+          "access": "外务部函件的同期译件，说明外来鸦片属对外交涉事项。"
+        },
+        {
+          "id": "E20-T094-SRC-STOP",
+          "publisher": "UK Parliament",
+          "title": "Opium Traffic, 7 May 1913",
+          "label": "UK Parliament｜Opium Traffic, 7 May 1913",
+          "url": "https://hansard.parliament.uk/commons/1913-05-07/debates/54e1dc7f-7ff2-4fe7-9631-e60d2d8a79dc/OpiumTraffic",
+          "access": "下议院辩论、英印销售承诺及既有库存争论；政府与动议方主张分别标记。"
+        }
+      ]
+    },
+    {
+      "file": "data/stories/serial/chronology-1920-1929.json",
+      "add_events": [
+        {
+          "id": "E20-T094-FUND25",
+          "year": 1925,
+          "start_year": 1925,
+          "end_year": 1925,
+          "visible_from": 1925,
+          "date_label": "1925年",
+          "name": "海峡殖民机关建立替代鸦片收入储备基金",
+          "description": "基金由殖民财政设计以替代日后收入，部分资金在伦敦管理；地图仅定位新加坡这一制度背景。",
+          "short_description": "基金由殖民财政设计以替代日后收入，部分资金在伦敦管理；地图仅定位新加坡这一制度背景。",
+          "category": "economic",
+          "icon_code": "ECO",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T094-SRC-NLB"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "英国帝国的鸦片收入与殖民地专卖"
+          }
+        },
+        {
+          "id": "E20-T094-STRAIT26",
+          "year": 1926,
+          "start_year": 1926,
+          "end_year": 1926,
+          "visible_from": 1926,
+          "date_label": "1926年",
+          "name": "英国公布海峡殖民地专卖净收入",
+          "description": "议会答复列1922至1924年所属殖民地净收入，未获1925年数字。",
+          "short_description": "议会答复列1922至1924年所属殖民地净收入，未获1925年数字。",
+          "category": "economic",
+          "icon_code": "ECO",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T094-SRC-ACCT"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "英国帝国的鸦片收入与殖民地专卖"
+          }
+        },
+        {
+          "id": "E20-T094-HK26",
+          "year": 1926,
+          "start_year": 1926,
+          "end_year": 1926,
+          "visible_from": 1926,
+          "date_label": "1926年",
+          "name": "英国公布香港专卖净收入",
+          "description": "议会答复列香港政府1923至1925年净收入，口径与海峡殖民地账目分别保留。",
+          "short_description": "议会答复列香港政府1923至1925年净收入，口径与海峡殖民地账目分别保留。",
+          "category": "economic",
+          "icon_code": "ECO",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T094-SRC-ACCT"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "英国帝国的鸦片收入与殖民地专卖"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "id": "E20-T094-SRC-NLB",
+          "publisher": "Diana S. Kim / National Library Board Singapore",
+          "title": "The Sticky Problem of Opium Revenue",
+          "label": "Diana S. Kim / National Library Board Singapore｜The Sticky Problem of Opium Revenue",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-16-issue-3-oct-dec-2020-opium-revenue/",
+          "access": "已读正文和注释；当地反对、财政基金建立、伦敦管理及战后争议。"
+        },
+        {
+          "id": "E20-T094-SRC-ACCT",
+          "publisher": "UK Parliament",
+          "title": "Opium Revenue, 20 July 1926",
+          "label": "UK Parliament｜Opium Revenue, 20 July 1926",
+          "url": "https://hansard.parliament.uk/Commons/1926-07-20/debates/d1c5fb66-cf36-44c5-8cea-45d74233f107/OPIUMREVENUE",
+          "access": "原问答：海峡殖民地1922–24与香港1923–25，均为本地政府净收入。"
+        }
+      ]
+    },
+    {
+      "file": "data/stories/serial/chronology-1940-1949.json",
+      "add_events": [
+        {
+          "id": "E20-T094-END45",
+          "year": 1945,
+          "start_year": 1945,
+          "end_year": 1945,
+          "visible_from": 1945,
+          "date_label": "1945年",
+          "name": "香港废除鸦片专卖",
+          "description": "香港海关历史将废专卖列于1945年，此条不把其他英属地区的法律同时改写。",
+          "short_description": "香港海关历史将废专卖列于1945年，此条不把其他英属地区的法律同时改写。",
+          "category": "law",
+          "icon_code": "LAW",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T094-SRC-HK"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "英国帝国的鸦片收入与殖民地专卖"
+          }
+        },
+        {
+          "id": "E20-T094-BAN46",
+          "year": 1946,
+          "start_year": 1946,
+          "end_year": 1946,
+          "visible_from": 1946,
+          "date_label": "1946年",
+          "name": "英国复治后的新加坡实施禁令",
+          "description": "新加坡国家图书馆历史资料记载1946年禁令，此处只追踪法规与财政制度变化。",
+          "short_description": "新加坡国家图书馆历史资料记载1946年禁令，此处只追踪法规与财政制度变化。",
+          "category": "law",
+          "icon_code": "LAW",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T094-SRC-SG"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "英国帝国的鸦片收入与殖民地专卖"
+          }
+        },
+        {
+          "id": "E20-T094-ASK46",
+          "year": 1946,
+          "start_year": 1946,
+          "end_year": 1946,
+          "visible_from": 1946,
+          "date_label": "1946年",
+          "name": "新加坡律师公开质询储备基金账目",
+          "description": "Roland Braddell认为储备资金属于公众，质疑缺乏适当财务说明。",
+          "short_description": "Roland Braddell认为储备资金属于公众，质疑缺乏适当财务说明。",
+          "category": "political",
+          "icon_code": "POL",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T094-SRC-NLB"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "英国帝国的鸦片收入与殖民地专卖"
+          }
+        },
+        {
+          "id": "E20-T094-EST47",
+          "year": 1947,
+          "start_year": 1947,
+          "end_year": 1947,
+          "visible_from": 1947,
+          "date_label": "1947年",
+          "name": "新加坡协会委员会估计基金出现缺口",
+          "description": "后来的研究引述委员会估算约900万当地元；尚无完整原账可确认。",
+          "short_description": "后来的研究引述委员会估算约900万当地元；尚无完整原账可确认。",
+          "category": "economic",
+          "icon_code": "ECO",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T094-SRC-NLB"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "英国帝国的鸦片收入与殖民地专卖"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "id": "E20-T094-SRC-HK",
+          "publisher": "Hong Kong Customs and Excise Department",
+          "title": "Historical Highlights",
+          "label": "Hong Kong Customs and Excise Department｜Historical Highlights",
+          "url": "https://www.customs.gov.hk/en/about-us/historical-highlights/index.html",
+          "access": "香港海关官方回顾1945年废除政府专卖；不据此标具体实施日。"
+        },
+        {
+          "id": "E20-T094-SRC-SG",
+          "publisher": "Gracie Lee / National Library Board Singapore",
+          "title": "Chasing the Dragon: The Scourge of Opium",
+          "label": "Gracie Lee / National Library Board Singapore｜Chasing the Dragon: The Scourge of Opium",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-11-issue-3-oct-dec-2015-scourge-of-opium/#the-economic-importance-of-opium",
+          "access": "此处仅引殖民财政制度与1946年禁令背景。"
+        },
+        {
+          "id": "E20-T094-SRC-NLB",
+          "publisher": "Diana S. Kim / National Library Board Singapore",
+          "title": "The Sticky Problem of Opium Revenue",
+          "label": "Diana S. Kim / National Library Board Singapore｜The Sticky Problem of Opium Revenue",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-16-issue-3-oct-dec-2020-opium-revenue/",
+          "access": "已读正文和注释；当地反对、财政基金建立、伦敦管理及战后争议。"
+        }
+      ]
+    }
+  ],
+  "spatial": {
+    "file": "data/twentieth-century-spatial-1920-1929.geojson",
+    "add_features": [
+      {
+        "type": "Feature",
+        "id": "e20-t094-singapore-fund-reference",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            103.85007,
+            1.28967
+          ]
+        },
+        "properties": {
+          "name": "新加坡 · 殖民财政设立替代收入基金",
+          "start_year": 1925,
+          "end_year": 1925,
+          "display_kind": "political",
+          "summary_zh": "使用现代新加坡城市参考点连接1925年地方财政决策，不定位财库，也不绘制管理范围。",
+          "source_ids": [
+            "E20-T094-SRC-NLB",
+            "E20-T094-SRC-GEO"
+          ],
+          "source_urls": [
+            "https://biblioasia.nlb.gov.sg/all-sections/vol-16-issue-3-oct-dec-2020-opium-revenue/",
+            "https://www.geonames.org/1880252/singapore.html"
+          ],
+          "named_anchors": [
+            "新加坡"
+          ],
+          "mapping_method": "有史料的具名地理参考点；仅示现代地名坐标，不表示历史边界或具体现场",
+          "related_event_ids": [
+            "E20-T094-FUND25"
+          ],
+          "historical_boundary_confirmed": false,
+          "fill_authorized": false,
+          "territorial_claim": false,
+          "area_sqkm": null,
+          "exclude_from_area_aggregation": true,
+          "stable_id": "e20-t094-singapore-fund-reference"
+        }
+      }
+    ]
+  },
+  "checks": {
+    "sections": 12,
+    "source_count": 12,
+    "event_links": 13,
+    "new_event_count": 13,
+    "reused_event_count": 0,
+    "decades": [
+      1900,
+      1910,
+      1920,
+      1940
+    ],
+    "visible_paragraph_characters": 3113,
+    "source_and_event_references_valid": true,
+    "same_id_collision_with_main": false,
+    "main_spatial_id_collision": false,
+    "geometry_types": [
+      "Point"
+    ],
+    "main_applied": false,
+    "browser_verified": false,
+    "independent_review_complete": false
+  }
+}
