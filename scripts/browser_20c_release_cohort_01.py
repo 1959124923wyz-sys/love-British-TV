@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
@@ -32,5 +33,10 @@ try:
         js("window.HistoryStories.openStory(arguments[0],false,arguments[1])", topic, focus)
         wait.until(lambda _: heading in js(article_text))
         print('PASS desktop preview and ordinary gate', topic, flush=True)
+except Exception:
+    print('Desktop state', topic, driver.current_url, js("return [window.atlasStoryBridge?.currentYear(), !!window.atlasStoryBridge?.eventById(arguments[0]), window.HistoryStories?.isLinkedEvent({id:arguments[0]}, 'event')]", focus), flush=True)
+    Path('browser-smoke-results').mkdir(exist_ok=True)
+    driver.save_screenshot('browser-smoke-results/cohort-review-failure.png')
+    raise
 finally:
     driver.quit()

@@ -19,6 +19,7 @@ for(const r of cohort) {
   const eligible = t.status==='published'&&t.publication_review==='approved';
   assert(eligible||(t.status==='editorial_review'&&t.publication_review==='not_submitted'));
   assert(fs.existsSync(t.source_register_path));
+  assert.equal(t.review_chapter_start, Math.floor(t.origin_year/10)*10, t.id+' review decade');
   assert.deepEqual([...t.review_event_ids].sort(), [...r.eventIds].sort());
   assert.deepEqual(t.review_feature_ids,[r.point]);
   const a = read(t.article_file), keys = new Set(a.sources.map(s=>s.id));
