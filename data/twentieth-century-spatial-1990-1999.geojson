@@ -125,6 +125,45 @@
         "area_sqkm": null,
         "exclude_from_area_aggregation": true
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t103-cape-town-parliament",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.42322,
+          -33.92584
+        ]
+      },
+      "properties": {
+        "name": "开普敦｜南非议会与制度过渡",
+        "start_year": 1990,
+        "end_year": 1994,
+        "display_kind": "political",
+        "summary_zh": "城市参照点，关联南非议会过渡安排及公共政策，不指认暴力事件或管辖边界。",
+        "source_ids": [
+          "E20-T103-SRC-CITY",
+          "E20-T103-SRC-DK"
+        ],
+        "source_urls": [
+          "https://www.geonames.org/3369157/cape-town.html",
+          "https://www.gov.za/news/address-state-president-mr-fw-de-klerk-dms-opening-second-session-ninth-parliament-republic"
+        ],
+        "named_anchors": [
+          "开普敦"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T103-TALKS"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t103-cape-town-parliament"
+      }
     }
   ]
 }
