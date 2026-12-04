@@ -5354,6 +5354,87 @@
         "level": 6,
         "rationale": "毛里求斯蔗糖贸易、地权分配、劳工与工会政治"
       }
+    },
+    {
+      "id": "E20-T094-FUND25",
+      "year": 1925,
+      "start_year": 1925,
+      "end_year": 1925,
+      "visible_from": 1925,
+      "date_label": "1925年",
+      "name": "海峡殖民机关建立替代鸦片收入储备基金",
+      "description": "基金由殖民财政设计以替代日后收入，部分资金在伦敦管理；地图仅定位新加坡这一制度背景。",
+      "short_description": "基金由殖民财政设计以替代日后收入，部分资金在伦敦管理；地图仅定位新加坡这一制度背景。",
+      "category": "economic",
+      "icon_code": "ECO",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T094-SRC-NLB"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "英国帝国的鸦片收入与殖民地专卖"
+      }
+    },
+    {
+      "id": "E20-T094-STRAIT26",
+      "year": 1926,
+      "start_year": 1926,
+      "end_year": 1926,
+      "visible_from": 1926,
+      "date_label": "1926年",
+      "name": "英国公布海峡殖民地专卖净收入",
+      "description": "议会答复列1922至1924年所属殖民地净收入，未获1925年数字。",
+      "short_description": "议会答复列1922至1924年所属殖民地净收入，未获1925年数字。",
+      "category": "economic",
+      "icon_code": "ECO",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T094-SRC-ACCT"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "英国帝国的鸦片收入与殖民地专卖"
+      }
+    },
+    {
+      "id": "E20-T094-HK26",
+      "year": 1926,
+      "start_year": 1926,
+      "end_year": 1926,
+      "visible_from": 1926,
+      "date_label": "1926年",
+      "name": "英国公布香港专卖净收入",
+      "description": "议会答复列香港政府1923至1925年净收入，口径与海峡殖民地账目分别保留。",
+      "short_description": "议会答复列香港政府1923至1925年净收入，口径与海峡殖民地账目分别保留。",
+      "category": "economic",
+      "icon_code": "ECO",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T094-SRC-ACCT"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "英国帝国的鸦片收入与殖民地专卖"
+      }
     }
   ],
   "routes": [
@@ -9213,6 +9294,30 @@
       "label": "Mauritius National Archives｜Sections A–F, Immigration Square, entries 909 and 912",
       "url": "https://nationalarchives.govmu.org/nationalarchives/wp-content/uploads/2020/12/Sections-a-f.pdf#page=622",
       "access": "抵达登记及雇用、解约卷延至1924年。"
+    },
+    {
+      "id": "E20-T094-SRC-NLB",
+      "publisher": "Diana S. Kim / National Library Board Singapore",
+      "title": "The Sticky Problem of Opium Revenue",
+      "label": "Diana S. Kim / National Library Board Singapore｜The Sticky Problem of Opium Revenue",
+      "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-16-issue-3-oct-dec-2020-opium-revenue/",
+      "access": "已读正文和注释；当地反对、财政基金建立、伦敦管理及战后争议。"
+    },
+    {
+      "id": "E20-T094-SRC-ACCT",
+      "publisher": "UK Parliament",
+      "title": "Opium Revenue, 20 July 1926",
+      "label": "UK Parliament｜Opium Revenue, 20 July 1926",
+      "url": "https://hansard.parliament.uk/Commons/1926-07-20/debates/d1c5fb66-cf36-44c5-8cea-45d74233f107/OPIUMREVENUE",
+      "access": "原问答：海峡殖民地1922–24与香港1923–25，均为本地政府净收入。"
+    },
+    {
+      "id": "E20-T094-SRC-GEO",
+      "publisher": "GeoNames",
+      "title": "Singapore, 1880252",
+      "label": "GeoNames｜Singapore, 1880252",
+      "url": "https://www.geonames.org/1880252/singapore.html",
+      "access": "城市参考点，非财库或议事厅的具体坐标。"
     }
   ]
 }

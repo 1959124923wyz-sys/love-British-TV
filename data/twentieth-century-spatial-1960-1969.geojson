@@ -625,6 +625,47 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t055-tiko61-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t099-hay63-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4234,
+          51.51579
+        ]
+      },
+      "properties": {
+        "name": "海斯（Hayes） · 迁移档案存放于海斯库房",
+        "start_year": 1963,
+        "end_year": 1963,
+        "display_kind": "political",
+        "summary_zh": "英国政府报告称档案自1963年存放在Hayes库房，1994年为节省成本搬迁。",
+        "source_ids": [
+          "E20-T099-SRC-CARY2",
+          "E20-T099-SRC-KIM",
+          "E20-T099-SRC-GEO-HAY"
+        ],
+        "source_urls": [
+          "https://assets.publishing.service.gov.uk/media/5a824499e5274a2e87dc2089/cary-report-release-colonial-administration-files.pdf#page=2",
+          "https://www.bailii.org/ew/cases/EWHC/QB/2018/1169.html",
+          "https://www.geonames.org/2647261/hayes.html"
+        ],
+        "named_anchors": [
+          "海斯（Hayes）"
+        ],
+        "mapping_method": "有出处的具名地理参考点；未取得历史库房边界",
+        "related_event_ids": [
+          "E20-T099-HAY63"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t099-hay63-reference"
+      }
     }
   ]
 }

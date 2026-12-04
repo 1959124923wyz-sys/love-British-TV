@@ -5130,6 +5130,45 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t054-str29-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t094-singapore-fund-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.85007,
+          1.28967
+        ]
+      },
+      "properties": {
+        "name": "新加坡 · 殖民财政设立替代收入基金",
+        "start_year": 1925,
+        "end_year": 1925,
+        "display_kind": "political",
+        "summary_zh": "使用现代新加坡城市参考点连接1925年地方财政决策，不定位财库，也不绘制管理范围。",
+        "source_ids": [
+          "E20-T094-SRC-NLB",
+          "E20-T094-SRC-GEO"
+        ],
+        "source_urls": [
+          "https://biblioasia.nlb.gov.sg/all-sections/vol-16-issue-3-oct-dec-2020-opium-revenue/",
+          "https://www.geonames.org/1880252/singapore.html"
+        ],
+        "named_anchors": [
+          "新加坡"
+        ],
+        "mapping_method": "有史料的具名地理参考点；仅示现代地名坐标，不表示历史边界或具体现场",
+        "related_event_ids": [
+          "E20-T094-FUND25"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t094-singapore-fund-reference"
+      }
     }
   ]
 }
