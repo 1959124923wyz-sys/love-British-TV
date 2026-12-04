@@ -12,7 +12,7 @@
 
 ## T072 巴哈马与百慕大
 - [1942年巴哈马本地劳工工资问答](https://api.parliament.uk/historic-hansard/commons/1942/mar/25/bahamas-native-labourers-wages) 是最低工资提议和立法态度证据，不宜把讨论当成当地实发工资表。
-- [1959年英国议会答复](https://api.parliament.uk/historic-hansard/written-answers/1959/jun/23/cinemas-boycott) 描述的是百慕大两家私营戏院特定楼座的隔离与抵制，保持此范围；领导者的背景和行动应优先另据[百慕大文化部门记录](https://culture.bm/biographies/the-progressive-group/)。 [1973年巴哈马独立法第1条](https://www.legislation.gov.uk/ukpga/1973/27/body/enacted) 结束英国政府责任的法定日为7月10日，第5条另说明既有法律的延续，不能挪用于百慕大。
+- [1959年英国议会答复](https://api.parliament.uk/historic-hansard/written-answers/1959/jun/23/cinemas-boycott) 描述的是百慕大两家私营戏院特定楼座的隔离与抵制，保持此范围；领导者的背景和行动应优先另据[百慕大文化部门记录](https://culture.bm/biographies/the-progressive-group/)。 [1973年巴哈马独立法第1条](https://www.legislation.gov.uk/ukpga/1973/27/body/enacted) 结束英国政府责任的法定日为7月10日，第7(2)条明确保留此前根据1963年法作出的枢密院令的效力；第5条处理灯塔移交。合稿时把“既有法律和旧命令”改成只说有此条直接支持的旧命令，若需另述一般既有法律延续，须补相应宪制原文。该法不能挪用于百慕大。
 
 ## T073 加拿大条约及寄宿学校
 - [第9号条约的文本和专员报告](https://www.rcaanc-cirnac.gc.ca/eng/1100100028863/1581293189896) 是两级政府确定条款的书面依据；不能当成各社群订约时的全部口头理解。 [第11号条约归档](https://rcaanc-cirnac.gc.ca/eng/1100100028916/1581294101357) 单列1922年7月17日福特利亚德补签及随后批准。此一补签日期不能套用于第9号条约。
