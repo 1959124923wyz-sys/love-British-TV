@@ -4245,6 +4245,45 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t056-up15-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t035-abadan12-city",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.3043,
+          30.3392
+        ]
+      },
+      "properties": {
+        "name": "阿巴丹 · 炼油工业城市参照",
+        "start_year": 1912,
+        "end_year": 1912,
+        "display_kind": "economic",
+        "summary_zh": "1912年阿巴丹开始接收送炼原油。所示为现代城市参考位置。",
+        "source_ids": [
+          "E20-T035-SRC-COMP",
+          "E20-T035-SRC-GEO"
+        ],
+        "source_urls": [
+          "https://www.bp.com/en-GB/about-us/who-we-are/our-history",
+          "https://www.geonames.org/search.html?country=IR&q=Iranas"
+        ],
+        "named_anchors": [
+          "阿巴丹"
+        ],
+        "mapping_method": "现代城市参照，非旧厂区或特许范围。",
+        "related_event_ids": [
+          "E20-T035-ABA12"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t035-abadan12-city"
+      }
     }
   ]
 }

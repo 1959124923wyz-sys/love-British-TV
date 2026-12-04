@@ -625,6 +625,47 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t055-tiko61-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t063-ngw64-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.029944,
+          -26.20325
+        ]
+      },
+      "properties": {
+        "name": "恩格韦尼亚铁矿（露天采坑参照）",
+        "start_year": 1964,
+        "end_year": 1964,
+        "display_kind": "economic",
+        "summary_zh": "恩格韦尼亚现代露天铁矿于1964年投产。英国议会后来报告拟在十年内向日本供应1,200万吨铁矿石，这一数字是供应计划。",
+        "source_ids": [
+          "E20-T063-SRC-IND68",
+          "E20-T063-SRC-NGWPIT",
+          "E20-T063-SRC-NGWLOCAL"
+        ],
+        "source_urls": [
+          "https://api.parliament.uk/historic-hansard/commons/1968/jul/05/swaziland-independence-bill",
+          "https://www.gov.sz/images/natural-resources/Geosites.pdf#page=3",
+          "https://whc.unesco.org/en/tentativelists/5421/"
+        ],
+        "named_anchors": [
+          "恩格韦尼亚露天铁矿"
+        ],
+        "mapping_method": "政府地质名录所载的一处露天采坑参照；不表示矿区边界或特许范围。",
+        "related_event_ids": [
+          "E20-T063-NGW64"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t063-ngw64-reference"
+      }
     }
   ]
 }

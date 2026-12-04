@@ -6208,6 +6208,88 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t053-lab55-freetown-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t062-sany56-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.3,
+          -17.9166667
+        ]
+      },
+      "properties": {
+        "name": "萨尼亚蒂保留地（区域参照）",
+        "start_year": 1956,
+        "end_year": 1956,
+        "display_kind": "social",
+        "summary_zh": "萨尼亚蒂实施土地耕作法。研究记录了八英亩的耕地配置标准及农户对此的抵制；部分居民继续扩大耕种面积。",
+        "source_ids": [
+          "E20-T062-SRC-SAN56",
+          "E20-T062-SRC-AGR",
+          "E20-T062-SRC-GEO"
+        ],
+        "source_urls": [
+          "https://scielo.org.za/scielo.php?pid=S0018-229X2012000200009&script=sci_arttext",
+          "https://scielo.org.za/scielo.php?lng=en&nrm=iso&pid=S0018-229X2019000100006&script=sci_arttext&tlng=en",
+          "https://www.geonames.org/search.html?country=ZW&q=Zimbabwe&startRow=300"
+        ],
+        "named_anchors": [
+          "萨尼亚蒂保留地"
+        ],
+        "mapping_method": "地名库具名区域参照点；不表示历史边界、某一具体地块或迁移路线。",
+        "related_event_ids": [
+          "E20-T062-SANY56"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t062-sany56-reference"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t098-lagos-collections",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.39467,
+          6.45407
+        ]
+      },
+      "properties": {
+        "name": "拉各斯｜尼日利亚国家馆藏",
+        "start_year": 1950,
+        "end_year": 1951,
+        "display_kind": "political",
+        "summary_zh": "关联两块饰牌转入尼日利亚的报道；仅现代城市参考点，不代表实际交付现场。",
+        "source_ids": [
+          "E20-T098-SRC-L",
+          "E20-T098-SRC-M",
+          "E20-T098-SRC-K"
+        ],
+        "source_urls": [
+          "https://www.geonames.org/2332459/lagos.html",
+          "https://www.metmuseum.org/ja/press-releases/met-and-ncmm-announcement-2021-news",
+          "https://www.metmuseum.org/art/collection/search/316495"
+        ],
+        "named_anchors": [
+          "拉各斯"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T098-LAGOS"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t098-lagos-collections"
+      }
     }
   ]
 }

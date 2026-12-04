@@ -7251,6 +7251,172 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t054-dev49-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t022-sibu-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.81667,
+          2.3
+        ]
+      },
+      "properties": {
+        "name": "诗巫 · 反割让表达和殖民审查",
+        "start_year": 1946,
+        "end_year": 1946,
+        "display_kind": "political",
+        "summary_zh": "诗巫的城市点用于浏览当地抗议与反割让文献，不标街道、具体招贴地或边界。",
+        "source_ids": [
+          "E20-T022-SRC-C47",
+          "E20-T022-SRC-LILY",
+          "E20-T022-SRC-MAP"
+        ],
+        "source_urls": [
+          "https://hansard.parliament.uk/Commons/1947-01-22/debates/48023a2d-5c0a-4cf6-a89d-1fd3fcb51aec/Sarawak",
+          "https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/19/66/72/76/2019667276/2019667276.pdf#page=198",
+          "https://www.geonames.org/1735902/sibu.html"
+        ],
+        "named_anchors": [
+          "诗巫"
+        ],
+        "mapping_method": "有出处的具名参考点；非历史范围或事件现场",
+        "related_event_ids": [
+          "E20-T022-SIB46"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t022-sibu-reference"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t048-str48-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.19793,
+          -6.16394
+        ]
+      },
+      "properties": {
+        "name": "桑给巴尔市 · 港口劳工罢工及总罢工动员",
+        "start_year": 1948,
+        "end_year": 1948,
+        "display_kind": "social",
+        "summary_zh": "港口劳工提出提高工资、加班报酬及缩短工时等要求，随后罢工扩展；学术研究指出其政治背景超出单纯待遇。",
+        "source_ids": [
+          "E20-T048-SRC-STR",
+          "E20-T048-SRC-DEMAND",
+          "E20-T048-SRC-STUDY",
+          "E20-T048-SRC-G"
+        ],
+        "source_urls": [
+          "https://api.parliament.uk/historic-hansard/commons/1948/sep/22/zanzibar-strike",
+          "https://api.parliament.uk/historic-hansard/written-answers/1948/sep/24/zanzibar-strike",
+          "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/general-strike-in-zanzibar-1948/D178DE1A958DA206867BAE7D22F2B96D",
+          "https://www.geonames.org/148730"
+        ],
+        "named_anchors": [
+          "桑给巴尔市"
+        ],
+        "mapping_method": "现代具名地理参考点；非事件精确现场或历史边界",
+        "related_event_ids": [
+          "E20-T048-STR48"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t048-str48-reference"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t072-nassau",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.34306,
+          25.05823
+        ]
+      },
+      "properties": {
+        "name": "拿骚｜巴哈马劳工与土地议题",
+        "start_year": 1942,
+        "end_year": 1943,
+        "display_kind": "political",
+        "summary_zh": "新普罗维登斯的城市参照点，不标工地和活动现场。",
+        "source_ids": [
+          "E20-T072-SRC-I",
+          "E20-T072-SRC-G1"
+        ],
+        "source_urls": [
+          "https://api.parliament.uk/historic-hansard/commons/1943/jul/13/colonial-affairs",
+          "https://www.geonames.org/3571824/nassau.html"
+        ],
+        "named_anchors": [
+          "拿骚"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T072-PETITION",
+          "E20-T072-RENT"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t072-nassau"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t072-hamilton",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.78303,
+          32.2949
+        ]
+      },
+      "properties": {
+        "name": "哈密尔顿｜百慕大议会与劳工诉求",
+        "start_year": 1944,
+        "end_year": 1948,
+        "display_kind": "political",
+        "summary_zh": "议会所在城市参照点，不标请愿行程或冲突地点。",
+        "source_ids": [
+          "E20-T072-SRC-B",
+          "E20-T072-SRC-U",
+          "E20-T072-SRC-G2"
+        ],
+        "source_urls": [
+          "https://parliament.bm/visitor/view/41",
+          "https://digitallibrary.un.org/record/597802/files/A_AC.109_2007_10-EN.pdf",
+          "https://www.geonames.org/3573197/hamilton.html"
+        ],
+        "named_anchors": [
+          "哈密尔顿"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T072-FRAN",
+          "E20-T072-GORDON"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t072-hamilton"
+      }
     }
   ]
 }
