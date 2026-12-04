@@ -5130,6 +5130,86 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t054-str29-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t034-sanremo20-city",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.7772,
+          43.81725
+        ]
+      },
+      "properties": {
+        "name": "圣雷莫 · 战后会议城市",
+        "start_year": 1920,
+        "end_year": 1920,
+        "display_kind": "political",
+        "summary_zh": "协约国在圣雷莫就委任安排作决议，地图仅标会议城市。",
+        "source_ids": [
+          "E20-T034-SRC-SAN",
+          "E20-T034-SRC-GEO"
+        ],
+        "source_urls": [
+          "https://www.un.org/unispal/document/auto-insert-207297/",
+          "https://www.geonames.org/3167777/sanremo.html"
+        ],
+        "named_anchors": [
+          "圣雷莫"
+        ],
+        "mapping_method": "现代同名城市参照，不是当年会场坐标或委任边界。",
+        "related_event_ids": [
+          "E20-T034-SAN20"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t034-sanremo20-city"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t076-asc22-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.3666667,
+          -7.95
+        ]
+      },
+      "properties": {
+        "name": "阿森松岛 · 阿森松转为圣赫勒拿属地",
+        "start_year": 1922,
+        "end_year": 1922,
+        "display_kind": "law",
+        "summary_zh": "英国将阿森松置于圣赫勒拿属地框架；岛政府沿革记载当地日常行政由海军部转交东方电报公司。",
+        "source_ids": [
+          "E20-T076-SRC-LAW",
+          "E20-T076-SRC-ISLHIST",
+          "E20-T076-SRC-GEOA"
+        ],
+        "source_urls": [
+          "https://www.legislation.gov.uk/uksi/2009/1751/made",
+          "https://www.ascension.gov.ac/wp-content/uploads/2019/07/History-of-Ascension-Island.pdf#page=1",
+          "https://www.geonames.org/advanced-search.html?featureClass=T&q=ostrvo&startRow=0"
+        ],
+        "named_anchors": [
+          "阿森松岛"
+        ],
+        "mapping_method": "现代具名岛屿参考；非具体机构或历史土地范围",
+        "related_event_ids": [
+          "E20-T076-ASC22"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t076-asc22-reference"
+      }
     }
   ]
 }

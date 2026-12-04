@@ -125,6 +125,90 @@
         "area_sqkm": null,
         "exclude_from_area_aggregation": true
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t106-dili-1999",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.57361,
+          -8.55861
+        ]
+      },
+      "properties": {
+        "name": "帝力｜东帝汶公共政治参照",
+        "start_year": 1999,
+        "end_year": 1999,
+        "display_kind": "political",
+        "summary_zh": "现代城市参照点，关联1999年民意咨询与过渡行政，不表示投票站、行动地点或历史边界。",
+        "source_ids": [
+          "E20-T106-SRC-G",
+          "E20-T106-SRC-TRA",
+          "E20-T106-SRC-REF"
+        ],
+        "source_urls": [
+          "https://www.geonames.org/1645457/dili.html",
+          "https://digitallibrary.un.org/record/403989",
+          "https://digitallibrary.un.org/record/279232/files/S_PV.4041-EN.pdf#page=2"
+        ],
+        "named_anchors": [
+          "帝力"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T106-VOT",
+          "E20-T106-TRA"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t106-dili-1999"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t107-baghdad-civic",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.40088,
+          33.34058
+        ]
+      },
+      "properties": {
+        "name": "巴格达｜伊拉克人道分配行政参照",
+        "start_year": 1996,
+        "end_year": 1999,
+        "display_kind": "political",
+        "summary_zh": "现代首都坐标，只连接文件所涉的国家行政，不是仓库、路线或袭击地点。",
+        "source_ids": [
+          "E20-T107-SRC-G",
+          "E20-T107-SRC-DP",
+          "E20-T107-SRC-MA"
+        ],
+        "source_urls": [
+          "https://www.geonames.org/98182/baghdad.html",
+          "https://www.un.org/Depts/oip/dp/dp5/dpvtext.html",
+          "https://digitallibrary.un.org/record/213544?ln=en"
+        ],
+        "named_anchors": [
+          "巴格达"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T107-MOU",
+          "E20-T107-DIST"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t107-baghdad-civic"
+      }
     }
   ]
 }
