@@ -4191,6 +4191,63 @@
         "level": 6,
         "rationale": "英属多哥、喀麦隆的跨区行政、地方经济与托管终止"
       }
+    },
+    {
+      "id": "E20-T043-DARF",
+      "year": 1916,
+      "start_year": 1916,
+      "end_year": 1916,
+      "visible_from": 1916,
+      "date_label": "1916年",
+      "name": "达尔富尔并入英埃联统苏丹",
+      "description": "达尔富尔原有独立苏丹国的政治地位结束，被并入英埃联统苏丹；档案指南是殖民行政文书线索，历史边界未重新构建。",
+      "short_description": "达尔富尔原有独立苏丹国的政治地位结束，被并入英埃联统苏丹；档案指南是殖民行政文书线索，历史边界未重新构建。",
+      "category": "political",
+      "icon_code": "POLITICAL",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T043-SRC-DAR"
+      ],
+      "responsibility": "英埃联统政府",
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "英埃联统苏丹：南部征税、地方司法与政治代表"
+      }
+    },
+    {
+      "id": "E20-T060-END10",
+      "year": 1910,
+      "start_year": 1910,
+      "end_year": 1910,
+      "visible_from": 1910,
+      "date_label": "截至1910年",
+      "name": "中国契约矿工输入制度结束",
+      "description": "英国政府报告，1910年1月兰德矿区仍有1,908名契约华工在职；到同年3月，部长说最后一批契约矿工已在德班候船回国。",
+      "short_description": "英国政府报告，1910年1月兰德矿区仍有1,908名契约华工在职；到同年3月，部长说最后一批契约矿工已在德班候船回国。",
+      "category": "economic",
+      "icon_code": "TRADE",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T060-SRC-END",
+        "E20-T060-SRC-EMP10"
+      ],
+      "responsibility": "殖民政府、矿业企业与中国劳动者",
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "南非战争后契约劳工、殖民税制与地方抵抗"
+      }
     }
   ],
   "routes": [
@@ -7506,6 +7563,30 @@
       "label": "联合国托管理事会｜A/2151, British Togoland and Cameroons",
       "url": "https://digitallibrary.un.org/record/691456/files/A_2151-EN.pdf#page=35",
       "access": "英属多哥合管的地位讨论、喀麦隆1916年安排及1923年枢密院令"
+    },
+    {
+      "id": "E20-T043-SRC-DAR",
+      "publisher": "Durham University Sudan Archive",
+      "title": "Summary guide: campaigns and papers concerning Ali Dinar",
+      "label": "Durham University Sudan Archive｜Summary guide: campaigns and papers concerning Ali Dinar",
+      "url": "https://reed.dur.ac.uk/xtf/view?docId=ark%2F32150_s1k930bx05z.xml",
+      "access": "目录索引，证实统治关系的档案基础；不据此重建军事过程。"
+    },
+    {
+      "id": "E20-T060-SRC-END",
+      "publisher": "South African History Online",
+      "title": "History Grade 10 - Topic 6 Contextual Overview",
+      "label": "South African History Online｜History Grade 10 - Topic 6 Contextual Overview",
+      "url": "https://sahistory.org.za/article/history-grade-10-topic-6-contextual-overview",
+      "access": "检索摘要：1910最后华工离开"
+    },
+    {
+      "id": "E20-T060-SRC-EMP10",
+      "publisher": "英国议会",
+      "title": "Chinese Labourers (South Africa), 7 March 1910",
+      "label": "英国议会｜Chinese Labourers (South Africa), 7 March 1910",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/1910/mar/07/chinese-labourers-south-africa",
+      "access": "各年1月在职存量；最后一批待自德班离境；全区黄金产出不等同于雇用华工矿井产出。"
     }
   ]
 }

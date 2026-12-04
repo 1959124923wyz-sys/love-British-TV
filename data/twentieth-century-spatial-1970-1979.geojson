@@ -587,6 +587,45 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t092-bs72-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t104-lagos-reconciliation",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.39467,
+          6.45407
+        ]
+      },
+      "properties": {
+        "name": "拉各斯｜联邦和解广播",
+        "start_year": 1970,
+        "end_year": 1970,
+        "display_kind": "political",
+        "summary_zh": "尼日利亚联邦广播所在城市的参照，不标播音地点、救济路线或冲突现场。",
+        "source_ids": [
+          "E20-T104-SRC-GOW",
+          "E20-T104-SRC-GEO"
+        ],
+        "source_urls": [
+          "https://www.historians.org/resource/the-dawn-of-national-reconciliation/",
+          "https://www.geonames.org/2332459/lagos.html"
+        ],
+        "named_anchors": [
+          "拉各斯"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T104-END"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t104-lagos-reconciliation"
+      }
     }
   ]
 }

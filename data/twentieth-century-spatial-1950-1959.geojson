@@ -6208,6 +6208,84 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t053-lab55-freetown-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t038-strike56-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.03852,
+          12.77957
+        ]
+      },
+      "properties": {
+        "name": "亚丁 · 多行业罢工",
+        "start_year": 1956,
+        "end_year": 1956,
+        "display_kind": "economic",
+        "summary_zh": "英国议会记录港口、运输和建筑劳工抗争，并记载对雇主拒认工会及替代劳力的质询。",
+        "source_ids": [
+          "E20-T038-SRC-H56",
+          "E20-T038-SRC-GEO"
+        ],
+        "source_urls": [
+          "https://hansard.parliament.uk/Commons/1956-04-18/debates/59ad12a8-a027-4149-9316-49255546d6e7/OralAnswersToQuestions",
+          "https://www.geonames.org/415189/aden.html"
+        ],
+        "named_anchors": [
+          "亚丁"
+        ],
+        "mapping_method": "现代具名城市参考点；无历史设施地界。",
+        "related_event_ids": [
+          "E20-T038-STRIKE56"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t038-strike56-reference"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t101-busan-civil",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.03004,
+          35.10168
+        ]
+      },
+      "properties": {
+        "name": "釜山｜韩国难民民政档案",
+        "start_year": 1951,
+        "end_year": 1951,
+        "display_kind": "political",
+        "summary_zh": "现代城市参照；关联韩国内阁文件中列出的难民管理问题，不指认军事地点或救济路线。",
+        "source_ids": [
+          "E20-T101-SRC-R2",
+          "E20-T101-SRC-G"
+        ],
+        "source_urls": [
+          "https://theme.archives.go.kr/next/chronology/archiveDetail.do?evntId=0049286487&flag=2&page=11&sort=year",
+          "https://www.geonames.org/1838524/busan.html"
+        ],
+        "named_anchors": [
+          "釜山"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T101-RET"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t101-busan-civil"
+      }
     }
   ]
 }

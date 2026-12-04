@@ -1,0 +1,577 @@
+{
+  "schema": "research/20c-candidate-evidence-v1",
+  "topics": [
+    "E20-T101"
+  ],
+  "publication_status": "research_only",
+  "sources": [
+    {
+      "id": "E20-T101-SRC-U82",
+      "publisher": "联合国安理会",
+      "title": "Resolution 82 (1950), voting data",
+      "label": "联合国安理会｜Resolution 82 (1950), voting data",
+      "url": "https://digitallibrary.un.org/record/280535",
+      "access": "表决与主要决定，英国赞成。"
+    },
+    {
+      "id": "E20-T101-SRC-U83",
+      "publisher": "联合国安理会",
+      "title": "Resolution 83 (1950), voting data",
+      "label": "联合国安理会｜Resolution 83 (1950), voting data",
+      "url": "https://digitallibrary.un.org/record/280536",
+      "access": "建议成员提供援助，英国赞成。"
+    },
+    {
+      "id": "E20-T101-SRC-U84",
+      "publisher": "联合国安理会",
+      "title": "Resolution 84 (1950), voting data",
+      "label": "联合国安理会｜Resolution 84 (1950), voting data",
+      "url": "https://digitallibrary.un.org/record/280537",
+      "access": "统一司令体系的设立建议、条件及英国票态。"
+    },
+    {
+      "id": "E20-T101-SRC-AT",
+      "publisher": "英国下议院",
+      "title": "Korean Republic, 28 June 1950",
+      "label": "英国下议院｜Korean Republic, 28 June 1950",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1950/jun/28/korean-republic-invasion",
+      "access": "艾德礼对安理会表决和英国决定的公开答复，仅引用政策。"
+    },
+    {
+      "id": "E20-T101-SRC-UNR",
+      "publisher": "联合国秘书处",
+      "title": "United Nations: Korean Reconstruction Agency documentation",
+      "label": "联合国秘书处｜United Nations: Korean Reconstruction Agency documentation",
+      "url": "https://digitallibrary.un.org/record/839383/files/A_2114-EN.pdf#page=1",
+      "access": "第410(V)号决议与重建署成立的同时期联合国文件。"
+    },
+    {
+      "id": "E20-T101-SRC-R1",
+      "publisher": "韩国国家档案院",
+      "title": "피난민 분산계획요령",
+      "label": "韩国国家档案院｜피난민 분산계획요령",
+      "url": "https://theme.archives.go.kr/next/625/records/recordDetail.do?flag=0&page=7&searchKey=&searchTxt=&seq=1008",
+      "access": "韩国公报第384号关于收容分散的原件与目录。"
+    },
+    {
+      "id": "E20-T101-SRC-R2",
+      "publisher": "韩国国家档案院",
+      "title": "피난민 귀향 이송요령",
+      "label": "韩国国家档案院｜피난민 귀향 이송요령",
+      "url": "https://theme.archives.go.kr/next/chronology/archiveDetail.do?evntId=0049286487&flag=2&page=11&sort=year",
+      "access": "韩国提交内阁的返乡安排，档案号BG0000020。"
+    },
+    {
+      "id": "E20-T101-SRC-LOC",
+      "publisher": "韩国国家档案院",
+      "title": "도내 소개 피난민 수복 귀향 대책에 관한 건",
+      "label": "韩国国家档案院｜도내 소개 피난민 수복 귀향 대책에 관한 건",
+      "url": "https://theme.archives.go.kr/next/625/records/recordDetail.do?flag=3&page=2&searchKey=&searchTxt=&seq=1796",
+      "access": "地方行政原件目录，村级情况和回乡计划。"
+    },
+    {
+      "id": "E20-T101-SRC-AID",
+      "publisher": "韩国国家档案院",
+      "title": "한국 구호원조 제공표",
+      "label": "韩国国家档案院｜한국 구호원조 제공표",
+      "url": "https://theme.archives.go.kr/next/625/records/recordDetail.do?flag=&page=7&searchKey=&searchTxt=&seq=1006",
+      "access": "1951年韩国档案所存援助国别清单。"
+    },
+    {
+      "id": "E20-T101-SRC-H51",
+      "publisher": "英国下议院",
+      "title": "Civilian Refugees, 14 November 1951",
+      "label": "英国下议院｜Civilian Refugees, 14 November 1951",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1951/nov/14/civilian-refugees",
+      "access": "政府区分应急物资与重建署已拨和获议会批准的金额。"
+    },
+    {
+      "id": "E20-T101-SRC-H52",
+      "publisher": "英国下议院",
+      "title": "Relief and Reconstruction, 25 June 1952",
+      "label": "英国下议院｜Relief and Reconstruction, 25 June 1952",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1952/jun/25/relief-and-reconstruction",
+      "access": "对城乡重建与救济范围的质询，不采用未经独立复核的估算。"
+    },
+    {
+      "id": "E20-T101-SRC-TRC",
+      "publisher": "韩国真相与和解委员会",
+      "title": "한국전쟁 민간인희생 특별페이지",
+      "label": "韩国真相与和解委员会｜한국전쟁 민간인희생 특별페이지",
+      "url": "https://www.jinsil.go.kr/KoreanWar.do",
+      "access": "韩国本地调查案例与受影响者材料；具体案卷不合并归因。"
+    },
+    {
+      "id": "E20-T101-SRC-H53",
+      "publisher": "英国下议院",
+      "title": "Korea (Truce Talks), 15 July 1953",
+      "label": "英国下议院｜Korea (Truce Talks), 15 July 1953",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1953/jul/15/korea-truce-talks",
+      "access": "英国对韩国政府及停战谈判的公开说明。"
+    },
+    {
+      "id": "E20-T101-SRC-ARM",
+      "publisher": "美国国家档案馆",
+      "title": "Korean War Armistice Agreement, 1953",
+      "label": "美国国家档案馆｜Korean War Armistice Agreement, 1953",
+      "url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+      "access": "原协议全文、当事签署方及第59条平民自愿返回。"
+    },
+    {
+      "id": "E20-T101-SRC-KEY",
+      "publisher": "韩国国家档案院",
+      "title": "The Moments of Korean Armistice Agreement",
+      "label": "韩国国家档案院｜The Moments of Korean Armistice Agreement",
+      "url": "https://artsandculture.google.com/story/the-moments-of-korean-armistice-agreement-national-archives-of-korea/pAXhhG2yQChBOA?hl=en",
+      "access": "韩国档案馆原件展示与签署方确认。"
+    },
+    {
+      "id": "E20-T101-SRC-L53",
+      "publisher": "英国上议院",
+      "title": "United Kingdom and South Korea, 15 December 1953",
+      "label": "英国上议院｜United Kingdom and South Korea, 15 December 1953",
+      "url": "https://api.parliament.uk/historic-hansard/lords/1953/dec/15/united-kingdom-and-south-korea",
+      "access": "1953–54年度英国贡献的议会答复，与机构采购区分。"
+    },
+    {
+      "id": "E20-T101-SRC-G",
+      "publisher": "GeoNames",
+      "title": "Busan",
+      "label": "GeoNames｜Busan",
+      "url": "https://www.geonames.org/1838524/busan.html",
+      "access": "现代参照点。"
+    }
+  ],
+  "events": [
+    {
+      "id": "E20-T101-U82",
+      "year": 1950,
+      "start_year": 1950,
+      "end_year": 1950,
+      "visible_from": 1950,
+      "date_label": "1950年第82号安理会决议",
+      "name": "英国赞成安理会第82号决议",
+      "description": "决议应对半岛局势并要求停止敌对与撤离。",
+      "short_description": "决议应对半岛局势并要求停止敌对与撤离。",
+      "category": "political",
+      "icon_code": "POLITICAL",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T101-SRC-U82"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "朝鲜战争中的英国参与：联合国授权、难民与停战"
+      }
+    },
+    {
+      "id": "E20-T101-U83",
+      "year": 1950,
+      "start_year": 1950,
+      "end_year": 1950,
+      "visible_from": 1950,
+      "date_label": "1950年第83号安理会决议",
+      "name": "英国赞成关于援助韩国的建议",
+      "description": "安理会建议会员国协助韩国。",
+      "short_description": "安理会建议会员国协助韩国。",
+      "category": "political",
+      "icon_code": "POLITICAL",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T101-SRC-U83"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "朝鲜战争中的英国参与：联合国授权、难民与停战"
+      }
+    },
+    {
+      "id": "E20-T101-U84",
+      "year": 1950,
+      "start_year": 1950,
+      "end_year": 1950,
+      "visible_from": 1950,
+      "date_label": "1950年第84号安理会决议",
+      "name": "英国赞成设立美国领导的统一指挥机制",
+      "description": "表决文件区别提供援助的国家与统一指挥体系。",
+      "short_description": "表决文件区别提供援助的国家与统一指挥体系。",
+      "category": "political",
+      "icon_code": "POLITICAL",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T101-SRC-U84"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "朝鲜战争中的英国参与：联合国授权、难民与停战"
+      }
+    },
+    {
+      "id": "E20-T101-AT",
+      "year": 1950,
+      "start_year": 1950,
+      "end_year": 1950,
+      "visible_from": 1950,
+      "date_label": "1950年6月28日下议院陈述",
+      "name": "艾德礼向议会说明英国政府的选择",
+      "description": "首相说明英国的安理会票态与支持联合国决议的政策。",
+      "short_description": "首相说明英国的安理会票态与支持联合国决议的政策。",
+      "category": "political",
+      "icon_code": "POLITICAL",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T101-SRC-AT"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "朝鲜战争中的英国参与：联合国授权、难民与停战"
+      }
+    },
+    {
+      "id": "E20-T101-R1",
+      "year": 1950,
+      "start_year": 1950,
+      "end_year": 1950,
+      "visible_from": 1950,
+      "date_label": "1950年韩国公报",
+      "name": "韩国发布难民收容与分散安排",
+      "description": "国家档案记录民政、食品及卫生等部门分担的义务。",
+      "short_description": "国家档案记录民政、食品及卫生等部门分担的义务。",
+      "category": "political",
+      "icon_code": "POLITICAL",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T101-SRC-R1"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "朝鲜战争中的英国参与：联合国授权、难民与停战"
+      }
+    },
+    {
+      "id": "E20-T101-UNR",
+      "year": 1950,
+      "start_year": 1950,
+      "end_year": 1950,
+      "visible_from": 1950,
+      "date_label": "1950年联大第410号决议",
+      "name": "联合国设立朝鲜重建署",
+      "description": "救济和经济重建取得常设的专责机构。",
+      "short_description": "救济和经济重建取得常设的专责机构。",
+      "category": "political",
+      "icon_code": "POLITICAL",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T101-SRC-UNR"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "朝鲜战争中的英国参与：联合国授权、难民与停战"
+      }
+    },
+    {
+      "id": "E20-T101-RET",
+      "year": 1951,
+      "start_year": 1951,
+      "end_year": 1951,
+      "visible_from": 1951,
+      "date_label": "1951年韩国国务会议材料",
+      "name": "韩国拟订部分难民的返乡接收办法",
+      "description": "釜山等地见于民政文件，地点不是军事地图。",
+      "short_description": "釜山等地见于民政文件，地点不是军事地图。",
+      "category": "political",
+      "icon_code": "POLITICAL",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T101-SRC-R2"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "朝鲜战争中的英国参与：联合国授权、难民与停战"
+      }
+    },
+    {
+      "id": "E20-T101-H51",
+      "year": 1951,
+      "start_year": 1951,
+      "end_year": 1951,
+      "visible_from": 1951,
+      "date_label": "1951年11月14日",
+      "name": "英国下议院区分紧急援助和重建署费用",
+      "description": "援助表和政府答复各自登记提供主体及阶段。",
+      "short_description": "援助表和政府答复各自登记提供主体及阶段。",
+      "category": "political",
+      "icon_code": "POLITICAL",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T101-SRC-H51"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "朝鲜战争中的英国参与：联合国授权、难民与停战"
+      }
+    },
+    {
+      "id": "E20-T101-H52",
+      "year": 1952,
+      "start_year": 1952,
+      "end_year": 1952,
+      "visible_from": 1952,
+      "date_label": "1952年6月25日",
+      "name": "下议院询问韩国城乡救济和重建",
+      "description": "质询要求交代不同地点及恢复措施的范围。",
+      "short_description": "质询要求交代不同地点及恢复措施的范围。",
+      "category": "political",
+      "icon_code": "POLITICAL",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T101-SRC-H52"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "朝鲜战争中的英国参与：联合国授权、难民与停战"
+      }
+    },
+    {
+      "id": "E20-T101-TALK",
+      "year": 1953,
+      "start_year": 1953,
+      "end_year": 1953,
+      "visible_from": 1953,
+      "date_label": "1953年7月15日下议院陈述",
+      "name": "伦敦答复停战谈判与韩国政府态度",
+      "description": "英国说明谈判与后续政治会议的代表问题。",
+      "short_description": "英国说明谈判与后续政治会议的代表问题。",
+      "category": "political",
+      "icon_code": "POLITICAL",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T101-SRC-H53"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "朝鲜战争中的英国参与：联合国授权、难民与停战"
+      }
+    },
+    {
+      "id": "E20-T101-ARM",
+      "year": 1953,
+      "start_year": 1953,
+      "end_year": 1953,
+      "visible_from": 1953,
+      "date_label": "1953年7月27日停战协议",
+      "name": "板门店停战协议签署",
+      "description": "签署方与英国参加方及韩国政府不能混称。",
+      "short_description": "签署方与英国参加方及韩国政府不能混称。",
+      "category": "political",
+      "icon_code": "POLITICAL",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T101-SRC-ARM"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "朝鲜战争中的英国参与：联合国授权、难民与停战"
+      }
+    },
+    {
+      "id": "E20-T101-POST",
+      "year": 1953,
+      "start_year": 1953,
+      "end_year": 1953,
+      "visible_from": 1953,
+      "date_label": "1953年12月15日",
+      "name": "英国向上议院说明重建署出资与采购",
+      "description": "1953–54年度贡献与机构采购区分登记。",
+      "short_description": "1953–54年度贡献与机构采购区分登记。",
+      "category": "political",
+      "icon_code": "POLITICAL",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-T101-SRC-L53"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "朝鲜战争中的英国参与：联合国授权、难民与停战"
+      }
+    }
+  ],
+  "reused_event_ids": [],
+  "chapter_support": [
+    {
+      "section_id": "e20-t101-1",
+      "claim": "安理会三份文件不能当作单一授权",
+      "source_keys": [
+        "E20-T101-SRC-U82",
+        "E20-T101-SRC-U83",
+        "E20-T101-SRC-U84"
+      ],
+      "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+    },
+    {
+      "section_id": "e20-t101-2",
+      "claim": "英国政府如何解释参战决定",
+      "source_keys": [
+        "E20-T101-SRC-AT",
+        "E20-T101-SRC-U83",
+        "E20-T101-SRC-U84"
+      ],
+      "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+    },
+    {
+      "section_id": "e20-t101-3",
+      "claim": "韩国机关如何组织平民救济",
+      "source_keys": [
+        "E20-T101-SRC-R1",
+        "E20-T101-SRC-UNR"
+      ],
+      "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+    },
+    {
+      "section_id": "e20-t101-4",
+      "claim": "从紧急援助到联合国重建署",
+      "source_keys": [
+        "E20-T101-SRC-UNR",
+        "E20-T101-SRC-H51"
+      ],
+      "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+    },
+    {
+      "section_id": "e20-t101-5",
+      "claim": "地方材料记录迁离与返乡",
+      "source_keys": [
+        "E20-T101-SRC-R2",
+        "E20-T101-SRC-LOC",
+        "E20-T101-SRC-G"
+      ],
+      "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+    },
+    {
+      "section_id": "e20-t101-6",
+      "claim": "英国的应急救援怎样入账",
+      "source_keys": [
+        "E20-T101-SRC-H51",
+        "E20-T101-SRC-AID"
+      ],
+      "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+    },
+    {
+      "section_id": "e20-t101-7",
+      "claim": "城乡恢复为何很难由一个数字代表",
+      "source_keys": [
+        "E20-T101-SRC-H52",
+        "E20-T101-SRC-LOC"
+      ],
+      "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+    },
+    {
+      "section_id": "e20-t101-8",
+      "claim": "记住平民损害，不误认具体责任人",
+      "source_keys": [
+        "E20-T101-SRC-TRC",
+        "E20-T101-SRC-U84",
+        "E20-T101-SRC-AT"
+      ],
+      "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+    },
+    {
+      "section_id": "e20-t101-9",
+      "claim": "停战谈判中英国与签署方分开",
+      "source_keys": [
+        "E20-T101-SRC-H53",
+        "E20-T101-SRC-ARM",
+        "E20-T101-SRC-KEY"
+      ],
+      "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+    },
+    {
+      "section_id": "e20-t101-10",
+      "claim": "平民返回之后，重建责任仍在",
+      "source_keys": [
+        "E20-T101-SRC-ARM",
+        "E20-T101-SRC-L53",
+        "E20-T101-SRC-G",
+        "E20-T101-SRC-R2"
+      ],
+      "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+    }
+  ],
+  "limitations": [
+    "未建立特定平民损害的英国指挥或具体执行因果链，不从联合责任虚构单国责任。",
+    "不标武器、袭击时间、路线、临时分界线或现代主权范围。",
+    "未独审、真实浏览器验收和正式发布。"
+  ],
+  "quantitative_records": []
+}
