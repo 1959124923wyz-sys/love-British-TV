@@ -1,0 +1,1047 @@
+{
+  "schema": "atlas-20c-candidate-integration-v1",
+  "topic": "E20-T096",
+  "status": "not_applied_to_main",
+  "registry": {
+    "file": "data/stories/serial/index.json",
+    "append_topic": {
+      "id": "E20-T096-COLONIAL-WAR-FINANCE-AND-STERLING-RESERVES-1939-1968",
+      "title": "殖民地战时融资、英镑余额与外汇管制",
+      "origin_year": 1939,
+      "historical_end_year": 1968,
+      "period": "1939—1968年",
+      "region": "英属印度、英镑区及部分前殖民地",
+      "research_window": {
+        "start_year": 1939,
+        "end_year": 1968
+      },
+      "status": "editorial_review",
+      "publication_review": "not_submitted",
+      "review_chapter_start": 1939,
+      "article_file": "data/stories/serial/e20-t096-colonial-war-finance-and-sterling-reserves-1939-1968.json",
+      "event_ids": [
+        "E20-T096-RBI39",
+        "E20-T096-FOOD42",
+        "E20-T096-HOLD47",
+        "E20-T096-UN47",
+        "E20-T096-REV48",
+        "E20-T096-COL49",
+        "E20-MAL-POOL",
+        "E20-T096-DOL50",
+        "E20-T096-WP52",
+        "E20-T096-AREA56",
+        "E20-KEN-RES59",
+        "E20-T096-MAL67",
+        "E20-T096-DEVAL67",
+        "E20-T096-AGR68"
+      ],
+      "segments": [],
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "source_register_path": "research/20c/T096_EVIDENCE_REGISTER.json",
+      "source_register_state": "candidate_production_pending_independent_review",
+      "review_entry_required": true,
+      "review_event_ids": [
+        "E20-T096-RBI39",
+        "E20-T096-FOOD42",
+        "E20-T096-HOLD47",
+        "E20-T096-UN47",
+        "E20-T096-REV48",
+        "E20-T096-COL49",
+        "E20-MAL-POOL",
+        "E20-T096-DOL50",
+        "E20-T096-WP52",
+        "E20-T096-AREA56",
+        "E20-KEN-RES59",
+        "E20-T096-MAL67",
+        "E20-T096-DEVAL67",
+        "E20-T096-AGR68"
+      ],
+      "review_feature_ids": [
+        "e20-t096-london-devaluation-reference"
+      ],
+      "review_route_ids": []
+    }
+  },
+  "article": {
+    "file": "data/stories/serial/e20-t096-colonial-war-finance-and-sterling-reserves-1939-1968.json",
+    "contents": {
+      "schema": "atlas-major-story-v1",
+      "id": "E20-T096-COLONIAL-WAR-FINANCE-AND-STERLING-RESERVES-1939-1968",
+      "title": "殖民地战时融资、英镑余额与外汇管制",
+      "subtitle": "资源怎样被动员，谁能把账上的英镑变成可用外汇",
+      "region": "英属印度、英镑区及部分前殖民地",
+      "start_year": 1939,
+      "end_year": 1968,
+      "period": "1939—1968年",
+      "lead": "战争把印度卢比支付与英国欠下的英镑资产连在一起。前殖民地获得政治独立时，拥有账面英镑和可以立即把它换成美元、用于进口，仍是两件事。印度财政文件、联合国所存英印协定、英国议会记录和马来西亚中央银行材料，展示各地受到的限制并不完全相同。展览把资金存量、商品征用和汇率风险分开，不用一个估算统称所有损失。",
+      "sections": [
+        {
+          "id": "e20-t096-1",
+          "heading": "英属印度以卢比支付战时开支",
+          "period_start_year": 1939,
+          "period_end_year": 1945,
+          "source_keys": [
+            "E20-T096-SRC-RBI"
+          ],
+          "paragraphs": [
+            "[[E20-T096-RBI39|印度储备银行进入战时融资阶段]]。据印度央行行史，政府在战争中以外汇资产为基础获得卢比资源，印度国内货币发行扩张。英镑资产记录了对外的金融关系，但在印度提供商品、服务的人实际首先面对本币交易和本地物价。",
+            "印度央行回顾，当时对融资办法的批评包括较快的货币扩张及通胀。本展不把货币扩张率等同于所有价格增长，更不写成个体家庭的损失。财政当局如何付钱、政府怎样取得资源，以及货币购买力如何变化，需要不同档案。",
+            "战时放弃马上用可自由兑换外汇向当地支付，与将来控制英镑余额用途不是一条一成不变的制度。把融资期间和战后协定分开，读者能辨认何时产生债权、何时可以花用。"
+          ]
+        },
+        {
+          "id": "e20-t096-2",
+          "heading": "实物征用不是资产余额",
+          "period_start_year": 1942,
+          "period_end_year": 1945,
+          "source_keys": [
+            "E20-T096-SRC-FIC",
+            "E20-T096-SRC-RBI"
+          ],
+          "paragraphs": [
+            "[[E20-T096-FOOD42|孟加拉的殖民采购机关规定了必要时可征用粮食]]。1945年调查报告回顾了配额和采购指示，表明有时政府不仅是市场上的购粮者，也具有行政征用权。这是一项可核实的特定计划，不表示所有地区和部门都按同一办法行事。",
+            "粮食被购走或被征用，是一项实物转移；当地人取得的卢比和印度储备银行持有的英镑，分别属于国内支付与对外结算。调查报告没有把每次采购与相应对外资产逐笔对应，因而不能把这里的内容当成向英国转走多少资源的完整账。",
+            "报告的采购规定是对行政权的证据，不能从文件推出每个区完成的数量或居民实际获得的粮食。展览将这段放在财政案例之内，不为饥荒成因作单一解释。",
+            "委员会记录，北孟加拉拉杰沙希行政区的第一批计划以约7,400吨为目标，结束时区级官员买得约2,800吨。这里的两栏分别是目标与采购记录，不能写成实际征用吨数，也不能把目的地加尔各答读成这批粮食交付给英国本土。"
+          ]
+        },
+        {
+          "id": "e20-t096-3",
+          "heading": "印度央行的两个时点",
+          "period_start_year": 1945,
+          "period_end_year": 1947,
+          "source_keys": [
+            "E20-T096-SRC-IND",
+            "E20-T096-SRC-RBI"
+          ],
+          "paragraphs": [
+            "[[E20-T096-HOLD47|英国议会公布印度储备银行的英镑持有量变化]]：从1945年12月28日的12.508亿英镑到1947年3月28日的12.094亿英镑。账面减少4,140万英镑，用相同文件的两个时点得出，不涉及通胀折算。",
+            "答复还指出利息、资本流动、第三国贸易等都可能影响余额。把余额变动只归到英国对印度的商品出口，会把国际收支和双边贸易再次混为一谈。余额的构成和用途须让机构记录与双方统计互相校验。",
+            "同一份答复也另列英国与印度、缅甸以及其他地区的货物贸易，进口与出口使用不同估值基础。材料在版面上彼此相邻，并不表示其时段或分项相同。展品只比较印度央行名下同一数列的两个观测值。"
+          ]
+        },
+        {
+          "id": "e20-t096-4",
+          "heading": "分治前夕，法律把余额分到账户",
+          "period_start_year": 1947,
+          "period_end_year": 1947,
+          "source_keys": [
+            "E20-T096-SRC-UN",
+            "E20-T096-SRC-IND"
+          ],
+          "paragraphs": [
+            "[[E20-T096-UN47|英国与印度在伦敦签署临时财政协定]]。原件第一条把协议采用的印度央行英镑资产定为11.6亿；第二条另规定在英格兰银行开设第二号账户。这是按签署日和协定目的列明的资产额，不能用来替换三月余额。",
+            "当地拥有账面债权和拥有手头即可花用的货币不同。在协定中，账户安排决定哪些余额可在规定条件下动用。条约附换文还区别私人余额与央行资产，说明不同持有人遇到的限制也不能一律而论。",
+            "后来的议会答复沿用了协议口径，并没有公布所问的不同时点全面余额。这正提醒使用者：同一份政治辩论中的空缺不能用邻近日期的数据补齐。"
+          ]
+        },
+        {
+          "id": "e20-t096-5",
+          "heading": "印度议会追述可兑美元条件",
+          "period_start_year": 1947,
+          "period_end_year": 1948,
+          "source_keys": [
+            "E20-T096-SRC-PARLIND",
+            "E20-T096-SRC-IND-B",
+            "E20-T096-SRC-UN"
+          ],
+          "paragraphs": [
+            "[[E20-T096-REV48|印度与英国延续临时安排]]。印度议会估算委员会后来区分1947年和1948年：旧协议项下曾有较大的可兑换额度，随后印度收到的美元转换条件收紧。这里讨论的是印度的后续协议，未把它自动用于巴基斯坦。",
+            "印度预算演说把外汇吃紧与进口粮食、消费品等需求联系起来。它比英国关于赤字的表述多说明了一层：对印度财政当局来说，余额的释放和兑换关系到现实中能否买到所需物资，不只是英国本国账户的一项借方。",
+            "这里引用印度自己公开的预算言论，再配对照英印签署的协定。预算是政府向本国议会作出的解释，仍不代表所有进口商或居民实际取得的货物数量。",
+            "印度议会报告把1947年可转换的释放额与1948年印度得到的较小美元转换数额并列；两期覆盖的安排主体不同。作为外汇限制的证据，应保留谁能换、换到什么以及规则适用于何时，不把它们写成英国归还或不归还的本金总额。"
+          ]
+        },
+        {
+          "id": "e20-t096-6",
+          "heading": "殖民地资产汇总不能倒推出各地损失",
+          "period_start_year": 1945,
+          "period_end_year": 1949,
+          "source_keys": [
+            "E20-T096-SRC-COL"
+          ],
+          "paragraphs": [
+            "[[E20-T096-COL49|英国政府公布殖民地英镑资产汇总]]。在排除锡兰和巴勒斯坦的口径下，答复称1945年底约5.30亿英镑、1948年底约6.10亿。总项包含货币局资金、皇家代理人持有资金、对英国政府贷款和殖民银行在伦敦的余额，并有非英国发行的英镑证券。",
+            "表内马来亚由1.15亿变为1.05亿，西非由1亿变为1.45亿，东非由1亿变为1.05亿。这是同一表按地区写出的估计，并不是单个政府被划走的款。英国政府明确没有给出各个殖民地的数值，项目不按面积或人口补分。"
+          ]
+        },
+        {
+          "id": "e20-t096-7",
+          "heading": "中央储备与美元进口限制",
+          "period_start_year": 1949,
+          "period_end_year": 1950,
+          "source_keys": [
+            "E20-T096-SRC-POOL",
+            "E20-T096-SRC-DOL"
+          ],
+          "paragraphs": [
+            "[[E20-MAL-POOL|英国议会说明共同黄金与美元储备]]，网站已有可复用节点。[[E20-T096-DOL50|财政大臣次年回顾限制进口的决定]]，称有关政府曾同意把美元进口压到某个先前年度价值的75%。英国自己的同期预算说明了英国采用的基期，不能自动认定每个政府都按同样方式执行。",
+            "能够在英镑区内部支付，不等于能够自由用英镑购买需要美元支付的商品。共同储备、准许兑汇、国家贸易收入与进口额度属于不同统计层。本节不把各国美元限制一律解释成伦敦按一个比例没收出口收入。"
+          ]
+        },
+        {
+          "id": "e20-t096-8",
+          "heading": "独立后的账户安排仍要谈判",
+          "period_start_year": 1951,
+          "period_end_year": 1957,
+          "source_keys": [
+            "E20-T096-SRC-WP",
+            "E20-T096-SRC-PARLIND"
+          ],
+          "paragraphs": [
+            "[[E20-T096-WP52|英国议会公开修订后的英印安排]]。政府称延长期至1957年6月底，并区分货币储备的账面转划与按年释放的资金。英国政府另说使用储备和超出一定年度额度须磋商。协议维持了印度部分资产的可用性问题，但交涉主体此时已是独立后的政府。",
+            "此时不能用宗主国单方面创建殖民制度的用词替代实际法律关系，也不能因为政府已独立就忽略余额提取仍涉及英国同意的制度约束。主权、债权本金和结算限制允许同时成立，需要逐一说明。",
+            "例如，政府的议会声明称第二号账户每年释放原则上不得超过3,500万英镑，但两政府可就较高需要磋商。规则的单位是每年可释放额，不是印度持有的全部英镑资产，也不是每年都按上限转出的执行统计。"
+          ]
+        },
+        {
+          "id": "e20-t096-9",
+          "heading": "英镑区的名单不是领土边界",
+          "period_start_year": 1956,
+          "period_end_year": 1959,
+          "source_keys": [
+            "E20-T096-SRC-AREA",
+            "E20-T096-SRC-COL"
+          ],
+          "paragraphs": [
+            "[[E20-T096-AREA56|英国财政部门列出一些英联邦以外的英镑区成员]]，如爱尔兰、冰岛等，说明货币区并不等于英国统治区。[[E20-KEN-RES59|东非共用货币区的储备也有独立统计]]，正式站已经标出；这不能变成对单一国家的推算。",
+            "时间发生变化，法律清单与地区统计口径也会不同。为此，地图不拿某一年的英镑区资格给各地涂英国殖民色，也不把英国1956年答复外推整个战后时期。它只提供一个有文据的政策地名参考。",
+            "殖民部的1949年汇总与东非机构的1959年储备表都列有英镑总额，但前者按英国所称的主要资产持有地区分组，后者采用共用货币体系名下的金融项目。两表不能凭地区名字相近就直接串成时间序列。"
+          ]
+        },
+        {
+          "id": "e20-t096-10",
+          "heading": "共用货币与国家发行权的转换",
+          "period_start_year": 1954,
+          "period_end_year": 1967,
+          "source_keys": [
+            "E20-T096-SRC-MAL",
+            "E20-T096-SRC-SIN"
+          ],
+          "paragraphs": [
+            "马来西亚与新加坡货币当局回顾，曾有覆盖多个政治单位的货币局制度，马来亚元维持相对于英镑的固定汇价。共用货币组织的地域覆盖、当地独立时间、中央银行实际开始发钞的时间，是三个不同维度。",
+            "[[E20-T096-MAL67|马来西亚中央银行在1967年接掌本国发行权]]，新加坡等也开始发行本国货币。这能说明政治身份和制度沿革并非在同一天改变。它不能证明所有旧制度资产已在发行新货币当天清算，也不能据此推断库中仍有的外汇比率。"
+          ]
+        },
+        {
+          "id": "e20-t096-11",
+          "heading": "1967年贬值改变储备风险",
+          "period_start_year": 1967,
+          "period_end_year": 1967,
+          "source_keys": [
+            "E20-T096-SRC-BOE",
+            "E20-T096-SRC-AGR",
+            "E20-T096-SRC-GEO"
+          ],
+          "paragraphs": [
+            "[[E20-T096-DEVAL67|英国英镑贬值]]后，相同面额英镑用美元衡量的价值降低。英格兰银行的后续统计记载海外储备构成变化；但国家储备中英镑占比、可换汇部分、使用哪种支付货币各不相同，不能在没有分国数据时替每个政府算同一笔损失。",
+            "读者从伦敦参考点进入这一节点，看到的是中央货币政策如何产生跨境影响，不会在地图上看到一条没有史料支持的存款运输线。地名表只用于取得城市参考坐标，政策与时间均从英格兰银行原始发布物核对。"
+          ]
+        },
+        {
+          "id": "e20-t096-12",
+          "heading": "1968年的保证带有保留条件",
+          "period_start_year": 1968,
+          "period_end_year": 1968,
+          "source_keys": [
+            "E20-T096-SRC-AGR",
+            "E20-T096-SRC-BOE"
+          ],
+          "paragraphs": [
+            "[[E20-T096-AGR68|英国同部分海外英镑区政府及货币当局谈成储备保证]]。英格兰银行年报说明英国的保证以维持约定的英镑最低比例为条件，并按协议口径覆盖部分官方持仓的美元价值；它并未保障所有私人英镑持有，也不是补偿此前的一切减值。",
+            "这是英国保护其货币储备地位与其他政府降低汇率风险之间的谈判。用该行年报可以证实规则，逐地协议还要读各自文本。整个系列从动员实物写到保护金融资产，无法得出脱离口径的所谓帝国总提取额。",
+            "要继续测算成本，至少需要分别核实官方和私人持有比例、已兑现的保证、未兑现的账面变化以及能否获得进口。直到有同口径数据，年表只记录决定、结果和账目能支持的明确内容。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "E20-T096-SRC-RBI",
+          "publisher": "Reserve Bank of India",
+          "title": "Reserve Bank of India History: release of the volumes",
+          "label": "Reserve Bank of India｜Reserve Bank of India History: release of the volumes",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=14472",
+          "access": "印度央行官方行史说明：1939–1945的战时融资、卢比扩张及通胀批评。"
+        },
+        {
+          "id": "E20-T096-SRC-FIC",
+          "publisher": "Government of India, Famine Inquiry Commission",
+          "title": "Report on Bengal (1945), printed p. 37",
+          "label": "Government of India, Famine Inquiry Commission｜Report on Bengal (1945), printed p. 37",
+          "url": "https://www.indiaofthepast.org/sites/indiaofthepast.org/files/pdf/1940s/bengalfamine/ficreportpart1.pdf#page=43",
+          "access": "原报告扫描，殖民省级机关在采购定额下授权征用；不能作为各地实际数量统计。"
+        },
+        {
+          "id": "E20-T096-SRC-IND",
+          "publisher": "UK Parliament",
+          "title": "Sterling Balances, 17 April 1947",
+          "label": "UK Parliament｜Sterling Balances, 17 April 1947",
+          "url": "https://hansard.parliament.uk/Commons/1947-04-17/debates/cc0670ed-4f1c-4094-bd9f-2a4de7c9ebca/SterlingBalances",
+          "access": "原答复列印度央行1945、1947两个具体时点英镑余额及解释。"
+        },
+        {
+          "id": "E20-T096-SRC-UN",
+          "publisher": "United Nations Treaty Series",
+          "title": "No. 176, UK–India Financial Agreement of 14 August 1947",
+          "label": "United Nations Treaty Series｜No. 176, UK–India Financial Agreement of 14 August 1947",
+          "url": "https://treaties.un.org/doc/publication/UNTS/Volume%2011/v11.pdf#page=390",
+          "access": "原件：第一、二条所定余额、账户划转，另见换文与临时安排。"
+        },
+        {
+          "id": "E20-T096-SRC-PARLIND",
+          "publisher": "Lok Sabha Estimates Committee",
+          "title": "Foreign Exchange and Foreign Aid, 1967",
+          "label": "Lok Sabha Estimates Committee｜Foreign Exchange and Foreign Aid, 1967",
+          "url": "https://eparlib.sansad.in/bitstream/123456789/57701/1/ec_04_30_1967.pdf#page=20",
+          "access": "印度议会委员会回顾1947协议及1948印度后续安排，区别可兑换数额和余额。"
+        },
+        {
+          "id": "E20-T096-SRC-IND-B",
+          "publisher": "Government of India",
+          "title": "Budget Speech 1947–48",
+          "label": "Government of India｜Budget Speech 1947–48",
+          "url": "https://www.indiabudget.gov.in/budget2024-25%28I%29/doc/bspeech/bs194748.pdf#page=12",
+          "access": "印度预算演说中的英镑余额、消费品与粮食进口及外汇政策。"
+        },
+        {
+          "id": "E20-T096-SRC-COL",
+          "publisher": "UK Parliament",
+          "title": "Sterling Balances, 25 May 1949",
+          "label": "UK Parliament｜Sterling Balances, 25 May 1949",
+          "url": "https://hansard.parliament.uk/Commons/1949-05-25/debates/4caa4503-6e55-4fc5-a20a-4a14ecf322e7/SterlingBalances",
+          "access": "原答复：殖民地英镑资产分类、两时点估计、排除项和不提供单殖民地拆分。"
+        },
+        {
+          "id": "E20-T096-SRC-POOL",
+          "publisher": "UK Parliament",
+          "title": "Orders of the Day, 14 July 1949",
+          "label": "UK Parliament｜Orders of the Day, 14 July 1949",
+          "url": "https://hansard.parliament.uk/commons/1949-07-14/debates/5cdcdbad-8754-45e8-bd23-30fe52ee4758/OrdersOfTheDay",
+          "access": "财政大臣阐明英国的美元进口计划、美元收入和中央储备问题。"
+        },
+        {
+          "id": "E20-T096-SRC-DOL",
+          "publisher": "UK Parliament",
+          "title": "Dollar Restrictions (Sterling Area), 14 November 1950",
+          "label": "UK Parliament｜Dollar Restrictions (Sterling Area), 14 November 1950",
+          "url": "https://hansard.parliament.uk/commons/1950-11-14/debates/a8272b1b-7ded-4a84-a3ff-7fc9a0af4793/DollarRestrictions%28SterlingArea%29",
+          "access": "英国次年回顾有关政府同意削减美元进口；未给逐地实施结果。"
+        },
+        {
+          "id": "E20-T096-SRC-WP",
+          "publisher": "UK Parliament",
+          "title": "Indian Sterling Balances (White Paper), 20 February 1952",
+          "label": "UK Parliament｜Indian Sterling Balances (White Paper), 20 February 1952",
+          "url": "https://hansard.parliament.uk/Commons/1952-02-20/debates/c349dadb-4b5d-4277-a5a9-168fdf405569/IndianSterlingBalances%28WhitePaper%29",
+          "access": "英国政府公布延长英印安排、年度释放上限及磋商办法。"
+        },
+        {
+          "id": "E20-T096-SRC-AREA",
+          "publisher": "UK Parliament",
+          "title": "Currency Areas, 7 March 1956",
+          "label": "UK Parliament｜Currency Areas, 7 March 1956",
+          "url": "https://hansard.parliament.uk/Commons/1956-03-07/debates/b1d2629b-19fe-41ab-9572-d3be4f300613/CurrencyAreas",
+          "access": "政府依1947法解释英联邦以外的英镑区地域名单。"
+        },
+        {
+          "id": "E20-T096-SRC-MAL",
+          "publisher": "Bank Negara Malaysia",
+          "title": "Significant milestones in the Malaysian Foreign Exchange Market",
+          "label": "Bank Negara Malaysia｜Significant milestones in the Malaysian Foreign Exchange Market",
+          "url": "https://www.bnm.gov.my/significant-milestones-in-the-malaysian-foreign-exchange-market",
+          "access": "当地央行历史：货币局固定汇价与1967接掌发行。"
+        },
+        {
+          "id": "E20-T096-SRC-SIN",
+          "publisher": "Monetary Authority of Singapore",
+          "title": "History of Currency in Singapore",
+          "label": "Monetary Authority of Singapore｜History of Currency in Singapore",
+          "url": "https://www.mas.gov.sg/currency/history-of-currency-in-singapore",
+          "access": "当地货币当局回顾共用货币与1967国家货币发行。"
+        },
+        {
+          "id": "E20-T096-SRC-BOE",
+          "publisher": "Bank of England",
+          "title": "Overseas Sterling Balances 1963–1973",
+          "label": "Bank of England｜Overseas Sterling Balances 1963–1973",
+          "url": "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1974/overseas-sterling-balances-1963-1973.pdf",
+          "access": "英格兰银行统计历史：1967贬值及1968协议，区分官方和私人头寸。"
+        },
+        {
+          "id": "E20-T096-SRC-AGR",
+          "publisher": "Bank of England",
+          "title": "Annual Report and Accounts, 1969",
+          "label": "Bank of England｜Annual Report and Accounts, 1969",
+          "url": "https://www.bankofengland.co.uk/-/media/boe/files/annual-report/1969/boe-1969.pdf#page=12",
+          "access": "年报说明1968逐地协议的最低持有比例和有条件美元价值保证。"
+        },
+        {
+          "id": "E20-T096-SRC-GEO",
+          "publisher": "GeoNames",
+          "title": "London, 2643743",
+          "label": "GeoNames｜London, 2643743",
+          "url": "https://www.geonames.org/2643743/london.html",
+          "access": "伦敦现代城市中心参考点，不定位金融机构的办公地点。"
+        }
+      ],
+      "topic_source_claims": [
+        {
+          "section_id": "e20-t096-1",
+          "claim": "英属印度以卢比支付战时开支",
+          "source_keys": [
+            "E20-T096-SRC-RBI"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t096-2",
+          "claim": "实物征用不是资产余额",
+          "source_keys": [
+            "E20-T096-SRC-FIC",
+            "E20-T096-SRC-RBI"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t096-3",
+          "claim": "印度央行的两个时点",
+          "source_keys": [
+            "E20-T096-SRC-IND",
+            "E20-T096-SRC-RBI"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t096-4",
+          "claim": "分治前夕，法律把余额分到账户",
+          "source_keys": [
+            "E20-T096-SRC-UN",
+            "E20-T096-SRC-IND"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t096-5",
+          "claim": "印度议会追述可兑美元条件",
+          "source_keys": [
+            "E20-T096-SRC-PARLIND",
+            "E20-T096-SRC-IND-B",
+            "E20-T096-SRC-UN"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t096-6",
+          "claim": "殖民地资产汇总不能倒推出各地损失",
+          "source_keys": [
+            "E20-T096-SRC-COL"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t096-7",
+          "claim": "中央储备与美元进口限制",
+          "source_keys": [
+            "E20-T096-SRC-POOL",
+            "E20-T096-SRC-DOL"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t096-8",
+          "claim": "独立后的账户安排仍要谈判",
+          "source_keys": [
+            "E20-T096-SRC-WP",
+            "E20-T096-SRC-PARLIND"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t096-9",
+          "claim": "英镑区的名单不是领土边界",
+          "source_keys": [
+            "E20-T096-SRC-AREA",
+            "E20-T096-SRC-COL"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t096-10",
+          "claim": "共用货币与国家发行权的转换",
+          "source_keys": [
+            "E20-T096-SRC-MAL",
+            "E20-T096-SRC-SIN"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t096-11",
+          "claim": "1967年贬值改变储备风险",
+          "source_keys": [
+            "E20-T096-SRC-BOE",
+            "E20-T096-SRC-AGR",
+            "E20-T096-SRC-GEO"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        },
+        {
+          "section_id": "e20-t096-12",
+          "claim": "1968年的保证带有保留条件",
+          "source_keys": [
+            "E20-T096-SRC-AGR",
+            "E20-T096-SRC-BOE"
+          ],
+          "verification_depth": "对照该节列出的史料；各来源支持的具体内容见证据说明。"
+        }
+      ],
+      "related_story_ids": []
+    }
+  },
+  "chronology": [
+    {
+      "file": "data/stories/serial/chronology-1930-1939.json",
+      "add_events": [
+        {
+          "id": "E20-T096-RBI39",
+          "year": 1939,
+          "start_year": 1939,
+          "end_year": 1939,
+          "visible_from": 1939,
+          "date_label": "1939年",
+          "name": "印度储备银行进入战时卢比融资阶段",
+          "description": "印度储备银行行史将1939–1945列为战时阶段，回顾政府基于英镑资产获取卢比、货币扩张与通胀批评。",
+          "short_description": "印度储备银行行史将1939–1945列为战时阶段，回顾政府基于英镑资产获取卢比、货币扩张与通胀批评。",
+          "category": "economic",
+          "icon_code": "ECO",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T096-SRC-RBI"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民地战时融资、英镑余额与外汇管制"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "id": "E20-T096-SRC-RBI",
+          "publisher": "Reserve Bank of India",
+          "title": "Reserve Bank of India History: release of the volumes",
+          "label": "Reserve Bank of India｜Reserve Bank of India History: release of the volumes",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=14472",
+          "access": "印度央行官方行史说明：1939–1945的战时融资、卢比扩张及通胀批评。"
+        }
+      ]
+    },
+    {
+      "file": "data/stories/serial/chronology-1940-1949.json",
+      "add_events": [
+        {
+          "id": "E20-T096-FOOD42",
+          "year": 1942,
+          "start_year": 1942,
+          "end_year": 1942,
+          "visible_from": 1942,
+          "date_label": "1942年",
+          "name": "孟加拉粮食采购方案保留征用权",
+          "description": "印度政府1945年的调查报告回顾孟加拉省政府的第一项受控采购方案；区级官员获告知有必要时可以征用。",
+          "short_description": "印度政府1945年的调查报告回顾孟加拉省政府的第一项受控采购方案；区级官员获告知有必要时可以征用。",
+          "category": "economic",
+          "icon_code": "ECO",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T096-SRC-FIC"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民地战时融资、英镑余额与外汇管制"
+          }
+        },
+        {
+          "id": "E20-T096-HOLD47",
+          "year": 1947,
+          "start_year": 1947,
+          "end_year": 1947,
+          "visible_from": 1947,
+          "date_label": "1947年",
+          "name": "英国公布印度储备银行两个时点的英镑余额",
+          "description": "英国议会答复列1945年12月28日及1947年3月28日的持有量；不能把余额变动都归入一类贸易。",
+          "short_description": "英国议会答复列1945年12月28日及1947年3月28日的持有量；不能把余额变动都归入一类贸易。",
+          "category": "economic",
+          "icon_code": "ECO",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T096-SRC-IND"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民地战时融资、英镑余额与外汇管制"
+          }
+        },
+        {
+          "id": "E20-T096-UN47",
+          "year": 1947,
+          "start_year": 1947,
+          "end_year": 1947,
+          "visible_from": 1947,
+          "date_label": "1947年8月14日",
+          "name": "英印签署关于英镑余额的临时财政协定",
+          "description": "联合国所存协定第一条规定本协议采用的印度央行资产额，第二条设第二号账户。",
+          "short_description": "联合国所存协定第一条规定本协议采用的印度央行资产额，第二条设第二号账户。",
+          "category": "law",
+          "icon_code": "LAW",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T096-SRC-UN"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民地战时融资、英镑余额与外汇管制"
+          }
+        },
+        {
+          "id": "E20-T096-REV48",
+          "year": 1948,
+          "start_year": 1948,
+          "end_year": 1948,
+          "visible_from": 1948,
+          "date_label": "1948年",
+          "name": "英国与印度延续临时英镑安排",
+          "description": "印度议会委员会回顾：1948年1月为印度单独延长临时安排，对美元兑换作出与1947年不同的规定。",
+          "short_description": "印度议会委员会回顾：1948年1月为印度单独延长临时安排，对美元兑换作出与1947年不同的规定。",
+          "category": "law",
+          "icon_code": "LAW",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T096-SRC-PARLIND",
+            "E20-T096-SRC-IND-B"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民地战时融资、英镑余额与外汇管制"
+          }
+        },
+        {
+          "id": "E20-T096-COL49",
+          "year": 1949,
+          "start_year": 1949,
+          "end_year": 1949,
+          "visible_from": 1949,
+          "date_label": "1949年",
+          "name": "英国公布殖民地英镑资产汇总",
+          "description": "资产包含货币局资金、贷款与银行在伦敦的余额等，政府明确未提供个别殖民地拆分。",
+          "short_description": "资产包含货币局资金、贷款与银行在伦敦的余额等，政府明确未提供个别殖民地拆分。",
+          "category": "economic",
+          "icon_code": "ECO",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T096-SRC-COL"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民地战时融资、英镑余额与外汇管制"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "id": "E20-T096-SRC-FIC",
+          "publisher": "Government of India, Famine Inquiry Commission",
+          "title": "Report on Bengal (1945), printed p. 37",
+          "label": "Government of India, Famine Inquiry Commission｜Report on Bengal (1945), printed p. 37",
+          "url": "https://www.indiaofthepast.org/sites/indiaofthepast.org/files/pdf/1940s/bengalfamine/ficreportpart1.pdf#page=43",
+          "access": "原报告扫描，殖民省级机关在采购定额下授权征用；不能作为各地实际数量统计。"
+        },
+        {
+          "id": "E20-T096-SRC-IND",
+          "publisher": "UK Parliament",
+          "title": "Sterling Balances, 17 April 1947",
+          "label": "UK Parliament｜Sterling Balances, 17 April 1947",
+          "url": "https://hansard.parliament.uk/Commons/1947-04-17/debates/cc0670ed-4f1c-4094-bd9f-2a4de7c9ebca/SterlingBalances",
+          "access": "原答复列印度央行1945、1947两个具体时点英镑余额及解释。"
+        },
+        {
+          "id": "E20-T096-SRC-UN",
+          "publisher": "United Nations Treaty Series",
+          "title": "No. 176, UK–India Financial Agreement of 14 August 1947",
+          "label": "United Nations Treaty Series｜No. 176, UK–India Financial Agreement of 14 August 1947",
+          "url": "https://treaties.un.org/doc/publication/UNTS/Volume%2011/v11.pdf#page=390",
+          "access": "原件：第一、二条所定余额、账户划转，另见换文与临时安排。"
+        },
+        {
+          "id": "E20-T096-SRC-PARLIND",
+          "publisher": "Lok Sabha Estimates Committee",
+          "title": "Foreign Exchange and Foreign Aid, 1967",
+          "label": "Lok Sabha Estimates Committee｜Foreign Exchange and Foreign Aid, 1967",
+          "url": "https://eparlib.sansad.in/bitstream/123456789/57701/1/ec_04_30_1967.pdf#page=20",
+          "access": "印度议会委员会回顾1947协议及1948印度后续安排，区别可兑换数额和余额。"
+        },
+        {
+          "id": "E20-T096-SRC-IND-B",
+          "publisher": "Government of India",
+          "title": "Budget Speech 1947–48",
+          "label": "Government of India｜Budget Speech 1947–48",
+          "url": "https://www.indiabudget.gov.in/budget2024-25%28I%29/doc/bspeech/bs194748.pdf#page=12",
+          "access": "印度预算演说中的英镑余额、消费品与粮食进口及外汇政策。"
+        },
+        {
+          "id": "E20-T096-SRC-COL",
+          "publisher": "UK Parliament",
+          "title": "Sterling Balances, 25 May 1949",
+          "label": "UK Parliament｜Sterling Balances, 25 May 1949",
+          "url": "https://hansard.parliament.uk/Commons/1949-05-25/debates/4caa4503-6e55-4fc5-a20a-4a14ecf322e7/SterlingBalances",
+          "access": "原答复：殖民地英镑资产分类、两时点估计、排除项和不提供单殖民地拆分。"
+        }
+      ]
+    },
+    {
+      "file": "data/stories/serial/chronology-1950-1959.json",
+      "add_events": [
+        {
+          "id": "E20-T096-DOL50",
+          "year": 1950,
+          "start_year": 1950,
+          "end_year": 1950,
+          "visible_from": 1950,
+          "date_label": "1950年",
+          "name": "英国解释上一年有关政府的美元进口限制",
+          "description": "财政大臣称受黄金和美元储备压力，有关政府同意限制美元进口；逐地执行数字未见于答复。",
+          "short_description": "财政大臣称受黄金和美元储备压力，有关政府同意限制美元进口；逐地执行数字未见于答复。",
+          "category": "economic",
+          "icon_code": "ECO",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T096-SRC-DOL",
+            "E20-T096-SRC-POOL"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民地战时融资、英镑余额与外汇管制"
+          }
+        },
+        {
+          "id": "E20-T096-WP52",
+          "year": 1952,
+          "start_year": 1952,
+          "end_year": 1952,
+          "visible_from": 1952,
+          "date_label": "1952年",
+          "name": "英国公开延长英印余额释放安排的白皮书信息",
+          "description": "英国议会答复说明英印安排续至1957年，并区别可释放余额、货币储备及例外磋商。",
+          "short_description": "英国议会答复说明英印安排续至1957年，并区别可释放余额、货币储备及例外磋商。",
+          "category": "law",
+          "icon_code": "LAW",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T096-SRC-WP"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民地战时融资、英镑余额与外汇管制"
+          }
+        },
+        {
+          "id": "E20-T096-AREA56",
+          "year": 1956,
+          "start_year": 1956,
+          "end_year": 1956,
+          "visible_from": 1956,
+          "date_label": "1956年",
+          "name": "英国议会列出英联邦以外的部分英镑区成员",
+          "description": "英国财政部门依据外汇管制法列出法定清单，包含数个独立国家，不等于英国领土范围。",
+          "short_description": "英国财政部门依据外汇管制法列出法定清单，包含数个独立国家，不等于英国领土范围。",
+          "category": "law",
+          "icon_code": "LAW",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T096-SRC-AREA"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民地战时融资、英镑余额与外汇管制"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "id": "E20-T096-SRC-DOL",
+          "publisher": "UK Parliament",
+          "title": "Dollar Restrictions (Sterling Area), 14 November 1950",
+          "label": "UK Parliament｜Dollar Restrictions (Sterling Area), 14 November 1950",
+          "url": "https://hansard.parliament.uk/commons/1950-11-14/debates/a8272b1b-7ded-4a84-a3ff-7fc9a0af4793/DollarRestrictions%28SterlingArea%29",
+          "access": "英国次年回顾有关政府同意削减美元进口；未给逐地实施结果。"
+        },
+        {
+          "id": "E20-T096-SRC-POOL",
+          "publisher": "UK Parliament",
+          "title": "Orders of the Day, 14 July 1949",
+          "label": "UK Parliament｜Orders of the Day, 14 July 1949",
+          "url": "https://hansard.parliament.uk/commons/1949-07-14/debates/5cdcdbad-8754-45e8-bd23-30fe52ee4758/OrdersOfTheDay",
+          "access": "财政大臣阐明英国的美元进口计划、美元收入和中央储备问题。"
+        },
+        {
+          "id": "E20-T096-SRC-WP",
+          "publisher": "UK Parliament",
+          "title": "Indian Sterling Balances (White Paper), 20 February 1952",
+          "label": "UK Parliament｜Indian Sterling Balances (White Paper), 20 February 1952",
+          "url": "https://hansard.parliament.uk/Commons/1952-02-20/debates/c349dadb-4b5d-4277-a5a9-168fdf405569/IndianSterlingBalances%28WhitePaper%29",
+          "access": "英国政府公布延长英印安排、年度释放上限及磋商办法。"
+        },
+        {
+          "id": "E20-T096-SRC-AREA",
+          "publisher": "UK Parliament",
+          "title": "Currency Areas, 7 March 1956",
+          "label": "UK Parliament｜Currency Areas, 7 March 1956",
+          "url": "https://hansard.parliament.uk/Commons/1956-03-07/debates/b1d2629b-19fe-41ab-9572-d3be4f300613/CurrencyAreas",
+          "access": "政府依1947法解释英联邦以外的英镑区地域名单。"
+        }
+      ]
+    },
+    {
+      "file": "data/stories/serial/chronology-1960-1969.json",
+      "add_events": [
+        {
+          "id": "E20-T096-MAL67",
+          "year": 1967,
+          "start_year": 1967,
+          "end_year": 1967,
+          "visible_from": 1967,
+          "date_label": "1967年6月12日",
+          "name": "马来西亚中央银行接掌货币发行",
+          "description": "马来西亚央行在1967年6月12日取得实际发行职能，新加坡等也改行各自货币。",
+          "short_description": "马来西亚央行在1967年6月12日取得实际发行职能，新加坡等也改行各自货币。",
+          "category": "economic",
+          "icon_code": "ECO",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T096-SRC-MAL",
+            "E20-T096-SRC-SIN"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民地战时融资、英镑余额与外汇管制"
+          }
+        },
+        {
+          "id": "E20-T096-DEVAL67",
+          "year": 1967,
+          "start_year": 1967,
+          "end_year": 1967,
+          "visible_from": 1967,
+          "date_label": "1967年",
+          "name": "英镑贬值改变部分海外储备的美元价值",
+          "description": "英国货币当局公布汇率变化；持有人的影响取决于其储备组合和随后适用安排。",
+          "short_description": "英国货币当局公布汇率变化；持有人的影响取决于其储备组合和随后适用安排。",
+          "category": "economic",
+          "icon_code": "ECO",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T096-SRC-BOE",
+            "E20-T096-SRC-AGR"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民地战时融资、英镑余额与外汇管制"
+          }
+        },
+        {
+          "id": "E20-T096-AGR68",
+          "year": 1968,
+          "start_year": 1968,
+          "end_year": 1968,
+          "visible_from": 1968,
+          "date_label": "1968年",
+          "name": "英国与部分海外英镑区成员商定条件式储备保证",
+          "description": "年度报告记载逐地谈判的最低英镑份额及对满足条件的官方持有头寸的美元价值保证。",
+          "short_description": "年度报告记载逐地谈判的最低英镑份额及对满足条件的官方持有头寸的美元价值保证。",
+          "category": "law",
+          "icon_code": "LAW",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T096-SRC-AGR",
+            "E20-T096-SRC-BOE"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民地战时融资、英镑余额与外汇管制"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "id": "E20-T096-SRC-MAL",
+          "publisher": "Bank Negara Malaysia",
+          "title": "Significant milestones in the Malaysian Foreign Exchange Market",
+          "label": "Bank Negara Malaysia｜Significant milestones in the Malaysian Foreign Exchange Market",
+          "url": "https://www.bnm.gov.my/significant-milestones-in-the-malaysian-foreign-exchange-market",
+          "access": "当地央行历史：货币局固定汇价与1967接掌发行。"
+        },
+        {
+          "id": "E20-T096-SRC-SIN",
+          "publisher": "Monetary Authority of Singapore",
+          "title": "History of Currency in Singapore",
+          "label": "Monetary Authority of Singapore｜History of Currency in Singapore",
+          "url": "https://www.mas.gov.sg/currency/history-of-currency-in-singapore",
+          "access": "当地货币当局回顾共用货币与1967国家货币发行。"
+        },
+        {
+          "id": "E20-T096-SRC-BOE",
+          "publisher": "Bank of England",
+          "title": "Overseas Sterling Balances 1963–1973",
+          "label": "Bank of England｜Overseas Sterling Balances 1963–1973",
+          "url": "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1974/overseas-sterling-balances-1963-1973.pdf",
+          "access": "英格兰银行统计历史：1967贬值及1968协议，区分官方和私人头寸。"
+        },
+        {
+          "id": "E20-T096-SRC-AGR",
+          "publisher": "Bank of England",
+          "title": "Annual Report and Accounts, 1969",
+          "label": "Bank of England｜Annual Report and Accounts, 1969",
+          "url": "https://www.bankofengland.co.uk/-/media/boe/files/annual-report/1969/boe-1969.pdf#page=12",
+          "access": "年报说明1968逐地协议的最低持有比例和有条件美元价值保证。"
+        }
+      ]
+    }
+  ],
+  "spatial": {
+    "file": "data/twentieth-century-spatial-1960-1969.geojson",
+    "add_features": [
+      {
+        "type": "Feature",
+        "id": "e20-t096-london-devaluation-reference",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -0.12574,
+            51.50853
+          ]
+        },
+        "properties": {
+          "name": "伦敦 · 英镑政策与海外储备风险",
+          "start_year": 1967,
+          "end_year": 1967,
+          "display_kind": "political",
+          "summary_zh": "地点指英国货币政策机关所在城市，不标储备资产的实际保管场所或海外覆盖范围。",
+          "source_ids": [
+            "E20-T096-SRC-BOE",
+            "E20-T096-SRC-GEO"
+          ],
+          "source_urls": [
+            "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1974/overseas-sterling-balances-1963-1973.pdf",
+            "https://www.geonames.org/2643743/london.html"
+          ],
+          "named_anchors": [
+            "伦敦"
+          ],
+          "mapping_method": "有史料的具名地理参考点；仅示现代地名坐标，不表示历史边界或具体现场",
+          "related_event_ids": [
+            "E20-T096-DEVAL67"
+          ],
+          "historical_boundary_confirmed": false,
+          "fill_authorized": false,
+          "territorial_claim": false,
+          "area_sqkm": null,
+          "exclude_from_area_aggregation": true,
+          "stable_id": "e20-t096-london-devaluation-reference"
+        }
+      }
+    ]
+  },
+  "checks": {
+    "sections": 12,
+    "source_count": 16,
+    "event_links": 14,
+    "new_event_count": 12,
+    "reused_event_count": 2,
+    "decades": [
+      1930,
+      1940,
+      1950,
+      1960
+    ],
+    "visible_paragraph_characters": 3142,
+    "source_and_event_references_valid": true,
+    "same_id_collision_with_main": false,
+    "main_spatial_id_collision": false,
+    "geometry_types": [
+      "Point"
+    ],
+    "main_applied": false,
+    "browser_verified": false,
+    "independent_review_complete": false
+  }
+}
