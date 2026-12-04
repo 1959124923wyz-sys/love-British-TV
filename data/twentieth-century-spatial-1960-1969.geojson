@@ -625,6 +625,47 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t055-tiko61-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t102-kinshasa-reference",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.31357,
+          -4.32758
+        ]
+      },
+      "properties": {
+        "name": "利奥波德维尔（今金沙萨）｜独立政治与公共档案",
+        "start_year": 1960,
+        "end_year": 1965,
+        "display_kind": "political",
+        "summary_zh": "仅用城市名及现址参照，不是行动现场或历史控制范围。",
+        "source_ids": [
+          "E20-T102-SRC-G",
+          "E20-T102-SRC-S",
+          "E20-T102-SRC-GA"
+        ],
+        "source_urls": [
+          "https://www.geonames.org/2314302/kinshasa.html",
+          "https://bokundoli.org/doc/discours-du-30-juin-1960-de-patrice-lumumba/",
+          "https://digitallibrary.un.org/record/205973"
+        ],
+        "named_anchors": [
+          "利奥波德维尔／金沙萨"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T102-SPEECH"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t102-kinshasa-reference"
+      }
     }
   ]
 }

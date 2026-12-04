@@ -4245,6 +4245,45 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t056-up15-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t042-berbera-policy",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.01432,
+          10.43959
+        ]
+      },
+      "properties": {
+        "name": "柏培拉｜索马里兰沿海行政",
+        "start_year": 1910,
+        "end_year": 1910,
+        "display_kind": "political",
+        "summary_zh": "现代柏培拉城市参考点，关联英国沿海行政政策，并非历史控制范围。",
+        "source_ids": [
+          "E20-T042-SRC-L",
+          "E20-T042-SRC-G"
+        ],
+        "source_urls": [
+          "https://api.parliament.uk/historic-hansard/lords/1910/apr/06/somaliland",
+          "https://www.geonames.org/64435/berbera.html"
+        ],
+        "named_anchors": [
+          "柏培拉"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T042-WITHDRAW"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t042-berbera-policy"
+      }
     }
   ]
 }
