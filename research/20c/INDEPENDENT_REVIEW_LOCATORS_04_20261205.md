@@ -1,0 +1,17 @@
+# 爱英TV 20世纪独审｜史料定位补件 04
+
+针对 [#739 送审版本](https://github.com/1959124923wyz-sys/love-British-TV/tree/70db0301cd0c033d92914525a7e99badadf8ac16)与[逐段任务表](INDEPENDENT_REVIEW_QUEUE_20261205.csv)。供审核人查证，不是独审结论或上线确认。
+
+| 任务表 | 有效定位 | 核查界限 |
+| --- | --- | --- |
+| T026 §1 | [英国国家档案馆宣传资料指南](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/propaganda/)列工作档 FO 1110、报告 FO 975；[档案馆开放目录附表，PDF页16](https://cdn.nationalarchives.gov.uk/documents/appendix1-05-06.pdf#page=16)列 FO 1110/1612–2131 为1961–1967年部门公文系列。 | 指南和目录证实部门隶属及分类，不单独证明印尼境内具体文本的作者、流传或政治效果。 |
+| T035 §10 | [FRUS 伊朗篇第二版文件375](https://history.state.gov/historicaldocuments/frus1951-54IranEd2/d375)，末尾附件 “Summary of the Terms of the Oil Agreement”；[FRUS 第X卷文件424，印刷页924–925](https://history.state.gov/historicaldocuments/frus1952-54v10/d424)，谈判方对AIOC入股份额的立场。 | 文件375主文是美国情报估计，附件是协议摘要；公司入股的谈判方案不能与对伊朗的净利润分成互换，也不等于生效股比。 |
+| T077 §1 | [澳大利亚宪法原颁文本](https://www.legislation.gov.au/C2004Q00685/asmade/1901-01-01/text/original/epub/OEBPS/document_1/document_1.html)，§§106–107、122；[全国调查第2章](https://humanrights.gov.au/bringing-them-home/the-report/part-2-tracing-the-history/chapter-2-national-overview.html)供儿童制度对照。 | 宪法分列州保留权与联邦领地治理，不单独证明某年的实际分离行为或各州制度一致。 |
+| T077 §4 | [全国调查第8章南澳](https://humanrights.gov.au/bringing-them-home/the-report/part-2-tracing-the-history/chapter-8-south-australia.html)1911年州法段与当时一般儿童福利法段；[第9章北领地](https://humanrights.gov.au/bringing-them-home/the-report/part-2-tracing-the-history/chapter-9-northern-territory.html)有关转交联邦和条例的段落。 | 不把州法监护授权与北领地条例等同，也不把一般福利途径事后算入某一专门法条。 |
+| T077 §7 | [全国调查第6章塔斯马尼亚](https://humanrights.gov.au/bringing-them-home/the-report/part-2-tracing-the-history/chapter-6-tasmania.html)，1935年法、1960年法及巴伦角岛家庭相关段。 | 1935年正式题名为 Infants Welfare Act 1935；宜在整理书目和中文标题时保留英文全名，以区别后来的 Child Welfare Act 1960。调查所述1937–1970年的案例并非全归1935年法。 |
+| T079 §9 | [新西兰文化与遗产部专题](https://nzhistory.govt.nz/whina-cooper-leads-land-march-parliament)，正文开头两段及 memorial of rights 递交段。 | 这是政府历史专题，尚未查请愿书原件。可核递交地点与诉求；到场者与签名人不作同一计数。 |
+| T080 §2 | [1919年萨摩亚疫情调查原报告，AJHR 1919 I, H-31c](https://paperspast.natlib.govt.nz/parliamentary/AJHR1919-I.2.2.4.46)，第 I、II 项分别核输入与扩散，并与[新西兰官方疫情史](https://nzhistory.govt.nz/page/influenza-samoa)对照。 | 报告是当时的行政调查，不是全体岛民的陈述；疫情与行政责任可以核对，不推出全岛一致的政治立场。 |
+| T102 §9 | [联合国秘书长报告 S/5784](https://digitallibrary.un.org/record/608936?ln=en)及[联合国《宪章实践汇编》第98条，PDF页63](https://legal.un.org/repertory/art98/english/rep_supp3_vol4_art98.pdf#page=63)；[联合国 1964 年鉴 PDF页265](https://digitallibrary.un.org/record/118480/files/%5EST_%5EDPI_850--DPI_850-EN.pdf#page=265)对照。 | 现标题“民事援助继续”有证据；正文中的“民事计划仍继续”出版前宜改为“ONUC名下的民事行动项目正式结束，联合国系统的技术援助继续”，避免把项目与援助相混。 |
+| T109 §1 | [FRUS 1939 卷 I，第 V 节文件564–592](https://history.state.gov/historicaldocuments/frus1939v01/ch13)，先核564对外呼吁及569英国外交回复；[红十字国际委员会1923年规则草案历史说明](https://ihl-databases.icrc.org/en/ihl-treaties/hague-rules-1923?activeTab=historical)。 | 呼吁与回函是外交行为，1923年文本是规则草案；两类文件均不能自动证明实地遵守情况。 |
+| T109 §2 | [英国议会 1939 年下院记录之政府总体说明](https://api.parliament.uk/historic-hansard/commons/1939/sep/07/general-situation)、[苏格兰接收安排](https://api.parliament.uk/historic-hansard/commons/1939/sep/07/scotland)及[同年教育答复](https://hansard.parliament.uk/commons/1939-11-16/debates/2dfc4a56-8856-4837-b9ab-02ce0f4d94fb/Education)。 | 议会记录核计划对象、地方机构和自主参加；对单个家庭的实际安排仍需私信或名册，不能从行政方案补写。 |
+| T109 §3 | [1939年《个人伤害（紧急规定）法》原颁文本](https://www.legislation.gov.uk/ukpga/Geo6/2-3/82/enacted)，§§1(1)–(2)、8(1)。 | 受管制的民事伤害、民防志愿者服务伤害及支付资格分别定义；法律授权不等同于所有受伤者都实际获赔。 |
