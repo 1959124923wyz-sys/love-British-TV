@@ -1,0 +1,968 @@
+{
+  "schema": "atlas-20c-candidate-integration-v1",
+  "topic": "E20-T098",
+  "status": "not_applied_to_main",
+  "registry": {
+    "file": "data/stories/serial/index.json",
+    "append_topic": {
+      "id": "E20-T098-COLLECTIONS-PROVENANCE-AND-RESTITUTION-1900-1999",
+      "title": "殖民文物流转：馆藏档案、来源缺口与返还",
+      "origin_year": 1900,
+      "historical_end_year": 1999,
+      "period": "1900—1999年",
+      "region": "英国、尼日利亚、埃塞俄比亚、阿奥特亚罗瓦新西兰与纽约",
+      "research_window": {
+        "start_year": 1900,
+        "end_year": 1999
+      },
+      "status": "editorial_review",
+      "publication_review": "not_submitted",
+      "review_chapter_start": 1950,
+      "article_file": "data/stories/serial/e20-t098-collections-provenance-and-restitution-1900-1999.json",
+      "event_ids": [
+        "E20-T098-LAGOS",
+        "E20-T098-BM63",
+        "E20-T098-U70",
+        "E20-T098-U78",
+        "E20-T098-UN97",
+        "E20-T098-VA83",
+        "E20-T098-MAO88",
+        "E20-T098-MAO99",
+        "E20-T098-MET91",
+        "E20-T098-U95"
+      ],
+      "segments": [],
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "source_register_path": "research/20c/T098_EVIDENCE_REGISTER.json",
+      "source_register_state": "candidate_production_pending_independent_review",
+      "review_entry_required": true,
+      "review_event_ids": [
+        "E20-T098-LAGOS",
+        "E20-T098-BM63",
+        "E20-T098-U70",
+        "E20-T098-U78",
+        "E20-T098-UN97",
+        "E20-T098-VA83",
+        "E20-T098-MAO88",
+        "E20-T098-MAO99",
+        "E20-T098-MET91",
+        "E20-T098-U95"
+      ],
+      "review_feature_ids": [
+        "e20-t098-lagos-collections"
+      ],
+      "review_route_ids": []
+    }
+  },
+  "article": {
+    "file": "data/stories/serial/e20-t098-collections-provenance-and-restitution-1900-1999.json",
+    "contents": {
+      "schema": "atlas-major-story-v1",
+      "id": "E20-T098-COLLECTIONS-PROVENANCE-AND-RESTITUTION-1900-1999",
+      "title": "殖民文物流转：馆藏档案、来源缺口与返还",
+      "subtitle": "贝宁宫廷饰牌、埃塞俄比亚圣物和毛利祖先归还",
+      "region": "英国、尼日利亚、埃塞俄比亚、阿奥特亚罗瓦新西兰与纽约",
+      "start_year": 1900,
+      "end_year": 1999,
+      "period": "1900—1999年",
+      "lead": "文物出现在展柜里，只证明它有一段展陈经历。它出自哪里、为什么离开、后来如何转入另一家馆、谁曾主张归还，都需要各自的证据。本索引用可查证的贝宁宫廷饰牌和埃塞俄比亚圣物说明殖民物链如何进入博物馆，又以毛利代表争取迎回祖先的过程呈现源社群的行动。以编号和出处关联既有专题，不重复计算物品；缺失的流转经过保持空白。",
+      "sections": [
+        {
+          "id": "e20-t098-1",
+          "heading": "按单件藏品追索，而不是计算掠夺总数",
+          "period_start_year": 1950,
+          "period_end_year": 1950,
+          "source_keys": [
+            "E20-T098-SRC-M",
+            "E20-T098-SRC-K",
+            "E20-T098-SRC-V"
+          ],
+          "paragraphs": [
+            "总索引的基本单位是一件可以辨识的物品或一组有共同记录的物品。制作地、原保管机构、首次进馆、不同机构间移交、退出馆藏及后来返还，要按来源分成不同字段。某一节点空白不应由前后所有者推断补上。",
+            "同一物若在伦敦、拉各斯和纽约均登记，它产生不同机构的档案记录，却不会因为移动而变成三件。已有地区专题记载原始剥夺的主体和后果；本索引用编号、题名及文书互联，不把移交、入藏、交易各自再按一次掠夺计数。",
+            "把物品返回原籍、返还给权利人、借给机构陈列、由某馆暂时保管分别表示。读者看到实物在某座城市，不表示这座城市的博物馆拥有它，也不能由馆方目录推断原持有者曾经放弃主张。",
+            "这个办法让同一展品的不同现有标签可以共存：现代馆藏目录使用机构的录入文字，来源社群的名称可以标明原语或习惯叫法，法律文件使用的分类则用于解释某项权限。检索并置这些名称，不意味着它们彼此同义。"
+          ]
+        },
+        {
+          "id": "e20-t098-2",
+          "heading": "贝宁宫廷物品的原始语境",
+          "period_start_year": 1950,
+          "period_end_year": 1950,
+          "source_keys": [
+            "E20-T098-SRC-M",
+            "E20-T098-SRC-K"
+          ],
+          "paragraphs": [
+            "宫廷饰牌来自今天尼日利亚贝宁城所在地区的历史贝宁王国，不能与现代贝宁共和国的地名混用。博物馆目录将此类作品与埃多工匠和宫廷图像传统相关联；这些信息与它们随后成为欧洲馆藏是两件不同的事。",
+            "十九世纪英国军方在殖民侵略中掠夺了宫廷藏品，随后部分物品进入大英博物馆。追索时应从查明某件物在宫廷所处的关系和语境开始，不能把后来入馆的‘捐赠’当作原保管方已经同意流出的证据。",
+            "联合整理的馆方声明把两块可确认的饰牌与原出处连接起来。作品名是帮助检索档案的译名，不能代表制作人或来源社区的完整命名体系；保留原馆藏题名、中文说明和原语族群名，方便后续对照。"
+          ]
+        },
+        {
+          "id": "e20-t098-3",
+          "heading": "从英国馆藏到尼日利亚机构",
+          "period_start_year": 1950,
+          "period_end_year": 1951,
+          "source_keys": [
+            "E20-T098-SRC-M",
+            "E20-T098-SRC-K",
+            "E20-T098-SRC-L"
+          ],
+          "paragraphs": [
+            "[[E20-T098-LAGOS|两块贝宁宫廷饰牌从大英博物馆转入尼日利亚国家馆藏体系]]。纽约大都会艺术博物馆与尼日利亚国家博物馆与古迹委员会发布的联合声明，把这一转移放在1950—1951年。",
+            "大都会的目录指出这批作品经多种方式移交，包括出售、交换及捐赠。每件物的对价或确切法律形式须看个别文书；本展不把这一阶段笼统写成英国归还全部物品，也不把后来开设的馆舍填作早期交接现场。",
+            "同期尼日利亚方面在建立本国保管与展览机构，例如在拉各斯组织馆藏。地图只标现代拉各斯城市作阅读入口；没有交接地点和运输记录，因此不画伦敦到拉各斯的航迹。"
+          ]
+        },
+        {
+          "id": "e20-t098-4",
+          "heading": "未办理退藏的饰牌怎样重新入市",
+          "period_start_year": 1951,
+          "period_end_year": 1991,
+          "source_keys": [
+            "E20-T098-SRC-M",
+            "E20-T098-SRC-K",
+            "E20-T098-SRC-B"
+          ],
+          "paragraphs": [
+            "联合声明明确说，两件饰牌并未办完尼方馆藏退出程序，却以不明时间和不明情形进入国际市场。该空白是一项可展示的证据结论，而不是可以忽略的过渡；它关系到谁有权处置、谁需要说明物品怎样离开。",
+            "档案允许逐件保留英国馆藏、尼日利亚馆藏以及后来私人持有与纽约入藏的节点，但节点之间缺乏证据之处不画路径。将这些节点紧接起来，会使观众误以为每步有合法连续的产权记录和清楚日期。",
+            "即使公开出版物为某年入馆留下清晰的记录，也不能解决更早一段经手链的未知。由两家机构后来协同核对而发现的缺口，对馆藏研究有独立价值，并非只能等每一项疑问都有答案时才公开。",
+            "来源状态还可以影响解释馆方过去用过的描述。二十世纪的藏品清单可能把一件物写作私人赠品；后来研究补入原来登记过的国家馆藏，会让这件物的来历变得更完整，但较早赠品记录仍须保留作为历史证据。对两份说法的差别，不能简单用新版覆盖而不留出处。"
+          ]
+        },
+        {
+          "id": "e20-t098-5",
+          "heading": "大英博物馆的退藏约束",
+          "period_start_year": 1963,
+          "period_end_year": 1963,
+          "source_keys": [
+            "E20-T098-SRC-A",
+            "E20-T098-SRC-M"
+          ],
+          "paragraphs": [
+            "[[E20-T098-BM63|《1963年大英博物馆法》规定转让馆藏的授权边界]]。原始版法律列出受托人处置藏品的条件及特定转移条款。它提供了判断机构权限的文献基础，并不是一条适用所有英国博物馆的类似规定。",
+            "在发生交易或争议的年份读对应版本。不能拿1963年的法律去断定1950年代一项转移是否有权办理，也不能把后来的修订自动套给较早的个案。必要时查馆章、既有合同和转移当年的书面授权。",
+            "法律限制回答的是机构在某时间范围内具有什么可执行权限；历史剥夺、伦理责任和源社区的主张要另拿证据分析。受托人缺乏某种处置权限，不等于没有证据显示取得经过存在强制。"
+          ]
+        },
+        {
+          "id": "e20-t098-6",
+          "heading": "1970年公约的范围与条件",
+          "period_start_year": 1970,
+          "period_end_year": 1970,
+          "source_keys": [
+            "E20-T098-SRC-U"
+          ],
+          "paragraphs": [
+            "[[E20-T098-U70|联合国教科文组织通过防止非法进出口和所有权转让的文化财产公约]]。原文第七条规定了特定条件下的合作。物品是不是列入目录、何时被盗与进口、有关国家何时受约束，都改变所需的证据。",
+            "文物先从原语境被强制带走，再经不止一国的市场流转，往往跨越多代法律。展览只把公约当作该时期国际协作的一项制度变化，不直接用它去认定以前跨境的所有物品均应循同一公约机制返还。",
+            "某件物如果并不落入第七条特定条件，仍可继续查双边谈判、馆际协议与其他可用依据。法律边界有助于把历史叙事、机构负责人与可履行的返还程序说清楚，不把三者压成同一项判断。"
+          ]
+        },
+        {
+          "id": "e20-t098-7",
+          "heading": "早期取得的文物如何进入返还谈判",
+          "period_start_year": 1978,
+          "period_end_year": 1997,
+          "source_keys": [
+            "E20-T098-SRC-I",
+            "E20-T098-SRC-UN"
+          ],
+          "paragraphs": [
+            "[[E20-T098-U78|教科文组织建立促进返还文化财产的政府间委员会]]。作为常设政府间机制，它可帮助有关国家处理1970年公约不适用的争议。其调解作用与法院命令、直接行政移交并不相同。",
+            "[[E20-T098-UN97|联大决议支持文物返还、清单建设和双边协商]]。国家间合作不仅涉及商谈，也依赖可核验的馆藏档案。只公开正在展出的物品并不能说明库藏中有哪些来源有疑点的登记。",
+            "总索引把促成对话的机构、正式协议当事人和交付对象分开。若协商对象包括博物馆、国家机关和来源社群，应在来源允许时分别列出，而不是由持有机关代表所有人描述历史。"
+          ]
+        },
+        {
+          "id": "e20-t098-8",
+          "heading": "埃塞俄比亚圣物与维多利亚和阿尔伯特博物馆",
+          "period_start_year": 1983,
+          "period_end_year": 1983,
+          "source_keys": [
+            "E20-T098-SRC-V",
+            "E20-T098-SRC-N"
+          ],
+          "paragraphs": [
+            "[[E20-T098-VA83|英国《1983年国家遗产法》为V&A馆藏管理设定制度框架]]。V&A记录了与埃塞俄比亚正教传统相关的金冠和圣杯由英国政府长期出借给馆方，二十世纪这段借藏不能按当时已转入永久馆藏登记。",
+            "馆方也指出，它的一件埃塞俄比亚《诗篇》在早期清册上记有教堂出处，但入英经过并不明确。基于清单可以登记出处名称，用这条清单不能推定负责转移的具体人员和方法。",
+            "展示圣物首先需要交代宗教用途与原来所属的社群，而不是只说明贵金属或把馆藏标签当作完整分类。金冠与圣杯在二十世纪大多处于借藏状态，后来馆方述及的永久收录是二十一世纪的结果，不计入本展的二十世纪移转。"
+          ]
+        },
+        {
+          "id": "e20-t098-9",
+          "heading": "毛利争取迎回祖先：地位不等于所有权",
+          "period_start_year": 1988,
+          "period_end_year": 1999,
+          "source_keys": [
+            "E20-T098-SRC-T",
+            "E20-T098-SRC-H"
+          ],
+          "paragraphs": [
+            "[[E20-T098-MAO88|毛利代表在伦敦反对出售一位经保存的祖先遗存]]。新西兰国家博物馆Te Papa记录，毛利领袖格雷厄姆·拉蒂默为制止出售采取行动，并在1988年成为该祖先遗存的法定监护人。",
+            "[[E20-T098-MAO99|毛利代表、政府部门和Te Papa讨论归还事宜]]。馆方记录表明，1999年的讨论是后续国家计划形成之前的一环。祖先遗存相关社群、同意与安置问题，不适合直接套用一般文物所有权和商业交易字段。",
+            "对祖先遗存，本索引使用‘受照护’、‘归还后裔’等与资料相称的措辞。它可以记录源社群的行动与政策日期，但不制作图片目录、公开敏感安置地或把人类遗存直接加入‘掠夺物件数’。"
+          ]
+        },
+        {
+          "id": "e20-t098-10",
+          "heading": "九十年代的入馆记录与国际规则",
+          "period_start_year": 1991,
+          "period_end_year": 1995,
+          "source_keys": [
+            "E20-T098-SRC-K",
+            "E20-T098-SRC-B",
+            "E20-T098-SRC-D",
+            "E20-T098-SRC-M"
+          ],
+          "paragraphs": [
+            "[[E20-T098-MET91|纽约大都会登记收受佩尔斯的捐赠]]。当年出版物可与个件目录和后来联合声明一起读，区分‘机构何时接收’与‘早前移转是否已有授权’。目录更新能补全部分链条，也可能正式注明以前的链条无法核实。",
+            "[[E20-T098-U95|通过1995年《被盗或非法出口文物公约》]]。国际统一私法协会公约第十条限定公约自身的时间适用范围，也说明不适用并不使更早的非法交易合法，不限制依其他途径主张返还。",
+            "不可将不同年份的国际文书理解为同一套规则。大都会物品收入记录用于核对一个馆藏节点，国际公约用于说明某类返还程序；二者都不提供整个市场或所有原籍国案件的统一结论。"
+          ]
+        },
+        {
+          "id": "e20-t098-11",
+          "heading": "如何读这张地图",
+          "period_start_year": 1950,
+          "period_end_year": 1999,
+          "source_keys": [
+            "E20-T098-SRC-L",
+            "E20-T098-SRC-M",
+            "E20-T098-SRC-T",
+            "E20-T098-SRC-I"
+          ],
+          "paragraphs": [
+            "地图先提供可以确认的地理参照，再连接文本。拉各斯标记指出与尼日利亚国家馆藏相连的城市，不是特定库房、收藏地点的精确定位，不表示出入界线，也不说明任何一段具体运输已经查证。",
+            "未知的出处用缺失标记，不用估算值。两家机构对同一件物的时间写法不一致时，应保留各自来源、版本和说法，待原编号、入馆记录或过户文本能够调和；浏览页面不声称读过未曾调阅的历史底卷。",
+            "这是一批跨专题的索引样例，后续可增加其他地区已有实证的物链。读者可在总索引看连续性，也可回到地区专题查殖民机构和当地反抗；两处指向同一研究对象时，保存交叉引用而不重复统计。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "E20-T098-SRC-M",
+          "publisher": "纽约大都会艺术博物馆与尼日利亚国家博物馆与古迹委员会",
+          "title": "Joint announcement on the return of three works",
+          "label": "纽约大都会艺术博物馆与尼日利亚国家博物馆与古迹委员会｜Joint announcement on the return of three works",
+          "url": "https://www.metmuseum.org/ja/press-releases/met-and-ncmm-announcement-2021-news",
+          "access": "联合正式声明；两饰牌的1950–1951年转移、未退藏离开以及1991年入藏。"
+        },
+        {
+          "id": "E20-T098-SRC-K",
+          "publisher": "纽约大都会艺术博物馆",
+          "title": "Plaque: Junior Court Official with Sword",
+          "label": "纽约大都会艺术博物馆｜Plaque: Junior Court Official with Sword",
+          "url": "https://www.metmuseum.org/art/collection/search/316495",
+          "access": "个件馆藏与来源说明，现已不属于该馆馆藏。"
+        },
+        {
+          "id": "E20-T098-SRC-B",
+          "publisher": "纽约大都会艺术博物馆",
+          "title": "Recent Acquisitions: A Selection, 1990–1991",
+          "label": "纽约大都会艺术博物馆｜Recent Acquisitions: A Selection, 1990–1991",
+          "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Recent_Acquisitions_A_Selection_1990_1991_The_Metropolitan_Museum_of_Art_Bulletin_v_49_no_2_Fall_1991.pdf#page=83",
+          "access": "当时馆方公告佩尔斯交付的收藏，与个件和联合声明对读。"
+        },
+        {
+          "id": "E20-T098-SRC-A",
+          "publisher": "英国立法数据库",
+          "title": "British Museum Act 1963, section 5 as enacted",
+          "label": "英国立法数据库｜British Museum Act 1963, section 5 as enacted",
+          "url": "https://www.legislation.gov.uk/ukpga/1963/24/section/5/enacted",
+          "access": "原立法版本第5条，须结合第3、9条。"
+        },
+        {
+          "id": "E20-T098-SRC-U",
+          "publisher": "联合国教科文组织",
+          "title": "Convention on illicit import, export and transfer of ownership of cultural property",
+          "label": "联合国教科文组织｜Convention on illicit import, export and transfer of ownership of cultural property",
+          "url": "https://www.unesco.org/en/legal-affairs/convention-means-prohibiting-and-preventing-illicit-import-export-and-transfer-ownership-cultural",
+          "access": "1970年公约原文第7及21条。"
+        },
+        {
+          "id": "E20-T098-SRC-I",
+          "publisher": "联合国教科文组织",
+          "title": "Intergovernmental Committee for Return and Restitution",
+          "label": "联合国教科文组织｜Intergovernmental Committee for Return and Restitution",
+          "url": "https://www.unesco.org/en/fight-illicit-trafficking/return-and-restitution?hub=87398",
+          "access": "创建机关、1978年授权文件及权限说明。"
+        },
+        {
+          "id": "E20-T098-SRC-UN",
+          "publisher": "联合国大会",
+          "title": "Return or restitution of cultural property to the countries of origin, A/RES/52/24",
+          "label": "联合国大会｜Return or restitution of cultural property to the countries of origin, A/RES/52/24",
+          "url": "https://digitallibrary.un.org/record/250132",
+          "access": "1997年决议原始登记。"
+        },
+        {
+          "id": "E20-T098-SRC-N",
+          "publisher": "英国立法数据库",
+          "title": "National Heritage Act 1983, section 6 as enacted",
+          "label": "英国立法数据库｜National Heritage Act 1983, section 6 as enacted",
+          "url": "https://www.legislation.gov.uk/ukpga/1983/47/section/6/enacted",
+          "access": "原始第6条，V&A转移的法定约束及例外条件。"
+        },
+        {
+          "id": "E20-T098-SRC-V",
+          "publisher": "维多利亚和阿尔伯特博物馆",
+          "title": "Ethiopian collections at the V&A",
+          "label": "维多利亚和阿尔伯特博物馆｜Ethiopian collections at the V&A",
+          "url": "https://www.vam.ac.uk/articles/ethiopian-collections-at-the-vampa",
+          "access": "V&A自存清单及物链调查叙述，金冠圣杯借藏和《诗篇》出处不确定。"
+        },
+        {
+          "id": "E20-T098-SRC-T",
+          "publisher": "新西兰国家博物馆 Te Papa Tongarewa",
+          "title": "Repatriation: How it all began",
+          "label": "新西兰国家博物馆 Te Papa Tongarewa｜Repatriation: How it all began",
+          "url": "https://www.tepapa.govt.nz/learn/for-museums-and-galleries/how-guides/collection-management/collection-management-repatriatio-5",
+          "access": "机构回顾1988年的毛利行动及祖先的法定监护。"
+        },
+        {
+          "id": "E20-T098-SRC-H",
+          "publisher": "新西兰国家博物馆 Te Papa Tongarewa",
+          "title": "Te Papa repatriation documentation",
+          "label": "新西兰国家博物馆 Te Papa Tongarewa｜Te Papa repatriation documentation",
+          "url": "https://www.tepapa.govt.nz/assets/76067/1755742386-part-2-oia-whangarei-repatriation.pdf#page=35",
+          "access": "馆方公开文件所载1999年跨机构讨论。"
+        },
+        {
+          "id": "E20-T098-SRC-D",
+          "publisher": "国际统一私法协会",
+          "title": "1995 UNIDROIT Convention on Stolen or Illegally Exported Cultural Objects",
+          "label": "国际统一私法协会｜1995 UNIDROIT Convention on Stolen or Illegally Exported Cultural Objects",
+          "url": "https://www.unidroit.org/instruments/cultural-property/1995-convention/",
+          "access": "公约原文，第10条专门说明时间适用与其他救济。"
+        },
+        {
+          "id": "E20-T098-SRC-L",
+          "publisher": "GeoNames",
+          "title": "Lagos",
+          "label": "GeoNames｜Lagos",
+          "url": "https://www.geonames.org/2332459/lagos.html",
+          "access": "仅现代城市参照坐标。"
+        }
+      ],
+      "topic_source_claims": [
+        {
+          "section_id": "e20-t098-1",
+          "claim": "按单件藏品追索，而不是计算掠夺总数",
+          "source_keys": [
+            "E20-T098-SRC-M",
+            "E20-T098-SRC-K",
+            "E20-T098-SRC-V"
+          ],
+          "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+        },
+        {
+          "section_id": "e20-t098-2",
+          "claim": "贝宁宫廷物品的原始语境",
+          "source_keys": [
+            "E20-T098-SRC-M",
+            "E20-T098-SRC-K"
+          ],
+          "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+        },
+        {
+          "section_id": "e20-t098-3",
+          "claim": "从英国馆藏到尼日利亚机构",
+          "source_keys": [
+            "E20-T098-SRC-M",
+            "E20-T098-SRC-K",
+            "E20-T098-SRC-L"
+          ],
+          "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+        },
+        {
+          "section_id": "e20-t098-4",
+          "claim": "未办理退藏的饰牌怎样重新入市",
+          "source_keys": [
+            "E20-T098-SRC-M",
+            "E20-T098-SRC-K",
+            "E20-T098-SRC-B"
+          ],
+          "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+        },
+        {
+          "section_id": "e20-t098-5",
+          "claim": "大英博物馆的退藏约束",
+          "source_keys": [
+            "E20-T098-SRC-A",
+            "E20-T098-SRC-M"
+          ],
+          "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+        },
+        {
+          "section_id": "e20-t098-6",
+          "claim": "1970年公约的范围与条件",
+          "source_keys": [
+            "E20-T098-SRC-U"
+          ],
+          "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+        },
+        {
+          "section_id": "e20-t098-7",
+          "claim": "早期取得的文物如何进入返还谈判",
+          "source_keys": [
+            "E20-T098-SRC-I",
+            "E20-T098-SRC-UN"
+          ],
+          "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+        },
+        {
+          "section_id": "e20-t098-8",
+          "claim": "埃塞俄比亚圣物与维多利亚和阿尔伯特博物馆",
+          "source_keys": [
+            "E20-T098-SRC-V",
+            "E20-T098-SRC-N"
+          ],
+          "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+        },
+        {
+          "section_id": "e20-t098-9",
+          "claim": "毛利争取迎回祖先：地位不等于所有权",
+          "source_keys": [
+            "E20-T098-SRC-T",
+            "E20-T098-SRC-H"
+          ],
+          "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+        },
+        {
+          "section_id": "e20-t098-10",
+          "claim": "九十年代的入馆记录与国际规则",
+          "source_keys": [
+            "E20-T098-SRC-K",
+            "E20-T098-SRC-B",
+            "E20-T098-SRC-D",
+            "E20-T098-SRC-M"
+          ],
+          "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+        },
+        {
+          "section_id": "e20-t098-11",
+          "claim": "如何读这张地图",
+          "source_keys": [
+            "E20-T098-SRC-L",
+            "E20-T098-SRC-M",
+            "E20-T098-SRC-T",
+            "E20-T098-SRC-I"
+          ],
+          "verification_depth": "按出处注明的核验深度，读作一项有界主张。"
+        }
+      ],
+      "related_story_ids": []
+    }
+  },
+  "chronology": [
+    {
+      "file": "data/stories/serial/chronology-1950-1959.json",
+      "add_events": [
+        {
+          "id": "E20-T098-LAGOS",
+          "year": 1950,
+          "start_year": 1950,
+          "end_year": 1950,
+          "visible_from": 1950,
+          "date_label": "1950—1951年",
+          "name": "两块贝宁宫廷饰牌转入尼日利亚国家馆藏体系",
+          "description": "馆方联合声明核实了移交阶段；个件方式或确切日期有待原档。",
+          "short_description": "馆方联合声明核实了移交阶段；个件方式或确切日期有待原档。",
+          "category": "political",
+          "icon_code": "POLITICAL",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T098-SRC-M",
+            "E20-T098-SRC-K"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民文物流转：馆藏档案、来源缺口与返还"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "id": "E20-T098-SRC-M",
+          "publisher": "纽约大都会艺术博物馆与尼日利亚国家博物馆与古迹委员会",
+          "title": "Joint announcement on the return of three works",
+          "label": "纽约大都会艺术博物馆与尼日利亚国家博物馆与古迹委员会｜Joint announcement on the return of three works",
+          "url": "https://www.metmuseum.org/ja/press-releases/met-and-ncmm-announcement-2021-news",
+          "access": "联合正式声明；两饰牌的1950–1951年转移、未退藏离开以及1991年入藏。"
+        },
+        {
+          "id": "E20-T098-SRC-K",
+          "publisher": "纽约大都会艺术博物馆",
+          "title": "Plaque: Junior Court Official with Sword",
+          "label": "纽约大都会艺术博物馆｜Plaque: Junior Court Official with Sword",
+          "url": "https://www.metmuseum.org/art/collection/search/316495",
+          "access": "个件馆藏与来源说明，现已不属于该馆馆藏。"
+        }
+      ]
+    },
+    {
+      "file": "data/stories/serial/chronology-1960-1969.json",
+      "add_events": [
+        {
+          "id": "E20-T098-BM63",
+          "year": 1963,
+          "start_year": 1963,
+          "end_year": 1963,
+          "visible_from": 1963,
+          "date_label": "1963年",
+          "name": "《大英博物馆法》规定处置馆藏的授权与限制",
+          "description": "原版第5条规定大英博物馆受托人处置藏品的条件。",
+          "short_description": "原版第5条规定大英博物馆受托人处置藏品的条件。",
+          "category": "political",
+          "icon_code": "POLITICAL",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T098-SRC-A"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民文物流转：馆藏档案、来源缺口与返还"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "id": "E20-T098-SRC-A",
+          "publisher": "英国立法数据库",
+          "title": "British Museum Act 1963, section 5 as enacted",
+          "label": "英国立法数据库｜British Museum Act 1963, section 5 as enacted",
+          "url": "https://www.legislation.gov.uk/ukpga/1963/24/section/5/enacted",
+          "access": "原立法版本第5条，须结合第3、9条。"
+        }
+      ]
+    },
+    {
+      "file": "data/stories/serial/chronology-1970-1979.json",
+      "add_events": [
+        {
+          "id": "E20-T098-U70",
+          "year": 1970,
+          "start_year": 1970,
+          "end_year": 1970,
+          "visible_from": 1970,
+          "date_label": "1970年",
+          "name": "教科文组织通过文物进出口及所有权转让公约",
+          "description": "该公约对适用条件与国家义务作出区分。",
+          "short_description": "该公约对适用条件与国家义务作出区分。",
+          "category": "political",
+          "icon_code": "POLITICAL",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T098-SRC-U"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民文物流转：馆藏档案、来源缺口与返还"
+          }
+        },
+        {
+          "id": "E20-T098-U78",
+          "year": 1978,
+          "start_year": 1978,
+          "end_year": 1978,
+          "visible_from": 1978,
+          "date_label": "1978年",
+          "name": "教科文组织设立文物返还政府间委员会",
+          "description": "帮助国家协商处理有关争议。",
+          "short_description": "帮助国家协商处理有关争议。",
+          "category": "political",
+          "icon_code": "POLITICAL",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T098-SRC-I"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民文物流转：馆藏档案、来源缺口与返还"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "id": "E20-T098-SRC-U",
+          "publisher": "联合国教科文组织",
+          "title": "Convention on illicit import, export and transfer of ownership of cultural property",
+          "label": "联合国教科文组织｜Convention on illicit import, export and transfer of ownership of cultural property",
+          "url": "https://www.unesco.org/en/legal-affairs/convention-means-prohibiting-and-preventing-illicit-import-export-and-transfer-ownership-cultural",
+          "access": "1970年公约原文第7及21条。"
+        },
+        {
+          "id": "E20-T098-SRC-I",
+          "publisher": "联合国教科文组织",
+          "title": "Intergovernmental Committee for Return and Restitution",
+          "label": "联合国教科文组织｜Intergovernmental Committee for Return and Restitution",
+          "url": "https://www.unesco.org/en/fight-illicit-trafficking/return-and-restitution?hub=87398",
+          "access": "创建机关、1978年授权文件及权限说明。"
+        }
+      ]
+    },
+    {
+      "file": "data/stories/serial/chronology-1980-1989.json",
+      "add_events": [
+        {
+          "id": "E20-T098-VA83",
+          "year": 1983,
+          "start_year": 1983,
+          "end_year": 1983,
+          "visible_from": 1983,
+          "date_label": "1983年",
+          "name": "英国国家遗产法约束V&A馆藏处置",
+          "description": "法律授权与长期借藏链应分别追踪。",
+          "short_description": "法律授权与长期借藏链应分别追踪。",
+          "category": "political",
+          "icon_code": "POLITICAL",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T098-SRC-N",
+            "E20-T098-SRC-V"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民文物流转：馆藏档案、来源缺口与返还"
+          }
+        },
+        {
+          "id": "E20-T098-MAO88",
+          "year": 1988,
+          "start_year": 1988,
+          "end_year": 1988,
+          "visible_from": 1988,
+          "date_label": "1988年",
+          "name": "毛利代表取得一位经保存祖先遗存的法定监护",
+          "description": "Te Papa记载拉蒂默反对出售，成为法定监护人。",
+          "short_description": "Te Papa记载拉蒂默反对出售，成为法定监护人。",
+          "category": "political",
+          "icon_code": "POLITICAL",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T098-SRC-T"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民文物流转：馆藏档案、来源缺口与返还"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "id": "E20-T098-SRC-N",
+          "publisher": "英国立法数据库",
+          "title": "National Heritage Act 1983, section 6 as enacted",
+          "label": "英国立法数据库｜National Heritage Act 1983, section 6 as enacted",
+          "url": "https://www.legislation.gov.uk/ukpga/1983/47/section/6/enacted",
+          "access": "原始第6条，V&A转移的法定约束及例外条件。"
+        },
+        {
+          "id": "E20-T098-SRC-V",
+          "publisher": "维多利亚和阿尔伯特博物馆",
+          "title": "Ethiopian collections at the V&A",
+          "label": "维多利亚和阿尔伯特博物馆｜Ethiopian collections at the V&A",
+          "url": "https://www.vam.ac.uk/articles/ethiopian-collections-at-the-vampa",
+          "access": "V&A自存清单及物链调查叙述，金冠圣杯借藏和《诗篇》出处不确定。"
+        },
+        {
+          "id": "E20-T098-SRC-T",
+          "publisher": "新西兰国家博物馆 Te Papa Tongarewa",
+          "title": "Repatriation: How it all began",
+          "label": "新西兰国家博物馆 Te Papa Tongarewa｜Repatriation: How it all began",
+          "url": "https://www.tepapa.govt.nz/learn/for-museums-and-galleries/how-guides/collection-management/collection-management-repatriatio-5",
+          "access": "机构回顾1988年的毛利行动及祖先的法定监护。"
+        }
+      ]
+    },
+    {
+      "file": "data/stories/serial/chronology-1990-1999.json",
+      "add_events": [
+        {
+          "id": "E20-T098-MET91",
+          "year": 1991,
+          "start_year": 1991,
+          "end_year": 1991,
+          "visible_from": 1991,
+          "date_label": "1991年",
+          "name": "大都会艺术博物馆登记佩尔斯捐赠",
+          "description": "联合声明与馆藏出版物对应；不说明更早流出已授权。",
+          "short_description": "联合声明与馆藏出版物对应；不说明更早流出已授权。",
+          "category": "political",
+          "icon_code": "POLITICAL",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T098-SRC-B",
+            "E20-T098-SRC-M",
+            "E20-T098-SRC-K"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民文物流转：馆藏档案、来源缺口与返还"
+          }
+        },
+        {
+          "id": "E20-T098-U95",
+          "year": 1995,
+          "start_year": 1995,
+          "end_year": 1995,
+          "visible_from": 1995,
+          "date_label": "1995年",
+          "name": "国际统一私法协会被盗或非法出口文物公约通过",
+          "description": "第10条规定时间范围，不排除其他途径。",
+          "short_description": "第10条规定时间范围，不排除其他途径。",
+          "category": "political",
+          "icon_code": "POLITICAL",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T098-SRC-D"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民文物流转：馆藏档案、来源缺口与返还"
+          }
+        },
+        {
+          "id": "E20-T098-UN97",
+          "year": 1997,
+          "start_year": 1997,
+          "end_year": 1997,
+          "visible_from": 1997,
+          "date_label": "1997年",
+          "name": "联合国大会就文化财产返还通过决议",
+          "description": "倡议双边协商、公开工作与文化财产清单。",
+          "short_description": "倡议双边协商、公开工作与文化财产清单。",
+          "category": "political",
+          "icon_code": "POLITICAL",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T098-SRC-UN"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民文物流转：馆藏档案、来源缺口与返还"
+          }
+        },
+        {
+          "id": "E20-T098-MAO99",
+          "year": 1999,
+          "start_year": 1999,
+          "end_year": 1999,
+          "visible_from": 1999,
+          "date_label": "1999年",
+          "name": "毛利代表、政府机构和Te Papa讨论迎回祖先遗存",
+          "description": "为此后制度化支持铺路，保留原社群主导和监护用语。",
+          "short_description": "为此后制度化支持铺路，保留原社群主导和监护用语。",
+          "category": "political",
+          "icon_code": "POLITICAL",
+          "lat": null,
+          "lng": null,
+          "source_ids": [
+            "E20-T098-SRC-H",
+            "E20-T098-SRC-T"
+          ],
+          "geo_precision": "unlocated",
+          "historical_control_boundary_verified": false,
+          "territorial_claim": false,
+          "fill_authorized": false,
+          "area_sqkm": null,
+          "significance": {
+            "level": 6,
+            "rationale": "殖民文物流转：馆藏档案、来源缺口与返还"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "id": "E20-T098-SRC-M",
+          "publisher": "纽约大都会艺术博物馆与尼日利亚国家博物馆与古迹委员会",
+          "title": "Joint announcement on the return of three works",
+          "label": "纽约大都会艺术博物馆与尼日利亚国家博物馆与古迹委员会｜Joint announcement on the return of three works",
+          "url": "https://www.metmuseum.org/ja/press-releases/met-and-ncmm-announcement-2021-news",
+          "access": "联合正式声明；两饰牌的1950–1951年转移、未退藏离开以及1991年入藏。"
+        },
+        {
+          "id": "E20-T098-SRC-K",
+          "publisher": "纽约大都会艺术博物馆",
+          "title": "Plaque: Junior Court Official with Sword",
+          "label": "纽约大都会艺术博物馆｜Plaque: Junior Court Official with Sword",
+          "url": "https://www.metmuseum.org/art/collection/search/316495",
+          "access": "个件馆藏与来源说明，现已不属于该馆馆藏。"
+        },
+        {
+          "id": "E20-T098-SRC-B",
+          "publisher": "纽约大都会艺术博物馆",
+          "title": "Recent Acquisitions: A Selection, 1990–1991",
+          "label": "纽约大都会艺术博物馆｜Recent Acquisitions: A Selection, 1990–1991",
+          "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Recent_Acquisitions_A_Selection_1990_1991_The_Metropolitan_Museum_of_Art_Bulletin_v_49_no_2_Fall_1991.pdf#page=83",
+          "access": "当时馆方公告佩尔斯交付的收藏，与个件和联合声明对读。"
+        },
+        {
+          "id": "E20-T098-SRC-UN",
+          "publisher": "联合国大会",
+          "title": "Return or restitution of cultural property to the countries of origin, A/RES/52/24",
+          "label": "联合国大会｜Return or restitution of cultural property to the countries of origin, A/RES/52/24",
+          "url": "https://digitallibrary.un.org/record/250132",
+          "access": "1997年决议原始登记。"
+        },
+        {
+          "id": "E20-T098-SRC-T",
+          "publisher": "新西兰国家博物馆 Te Papa Tongarewa",
+          "title": "Repatriation: How it all began",
+          "label": "新西兰国家博物馆 Te Papa Tongarewa｜Repatriation: How it all began",
+          "url": "https://www.tepapa.govt.nz/learn/for-museums-and-galleries/how-guides/collection-management/collection-management-repatriatio-5",
+          "access": "机构回顾1988年的毛利行动及祖先的法定监护。"
+        },
+        {
+          "id": "E20-T098-SRC-H",
+          "publisher": "新西兰国家博物馆 Te Papa Tongarewa",
+          "title": "Te Papa repatriation documentation",
+          "label": "新西兰国家博物馆 Te Papa Tongarewa｜Te Papa repatriation documentation",
+          "url": "https://www.tepapa.govt.nz/assets/76067/1755742386-part-2-oia-whangarei-repatriation.pdf#page=35",
+          "access": "馆方公开文件所载1999年跨机构讨论。"
+        },
+        {
+          "id": "E20-T098-SRC-D",
+          "publisher": "国际统一私法协会",
+          "title": "1995 UNIDROIT Convention on Stolen or Illegally Exported Cultural Objects",
+          "label": "国际统一私法协会｜1995 UNIDROIT Convention on Stolen or Illegally Exported Cultural Objects",
+          "url": "https://www.unidroit.org/instruments/cultural-property/1995-convention/",
+          "access": "公约原文，第10条专门说明时间适用与其他救济。"
+        }
+      ]
+    }
+  ],
+  "spatial": {
+    "file": "data/twentieth-century-spatial-1950-1959.geojson",
+    "add_features": [
+      {
+        "type": "Feature",
+        "id": "e20-t098-lagos-collections",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            3.39467,
+            6.45407
+          ]
+        },
+        "properties": {
+          "name": "拉各斯｜尼日利亚国家馆藏",
+          "start_year": 1950,
+          "end_year": 1951,
+          "display_kind": "political",
+          "summary_zh": "关联两块饰牌转入尼日利亚的报道；仅现代城市参考点，不代表实际交付现场。",
+          "source_ids": [
+            "E20-T098-SRC-L",
+            "E20-T098-SRC-M",
+            "E20-T098-SRC-K"
+          ],
+          "source_urls": [
+            "https://www.geonames.org/2332459/lagos.html",
+            "https://www.metmuseum.org/ja/press-releases/met-and-ncmm-announcement-2021-news",
+            "https://www.metmuseum.org/art/collection/search/316495"
+          ],
+          "named_anchors": [
+            "拉各斯"
+          ],
+          "mapping_method": "仅示现代具名地点，不表示历史边界",
+          "related_event_ids": [
+            "E20-T098-LAGOS"
+          ],
+          "historical_boundary_confirmed": false,
+          "fill_authorized": false,
+          "territorial_claim": false,
+          "area_sqkm": null,
+          "exclude_from_area_aggregation": true,
+          "stable_id": "e20-t098-lagos-collections"
+        }
+      }
+    ]
+  },
+  "checks": {
+    "sections": 11,
+    "source_count": 13,
+    "event_links": 10,
+    "new_event_count": 10,
+    "reused_event_count": 0,
+    "decades": [
+      1950,
+      1960,
+      1970,
+      1980,
+      1990
+    ],
+    "visible_paragraph_characters": 3034,
+    "source_and_event_references_valid": true,
+    "same_id_collision_with_main": false,
+    "main_spatial_id_collision": false,
+    "geometry_types": [
+      "Point"
+    ],
+    "main_applied": false,
+    "browser_verified": false,
+    "independent_review_complete": false
+  },
+  "limitations": [
+    "索引为三个可核验的示范案例，不假称覆盖全部藏品。",
+    "不描写武器或掠夺战术，不公开祖先遗存图片与敏感安置地点。",
+    "尚未独审、桌面验收或发布。"
+  ]
+}
