@@ -1460,19 +1460,16 @@ function renderNineteenthSpatial(){
    marker.addTo(nineteenthSiteMarkers);
    continue;
   }
-  L.circleMarker([lat,lon],{
-   atlasIslandFeature:feature,interactive:false,
-   pane:'controlAreaPane',renderer:wartimeRenderer,
-   radius:0,weight:0,opacity:0,fill:false,fillOpacity:0,
+  // Point-only island records are metadata carriers, never SVG circle markers.
+  // Their only visible and clickable representation is AtlasIslandLocators.
+  const anchor=L.layerGroup();
+  anchor.options={atlasIslandFeature:site,interactive:false,
    color:stage?.controller==='british'&&['administrative','local_governance'].includes(p.display_kind)?mapTint('administration'):color,
-   bubblingMouseEvents:false,className:'atlas-19c-site'
-  }).bindTooltip(hoverCard(site.properties.name,site.properties.summary_zh),{
-   pane:'eventTooltipPane',className:'atlas-hover',direction:'auto',offset:[12,0]
-  }).on('click',e=>{
-   if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);
-   if(p.opens_area_id&&window.historicOverlapDossier?.openAt?.(L.latLng(lat,lon),'site-marker',p.opens_area_id))return;
-   openTerritoryDossier(site);
-  }).addTo(group);
+   atlasIslandOpen:()=>{
+    if(p.opens_area_id&&window.historicOverlapDossier?.openAt?.(L.latLng(lat,lon),'site-marker',p.opens_area_id))return;
+    openTerritoryDossier(site);
+   }};
+  anchor.addTo(group);
  }
  syncNineteenthSiteVisibility();
 }
