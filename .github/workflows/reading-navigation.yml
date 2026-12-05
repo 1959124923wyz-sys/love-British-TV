@@ -1,0 +1,38 @@
+name: Atlas reading navigation regression
+on:
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'js/history-stories.js'
+      - 'css/history-stories.css'
+      - 'index.html'
+      - 'scripts/test_reading_navigation.cjs'
+      - 'scripts/browser_reading_navigation.py'
+      - '.github/workflows/reading-navigation.yml'
+permissions:
+  contents: read
+jobs:
+  state-regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/test_reading_navigation.cjs
+  desktop:
+    needs: state-regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/atlas-reading-navigation.log 2>&1 &
+          python3 scripts/browser_reading_navigation.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reading-navigation-desktop
+          path: browser-smoke-results/reading-navigation-*.png
+          if-no-files-found: ignore

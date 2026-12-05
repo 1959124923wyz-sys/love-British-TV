@@ -193,8 +193,14 @@ workspace.addEventListener('transitionend',event=>{
   map.invalidateSize({pan:false});
  }
 });
-function openPanel(which){
+function openPanel(which,preserveReading=false){
  cancelEventListClick();
+ if(which==='dossier'&&!preserveReading){
+  stopPlay();cancelMapFocus(true);
+  selected='';selectedItemYear=null;
+  document.querySelectorAll('.event-item.selected').forEach(n=>n.classList.remove('selected'));
+  window.HistoryStories?.onReset?.();
+ }else if(which!=='dossier')window.HistoryStories?.onPanelHidden?.();
  // One readable sidebar at a time, including the desktop layout.
  // This prevents the historical dossier from obscuring the map or timeline.
  if(which==='dossier'){
@@ -209,6 +215,7 @@ function openPanel(which){
 function togglePanel(which){
  cancelEventListClick();
  workspace.classList.toggle(which==='sidebar'?'sidebar-collapsed':'dossier-collapsed');
+ if(workspace.classList.contains('dossier-collapsed'))window.HistoryStories?.onPanelHidden?.();
  syncMobileEventsButton();syncPanels();
 }
 const categoryName={political:'王室授权',voyage:'航海行动',claim:'王室宣称',status:'研究结论'};
@@ -240,7 +247,7 @@ function syncMapLayers(){
   input.parentElement.classList.toggle('selected',input.checked);
   input.parentElement.setAttribute('aria-label',(id==='mapLayerTerritory'?'版图':'事件')+(input.checked?'已显示':'已隐藏'));
  }
- if(!events){focusedEventId=null;focusRequestToken++;}
+ if(!events)cancelMapFocus();
  if(atlas){renderEventList();refreshHistoricalLayers();}
 }
 let seventeenthSpatialEvidence=null,seventeenthRegionalStudies=null,seventeenthColonialClaims=null,seventeenth5aiRealGeometry=null;
@@ -294,7 +301,21 @@ const findPlaceAcrossChapters=id=>[atlas,atlasFirstMerged,atlasEleventh,atlasTen
 let activeClusterKey=null,expandedPinned=false,clusterCloseTimer=null;
 // Transient focus target; historical event coordinates remain immutable.
 let focusedEventId=null,focusRequestToken=0;
+// Invalidate deferred pan and its settling callback before another user action.
+function cancelMapFocus(redraw=false,stopMotion=true){
+ const hadFocus=focusedEventId!==null;
+ focusedEventId=null;focusRequestToken++;
+ if(hadFocus&&stopMotion)map.stop();
+ if(hadFocus&&redraw&&atlas)renderPoints();
+}
 let clusterObstacles=[];
+// Retain geographic hub positions, reproject after any viewport pan.
+function clusterObstaclesForViewport(excludedKey){
+ return clusterObstacles.filter(p=>p.key!==excludedKey).map(p=>{
+  const at=map.latLngToContainerPoint(p.latlng);
+  return {x:at.x,y:at.y,key:p.key};
+ });
+}
 const cancelClusterClose=()=>{if(clusterCloseTimer){clearTimeout(clusterCloseTimer);clusterCloseTimer=null}};
 function closeCluster(){cancelClusterClose();activeClusterKey=null;expandedPinned=false;groups.clusterExpanded.clearLayers()}
 function scheduleClusterClose(){cancelClusterClose();if(!expandedPinned)clusterCloseTimer=setTimeout(()=>{if(!expandedPinned)closeCluster()},480)}
@@ -340,6 +361,7 @@ function conciseRegionTitle(name){
 }
 function openDossier(item,typ){
  if(!item)return;
+ stopPlay();cancelMapFocus(true);
  const candidate=typ==='candidate',route=typ==='route',place=typ==='place';
  selected=item.id;
  selectedItemYear=(typ==='event'||typ==='route')&&Number.isFinite(Number(item.year))?Number(item.year):null;
@@ -356,7 +378,7 @@ function openDossier(item,typ){
   (readerCopy.clean(description)?'<p>'+escapeHTML(readerCopy.clean(description))+'</p>':'')+representativeNote+
   (window.HistoryStories?.eventLinkMarkup?.(item,typ)||'')+locateAction+
   (showEventSources?listSources(item.source_ids,item):'');
- openPanel('dossier');
+ openPanel('dossier',true);
  window.HistoryStories?.onEventOpened?.(item,typ);
  const locateButton=$('dossierBody').querySelector('[data-locate-event]');
  if(locateButton){
@@ -481,7 +503,7 @@ function openCollection(items,title){
  openPanel('dossier');
  $('dossierBody').querySelectorAll('.cluster-entry').forEach(btn=>btn.addEventListener('click',()=>{const x=choices[Number(btn.dataset.record)];openDossier(x.item,x.type)}));
 }
-function resetDossier(){cancelEventListClick();window.HistoryStories?.onReset?.();selected='';selectedItemYear=null;focusedEventId=null;focusRequestToken++;$('dossierBody').innerHTML=infoDefault;document.querySelectorAll('.event-item').forEach(n=>n.classList.remove('selected'));workspace.classList.add('dossier-collapsed');if(!isCompactMap())workspace.classList.remove('sidebar-collapsed');syncMobileEventsButton();syncPanels();if(atlas)renderPoints()}
+function resetDossier(){cancelEventListClick();window.HistoryStories?.onReset?.();selected='';selectedItemYear=null;cancelMapFocus();$('dossierBody').innerHTML=infoDefault;document.querySelectorAll('.event-item').forEach(n=>n.classList.remove('selected'));workspace.classList.add('dossier-collapsed');if(!isCompactMap())workspace.classList.remove('sidebar-collapsed');syncMobileEventsButton();syncPanels();if(atlas)renderPoints()}
 
 // Only event symbols use this rolling window. Map territories remain tied to
 // the selected single year and cannot be combined into an invented 4-year border.
@@ -609,8 +631,7 @@ function focusEventFromSidebar(item){
  const options=arguments[1]||{};
  if(!item)return;
  if(!options.keepDossier)openDossier(item,'event');
- focusRequestToken++;
- focusedEventId=null;
+ cancelMapFocus();
  if(!canLocateEvent(item,year)){
   renderPoints();
   return;
@@ -660,7 +681,7 @@ function expandCluster(group,pin=false){
  }
  const pt=map.latLngToContainerPoint(group.latlng),size=map.getSize();
  const spacing=34,diameter=28,margin=14;
- const otherPoints=clusterObstacles.filter(p=>p.key!==key);
+ const otherPoints=clusterObstaclesForViewport(key);
  const layouts=[];
  const widths=[Math.min(count,5),Math.min(count,4),Math.min(count,3)];
  for(const cols of [...new Set(widths)]){
@@ -706,6 +727,11 @@ function expandCluster(group,pin=false){
   marker.addTo(groups.clusterExpanded);
  });
 }
+function eventRecordsForMap(records,focusId,atYear){
+ if(!focusId||records.some(e=>e.id===focusId))return records;
+ const target=window.atlasStoryBridge?.eventById(focusId);
+ return canLocateEvent(target,atYear)?records.concat(target):records;
+}
 function renderPoints(){
  // Screen-space regrouping restores compact anchor markers on year/zoom/layer changes.
  closeCluster();
@@ -719,7 +745,8 @@ function renderPoints(){
   mapNode.classList.toggle('atlas-density-'+mode,densityMode===mode);
  }
  if($('toggleEvents').checked||focusedEventId){
-  for(const e of (year>=1600?seventeenthEventsForWindow(year):atlas.events)){
+  const displayEvents=eventRecordsForMap(year>=1600?seventeenthEventsForWindow(year):atlas.events,focusedEventId,year);
+  for(const e of displayEvents){
    if(!occurredByYear(e,year))continue;
    if(!Number.isFinite(e.lat)||!Number.isFinite(e.lng))continue;
    if(!$('toggleEvents').checked&&e.id!==focusedEventId)continue;
@@ -760,11 +787,8 @@ function renderPoints(){
   }
   group.items.push(record);
  }
- // Obstacles contain all visible group hubs and singleton icons in container pixels.
- clusterObstacles=nearby.map(g=>{
-  const at=map.latLngToContainerPoint(g.latlng);
-  return {x:at.x,y:at.y,key:g.items.map(x=>x.item.id).sort().join('|')};
- });
+ // Save hub locations, not stale container pixels: viewport projection happens on expansion.
+ clusterObstacles=nearby.map(g=>({latlng:g.latlng,key:g.items.map(x=>x.item.id).sort().join('|')}));
  // QA: source records entering the point renderer must be preserved 1:1
  // in cluster membership, irrespective of historical importance.
  const densityAudit=Object.freeze({
@@ -2477,6 +2501,9 @@ function renderTimelineAvailability(){
 function renderTimelineNavigation(){
  if(!chapterRegistry)return;
  const cent=$('centuryNav'),start=chapterRegistry.navigation.firstCentury,end=chapterRegistry.navigation.lastCentury;
+ const focusedControl=document.activeElement;
+ const focusCentury=cent.contains(focusedControl)?focusedControl.dataset.century:null;
+ const focusDecade=$('chapterTrack').contains(focusedControl)?focusedControl.dataset.decade:null;
  cent.innerHTML=Array.from({length:(end-start)/100+1},(_,i)=>{
   const century=start+i*100,chosen=Math.floor(browsingDecade/100)*100===century;
   // Also retain a subtle cue showing the period the map is actually displaying.
@@ -2511,7 +2538,11 @@ function renderTimelineNavigation(){
    timelineStatus(decade+'—'+(decade+9)+'年暂无地图资料，仍显示'+year+'年。');
    return;
   }
-  stopPlay();setYear(Math.max(decade,chapter.start));
+  const target=Math.max(decade,chapter.start);
+  if(target>availableYearCap()){
+   timelineStatus(target+'年暂无已加载地图，仍显示'+year+'年。');return;
+  }
+  stopPlay();setYear(target);
  }));
  $('browseDecadePrev').disabled=browsingDecade<=chapterRegistry.navigation.firstDecade;
  $('browseDecadeNext').disabled=browsingDecade>=2050;
@@ -2525,22 +2556,33 @@ function renderTimelineNavigation(){
  const nextPageChapter=storyPreviewChapterForDecade(1850);
  $('latestPreviewChapter').hidden=browsingDecade!==1800||!nextPageChapter;
  renderTimelineAvailability();
+ if(focusCentury!=null)cent.querySelector('[data-century="'+focusCentury+'"]')?.focus({preventScroll:true});
+ if(focusDecade!=null)frame.querySelector('[data-decade="'+focusDecade+'"]')?.focus({preventScroll:true});
 }
 function setYear(v){
- const requested=Math.round(Number(v)||1497);
+ const value=Number(v);
+ if(v===null||String(v).trim()===''||!Number.isFinite(value)){
+  $('jumpYear').value=year;$('yearRange').value=year;
+  timelineStatus('请输入有效年份。');return false;
+ }
+ const requested=Math.round(value);
  const next=Math.max(1497,Math.min(availableYearCap(),requested));
  const chosen=next>=1600?serialPreviewByDecade.get(decadeForYear(next)):next>=1590?atlasEleventh:next>=1580?atlasTenth:next>=1570?atlasNinth:next>=1560?atlasEighth:next>=1550?atlasSeventh:next>=1540?atlasSixth:next>=1530?atlasFifth:next>=1520?atlasFourth:next>=1510?atlasThird:atlasFirstMerged;
- if(!chosen){timelineStatus(next+'年的事件正在加载。请稍后再试。');return;}
+ if(!chosen){
+  $('jumpYear').value=year;$('yearRange').value=year;
+  timelineStatus(next+'年的事件暂未加载，地图仍显示'+year+'年。');return false;
+ }
+ if(next!==year){cancelMapFocus();window.HistoryStories?.onYearChanged?.();}
  const zoomCap=next>=1700?streetZoom:regionalZoom;
  if(map.getMaxZoom()!==zoomCap)map.setMaxZoom(zoomCap);
  $('jumpYear').value=next;
  if(next>=1600){
   const changed=next!==year;
   if(selectedItemYear!==null&&selectedItemYear>next){
+   window.HistoryStories?.onReset?.();
    selected='';selectedItemYear=null;
    $('dossierBody').innerHTML='<div class="dossier-kicker">历史专题 · '+next+'年</div><h2>当年历史</h2><p>请选择历史事件。</p>';
   }
-  focusedEventId=null;focusRequestToken++;
   if(atlas&&chosen!==atlas)$('showFullChapterArchive').checked=false;
   year=next;atlas=chosen;
   updateDossierMapAction();
@@ -2587,11 +2629,11 @@ function setYear(v){
  if($('toggleKingdom').checked&&!map.hasLayer(groups.kingdom))map.addLayer(groups.kingdom);
  // Keep map viewport and open dossier; avoid displaying a selected event from the future.
  if(selectedItemYear!==null&&selectedItemYear>next){
+  window.HistoryStories?.onReset?.();
   selected='';selectedItemYear=null;
   $('dossierBody').innerHTML='<div class="dossier-kicker">历史地图 · '+next+'年</div><h2>当年历史</h2><p>请选择此时已发生的历史记录。</p>';
  }
- if(focusedEventId&&!chosen.events.some(e=>e.id===focusedEventId&&occurredByYear(e,next)))focusedEventId=null;
- focusRequestToken++;
+ // Explicit focus is cleared consistently for all centuries above.
  // Full-archive preview belongs to one chapter; never carry future events into the next.
  if(atlas&&chosen!==atlas)$('showFullChapterArchive').checked=false;
  const changedYear=year!==next;
@@ -2697,8 +2739,23 @@ function setYear(v){
  if(changedYear)$('eventList').scrollTop=0;
   $('prevYear').disabled=year<=1497;
 }
-function stopPlay(){if(timer){clearInterval(timer);timer=null;$('playBtn').textContent='▶'}}
-function togglePlay(){if(timer){stopPlay();return}const animationEnd=availableYearCap();if(year>=animationEnd)setYear(1497);$('playBtn').textContent='Ⅱ';timer=setInterval(()=>{if(year>=animationEnd){stopPlay();return}setYear(year+1)},1250)}
+function syncPlaybackButton(playing){
+ const btn=$('playBtn');btn.textContent=playing?'Ⅱ':'▶';
+ btn.setAttribute('aria-label',playing?'暂停时间轴':'播放时间轴');
+ btn.setAttribute('aria-pressed',String(playing));
+}
+function stopPlay(){if(timer!==null){clearInterval(timer);timer=null;}syncPlaybackButton(false);}
+function togglePlay(){
+ if(timer!==null){stopPlay();return;}
+ if(year>=availableYearCap()){setYear(1497);if(year!==1497)return;}
+ if(year>=availableYearCap()){timelineStatus('当前没有后续已加载年份。');return;}
+ syncPlaybackButton(true);
+ timer=setInterval(()=>{
+  if(year>=availableYearCap()){stopPlay();return;}
+  const before=year;setYear(before+1);
+  if(year===before||year>=availableYearCap())stopPlay();
+ },1250);
+}
 async function loadKingdomBoundaries(){
  // ONS regional geometry is MODERN and only a geographic reference, never a 1497 boundary reconstruction.
  try{
@@ -4354,15 +4411,17 @@ $('showSeventeenthClaimDirectory').addEventListener('click',openSeventeenthClaim
 $('yearRange').addEventListener('input',e=>{stopPlay();if(atlas)setYear(e.target.value)});
 function jumpToEnteredYear(){
  if(!atlas)return;
+ stopPlay();
  const raw=$('jumpYear').value.trim(),v=Number(raw);
  if(!/^\d{4}$/.test(raw)||!Number.isInteger(v)||v<1497||v>availableYearCap()){
   $('jumpYear').value=year;
   timelineStatus('请输入1497—'+availableYearCap()+'之间的年份。');return;
  }
  if(!chapterForYear(v)){
-  timelineStatus(v+'年的事件正在加载。请稍后再试。');return;
+  $('jumpYear').value=year;
+  timelineStatus(v+'年的事件暂未加载，地图仍显示'+year+'年。');return;
  }
- stopPlay();setYear(v);
+ setYear(v);
 }
 $('jumpYear').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();jumpToEnteredYear()}});
 $('jumpYear').addEventListener('change',e=>{
@@ -4378,7 +4437,7 @@ $('playBtn').addEventListener('click',()=>{if(atlas)togglePlay()});
 $('resetDossier').addEventListener('click',resetDossier);
 ['toggleKingdom','toggleRoutes','toggleCandidates','toggleClaims','toggleEvents','toggleMinorEvents'].forEach(id=>$(id).addEventListener('change',()=>{
  // Explicitly hiding the event layer must remove any temporary double-click focus.
- if(id==='toggleEvents'&&!$('toggleEvents').checked){focusedEventId=null;focusRequestToken++}
+ if(id==='toggleEvents'&&!$('toggleEvents').checked)cancelMapFocus()
  if(atlas)renderPoints();
 }));
 // Separate 18C cartography module has an explicit internal facade because the Atlas
@@ -4452,6 +4511,10 @@ $('clearSeventeenthEventSearch').addEventListener('click',()=>{
  if(atlas)renderEventList();
  $('seventeenthEventSearch').focus();
 });
+// A deliberate drag supersedes the scheduled sidebar pan; do not fight the reader.
+let dragClearedFocus=false;
+map.on('dragstart',()=>{dragClearedFocus=focusedEventId!==null;cancelMapFocus(false,false);closeCluster()});
+map.on('dragend',()=>{if(dragClearedFocus&&atlas)renderPoints();dragClearedFocus=false;});
 map.on('zoomend',syncNineteenthSiteVisibility);
 map.on('zoomend',()=>{if(atlas){if(year>lastPublishedYear){renderPoints();renderSeventeenthSpatialEvidence();renderSeventeenthRegionalStudies();renderEighteenthAcadiaControlCores();renderEighteenthReviewEvidenceCores();return;}renderPoints();renderControlAreas();renderWartimeControls();renderSeventhControlSites();renderEighthControlSites();renderNinthControlSites();renderTenthControlSites();renderEleventhControlCores();renderEleventhInfluenceAreas();renderTenthInvasionImpactAreas();renderTenthLandRaidImpactAreas();renderEarlyRegionalImpactAreas();renderAtlanticContactSites()}});
 // Opening/closing dossier or sidebar changes the map viewport without changing zoom.
@@ -4508,8 +4571,8 @@ window.atlasStoryBridge={
   atlasFifth,atlasFourth,atlasThird,atlasFirstMerged]
   .map(a=>a?.events?.find(e=>e.id===id)).find(Boolean)||null,
  clearSelectedEventYear:()=>{selectedItemYear=null},
- clearSelection:()=>{selectedItemYear=null;selected=''},
- showDossier:()=>openPanel('dossier'),
+ clearSelection:()=>{selectedItemYear=null;selected='';cancelMapFocus(true);document.querySelectorAll('.event-item.selected').forEach(n=>n.classList.remove('selected'));},
+ showDossier:()=>openPanel('dossier',true),
  openEvent:item=>openDossier(item,'event'),
  focusEvent:(item,opts)=>focusEventFromSidebar(item,opts),
  setYear:v=>{stopPlay();setYear(v)},

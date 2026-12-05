@@ -1,0 +1,99 @@
+/* Narrow viewport only. Desktop map geometry, semantic colors and hit areas remain unchanged. */
+.atlas-mobile-only{display:none}
+@media (max-width:680px), (max-width:980px) and (max-height:480px) and (pointer:coarse){
+ html,body{width:100%;overflow:hidden}
+ .site{height:100vh;height:100dvh;min-height:0;max-width:100%;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px)}
+ .masthead{height:auto;min-height:54px;padding:4px max(6px,env(safe-area-inset-right,0px)) 4px max(6px,env(safe-area-inset-left,0px));gap:4px}
+ .masthead>.identity{min-width:0;flex:1 1 auto}
+ .masthead .identity-icon,.masthead .identity-copy small,.masthead>.head-center{display:none}
+ .masthead .identity-copy b{font-size:clamp(12px,3.5vw,17px);letter-spacing:.2px;white-space:nowrap}
+ .masthead>#mapLayerSwitch{flex:none;margin:0;padding:2px;gap:2px}
+ .masthead>#mapLayerSwitch label{min-height:44px;padding:4px 7px;font-size:12px;gap:4px}
+ .masthead>#mapLayerSwitch input{width:15px;height:15px}
+ .masthead #mobileEventsToggle{min-width:44px;min-height:44px;font-size:12px;padding:4px 8px;white-space:nowrap}
+ #workspace{height:auto;flex:1 1 0;min-height:0;overflow:hidden}
+ #workspace>.map-stage{display:flex;flex-direction:column;height:100%;width:100%;min-height:0}
+ #workspace>.map-stage>#map{flex:1 1 0;height:auto;min-height:0;width:100%}
+ /* Timeline occupies its own row; Leaflet center and attribution belong to the actual map. */
+ #workspace .time-panel{position:relative;inset:auto;flex:0 0 auto;margin:4px;max-height:55%;min-width:0;padding:5px 7px;overflow:auto;overscroll-behavior:contain;z-index:400}
+ #workspace .timeline-head{gap:4px;flex-wrap:wrap;justify-content:space-between}
+ #workspace .timeline-head>div:first-child{flex:1 1 auto}
+ #workspace .timeline-head strong{font-size:12px}
+ #workspace .year-buttons{gap:4px;flex:0 1 auto;min-width:0}
+ #workspace .year-buttons button{min-width:44px;min-height:44px;width:44px;height:44px;font-size:21px}
+ #workspace .year-buttons #timeYear{font-size:13px!important;padding:0 2px}
+ #workspace .timeline-direct-year span{display:none}
+ #workspace #jumpYear{width:62px;min-height:44px;font-size:16px}
+ #workspace .timeline-centuries{display:flex;overflow-x:auto;gap:4px;scrollbar-width:thin;overscroll-behavior-x:contain;margin:4px 0;scroll-snap-type:x proximity}
+ #workspace .timeline-century{flex:0 0 58px;min-height:44px;white-space:nowrap;font-size:12px;scroll-snap-align:start}
+ #workspace .timeline-decades{grid-template-columns:44px minmax(0,1fr) 44px;gap:4px}
+ #workspace .timeline-decade-arrow{width:44px;height:44px}
+ #workspace .timeline-decades .chapter-track{display:flex;overflow-x:auto;gap:4px;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;align-items:stretch}
+ #workspace .timeline-decades .chapter-segment,#workspace .chapter-placeholder{flex:0 0 106px!important;min-width:106px;min-height:44px;scroll-snap-align:start}
+ #workspace .timeline-decades .chapter-segment{padding:5px 7px}
+ #workspace .timeline-decades .chapter-segment span{font-size:11px}
+ #workspace .timeline-decades .chapter-segment small{display:block!important;white-space:nowrap;font-size:11px}
+ #workspace .timeline-year-line{gap:4px;padding:2px 0;min-height:0}
+ #workspace .timeline-year-line span,#workspace .timeline-notice{font-size:11px;line-height:1.5}
+ #workspace .latest-preview-chapter:not([hidden]){min-height:44px}
+ #workspace .range-wrap{padding:0 4px}
+ #workspace .range-wrap #yearRange{height:30px;margin:0;touch-action:pan-y}
+ #workspace .ticks{margin:0;height:15px}
+ #workspace .ticks span{font-size:11px}
+ #workspace .atlas-mobile-timeline-collapsed :is(.timeline-centuries,.timeline-decades,.timeline-year-line,#yearRange,.ticks){display:none!important}
+ #workspace .atlas-mobile-timeline-collapsed .range-wrap:has(.timeline-notice:empty){display:none}
+ .atlas-mobile-only:not([hidden]){display:inline-flex;align-items:center;justify-content:center}
+ .atlas-mobile-button{border:1px solid #54708b;border-radius:7px;background:#20384e;color:#f2dfc8;padding:5px 10px;min-height:44px;font:600 12px/1.4 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+ .atlas-mobile-button:focus-visible{outline:2px solid #f1c69b;outline-offset:2px}
+ .atlas-mobile-button[hidden]{display:none!important}
+ #atlasMobileTimelineToggle{min-height:44px;margin:0 0 3px}
+ #workspace .map-stage>.map-top{max-width:100%;width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;pointer-events:none}
+ #workspace .map-stage>.map-top>.map-year-card{max-width:100%!important;flex:none;padding:5px 9px;pointer-events:none}
+ #workspace .map-stage>.map-top>.map-year-card #bigYear{font-size:24px}
+ #workspace .map-stage>.map-top>.map-year-card #periodTitle{font-size:11px;overflow-wrap:anywhere;word-break:normal}
+ #atlasMobileMapTools:not([hidden]){display:flex;gap:5px;max-width:100%;padding:0 5px;pointer-events:none;flex-wrap:wrap}
+ #atlasMobileMapTools button{pointer-events:auto}
+ /* Original color meanings and dashed uncertainty remain accessible. */
+ #workspace .map-stage>.map-top>.atlas-persistent-legend{display:none;margin:0 5px;max-width:calc(100% - 10px);max-height:30vh;max-height:30dvh;overflow:auto;pointer-events:auto;overscroll-behavior:contain}
+ #workspace .map-stage>.map-top.atlas-mobile-legend-open>.atlas-persistent-legend{display:block}
+ #workspace .map-stage>.map-top>.atlas-persistent-legend #atlasSemanticColorLegend>[data-map-color-kind]{font-size:12px}
+ #workspace>.sidebar,#workspace>.dossier,#workspace.story-reading>.dossier{width:100%;max-width:100%;height:100%;max-height:none;top:0;bottom:0;left:0;right:0;transform:none;transition:none;border-radius:0;box-shadow:none}
+ #workspace.sidebar-collapsed>.sidebar,#workspace.dossier-collapsed>.dossier{visibility:hidden;pointer-events:none}
+ #workspace .sidebar-main,#workspace .dossier #dossierBody{min-height:0;min-width:0;max-width:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding:14px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+ #workspace .sidebar .event-list{display:flex;flex-direction:column}
+ #workspace .sidebar .event-item{min-height:56px;touch-action:manipulation}
+ #workspace .sidebar .event-item strong{font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+ #workspace .sidebar .event-item small{font-size:12px}
+ #workspace .sidebar .intro{font-size:14px;line-height:1.85}
+ #workspace .sidebar input[type=search],#workspace .sidebar input[type=text]{font-size:16px;min-height:44px;min-width:0;max-width:100%}
+ #workspace .atlas-event-view button,#workspace #clearSeventeenthEventSearch,#workspace .atlas-search-entire-chapter,#workspace .atlas-region-directory-link{min-height:44px;font-size:12px}
+ #workspace .chapter-archive-toggle,#workspace .basemap-option label{min-height:44px;align-items:center}
+ #workspace .dossier-top{flex:0 0 auto;min-height:54px;height:auto;padding:4px 12px;gap:6px;letter-spacing:.3px}
+ #workspace .dossier-top>span{flex:1;min-width:0}
+ #workspace #resetDossier{min-width:44px;min-height:44px;flex:none}
+ #workspace .dossier h2{font-size:22px;line-height:1.55;overflow-wrap:anywhere}
+ #workspace .dossier p,#workspace .dossier .major-story-header .story-lead,#workspace .dossier .major-story-article .story-section p{font-size:16px;line-height:1.85;text-align:start;overflow-wrap:anywhere}
+ #workspace .dossier .major-story-article .story-section h3{font-size:18px;line-height:1.55;overflow-wrap:anywhere}
+ #workspace .dossier .story-subtitle,#workspace .dossier .story-sources p,#workspace .dossier .story-stat-note{font-size:14px;line-height:1.7}
+ #workspace .dossier :is(.story-back,.major-story-enter,.story-chronology-event,.source-link,.zone-record-link,.cluster-entry,.dossier-map-action button){min-height:44px;font-size:14px;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation}
+ #workspace .dossier .source-link{display:block}
+ #workspace .dossier :is(.story-chronology>summary,.story-sources>summary,.source-details>summary,.atlas-complete-title>summary){min-height:44px;padding:10px 0;font-size:14px}
+ #workspace .story-chronology-scroll{max-height:none;overflow:visible;padding-right:0}
+ #workspace .story-chronology-event{white-space:normal}
+ #workspace .story-inline-action,#workspace .atlas-mobile-story-map{white-space:normal;max-width:100%;vertical-align:middle;min-height:44px;font-size:14px;line-height:1.4;margin:3px 4px}
+ #workspace .story-event-link{touch-action:manipulation;overflow-wrap:anywhere}
+ #workspace .story-statistics{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ #workspace .atlas-mobile-table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+ #workspace .atlas-mobile-table-scroll .story-stat-table{min-width:320px}
+ #workspace .story-stat-census{max-width:100%;overflow-x:auto}
+ #workspace .story-stat-table{font-size:12px}
+ .story-event-preview{left:12px!important;right:12px!important;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto!important;max-width:none;max-height:min(62vh,420px);max-height:min(62dvh,420px);overflow:auto;overscroll-behavior:contain}
+ .story-event-preview .story-preview-close,.story-event-preview .story-preview-open{min-width:44px;min-height:44px}
+ .story-event-preview p{font-size:15px;line-height:1.75}
+}
+@media (max-width:360px){
+ #workspace .timeline-head>div:first-child{display:none}
+ #workspace .timeline-head .year-buttons{width:100%;justify-content:space-between}
+ .masthead>#mapLayerSwitch label{padding-inline:5px;font-size:11px}
+ .masthead #mobileEventsToggle{padding-inline:5px;font-size:11px}
+}

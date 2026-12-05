@@ -57,7 +57,20 @@ assert.equal(get.seventeenthEventsForWindow(1599)[0].id,'legacy-1599',
 assert(html.includes('id="showRollingFourYears" aria-pressed="true"'),'4-year map view must be default');
 assert(html.includes('id="showYearEventsOnly"')&&html.includes('id="showDecadeEventsToYear"'));
 assert(code.includes("const windowEvents=tools17?seventeenthEventsForWindow(year)"));
-assert(code.includes("for(const e of (year>=1600?seventeenthEventsForWindow(year):atlas.events))"));
+assert(code.includes("eventRecordsForMap(year>=1600?seventeenthEventsForWindow(year):atlas.events,focusedEventId,year)"));
+const start=code.indexOf('function eventRecordsForMap('),end=code.indexOf('function renderPoints(',start);
+assert(start>=0&&end>start);
+const eligible=[...archives.values()].flatMap(d=>d.events).find(e=>e.year<1647&&Number.isFinite(e.lat)&&Number.isFinite(e.lng));
+const future=[...archives.values()].flatMap(d=>d.events).find(e=>e.year>1650&&Number.isFinite(e.lat)&&Number.isFinite(e.lng));
+assert(eligible&&future,'real historical point cases needed');
+const records=vm.runInNewContext(code.slice(start,end)+'\neventRecordsForMap',{
+ window:{atlasStoryBridge:{eventById:id=>[eligible,future].find(e=>e.id===id)}},
+ canLocateEvent:(e,y)=>!!e&&Number.isFinite(e.lat)&&Number.isFinite(e.lng)&&e.year<=y
+});
+assert.deepEqual(normalize(records(in1650,null,1650)),normalize(in1650),'ordinary window stays exact');
+assert.equal(records(in1650,eligible.id,1650).at(-1),eligible,'deliberate focus includes exact historical object');
+assert.deepEqual(normalize(records(in1650,future.id,1650)),normalize(in1650),'future focus never adds markers');
+assert.deepEqual(normalize(records(in1650,'unknown',1650)),normalize(in1650),'missing focus never adds markers');
 assert(code.includes("const item=events.find(e=>e.id===node.dataset.eid)"),
  'clicking a cross-decade event should preserve the real event object and source');
 assert(code.includes("focusEventFromSidebar(events.find(e=>e.id===node.dataset.eid))"));

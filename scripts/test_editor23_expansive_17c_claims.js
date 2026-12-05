@@ -257,7 +257,7 @@ assert(html.includes('id="showRollingFourYears" aria-pressed="true"')&&html.incl
 assert(app.includes("let eventWindowMode17c='rolling4'")&&app.includes('function seventeenthEventsForWindow(atYear,mode=eventWindowMode17c)'));
 assert(app.includes('for(let d=decadeForYear(start);d<=decadeForYear(atYear);d+=10)'),
  'event chronology lookup must traverse adjacent decade archives');
-assert(app.includes("for(const e of (year>=1600?seventeenthEventsForWindow(year):atlas.events))"),
+assert(app.includes("eventRecordsForMap(year>=1600?seventeenthEventsForWindow(year):atlas.events,focusedEventId,year)")&&app.includes("canLocateEvent(target,atYear)?records.concat(target):records"),
  'map marker source must follow the selected rolling window');
 assert(app.includes('const windowEvents=tools17?seventeenthEventsForWindow(year)'),
  'sidebar must use same rolling window as the event markers');
