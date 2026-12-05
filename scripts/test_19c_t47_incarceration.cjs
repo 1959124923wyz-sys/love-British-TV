@@ -7,8 +7,8 @@ const story=load(filename),topic=load('data/stories/serial/index.json').topics.f
 assert(topic&&story.id===tid&&topic.article_file===filename);
 assert.equal(story.sections.length,35);assert.equal(story.sections.reduce((n,s)=>n+s.paragraphs.length,0),105);
 assert.deepEqual(story.sections.reduce((o,s)=>(o[s.narrative_chapter]=(o[s.narrative_chapter]||0)+1,o),{}),{'T47.1':10,'T47.2':14,'T47.3':11});
-assert.equal(story.sources.length,30);assert.equal(story.topic_source_claims.length,35);
-const sourceIds=new Set(story.sources.map(s=>s.id));assert.equal(sourceIds.size,30);
+assert.equal(story.sources.length,35);assert.equal(story.topic_source_claims.length,35);
+const sourceIds=new Set(story.sources.map(s=>s.id));assert.equal(sourceIds.size,35);
 for(const s of story.sources)assert(s.url.startsWith('https://')&&s.access,s.id);
 const sectids=new Set(story.sections.map(s=>s.id));assert.equal(sectids.size,35);
 for(const s of story.sections){assert.equal(s.paragraphs.length,3);assert(s.paragraphs.every(p=>p.length>=20));assert(s.source_keys.length&&s.source_keys.every(k=>sourceIds.has(k)),s.id);}
@@ -31,4 +31,4 @@ for(const e of added){
 const pts=[1860,1870,1880,1890].flatMap(n=>load('data/nineteenth-century-spatial-'+n+'-'+(n+9)+'.geojson').features).filter(f=>f.properties.stable_id?.startsWith('t47-'));
 assert.equal(pts.length,19);
 for(const f of pts){const p=f.properties;assert.equal(f.geometry.type,'Point');assert(f.geometry.coordinates.every(Number.isFinite));assert(p.related_event_ids.every(id=>events.has(id)));assert(p.source_urls.length&&p.source_ids.every(k=>sourceIds.has(k)&&registry.has(k)),p.stable_id);assert.equal(p.historical_boundary_confirmed,false);assert.equal(p.fill_authorized,false);assert.equal(p.territorial_claim,false);assert.equal(p.area_sqkm,null);assert.equal(p.exclude_from_area_aggregation,true);}
-console.log('PASS T47: 35 sections / 105 paragraphs / 30 sources / 35 links (30 new + 5 reused) / 19 named-place GIS points; no invented territory');
+console.log('PASS T47: 35 sections / 105 paragraphs / 35 sources / 35 links (30 new + 5 reused) / 19 named-place GIS points; no invented territory');
