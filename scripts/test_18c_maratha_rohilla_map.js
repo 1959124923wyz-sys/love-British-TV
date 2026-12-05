@@ -22,9 +22,9 @@ assert.deepEqual(a.predecessor_story_ids,['E6-T12']);
 assert.equal(a.sections.length,16);assert.equal(a.sections.reduce((n,s)=>n+s.paragraphs.length,0),48);
 assert.equal(d.schema,'atlas-18c-maratha-rohilla-awadh-preview-v1');
 assert.equal(d.editorial_status,'research_preview_not_published');
-assert.equal(d.events.length,12);assert.equal(d.sources.length,20);
+assert.equal(d.events.length,12);assert.equal(d.sources.length,21);
 assert.equal(d.sources.filter(x=>x.original_registry_key?.startsWith('B:')).length,9);
-assert.equal(d.sources.filter(x=>x.original_registry_key===null).length,11);
+assert.equal(d.sources.filter(x=>x.original_registry_key===null).length,12);
 assert.equal(d.places.length,0);assert.equal(d.routes.length,0);assert.equal(d.colonial_polygons.length,0);
 assert.equal(d.publication.actual_control_polygons_approved,0);
 assert.deepEqual(new Set(d.sources.map(s=>s.id)),new Set(a.sources.map(s=>s.id)));
@@ -91,4 +91,4 @@ assert(!app.includes('ds.routes?.length||ds.places?.length'),'17C spatial refere
 assert(reader.includes('Array.isArray(draft.stories)'));
 assert(reader.includes("storyMeta.has('E18-T18-MARATHA-ROHILLA-AWADH-1773-1782')"));
 assert(html.includes('maratha-20261109'));
-console.log('PASS T18 Maratha/Rohilla/Awadh: 3 genuine merged groups, 8 original IDs tracked by 1126 archive, 7 group-backed nodes + 5 independent supplements, 12 dated events, 20 sources, 16 chapters/48 paragraphs/12 real interactive links, 3 modern official city point anchors, 0 fabricated territorial polygons; first eight stories preserved.');
+console.log('PASS T18 Maratha/Rohilla/Awadh: 3 genuine merged groups, 8 original IDs tracked by 1126 archive, 7 group-backed nodes + 5 independent supplements, 12 dated events, 21 sources, 16 chapters/48 paragraphs/12 real interactive links, 3 modern official city point anchors, 0 fabricated territorial polygons; first eight stories preserved.');
