@@ -62,7 +62,7 @@ function make(f){
   pointToLayer:(_f,latlng)=>L.circleMarker(latlng,{pane,renderer,radius:5.6,color,
    weight:1.55,fillColor:color,fillOpacity:.8,dashArray:'2 3',
    interactive,bubblingMouseEvents:false})});
- layer.eachLayer(el=>el.on('add',()=>el.getElement()?.setAttribute('data-editor39-5ae-id',f.id)));
+ layer.eachLayer(el=>{el.options.atlasIslandFeature=f;el.options.atlasIslandOpen=()=>show(f);el.on('add',()=>el.getElement()?.setAttribute('data-editor39-5ae-id',f.id));});
  if(interactive){
   layer.bindTooltip('<strong>'+esc(p.title)+'</strong>',
    {pane:'eventTooltipPane',className:'atlas-hover',sticky:true,direction:'auto',offset:[12,0]});
