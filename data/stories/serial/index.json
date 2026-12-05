@@ -11263,7 +11263,10 @@
         "E20-T064-HOUS50",
         "E20-T064-BARG51",
         "E20-T064-W58",
-        "E20-EXIT-MAURITIUS"
+        "E20-EXIT-MAURITIUS",
+        "E20-IO79-MU-CONF57",
+        "E20-IO79-MU-SELF67",
+        "E20-IO79-MU-RES67"
       ],
       "segments": [],
       "predecessor_ids": [],
@@ -11287,7 +11290,10 @@
         "E20-T064-WAGE50",
         "E20-T064-HOUS50",
         "E20-T064-BARG51",
-        "E20-T064-W58"
+        "E20-T064-W58",
+        "E20-IO79-MU-CONF57",
+        "E20-IO79-MU-SELF67",
+        "E20-IO79-MU-RES67"
       ],
       "review_feature_ids": [
         "e20-t064-depot00-reference"
@@ -11331,7 +11337,10 @@
         "E20-T065-COPRA58",
         "E20-T065-PARTY63",
         "E20-T065-PARTY64",
-        "E20-EXIT-SEYCHELLES"
+        "E20-EXIT-SEYCHELLES",
+        "E20-IO79-SE-CONST70",
+        "E20-IO79-SE-COAL75",
+        "E20-T066-ORDER76"
       ],
       "segments": [],
       "predecessor_ids": [],
@@ -11352,7 +11361,9 @@
         "E20-T065-NOTIFY56",
         "E20-T065-COPRA58",
         "E20-T065-PARTY63",
-        "E20-T065-PARTY64"
+        "E20-T065-PARTY64",
+        "E20-IO79-SE-CONST70",
+        "E20-IO79-SE-COAL75"
       ],
       "review_feature_ids": [
         "e20-t065-cin08-reference"
@@ -14205,6 +14216,87 @@
       "review_feature_ids": [
         "e20-t102-kinshasa-reference"
       ],
+      "review_route_ids": [],
+      "public_preview": true
+    },
+    {
+      "id": "E20-IO79-MALDIVES-ADDU-1958-1976",
+      "title": "马尔代夫：甘岛居民迁居、南部环礁政治与独立",
+      "origin_year": 1958,
+      "historical_end_year": 1976,
+      "period": "1958—1976年",
+      "region": "马尔代夫马累、阿杜环礁甘岛、Fedu与Maradu",
+      "research_window": {
+        "start_year": 1958,
+        "end_year": 1976
+      },
+      "status": "editorial_review",
+      "publication_review": "not_submitted",
+      "review_chapter_start": 1950,
+      "article_file": "data/stories/serial/e20-io79-maldives-addu-1958-1976.json",
+      "event_ids": [
+        "E20-IO79-MV-RESET58",
+        "E20-IO79-MV-ADDU59",
+        "E20-IO79-MV-AGREE60",
+        "E20-IO79-MV-HAND76",
+        "E20-IO79-MV-END76",
+        "E20-EXIT-MALDIVES"
+      ],
+      "segments": [],
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "source_register_path": "research/20c/EDITOR79_INDIAN_OCEAN_DECOLONIZATION_AUDIT.md",
+      "source_register_state": "candidate_production_pending_independent_review",
+      "review_entry_required": true,
+      "review_event_ids": [
+        "E20-IO79-MV-RESET58",
+        "E20-IO79-MV-ADDU59",
+        "E20-IO79-MV-AGREE60",
+        "E20-IO79-MV-HAND76",
+        "E20-IO79-MV-END76"
+      ],
+      "review_feature_ids": [],
+      "review_route_ids": [],
+      "public_preview": true
+    },
+    {
+      "id": "E20-IO79-COCOS-CHRISTMAS-1951-1984",
+      "title": "科科斯与圣诞岛：居民迁徙、行政移交和地方自治",
+      "origin_year": 1951,
+      "historical_end_year": 1984,
+      "period": "1951—1984年（含1948年迁徙背景）",
+      "region": "科科斯（基林）群岛、圣诞岛、新加坡、北婆罗洲",
+      "research_window": {
+        "start_year": 1951,
+        "end_year": 1984
+      },
+      "status": "editorial_review",
+      "publication_review": "not_submitted",
+      "review_chapter_start": 1950,
+      "article_file": "data/stories/serial/e20-io79-cocos-christmas-1951-1984.json",
+      "event_ids": [
+        "E20-IO79-CO-CONSULT51",
+        "E20-IO79-CO-TRANS55",
+        "E20-IO79-XMAS-TRANS58",
+        "E20-IO79-CO-LAND78",
+        "E20-IO79-CO-COUNCIL79",
+        "E20-IO79-CO-VOTE84"
+      ],
+      "segments": [],
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "source_register_path": "research/20c/EDITOR79_INDIAN_OCEAN_DECOLONIZATION_AUDIT.md",
+      "source_register_state": "candidate_production_pending_independent_review",
+      "review_entry_required": true,
+      "review_event_ids": [
+        "E20-IO79-CO-CONSULT51",
+        "E20-IO79-CO-TRANS55",
+        "E20-IO79-XMAS-TRANS58",
+        "E20-IO79-CO-LAND78",
+        "E20-IO79-CO-COUNCIL79",
+        "E20-IO79-CO-VOTE84"
+      ],
+      "review_feature_ids": [],
       "review_route_ids": [],
       "public_preview": true
     }
