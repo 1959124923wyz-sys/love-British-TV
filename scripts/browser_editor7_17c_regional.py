@@ -32,7 +32,7 @@ def assert_shapes(n_area,n_link):
     assert source_native_count>=0,(y,n_area,retired_in(y))
     wait.until(lambda d:count('atlas-17c-regional-area')==source_native_count and count('atlas-17c-regional-link')==n_link)
     if js("return window.atlasReadViewport().zoom<5"):
-        assert count('atlas-17c-regional-zoom-hint')==source_native_count,"low-zoom original source studies must retain their dated non-metric cues"
+        assert count('atlas-17c-regional-zoom-hint')==0,"ordinary research areas keep their geometry without redundant circles"
     assert js("return [...document.querySelectorAll('#map path.atlas-17c-regional-area')].every(el=>el.getAttribute('stroke-dasharray')!==null||el.style.strokeDasharray!=='')"),'area should be dashed'
 try:
     year(1609)
