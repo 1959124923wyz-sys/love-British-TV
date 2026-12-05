@@ -1,14 +1,16 @@
 /* One semantic map palette for all centuries. Geometry certainty is encoded separately. */
 (function(root){
  'use strict';
- const colors=Object.freeze({
-  administration:'#ad8be8', military:'#ad8be8', wartime_occupation:'#ad8be8',
-  charter:'#e5ba74', revenue:'#e5ba74', land_dispossession:'#c68d47',
-  resistance:'#55c69f', local_governance:'#55c69f', trade_influence:'#78b6ad',
-  diplomacy:'#79bacb', foreign_occupation:'#879eac', battle:'#a5a2e8',
-  military_impact:'#c56873', coercive_policy:'#d5937d',
-  physical:'#68b8cd', neutral:'#b5b3b7', scottish:'#70afcf'
+ const families=Object.freeze({direct:'#8055AD',indirect:'#4B82BE',extraction:'#C49A48',violence:'#C95050',neutral:'#A4A8AE'});
+ const kinds=Object.freeze({
+  administration:'direct', military:'direct', wartime_occupation:'direct',
+  charter:'indirect', revenue:'extraction', land_dispossession:'extraction',
+  resistance:'neutral', local_governance:'indirect', trade_influence:'extraction',
+  diplomacy:'indirect', foreign_occupation:'neutral', battle:'violence',
+  military_impact:'violence', coercive_policy:'violence',
+  physical:'neutral', neutral:'neutral', scottish:'neutral'
  });
+ const colors=Object.freeze(Object.fromEntries(Object.entries(kinds).map(([k,v])=>[k,families[v]])));
  const aliases=Object.freeze({
   administrative:'administration', conquest:'wartime_occupation', occupied:'wartime_occupation',
   island:'administration', company:'trade_influence', company_post:'trade_influence',
@@ -20,24 +22,19 @@
   english:'administration', british:'administration', english_crown:'administration',
   french:'foreign_occupation', french_crown:'foreign_occupation', french_allied_scotland:'scottish'
  });
- const resolve=kind=>colors[aliases[kind]||kind]||colors.neutral;
+ const family=kind=>kinds[aliases[kind]||kind]||'neutral';
+ const resolve=kind=>families[family(kind)];
+ const eventKinds=Object.freeze({POL:'diplomacy',EXP:'neutral',TER:'administration',WAR:'battle',REP:'military_impact',SLV:'coercive_policy',LAB:'coercive_policy',ECO:'revenue',DIS:'coercive_policy',FAM:'neutral',RES:'resistance',ABO:'neutral',IND:'neutral',INF:'trade_influence',CLM:'charter',DOC:'neutral'});
+ const eventColor=code=>resolve(eventKinds[code]||'neutral');
  const map=kinds=>Object.freeze(Object.fromEntries(kinds.map(k=>[k,resolve(k)])));
  const legend=Object.freeze([
-  ['administration','殖民行政、驻军与已证占领'],
-  ['charter','特许、纸面声索与财税权'],
-  ['land_dispossession','土地剥夺及历史地权申诉'],
-  ['coercive_policy','强制迁移、拘禁与强制政策'],
-  ['military_impact','军事镇压、袭击与战时毁损'],
-  ['battle','战斗与争夺'],
-  ['resistance','当地自主政权、自治领与抵抗'],
-  ['trade_influence','贸易与经济联系'],
-  ['diplomacy','保护、条约与政治关系'],
-  ['foreign_occupation','其他国家控制、英国失去据点'],
-  ['scottish','独立苏格兰王权'],
-  ['physical','地理参考线及海岸'],
-  ['neutral','历史地点与其他背景']
+  ['administration','直接统治、殖民行政与实际占领'],
+  ['charter','间接管辖、保护关系与纸面声索'],
+  ['revenue','经济掠夺、土地剥夺与贸易特许'],
+  ['military_impact','军事暴力、镇压与强制行为'],
+  ['neutral','其他政权、抵抗及地理背景']
  ]);
- const api=Object.freeze({colors,aliases,resolve,map,legend});
+ const api=Object.freeze({families,kinds,colors,aliases,family,resolve,map,eventKinds,eventColor,legend});
  root.AtlasMapColors=api;
  if(root.document?.documentElement){for(const [k,v] of Object.entries(colors))root.document.documentElement.style.setProperty('--atlas-map-'+k.replaceAll('_','-'),v);}
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
