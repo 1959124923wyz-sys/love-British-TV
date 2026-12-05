@@ -6,7 +6,7 @@ for(const d of ['1910-1919','1920-1929','1930-1939','1940-1949','1950-1959']){
  const keys=new Set(c.sources.map(s=>s.id));assert.equal(keys.size,c.sources.length);
  for(const e of c.events){if(e.id.startsWith('E20-T030-')||e.id.startsWith('E20-T031-')){assert(!events.has(e.id),e.id);events.set(e.id,e);assert(e.source_ids.every(k=>keys.has(k)),e.id);maps.set(e.id,g.features);}}
 }
-for(const [n,count,ns] of [['030',20,27],['031',17,24]]){
+for(const [n,count,ns] of [['030',20,28],['031',17,24]]){
  const m=load('research/20c/T'+n+'_EVENT_REGISTER.json'),t=idx.topics.find(t=>t.id===m.id),a=load(t.article_file),keys=new Set(a.sources.map(s=>s.id));
  assert.equal(a.id,t.id);assert.equal(a.sections.length,count);assert.equal(keys.size,ns);assert(a.lead.length>=120);
  assert(a.sections.every(s=>s.paragraphs.length>=2&&s.source_keys.every(k=>keys.has(k))));

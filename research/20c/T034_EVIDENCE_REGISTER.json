@@ -108,6 +108,30 @@
       "url": "https://www.geonames.org/3167777/sanremo.html",
       "access": "现代城市参照坐标",
       "label": "GeoNames｜Sanremo, Italy"
+    },
+    {
+      "id": "E20-MEG-SRC-JORSEN46",
+      "publisher": "约旦参议院",
+      "title": "Parliamentary Life",
+      "label": "约旦参议院｜Parliamentary Life",
+      "url": "https://senate.jo/EN/Pages/Parliamentary_Life",
+      "access": "官方公开检索文本，1946年5月25日第五届立法委员会决议；全文打开失败，与约旦首相府原决议及美国国务院历史资料互证。"
+    },
+    {
+      "id": "E20-MEG-SRC-JORH57",
+      "publisher": "英国议会",
+      "title": "Anglo-Jordan Treaty (Termination), 18 February 1957",
+      "label": "英国议会｜Anglo-Jordan Treaty (Termination), 18 February 1957",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1957/feb/18/anglo-jordan-treaty-termination",
+      "access": "同期全文及1957年2月13日双方联合声明，按约旦要求谈判、撤军及财产处理。"
+    },
+    {
+      "id": "E20-MEG-SRC-JORFR57",
+      "publisher": "美国国务院",
+      "title": "FRUS 1955–1957, vol. XIII, doc.58",
+      "label": "美国国务院｜FRUS 1955–1957, vol. XIII, doc.58",
+      "url": "https://history.state.gov/historicaldocuments/frus1955-57v13/d58",
+      "access": "同期会谈记录及注4：1957年3月13日正式终止1948年同盟条约的协议及六个月撤军期限。"
     }
   ],
   "events": [
@@ -261,15 +285,18 @@
       "visible_from": 1946,
       "date_label": "1946年",
       "name": "外约旦建立独立王国",
-      "description": "1946年条约和外约旦本地独立文献见证独立过程。与英国的同盟关系需要和此前的委任地位区分。",
-      "short_description": "1946年条约和外约旦本地独立文献见证独立过程。与英国的同盟关系需要和此前的委任地位区分。",
+      "description": "1946年条约和外约旦本地独立文献见证独立过程。与英国的同盟关系需要和此前的委任地位区分。 1946年5月25日外约旦立法委员会依据地方市政议会的独立要求和内阁备忘录一致宣布完全独立及议会君主制。1957年约旦政府另行要求终止1948年同盟条约，3月13日正式签署终止协议并约定六个月撤军期限。",
+      "short_description": "1946年条约和外约旦本地独立文献见证独立过程。与英国的同盟关系需要和此前的委任地位区分。 1946年5月25日外约旦立法委员会依据地方市政议会的独立要求和内阁备忘录一致宣布完全独立及议会君主制。1957年约旦政府另行要求终止1948年同盟条约，3月13日正式签署终止协议并约定六个月撤军期限。",
       "category": "law",
       "icon_code": "DOC",
       "lat": null,
       "lng": null,
       "source_ids": [
         "E20-T034-SRC-JORD",
-        "E20-T034-SRC-JTR"
+        "E20-T034-SRC-JTR",
+        "E20-MEG-SRC-JORSEN46",
+        "E20-MEG-SRC-JORH57",
+        "E20-MEG-SRC-JORFR57"
       ],
       "responsibility": "外约旦地方政治机构与英国政府",
       "geo_precision": "unlocated",
