@@ -67,3 +67,19 @@ assert.ok(app.includes('lastPublishedYear'),'Actual atlas must remain bounded by
 assert.match(css,/\.timeline-centuries\{display:grid;grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/);
 assert.match(css,/\.chapter-track\{display:grid;grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
 console.log('PASS timeline: ten published chapters, consolidated 1497–1509, seven centuries and five navigation slots per page');
+
+
+// Editor 77: empty event guidance reflects the active archive/window controls.
+const emptyCopyBlock=app.match(/^function emptyEventWindowCopy\(fullArchive,hasWindowControls\)\{[^]*?^\}/m)?.[0];
+assert.ok(emptyCopyBlock,'missing empty event guidance');
+const emptyCopy=new Function(emptyCopyBlock+';return emptyEventWindowCopy;')();
+const checker=require('../js/atlas-public-ui-guard.js');
+for(const [fullArchive,hasWindows,expected] of [[true,true,/^本章暂无/],[false,true,/^所选时间窗口/],[false,false,/查阅本章完整档案/]]){
+ const value=emptyCopy(fullArchive,hasWindows);
+ assert.match(value,expected);
+ assert.equal(checker.strip(value),value);
+}
+// Run application playback handlers with a deterministic interval to cover both stop paths.
+const playbackHandlers=app.split('\n').filter(line=>/^function (stopPlay|togglePlay)\(/.test(line)).join('\n');
+assert.ok(playbackHandlers.includes('function stopPlay(')&&playbackHandlers.includes('function togglePlay('));
+new Function("let timer=null,year=1998,tick;const playBtn={textContent:'▶',label:'播放时间轴',setAttribute(k,v){if(k==='aria-label')this.label=v;}};const $=()=>playBtn,availableYearCap=()=>1999,setYear=y=>{year=y;},setInterval=fn=>{tick=fn;return 1;},clearInterval=()=>{};"+playbackHandlers+"const expect=(value,expected)=>{if(value!==expected)throw Error(String(value)+' != '+String(expected));};\nexpect(playBtn.label,'播放时间轴');\ntogglePlay();expect(playBtn.label,'暂停时间轴');\ntogglePlay();expect(playBtn.label,'播放时间轴');expect(timer,null);\ntogglePlay();tick();expect(year,1999);tick();expect(playBtn.label,'播放时间轴');expect(timer,null);\ntogglePlay();expect(year,1497);expect(playBtn.label,'暂停时间轴');stopPlay();expect(playBtn.label,'播放时间轴');")();
