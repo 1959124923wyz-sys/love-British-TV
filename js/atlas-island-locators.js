@@ -49,7 +49,7 @@
   return groups;
  }
  function install({map,L,enabled,openList,escape}){
-  const pane='atlasIslandLocatorPane';map.createPane(pane);map.getPane(pane).style.zIndex='464';
+  const pane='atlasIslandLocatorPane';map.createPane(pane);map.getPane(pane).style.zIndex='475';
   const group=L.layerGroup().addTo(map);let frame=0,refreshing=false,previous=new Set(),timers=new Set();
   function refresh(){
    frame=0;refreshing=true;
@@ -81,7 +81,7 @@
      const label=unique.length===1?a.title:unique.length+'处岛屿';
      const dot='<span style="display:block;width:9px;height:9px;border:1px solid #f0e7fa;border-radius:50%;background:'+escape(a.color)+';box-sizing:border-box;position:absolute;left:15.5px;top:15.5px;pointer-events:none"></span>';
      const marker=L.marker(a.location,{pane,icon:L.divIcon({className:'atlas-island-locator',html:dot,iconSize:[40,40],iconAnchor:[20,20]}),title:label,alt:label,keyboard:true,bubblingMouseEvents:false});
-     marker.on('add',()=>{const el=marker.getElement();if(el){el.dataset.islandIds=unique.map(x=>x.id).join(' ');el.style.borderRadius='50%';}});
+     marker.on('add',()=>{const el=marker.getElement();if(el){el.dataset.islandIds=unique.map(x=>x.id).join(' ');el.style.borderRadius='50%';el.style.pointerEvents='auto';el.style.background='transparent';}});
      marker.bindTooltip(escape(label),{pane:'eventTooltipPane',direction:'top',className:'atlas-hover'});
      let pending=null;
      marker.on('click',e=>{
@@ -98,7 +98,13 @@
     }
    }finally{refreshing=false}
   }
-  function schedule(e){if(refreshing||e?.layer===group||frame)return;frame=requestAnimationFrame(refresh)}
+  function schedule(e){
+   if(refreshing||e?.layer===group||frame)return;
+   // Opening a hover tooltip is a Leaflet layeradd event too. Never recreate the
+   // marker under the pointer or cancel its pending single click for that event.
+   if(e?.layer){const f=e.layer.options?.atlasIslandFeature||e.layer.feature;if(!isIsland(f)&&!isIslandPoint(f))return}
+   frame=requestAnimationFrame(refresh);
+  }
   map.on('layeradd layerremove zoomend moveend resize',schedule);
   schedule();
   return {schedule};
