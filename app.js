@@ -1531,7 +1531,8 @@ function renderTerritories(){
   onEachFeature:(feature,layer)=>{
    const p=feature.properties||{};
    const rel=p.relation_type,klass=rel==='autonomous_lordship'?'atlas-territory-manx':rel==='crown_dependency'?'atlas-territory-crown':'atlas-territory-solid';
-   layer.options.className=klass+' atlas-territory-id-'+String(feature.id).replace(/[^a-z0-9_-]/gi,'-');
+   layer.options.className=klass+' atlas-territory-id-'+String(feature.id).replace(/[^a-z0-9_-]/gi,'-')+
+     ' atlas-territory-relation-'+String(rel||'unspecified').replace(/[^a-z0-9_-]/gi,'-');
    const controller=controllerAtYear(p,year);
    const controllerLine=controller?'当年治理主体：'+controller.controller_zh+'。':'';
    layer.bindTooltip('<strong>'+escapeHTML(p.name)+'</strong><div class="atlas-hover-summary">'+escapeHTML(controllerLine+' '+historicAreaDescription(p,year))+'</div>',

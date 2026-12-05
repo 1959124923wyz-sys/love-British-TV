@@ -73,7 +73,7 @@ assert.equal((app.match(/window\.eighteenthBatch39Spatial\?\.render\?\.\(\);/g)|
 const overlap=read('js/eighteenth-overlap-right-dossier.js');
 assert(overlap.includes("'.atlas-18c-b39-zone','.atlas-18c-b39-site'"));
 assert(html.includes('js/eighteenth-batch39-spatial.js?v=editor36-5y-20261121'));
-assert(!html.includes('第39批地图扩容')&&html.includes('地图图例'),'release log should live in research docs, not the reader legend');
+assert(!html.includes('第39批地图扩容')&&html.includes('id="atlasPersistentLegend"')&&html.includes('地图色彩图例'),'release log should live in research docs, not the reader legend');
 assert(js.includes("!obj.superseded_by&&obj.periods.some"));
 assert(js.includes("areaLayer.clearLayers();siteLayer.clearLayers();"));
 assert(js.includes("window.eighteenthBatch39Spatial="));
