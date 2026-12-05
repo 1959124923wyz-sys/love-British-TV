@@ -1,0 +1,41 @@
+name: Morant Bay geography guide desktop QA
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e19-t05-morant-bay-martial-law-crown-colony-1865-1879.json'
+      - 'scripts/test_morant_bay_geography.cjs'
+      - 'scripts/browser_morant_bay_geography.py'
+      - '.github/workflows/morant-bay-geography.yml'
+permissions:
+  contents: read
+jobs:
+  guide-contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          sha=0c80d9defa179728ff54953b197289b35ff76be4
+          git cat-file -e "$sha^{commit}" 2>/dev/null || git fetch --no-tags origin "$sha"
+          node scripts/test_19c_t05_morant_bay.cjs
+          node scripts/test_morant_bay_geography.cjs
+  desktop:
+    needs: guide-contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/morant-bay-geography.log 2>&1 &
+          python3 scripts/browser_morant_bay_geography.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: morant-bay-geography-desktop
+          path: browser-smoke-results/morant-bay-*.png
+          if-no-files-found: ignore
