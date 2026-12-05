@@ -28,6 +28,10 @@ def goto(year,required,forbidden=None):
  wait.until(lambda _:j("return document.querySelectorAll('path.atlas-17c-expansive-claim').length>=arguments[0]",threshold(year,required)))
  active=j("return [...document.querySelectorAll('path.atlas-17c-expansive-claim')].length")
  assert active>=threshold(year,required)
+ # Persistent map color key is visible before opening sidebar settings.
+ assert j("""const key=document.getElementById('atlasPersistentLegend'),year=document.querySelector('.map-year-card'),time=document.querySelector('.time-panel'),map=document.querySelector('.map-stage');
+  const k=key.getBoundingClientRect(),y=year.getBoundingClientRect(),t=time.getBoundingClientRect(),m=map.getBoundingClientRect();
+  return key.querySelectorAll('[data-map-color-kind]').length===5&&k.width>0&&k.height>0&&k.top>=y.bottom&&k.bottom<t.top&&k.left>=m.left&&k.right<=m.right&&getComputedStyle(key).pointerEvents==='none'"""), 'persistent map legend must fit below year and above timeline'
  if forbidden:assert j("return !document.querySelector(arguments[0])",forbidden)
  d.save_screenshot(str(out/f'editor23-wide-paper-claims-{year}.png'))
  print('PASS',year,active,'large-area SVG polygons')

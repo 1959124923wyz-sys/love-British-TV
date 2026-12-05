@@ -46,7 +46,7 @@
   if(!metas.length)return '';
   const choices=metas.map(meta=>
    '<button type="button" class="major-story-enter" data-story-open="'+esc(meta.id)+'" data-story-source="'+esc(item.id)+'">'+
-   '<span>'+esc(storyHeadline(meta))+'</span><span aria-hidden="true">›</span></button>').join('');
+   '<span>'+esc(storyHeadline(meta))+(meta.public_preview?' · 公开初稿':'')+'</span><span aria-hidden="true">›</span></button>').join('');
   return '<section class="major-story-entry" aria-label="相关重大历史专题">'+
    '<span class="major-story-eyebrow">相关重大历史专题</span>'+choices+
    (metas.length===1?'<small>'+esc(metas[0].period)+'</small>':'')+'</section>';
@@ -303,6 +303,7 @@
     '<header class="major-story-header"><button type="button" class="story-back" data-story-return="1">← 返回原事件</button>'+ 
     '<div class="dossier-kicker">重大历史专题 · '+esc(article.region)+'</div>'+
     '<h2>'+esc(storyHeadline(article))+'</h2>'+
+    (storyMeta.get(article.id)?.public_preview?'<p class="story-subtitle" data-public-preview="true">公开初稿 · 史料独立复核尚未完成</p>':'')+
     (storyHeadline(article)!==article.title?'<details class="atlas-complete-title"><summary>完整专题题名</summary><p>'+esc(article.title)+'</p></details>':'')+
     '<p class="story-subtitle">'+esc(readerFriendly(article.subtitle))+'</p>'+
     '<p class="story-lead">'+esc(readerFriendly(article.lead))+'</p></header>'+
@@ -469,9 +470,10 @@
      if(serial.schema==='atlas-serial-stories-v1'){
       for(const topic of serial.topics||[]){
        const published=topic.status==='published'&&topic.publication_review==='approved';
+       const publicPreview=topic.public_preview===true&&typeof topic.id==='string'&&topic.id.startsWith('E20-')&&topic.status==='editorial_review'&&topic.publication_review==='not_submitted';
        const chapterReview=allowModernPreview&&(topic.review_entry_required!==true||review.get('review20c')==='1')&&(window.AtlasChapterNarratives?.previewDecades?.includes(topic.review_chapter_start)||(review19c&&[1800,1810].includes(topic.review_chapter_start)))&&topic.status==='editorial_review'&&
         topic.publication_review==='not_submitted';
-       if(!published&&!chapterReview)continue;
+       if(!published&&!chapterReview&&!publicPreview)continue;
        if(typeof topic.id!=='string'||!/^[A-Za-z0-9-]+$/.test(topic.id))continue;
        if(typeof topic.article_file!=='string'||!topic.article_file.startsWith('data/stories/serial/')||
           !/^[a-z0-9-]+[.]json$/.test(topic.article_file.slice('data/stories/serial/'.length)))continue;
@@ -480,7 +482,7 @@
         id:topic.id,title:topic.title,file:topic.article_file,
         origin_year:topic.origin_year,region:topic.region||'',event_ids:topic.event_ids,
         period:topic.period||String(topic.origin_year||'')+'年起',
-        is_serial_topic:true
+        is_serial_topic:true,public_preview:publicPreview
        });
       }
      }

@@ -989,8 +989,37 @@ html,body,.site{background:var(--atlas-bg);color:var(--atlas-text)}
 }
 
 /* Shared map semantic legend: each color has an independent row. */
-.sidebar-settings-wrap .map-mode-help-body>#atlasSemanticColorLegend{display:grid;gap:7px;width:100%;min-width:0;}
+#atlasSemanticColorLegend{display:grid;gap:7px;width:100%;min-width:0;}
 #atlasSemanticColorLegend>[data-map-color-kind]{display:flex;gap:10px;align-items:flex-start;min-width:0;}
 #atlasSemanticColorLegend>[data-map-color-kind]>span{flex:1;min-width:0;overflow-wrap:anywhere;}
 
 .sidebar-settings-wrap .map-mode-help-body .swatch.english-garrison{border-color:var(--atlas-map-administration);background:transparent;}
+
+/* Four-family semantic legend; geographic uncertainty is still dashed. */
+#atlasSemanticColorLegend .swatch{width:15px;height:12px;flex:0 0 15px;border-radius:2px;box-sizing:border-box}
+.sidebar-settings-wrap .map-mode-help-body .swatch.atlas-key-solid{background:var(--atlas-map-administration);border:1px solid var(--atlas-map-administration)}
+.sidebar-settings-wrap .map-mode-help-body .swatch.atlas-key-dashed{background:transparent;border:2px dashed var(--atlas-map-neutral)}
+.sidebar-settings-wrap .map-mode-help-body .swatch.atlas-key-hatch{border:1px solid var(--atlas-map-diplomacy);background:repeating-linear-gradient(135deg,var(--atlas-map-diplomacy) 0 2px,transparent 2px 5px)}
+.sidebar-settings-wrap .map-mode-help-body .swatch.atlas-key-contested{border:1px dashed var(--atlas-map-diplomacy);background:repeating-linear-gradient(135deg,var(--atlas-map-administration) 0 3px,var(--atlas-map-diplomacy) 3px 6px)}
+.leaflet-territory-pane .atlas-indirect-modern{fill:url(#atlas-hatch-crown)!important;fill-opacity:.38!important}
+.layer-dot.kingdom,.layer-dot.area-control,.swatch.control,.legend-items .swatch.city-occupation{background:var(--atlas-map-administration);border-color:var(--atlas-map-administration)}
+.layer-dot.territory,.legend-items .swatch.territory,.sidebar-settings-wrap .map-mode-help-body .swatch.wartime-vicinity{border-color:var(--atlas-map-administration);background:color-mix(in srgb,var(--atlas-map-administration) 25%,transparent)}
+.layer-dot.dependency,.legend-items .swatch.dependency{border-color:var(--atlas-map-diplomacy);background:repeating-linear-gradient(135deg,var(--atlas-map-diplomacy) 0 2px,transparent 2px 5px)}
+.legend-items .swatch.war-reach,.sidebar-settings-wrap .map-mode-help-body .swatch.war-reach{border-top-color:var(--atlas-map-military-impact)}
+.legend-items .swatch.french-defence{border-color:var(--atlas-map-foreign-occupation);background:transparent}
+.map-mode-help .swatch.expansive-claim{border-color:var(--atlas-map-charter);background:transparent}
+.sidebar-settings-wrap .map-mode-help-body .swatch.major{background:var(--atlas-map-neutral);border-color:var(--atlas-map-neutral)}
+
+/* Desktop: persistent color key immediately below the year badge, in map space.
+   Flow layout follows the year badge height; it does not cover the timeline or right dossier. */
+.map-stage > .map-top > .atlas-persistent-legend{
+ display:block;width:218px;max-width:100%;box-sizing:border-box;margin:7px 0 0 10px;padding:10px 11px 9px;
+ border:1px solid #405a72;border-radius:8px;background:#102438f2;color:#e4edf4;
+ box-shadow:0 4px 15px #0005;pointer-events:none;
+}
+.atlas-persistent-legend h2{margin:0 0 8px;font-size:12px;line-height:1.3;letter-spacing:.4px;font-weight:700;color:#eff5fa}
+.atlas-persistent-legend #atlasSemanticColorLegend{gap:6px}
+.atlas-persistent-legend #atlasSemanticColorLegend>[data-map-color-kind]{align-items:center;gap:8px;font-size:11px;line-height:1.35}
+.atlas-persistent-legend #atlasSemanticColorLegend .swatch{display:inline-block;width:14px;height:12px;flex:0 0 14px;margin:0}
+.atlas-persistent-legend .atlas-legend-certainty{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:7px;border-top:1px solid #354b60;font-size:10px;line-height:1.3;color:#c0cdda}
+.atlas-persistent-legend .atlas-legend-dashed{display:inline-block;width:14px;height:0;flex:0 0 14px;border-top:2px dashed var(--atlas-map-neutral)}

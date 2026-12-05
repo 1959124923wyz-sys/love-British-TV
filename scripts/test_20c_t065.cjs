@@ -3,7 +3,7 @@ const fs = require('node:fs'), assert = require('node:assert/strict');
 const read = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 const prefix='data/stories/serial/', idx=read(prefix+'index.json'), id='E20-T065-SEYCHELLES-PLANTATIONS-LABOUR-EXILE-1900-1976';
 const t=idx.topics.find(e=>e.id===id), story=read(t.article_file), years=[1900,1920,1930,1940,1950,1960,1970];
-const published=t.status==='published'&&t.publication_review==='approved';
+const published=(t.status==='published'&&t.publication_review==='approved')||(t.public_preview===true&&t.id.startsWith('E20-')&&t.status==='editorial_review'&&t.publication_review==='not_submitted');
 assert(published||(t.status==='editorial_review'&&t.publication_review==='not_submitted'));
 const ids=new Set(story.sources.map(s=>s.id)), events=new Map(), points=new Map();
 assert.equal(ids.size,story.sources.length);
