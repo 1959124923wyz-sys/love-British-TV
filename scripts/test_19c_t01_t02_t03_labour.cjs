@@ -18,7 +18,7 @@ for(const t of targets){
  const sk=new Set(a.sources.map(s=>s.id));assert.equal(sk.size,a.sources.length);for(const s of a.sources)assert(s.url.startsWith('https://')&&s.access);
  const links=a.sections.flatMap(s=>[...s.paragraphs.join('\n').matchAll(/\[\[(E19-[A-Za-z0-9-]+)\|([^\]\n]+)\]\]/g)].map(m=>m[1]));
  assert.equal(links.length,t.n);assert.equal(new Set(links).size,t.n);assert.deepEqual(new Set(links),new Set(idx.event_ids));assert.deepEqual(new Set(links),new Set(r.links.map(x=>x.id)));
- for(const s of a.sections){assert.equal(s.paragraphs.length,3);assert(s.source_keys.length&&s.source_keys.every(k=>sk.has(k)));}
+ for(const s of a.sections){assert.equal(s.paragraphs.length,['T01-4','T01-10','T01-17','T03-6','T03-12'].includes(s.id)?4:3);assert(s.source_keys.length&&s.source_keys.every(k=>sk.has(k)));}
  for(const l of r.links){assert(events.has(l.id),l.id);assert.equal(events.get(l.id).year,l.year,l.id);assert(!total.has(l.id),l.id);total.add(l.id);}
  assert.equal(r.events.length,t.added);assert.equal(all.filter(e=>e.id.startsWith('E19-'+t.topic+'-')).length,t.added);
  for(const e of r.events){const found=events.get(e.id);assert.deepEqual(found,e);assert(e.source_ids.every(k=>sources.has(k)&&sk.has(k)),e.id);assert.equal(e.visible_from,e.year);assert.equal(e.territorial_claim,false);assert.equal(e.fill_authorized,false);assert.equal(e.historical_control_boundary_verified,false);assert.equal(e.area_sqkm,null);assert((e.lat===null&&e.lng===null)||(Number.isFinite(e.lat)&&Number.isFinite(e.lng)&&e.geo_precision.includes('not_historic')));}
