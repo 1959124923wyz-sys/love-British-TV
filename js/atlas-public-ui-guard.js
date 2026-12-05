@@ -34,9 +34,18 @@
   /(?:地图定位|现代定位|示意区块|现代矩形|矩形包络|纸面声索外廓|参考坐标|非事件现场)/,
   /(?:不计|不用于|不累计|不得按).{0,25}(?:占领|控制|领土|面积|平方公里|统计)/
  ];
+ // Leaflet and the timeline reuse short labels across redraws. Bound both entry count and key size.
+ const warningCache=new Map();
  const isWarning=value=>{
   const v=String(value||'');
-  return v.split(/[。；！？\n]+/).some(sentence=>warnings.some(rx=>rx.test(sentence))||reader.editorial(sentence));
+  const cached=warningCache.get(v);
+  if(cached!==undefined)return cached;
+  const result=v.split(/[。；！？\n]+/).some(sentence=>warnings.some(rx=>rx.test(sentence))||reader.editorial(sentence));
+  if(v.length<=256){
+   if(warningCache.size>=1024)warningCache.delete(warningCache.keys().next().value);
+   warningCache.set(v,result);
+  }
+  return result;
  };
  // The reader-copy parser retains documented historical clauses while removing
  // cartographic notes. Fail closed only for the remaining editorial clauses.

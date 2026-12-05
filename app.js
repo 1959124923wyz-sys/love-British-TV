@@ -241,7 +241,8 @@ function syncMapLayers(){
   input.parentElement.setAttribute('aria-label',(id==='mapLayerTerritory'?'版图':'事件')+(input.checked?'已显示':'已隐藏'));
  }
  if(!events){focusedEventId=null;focusRequestToken++;}
- if(atlas){renderEventList();refreshHistoricalLayers();}
+ // The archive is independent of map visibility. Keep its rows and keyboard focus.
+ if(atlas){cancelEventListClick();refreshHistoricalLayers();}
 }
 let seventeenthSpatialEvidence=null,seventeenthRegionalStudies=null,seventeenthColonialClaims=null,seventeenth5aiRealGeometry=null;
 let chapterRegistry=null,browsingDecade=1490,lastPublishedYear=1549;let serialPreviewAtlas=null,serialPreviewByDecade=new Map();
@@ -2746,6 +2747,8 @@ function openPolity(group){
  openPanel('dossier');
 }
 async function boot(){
+ // Queue the opening chapter before the multi-century background requests.
+ const combinedRequest=fetch('data/atlas-1497-1509.json',{cache:'no-store',priority:'high'});
  const chapterRequest=fetch('data/chapters.json',{cache:'no-store'}).catch(()=>null);
  const periods=[[1800,1819,'published'],...modernPreviewDecades.map(from=>[from,from+9,'editorial_review'])];
  const modernRequests=enableModernPreview?periods.map(([from,end])=>
@@ -2793,7 +2796,6 @@ async function boot(){
     fetch('data/atlas-1580-1589.json',{cache:'no-store'}),
     fetch('data/atlas-1590-1599.json',{cache:'no-store'})
   ]).catch(()=>[]);
-  const combinedRequest=fetch('data/atlas-1497-1509.json',{cache:'no-store'});
   const combinedRes=await combinedRequest;
   if(!combinedRes.ok)throw new Error('第一章节未正确加载');
   atlasFirstMerged=await combinedRes.json();
