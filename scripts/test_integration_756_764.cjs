@@ -108,6 +108,14 @@ for(const [p,ns] of byPath){
     const old=read(REFS[764],p),needle="for(const t of ['E19-T15-INDIA-1857-REPRISALS','E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS'])if(notice.find(x=>x.id===t))assert.equal(notice.find(x=>x.id===t).status,'editorial_review','never prematurely approve unrelated T15/T26');";
     assert(old.includes(needle));assert.equal(fs.readFileSync(p,'utf8'),old.replace(needle,"for(const id of ['E19-T15-INDIAN-UPRISING-REPRISALS','E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS'])assert(notice.some(x=>x.id===id&&x.status==='published'&&x.publication_review==='approved'),'preserve already approved topic on pinned main '+id);"));continue;
   }
+  if(p===d+'e19-t05-morant-bay-martial-law-crown-colony-1865-1879.json'){
+    // Child draft extends only the optional guide; all original integrated history stays exact.
+    const a=JSON.parse(fs.readFileSync(p,'utf8')),want=load(REFS[ns.includes('758')?'758':ns[0]],p);
+    assert.equal(a.geography_guide?.schema,'atlas-story-geography-guide-v1');
+    delete a.geography_guide;
+    assert.deepEqual(a,want,p+' original integrated article');
+    continue;
+  }
   exactRead(p,REFS[ns.includes('758')?'758':ns[0]]);
 }
 // Even if the Jamaica article is not a draft-changed path, verify the exact source registration from its event dataset.
