@@ -19,13 +19,18 @@ try:
   decade=(year//10)*10
   records=json.loads(Path(f'data/stories/serial/chronology-{decade}-{decade+9}.json').read_text(encoding='utf-8'))['events']
   registry=json.loads(Path('data/stories/serial/index.json').read_text(encoding='utf-8'))
-  hidden={eid for t in registry['topics'] if t.get('review_entry_required') and not (t.get('status')=='published' and t.get('publication_review')=='approved') for eid in t.get('review_event_ids',[])}
+  hidden={eid for t in registry['topics'] if t.get('review_entry_required') and not ((t.get('status')=='published' and t.get('publication_review')=='approved') or (t.get('id','').startswith('E20-') and t.get('public_preview') is True and t.get('status')=='editorial_review' and t.get('publication_review')=='not_submitted')) for eid in t.get('review_event_ids',[])}
   sentinel=next(e['id'] for e in records if e['id'] not in hidden and e['id']!=first)
   wait.until(lambda _:js("return window.atlasStoryBridge?.currentYear()===arguments[0]&&window.atlasStoryBridge?.activeHasEvent(arguments[1])&&window.HistoryStories?.isLinkedEvent({id:'E20-T030-MANDATE'},'event')&&typeof window.atlasStoryBridge.activeSpatialHasEvent==='function'",year,sentinel))
   assert js("return !!window.atlasStoryBridge.eventById(arguments[0])",first), 'approved event missing at ordinary entry'
   assert js("return window.atlasStoryBridge.activeSpatialHasEvent(arguments[0])",first), 'approved geometry missing at ordinary entry'
   # A review-only article can reuse public events without owning any hidden event IDs.
-  pending=next((t for t in registry['topics'] if t.get('review_entry_required') and not (t['status']=='published' and t.get('publication_review')=='approved') and t.get('event_ids')), None)
+  pending=next((t for t in registry['topics'] if t.get('review_entry_required') and not ((t.get('status')=='published' and t.get('publication_review')=='approved') or (t.get('id','').startswith('E20-') and t.get('public_preview') is True and t.get('status')=='editorial_review' and t.get('publication_review')=='not_submitted')) and t.get('event_ids')), None)
+  else:
+   # When all 20C topics are accessible, a research-only record must still be blocked.
+   research=next(t for t in registry['topics'] if t['status']=='research_only' and not t.get('article_file'))
+   driver.execute_async_script("const done=arguments[arguments.length-1];Promise.resolve(window.HistoryStories.openStory(arguments[0],false,arguments[1])).then(()=>done(true),()=>done(false))",research['id'],first)
+   assert not driver.find_elements(By.CSS_SELECTOR,'.major-story-article'), 'research-only article leaked'
   if pending is not None:
    assert not driver.find_elements(By.CSS_SELECTOR,'[data-story-open="'+pending['id']+'"]')
    driver.execute_async_script("const done=arguments[arguments.length-1];Promise.resolve(window.HistoryStories.openStory(arguments[0],false,arguments[1])).then(()=>done(true),()=>done(false))",pending['id'],(pending.get('review_event_ids') or pending['event_ids'])[0])

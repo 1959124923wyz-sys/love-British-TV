@@ -198,3 +198,25 @@ assert(serial.topics.some(t=>t.id==='E19-T57-CANADA-INDIGENOUS-STATUS-RESIDENTIA
 assert(serial.topics.some(t=>t.id==='E19-T01-ABOLITION-COMPENSATION-APPRENTICESHIP-SUGAR-1801-1899'&&t.status==='published'&&t.publication_review==='approved'&&t.event_ids.length===25),'publication T01: 25 reviewed event links');
 assert(serial.topics.some(t=>t.id==='E19-T02-LIBERATED-AFRICANS-APPRENTICESHIP-1800-1875'&&t.status==='published'&&t.publication_review==='approved'&&t.event_ids.length===25),'publication T02: 25 reviewed event links');
 assert(serial.topics.some(t=>t.id==='E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899'&&t.status==='published'&&t.publication_review==='approved'&&t.event_ids.length===32),'publication T03: 32 reviewed event links');
+
+// Public drafts are readable, but must not release another hidden owner's records.
+{
+ const code=fs.readFileSync(path.join(root,'app.js'),'utf8');
+ const gate=new Function('reviewParams',code.slice(code.indexOf('function modern20cReviewGate('),code.indexOf('async function fetchModernAtlas('))+'\\nreturn modern20cReviewGate;')({get:()=>null});
+ const drafts=serial.topics.filter(t=>t.public_preview===true);
+ const actual=gate(1900,serial);
+ for(const t of drafts){
+  assert(t.id.startsWith('E20-')&&t.status==='editorial_review'&&t.publication_review==='not_submitted'&&t.review_entry_required===true);
+  assert(t.review_event_ids.every(id=>!actual.eventIds.has(id)));
+  assert(t.review_feature_ids.every(id=>!actual.featureIds.has(id)));
+  assert(t.review_route_ids.every(id=>!actual.routeIds.has(id)));
+ }
+ const hidden={id:'E20-TEST-HIDDEN',status:'editorial_review',publication_review:'not_submitted',review_entry_required:true,event_ids:['hidden'],review_event_ids:['hidden'],review_feature_ids:['hidden-point'],review_route_ids:[]};
+ const draft={...hidden,id:'E20-TEST-PREVIEW',public_preview:true,event_ids:['visible','hidden'],review_event_ids:['visible'],review_feature_ids:['visible-point']};
+ const result=gate(1900,{topics:[hidden,draft]});
+ assert(result.eventIds.has('hidden')&&!result.eventIds.has('visible'));
+ assert(result.featureIds.has('hidden-point')&&!result.featureIds.has('visible-point'));
+ const withheld=gate(1900,{topics:[hidden,{...draft,public_preview:false}]});
+ assert(withheld.eventIds.has('visible')&&withheld.featureIds.has('visible-point'));
+ console.log('PASS public preview ownership and independent-review state',drafts.length);
+}
