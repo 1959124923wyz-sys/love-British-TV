@@ -171,12 +171,18 @@
       "source_keys": [
         "E20-T046-SRC-CONS",
         "E20-T046-SRC-TREAT",
-        "E20-T046-SRC-IND"
+        "E20-T046-SRC-IND",
+        "E20-EAF-SRC-UGEC",
+        "E20-EAF-SRC-UGCONF61",
+        "E20-EAF-SRC-UGBILL62",
+        "E20-EAF-SRC-UGLAND62"
       ],
       "paragraphs": [
         "[[E20-T046-CONS59|1959年宪制委员会报告研究立法机关席位与选举方式]]。布干达及其他王国有各自的参与问题，殖民政府、地方王国和不同组织之间并不天然赞成同一种全国安排。报告只是制度讨论的一环，不能直接当成现行宪法或已经执行的选举结果。",
         "[[E20-EXIT-UGANDA|1962年10月9日乌干达正式独立]]，英国政府结束对乌干达的治理责任。法案中的权力转移可以从这一天确定；具体的地主、租户、棉花合作社及政治团体怎样调整，则要用后续地方制度材料分别考察。",
-        "《乌干达独立法》第1条还以原保护国内既有宪制所列王国与各区为移交对象。法律处理的是整体治理责任，并未把各地原有的政治诉求写成一种立场。"
+        "《乌干达独立法》第1条还以原保护国内既有宪制所列王国与各区为移交对象。法律处理的是整体治理责任，并未把各地原有的政治诉求写成一种立场。",
+        "1961年3月，布干达王国抵制殖民政府组织的直选，坚持由本地议会卢基科（Lukiiko）选出全国代表；民主党在选举后组阁，由本尼迪克托·基瓦努卡领导。基瓦努卡在当年制宪会议反对用枢密院令撤销乌干达议会制定的选举安排，认为这会剥夺布干达选民的投票权。会议确定布干达在全国宪制下的联邦关系，1962年其卢基科间接产生21名代表，归属拥护国王的卡巴卡耶卡党；该党与乌干达人民大会党联合组阁，米尔顿·奥博特出任独立时的总理。",
+        "殖民时期划归布干达的布尼奥罗失地亦进入1962年制宪会议。布尼奥罗居民向英国议会请愿，希望解决土地归属；英国主持的会议没有使两个王国就边界达成一致。最终方案要求布亚加（Buyaga）与布甘盖齐（Bugangaizi）两县暂由乌干达中央政府行政管理，至少两年后由国民议会决定公投日期，居民可选择归属布干达、布尼奥罗或成为中央政府管理的新区。乌干达选举委员会的回顾记载，1964年两县投票选择回归布尼奥罗。殖民地划界留下的问题由独立国家及当地选民继续处理。"
       ]
     },
     {
@@ -332,6 +338,38 @@
       "url": "https://www.legislation.gov.uk/ukpga/Eliz2/10-11/57?view=plain",
       "access": "1962年10月9日英国结束治理责任",
       "label": "UK legislation｜Uganda Independence Act 1962"
+    },
+    {
+      "id": "E20-EAF-SRC-UGEC",
+      "publisher": "乌干达选举委员会",
+      "title": "History of Elections in Uganda",
+      "label": "乌干达选举委员会｜History of Elections in Uganda",
+      "url": "https://www.ec.or.ug/info/history-elctions-uganda",
+      "access": "当地选举机构历史回顾，1961抵制、1962间接选举及联合政府、1964两县公投；不采用与同期议会记载有差异的DP席位数。"
+    },
+    {
+      "id": "E20-EAF-SRC-UGCONF61",
+      "publisher": "英国议会",
+      "title": "Constitutional Conference, 1 November 1961",
+      "label": "英国议会｜Constitutional Conference, 1 November 1961",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/1961/nov/01/constitutional-conference",
+      "access": "同期答复，布干达联邦关系及内部自治。"
+    },
+    {
+      "id": "E20-EAF-SRC-UGBILL62",
+      "publisher": "英国议会",
+      "title": "Uganda Independence Bill, 16 July 1962",
+      "label": "英国议会｜Uganda Independence Bill, 16 July 1962",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1962/jul/16/uganda-independence-bill",
+      "access": "同期辩论，第35–46栏，转引首席部长Kiwanuka反对间接选举的制宪会议报告及布尼奥罗请愿。"
+    },
+    {
+      "id": "E20-EAF-SRC-UGLAND62",
+      "publisher": "英国议会",
+      "title": "Constitutional Conference (Conclusions), 3 July 1962",
+      "label": "英国议会｜Constitutional Conference (Conclusions), 3 July 1962",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/1962/jul/03/constitutional-conference-conclusions",
+      "access": "同期制宪结论，第25–27W栏；Lost Counties项列中央暂管与三种公投选项。"
     }
   ],
   "topic_source_claims": [
@@ -439,7 +477,11 @@
       "source_keys": [
         "E20-T046-SRC-CONS",
         "E20-T046-SRC-TREAT",
-        "E20-T046-SRC-IND"
+        "E20-T046-SRC-IND",
+        "E20-EAF-SRC-UGEC",
+        "E20-EAF-SRC-UGCONF61",
+        "E20-EAF-SRC-UGBILL62",
+        "E20-EAF-SRC-UGLAND62"
       ],
       "verification_depth": "对照本节列出的档案、法律文献与当事人材料。",
       "original_document_page": "《乌干达独立法》1962年第1(1)条"
