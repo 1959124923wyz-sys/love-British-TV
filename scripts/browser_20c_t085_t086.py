@@ -27,15 +27,15 @@ try:
   assert js("return window.atlasStoryBridge.activeSpatialHasEvent(arguments[0])",first), 'approved geometry missing at ordinary entry'
   # A review-only article can reuse public events without owning any hidden event IDs.
   pending=next((t for t in registry['topics'] if t.get('review_entry_required') and not ((t.get('status')=='published' and t.get('publication_review')=='approved') or (t.get('id','').startswith('E20-') and t.get('public_preview') is True and t.get('status')=='editorial_review' and t.get('publication_review')=='not_submitted')) and t.get('event_ids')), None)
+  if pending is not None:
+   assert not driver.find_elements(By.CSS_SELECTOR,'[data-story-open="'+pending['id']+'"]')
+   driver.execute_async_script("const done=arguments[arguments.length-1];Promise.resolve(window.HistoryStories.openStory(arguments[0],false,arguments[1])).then(()=>done(true),()=>done(false))",pending['id'],(pending.get('review_event_ids') or pending['event_ids'])[0])
+   assert not driver.find_elements(By.CSS_SELECTOR,'.major-story-article'), 'unapproved topic leaked by direct openStory'
   else:
    # When all 20C topics are accessible, a research-only record must still be blocked.
    research=next(t for t in registry['topics'] if t['status']=='research_only' and not t.get('article_file'))
    driver.execute_async_script("const done=arguments[arguments.length-1];Promise.resolve(window.HistoryStories.openStory(arguments[0],false,arguments[1])).then(()=>done(true),()=>done(false))",research['id'],first)
    assert not driver.find_elements(By.CSS_SELECTOR,'.major-story-article'), 'research-only article leaked'
-  if pending is not None:
-   assert not driver.find_elements(By.CSS_SELECTOR,'[data-story-open="'+pending['id']+'"]')
-   driver.execute_async_script("const done=arguments[arguments.length-1];Promise.resolve(window.HistoryStories.openStory(arguments[0],false,arguments[1])).then(()=>done(true),()=>done(false))",pending['id'],(pending.get('review_event_ids') or pending['event_ids'])[0])
-   assert not driver.find_elements(By.CSS_SELECTOR,'.major-story-article'), 'unapproved topic leaked by direct openStory'
   wait.until(lambda _:js("return window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",first))
   js("window.atlasStoryBridge.openEvent(window.atlasStoryBridge.eventById(arguments[0]))",first)
   wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,'[data-story-open="'+topic+'"]'))>0)

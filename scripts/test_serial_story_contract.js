@@ -202,7 +202,7 @@ assert(serial.topics.some(t=>t.id==='E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-
 // Public drafts are readable, but must not release another hidden owner's records.
 {
  const code=fs.readFileSync(path.join(root,'app.js'),'utf8');
- const gate=new Function('reviewParams',code.slice(code.indexOf('function modern20cReviewGate('),code.indexOf('async function fetchModernAtlas('))+'\\nreturn modern20cReviewGate;')({get:()=>null});
+ const gate=new Function('reviewParams',code.slice(code.indexOf('function modern20cReviewGate('),code.indexOf('async function fetchModernAtlas('))+'\nreturn modern20cReviewGate;')({get:()=>null});
  const drafts=serial.topics.filter(t=>t.public_preview===true);
  const actual=gate(1900,serial);
  for(const t of drafts){
