@@ -13,7 +13,9 @@
   "related_story_ids": [
     "E6-T08",
     "E6-T09",
-    "E6-T11"
+    "E6-T11",
+    "E6-T07-LEEWARD",
+    "E6-T16-ATLANTIC-ISLANDS"
   ],
   "related_event_ids": [
     "1620S-E015",
@@ -32,7 +34,7 @@
   "reading_note": "史料节录及文本年代按原刊见证层次辨析；法令规定不等于实际执行数字。",
   "map_note": "巴巴多斯法律按殖民地代表地名落点；此文没有证实17世纪精确种植园地界、全岛实际控制面或具体贩奴航迹。",
   "editorial_status": "published",
-  "lead": "1625年，英人开始对巴巴多斯提出领土声索，1627年建立殖民定居地。随着1640年代制糖产业扩展，种植园主对非洲被奴役者的依赖加深，殖民议会又通过不同法律安排仆役、被奴役者和财产持有者的身份。1661年的综合奴役法后来反复修订，其现存抄本并非未经修改的初版。此后，围绕宗教集会、逃亡追捕与告发的立法持续强化强制治理，而被奴役者以日常抵抗、逃亡和文化创造争取自身生活的空间。",
+  "lead": "巴巴多斯位于加勒比小安的列斯群岛东缘。岛上殖民前已有原住民生活的考古遗存；英格兰1625年声索、1627年定居，随后将土地分配与殖民议会结合。1640年代糖业扩张使种植园集中使用被奴役非洲人的劳动，后续奴役法规强化财产、身份和通行控制。早期住民情况与英方殖民期的人口奴役需要分别考察。",
   "sections": [
     {
       "id": "settlement",
@@ -40,11 +42,12 @@
       "period_start_year": 1625,
       "period_end_year": 1639,
       "source_keys": [
-        "B6-BARBADOS-PARLIAMENT-HISTORY"
+        "B6-BARBADOS-PARLIAMENT-HISTORY",
+        "EA79-BARBADOS-ARCHAEOLOGY"
       ],
       "paragraphs": [
         "1625年，一艘英格兰商船抵达巴巴多斯，[[1620S-E015|船员以詹姆斯一世名义声索这座加勒比海岛屿]]。这是英人提出的政治主张，并不等于已有殖民政府在岛上运作。1627年，在查理一世统治期间，[[1620S-E018|英格兰定居者开始在巴巴多斯建立长期殖民据点]]，早期总督由卡莱尔伯爵的势力体系所支持。当地后来的殖民政治权力从一开始便与土地占有联系紧密。",
-        "巴巴多斯议会官方历史记载，岛上在1629年划分六个教区，1639年由16名土地持有者组成众议员机构。土地所有者取得了组织殖民立法的渠道，而生活在殖民地的仆役、被奴役者和其他居民并未由此获得同等的政治参与权。殖民者对岛屿的声索、议会的设立与各处土地实际经营，仍然是性质不同的历史事实。"
+        "巴巴多斯议会官方历史记载，岛上在1629年划分六个教区，1639年由16名土地持有者组成众议员机构。土地所有者取得了组织殖民立法的渠道，而生活在殖民地的仆役、被奴役者和其他居民并未由此获得同等的政治参与权。殖民者对岛屿的声索、议会的设立与各处土地实际经营，仍然是性质不同的历史事实。 巴巴多斯官方旅游遗产介绍指出，布里奇敦考古发现加勒比四大原住民陶器文化的遗存，显示殖民前长期有人类活动。现有材料不能确认1627年当地仍有哪些政治社群、多少人或是否发生特定逐佃；不能把殖民定居写成占据一片从未有人利用的岛屿，也不补造具体原住民被逐事件。"
       ]
     },
     {
@@ -233,6 +236,12 @@
       "label": "University of New Brunswick, Laws of Enslavement and Freedom — Barbados January 1672 declarative act, Hall 1764 pp.93–94",
       "url": "https://slaveryandfreedomlaws.lib.unb.ca/laws/barbados-1672",
       "access": "university_full_law_transcription_18c_printed_witness_not_first_printing"
+    },
+    {
+      "id": "EA79-BARBADOS-ARCHAEOLOGY",
+      "label": "巴巴多斯官方旅游机构｜布里奇敦世界遗产及考古历史",
+      "url": "https://www.visitbarbados.org/discover/unesco-world-heritage-site",
+      "access": "布里奇敦原住民陶器遗存，不能推定1627人口与土地转让细节。"
     }
   ],
   "topic_source_claims": [
@@ -240,9 +249,10 @@
       "claim_id": "E6T07-C01",
       "section_id": "settlement",
       "source_keys": [
-        "B6-BARBADOS-PARLIAMENT-HISTORY"
+        "B6-BARBADOS-PARLIAMENT-HISTORY",
+        "EA79-BARBADOS-ARCHAEOLOGY"
       ],
-      "original_document_page": "Barbados Parliament institutional history, 1625/1627/1629/1639",
+      "original_document_page": "Barbados Parliament institutional history, 1625/1627/1629/1639；2026-12-05补充来源：EA79-BARBADOS-ARCHAEOLOGY（详见专题来源及本批审计）。",
       "verification_depth": "official_institutional_history_read",
       "publication_approval": true,
       "assertion_type": "historical_event",
