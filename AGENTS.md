@@ -1,3 +1,7 @@
+# 2026-12-05 用户确认：全图微小岛屿辅助点永久规范
+
+所有后续地图维护、GIS与主编智能体必须遵守 [全图微小岛屿辅助点规范](docs/ATLAS_MICRO_ISLAND_LOCATOR_STANDARD.md)：普通领土与行政中心不得设置常驻领土定位圆圈；仅微小岛屿与岛群根据屏幕投影尺寸使用辅助点。事件、独立历史行动标记、真实史料及不确定边界虚线继续保留。涉及显示、点击或缩放的改动必须检查此规范及原有密度/事件守恒测试。仅桌面验收。
+
 **2026-11-22主编48正式交付：** R2 T48新西兰毛利战争、地权没收、Rangiaowhia焚屋杀人、Parihaka和平镇压、Te Urewera焦土及Ngātapa俘后处决，已按[生产PR #525](https://github.com/1959124923wyz-sys/love-British-TV/pull/525) **55/55检查全绿**（merge`1a138ab4db740b955d74ae39a72be88c169a7f21`）、[正式出版PR #526](https://github.com/1959124923wyz-sys/love-British-TV/pull/526) **52/52全绿**（merge`4e7c3f0e2f589a3d5ebec61e76ebd47f21035ac6`）合并，GitHub [Pages #45022856080](https://github.com/1959124923wyz-sys/love-British-TV/actions/runs/45022856080)构建/部署双成功。三章43节129段73史料来源、81有证互动事件（71新ID+10已有）、1860—1880年新增73正式年表和15个Te Papa有出处现代地名Point；原有1840年代47条NZ正式年表、14个地理图元和Ruapekapeka有源Polygon全保留。**未绘未经旧测图确证的历史没收行政Polygon。**普通网站1864/1865/1869/1881年份已正式发布。继续追原始公报地界和逐户罪证见[T48长期待办](research/19c/consolidated/T48_NEXT_ACTIONS.md)，下一专题另按59专题工作板核查独立PR认领。
 
 **2026-11-22主编48制作中：** R2 T48新西兰战争、毛利土地夺取与1881 Parihaka镇压，当前制作分支 `feat/19c-t48-new-zealand-raupatu-wars-20261122`。三章43节129段73史料来源81年表互动内链，1860–1880年代73新事件（71篇内使用）与15个具名GIS Point。1840年代旧NZ年表、14地理图元及Ruapekapeka真实堡寨形状原样保留。史料请先看[来源与GIS审计](docs/research/19C_T48_NZ_MAORI_CONFISCATION_SOURCE_GIS_AUDIT.md)和[研究底册](research/19c/consolidated/topics/T48.md)，制作版尚未PR门禁及正式Pages发布，不能误称上线。后续须检查多版1865—66公报边线、Parihaka逐户损失、Ngātapa直接处决者与王室责任、Te Urewera焚村、Rīpapa狱册。优先真实原图，无法验证的轮廓虚线/无面积。
