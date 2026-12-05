@@ -250,6 +250,48 @@
         "exclude_from_area_aggregation": true,
         "stable_id": "e20-t088-land-reference"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "e20-t075-stanley-civic",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -57.85701,
+          -51.69382
+        ]
+      },
+      "properties": {
+        "name": "斯坦利／阿根廷港｜居民与民政档案",
+        "start_year": 1982,
+        "end_year": 1985,
+        "display_kind": "political",
+        "summary_zh": "现代具名城市参照，采用双名，不表态或描绘历史边界；不指认冲突现场。",
+        "source_ids": [
+          "E20-T075-SRC-G",
+          "E20-T075-SRC-M",
+          "E20-T075-SRC-C85"
+        ],
+        "source_urls": [
+          "https://www.geonames.org/3426691/stanley.html",
+          "https://nationalarchives.gov.fk/jdownloads/Penguin%20News/1982%20to%201983.pdf#page=23",
+          "https://www.legislation.gov.uk/uksi/1985/444/pdfs/uksi_19850444_en.pdf"
+        ],
+        "named_anchors": [
+          "Stanley／Puerto Argentino"
+        ],
+        "mapping_method": "仅示现代具名地点，不表示历史边界",
+        "related_event_ids": [
+          "E20-T075-CIV",
+          "E20-T075-C85"
+        ],
+        "historical_boundary_confirmed": false,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "stable_id": "e20-t075-stanley-civic"
+      }
     }
   ]
 }
