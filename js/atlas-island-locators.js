@@ -60,10 +60,10 @@
     const worldWidth=map.getPixelWorldBounds(zoom)?.getSize().x;
     map.eachLayer(layer=>{
      const f=layer.options?.atlasIslandFeature||layer.feature;
-     if(!isIsland(f)||!layer.options||layer.options.interactive===false)return;
+     if(!layer.options||(!isIsland(f)&&!isIslandPoint(f))||(!isIslandPoint(f)&&layer.options.interactive===false))return;
      const id=key(f);if(!id||seen.has(id))return;seen.add(id);
      // One aid per local island component; nearby components are grouped in screen space.
-     components(f).forEach((poly,i)=>{
+     (isIslandPoint(f)?[[[f.geometry.coordinates]]]:components(f)).forEach((poly,i)=>{
       const k=id+'|'+i,m=projectedComponent(poly[0],c=>map.project([c[1],c[0]],zoom),worldWidth);
       if(!needsLocator(m,previous.has(k)))return;
       next.add(k);const [lon,lat]=m.coordinate,location=L.latLng(lat,lon);
@@ -79,7 +79,7 @@
     for(const members of cluster(candidates)){
      const a=members[0],unique=[...new Map(members.map(x=>[x.id,x])).values()];
      const label=unique.length===1?a.title:unique.length+'处岛屿';
-     const dot='<span style="display:block;width:9px;height:9px;border:1px solid #f0e7fa;border-radius:50%;background:'+escape(a.color)+';box-sizing:border-box;position:absolute;left:15px;top:15px;pointer-events:none"></span>';
+     const dot='<span style="display:block;width:9px;height:9px;border:1px solid #f0e7fa;border-radius:50%;background:'+escape(a.color)+';box-sizing:border-box;position:absolute;left:15.5px;top:15.5px;pointer-events:none"></span>';
      const marker=L.marker(a.location,{pane,icon:L.divIcon({className:'atlas-island-locator',html:dot,iconSize:[40,40],iconAnchor:[20,20]}),title:label,alt:label,keyboard:true,bubblingMouseEvents:false});
      marker.bindTooltip(escape(label),{pane:'eventTooltipPane',direction:'top',className:'atlas-hover'});
      let pending=null;
