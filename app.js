@@ -1291,7 +1291,7 @@ const modernAtlasCentury=from=>from>=1900?'twentieth':'nineteenth';
   if(from<1900||reviewParams.get('review20c')==='1')return {eventIds,featureIds,routeIds};
   const approvedEvents=new Set(),approvedFeatures=new Set(),approvedRoutes=new Set();
   for(const t of registry.topics){
-   if(t.status==='published'&&t.publication_review==='approved'){
+   if((t.status==='published'&&t.publication_review==='approved')||(t.public_preview===true&&t.id.startsWith('E20-')&&t.status==='editorial_review'&&t.publication_review==='not_submitted')){
     for(const id of t.event_ids||[])approvedEvents.add(id);
     for(const id of t.review_feature_ids||[])approvedFeatures.add(id);
     for(const id of t.review_route_ids||[])approvedRoutes.add(id);
