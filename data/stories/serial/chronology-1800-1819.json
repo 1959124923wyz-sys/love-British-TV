@@ -1606,6 +1606,22 @@
       "url": "https://www.geonames.org/2413876",
       "access": "已核对公开地名坐标；仅作现代具名地点参考，非旧建筑或控制范围。",
       "label": "GeoNames｜班珠尔现代具名参考点"
+    },
+    {
+      "id": "SA26-CUTTACK",
+      "publisher": "Government of Odisha, Cuttack District",
+      "title": "History",
+      "label": "Government of Odisha, Cuttack District｜History",
+      "url": "https://cuttack.odisha.gov.in/en/about-district/history",
+      "access": "地方政府在线史：1803年条约、库塔克和公司地税管理"
+    },
+    {
+      "id": "SA26-PURI",
+      "publisher": "Government of Odisha, Puri District",
+      "title": "History",
+      "label": "Government of Odisha, Puri District｜History",
+      "url": "https://puri.odisha.gov.in/en/about-district/history-0",
+      "access": "地方政府在线史：1803年接管、1804年库尔达国王反抗"
     }
   ],
   "events": [
@@ -4030,8 +4046,8 @@
       "visible_from": 1814,
       "date_label": "1809–1814",
       "name": "1814年：贾格班杜役地权属争议",
-      "description": "东印度公司接管奥里萨后，原有土地登记和收入管理发生变化。地方历史记贾格班杜围绕Killa Rorang产业提出权属争议，1814年已涉及寻求司法救济的问题。原有土地收益与旧政权军事服务关系密切。",
-      "short_description": "奥里萨地方史将Killa Rorang产业失去与公司收入管理相连。役地权与地方军事服务相关，受影响的既包括个人财富，也包括原有服务与生计。",
+      "description": "东印度公司接管奥里萨后，原有土地登记和收入管理发生变化。地方历史记贾格班杜围绕Killa Rorang产业提出权属争议，1814年已涉及寻求司法救济的问题。原有土地收益与旧政权军事服务关系密切。 1803年库塔克转入公司控制，沿海行政与土地收入随后重组；库尔达王室在1804年已发动反抗。",
+      "short_description": "奥里萨地方史将Killa Rorang产业失去与公司收入管理相连。役地权与地方军事服务相关，受影响的既包括个人财富，也包括原有服务与生计。 1803年库塔克转入公司控制，沿海行政与土地收入随后重组；库尔达王室在1804年已发动反抗。",
       "category": "political",
       "icon_code": "POL",
       "lat": null,
@@ -4039,7 +4055,9 @@
       "source_ids": [
         "19C-T16-B14-S01",
         "19C-T16-B14-S03",
-        "19C-T16-B14-S04"
+        "19C-T16-B14-S04",
+        "SA26-CUTTACK",
+        "SA26-PURI"
       ],
       "geo_precision": "unlocated",
       "significance": {
@@ -4300,8 +4318,8 @@
       "visible_from": 1816,
       "date_label": "1816年4月14日",
       "name": "被奴役者在巴巴多斯贝利庄园发动起义",
-      "description": "4月14日夜间，反抗从圣菲利普教区开始，扩至南部和中部。甘蔗和庄园设施在起事中被烧。",
-      "short_description": "4月14日夜间，反抗从圣菲利普教区开始，扩至南部和中部。甘蔗和庄园设施在起事中被烧。",
+      "description": "4月14日夜间，反抗从圣菲利普教区开始，扩至南部和中部。甘蔗和庄园设施在起事中被烧。 庄园间的组织包括木匠金·威尔特希尔、识字家仆南妮·格里格等居民。",
+      "short_description": "4月14日夜间，反抗从圣菲利普教区开始，扩至南部和中部。甘蔗和庄园设施在起事中被烧。 庄园间的组织包括木匠金·威尔特希尔、识字家仆南妮·格里格等居民。",
       "category": "resistance",
       "icon_code": "RES",
       "lat": 13.14759,
@@ -5191,8 +5209,8 @@
       "visible_from": 1817,
       "date_label": "1817-04-14",
       "name": "1817年：派克反抗与公司戒严",
-      "description": "1817年派克反抗在库尔达等地发展，地方史记公司进入戒严和镇压阶段。印度官方历史说明强调征税及土地制度变化的背景。戒严范围及各村实际处分须各自取证。",
-      "short_description": "印度政府及地方史将派克抗争与土地、税收和旧制度变化相连。公司将财政与地方权力争议转为军事治安问题。",
+      "description": "1817年派克反抗在库尔达等地发展，地方史记公司进入戒严和镇压阶段。印度官方历史说明强调征税及土地制度变化的背景。戒严范围及各村实际处分须各自取证。 库尔达地方志记载役地收回、盐税、以银缴税及征收人勒索等不满；古姆苏尔坎德人与派克共同反抗。",
+      "short_description": "印度政府及地方史将派克抗争与土地、税收和旧制度变化相连。公司将财政与地方权力争议转为军事治安问题。 库尔达地方志记载役地收回、盐税、以银缴税及征收人勒索等不满；古姆苏尔坎德人与派克共同反抗。",
       "category": "repression",
       "icon_code": "REP",
       "lat": 20.18268,
@@ -5201,7 +5219,8 @@
         "19C-T16-B14-S02",
         "19C-T16-B14-S04",
         "19C-T16-B14-S06",
-        "19C-T16-G-KHORDHA"
+        "19C-T16-G-KHORDHA",
+        "19C-T16-B14-S01"
       ],
       "geo_precision": "modern_named_place_reference_not_historic_site_or_boundary",
       "significance": {

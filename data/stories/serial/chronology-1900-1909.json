@@ -815,8 +815,8 @@
       "visible_from": 1901,
       "date_label": "1901年1月1日",
       "name": "澳大利亚联邦在悉尼宣告成立",
-      "description": "六个殖民地组成澳大利亚联邦并成为州。总督及首任内阁在悉尼就职。",
-      "short_description": "六个殖民地组成澳大利亚联邦并成为州。总督及首任内阁在悉尼就职。",
+      "description": "六个殖民地组成澳大利亚联邦并成为州。总督及首任内阁在悉尼就职。 联邦成立后各州继续管理原住民事务，北领地1911年另转联邦管理。1902年联邦选举法限制未获既有州选举权的原住民等群体参政。",
+      "short_description": "六个殖民地组成澳大利亚联邦并成为州。总督及首任内阁在悉尼就职。 联邦成立后各州继续管理原住民事务，北领地1911年另转联邦管理。1902年联邦选举法限制未获既有州选举权的原住民等群体参政。",
       "category": "political",
       "icon_code": "POL",
       "significance": {
@@ -827,7 +827,9 @@
       "lng": 151.232,
       "source_ids": [
         "E20-SAW-SRC-FED",
-        "E20-SAW-SRC-SN-G"
+        "E20-SAW-SRC-SN-G",
+        "AU26-AIATSIS-LAWS",
+        "AU26-NMA-FRANCHISE"
       ],
       "geo_precision": "named_locality_approximate",
       "historical_control_boundary_verified": false,
@@ -5037,15 +5039,16 @@
       "visible_from": 1905,
       "date_label": "1905年",
       "name": "西澳州保护法剥夺家庭监护权",
-      "description": "西澳州1905年原法第8条将保护主管设为法条所称原住民及混合血统儿童的法定监护人，直至儿童年满16岁。",
-      "short_description": "西澳州1905年原法第8条将保护主管设为法条所称原住民及混合血统儿童的法定监护人，直至儿童年满16岁。",
+      "description": "西澳州1905年原法第8条将保护主管设为法条所称原住民及混合血统儿童的法定监护人，直至儿童年满16岁。 西澳的法定监护与居住、安置及劳动管制相连，适用该州法规定的人群。",
+      "short_description": "西澳州1905年原法第8条将保护主管设为法条所称原住民及混合血统儿童的法定监护人，直至儿童年满16岁。 西澳的法定监护与居住、安置及劳动管制相连，适用该州法规定的人群。",
       "category": "law",
       "icon_code": "DOC",
       "lat": null,
       "lng": null,
       "source_ids": [
         "E20-T077-SRC-WAACT",
-        "E20-T077-SRC-HIST"
+        "E20-T077-SRC-HIST",
+        "AU26-AIATSIS-LAWS"
       ],
       "responsibility": "澳大利亚西澳州政府",
       "geo_precision": "unlocated",
@@ -5066,8 +5069,8 @@
       "visible_from": 1909,
       "date_label": "1909年",
       "name": "新南威尔士州保护委员会收容权",
-      "description": "新法允许保护委员会在法院认定儿童受到忽视等条件下接管监护。",
-      "short_description": "新法允许保护委员会在法院认定儿童受到忽视等条件下接管监护。",
+      "description": "新法允许保护委员会在法院认定儿童受到忽视等条件下接管监护。 新南威尔士此时仍须先经过法定的忽视认定程序；1915年修法随后改变该条件。",
+      "short_description": "新法允许保护委员会在法院认定儿童受到忽视等条件下接管监护。 新南威尔士此时仍须先经过法定的忽视认定程序；1915年修法随后改变该条件。",
       "category": "law",
       "icon_code": "DOC",
       "lat": null,
@@ -5467,8 +5470,8 @@
       "visible_from": 1905,
       "date_label": "1905—1972年",
       "name": "西澳原住民工资行政控制",
-      "description": "1905年西澳州立法把原住民的部分劳动协议纳入行政监督；州政府后来的道歉承认特定时期存在少付及不付工资。",
-      "short_description": "1905年西澳州立法把原住民的部分劳动协议纳入行政监督；州政府后来的道歉承认特定时期存在少付及不付工资。",
+      "description": "1905年西澳州立法把原住民的部分劳动协议纳入行政监督；州政府后来的道歉承认特定时期存在少付及不付工资。 西澳保护制度将劳动协议与居住及家庭管制相联系，限制原住民工人自主支配收入。",
+      "short_description": "1905年西澳州立法把原住民的部分劳动协议纳入行政监督；州政府后来的道歉承认特定时期存在少付及不付工资。 西澳保护制度将劳动协议与居住及家庭管制相联系，限制原住民工人自主支配收入。",
       "category": "law",
       "icon_code": "DOC",
       "lat": null,
@@ -5476,7 +5479,8 @@
       "source_ids": [
         "E20-T078-SRC-WAACT",
         "E20-T078-SRC-WA",
-        "E20-T078-SRC-APOL"
+        "E20-T078-SRC-APOL",
+        "AU26-AIATSIS-LAWS"
       ],
       "responsibility": "西澳州政府及雇主",
       "geo_precision": "unlocated",
@@ -10368,6 +10372,22 @@
       "label": "GeoNames｜Sokoto",
       "url": "https://www.geonames.org/2322911",
       "access": "检索现代城市坐标13.06269,5.24322"
+    },
+    {
+      "id": "AU26-AIATSIS-LAWS",
+      "publisher": "AIATSIS",
+      "title": "To remove and protect",
+      "url": "https://aiatsis.gov.au/collection/featured-collections/remove-and-protect",
+      "label": "AIATSIS｜To remove and protect",
+      "access": "澳大利亚原住民与托雷斯海峡岛民研究所馆藏指南；各州及领地的法规和权力"
+    },
+    {
+      "id": "AU26-NMA-FRANCHISE",
+      "publisher": "National Museum of Australia",
+      "title": "Franchise Act",
+      "url": "https://www.nma.gov.au/defining-moments/resources/franchise-act",
+      "label": "National Museum of Australia｜Franchise Act",
+      "access": "国家博物馆历史专题；1902联邦选举法排斥及州选举权例外"
     }
   ]
 }
