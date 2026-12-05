@@ -97,7 +97,7 @@ with sync_playwright() as p:
                 page.screenshot(path=str(OUT/('mobile-failure-'+name+'.png')))
         def mobile_home(w,h,year=1497):
             page.set_viewport_size({'width':w,'height':h})
-            page.goto(BASE+'?review18c=1&review19c=1&year='+str(year),wait_until='domcontentloaded',timeout=90000)
+            page.goto(BASE+'?review18c=1&year='+str(year),wait_until='domcontentloaded',timeout=90000)
             page.wait_for_function("document.getElementById('workspace')?.dataset.atlasReady==='true'&&!!window.HistoryStories&&!!document.getElementById('atlasMobileLegendToggle')",timeout=240000)
             page.wait_for_function("(y)=>window.atlasStoryBridge.currentYear()===y",arg=year)
             page.wait_for_timeout(350)
@@ -151,21 +151,32 @@ with sync_playwright() as p:
             assert page.locator('.major-story-article').is_visible() or page.locator('#atlasMobileResumeDossier').is_visible(), 'parked article became unreachable after crossing desktop breakpoint'
         check('parked-resize',parked_resize)
         def no_coordinate():
-            mobile_home(390,844);open_cabot()
-            target=page.locator('[data-story-event="landfall-1497"]').first
-            item=page.evaluate("window.atlasStoryBridge.eventById('landfall-1497')")
-            if item and isinstance(item.get('lat'),(float,int)) and isinstance(item.get('lng'),(float,int)):
-                target=page.locator('[data-story-event="patent-1498"]').first
-            eid=target.get_attribute('data-story-event')
+            # A genuine location-free record, verified from the existing Mysore chronology.
+            mobile_home(390,844,1781)
+            page.locator('#mobileEventsToggle').tap(timeout=5000)
+            page.locator('[data-eid="E18C-MYS-1781-POLLILUR-COMPANY-VICTORY"]').tap(timeout=5000)
+            page.locator('[data-story-open="E18-T17-MYSORE-WARS-PARTITION-1767-1799"]').first.tap(timeout=10000)
+            page.wait_for_selector('.major-story-article',timeout=15000)
+            eid='E18C-MYS-1784-MANGALORE-TREATY'
+            target=page.locator('[data-story-event="'+eid+'"]').first
             item=page.evaluate('(id)=>window.atlasStoryBridge.eventById(id)',eid)
-            assert item and (item.get('lat') is None or item.get('lng') is None),'fixture must be an existing non-locatable event'
+            assert item and item.get('lat') is None and item.get('lng') is None,'fixture must be an existing non-locatable event'
             target.tap(timeout=5000)
             page.wait_for_selector('.story-event-preview',timeout=5000)
+            assert page.evaluate('window.atlasStoryBridge.currentYear()')==1784
             assert page.locator('[data-mobile-story-map="'+eid+'"]').count()==0
             visible_hit('[data-story-preview-close]')
             page.locator('[data-story-preview-close]').tap(timeout=5000)
             assert page.locator('.story-event-preview').count()==0
             assert page.locator('.major-story-article').is_visible()
+            target.tap(timeout=5000)
+            page.wait_for_selector('.story-event-preview',timeout=5000)
+            page.locator('.story-preview-open').tap(timeout=5000)
+            loc=page.locator('[data-locate-event="'+eid+'"]')
+            loc.wait_for(state='visible',timeout=5000)
+            assert loc.is_disabled(),'location-free event must not enable map action'
+            page.locator('[data-story-back]').tap(timeout=5000)
+            page.wait_for_selector('.major-story-article',state='visible')
         check('unlocated-preview',no_coordinate)
         def year_controls():
             mobile_home(320,568)
