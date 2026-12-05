@@ -87,6 +87,7 @@ with sync_playwright() as p:
         # Second-pass acceptance: use actual taps in the full application, not fixture DOMs.
         # Cases are independent; log every result before failing the job.
         failures=[]
+        page.set_default_timeout(10000)
         def check(name, fn):
             try:
                 fn()
@@ -122,6 +123,7 @@ with sync_playwright() as p:
             page.screenshot(path=str(OUT/f'mobile-story-{w}x{h}.png'))
             page.locator('#atlasMobilePeekMap').tap(timeout=5000)
             page.wait_for_selector('#atlasMobileResumeDossier',state='visible')
+            print(f'PATH {w}x{h}: story peek/resume available',flush=True)
             visible_hit('#atlasMobileResumeDossier')
             page.locator('#atlasMobileResumeDossier').tap(timeout=5000)
             page.wait_for_selector('.major-story-article',state='visible')
@@ -133,12 +135,15 @@ with sync_playwright() as p:
             page.wait_for_function("window.atlasStoryBridge.currentYear()===1498&&window.atlasStoryBridge.activeFocusId()==='departure-1498'",timeout=5000)
             page.locator('#atlasMobileResumeDossier').tap(timeout=5000)
             page.wait_for_selector('.major-story-article',state='visible')
+            print(f'PATH {w}x{h}: cross-year map and article resume complete',flush=True)
             page.locator('[data-story-return]').first.tap(timeout=5000)
             page.wait_for_function("window.atlasStoryBridge.currentYear()===1497&&window.atlasStoryBridge.selectedEventId()==='bristol-sail-1497'",timeout=5000)
+            print(f'PATH {w}x{h}: original archive restored',flush=True)
             page.locator('[data-locate-event="bristol-sail-1497"]').tap(timeout=5000)
             page.wait_for_selector('#atlasMobileResumeDossier',state='visible')
             page.locator('#atlasMobileResumeDossier').tap(timeout=5000)
             page.wait_for_selector('[data-locate-event="bristol-sail-1497"]',state='visible')
+            print(f'PATH {w}x{h}: archive-map-archive round trip complete',flush=True)
         for w,h in [(320,568),(360,640),(430,932),(667,375),(844,390)]:
             check(f'read-{w}x{h}',lambda w=w,h=h:full_read(w,h))
         def parked_resize():
@@ -148,7 +153,8 @@ with sync_playwright() as p:
             page.wait_for_selector('#atlasMobileResumeDossier',state='visible')
             page.set_viewport_size({'width':1440,'height':900});page.wait_for_timeout(500)
             page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(500)
-            assert page.locator('.major-story-article').is_visible() or page.locator('#atlasMobileResumeDossier').is_visible(), 'parked article became unreachable after crossing desktop breakpoint'
+            assert page.locator('.major-story-article').is_visible(), 'parked article not restored after crossing desktop breakpoint'
+            assert abs(page.locator('#dossierBody').evaluate('(e)=>e.scrollTop')-400)<=3, 'original reading scroll not restored'
         check('parked-resize',parked_resize)
         def no_coordinate():
             # A genuine location-free record, verified from the existing Mysore chronology.
@@ -180,10 +186,12 @@ with sync_playwright() as p:
         check('unlocated-preview',no_coordinate)
         def year_controls():
             mobile_home(320,568)
-            for sel in ['#prevYear','#nextYear','#jumpYear','#playBtn']:
+            assert page.locator('#prevYear').is_disabled()  # 1497 is the first year; intentionally not a hit target.
+            for sel in ['#nextYear','#jumpYear','#playBtn']:
                 visible_hit(sel)
             page.locator('#nextYear').tap(timeout=5000)
             assert page.evaluate('window.atlasStoryBridge.currentYear()')==1498
+            visible_hit('#prevYear')
             page.locator('#prevYear').tap(timeout=5000)
             assert page.evaluate('window.atlasStoryBridge.currentYear()')==1497
             page.locator('#jumpYear').fill('1668')
