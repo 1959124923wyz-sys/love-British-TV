@@ -206,9 +206,13 @@ with sync_playwright() as p:
             page.locator('#mobileEventsToggle').tap(timeout=5000)
             search=page.locator('#seventeenthEventSearch')
             search.wait_for(state='visible',timeout=5000)
+            page.wait_for_function("!document.getElementById('sidebar').inert",timeout=5000)
+            search.tap(timeout=5000)
             search.fill('孟买')
-            page.wait_for_timeout(350)
-            assert page.locator('#seventeenthSearchStatus').inner_text().strip(),'search status empty'
+            assert search.input_value()=='孟买','search input did not accept text'
+            page.wait_for_function("document.getElementById('seventeenthSearchStatus').textContent.includes('找到')",timeout=5000)
+            assert page.locator('#seventeenthSearchStatus').is_visible(),'search results status not visible'
+            print('SEARCH '+page.locator('#seventeenthSearchStatus').inner_text(),flush=True)
             page.locator('#clearSeventeenthEventSearch').tap(timeout=5000)
             assert search.input_value()=='','search was not cleared'
             print('PATH year: direct jump and search/clear complete',flush=True)
@@ -257,11 +261,13 @@ with sync_playwright() as p:
             details=page.locator('#dossierBody .source-details').first
             details.locator('summary').tap(timeout=5000)
             assert details.evaluate('(e)=>e.open'),'source details did not expand'
+            page.evaluate("window.__mobileQAArchiveRoot=document.getElementById('dossierBody').firstElementChild")
             page.locator('[data-locate-event="E19-AWD-1856-ANNEX"]').tap(timeout=5000)
             page.wait_for_selector('#atlasMobileResumeDossier',state='visible')
             page.locator('#atlasMobileResumeDossier').tap(timeout=5000)
             page.wait_for_selector('#dossierBody .source-details',state='visible')
             assert details.evaluate('(e)=>e.open'),'expanded event sources were lost during archive-map-archive return'
+            assert page.evaluate("window.__mobileQAArchiveRoot===document.getElementById('dossierBody').firstElementChild"),'archive was reconstructed instead of preserved'
         check('archive-source-disclosure',archive_sources)
         if failures:
             raise AssertionError('Second-pass failed cases: '+', '.join(failures))
