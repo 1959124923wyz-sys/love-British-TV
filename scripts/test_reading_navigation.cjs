@@ -52,3 +52,6 @@ assert(reader.includes('storyGeographyHtml(article)+relatedMarkup'));assert(read
 const obstacles=[{latlng:[51,-9],key:'keep'},{latlng:[50,-8],key:'exclude'}];let pixelOffset=0;
 const project=new Function('clusterObstacles','map',cut(app,'function clusterObstaclesForViewport(','const cancelClusterClose=')+'\nreturn clusterObstaclesForViewport;')(obstacles,{latLngToContainerPoint:p=>({x:p[1]*10+pixelOffset,y:p[0]*10})});
 assert.deepEqual(project('exclude'),[{x:-90,y:510,key:'keep'}]);pixelOffset=100;assert.deepEqual(project('exclude'),[{x:10,y:510,key:'keep'}],'obstacles follow current map viewport after dragging');assert(app.includes('const otherPoints=clusterObstaclesForViewport(key)'));assert(app.includes('cancelMapFocus(false,false);closeCluster()'));console.log('PASS cluster obstacle viewport projection');
+
+assert(reader.includes('storyGeographyHtml(article)+relatedMarkup+storyChronologyHtml(article)+quantitativeHistoryHtml(article)+'),'guide, continuation, chronology and quantitative evidence must all survive story composition');
+console.log('PASS complete article composition including quantitative evidence');
