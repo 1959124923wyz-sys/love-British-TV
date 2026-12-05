@@ -6,6 +6,9 @@
  'use strict';
  // Explicit geographic identities drawn from existing territorial data; do not match city/fort names.
  const islands=new Set(('isle-of-man-lordship-outline jersey-crown-island-outline guernsey-crown-island-outline orkney-scottish-isles-outline shetland-scottish-isles-outline EDITOR43_5AI_ST_HELENA_ISLAND EDITOR43_5AI_PROVIDENCIA_ISLAND EDITOR43_5AI_ST_KITTS_ISLAND EDITOR43_5AI_NEVIS_ISLAND EDITOR39_5AE_BALICEAUX_GARIFUNA_ISLAND EDITOR39_5AE_ST_VINCENT_ISLAND_CONTEXT EDITOR39_5AE_CORSICA_ISLAND_1794 EDITOR39_5AE_FALKLANDS_ISLANDS_1774 ceylon-crown-island jamaica-main-island mauritius-british-main-island rodrigues-island fiji-cession-principal-islands rotuma-main-island cyprus-1878-convention-administration malta-maltese-islands trinidad-tobago-union saint-lucia-main-island seychelles-principal-inner-islands hong-kong-main-island stonecutters-island lantau-new-territories lamma-new-territories singapore-main-island zanzibar-unguja-island zanzibar-pemba-island perim-island new-zealand-crown-proclamation tasmania-1856-main-island st-helena-main-island ascension-main-island tristan-da-cunha-main-island falklands-malvinas-main-islands prince-edward-island-polity norfolk-island chagos-islands south-georgia-sandwich cocos-keeling christmas-island cook-islands niue-island tokelau-islands western-samoa nauru-island tonga-protected british-virgin-islands anguilla-island gilbert-islands ellice-islands banaba-island new-hebrides pitcairn-main pitcairn-outlying pitcairn-group bahrain-main penang-main-island pangkor-islands labuan-island socotra-main-island kuria-muria-islands newfoundland-island-20c menorca-main-island borneo-labuan-island trinidad-main-island tobago-main-island cape-breton-separate-colony vancouver-island-separate-colony newfoundland-island-polity arakan-ramree-island-cession arakan-cheduba-island-cession chatham-islands-rekohu kermadec-islands haida-gwaii-colonial-jurisdiction heligoland-main-island anticosti-island magdalen-islands seringapatam-island great-britain-before-union ireland-before-union cshapes-20c-21 cshapes-20c-31 cshapes-20c-53 cshapes-20c-940 marie-galante-main-island bombay-salsette-historical-main-island EDITOR37_5AB_GUADELOUPE_SUGAR_SHORE EDITOR37_5AB_TOBAGO_1762_SHORE EDITOR37_5AB_1763_FRENCH_RESTORED_ISLANDS').split(' '));
+ const archivedProviders=new Map();
+ function registerLocations(provider,year,entries){archivedProviders.set(provider,{year,entries})}
+ function locationsForYear(year){return [...archivedProviders.values()].filter(x=>x.year===year).flatMap(x=>x.entries)}
  const explicitIslandPoints=new Set(['bombay-elephanta-gharapuri','bombay-nhave-hog-island']);
  function key(f){return String(f?.properties?.stable_id||f?.id||'')}
  function isIsland(f){
@@ -80,8 +83,8 @@
      const a=members[0],unique=[...new Map(members.map(x=>[x.id,x])).values()];
      const label=unique.length===1?a.title:unique.length+'处岛屿';
      const dot='<span style="display:block;width:9px;height:9px;border:1px solid #f0e7fa;border-radius:50%;background:'+escape(a.color)+';box-sizing:border-box;position:absolute;left:15.5px;top:15.5px;pointer-events:none"></span>';
-     const marker=L.marker(a.location,{pane,icon:L.divIcon({className:'atlas-island-locator',html:dot,iconSize:[40,40],iconAnchor:[20,20]}),title:label,alt:label,keyboard:true,bubblingMouseEvents:false});
-     marker.on('add',()=>{const el=marker.getElement();if(el){el.dataset.islandIds=unique.map(x=>x.id).join(' ');el.style.borderRadius='50%';el.style.pointerEvents='auto';el.style.background='transparent';}});
+     const marker=L.marker(a.location,{pane,icon:L.divIcon({className:'atlas-island-locator',html:dot,iconSize:[40,40],iconAnchor:[20,20]}),alt:label,keyboard:true,bubblingMouseEvents:false});
+     marker.on('add',()=>{const el=marker.getElement();if(el){el.dataset.islandIds=unique.map(x=>x.id).join(' ');el.setAttribute('aria-label',label);el.removeAttribute('title');el.style.borderRadius='50%';el.style.pointerEvents='auto';el.style.background='transparent';}});
      marker.bindTooltip(escape(label),{pane:'eventTooltipPane',direction:'top',className:'atlas-hover'});
      let pending=null;
      marker.on('click',e=>{
@@ -109,5 +112,5 @@
   schedule();
   return {schedule};
  }
- return {isIsland,isIslandPoint,projectedComponent,needsLocator,cluster,install};
+ return {isIsland,isIslandPoint,projectedComponent,needsLocator,cluster,install,registerLocations,locationsForYear};
 });

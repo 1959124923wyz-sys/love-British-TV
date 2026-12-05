@@ -1375,11 +1375,11 @@ function loadNineteenthTerritorialAreas(data){
 const nineteenthSiteMarkers=L.layerGroup();
 function openAtlasLocationDirectory(){
  const entries=(nineteenthSpatial?.features||[]).filter(f=>f.geometry?.type==='Point'&&year>=f.properties.start_year&&year<=f.properties.end_year)
-  .map(f=>({title:f.properties.name,summary:f.properties.label_type||'',open:()=>{
+  .map(f=>({title:f.properties.year_stages?.find(x=>year>=x.start_year&&year<=x.end_year)?.title||f.properties.name,search:f.properties.name,summary:f.properties.label_type||'',open:()=>{
    const p=f.properties,stage=p.year_stages?.find(x=>year>=x.start_year&&year<=x.end_year);
    openTerritoryDossier(stage?{...f,properties:{...p,name:stage.title,summary_zh:stage.summary_zh,start_year:stage.start_year,end_year:stage.end_year}}:f);
   },location:L.latLng(f.geometry.coordinates[1],f.geometry.coordinates[0])}));
- openAtlasLocatorList(entries,'历史地点目录');
+ openAtlasLocatorList([...entries,...(window.AtlasIslandLocators?.locationsForYear(year)||[])],'历史地点目录');
 }
 function openAtlasLocatorList(entries,title='选择岛屿'){
  const sorted=[...entries].sort((a,b)=>a.title.localeCompare(b.title,'zh'));
@@ -1389,14 +1389,14 @@ function openAtlasLocatorList(entries,title='选择岛屿'){
  const panel=$('dossierBody');
  panel.querySelectorAll('[data-atlas-location-open]').forEach(b=>b.addEventListener('click',()=>sorted[Number(b.dataset.atlasLocationOpen)].open()));
  panel.querySelectorAll('[data-atlas-location-zoom]').forEach(b=>b.addEventListener('click',()=>{const e=sorted[Number(b.dataset.atlasLocationZoom)];map.setView(e.location,Math.min(map.getMaxZoom(),Math.max(map.getZoom()+2,6)))}));
- $('atlasLocationFilter').addEventListener('input',e=>{const term=e.target.value.trim().toLocaleLowerCase();panel.querySelectorAll('[data-atlas-location-row]').forEach(row=>{row.hidden=!sorted[Number(row.dataset.atlasLocationRow)].title.toLocaleLowerCase().includes(term);row.style.display=row.hidden?'none':'flex'})});
+ $('atlasLocationFilter').addEventListener('input',e=>{const term=e.target.value.trim().toLocaleLowerCase();panel.querySelectorAll('[data-atlas-location-row]').forEach(row=>{row.hidden=!sorted[Number(row.dataset.atlasLocationRow)].title.concat(' ',sorted[Number(row.dataset.atlasLocationRow)].search||'').toLocaleLowerCase().includes(term);row.style.display=row.hidden?'none':'flex'})});
  openPanel('dossier');
 }
 
 function syncNineteenthSiteVisibility(){
  const group=groups.nineteenthAreas;
  const local=window.AtlasDensityPolicy?.modeForZoom(map.getZoom())==='local';
- if(local&&year>=1800&&year<1900&&$('toggleTerritorialFootprints').checked){
+ if(local&&year>=1800&&$('toggleTerritorialFootprints').checked){
   group.addLayer(nineteenthSiteMarkers);
  }else{
   group.removeLayer(nineteenthSiteMarkers);
@@ -1444,8 +1444,22 @@ function renderNineteenthSpatial(){
     }).addTo(group);
    continue;
   }
-  if(!window.AtlasIslandLocators?.isIslandPoint(feature))continue;
+  const explicitIsland=window.AtlasIslandLocators?.isIslandPoint(feature);
+  const detailedSite=p.geometry_precision==='named_place_anchor'&&!explicitIsland;
+  if(!explicitIsland&&!detailedSite)continue;
   const [lon,lat]=feature.geometry.coordinates;
+  if(detailedSite){
+   // Source-anchored forts, communities and other documented historic sites remain independently accessible in detailed views.
+   // Unlike territorial locators, this diamond is a local historical-site symbol, never a territorial outline or island dot.
+   const location=L.latLng(lat,lon);
+   const glyph='<span style="display:block;width:9px;height:9px;transform:rotate(45deg);border:1px solid #e6edf8;background:'+escapeHTML(color)+';box-sizing:border-box;position:absolute;left:13.5px;top:13.5px;pointer-events:none"></span>';
+   const marker=L.marker(location,{pane:'controlAreaPane',icon:L.divIcon({className:'atlas-historic-local-site',html:glyph,iconSize:[36,36],iconAnchor:[18,18]}),bubblingMouseEvents:false});
+   marker.on('add',()=>{const el=marker.getElement();if(el){el.setAttribute('aria-label',site.properties.name);el.style.pointerEvents='auto'}});
+   marker.bindTooltip(hoverCard(site.properties.name,site.properties.summary_zh),{pane:'eventTooltipPane',className:'atlas-hover',direction:'auto'});
+   marker.on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);openTerritoryDossier(site)});
+   marker.addTo(nineteenthSiteMarkers);
+   continue;
+  }
   L.circleMarker([lat,lon],{
    atlasIslandFeature:feature,interactive:false,
    pane:'controlAreaPane',renderer:wartimeRenderer,
