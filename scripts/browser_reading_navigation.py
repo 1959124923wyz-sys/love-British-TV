@@ -52,11 +52,45 @@ try:
     wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",origin))
     assert not driver.find_elements(By.CSS_SELECTOR,'[data-story-back]')
     driver.save_screenshot(str(out/'reading-navigation-return.png'))
+    # Real combined guide: click, focus on map, open exact archive, restore article link.
+    js("window.HistoryStories.openStory(arguments[0],false,arguments[1])",story,origin)
+    wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,'.story-geography-guide [data-story-index-event]'))==5)
+    guide_id='E19-IR-1846-SKIBBEREEN-WAGE-MARCH'
+    selector='.story-geography-guide [data-story-index-event="'+guide_id+'"]'
+    point=driver.find_element(By.CSS_SELECTOR,selector)
+    zoom=js("return window.atlasReadViewport().zoom")
+    js("arguments[0].scrollIntoView({block:'center'});arguments[0].click()",point)
+    year_is(1846)
+    wait.until(lambda _:js("return window.atlasStoryBridge.activeFocusId()===arguments[0]",guide_id))
+    wait.until(lambda _:js("const e=window.atlasStoryBridge.eventById(arguments[0]),c=window.atlasReadViewport().center;return Math.abs(c.lat-e.lat)<1.4&&Math.abs(c.lng-e.lng)<1.4",guide_id))
+    assert js("return window.atlasReadViewport().zoom")==zoom
+    wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,'.story-geography-guide [data-story-open-event="'+guide_id+'"]'))==1)
+    driver.find_element(By.CSS_SELECTOR,'.story-geography-guide [data-story-open-event="'+guide_id+'"]').click()
+    wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",guide_id))
+    driver.find_element(By.CSS_SELECTOR,'[data-story-back]').click()
+    wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,selector))==1)
+    wait.until(lambda _:js("return document.activeElement?.dataset.storyIndexEvent===arguments[0]",guide_id))
+    driver.save_screenshot(str(out/'reading-geography-combined.png'))
+    js("document.querySelector('.major-story-article [data-story-return]').click()")
+    year_is(1847)
     # Date input failure restores actual map year.
     js("const el=document.getElementById('jumpYear');el.value='9999';el.dispatchEvent(new Event('change'))")
     year_is(1847)
     assert js("return document.getElementById('jumpYear').value")=='1847'
-    print('PASS reading navigation desktop: old event focus, playback pause, exact return, invalid jump')
+    # The real Cabot first-frame context must work without inventing a 1496 map.
+    driver.get(os.environ.get('ATLAS_TEST_URL','http://127.0.0.1:8765/')+'?year=1497')
+    wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&!!window.HistoryStories?.openStory"))
+    year_is(1497)
+    open_event('bristol-sail-1497')
+    wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,'[data-story-open="cabot-bristol-atlantic-voyages-1496-1498"]'))>0)
+    driver.find_element(By.CSS_SELECTOR,'[data-story-open="cabot-bristol-atlantic-voyages-1496-1498"]').click()
+    wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,'[data-story-event="patent-1496"]'))>0)
+    js("document.querySelector('[data-story-event=patent-1496]').click()")
+    year_is(1497)
+    wait.until(lambda _:js("return window.atlasStoryBridge.activeFocusId()==='patent-1496'"))
+    assert js("return !!document.querySelector('.major-story-article')")
+    driver.save_screenshot(str(out/'reading-cabot-first-frame.png'))
+    print('PASS reading navigation desktop: combined geography, focus restoration, old event focus, exact return, invalid jump, 1496 first frame')
 except Exception:
     driver.save_screenshot(str(out/'reading-navigation-failure.png'))
     raise

@@ -42,8 +42,17 @@ for(const file of ['app.js','app-continuity-1497-1529-preview.js']){
   ? /if\(targetGroup&&targetGroup\.items\.length>1&&targetGroup\.items\.length<=8&&map\.getZoom\(\)>4\)\s*expandCluster\(targetGroup,true\);/
   : /if\(targetGroup&&targetGroup\.items\.length>1\)expandCluster\(targetGroup,true\)/;
  assert.match(app,groupedFocus,file+': eligible focused group not expanded');
- assert.ok(app.includes("focusedEventId&&!chosen.events.some"),file+': selected target survives after switching chapters');
- assert.ok(app.includes("focusedEventId=null;focusRequestToken++;"),file+': closed dossier retains a stale highlight');
+ if(file==='app.js'){
+  const year=app.slice(app.indexOf('function setYear(v){'),app.indexOf('function syncPlaybackButton('));
+  assert.ok(year.includes('if(next!==year){cancelMapFocus();'),'changing year must cancel the old target');
+  const reset=app.slice(app.indexOf('function resetDossier(){'),app.indexOf('// Only event symbols'));
+  assert.ok(reset.includes('cancelMapFocus()'),'closed dossier must clear the old target');
+  const cancel=app.slice(app.indexOf('function cancelMapFocus('),app.indexOf('let clusterObstacles='));
+  assert.ok(cancel.includes('focusedEventId=null;focusRequestToken++;'),'target and delayed callbacks must both be invalidated');
+ }else{
+  assert.ok(app.includes("focusedEventId&&!chosen.events.some"),file+': selected target survives after switching chapters');
+  assert.ok(app.includes("focusedEventId=null;focusRequestToken++;"),file+': closed dossier retains a stale highlight');
+ }
 }
 assert.match(css,/\.leaflet-marker-icon\.atlas-target-marker \.map-pin\s*\{/);
 assert.match(css,/\.atlas-aggregate\.atlas-target-aggregate\s*\{/);

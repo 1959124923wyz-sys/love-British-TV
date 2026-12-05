@@ -32,7 +32,7 @@ const js=fs.readFileSync(path.join(root,'app.js'),'utf8');
 assert.ok(js.includes('atlasFirstMerged=await combinedRes.json()'),'Browser does not load authoritative merged first chapter');
 assert.ok(js.includes('next>=1510?atlasThird:atlasFirstMerged'),'Browser still divides 1497–1509 into separate atlases');
 assert.ok(js.includes('c.start<=d+9&&c.end>=d'),'1490/1500 navigation must point at first merged chapter');
-assert.ok(js.includes('setYear(Math.max(decade,chapter.start))'),'1500 decade must not jump back to 1497');
+assert.ok(js.includes('const target=Math.max(decade,chapter.start)')&&js.includes('if(target>availableYearCap())')&&js.includes('stopPlay();setYear(target)'),'1500 decade must not jump back to 1497');
 assert.ok(js.includes('renderedChapters.has(chapter.id)'),'Duplicate first chapter not suppressed');
 assert.ok(js.includes('firstVisibleDecade=browsingDecade===1490?1500:browsingDecade'),'Early-year cards must keep a fixed five-slot layout');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),css=fs.readFileSync(path.join(root,'css/dark-atlas-v2.css'),'utf8');

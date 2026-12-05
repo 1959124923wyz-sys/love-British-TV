@@ -35,6 +35,14 @@ try:
     wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,'.major-story-article [data-story-event="E19-IR-1861-DERRYVEAGH-OFFICIAL-RETURN"]'))>0)
     assert len(driver.find_elements(By.CSS_SELECTOR,'.major-story-article [data-story-event]'))==34
     driver.save_screenshot(str(out/'19c-t10-26-sections.png'))
+    guide=driver.find_element(By.CSS_SELECTOR,'.story-geography-guide')
+    assert len(guide.find_elements(By.CSS_SELECTOR,'[data-story-index-event]'))==5
+    driver.save_screenshot(str(out/'19c-t10-geography-guide.png'))
+    point=guide.find_element(By.CSS_SELECTOR,'[data-story-index-event="E19-IR-1846-SKIBBEREEN-WAGE-MARCH"]')
+    js("arguments[0].scrollIntoView({block:'center'});arguments[0].click()",point)
+    wait.until(lambda _:js("return window.atlasStoryBridge.currentYear()===1846"))
+    wait.until(lambda _:js("const c=window.atlasReadViewport().center;return Math.abs(c.lat-51.55)<1.4&&Math.abs(c.lng+9.26667)<1.4"))
+    driver.save_screenshot(str(out/'19c-t10-geography-guide-focus.png'))
     click_event('E19-IR-1846-BALLINLASS-EVICTION',1846,'19c-t10-1846-ballinlass.png')
     click_event('E19-IR-1847-QUARTER-ACRE-RULE',1847,'19c-t10-1847-poor-law.png')
     click_event('E19-IR-1849-DOOLOUGH-RELIEF-WALK',1849,'19c-t10-1849-doolough.png')
