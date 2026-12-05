@@ -5850,8 +5850,8 @@
       "visible_from": 1947,
       "date_label": "1947年11月29日",
       "name": "联合国大会通过分区与经济联盟建议",
-      "description": "联合国大会第181(II)号决议建议建立阿拉伯和犹太国家及耶路撒冷特殊安排。",
-      "short_description": "联合国大会第181(II)号决议建议建立阿拉伯和犹太国家及耶路撒冷特殊安排。",
+      "description": "联合国大会第181(II)号决议建议建立阿拉伯和犹太国家及耶路撒冷特殊安排。 9月29日阿拉伯最高委员会主张全境建立一个阿拉伯国家、保障少数群体权利；10月2日犹太事务局有条件接受特别委员会多数派的分治建国方案，对领土和耶路撒冷安排保留异议。",
+      "short_description": "联合国大会第181(II)号决议建议建立阿拉伯和犹太国家及耶路撒冷特殊安排。 9月29日阿拉伯最高委员会主张全境建立一个阿拉伯国家、保障少数群体权利；10月2日犹太事务局有条件接受特别委员会多数派的分治建国方案，对领土和耶路撒冷安排保留异议。",
       "category": "political",
       "icon_code": "POL",
       "significance": {
@@ -5863,7 +5863,9 @@
       "source_ids": [
         "E20-T033-SRC-UN181",
         "E20-T033-SRC-UNDATE",
-        "E20-T033-SRC-GEONYC"
+        "E20-T033-SRC-GEONYC",
+        "E20-MEG-SRC-PALFR47",
+        "E20-MEG-SRC-PALUN47"
       ],
       "geo_precision": "named_locality_approximate",
       "historical_control_boundary_verified": false,
@@ -9633,15 +9635,18 @@
       "visible_from": 1946,
       "date_label": "1946年",
       "name": "外约旦建立独立王国",
-      "description": "1946年条约和外约旦本地独立文献见证独立过程。与英国的同盟关系需要和此前的委任地位区分。",
-      "short_description": "1946年条约和外约旦本地独立文献见证独立过程。与英国的同盟关系需要和此前的委任地位区分。",
+      "description": "1946年条约和外约旦本地独立文献见证独立过程。与英国的同盟关系需要和此前的委任地位区分。 1946年5月25日外约旦立法委员会依据地方市政议会的独立要求和内阁备忘录一致宣布完全独立及议会君主制。1957年约旦政府另行要求终止1948年同盟条约，3月13日正式签署终止协议并约定六个月撤军期限。",
+      "short_description": "1946年条约和外约旦本地独立文献见证独立过程。与英国的同盟关系需要和此前的委任地位区分。 1946年5月25日外约旦立法委员会依据地方市政议会的独立要求和内阁备忘录一致宣布完全独立及议会君主制。1957年约旦政府另行要求终止1948年同盟条约，3月13日正式签署终止协议并约定六个月撤军期限。",
       "category": "law",
       "icon_code": "DOC",
       "lat": null,
       "lng": null,
       "source_ids": [
         "E20-T034-SRC-JORD",
-        "E20-T034-SRC-JTR"
+        "E20-T034-SRC-JTR",
+        "E20-MEG-SRC-JORSEN46",
+        "E20-MEG-SRC-JORH57",
+        "E20-MEG-SRC-JORFR57"
       ],
       "responsibility": "外约旦地方政治机构与英国政府",
       "geo_precision": "unlocated",
@@ -16940,6 +16945,46 @@
       "label": "GeoNames｜Athens",
       "url": "https://www.geonames.org/264371/athens.html",
       "access": "现代城市参照坐标，不用于历史范围。"
+    },
+    {
+      "id": "E20-MEG-SRC-PALFR47",
+      "publisher": "美国国务院／联合国大会特别委员会会议记录",
+      "title": "FRUS 1947, vol. V, doc.809, editorial note",
+      "label": "美国国务院／联合国大会特别委员会会议记录｜FRUS 1947, vol. V, doc.809, editorial note",
+      "url": "https://history.state.gov/historicaldocuments/frus1947v05/d809",
+      "access": "核读转引1947年9月29日及10月2日会议记录第5—19页；阿拉伯最高委员会、犹太事务局各自的宪制主张。"
+    },
+    {
+      "id": "E20-MEG-SRC-PALUN47",
+      "publisher": "联合国大会巴勒斯坦问题特设委员会",
+      "title": "Report of the Ad Hoc Committee on the Palestinian Question",
+      "label": "联合国大会巴勒斯坦问题特设委员会｜Report of the Ad Hoc Committee on the Palestinian Question",
+      "url": "https://www.un.org/unispal/document/auto-insert-178646/",
+      "access": "公开检索文本，双方陈述与三个小组方案；页面全文打开失败。"
+    },
+    {
+      "id": "E20-MEG-SRC-JORSEN46",
+      "publisher": "约旦参议院",
+      "title": "Parliamentary Life",
+      "label": "约旦参议院｜Parliamentary Life",
+      "url": "https://senate.jo/EN/Pages/Parliamentary_Life",
+      "access": "官方公开检索文本，1946年5月25日第五届立法委员会决议；全文打开失败，与约旦首相府原决议及美国国务院历史资料互证。"
+    },
+    {
+      "id": "E20-MEG-SRC-JORH57",
+      "publisher": "英国议会",
+      "title": "Anglo-Jordan Treaty (Termination), 18 February 1957",
+      "label": "英国议会｜Anglo-Jordan Treaty (Termination), 18 February 1957",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1957/feb/18/anglo-jordan-treaty-termination",
+      "access": "同期全文及1957年2月13日双方联合声明，按约旦要求谈判、撤军及财产处理。"
+    },
+    {
+      "id": "E20-MEG-SRC-JORFR57",
+      "publisher": "美国国务院",
+      "title": "FRUS 1955–1957, vol. XIII, doc.58",
+      "label": "美国国务院｜FRUS 1955–1957, vol. XIII, doc.58",
+      "url": "https://history.state.gov/historicaldocuments/frus1955-57v13/d58",
+      "access": "同期会谈记录及注4：1957年3月13日正式终止1948年同盟条约的协议及六个月撤军期限。"
     }
   ]
 }
