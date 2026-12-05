@@ -1,0 +1,15 @@
+name: Indian Ocean island decolonization editorial regression
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/**'
+      - 'scripts/test_indian_ocean_decolonization.cjs'
+      - '.github/workflows/indian-ocean-decolonization.yml'
+permissions:
+  contents: read
+jobs:
+  editorial-contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/test_indian_ocean_decolonization.cjs

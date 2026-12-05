@@ -11263,7 +11263,10 @@
         "E20-T064-HOUS50",
         "E20-T064-BARG51",
         "E20-T064-W58",
-        "E20-EXIT-MAURITIUS"
+        "E20-EXIT-MAURITIUS",
+        "E20-IO79-MU-CONF57",
+        "E20-IO79-MU-SELF67",
+        "E20-IO79-MU-RES67"
       ],
       "segments": [],
       "predecessor_ids": [],
@@ -11287,7 +11290,10 @@
         "E20-T064-WAGE50",
         "E20-T064-HOUS50",
         "E20-T064-BARG51",
-        "E20-T064-W58"
+        "E20-T064-W58",
+        "E20-IO79-MU-CONF57",
+        "E20-IO79-MU-SELF67",
+        "E20-IO79-MU-RES67"
       ],
       "review_feature_ids": [
         "e20-t064-depot00-reference"
@@ -11331,7 +11337,10 @@
         "E20-T065-COPRA58",
         "E20-T065-PARTY63",
         "E20-T065-PARTY64",
-        "E20-EXIT-SEYCHELLES"
+        "E20-EXIT-SEYCHELLES",
+        "E20-IO79-SE-CONST70",
+        "E20-IO79-SE-COAL75",
+        "E20-T066-ORDER76"
       ],
       "segments": [],
       "predecessor_ids": [],
@@ -11352,7 +11361,9 @@
         "E20-T065-NOTIFY56",
         "E20-T065-COPRA58",
         "E20-T065-PARTY63",
-        "E20-T065-PARTY64"
+        "E20-T065-PARTY64",
+        "E20-IO79-SE-CONST70",
+        "E20-IO79-SE-COAL75"
       ],
       "review_feature_ids": [
         "e20-t065-cin08-reference"
@@ -13101,14 +13112,14 @@
     },
     {
       "id": "E20-T041-MALTA-COLONIAL-SELF-GOVERNMENT-AND-LABOUR-1903-1964",
-      "title": "马耳他：殖民政制、船厂劳工与独立",
+      "title": "马耳他：殖民政制、船厂劳工、独立与军事撤离",
       "origin_year": 1903,
-      "historical_end_year": 1964,
-      "period": "1903—1964年",
+      "historical_end_year": 1979,
+      "period": "1903—1979年",
       "region": "马耳他",
       "research_window": {
         "start_year": 1903,
-        "end_year": 1964
+        "end_year": 1979
       },
       "status": "editorial_review",
       "publication_review": "not_submitted",
@@ -13126,13 +13137,17 @@
         "E20-T041-BILL36",
         "E20-T041-UNION43",
         "E20-T041-VOTE47",
+        "E20-E79-MT-REF56",
         "E20-T041-DOCK58",
         "E20-T041-EMERG58",
         "E20-T041-PLAN59",
         "E20-T041-REPORT61",
         "E20-T041-CONF63",
         "E20-T041-AGREE64",
-        "E20-EXIT-MALTA"
+        "E20-EXIT-MALTA",
+        "E20-E79-MT-AG72",
+        "E20-E79-MT-REP74",
+        "E20-E79-MT-END79"
       ],
       "segments": [],
       "predecessor_ids": [],
@@ -13157,7 +13172,11 @@
         "E20-T041-PLAN59",
         "E20-T041-REPORT61",
         "E20-T041-CONF63",
-        "E20-T041-AGREE64"
+        "E20-T041-AGREE64",
+        "E20-E79-MT-REF56",
+        "E20-E79-MT-AG72",
+        "E20-E79-MT-REP74",
+        "E20-E79-MT-END79"
       ],
       "review_feature_ids": [
         "e20-t041-assembly-reference"
@@ -14205,6 +14224,164 @@
       "review_feature_ids": [
         "e20-t102-kinshasa-reference"
       ],
+      "review_route_ids": [],
+      "public_preview": true
+    },
+    {
+      "id": "E20-E79-GIBRALTAR-STATUS-1950-1999",
+      "title": "直布罗陀：自治、公投与边境封锁",
+      "origin_year": 1950,
+      "historical_end_year": 1999,
+      "period": "1950—1999年",
+      "region": "直布罗陀、毗邻西班牙",
+      "research_window": {
+        "start_year": 1950,
+        "end_year": 1999
+      },
+      "status": "editorial_review",
+      "publication_review": "not_submitted",
+      "review_chapter_start": 1950,
+      "article_file": "data/stories/serial/e20-e79-gibraltar-status-1950-1999.json",
+      "event_ids": [
+        "E20-E79-GI-LC50",
+        "E20-E79-GI-VOTE67",
+        "E20-E79-GI-UN67",
+        "E20-E79-GI-CON69",
+        "E20-E79-GI-CLOSE69",
+        "E20-E79-GI-PED82",
+        "E20-E79-GI-OPEN85",
+        "E20-E79-GI-REF92"
+      ],
+      "segments": [],
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "source_register_path": "research/20c/EDITOR79_MEDITERRANEAN_AUDIT.md",
+      "source_register_state": "candidate_production_pending_independent_review",
+      "review_entry_required": true,
+      "review_event_ids": [
+        "E20-E79-GI-LC50",
+        "E20-E79-GI-VOTE67",
+        "E20-E79-GI-UN67",
+        "E20-E79-GI-CON69",
+        "E20-E79-GI-CLOSE69",
+        "E20-E79-GI-PED82",
+        "E20-E79-GI-OPEN85",
+        "E20-E79-GI-REF92"
+      ],
+      "review_feature_ids": [],
+      "review_route_ids": [],
+      "public_preview": true
+    },
+    {
+      "id": "E19-E79-IONIAN-PROTECTORATE-1864",
+      "title": "爱奥尼亚群岛：英国保护体制与并入希腊",
+      "origin_year": 1864,
+      "historical_end_year": 1864,
+      "period": "1815—1864年",
+      "region": "爱奥尼亚群岛（希腊西部）",
+      "research_window": {
+        "start_year": 1815,
+        "end_year": 1864
+      },
+      "status": "editorial_review",
+      "publication_review": "not_submitted",
+      "review_chapter_start": 1860,
+      "article_file": "data/stories/serial/e19-e79-ionian-protectorate-1864.json",
+      "event_ids": [
+        "E19-E79-IO-NEG64",
+        "E19-E79-IO-UNION64"
+      ],
+      "segments": [],
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "source_register_path": "research/20c/EDITOR79_MEDITERRANEAN_AUDIT.md",
+      "source_register_state": "candidate_production_pending_independent_review",
+      "review_entry_required": true,
+      "review_event_ids": [
+        "E19-E79-IO-NEG64",
+        "E19-E79-IO-UNION64"
+      ],
+      "review_feature_ids": [],
+      "review_route_ids": []
+    },
+    {
+      "id": "E20-IO79-MALDIVES-ADDU-1958-1976",
+      "title": "马尔代夫：甘岛居民迁居、南部环礁政治与独立",
+      "origin_year": 1958,
+      "historical_end_year": 1976,
+      "period": "1958—1976年",
+      "region": "马尔代夫马累、阿杜环礁甘岛、Fedu与Maradu",
+      "research_window": {
+        "start_year": 1958,
+        "end_year": 1976
+      },
+      "status": "editorial_review",
+      "publication_review": "not_submitted",
+      "review_chapter_start": 1950,
+      "article_file": "data/stories/serial/e20-io79-maldives-addu-1958-1976.json",
+      "event_ids": [
+        "E20-IO79-MV-RESET58",
+        "E20-IO79-MV-ADDU59",
+        "E20-IO79-MV-AGREE60",
+        "E20-IO79-MV-HAND76",
+        "E20-IO79-MV-END76",
+        "E20-EXIT-MALDIVES"
+      ],
+      "segments": [],
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "source_register_path": "research/20c/EDITOR79_INDIAN_OCEAN_DECOLONIZATION_AUDIT.md",
+      "source_register_state": "candidate_production_pending_independent_review",
+      "review_entry_required": true,
+      "review_event_ids": [
+        "E20-IO79-MV-RESET58",
+        "E20-IO79-MV-ADDU59",
+        "E20-IO79-MV-AGREE60",
+        "E20-IO79-MV-HAND76",
+        "E20-IO79-MV-END76"
+      ],
+      "review_feature_ids": [],
+      "review_route_ids": [],
+      "public_preview": true
+    },
+    {
+      "id": "E20-IO79-COCOS-CHRISTMAS-1951-1984",
+      "title": "科科斯与圣诞岛：居民迁徙、行政移交和地方自治",
+      "origin_year": 1951,
+      "historical_end_year": 1984,
+      "period": "1951—1984年（含1948年迁徙背景）",
+      "region": "科科斯（基林）群岛、圣诞岛、新加坡、北婆罗洲",
+      "research_window": {
+        "start_year": 1951,
+        "end_year": 1984
+      },
+      "status": "editorial_review",
+      "publication_review": "not_submitted",
+      "review_chapter_start": 1950,
+      "article_file": "data/stories/serial/e20-io79-cocos-christmas-1951-1984.json",
+      "event_ids": [
+        "E20-IO79-CO-CONSULT51",
+        "E20-IO79-CO-TRANS55",
+        "E20-IO79-XMAS-TRANS58",
+        "E20-IO79-CO-LAND78",
+        "E20-IO79-CO-COUNCIL79",
+        "E20-IO79-CO-VOTE84"
+      ],
+      "segments": [],
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "source_register_path": "research/20c/EDITOR79_INDIAN_OCEAN_DECOLONIZATION_AUDIT.md",
+      "source_register_state": "candidate_production_pending_independent_review",
+      "review_entry_required": true,
+      "review_event_ids": [
+        "E20-IO79-CO-CONSULT51",
+        "E20-IO79-CO-TRANS55",
+        "E20-IO79-XMAS-TRANS58",
+        "E20-IO79-CO-LAND78",
+        "E20-IO79-CO-COUNCIL79",
+        "E20-IO79-CO-VOTE84"
+      ],
+      "review_feature_ids": [],
       "review_route_ids": [],
       "public_preview": true
     }
