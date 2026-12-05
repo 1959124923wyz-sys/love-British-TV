@@ -1023,3 +1023,7 @@ html,body,.site{background:var(--atlas-bg);color:var(--atlas-text)}
 .atlas-persistent-legend #atlasSemanticColorLegend .swatch{display:inline-block;width:14px;height:12px;flex:0 0 14px;margin:0}
 .atlas-persistent-legend .atlas-legend-certainty{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:7px;border-top:1px solid #354b60;font-size:10px;line-height:1.3;color:#c0cdda}
 .atlas-persistent-legend .atlas-legend-dashed{display:inline-block;width:14px;height:0;flex:0 0 14px;border-top:2px dashed var(--atlas-map-neutral)}
+
+@media(max-width:680px){
+ .masthead #mobileEventsToggle,.masthead > #mapLayerSwitch label{min-height:44px;min-width:44px;box-sizing:border-box}
+}
