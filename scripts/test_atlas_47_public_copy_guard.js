@@ -209,3 +209,17 @@ for(const [id,file,fact,note] of [
  }
 }
 assert.equal(guard.strip('1933年各区建立种用花生储备规则。'),'1933年各区建立种用花生储备规则。');
+
+
+// The persistent legend, settings and modern basemap note are reader controls.
+// Their rendered text must survive the public-copy guard without exception rules.
+const atlasHtmlForLabels=read('index.html');
+const atlasReaderLabels=[
+ atlasHtmlForLabels.match(/<small id="modernBasemapNote">([^<]+)<\/small>/)?.[1],
+ atlasHtmlForLabels.match(/atlas-legend-certainty[^>]*>\s*<i[^>]*><\/i>\s*<span>([^<]+)<\/span>/)?.[1],
+ atlasHtmlForLabels.match(/<strong>虚线<\/strong>([^<]+)<\/span>/)?.[1]
+];
+for(const label of atlasReaderLabels){
+ assert(label?.trim(),'missing atlas reader label');
+ assert.equal(guard.strip(label),label,'atlas reader label was removed during rendering');
+}
