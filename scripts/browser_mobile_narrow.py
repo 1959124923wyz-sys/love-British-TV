@@ -83,6 +83,122 @@ with sync_playwright() as p:
         assert page.locator('#atlasPersistentLegend').is_visible()
         assert not page.locator('.map-stage').evaluate('(e)=>e.inert')
         print('PASS real browser: six mobile viewport sizes, timeline, legend, story/map return, desktop isolation')
+
+        # Second-pass acceptance: use actual taps in the full application, not fixture DOMs.
+        # Cases are independent; log every result before failing the job.
+        failures=[]
+        def check(name, fn):
+            try:
+                fn()
+                print('ACCEPT PASS '+name, flush=True)
+            except Exception as exc:
+                failures.append(name)
+                print('ACCEPT FAIL '+name+': '+str(exc)[:900], flush=True)
+                page.screenshot(path=str(OUT/('mobile-failure-'+name+'.png')))
+        def mobile_home(w,h,year=1497):
+            page.set_viewport_size({'width':w,'height':h})
+            page.goto(BASE+'?review18c=1&review19c=1&year='+str(year),wait_until='domcontentloaded',timeout=90000)
+            page.wait_for_function("document.getElementById('workspace')?.dataset.atlasReady==='true'&&!!window.HistoryStories&&!!document.getElementById('atlasMobileLegendToggle')",timeout=240000)
+            page.wait_for_function("(y)=>window.atlasStoryBridge.currentYear()===y",arg=year)
+            page.wait_for_timeout(350)
+        def open_cabot():
+            page.locator('#mobileEventsToggle').tap(timeout=5000)
+            page.locator('[data-eid="bristol-sail-1497"]').tap(timeout=5000)
+            page.locator('[data-story-open="cabot-bristol-atlantic-voyages-1496-1498"]').first.tap(timeout=10000)
+            page.wait_for_selector('.major-story-article',timeout=15000)
+        def visible_hit(selector):
+            loc=page.locator(selector)
+            assert loc.is_visible(),selector
+            assert loc.evaluate("""e=>{const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return x>=0&&y>=0&&x<innerWidth&&y<innerHeight&&e.contains(document.elementFromPoint(x,y))}"""),selector
+        def full_read(w,h):
+            mobile_home(w,h);assert_layout(page,80)
+            visible_hit('#mobileEventsToggle')
+            open_cabot()
+            assert page.locator('.major-story-article').evaluate("(e)=>e.scrollWidth<=e.clientWidth+2")
+            assert page.locator('.map-stage').evaluate('(e)=>e.inert')
+            page.locator('#dossierBody').evaluate('(e)=>e.scrollTop=600')
+            scroll=page.locator('#dossierBody').evaluate('(e)=>e.scrollTop')
+            assert scroll>0
+            page.screenshot(path=str(OUT/f'mobile-story-{w}x{h}.png'))
+            page.locator('#atlasMobilePeekMap').tap(timeout=5000)
+            page.wait_for_selector('#atlasMobileResumeDossier',state='visible')
+            visible_hit('#atlasMobileResumeDossier')
+            page.locator('#atlasMobileResumeDossier').tap(timeout=5000)
+            page.wait_for_selector('.major-story-article',state='visible')
+            page.wait_for_timeout(250)
+            assert abs(page.locator('#dossierBody').evaluate('(e)=>e.scrollTop')-scroll)<=3
+            page.locator('[data-story-event="departure-1498"]').first.tap(timeout=5000)
+            page.wait_for_selector('[data-mobile-story-map="departure-1498"]',timeout=5000)
+            page.locator('[data-mobile-story-map="departure-1498"]').tap(timeout=5000)
+            page.wait_for_function("window.atlasStoryBridge.currentYear()===1498&&window.atlasStoryBridge.activeFocusId()==='departure-1498'",timeout=5000)
+            page.locator('#atlasMobileResumeDossier').tap(timeout=5000)
+            page.wait_for_selector('.major-story-article',state='visible')
+            page.locator('[data-story-return]').first.tap(timeout=5000)
+            page.wait_for_function("window.atlasStoryBridge.currentYear()===1497&&window.atlasStoryBridge.selectedEventId()==='bristol-sail-1497'",timeout=5000)
+            page.locator('[data-locate-event="bristol-sail-1497"]').tap(timeout=5000)
+            page.wait_for_selector('#atlasMobileResumeDossier',state='visible')
+            page.locator('#atlasMobileResumeDossier').tap(timeout=5000)
+            page.wait_for_selector('[data-locate-event="bristol-sail-1497"]',state='visible')
+        for w,h in [(320,568),(360,640),(430,932),(667,375),(844,390)]:
+            check(f'read-{w}x{h}',lambda w=w,h=h:full_read(w,h))
+        def parked_resize():
+            mobile_home(390,844);open_cabot()
+            page.locator('#dossierBody').evaluate('(e)=>e.scrollTop=400')
+            page.locator('#atlasMobilePeekMap').tap(timeout=5000)
+            page.wait_for_selector('#atlasMobileResumeDossier',state='visible')
+            page.set_viewport_size({'width':1440,'height':900});page.wait_for_timeout(500)
+            page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(500)
+            assert page.locator('.major-story-article').is_visible() or page.locator('#atlasMobileResumeDossier').is_visible(), 'parked article became unreachable after crossing desktop breakpoint'
+        check('parked-resize',parked_resize)
+        def no_coordinate():
+            mobile_home(390,844);open_cabot()
+            target=page.locator('[data-story-event="landfall-1497"]').first
+            item=page.evaluate("window.atlasStoryBridge.eventById('landfall-1497')")
+            if item and isinstance(item.get('lat'),(float,int)) and isinstance(item.get('lng'),(float,int)):
+                target=page.locator('[data-story-event="patent-1498"]').first
+            eid=target.get_attribute('data-story-event')
+            item=page.evaluate('(id)=>window.atlasStoryBridge.eventById(id)',eid)
+            assert item and (item.get('lat') is None or item.get('lng') is None),'fixture must be an existing non-locatable event'
+            target.tap(timeout=5000)
+            page.wait_for_selector('.story-event-preview',timeout=5000)
+            assert page.locator('[data-mobile-story-map="'+eid+'"]').count()==0
+            visible_hit('[data-story-preview-close]')
+            page.locator('[data-story-preview-close]').tap(timeout=5000)
+            assert page.locator('.story-event-preview').count()==0
+            assert page.locator('.major-story-article').is_visible()
+        check('unlocated-preview',no_coordinate)
+        def year_controls():
+            mobile_home(320,568)
+            for sel in ['#prevYear','#nextYear','#jumpYear','#playBtn']:
+                visible_hit(sel)
+            page.locator('#nextYear').tap(timeout=5000)
+            assert page.evaluate('window.atlasStoryBridge.currentYear()')==1498
+            page.locator('#prevYear').tap(timeout=5000)
+            assert page.evaluate('window.atlasStoryBridge.currentYear()')==1497
+            page.locator('#jumpYear').fill('1668')
+            page.locator('#jumpYear').press('Enter')
+            page.wait_for_function('window.atlasStoryBridge.currentYear()===1668',timeout=5000)
+            page.locator('#mobileEventsToggle').tap(timeout=5000)
+            search=page.locator('#seventeenthEventSearch')
+            assert search.is_visible()
+            search.fill('孟买')
+            page.wait_for_timeout(350)
+            assert page.locator('#seventeenthSearchStatus').inner_text().strip()
+            page.locator('#clearSeventeenthEventSearch').tap(timeout=5000)
+            assert search.input_value()==''
+            page.locator('#mobileEventsToggle').tap(timeout=5000)
+            assert not page.locator('.map-stage').evaluate('(e)=>e.inert')
+            for layer in ['#mapLayerEvents','#mapLayerTerritory']:
+                original=page.locator(layer).is_checked()
+                page.locator('label[for="'+layer[1:]+'"]').tap(timeout=5000)
+                assert page.locator(layer).is_checked()!=original
+                page.locator('label[for="'+layer[1:]+'"]').tap(timeout=5000)
+                assert page.locator(layer).is_checked()==original
+        check('year-search-layers',year_controls)
+        if failures:
+            raise AssertionError('Second-pass failed cases: '+', '.join(failures))
+        print('PASS second-pass full narrow touch-browser acceptance',flush=True)
+
     except Exception:
         page.screenshot(path=str(OUT/'mobile-failure.png'));raise
     finally:
