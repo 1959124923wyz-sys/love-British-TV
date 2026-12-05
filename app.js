@@ -527,6 +527,11 @@ function setSeventeenthEventWindowMode(mode){
 function isNewEventThisYear(item){return item&&item.category!=='status'&&Number(item.year)===year;}
 let eventListClickTimer=null;
 function cancelEventListClick(){if(eventListClickTimer!==null){clearTimeout(eventListClickTimer);eventListClickTimer=null;}}
+function emptyEventWindowCopy(fullArchive,hasWindowControls){
+ if(fullArchive)return '本章暂无已收录事件。';
+ if(hasWindowControls)return '所选时间窗口暂无已收录事件。可切换时间窗口或查阅本章完整档案。';
+ return '截至所选年份，本章暂无已收录事件。勾选「查阅本章完整档案」可查看本章其他年份。';
+}
 function renderEventList(){
  cancelEventListClick();
  // Map and default sidebar reveal history at or before the selected year.
@@ -566,7 +571,7 @@ function renderEventList(){
     '本年无新增记录';
   hint.classList.toggle('none',!currentEvents.length);
  }
- $('eventList').innerHTML=(visibleEvents.length?visibleEvents.map(e=>'<button type="button" data-tier="'+levelOf(e)+'" data-eid="'+escapeHTML(e.id)+'" aria-label="'+escapeHTML(e.name)+'" class="event-item '+(isNewEventThisYear(e)?'event-new-this-year ':'')+(e.id===selected?'selected':'')+(e.year>year?' event-upcoming':'')+'" title="'+escapeHTML(Number.isFinite(e.lat)&&Number.isFinite(e.lng)?'双击定位地图（保持当前缩放）':'暂无可靠地图坐标')+'"><span class="event-icon">'+svgIcon(e,'atlas-list-icon')+'</span><span><small>'+escapeHTML(e.date_label)+(e.representative_map_point?'':'')+(e.year>year?' · 档案预览':'')+'</small><strong>'+escapeHTML(conciseEventTitle(e))+(isNewEventThisYear(e)?' <span class="year-arrival-tag">本年新</span>':'')+(levelOf(e)===3?' <span class="priority-tag">关键</span>':'')+'</strong></span></button>').join(''):'<div class="atlas-event-empty">'+(query?'没有匹配的事件。'+(!fullArchive?'<button type="button" class="atlas-search-entire-chapter" data-search-chapter>搜索本章全部事件</button>':'请更换关键词。'):'本年暂无已收录事件。切换「本十年至今」可查看之前发生的事件。')+'</div>');
+ $('eventList').innerHTML=(visibleEvents.length?visibleEvents.map(e=>'<button type="button" data-tier="'+levelOf(e)+'" data-eid="'+escapeHTML(e.id)+'" aria-label="'+escapeHTML(e.name)+'" class="event-item '+(isNewEventThisYear(e)?'event-new-this-year ':'')+(e.id===selected?'selected':'')+(e.year>year?' event-upcoming':'')+'" title="'+escapeHTML(Number.isFinite(e.lat)&&Number.isFinite(e.lng)?'双击定位地图（保持当前缩放）':'暂无可靠地图坐标')+'"><span class="event-icon">'+svgIcon(e,'atlas-list-icon')+'</span><span><small>'+escapeHTML(e.date_label)+(e.representative_map_point?'':'')+(e.year>year?' · 档案预览':'')+'</small><strong>'+escapeHTML(conciseEventTitle(e))+(isNewEventThisYear(e)?' <span class="year-arrival-tag">本年新</span>':'')+(levelOf(e)===3?' <span class="priority-tag">关键</span>':'')+'</strong></span></button>').join(''):'<div class="atlas-event-empty">'+(query?'没有匹配的事件。'+(!fullArchive?'<button type="button" class="atlas-search-entire-chapter" data-search-chapter>搜索本章全部事件</button>':'请更换关键词。'):emptyEventWindowCopy(fullArchive,tools17))+'</div>');
  $('eventList').querySelectorAll('.event-item').forEach(node=>{
   node.addEventListener('click',ev=>{
    // A double-click must complete before the first click hides its target.
@@ -2697,8 +2702,8 @@ function setYear(v){
  if(changedYear)$('eventList').scrollTop=0;
   $('prevYear').disabled=year<=1497;
 }
-function stopPlay(){if(timer){clearInterval(timer);timer=null;$('playBtn').textContent='▶'}}
-function togglePlay(){if(timer){stopPlay();return}const animationEnd=availableYearCap();if(year>=animationEnd)setYear(1497);$('playBtn').textContent='Ⅱ';timer=setInterval(()=>{if(year>=animationEnd){stopPlay();return}setYear(year+1)},1250)}
+function stopPlay(){if(timer){clearInterval(timer);timer=null;$('playBtn').textContent='▶';$('playBtn').setAttribute('aria-label','播放时间轴')}}
+function togglePlay(){if(timer){stopPlay();return}const animationEnd=availableYearCap();if(year>=animationEnd)setYear(1497);$('playBtn').textContent='Ⅱ';$('playBtn').setAttribute('aria-label','暂停时间轴');timer=setInterval(()=>{if(year>=animationEnd){stopPlay();return}setYear(year+1)},1250)}
 async function loadKingdomBoundaries(){
  // ONS regional geometry is MODERN and only a geographic reference, never a 1497 boundary reconstruction.
  try{
