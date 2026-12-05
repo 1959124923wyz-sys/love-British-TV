@@ -38,4 +38,4 @@
 
 ## 审核状态
 
-两篇新增专题按公开初稿标记 editorial_review / not_submitted；T041保留待审核状态，T040既有发布状态不变。静态结构验证见 scripts/test_editor79_mediterranean.cjs；本次连接器内核对事件/来源/文章锚点及地图权限。未执行完整本地CI或桌面浏览器；待PR检查结果。
+直布罗陀按20世纪公开初稿标记；爱奥尼亚群岛按19世纪普通候审标记（现有公开初稿契约仅适用于E20专题）。两篇均为 editorial_review / not_submitted，T041保留待审核状态，T040既有发布状态不变。静态结构验证见 scripts/test_editor79_mediterranean.cjs；本次连接器内核对事件/来源/文章锚点及地图权限。未执行完整本地CI或桌面浏览器；待PR检查结果。
