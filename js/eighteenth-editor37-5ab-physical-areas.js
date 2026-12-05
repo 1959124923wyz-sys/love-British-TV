@@ -35,7 +35,7 @@
    dashArray:line?'5 6':'4 6',lineCap:'round',interactive:clickable,bubblingMouseEvents:false,
    pointToLayer:(_f,loc)=>L.circleMarker(loc,{pane,renderer,radius:5.2,color:c,weight:1.5,
     dashArray:'2 3',fillColor:c,fillOpacity:.78,interactive:clickable,bubblingMouseEvents:false})});
-  layer.eachLayer(el=>el.on('add',()=>el.getElement()?.setAttribute('data-editor37-5ab-id',f.id)));
+  layer.eachLayer(el=>{el.options.atlasIslandFeature=f;el.on('add',()=>el.getElement()?.setAttribute('data-editor37-5ab-id',f.id));});
   if(clickable){
    layer.bindTooltip('<strong>'+esc(f.properties.title)+'</strong>',{pane:'eventTooltipPane',
     className:'atlas-hover',sticky:true,direction:'auto',offset:[12,0]});

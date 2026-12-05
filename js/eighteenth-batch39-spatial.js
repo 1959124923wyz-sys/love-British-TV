@@ -45,6 +45,9 @@
  }
  function render(){
   year=host.getYear();
+  // Area-center proxies duplicate the linked polygon. Keep their dated dossiers in the searchable location directory.
+  const archived=loaded&&year>=1700&&year<=1799?(points).filter(x=>active(x,year)&&(!x.historical_locality_anchor)).map(x=>({id:x.id,title:x.title,summary:'历史地点',location:L.latLng(x.coordinates[1],x.coordinates[0]),open:()=>dossier(x,true)})):[];
+  window.AtlasIslandLocators?.registerLocations('18c-b39',year,archived);
   areaLayer.clearLayers();siteLayer.clearLayers();referenceLayer.clearLayers();
   if(!loaded||year<1700||year>1799||!$('mapLayerTerritory').checked||
      !$('toggleTerritorialFootprints').checked||!$('toggleControlAreas').checked)return;
@@ -84,7 +87,7 @@
     .addTo(areaLayer);
   }
   for(const x of points){
-   if(!active(x,year))continue;
+   if(!x.historical_locality_anchor||!active(x,year))continue;
    const p=phase(x,year),c=colors[x.kind],hollow=outline.has(x.kind);
    L.circleMarker([x.coordinates[1],x.coordinates[0]],{
     pane:sitePane,renderer:siteRenderer,radius:5.7,color:c,weight:1.5,opacity:.98,

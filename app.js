@@ -1054,7 +1054,7 @@ function renderSeventeenthColonialClaims(){
   L.geoJSON({type:'FeatureCollection',features:sourcePlaces},{
    pane:'seventeenthColonialClaimsPane',renderer:seventeenthColonialClaimsRenderer,
    style:f=>f.geometry.type==='Polygon'?({pane:'seventeenthColonialClaimsPane',color:inheritedTint(f),weight:2.1,opacity:.92,
-    dashArray:'6 6',lineCap:'round',fill:false,fillOpacity:0,
+    dashArray:'6 6',lineCap:'round',fill:true,fillOpacity:0,
     bubblingMouseEvents:false,className:'atlas-17c-5ai-physical-island atlas-17c-5ai-id-'+f.id.toLowerCase()}):
     ({pane:'seventeenthColonialClaimsPane',radius:7.3,color:inheritedTint(f),weight:1.8,
      opacity:.98,dashArray:'3 4',fill:true,fillColor:inheritedTint(f),fillOpacity:.28,
@@ -1066,6 +1066,7 @@ function renderSeventeenthColonialClaims(){
     className:'atlas-17c-5ai-localized-point atlas-17c-5ai-id-'+f.id.toLowerCase()}),
    onEachFeature:(f,layer)=>{
     const p=f.properties;
+    if(f.geometry.type==='Polygon')layer.options.atlasIslandFeature={...f,properties:{...p,display_class:'island',geometry_role:'physical coast'}};
     layer.bindTooltip('<strong>'+escapeHTML(p.name)+'</strong><div class="atlas-hover-summary">'+
      escapeHTML(p.start_year+'—'+p.end_year+'年 · '+(f.geometry.type==='Polygon'?'岛屿海岸':'历史地点'))+'</div>',
      {sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]});
@@ -1165,28 +1166,7 @@ function renderSeventeenthRegionalStudies(){
     openTerritoryDossier(f,'seventeenth-reference')});
   }
  }).addTo(groups.seventeenthStudies);
- // At world zoom, historically local research areas may be smaller than a
- // pixel: an optional fixed *SCREEN*-pixel cue preserves visibility, NOT an
- // actual ground distance, occupied area, survey polygon or battle radius.
- if(map.getZoom()<5){
-  for(const feature of selected){
-   if(feature.geometry.type!=='Polygon')continue;
-   const ring=feature.geometry.coordinates[0],box={
-    minX:Math.min(...ring.map(p=>p[0])),maxX:Math.max(...ring.map(p=>p[0])),
-    minY:Math.min(...ring.map(p=>p[1])),maxY:Math.max(...ring.map(p=>p[1]))};
-   const pos=[(box.minY+box.maxY)/2,(box.minX+box.maxX)/2];
-   const p=feature.properties,display=p.display_kind,color=mapTint(display);
-   const cue=L.circleMarker(pos,{renderer:seventeenthStudiesRenderer,pane:'seventeenthStudiesPane',
-    radius:display==='land_dispossession'?20:16,color,weight:2.2,
-    dashArray:'4 6',opacity:.85,fill:true,fillColor:color,fillOpacity:.04,
-    bubblingMouseEvents:false,className:'atlas-17c-regional-zoom-hint'});
-   cue.bindTooltip('<strong>'+escapeHTML(p.name)+'</strong><div class="atlas-hover-summary">点击查看历史</div>',
-    {sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]});
-   cue.on('click',event=>{if(event.originalEvent)L.DomEvent.stopPropagation(event.originalEvent);
-    openTerritoryDossier(feature,'seventeenth-reference');});
-   cue.addTo(groups.seventeenthStudies);
-  }
- }
+ // Geographic island aids are rendered by AtlasIslandLocators; no generic region circles.
 }
 
 // Eighteenth-century first-map pilot: evidence-led urban/garrison cores only.
@@ -1395,10 +1375,30 @@ function loadNineteenthTerritorialAreas(data){
 }
 // Keep archival site markers on their own scale while territorial shapes stay visible.
 const nineteenthSiteMarkers=L.layerGroup();
+function openAtlasLocationDirectory(){
+ const entries=(nineteenthSpatial?.features||[]).filter(f=>f.geometry?.type==='Point'&&year>=f.properties.start_year&&year<=f.properties.end_year)
+  .map(f=>({title:f.properties.year_stages?.find(x=>year>=x.start_year&&year<=x.end_year)?.title||f.properties.name,search:f.properties.name,summary:f.properties.label_type||'',open:()=>{
+   const p=f.properties,stage=p.year_stages?.find(x=>year>=x.start_year&&year<=x.end_year);
+   openTerritoryDossier(stage?{...f,properties:{...p,name:stage.title,summary_zh:stage.summary_zh,start_year:stage.start_year,end_year:stage.end_year}}:f);
+  },location:L.latLng(f.geometry.coordinates[1],f.geometry.coordinates[0])}));
+ openAtlasLocatorList([...entries,...(window.AtlasIslandLocators?.locationsForYear(year)||[])],'历史地点目录');
+}
+function openAtlasLocatorList(entries,title='选择岛屿'){
+ const sorted=[...entries].sort((a,b)=>a.title.localeCompare(b.title,'zh'));
+ $('dossierBody').innerHTML='<div class="dossier-kicker">'+year+'年</div><h2>'+escapeHTML(title)+'</h2>'+
+  '<input type="search" id="atlasLocationFilter" placeholder="搜索地点" aria-label="搜索地点" style="width:100%;box-sizing:border-box;margin:8px 0">'+
+  (sorted.length?sorted.map((e,i)=>'<div data-atlas-location-row="'+i+'" style="display:flex;align-items:center;gap:6px;margin:5px 0"><button type="button" class="zone-record-link" data-atlas-location-open="'+i+'" style="flex:1;text-align:left"><strong>'+escapeHTML(e.title)+'</strong>'+(e.summary?'<small>'+escapeHTML(readerCopy.label(e.summary))+'</small>':'')+'</button><button type="button" class="zone-record-link" data-atlas-location-zoom="'+i+'" aria-label="放大至'+escapeHTML(e.title)+'">放大</button></div>').join(''):'<p>本年暂无地点记录。</p>');
+ const panel=$('dossierBody');
+ panel.querySelectorAll('[data-atlas-location-open]').forEach(b=>b.addEventListener('click',()=>sorted[Number(b.dataset.atlasLocationOpen)].open()));
+ panel.querySelectorAll('[data-atlas-location-zoom]').forEach(b=>b.addEventListener('click',()=>{const e=sorted[Number(b.dataset.atlasLocationZoom)];map.setView(e.location,Math.min(map.getMaxZoom(),Math.max(map.getZoom()+2,6)))}));
+ $('atlasLocationFilter').addEventListener('input',e=>{const term=e.target.value.trim().toLocaleLowerCase();panel.querySelectorAll('[data-atlas-location-row]').forEach(row=>{row.hidden=!sorted[Number(row.dataset.atlasLocationRow)].title.concat(' ',sorted[Number(row.dataset.atlasLocationRow)].search||'').toLocaleLowerCase().includes(term);row.style.display=row.hidden?'none':'flex'})});
+ openPanel('dossier');
+}
+
 function syncNineteenthSiteVisibility(){
  const group=groups.nineteenthAreas;
  const local=window.AtlasDensityPolicy?.modeForZoom(map.getZoom())==='local';
- if(local&&year>=1800&&year<1900&&$('toggleTerritorialFootprints').checked){
+ if(local&&year>=1800&&$('toggleTerritorialFootprints').checked){
   group.addLayer(nineteenthSiteMarkers);
  }else{
   group.removeLayer(nineteenthSiteMarkers);
@@ -1446,20 +1446,32 @@ function renderNineteenthSpatial(){
     }).addTo(group);
    continue;
   }
+  const explicitIsland=window.AtlasIslandLocators?.isIslandPoint(feature);
+  const detailedSite=p.geometry_precision==='named_place_anchor'&&!explicitIsland;
+  if(!explicitIsland&&!detailedSite)continue;
   const [lon,lat]=feature.geometry.coordinates;
-  L.circleMarker([lat,lon],{
-   pane:'controlAreaPane',renderer:wartimeRenderer,
-   radius:localSiteStyle?(p.opens_area_id?7:5):(p.opens_area_id?13:9),
-   weight:1.8,fill:localSiteStyle,fillOpacity:.45,
-   dashArray:localSiteStyle?'3 3':'5 3',color:stage?.controller==='british'&&['administrative','local_governance'].includes(p.display_kind)?mapTint('administration'):color,
-   bubblingMouseEvents:false,className:'atlas-19c-site'
-  }).bindTooltip(hoverCard(site.properties.name,site.properties.summary_zh),{
-   pane:'eventTooltipPane',className:'atlas-hover',direction:'auto',offset:[12,0]
-  }).on('click',e=>{
-   if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);
-   if(p.opens_area_id&&window.historicOverlapDossier?.openAt?.(L.latLng(lat,lon),'site-marker',p.opens_area_id))return;
-   openTerritoryDossier(site);
-  }).addTo(localSiteStyle?nineteenthSiteMarkers:group);
+  if(detailedSite){
+   // Source-anchored forts, communities and other documented historic sites remain independently accessible in detailed views.
+   // Unlike territorial locators, this diamond is a local historical-site symbol, never a territorial outline or island dot.
+   const location=L.latLng(lat,lon);
+   const glyph='<span style="display:block;width:9px;height:9px;transform:rotate(45deg);border:1px solid #e6edf8;background:'+escapeHTML(color)+';box-sizing:border-box;position:absolute;left:2.5px;top:2.5px;pointer-events:none"></span>';
+   const marker=L.marker(location,{pane:'controlAreaPane',icon:L.divIcon({className:'atlas-historic-local-site',html:glyph,iconSize:[14,14],iconAnchor:[7,7]}),bubblingMouseEvents:false});
+   marker.on('add',()=>{const el=marker.getElement();if(el){el.setAttribute('aria-label',site.properties.name);el.style.pointerEvents='auto'}});
+   marker.bindTooltip(hoverCard(site.properties.name,site.properties.summary_zh),{pane:'eventTooltipPane',className:'atlas-hover',direction:'auto'});
+   marker.on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);if(p.opens_area_id&&window.historicOverlapDossier?.openAt?.(location,'site-marker',p.opens_area_id))return;openTerritoryDossier(site)});
+   marker.addTo(nineteenthSiteMarkers);
+   continue;
+  }
+  // Point-only island records are metadata carriers, never SVG circle markers.
+  // Their only visible and clickable representation is AtlasIslandLocators.
+  const anchor=L.layerGroup();
+  anchor.options={atlasIslandFeature:site,interactive:false,
+   color:stage?.controller==='british'&&['administrative','local_governance'].includes(p.display_kind)?mapTint('administration'):color,
+   atlasIslandOpen:()=>{
+    if(p.opens_area_id&&window.historicOverlapDossier?.openAt?.(L.latLng(lat,lon),'site-marker',p.opens_area_id))return;
+    openTerritoryDossier(site);
+   }};
+  anchor.addTo(group);
  }
  ensureTerritorialPatterns();
  syncNineteenthSiteVisibility();
@@ -4351,6 +4363,9 @@ $('showModernBasemap').addEventListener('change',e=>setBasemap(e.target.checked?
 $('showMaximalPaperCharters').addEventListener('change',()=>{if(atlas)renderSeventeenthColonialClaims()});
 $('showDetailedClaimBoundaries').addEventListener('change',()=>{if(atlas)renderSeventeenthColonialClaims()});
 $('showSeventeenthClaimDirectory').addEventListener('click',openSeventeenthClaimDirectory);
+$('showAtlasLocationDirectory')?.addEventListener('click',openAtlasLocationDirectory);
+const islandLocatorControl=window.AtlasIslandLocators?.install({map,L,enabled:()=>$('mapLayerTerritory').checked&&$('toggleTerritorialFootprints').checked,openList:openAtlasLocatorList,escape:escapeHTML});
+$('mapLayerTerritory').addEventListener('change',()=>islandLocatorControl?.schedule());
 $('yearRange').addEventListener('input',e=>{stopPlay();if(atlas)setYear(e.target.value)});
 function jumpToEnteredYear(){
  if(!atlas)return;

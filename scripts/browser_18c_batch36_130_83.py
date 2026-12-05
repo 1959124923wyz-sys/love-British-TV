@@ -54,14 +54,15 @@ try:
  for year,show,missing,label in cases:
   set_year(year)
   status=audit()
-  assert status['visibleZoneLayers']>0 and status['visibleSiteLayers']>0,(year,status)
+  assert status['visibleZoneLayers']>0 and js("return window.AtlasIslandLocators.locationsForYear(Number(document.querySelector('#bigYear').textContent)).length")>0,(year,status)
   assert all(has(word) for word in show),(year,'missing',show,status['activeZoneTitles'])
   assert all(not has(word) for word in missing),(year,'unexpected',missing,status['activeZoneTitles'])
   screenshot(label)
  set_year(1762)
  assert js("return document.querySelectorAll('.atlas-18c-b36-zone').length")>5
- assert js("return document.querySelectorAll('.atlas-18c-b36-site').length")>5
- js("document.querySelector('.atlas-18c-b36-site').dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));")
+ assert js("return window.AtlasIslandLocators.locationsForYear(Number(document.querySelector('#bigYear').textContent)).some(x=>x.id.startsWith('B36-'))")
+ js("document.querySelector('#showAtlasLocationDirectory').click();")
+ js("const records=window.AtlasIslandLocators.locationsForYear(Number(document.querySelector('#bigYear').textContent)); const record=records.find(x=>x.id.startsWith('B36-')); const input=document.querySelector('#atlasLocationFilter'); input.value=record.title;input.dispatchEvent(new Event('input',{bubbles:true})); const buttons=[...document.querySelectorAll('[data-atlas-location-row]:not([hidden]) [data-atlas-location-open]')]; if(!buttons.length)throw Error('Missing archived record');buttons.find(b=>b.innerText.includes(record.title))?.click();")
  wait.until(lambda d:'第36批动态地理' in d.find_element(By.ID,'dossierBody').text)
  screenshot('click-dated-source')
  js("const t=document.querySelector('#toggleControlAreas');t.checked=false;t.dispatchEvent(new Event('change',{bubbles:true}));")

@@ -39,7 +39,7 @@ try:
  for n,present,absent,label in cases:
   year(n)
   s=b39()
-  assert s['visibleAreas']>0 and s['visibleSites']>0,(n,s)
+  assert s['visibleAreas']>0 and js("return window.AtlasIslandLocators.locationsForYear(Number(document.querySelector('#bigYear').textContent)).length")>0,(n,s)
   assert all(has(x) for x in present),(n,'missing',present,s['activeZoneTitles'])
   assert all(not has(x) for x in absent),(n,'unexpected',absent,s['activeZoneTitles'])
   shot(label)
@@ -47,8 +47,9 @@ try:
  assert 'HAVANA_WALLED_TOWN' in audit('eighteenthMassSpatial')['activeRegionalZones']
  assert 'B39-C-P032' not in b39()['activeSiteIds']
  assert js("return document.querySelectorAll('.atlas-18c-b39-zone').length")>10
- assert js("return document.querySelectorAll('.atlas-18c-b39-site').length")>5
- js("document.querySelector('.atlas-18c-b39-site').dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));")
+ assert js("return window.AtlasIslandLocators.locationsForYear(Number(document.querySelector('#bigYear').textContent)).some(x=>x.id.startsWith('B39-'))")
+ js("document.querySelector('#showAtlasLocationDirectory').click();")
+ js("const records=window.AtlasIslandLocators.locationsForYear(Number(document.querySelector('#bigYear').textContent)); const record=records.find(x=>x.id.startsWith('B39-')); const input=document.querySelector('#atlasLocationFilter'); input.value=record.title;input.dispatchEvent(new Event('input',{bubbles:true})); const buttons=[...document.querySelectorAll('[data-atlas-location-row]:not([hidden]) [data-atlas-location-open]')]; if(!buttons.length)throw Error('Missing archived record');buttons.find(b=>b.innerText.includes(record.title))?.click();")
  wait.until(lambda _: '第39批' in d.find_element(By.ID,'dossierBody').text)
  assert '历史来源' in d.find_element(By.ID,'dossierBody').text
  shot('source-dossier-click')
