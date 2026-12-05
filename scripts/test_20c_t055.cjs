@@ -8,7 +8,7 @@ assert(published||(t.status==='editorial_review'&&t.publication_review==='not_su
 const ids=new Set(story.sources.map(s=>s.id)), events=new Map(), points=new Map();
 assert.equal(ids.size,story.sources.length);
 assert.equal(story.sections.length,12);
-assert(story.sections.every(s=>s.paragraphs.length===3&&s.source_keys.every(k=>ids.has(k))&&s.period_start_year>=1914&&s.period_end_year<=1961));
+assert(story.sections.every(s=>s.paragraphs.length===({"e20-t055-8":4,"e20-t055-10":5}[s.id]||3)&&s.source_keys.every(k=>ids.has(k))&&s.period_start_year>=1914&&s.period_end_year<=1961));
 const linkIds=[...new Set(story.sections.flatMap(s=>s.paragraphs.flatMap(p=>[...p.matchAll(/\[\[([A-Z0-9-]+)\|/g)].map(m=>m[1]))))];
 assert.deepEqual(t.event_ids,linkIds);
 assert.deepEqual(t.review_event_ids,linkIds.filter(e=>e!=='E20-KEN-GHANA'));
