@@ -798,7 +798,7 @@ function renderPoints(){
   const containsUncertain=g.items.some(x=>isUncertain(x.item));
   // The aggregation of a new event with a schematic place must retain its
   // dotted uncertainty cue. Mixed hubs are not surveyed historical sites.
-  const ico=L.divIcon({className:'',html:'<div class="atlas-aggregate'+(important?' key':'')+(containsUncertain?' atlas-cluster-uncertain':'')+(newCount?' atlas-cluster-new-this-year':'')+(g.items.some(x=>x.item.id===focusedEventId)?' atlas-target-aggregate':'')+'" aria-label="'+g.items.length+'项历史记录'+(newCount?'，其中本年新增'+newCount+'项':'')+(containsUncertain?'':'')+'"><strong>'+g.items.length+'</strong>'+(newCount?'<span class="atlas-cluster-new-count" aria-hidden="true">+'+newCount+'新</span>':'')+'</div>',iconSize:[14,14],iconAnchor:[7,7]});
+  const ico=L.divIcon({className:'',html:'<div class="atlas-aggregate'+(important?' key':'')+(containsUncertain?' atlas-cluster-uncertain':'')+(newCount?' atlas-cluster-new-this-year':'')+(g.items.some(x=>x.item.id===focusedEventId)?' atlas-target-aggregate':'')+'" aria-label="'+g.items.length+'项历史记录'+(newCount?'，其中本年新增'+newCount+'项':'')+(containsUncertain?'':'')+'"><strong>'+g.items.length+'</strong>'+(newCount?'<span class="atlas-cluster-new-count" aria-hidden="true">+'+newCount+'新</span>':'')+'</div>',iconSize:[36,36],iconAnchor:[18,18]});
   L.marker(g.latlng,{icon:ico,zIndexOffset:950})
    // No hover flyouts: only a deliberate click expands a small group.
    .on('click',()=>expandCluster(g,true))
@@ -1453,10 +1453,10 @@ function renderNineteenthSpatial(){
    // Unlike territorial locators, this diamond is a local historical-site symbol, never a territorial outline or island dot.
    const location=L.latLng(lat,lon);
    const glyph='<span style="display:block;width:9px;height:9px;transform:rotate(45deg);border:1px solid #e6edf8;background:'+escapeHTML(color)+';box-sizing:border-box;position:absolute;left:2.5px;top:2.5px;pointer-events:none"></span>';
-   const marker=L.marker(location,{pane:'controlAreaPane',icon:L.divIcon({className:'atlas-historic-local-site',html:glyph,iconSize:[36,36],iconAnchor:[18,18]}),bubblingMouseEvents:false});
+   const marker=L.marker(location,{pane:'controlAreaPane',icon:L.divIcon({className:'atlas-historic-local-site',html:glyph,iconSize:[14,14],iconAnchor:[7,7]}),bubblingMouseEvents:false});
    marker.on('add',()=>{const el=marker.getElement();if(el){el.setAttribute('aria-label',site.properties.name);el.style.pointerEvents='auto'}});
    marker.bindTooltip(hoverCard(site.properties.name,site.properties.summary_zh),{pane:'eventTooltipPane',className:'atlas-hover',direction:'auto'});
-   marker.on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);openTerritoryDossier(site)});
+   marker.on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);if(p.opens_area_id&&window.historicOverlapDossier?.openAt?.(location,'site-marker',p.opens_area_id))return;openTerritoryDossier(site)});
    marker.addTo(nineteenthSiteMarkers);
    continue;
   }
