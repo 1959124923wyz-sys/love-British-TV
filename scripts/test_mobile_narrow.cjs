@@ -1,0 +1,25 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('css/atlas-mobile-narrow.css','utf8'),js=fs.readFileSync('js/atlas-mobile-narrow.js','utf8');
+new Function(js);
+assert(html.includes('css/atlas-mobile-narrow.css?')&&html.includes('js/atlas-mobile-narrow.js?'));
+assert(css.includes('100dvh')&&css.includes('safe-area-inset-bottom'));
+assert(css.includes('flex:1 1 0;height:auto;min-height:0')&&css.includes('position:relative;inset:auto'));
+assert(css.includes('min-height:44px')&&css.includes('font-size:16px'));
+assert(css.includes('overflow-x:auto')&&css.includes('max-height:none;overflow:visible'));
+assert(js.includes('saved.root')&&js.includes('body.scrollTop=saved.scroll'));
+assert(js.includes('api.currentYear()!==Number(item.year)')&&js.includes('api.activeHasEvent(item.id)'));
+assert(js.includes('keepDossier:true,revealMap:true'));
+assert(js.includes('ResizeObserver')&&js.includes('lastSize'));
+assert(js.includes("el.inert=hidden"));
+// Exercise the production event gate without a browser.
+const start=js.indexOf('function locateFromStory('),end=js.indexOf('function revealActive(');
+assert(start>=0&&end>start);
+let year=1497,active=true,parked=0,focused=0,paused=0;
+const api={pause(){paused++},currentYear:()=>year,activeHasEvent:()=>active,setYear:y=>{year=y},clearSelectedEventYear(){},focusEvent:(item,options)=>{assert(options.keepDossier&&options.revealMap);focused++}};
+const locate=new Function('bridge','parkDossier',js.slice(start,end)+';return locateFromStory')(()=>api,()=>{parked++;return true});
+assert(!locate(null));assert(!locate({id:'x',year:1497,lat:null,lng:null}));assert(!locate({id:'x',year:1497,lat:100,lng:0}));assert(!focused);
+assert(locate({id:'x',year:1498,lat:51,lng:-2}));assert(year===1498&&parked===1&&focused===1&&paused===1);
+active=false;assert(!locate({id:'y',year:1500,lat:51,lng:-2}));assert(parked===1&&focused===1);
+api.setYear=()=>{};active=true;assert(!locate({id:'z',year:2000,lat:1,lng:1}));assert(focused===1);
+console.log('PASS mobile narrow static and production event-gate checks');
