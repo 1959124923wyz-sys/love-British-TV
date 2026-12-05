@@ -106,3 +106,7 @@
 .story-inline-action:focus-visible,.story-preview-open:focus-visible{
  background:#566176;color:#fff1d8
 }
+
+/* Navigation feedback remains readable in the existing desktop dossier. */
+.major-story-article .story-navigation-status:not([hidden]){margin:8px 0;color:#f0cba5;font-size:12px;line-height:1.6}
+.major-story-article .story-navigation-error{display:inline-block;color:#f0cba5;font-size:11px;line-height:1.5;white-space:normal;max-width:100%}
