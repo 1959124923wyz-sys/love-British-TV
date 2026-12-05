@@ -51,14 +51,15 @@ try:
  ]
  for year,present,missing,name in examples:
   set_year(year);d=b37()
-  assert d['visibleAreas']>0 and d['visibleSites']>0,(year,d)
+  assert d['visibleAreas']>0 and js("return window.AtlasIslandLocators.locationsForYear(Number(document.querySelector('#bigYear').textContent)).length")>0,(year,d)
   assert all(active(t) for t in present),(year,'missing',present,d['activeZoneTitles'])
   assert all(not active(t) for t in missing),(year,'extra',missing,d['activeZoneTitles'])
   snapshot(name)
  set_year(1767)
  assert js("return document.querySelectorAll('.atlas-18c-b37-zone').length")>20
- assert js("return document.querySelectorAll('.atlas-18c-b37-site').length")>10
- js("document.querySelector('.atlas-18c-b37-site').dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));")
+ assert js("return window.AtlasIslandLocators.locationsForYear(Number(document.querySelector('#bigYear').textContent)).some(x=>x.id.startsWith('B37-'))")
+ js("document.querySelector('#showAtlasLocationDirectory').click();")
+ js("const records=window.AtlasIslandLocators.locationsForYear(Number(document.querySelector('#bigYear').textContent)); const record=records.find(x=>x.id.startsWith('B37-')); const input=document.querySelector('#atlasLocationFilter'); input.value=record.title;input.dispatchEvent(new Event('input',{bubbles:true})); const buttons=[...document.querySelectorAll('[data-atlas-location-row]:not([hidden]) [data-atlas-location-open]')]; if(!buttons.length)throw Error('Missing archived record');buttons.find(b=>b.innerText.includes(record.title))?.click();")
  wait.until(lambda _: '第37批' in driver.find_element(By.ID,'dossierBody').text)
  snapshot('dossier-source-click')
  js("const c=document.querySelector('#toggleControlAreas');c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}));")

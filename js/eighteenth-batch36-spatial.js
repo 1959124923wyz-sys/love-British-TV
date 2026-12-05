@@ -42,7 +42,10 @@
   host.openPanel('dossier');
  }
  function render(){
-  year=host.getYear();zonesLayer.clearLayers();pointsLayer.clearLayers();
+  year=host.getYear();
+  // Area-center proxies duplicate the linked polygon. Keep their dated dossiers in the searchable location directory.
+  const archived=loaded&&year>=1700&&year<=1799?(meta?.sites||[]).filter(x=>active(x,year)&&(true)).map(x=>({id:x.id,title:x.title,summary:'历史地点',location:L.latLng(x.coordinates[1],x.coordinates[0]),open:()=>show(x,true)})):[];
+  window.AtlasIslandLocators?.registerLocations('18c-b36',year,archived);zonesLayer.clearLayers();pointsLayer.clearLayers();
   if(!loaded||year<1700||year>1799||!$('mapLayerTerritory').checked||
    !$('toggleTerritorialFootprints').checked||!$('toggleControlAreas').checked)return;
   const items=meta.zones.filter(x=>active(x,year));
@@ -61,20 +64,7 @@
    }).on('click',ev=>{if(ev.originalEvent)L.DomEvent.stopPropagation(ev.originalEvent);show(z,false)})
     .addTo(zonesLayer);
   }
-  const zoom=map.getZoom();
-  for(const s of meta.sites){
-   if(!active(s,year))continue;
-   const c=colors[s.kind],p=period(s),isHollow=hollow.has(s.kind);
-   L.circleMarker([s.coordinates[1],s.coordinates[0]],{
-    pane:pointPane,renderer:pointRenderer,radius:zoom<5?4:6.5,weight:1.4,color:c,opacity:.95,
-    dashArray:isHollow?'2 3':null,fillColor:c,fillOpacity:isHollow?.08:.85,
-    bubblingMouseEvents:false,className:'atlas-18c-b36-site'
-   }).bindTooltip('<strong>'+esc(s.title)+'</strong><div class="atlas-hover-summary">'+
-    esc(labels[s.kind]+' · '+p.start_year+'—'+p.end_year)+'</div>',{
-     sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]
-   }).on('click',ev=>{if(ev.originalEvent)L.DomEvent.stopPropagation(ev.originalEvent);show(s,true)})
-    .addTo(pointsLayer);
-  }
+
  }
  function check(m){
   if(m.schema!=='atlas-18c-batch36-frontiers-mysore-atlantic-v1'||

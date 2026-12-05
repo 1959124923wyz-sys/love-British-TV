@@ -44,6 +44,9 @@
  }
  function render(){
   year=host.getYear();
+  // Area-center proxies duplicate the linked polygon. Keep their dated dossiers in the searchable location directory.
+  const archived=loaded&&year>=1700&&year<=1799?(points).filter(x=>active(x,year)&&(true)).map(x=>({id:x.id,title:x.title,summary:'历史地点',location:L.latLng(x.coordinates[1],x.coordinates[0]),open:()=>dossier(x,true)})):[];
+  window.AtlasIslandLocators?.registerLocations('18c-b37',year,archived);
   areaLayer.clearLayers();siteLayer.clearLayers();referenceLayer.clearLayers();
   if(!loaded||year<1700||year>1799||!$('mapLayerTerritory').checked||
      !$('toggleTerritorialFootprints').checked||!$('toggleControlAreas').checked)return;
@@ -82,19 +85,7 @@
     .on('click',ev=>{if(ev.originalEvent)L.DomEvent.stopPropagation(ev.originalEvent);dossier(z,false)})
     .addTo(areaLayer);
   }
-  for(const x of points){
-   if(!active(x,year))continue;
-   const p=phase(x,year),c=colors[x.kind],hollow=outline.has(x.kind);
-   L.circleMarker([x.coordinates[1],x.coordinates[0]],{
-    pane:sitePane,renderer:siteRenderer,radius:5.7,color:c,weight:1.5,opacity:.98,
-    dashArray:hollow?'2 3':null,fill:!hollow,fillColor:c,fillOpacity:hollow?0:.86,
-    interactive:true,bubblingMouseEvents:false,className:'atlas-18c-b37-site'
-   }).bindTooltip('<strong>'+esc(x.title)+'</strong><div class="atlas-hover-summary">'+
-    esc(label[x.kind]+' · '+p.start_year+'—'+p.end_year)+'</div>',
-    {sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]})
-    .on('click',ev=>{if(ev.originalEvent)L.DomEvent.stopPropagation(ev.originalEvent);dossier(x,true)})
-    .addTo(siteLayer);
-  }
+
  }
  function validPeriods(ps){
   return Array.isArray(ps)&&ps.length>0&&ps.every(p=>Number.isInteger(p.start_year)&&

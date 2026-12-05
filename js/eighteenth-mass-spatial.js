@@ -83,6 +83,8 @@ function render(){
    interactive:true,bubblingMouseEvents:false,className:'atlas-18c-mass-zone'+(z.geometry?' atlas-18c-source-outline':'')
   };
   const layer=z.geometry?L.geoJSON(z.geometry,style):L.rectangle([[s,w],[n,e]],style);
+  // Register real island outlines only, never rectangle proxies or fort enclosures.
+  if(z.geometry)layer.eachLayer(el=>{el.options.atlasIslandFeature={id:z.id,geometry:z.geometry,properties:{name:p.title||z.title}};el.options.atlasIslandOpen=()=>showDossier(z,p,false)});
   bindRecord(layer,z,p).addTo(areaGroup);
  }
  for(const x of meta.sites){
