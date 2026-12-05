@@ -44,7 +44,14 @@ for(const [p,ns] of byPath){
     const b=load(BASE,p),hs=ns.map(n=>load(REFS[n],p)),a=JSON.parse(fs.readFileSync(p,'utf8'));
     for(const k of Object.keys(b)){
       if(!Array.isArray(b[k])){assert.deepEqual(a[k],b[k],p+' '+k);continue}
-      const ids=unionKeyed(b[k],hs.map(h=>h[k]),a[k],'id',p+' '+k);
+      const expectedHeads=hs.map(h=>h[k]);
+      // The two Indian Ocean articles insert new anchors before independence; reorder index only, never drop IDs.
+      if(k==='topics')for(const h of expectedHeads)for(const t of h.filter(t=>/^E20-T06[45]-/.test(t.id))){
+        const original=load(REFS[761],t.article_file),links=[...new Set(original.sections.flatMap(z=>z.paragraphs.flatMap(p=>[...p.matchAll(/\[\[([A-Z0-9-]+)\|/g)].map(m=>m[1]))))];
+        if(eq(t, b.topics.find(v=>v.id===t.id)))continue;
+        assert.deepEqual([...links].sort(),[...t.event_ids].sort());t.event_ids=links;
+      }
+      const ids=unionKeyed(b[k],expectedHeads,a[k],'id',p+' '+k);
       if(k==='events'){
         const src=new Set(a.sources.map(s=>s.id)),old=keymap(b.events,'id');
         for(const id of ids){
@@ -87,7 +94,22 @@ for(const [p,ns] of byPath){
     for(const [id,old,count] of [['E6-T07-LEEWARD',33,34],['E6-T07-BARBADOS',26,27]])want=want.replace(new RegExp('("id": "'+id+'",\\s+"sections": \\d+,\\s+"paragraphs": )'+old+'(,)'),(_m,a,b)=>a+count+b);
     assert.equal(fs.readFileSync(p,'utf8'),want);continue;
   }
+  if(p===d+'e18-a06-jamaica-punishment-laws-1718-1788.json'){
+    const want=load(REFS[ns.includes('758')?'758':ns[0]],p),src=load(REFS[762],d+'chronology-preview-jamaica-1700-1799.json').sources.find(z=>z.id==='CAR26-TACKY');
+    want.sources.push(src);want.sections.find(z=>z.id==='control').source_keys.push(src.id);assert.deepEqual(JSON.parse(fs.readFileSync(p,'utf8')),want);continue;
+  }
+  if(p==='scripts/browser_reading_navigation.py'){
+    const old=read(REFS[758],p),actual=fs.readFileSync(p,'utf8');
+    const target='    driver.find_element(By.CSS_SELECTOR,\'[data-story-open="cabot-bristol-atlantic-voyages-1496-1498"]\').click()';
+    assert(old.includes(target));assert(actual.includes('WebDriverWait(driver,10).until(visible_cabot_button).click()'));
+    assert.equal(git('hash-object',p).trim(),'437753781a15f7e79f0d8e5e431d7276e07cc16b');continue;
+  }
   exactRead(p,REFS[ns.includes('758')?'758':ns[0]]);
+}
+// Even if the Jamaica article is not a draft-changed path, verify the exact source registration from its event dataset.
+{
+ const p=d+'e18-a06-jamaica-punishment-laws-1718-1788.json',want=load(byPath.has(p)?REFS[byPath.get(p)[0]]:BASE,p),src=load(REFS[762],d+'chronology-preview-jamaica-1700-1799.json').sources.find(z=>z.id==='CAR26-TACKY');
+ assert(src);want.sources.push(src);want.sections.find(z=>z.id==='control').source_keys.push(src.id);assert.deepEqual(JSON.parse(fs.readFileSync(p,'utf8')),want);
 }
 assert.equal(addedEvents,29,'shared decade additions'); // 1950:8,1960:7,1970:9,1980:3,1860:2
 assert.equal(sourceAdds,60,'shared decade source additions');

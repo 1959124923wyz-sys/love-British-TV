@@ -83,7 +83,15 @@ try:
     year_is(1497)
     open_event('bristol-sail-1497')
     wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,'[data-story-open="cabot-bristol-atlantic-voyages-1496-1498"]'))>0)
-    driver.find_element(By.CSS_SELECTOR,'[data-story-open="cabot-bristol-atlantic-voyages-1496-1498"]').click()
+    # The dossier is a transitioning layout. Wait for the actual button to be hit-testable,
+    # rather than dispatching a JavaScript click through a covering element.
+    selector='[data-story-open="cabot-bristol-atlantic-voyages-1496-1498"]'
+    def visible_cabot_button(_):
+        button=driver.find_element(By.CSS_SELECTOR,selector)
+        js("arguments[0].scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})",button)
+        hit=js("const b=arguments[0],r=b.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!h&&(h===b||b.contains(h))",button)
+        return button if hit and button.is_enabled() else False
+    WebDriverWait(driver,10).until(visible_cabot_button).click()
     wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,'[data-story-event="patent-1496"]'))>0)
     js("document.querySelector('[data-story-event=patent-1496]').click()")
     year_is(1497)
