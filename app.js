@@ -2568,8 +2568,7 @@ function setYear(v){
   $('jumpYear').value=year;$('yearRange').value=year;
   timelineStatus(next+'年的事件暂未加载，地图仍显示'+year+'年。');return false;
  }
- cancelMapFocus();
- if(next!==year)window.HistoryStories?.onYearChanged?.();
+ if(next!==year){cancelMapFocus();window.HistoryStories?.onYearChanged?.();}
  const zoomCap=next>=1700?streetZoom:regionalZoom;
  if(map.getMaxZoom()!==zoomCap)map.setMaxZoom(zoomCap);
  $('jumpYear').value=next;
@@ -4408,6 +4407,7 @@ $('showSeventeenthClaimDirectory').addEventListener('click',openSeventeenthClaim
 $('yearRange').addEventListener('input',e=>{stopPlay();if(atlas)setYear(e.target.value)});
 function jumpToEnteredYear(){
  if(!atlas)return;
+ stopPlay();
  const raw=$('jumpYear').value.trim(),v=Number(raw);
  if(!/^\d{4}$/.test(raw)||!Number.isInteger(v)||v<1497||v>availableYearCap()){
   $('jumpYear').value=year;
@@ -4417,7 +4417,7 @@ function jumpToEnteredYear(){
   $('jumpYear').value=year;
   timelineStatus(v+'年的事件暂未加载，地图仍显示'+year+'年。');return;
  }
- stopPlay();setYear(v);
+ setYear(v);
 }
 $('jumpYear').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();jumpToEnteredYear()}});
 $('jumpYear').addEventListener('change',e=>{
@@ -4508,8 +4508,9 @@ $('clearSeventeenthEventSearch').addEventListener('click',()=>{
  $('seventeenthEventSearch').focus();
 });
 // A deliberate drag supersedes the scheduled sidebar pan; do not fight the reader.
-map.on('dragstart',()=>cancelMapFocus(false,false));
-map.on('dragend',()=>{if(atlas)renderPoints()});
+let dragClearedFocus=false;
+map.on('dragstart',()=>{dragClearedFocus=focusedEventId!==null;cancelMapFocus(false,false)});
+map.on('dragend',()=>{if(dragClearedFocus&&atlas)renderPoints();dragClearedFocus=false;});
 map.on('zoomend',syncNineteenthSiteVisibility);
 map.on('zoomend',()=>{if(atlas){if(year>lastPublishedYear){renderPoints();renderSeventeenthSpatialEvidence();renderSeventeenthRegionalStudies();renderEighteenthAcadiaControlCores();renderEighteenthReviewEvidenceCores();return;}renderPoints();renderControlAreas();renderWartimeControls();renderSeventhControlSites();renderEighthControlSites();renderNinthControlSites();renderTenthControlSites();renderEleventhControlCores();renderEleventhInfluenceAreas();renderTenthInvasionImpactAreas();renderTenthLandRaidImpactAreas();renderEarlyRegionalImpactAreas();renderAtlanticContactSites()}});
 // Opening/closing dossier or sidebar changes the map viewport without changing zoom.

@@ -22,6 +22,8 @@ let current=1849,paused=0,active=true,forceYear=null;
 const bridge={pause:()=>paused++,currentYear:()=>current,activeHasEvent:()=>active,clearSelectedEventYear:()=>{},setYear:y=>{current=forceYear??y}};
 const navigate=new Function('window',cut(reader,'function navigateToEventYear(','function prepareStoryNavigation(')+'\nreturn navigateToEventYear;')({atlasStoryBridge:bridge});
 assert.equal(navigate(null),false);assert.equal(navigate({id:'x',year:null}),false);assert(navigate(older));assert.equal(current,1842);
+assert(navigate({id:'patent-1496',year:1496,visible_from:1497}));assert.equal(current,1497,'explicit source first-frame admission');
+forceYear=1497;assert.equal(navigate({id:'other-prehistory',year:1496}),false,'unregistered prehistory cannot silently clamp');
 forceYear=1861;assert.equal(navigate(later),false,'a clamped year cannot count as successful navigation');forceYear=null;active=false;assert.equal(navigate(later),false,'unavailable event not opened');active=true;
 const node={hidden:true,textContent:''},activeBody=()=>({querySelector:()=>node});
 const status=new Function('activeBody',cut(reader,'function showNavigationStatus(','function onPanelHidden(')+'\nreturn showNavigationStatus;')(activeBody);
@@ -31,11 +33,11 @@ let backLinks=0;const returnFixture=()=>returnState({getElementById:()=>({classL
 let ret=returnFixture();ret.onEventOpened(older,'event');assert.equal(backLinks,1);ret.onEventOpened(later,'event');assert.deepEqual(ret.state(),[null,null]);assert.equal(backLinks,1,'unrelated dossier has no stale return');
 ret=returnFixture();ret.onEventOpened(older,'place');assert.deepEqual(ret.state(),[null,null]);
 const controls={jumpYear:{value:1901},yearRange:{value:1901}};let msg='';
-const prefix=cut(app,'function setYear(v){',' cancelMapFocus();')+'}\nreturn setYear;';
+const prefix=cut(app,'function setYear(v){',' if(next!==year){cancelMapFocus();')+'}\nreturn setYear;';
 const yearGate=new Function('$','availableYearCap','serialPreviewByDecade','decadeForYear','timelineStatus','let year=1849;const atlasEleventh=null,atlasTenth=null,atlasNinth=null,atlasEighth=null,atlasSeventh=null,atlasSixth=null,atlasFifth=null,atlasFourth=null,atlasThird=null,atlasFirstMerged=null;'+prefix)(id=>controls[id],()=>1999,new Map(),y=>Math.floor(y/10)*10,m=>msg=m);
 assert.equal(yearGate(1901),false);assert.equal(controls.jumpYear.value,1849);assert.equal(controls.yearRange.value,1849);assert(msg.includes('1849'));controls.jumpYear.value='';assert.equal(yearGate(''),false);assert.equal(controls.jumpYear.value,1849);
 assert(app.includes('if(target>availableYearCap())'),'unloaded chapter card cannot silently clamp');
-assert(app.includes("map.on('dragstart',()=>cancelMapFocus(false,false))"),'manual drag cancels delayed focus');
+assert(app.includes("dragClearedFocus=focusedEventId!==null;cancelMapFocus(false,false)")&&app.includes("if(dragClearedFocus&&atlas)renderPoints()"),'manual drag cancels delayed focus and redraws only if needed');
 assert(app.includes("window.HistoryStories?.onYearChanged?.()"),'year change closes stale reader actions');
 assert(app.includes('focus({preventScroll:true})'),'timeline keyboard focus restored');
 assert(reader.includes('chronologyScroll=chronology?.querySelector'),'nested chronology scroll captured');
@@ -44,3 +46,5 @@ assert(reader.includes('data-locate-event')&&reader.includes('dataset.locateEven
 assert(reader.includes('window.atlasStoryBridge?.clearSelection?.()'),'article clears old event highlight');
 assert(reader.includes('class="story-navigation-status" role="status"'),'navigation failure accessible');
 console.log('PASS reading navigation: production-function state tests and integration contracts');
+
+assert(reader.includes('storyGeographyHtml(article)+relatedMarkup'));assert(reader.includes('matches[saved.index]?.focus({preventScroll:true})'));assert(reader.includes('Math.abs(e.lat)<=90&&Math.abs(e.lng)<=180'));console.log('PASS integrated geography and reading guards');

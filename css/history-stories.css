@@ -110,3 +110,19 @@
 /* Navigation feedback remains readable in the existing desktop dossier. */
 .major-story-article .story-navigation-status:not([hidden]){margin:8px 0;color:#f0cba5;font-size:12px;line-height:1.6}
 .major-story-article .story-navigation-error{display:inline-block;color:#f0cba5;font-size:11px;line-height:1.5;white-space:normal;max-width:100%}
+
+/* Optional short geography guide, desktop dossier; absent on stories without data. */
+.story-geography-guide{margin:12px 0 18px;padding:12px;border:1px solid #405a70;border-radius:8px;background:#14273a}
+.major-story-article .story-geography-guide h3{margin:0 0 6px;color:#f0cba5;font-size:14px;line-height:1.5}
+.major-story-article .story-geography-guide p{margin:6px 0 10px;color:#cfdeea;font-size:12px;line-height:1.75;text-align:left}
+.story-geography-guide ul{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.story-geography-guide li{margin:0}
+.story-geography-place,.story-geography-text{box-sizing:border-box;width:100%;display:block;text-align:left;padding:7px 9px;border-radius:6px;color:#e5d4be;font:inherit;font-size:12px;line-height:1.5}
+.story-geography-place{border:1px solid #38546d;background:#20394e;cursor:pointer}
+.story-geography-place:hover,.story-geography-place:focus-visible{background:#305068;color:#ffe0b6;outline:2px solid #9f7e59;outline-offset:1px}
+.story-geography-guide strong,.story-geography-guide small{display:block;overflow-wrap:anywhere}
+.story-geography-guide small{font-size:11px;color:#bed0df;margin-top:2px}
+.major-story-article .story-geography-guide .story-geography-hint{font-size:11px;color:#bed0df;margin:9px 0 0}
+
+.story-geography-guide .story-inline-action{display:block;margin:5px 0 2px;width:100%;min-height:36px;white-space:normal;text-align:center}
+.story-geography-guide .story-geography-place:focus-visible{outline-offset:2px}
