@@ -1,4 +1,5 @@
 import os
+import traceback
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 BASE=os.environ.get("ATLAS_TEST_URL","http://127.0.0.1:8765/")
@@ -95,10 +96,11 @@ with sync_playwright() as p:
             except Exception as exc:
                 failures.append(name)
                 print('ACCEPT FAIL '+name+': '+str(exc)[:900], flush=True)
+                traceback.print_exc()
                 page.screenshot(path=str(OUT/('mobile-failure-'+name+'.png')))
         def mobile_home(w,h,year=1497):
             page.set_viewport_size({'width':w,'height':h})
-            page.goto(BASE+'?review18c=1&year='+str(year),wait_until='domcontentloaded',timeout=90000)
+            page.goto(BASE+('?review18c=1&review19c=1&year=' if year>=1800 else '?review18c=1&year=')+str(year),wait_until='domcontentloaded',timeout=90000)
             page.wait_for_function("document.getElementById('workspace')?.dataset.atlasReady==='true'&&!!window.HistoryStories&&!!document.getElementById('atlasMobileLegendToggle')",timeout=240000)
             page.wait_for_function("(y)=>window.atlasStoryBridge.currentYear()===y",arg=year)
             page.wait_for_timeout(350)
@@ -144,17 +146,20 @@ with sync_playwright() as p:
             page.locator('#atlasMobileResumeDossier').tap(timeout=5000)
             page.wait_for_selector('[data-locate-event="bristol-sail-1497"]',state='visible')
             print(f'PATH {w}x{h}: archive-map-archive round trip complete',flush=True)
-        for w,h in [(320,568),(360,640),(430,932),(667,375),(844,390)]:
+        for w,h in [(320,568),(360,640),(390,844),(430,932),(667,375),(844,390)]:
             check(f'read-{w}x{h}',lambda w=w,h=h:full_read(w,h))
         def parked_resize():
             mobile_home(390,844);open_cabot()
             page.locator('#dossierBody').evaluate('(e)=>e.scrollTop=400')
+            original_scroll=page.locator('#dossierBody').evaluate('(e)=>e.scrollTop')
+            assert original_scroll>0,'test needs a scrolled article'
             page.locator('#atlasMobilePeekMap').tap(timeout=5000)
             page.wait_for_selector('#atlasMobileResumeDossier',state='visible')
             page.set_viewport_size({'width':1440,'height':900});page.wait_for_timeout(500)
             page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(500)
             assert page.locator('.major-story-article').is_visible(), 'parked article not restored after crossing desktop breakpoint'
-            assert abs(page.locator('#dossierBody').evaluate('(e)=>e.scrollTop')-400)<=3, 'original reading scroll not restored'
+            after=page.locator('#dossierBody').evaluate('(e)=>e.scrollTop')
+            assert abs(after-original_scroll)<=3, f'original reading scroll not restored: {original_scroll} -> {after}'
         check('parked-resize',parked_resize)
         def no_coordinate():
             # A genuine location-free record, verified from the existing Mysore chronology.
@@ -186,34 +191,78 @@ with sync_playwright() as p:
         check('unlocated-preview',no_coordinate)
         def year_controls():
             mobile_home(320,568)
-            assert page.locator('#prevYear').is_disabled()  # 1497 is the first year; intentionally not a hit target.
+            assert page.locator('#prevYear').is_disabled(),'first year previous control must be disabled'  # 1497 is the first year; intentionally not a hit target.
             for sel in ['#nextYear','#jumpYear','#playBtn']:
                 visible_hit(sel)
             page.locator('#nextYear').tap(timeout=5000)
-            assert page.evaluate('window.atlasStoryBridge.currentYear()')==1498
+            page.wait_for_function('window.atlasStoryBridge.currentYear()===1498',timeout=5000)
             visible_hit('#prevYear')
             page.locator('#prevYear').tap(timeout=5000)
-            assert page.evaluate('window.atlasStoryBridge.currentYear()')==1497
+            page.wait_for_function('window.atlasStoryBridge.currentYear()===1497',timeout=5000)
+            print('PATH year: next and previous taps complete',flush=True)
             page.locator('#jumpYear').fill('1668')
             page.locator('#jumpYear').press('Enter')
             page.wait_for_function('window.atlasStoryBridge.currentYear()===1668',timeout=5000)
             page.locator('#mobileEventsToggle').tap(timeout=5000)
             search=page.locator('#seventeenthEventSearch')
-            assert search.is_visible()
+            search.wait_for(state='visible',timeout=5000)
             search.fill('孟买')
             page.wait_for_timeout(350)
-            assert page.locator('#seventeenthSearchStatus').inner_text().strip()
+            assert page.locator('#seventeenthSearchStatus').inner_text().strip(),'search status empty'
             page.locator('#clearSeventeenthEventSearch').tap(timeout=5000)
-            assert search.input_value()==''
+            assert search.input_value()=='','search was not cleared'
+            print('PATH year: direct jump and search/clear complete',flush=True)
             page.locator('#mobileEventsToggle').tap(timeout=5000)
-            assert not page.locator('.map-stage').evaluate('(e)=>e.inert')
+            page.wait_for_function("!document.querySelector('.map-stage').inert",timeout=5000)
             for layer in ['#mapLayerEvents','#mapLayerTerritory']:
                 original=page.locator(layer).is_checked()
                 page.locator('label[for="'+layer[1:]+'"]').tap(timeout=5000)
-                assert page.locator(layer).is_checked()!=original
+                assert page.locator(layer).is_checked()!=original,layer+' failed to toggle'
                 page.locator('label[for="'+layer[1:]+'"]').tap(timeout=5000)
-                assert page.locator(layer).is_checked()==original
+                assert page.locator(layer).is_checked()==original,layer+' failed to restore'
         check('year-search-layers',year_controls)
+
+        def map_gestures():
+            mobile_home(390,844)
+            before=page.evaluate('window.atlasReadViewport()')
+            bounds=page.locator('#map').bounding_box()
+            assert bounds and bounds['height']>160
+            x=int(bounds['x']+bounds['width']*.65)
+            y=int(bounds['y']+bounds['height']*.60)
+            session=ctx.new_cdp_session(page)
+            def touch(typ,points):
+                session.send('Input.dispatchTouchEvent',{'type':typ,'touchPoints':[{'x':a,'y':b,'id':i} for i,(a,b) in enumerate(points)]})
+            try:
+                touch('touchStart',[(x,y)])
+                for dx in [-12,-24,-36,-48,-60,-72]:
+                    touch('touchMove',[(x+dx,y)]);page.wait_for_timeout(25)
+                touch('touchEnd',[])
+                page.wait_for_function("(v)=>{const a=window.atlasReadViewport();return Math.abs(a.center.lng-v.center.lng)>0.1||Math.abs(a.center.lat-v.center.lat)>0.1}",arg=before,timeout=5000)
+                page.wait_for_timeout(700)
+                after=page.evaluate('window.atlasReadViewport()')
+                assert after['zoom']==before['zoom'],'single touch drag changed zoom'
+                touch('touchStart',[(x-20,y),(x+20,y)])
+                for d in [25,35,45,55,65]:
+                    touch('touchMove',[(x-d,y),(x+d,y)]);page.wait_for_timeout(35)
+                touch('touchEnd',[])
+                page.wait_for_function("(z)=>window.atlasReadViewport().zoom>z",arg=after['zoom'],timeout=5000)
+                assert page.evaluate('window.atlasStoryBridge.currentYear()')==1497,'map gesture changed historical year'
+            finally:
+                session.detach()
+        check('touch-pan-pinch',map_gestures)
+        def archive_sources():
+            mobile_home(390,844,1856)
+            page.locator('#mobileEventsToggle').tap(timeout=5000)
+            page.locator('[data-eid="E19-AWD-1856-ANNEX"]').tap(timeout=5000)
+            details=page.locator('#dossierBody .source-details').first
+            details.locator('summary').tap(timeout=5000)
+            assert details.evaluate('(e)=>e.open'),'source details did not expand'
+            page.locator('[data-locate-event="E19-AWD-1856-ANNEX"]').tap(timeout=5000)
+            page.wait_for_selector('#atlasMobileResumeDossier',state='visible')
+            page.locator('#atlasMobileResumeDossier').tap(timeout=5000)
+            page.wait_for_selector('#dossierBody .source-details',state='visible')
+            assert details.evaluate('(e)=>e.open'),'expanded event sources were lost during archive-map-archive return'
+        check('archive-source-disclosure',archive_sources)
         if failures:
             raise AssertionError('Second-pass failed cases: '+', '.join(failures))
         print('PASS second-pass full narrow touch-browser acceptance',flush=True)
