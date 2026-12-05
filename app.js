@@ -309,6 +309,13 @@ function cancelMapFocus(redraw=false,stopMotion=true){
  if(hadFocus&&redraw&&atlas)renderPoints();
 }
 let clusterObstacles=[];
+// Retain geographic hub positions, reproject after any viewport pan.
+function clusterObstaclesForViewport(excludedKey){
+ return clusterObstacles.filter(p=>p.key!==excludedKey).map(p=>{
+  const at=map.latLngToContainerPoint(p.latlng);
+  return {x:at.x,y:at.y,key:p.key};
+ });
+}
 const cancelClusterClose=()=>{if(clusterCloseTimer){clearTimeout(clusterCloseTimer);clusterCloseTimer=null}};
 function closeCluster(){cancelClusterClose();activeClusterKey=null;expandedPinned=false;groups.clusterExpanded.clearLayers()}
 function scheduleClusterClose(){cancelClusterClose();if(!expandedPinned)clusterCloseTimer=setTimeout(()=>{if(!expandedPinned)closeCluster()},480)}
@@ -674,7 +681,7 @@ function expandCluster(group,pin=false){
  }
  const pt=map.latLngToContainerPoint(group.latlng),size=map.getSize();
  const spacing=34,diameter=28,margin=14;
- const otherPoints=clusterObstacles.filter(p=>p.key!==key);
+ const otherPoints=clusterObstaclesForViewport(key);
  const layouts=[];
  const widths=[Math.min(count,5),Math.min(count,4),Math.min(count,3)];
  for(const cols of [...new Set(widths)]){
@@ -780,11 +787,8 @@ function renderPoints(){
   }
   group.items.push(record);
  }
- // Obstacles contain all visible group hubs and singleton icons in container pixels.
- clusterObstacles=nearby.map(g=>{
-  const at=map.latLngToContainerPoint(g.latlng);
-  return {x:at.x,y:at.y,key:g.items.map(x=>x.item.id).sort().join('|')};
- });
+ // Save hub locations, not stale container pixels: viewport projection happens on expansion.
+ clusterObstacles=nearby.map(g=>({latlng:g.latlng,key:g.items.map(x=>x.item.id).sort().join('|')}));
  // QA: source records entering the point renderer must be preserved 1:1
  // in cluster membership, irrespective of historical importance.
  const densityAudit=Object.freeze({
@@ -4509,7 +4513,7 @@ $('clearSeventeenthEventSearch').addEventListener('click',()=>{
 });
 // A deliberate drag supersedes the scheduled sidebar pan; do not fight the reader.
 let dragClearedFocus=false;
-map.on('dragstart',()=>{dragClearedFocus=focusedEventId!==null;cancelMapFocus(false,false)});
+map.on('dragstart',()=>{dragClearedFocus=focusedEventId!==null;cancelMapFocus(false,false);closeCluster()});
 map.on('dragend',()=>{if(dragClearedFocus&&atlas)renderPoints();dragClearedFocus=false;});
 map.on('zoomend',syncNineteenthSiteVisibility);
 map.on('zoomend',()=>{if(atlas){if(year>lastPublishedYear){renderPoints();renderSeventeenthSpatialEvidence();renderSeventeenthRegionalStudies();renderEighteenthAcadiaControlCores();renderEighteenthReviewEvidenceCores();return;}renderPoints();renderControlAreas();renderWartimeControls();renderSeventhControlSites();renderEighthControlSites();renderNinthControlSites();renderTenthControlSites();renderEleventhControlCores();renderEleventhInfluenceAreas();renderTenthInvasionImpactAreas();renderTenthLandRaidImpactAreas();renderEarlyRegionalImpactAreas();renderAtlanticContactSites()}});

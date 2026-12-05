@@ -48,3 +48,7 @@ assert(reader.includes('class="story-navigation-status" role="status"'),'navigat
 console.log('PASS reading navigation: production-function state tests and integration contracts');
 
 assert(reader.includes('storyGeographyHtml(article)+relatedMarkup'));assert(reader.includes('matches[saved.index]?.focus({preventScroll:true})'));assert(reader.includes('Math.abs(e.lat)<=90&&Math.abs(e.lng)<=180'));console.log('PASS integrated geography and reading guards');
+
+const obstacles=[{latlng:[51,-9],key:'keep'},{latlng:[50,-8],key:'exclude'}];let pixelOffset=0;
+const project=new Function('clusterObstacles','map',cut(app,'function clusterObstaclesForViewport(','const cancelClusterClose=')+'\nreturn clusterObstaclesForViewport;')(obstacles,{latLngToContainerPoint:p=>({x:p[1]*10+pixelOffset,y:p[0]*10})});
+assert.deepEqual(project('exclude'),[{x:-90,y:510,key:'keep'}]);pixelOffset=100;assert.deepEqual(project('exclude'),[{x:10,y:510,key:'keep'}],'obstacles follow current map viewport after dragging');assert(app.includes('const otherPoints=clusterObstaclesForViewport(key)'));assert(app.includes('cancelMapFocus(false,false);closeCluster()'));console.log('PASS cluster obstacle viewport projection');
