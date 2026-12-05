@@ -66,6 +66,6 @@ for(const x of ['function renderSeventeenthRegionalStudies(){','groups.seventeen
  assert(app.includes(x),'missing conservative 17C frontend branch: '+x);
 }
 assert(app.includes("groups.seventeenthStudies.clearLayers();"),'switching back to 16C must erase later ranges');
-assert(app.includes("if(map.getZoom()<5)"),'world zoom must preserve small sourced research area visibility without inventing metric boundaries');
-assert(app.includes("atlas-17c-regional-zoom-hint"),'desktop global view must use dashed, fixed-screen regional reference cues');
+assert(!app.includes("atlas-17c-regional-zoom-hint"),'ordinary study polygons must not receive redundant circles');
+assert(app.includes("AtlasIslandLocators"),'tiny island aids must use the shared policy');
 console.log('PASS: 24 sourced dashed reference envelopes, 7 zero-waypoint relation lines, 181 place/policy cues; no invented trade polygon');
