@@ -88,11 +88,17 @@ function sync(){
  const mobile=narrow.matches;
  if(!mobile){
   if(wasNarrow){
+   // The desktop map can show the dossier beside the map: restore a parked reader.
+   const saved=isCurrent(parked)&&closed()?parked:null;
    setLegend(false);timeline.classList.remove('atlas-mobile-timeline-collapsed');
    for(const el of [sidebar,dossier,stage]){el.inert=false;el.removeAttribute('aria-hidden');}
    for(const el of body.querySelectorAll('.atlas-mobile-story-map'))el.remove();
    for(const wrapper of body.querySelectorAll('.atlas-mobile-table-scroll'))wrapper.replaceWith(...wrapper.childNodes);
    parked=null;lastArticle=null;lastSize='';
+   if(saved&&bridge()?.showDossier){
+    bridge().pause?.();bridge().showDossier();body.scrollTop=saved.scroll;
+    requestAnimationFrame(()=>{if(body.firstElementChild===saved.root&&!closed())body.scrollTop=saved.scroll;});
+   }
   }
   tools.hidden=true;wasNarrow=false;return;
  }
@@ -122,8 +128,12 @@ byId('resetDossier')?.addEventListener('click',()=>{parked=null;schedule();},{ca
 body.addEventListener('click',e=>{
  if(!narrow.matches)return;
  const loc=e.target.closest('[data-locate-event]');
- // Existing handler reveals the map. Capture the resulting live archive after it runs.
- if(loc&&!loc.disabled){queueMicrotask(()=>{if(closed()&&available()){parked=snapshotReading();schedule();}});}
+ // Native touch clicks may drain microtasks between capture and the target handler.
+ // Wait for the entire click dispatch and the archive replacement, not a microtask.
+ if(loc&&!loc.disabled){
+  const id=loc.dataset.locateEvent;
+  setTimeout(()=>{if(narrow.matches&&closed()&&available()&&body.querySelector('[data-locate-event]')?.dataset.locateEvent===id){parked=snapshotReading();schedule();}},0);
+ }
  const action=e.target.closest('[data-mobile-story-map]');
  if(action){const item=bridge()?.eventById(action.dataset.mobileStoryMap);
   if(!locateFromStory(item)){action.textContent='该事件暂无法定位';action.setAttribute('aria-label','该事件暂无法定位');}
