@@ -4504,15 +4504,17 @@
       "visible_from": 1961,
       "date_label": "1961年5月9日",
       "name": "西萨摩亚公投",
-      "description": "公投分别询问是否同意宪法，以及是否依该宪法在1962年1月1日独立。",
-      "short_description": "公投分别询问是否同意宪法，以及是否依该宪法在1962年1月1日独立。",
+      "description": "公投分别询问是否同意宪法，以及是否依该宪法在1962年1月1日独立。 联合国报告记载，估计合资格选民的86.1%参加投票；按全部投票者计，83%赞成宪法，79%赞成依该宪法在1962年1月1日独立。",
+      "short_description": "公投分别询问是否同意宪法，以及是否依该宪法在1962年1月1日独立。 联合国报告记载，估计合资格选民的86.1%参加投票；按全部投票者计，83%赞成宪法，79%赞成依该宪法在1962年1月1日独立。",
       "category": "political",
       "icon_code": "DOC",
       "lat": null,
       "lng": null,
       "source_ids": [
         "E20-T080-SRC-PLEB",
-        "E20-T080-SRC-CONV"
+        "E20-T080-SRC-CONV",
+        "E20-PAC-SRC-SAMVOTE61",
+        "E20-PAC-SRC-SAMFOUR61"
       ],
       "responsibility": "西萨摩亚居民；联合国",
       "geo_precision": "unlocated",
@@ -4562,8 +4564,8 @@
       "visible_from": 1962,
       "date_label": "1962年1月1日",
       "name": "西萨摩亚独立",
-      "description": "托管结束，西萨摩亚成为独立国家。新西兰政府不再拥有当地司法管辖权。",
-      "short_description": "托管结束，西萨摩亚成为独立国家。新西兰政府不再拥有当地司法管辖权。",
+      "description": "托管结束，西萨摩亚成为独立国家。新西兰政府不再拥有当地司法管辖权。 1961年联合国监督下的公投中，83%的投票者赞成宪法，79%赞成按该宪法取得独立。",
+      "short_description": "托管结束，西萨摩亚成为独立国家。新西兰政府不再拥有当地司法管辖权。 1961年联合国监督下的公投中，83%的投票者赞成宪法，79%赞成按该宪法取得独立。",
       "category": "political",
       "icon_code": "DOC",
       "lat": null,
@@ -4571,7 +4573,9 @@
       "source_ids": [
         "E20-T080-SRC-E",
         "E20-T080-SRC-UN",
-        "E20-T080-SRC-LAW"
+        "E20-T080-SRC-LAW",
+        "E20-PAC-SRC-SAMVOTE61",
+        "E20-PAC-SRC-SAMFOUR61"
       ],
       "responsibility": "西萨摩亚；新西兰",
       "geo_precision": "unlocated",
@@ -8435,6 +8439,22 @@
       "label": "GeoNames｜Kinshasa",
       "url": "https://www.geonames.org/2314302/kinshasa.html",
       "access": "现代城市坐标及旧地名。"
+    },
+    {
+      "id": "E20-PAC-SRC-SAMVOTE61",
+      "publisher": "联合国托管理事会",
+      "title": "Report of the Trusteeship Council, A/4840 (1961)",
+      "label": "联合国托管理事会｜Report of the Trusteeship Council, A/4840 (1961)",
+      "url": "https://digitallibrary.un.org/record/723471/files/A_4840-EN.pdf#page=17",
+      "access": "第17 PDF页的联合国公开检索文本：83%同意宪法、79%同意独立；打开整份PDF和截图未成功。"
+    },
+    {
+      "id": "E20-PAC-SRC-SAMFOUR61",
+      "publisher": "联合国大会第四委员会",
+      "title": "Summary record of the 1169th meeting, A/C.4/SR.1169",
+      "label": "联合国大会第四委员会｜Summary record of the 1169th meeting, A/C.4/SR.1169",
+      "url": "https://digitallibrary.un.org/record/810486/files/A_C.4_SR.1169-EN.pdf#page=1",
+      "access": "公开检索文本：参与者占估计选民86.1%，两题结果与托管理事会报告一致；扫描未核。"
     }
   ]
 }
