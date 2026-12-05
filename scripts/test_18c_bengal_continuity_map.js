@@ -27,7 +27,7 @@ assert(story.related_story_ids.includes('E6-T12'));
 assert.equal(story.editorial_status,'research_preview_not_published');
 assert.equal(story.publication_approval,'not_submitted');
 assert.equal(bengal.events.length,17);
-assert.equal(bengal.sources.length,23);
+assert.equal(bengal.sources.length,24);
 assert.equal(bengal.colonial_polygons.length,0);
 assert.equal(bengal.places.length,0);
 assert.equal(bengal.routes.length,0);
@@ -35,7 +35,7 @@ const allEvents=new Map([...acd.events,...bengal.events].map(x=>[x.id,x]));
 assert.equal(allEvents.size,acd.events.length+bengal.events.length,'no duplicate event IDs with Acadia');
 const map=new Map(bengal.events.map(e=>[e.id,e]));
 const sourceIds=new Set(bengal.sources.map(s=>s.id));
-assert.equal(sourceIds.size,23);
+assert.equal(sourceIds.size,24);
 let located=0,mainCount=0,secondary=0;
 for(const e of bengal.events){
  assert(e.year>=1756&&e.year<=1773);

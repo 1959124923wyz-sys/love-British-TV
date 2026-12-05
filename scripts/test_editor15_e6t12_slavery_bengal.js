@@ -12,8 +12,8 @@ const a90=read('data/atlas-1690-1699.json');
 const byID=new Map([...a80.events,...a90.events].map(e=>[e.id,e]));
 assert.equal(article.id,'E6-T12');
 assert.equal(article.sections.length,15,'must retain 12 original chapters and add 3 source-checked chapters');
-assert.equal(article.sources.length,22);
-assert.equal(new Set(article.sources.map(s=>s.id)).size,22);
+assert.equal(article.sources.length,24);
+assert.equal(new Set(article.sources.map(s=>s.id)).size,24);
 assert.equal(article.topic_source_claims.filter(x=>x.publication_approval).length>=15,true);
 const storyKeys=new Set(article.sources.map(x=>x.id));
 for(const s of article.sections){for(const k of s.source_keys)assert(storyKeys.has(k),'missing source: '+k);}
@@ -44,4 +44,4 @@ assert.equal(l98.amount,1300);assert.equal(l98.currency,'historical_rupees');
 assert.equal(l98.exact_deed_date_verified,false);
 assert.equal(l98.original_manuscript_personally_examined,false);
 for(const p of article.sections.slice(12).flatMap(x=>x.paragraphs))assert(!p.includes('17世纪英国占领孟加拉'),'no undocumented conquered state');
-console.log('PASS Editor15 E6-T12: 15 chapters, 22 sources, 1698 Rs1300 land-rights transaction, 1687 10 ordered != arrived, 1689 no invented crew/voyage/population, 1699 fort separated and no survey polygons.');
+console.log('PASS Editor15 E6-T12: 15 chapters, 24 sources, 1698 Rs1300 land-rights transaction, 1687 10 ordered != arrived, 1689 no invented crew/voyage/population, 1699 fort separated and no survey polygons.');
