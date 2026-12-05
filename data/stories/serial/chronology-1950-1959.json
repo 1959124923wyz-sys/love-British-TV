@@ -5547,8 +5547,8 @@
       "visible_from": 1959,
       "date_label": "1959年2月",
       "name": "伦敦协议与宪政过渡",
-      "description": "伦敦协议形成有关独立、社区政治安排及英国保留主权基地的框架。其后各方组织委员会拟定宪法和条约。",
-      "short_description": "伦敦协议形成有关独立、社区政治安排及英国保留主权基地的框架。其后各方组织委员会拟定宪法和条约。",
+      "description": "伦敦协议形成有关独立、社区政治安排及英国保留主权基地的框架。其后各方组织委员会拟定宪法和条约。 2月19日英国首相向议会报告，马卡里奥斯及库楚克代表两社群接受协议基础；英国以保留两个主权基地为其余地区主权移交的条件。",
+      "short_description": "伦敦协议形成有关独立、社区政治安排及英国保留主权基地的框架。其后各方组织委员会拟定宪法和条约。 2月19日英国首相向议会报告，马卡里奥斯及库楚克代表两社群接受协议基础；英国以保留两个主权基地为其余地区主权移交的条件。",
       "category": "political",
       "icon_code": "POL",
       "significance": {
@@ -5560,7 +5560,8 @@
       "source_ids": [
         "E20-T040-SRC-H59",
         "E20-T040-SRC-TR60",
-        "E20-T040-SRC-CY"
+        "E20-T040-SRC-CY",
+        "E20-E79-CY-LONDON59"
       ],
       "geo_precision": "unlocated",
       "historical_control_boundary_verified": false,
@@ -9831,6 +9832,60 @@
       "significance": {
         "level": 6,
         "rationale": "阿曼内陆与佐法尔：英国介入及其政治责任"
+      }
+    },
+    {
+      "id": "E20-E79-MT-REF56",
+      "year": 1956,
+      "start_year": 1956,
+      "end_year": 1956,
+      "visible_from": 1956,
+      "date_label": "1956年2月",
+      "name": "马耳他合并公投",
+      "description": "工党政府推动与英国合并；英国议会3月辩论列出约6.7万赞成票，约占登记选民44%，同时存在反对及不投票者。合并未落实。",
+      "short_description": "工党政府推动与英国合并；英国议会3月辩论列出约6.7万赞成票，约占登记选民44%，同时存在反对及不投票者。合并未落实。",
+      "category": "political",
+      "icon_code": "DOC",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-E79-MT-REF56"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "官方档案、议会文件或地方政府记录；不作历史边界授权"
+      }
+    },
+    {
+      "id": "E20-E79-GI-LC50",
+      "year": 1950,
+      "start_year": 1950,
+      "end_year": 1950,
+      "visible_from": 1950,
+      "date_label": "1950年",
+      "name": "设立直布罗陀立法局",
+      "description": "英国殖民地设立立法局，地方参与政治的制度空间扩大；主权并未移交。",
+      "short_description": "英国殖民地设立立法局，地方参与政治的制度空间扩大；主权并未移交。",
+      "category": "political",
+      "icon_code": "DOC",
+      "lat": null,
+      "lng": null,
+      "source_ids": [
+        "E20-E79-GI-BORDER"
+      ],
+      "geo_precision": "unlocated",
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "significance": {
+        "level": 6,
+        "rationale": "官方档案、议会文件或地方政府记录；不作历史边界授权"
       }
     }
   ],
@@ -15805,6 +15860,30 @@
       "label": "UK Parliament｜Arabian Peninsula (Military Operations), 30 July 1959",
       "url": "https://api.parliament.uk/historic-hansard/commons/1959/jul/30/arabian-peninsula-military-operations",
       "access": "已读：英国直接军事行动及官方评价"
+    },
+    {
+      "id": "E20-E79-CY-LONDON59",
+      "publisher": "英国议会",
+      "title": "Cyprus (Agreement), 19 February 1959",
+      "label": "英国议会｜Cyprus (Agreement), 19 February 1959",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1959/feb/19/cyprus-agreement",
+      "access": "vol 600 cc618–630；两社群代表、各国声明及基地条件"
+    },
+    {
+      "id": "E20-E79-MT-REF56",
+      "publisher": "英国议会",
+      "title": "Malta (Round Table Conference), 26 March 1956",
+      "label": "英国议会｜Malta (Round Table Conference), 26 March 1956",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1956/mar/26/malta-round-table-conference",
+      "access": "议会辩论：投票约9万、登记约15.3万、赞成约6.7万；分母分别为投票者与登记选民"
+    },
+    {
+      "id": "E20-E79-GI-BORDER",
+      "publisher": "直布罗陀政府",
+      "title": "40 Years of the Opening of the Border 1985–2025",
+      "label": "直布罗陀政府｜40 Years of the Opening of the Border 1985–2025",
+      "url": "https://www.gibraltar.gov.gi/press-releases/40-years-of-the-opening-of-the-border-1985-2025-672025-10564",
+      "access": "1950年立法局、1969年封关、1982行人通行、1985全面开放"
     }
   ]
 }

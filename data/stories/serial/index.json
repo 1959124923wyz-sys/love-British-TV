@@ -13101,14 +13101,14 @@
     },
     {
       "id": "E20-T041-MALTA-COLONIAL-SELF-GOVERNMENT-AND-LABOUR-1903-1964",
-      "title": "马耳他：殖民政制、船厂劳工与独立",
+      "title": "马耳他：殖民政制、船厂劳工、独立与军事撤离",
       "origin_year": 1903,
-      "historical_end_year": 1964,
-      "period": "1903—1964年",
+      "historical_end_year": 1979,
+      "period": "1903—1979年",
       "region": "马耳他",
       "research_window": {
         "start_year": 1903,
-        "end_year": 1964
+        "end_year": 1979
       },
       "status": "editorial_review",
       "publication_review": "not_submitted",
@@ -13126,13 +13126,17 @@
         "E20-T041-BILL36",
         "E20-T041-UNION43",
         "E20-T041-VOTE47",
+        "E20-E79-MT-REF56",
         "E20-T041-DOCK58",
         "E20-T041-EMERG58",
         "E20-T041-PLAN59",
         "E20-T041-REPORT61",
         "E20-T041-CONF63",
         "E20-T041-AGREE64",
-        "E20-EXIT-MALTA"
+        "E20-EXIT-MALTA",
+        "E20-E79-MT-AG72",
+        "E20-E79-MT-REP74",
+        "E20-E79-MT-END79"
       ],
       "segments": [],
       "predecessor_ids": [],
@@ -13157,7 +13161,11 @@
         "E20-T041-PLAN59",
         "E20-T041-REPORT61",
         "E20-T041-CONF63",
-        "E20-T041-AGREE64"
+        "E20-T041-AGREE64",
+        "E20-E79-MT-REF56",
+        "E20-E79-MT-AG72",
+        "E20-E79-MT-REP74",
+        "E20-E79-MT-END79"
       ],
       "review_feature_ids": [
         "e20-t041-assembly-reference"
@@ -14207,6 +14215,83 @@
       ],
       "review_route_ids": [],
       "public_preview": true
+    },
+    {
+      "id": "E20-E79-GIBRALTAR-STATUS-1950-1999",
+      "title": "直布罗陀：自治、公投与边境封锁",
+      "origin_year": 1950,
+      "historical_end_year": 1999,
+      "period": "1950—1999年",
+      "region": "直布罗陀、毗邻西班牙",
+      "research_window": {
+        "start_year": 1950,
+        "end_year": 1999
+      },
+      "status": "editorial_review",
+      "publication_review": "not_submitted",
+      "review_chapter_start": 1950,
+      "article_file": "data/stories/serial/e20-e79-gibraltar-status-1950-1999.json",
+      "event_ids": [
+        "E20-E79-GI-LC50",
+        "E20-E79-GI-VOTE67",
+        "E20-E79-GI-UN67",
+        "E20-E79-GI-CON69",
+        "E20-E79-GI-CLOSE69",
+        "E20-E79-GI-PED82",
+        "E20-E79-GI-OPEN85",
+        "E20-E79-GI-REF92"
+      ],
+      "segments": [],
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "source_register_path": "research/20c/EDITOR79_MEDITERRANEAN_AUDIT.md",
+      "source_register_state": "candidate_production_pending_independent_review",
+      "review_entry_required": true,
+      "review_event_ids": [
+        "E20-E79-GI-LC50",
+        "E20-E79-GI-VOTE67",
+        "E20-E79-GI-UN67",
+        "E20-E79-GI-CON69",
+        "E20-E79-GI-CLOSE69",
+        "E20-E79-GI-PED82",
+        "E20-E79-GI-OPEN85",
+        "E20-E79-GI-REF92"
+      ],
+      "review_feature_ids": [],
+      "review_route_ids": [],
+      "public_preview": true
+    },
+    {
+      "id": "E19-E79-IONIAN-PROTECTORATE-1864",
+      "title": "爱奥尼亚群岛：英国保护体制与并入希腊",
+      "origin_year": 1864,
+      "historical_end_year": 1864,
+      "period": "1815—1864年",
+      "region": "爱奥尼亚群岛（希腊西部）",
+      "research_window": {
+        "start_year": 1815,
+        "end_year": 1864
+      },
+      "status": "editorial_review",
+      "publication_review": "not_submitted",
+      "review_chapter_start": 1860,
+      "article_file": "data/stories/serial/e19-e79-ionian-protectorate-1864.json",
+      "event_ids": [
+        "E19-E79-IO-NEG64",
+        "E19-E79-IO-UNION64"
+      ],
+      "segments": [],
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "source_register_path": "research/20c/EDITOR79_MEDITERRANEAN_AUDIT.md",
+      "source_register_state": "candidate_production_pending_independent_review",
+      "review_entry_required": true,
+      "review_event_ids": [
+        "E19-E79-IO-NEG64",
+        "E19-E79-IO-UNION64"
+      ],
+      "review_feature_ids": [],
+      "review_route_ids": []
     }
   ],
   "archive_issue": 180,
