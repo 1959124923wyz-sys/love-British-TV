@@ -1,0 +1,40 @@
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const fs=require('node:fs/promises');
+const root=process.env.ATLAS_TEST_URL||'http://127.0.0.1:8765/';
+(async()=>{
+ const browser=await chromium.launch({args:['--no-sandbox','--ignore-certificate-errors']});
+ try{
+  const page=await browser.newPage({viewport:{width:1780,height:1020}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(root+'?year=1919',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>window.atlasStoryBridge?.currentYear()===1919&&document.querySelector('#workspace')?.dataset.atlasReady==='true',null,{timeout:90000});
+  await page.locator('#mapLayerEvents').uncheck();
+  const view=async(lat,lon,z)=>{await page.evaluate(([lat,lon,z])=>window.__historicOverlapHost.map.setView([lat,lon],z,{animate:false}),[lat,lon,z]);await page.waitForTimeout(500)};
+  const dots=id=>page.locator('.atlas-island-locator[data-island-ids~="'+id+'"]');
+  await fs.mkdir('browser-smoke-results',{recursive:true});
+  await view(18.1,-77.3,3);
+  await dots('jamaica-main-island').first().waitFor({timeout:15000});
+  assert.equal(await page.locator('.atlas-19c-site[stroke-opacity="0.98"]').count(),0);
+  const dot=dots('jamaica-main-island').first();const box=await dot.boundingBox();
+  assert(box.width>=36&&box.height>=36);
+  await page.screenshot({path:'browser-smoke-results/islands-1919-caribbean-wide.png'});
+  await view(18.1,-77.3,8);assert.equal(await dots('jamaica-main-island').count(),0);
+  await page.screenshot({path:'browser-smoke-results/islands-1919-jamaica-local.png'});
+  await view(-15.95,-5.7,5);await dots('st-helena-main-island').first().waitFor();
+  const hit=await dots('st-helena-main-island').first().boundingBox();
+  await page.mouse.click(hit.x+hit.width/2+12,hit.y+hit.height/2);
+  await page.waitForTimeout(600);
+  assert.match(await page.locator('#dossierBody').innerText(),/圣赫勒拿|选择岛屿/);
+  await page.locator('#mapLayerTerritory').uncheck();await page.waitForTimeout(200);
+  assert.equal(await page.locator('.atlas-island-locator').count(),0);
+  await page.locator('#mapLayerTerritory').check();
+  await page.locator('#mapModeHelp').evaluate(e=>e.open=true);
+  await page.locator('#showAtlasLocationDirectory').click();
+  await page.locator('#atlasLocationFilter').fill('金斯敦');
+  assert((await page.locator('[data-atlas-location-row]:visible').count())>=1);
+  await page.locator('[data-atlas-location-row]:visible [data-atlas-location-open]').first().click();
+  assert.match(await page.locator('#dossierBody').innerText(),/金斯敦/);
+  assert.deepEqual(errors,[]);
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
