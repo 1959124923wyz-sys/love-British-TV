@@ -994,3 +994,18 @@ html,body,.site{background:var(--atlas-bg);color:var(--atlas-text)}
 #atlasSemanticColorLegend>[data-map-color-kind]>span{flex:1;min-width:0;overflow-wrap:anywhere;}
 
 .sidebar-settings-wrap .map-mode-help-body .swatch.english-garrison{border-color:var(--atlas-map-administration);background:transparent;}
+
+/* Four-family semantic legend; geographic uncertainty is still dashed. */
+#atlasSemanticColorLegend .swatch{width:15px;height:12px;flex:0 0 15px;border-radius:2px;box-sizing:border-box}
+.sidebar-settings-wrap .map-mode-help-body .swatch.atlas-key-solid{background:var(--atlas-map-administration);border:1px solid var(--atlas-map-administration)}
+.sidebar-settings-wrap .map-mode-help-body .swatch.atlas-key-dashed{background:transparent;border:2px dashed var(--atlas-map-neutral)}
+.sidebar-settings-wrap .map-mode-help-body .swatch.atlas-key-hatch{border:1px solid var(--atlas-map-diplomacy);background:repeating-linear-gradient(135deg,var(--atlas-map-diplomacy) 0 2px,transparent 2px 5px)}
+.sidebar-settings-wrap .map-mode-help-body .swatch.atlas-key-contested{border:1px dashed var(--atlas-map-diplomacy);background:repeating-linear-gradient(135deg,var(--atlas-map-administration) 0 3px,var(--atlas-map-diplomacy) 3px 6px)}
+.leaflet-territory-pane .atlas-indirect-modern{fill:url(#atlas-hatch-crown)!important;fill-opacity:.38!important}
+.layer-dot.kingdom,.layer-dot.area-control,.swatch.control,.legend-items .swatch.city-occupation{background:var(--atlas-map-administration);border-color:var(--atlas-map-administration)}
+.layer-dot.territory,.legend-items .swatch.territory,.sidebar-settings-wrap .map-mode-help-body .swatch.wartime-vicinity{border-color:var(--atlas-map-administration);background:color-mix(in srgb,var(--atlas-map-administration) 25%,transparent)}
+.layer-dot.dependency,.legend-items .swatch.dependency{border-color:var(--atlas-map-diplomacy);background:repeating-linear-gradient(135deg,var(--atlas-map-diplomacy) 0 2px,transparent 2px 5px)}
+.legend-items .swatch.war-reach,.sidebar-settings-wrap .map-mode-help-body .swatch.war-reach{border-top-color:var(--atlas-map-military-impact)}
+.legend-items .swatch.french-defence{border-color:var(--atlas-map-foreign-occupation);background:transparent}
+.map-mode-help .swatch.expansive-claim{border-color:var(--atlas-map-charter);background:transparent}
+.sidebar-settings-wrap .map-mode-help-body .swatch.major{background:var(--atlas-map-neutral);border-color:var(--atlas-map-neutral)}

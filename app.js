@@ -157,8 +157,7 @@ const fallbackCodes={political:'POL',voyage:'EXP',colonial_control:'TER',war:'WA
 let iconCatalog=null;
 const iconMeta=item=>{
  const code=item.icon_code||fallbackCodes[item.category]||'DOC';
- const record=iconCatalog?.categories?.find(x=>x.code===code);
- return {code,color:record?.color||'#c99569'};
+ return {code,color:mapColors.eventColor(code)};
 };
 const svgIcon=(item,klass='atlas-glyph')=>{
  const meta=iconMeta(item);
@@ -812,7 +811,7 @@ function renderPoints(){
     .on('click',()=>openDossier(c,'candidate')).addTo(groups.candidate);
   }
   if($('toggleClaims').checked){
-   L.circleMarker([48.8,-57.2],{radius:23,color:'#b98540',weight:2,dashArray:'4 5',fill:false})
+   L.circleMarker([48.8,-57.2],{radius:23,color:mapTint('charter'),weight:2,dashArray:'4 5',fill:false})
     .bindTooltip(hoverCard('1497年王室声索','卡博特远航后产生的英王海外权利主张。'),{className:'atlas-hover'})
     .on('click',()=>openDossier(atlas.events.find(e=>e.id==='landfall-1497'),'event')).addTo(groups.claim);
   }
@@ -832,7 +831,7 @@ function renderPoints(){
   const coastal=r.route_kind==='coastal-commercial-reference-schematic';
   const humanTransport=r.route_kind==='schematic-human-transport-sea-corridor'||r.route_kind==='schematic-forced-person-transport';
   const schematic=r.route_kind==='documented-endpoints-connection'||/schematic/.test(String(r.route_kind||''));
-  const baseColor=humanTransport?'#c96369':coastal?'#ecc389':schematic?'#dfbb87':r.year===1497?'#d4a47d':'#97a9bc';
+  const baseColor=mapTint(humanTransport?'coercive_policy':coastal?'trade_influence':'neutral');
   const style={renderer:voyageRenderer,pane:'voyagePane',
    color:baseColor,weight:coastal?4.4:schematic?2.2:2.7,
    dashArray:coastal?'2 11':schematic?'3 10':'8 9',opacity:coastal?.7:.92,
@@ -1420,7 +1419,7 @@ function renderNineteenthSpatial(){
   if(['Polygon','MultiPolygon'].includes(feature.geometry.type)){
    const layer=L.geoJSON(site,{
     pane:'territoryPane',renderer:territoryRenderer,bubblingMouseEvents:false,
-    style:{color,weight:2,dashArray:'7 6',fillColor:color,fillOpacity:year>=1900?.18:.10,className:year>=1900?'atlas-19c-area atlas-20c-area':'atlas-19c-area'},
+    style:{color,weight:2,dashArray:'7 6',fillColor:color,fillOpacity:year>=1900?.18:.10,className:(year>=1900?'atlas-19c-area atlas-20c-area':'atlas-19c-area')+(mapColors.family(p.display_kind)==='indirect'?' atlas-indirect-modern':'')},
     onEachFeature:(_,shape)=>shape.on('click',e=>{
      if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);
      if(!window.historicOverlapDossier?.openAt?.(e.latlng,'visible-polygon'))openTerritoryDossier(site);
@@ -1459,6 +1458,7 @@ function renderNineteenthSpatial(){
    openTerritoryDossier(site);
   }).addTo(localSiteStyle?nineteenthSiteMarkers:group);
  }
+ ensureTerritorialPatterns();
  syncNineteenthSiteVisibility();
 }
 
@@ -1583,8 +1583,8 @@ function renderControlAreas(){
   const isTournai=String(f.id).includes('tournai');
   const controller=controllerAtYear(p,year);
   const palette=controller?historicControllerPalette[controller.controller_group]:null;
-  const mainColor=palette?.cityFill||(isTournai?'#c5a0f1':'#9867dd');
-  const glowColor=palette?.cityHalo||(isTournai?'#e0bfff':'#a57de3');
+  const mainColor=palette?.cityFill||mapTint('administration');
+  const glowColor=palette?.cityHalo||mapTint('administration');
   // City control is a sourced position, not a circular polygon of measured territory.
   const radius=Math.max(5.2,Math.min(8,5.6+Math.max(0,zoom-5)*.6));
   const core=L.circleMarker(center,{pane:'controlAreaPane',radius,
@@ -2203,9 +2203,9 @@ function ensureEighthCoastHatch(){
  const pat=doc.createElementNS(ns,'pattern');
  for(const [k,v] of Object.entries({id:'atlas-eighth-coast-hatch',width:'12',height:'12',patternUnits:'userSpaceOnUse'}))pat.setAttribute(k,v);
  const bg=doc.createElementNS(ns,'rect');bg.setAttribute('width','12');bg.setAttribute('height','12');
- bg.setAttribute('fill','#8d5735');bg.setAttribute('fill-opacity','.19');pat.appendChild(bg);
+ bg.setAttribute('fill',mapTint('coercive_policy'));bg.setAttribute('fill-opacity','.19');pat.appendChild(bg);
  for(const d of ['M-3 12 L12 -3','M3 15 L15 3']){const line=doc.createElementNS(ns,'path');
-  line.setAttribute('d',d);line.setAttribute('stroke','#dfac78');line.setAttribute('stroke-width','2');pat.appendChild(line)}
+  line.setAttribute('d',d);line.setAttribute('stroke',mapTint('coercive_policy'));line.setAttribute('stroke-width','2');pat.appendChild(line)}
  defs.appendChild(pat);
 }
 function renderEighthCoastalActivity(){
@@ -2238,8 +2238,8 @@ function ensureContestedHatch(){
  if(!defs){defs=doc.createElementNS(ns,'defs');root.insertBefore(defs,root.firstChild)}
  const pat=doc.createElementNS(ns,'pattern');
  for(const [key,value] of Object.entries({id:'atlas-blue-violet-contested',width:'14',height:'14',patternUnits:'userSpaceOnUse'}))pat.setAttribute(key,value);
- const bg=doc.createElementNS(ns,'rect');bg.setAttribute('width','14');bg.setAttribute('height','14');bg.setAttribute('fill','#456b8f');bg.setAttribute('fill-opacity','.24');pat.appendChild(bg);
- for(const [d,color]of [['M-4 10 L10 -4 M3 17 L17 3','#aa80ef'],['M-4 3 L10 17 M3 -4 L17 10','#70beda']]){
+ const bg=doc.createElementNS(ns,'rect');bg.setAttribute('width','14');bg.setAttribute('height','14');bg.setAttribute('fill',mapTint('diplomacy'));bg.setAttribute('fill-opacity','.24');pat.appendChild(bg);
+ for(const [d,color]of [['M-4 10 L10 -4 M3 17 L17 3',mapTint('administration')],['M-4 3 L10 17 M3 -4 L17 10',mapTint('diplomacy')]]){
   const line=doc.createElementNS(ns,'path');line.setAttribute('d',d);
   line.setAttribute('stroke',color);line.setAttribute('stroke-width','2.5');line.setAttribute('opacity','.9');pat.appendChild(line);
  }
@@ -2304,7 +2304,7 @@ function renderWartimeControls(){
   L.circleMarker(center,{
     renderer:garrisonHitRenderer,pane:'garrisonHitPane',
     radius:map.getZoom()>=6?24:23,weight:9,
-    color:french?'#5bb6a2':'#d1acfd',opacity:.001,fill:false,
+    color:mapTint(french?'foreign_occupation':'administration'),opacity:.001,fill:false,
     className:'atlas-garrison-hit',interactive:true,bubblingMouseEvents:false
   }).on('click',showGarrisonInfo)
    .bindTooltip('<strong>'+escapeHTML(p.name||record?.name||'军事据点')+
@@ -2327,9 +2327,9 @@ function renderHypotheses(){
   style:f=>{
    const id=String(f.properties?.id||'');
    const calais=id.startsWith('calais'),tournai=id.includes('TOURNAISIS');
-   return {color:tournai?'#e2b16e':calais?'#c58dfb':'#d4aa70',
+   return {color:mapTint(calais?'administration':'charter'),
     weight:calais?3.4:2.7,dashArray:'7 5',opacity:.96,
-    fill:f.geometry.type!=='LineString',fillColor:calais?'#b58bea':'#d4aa70',
+    fill:f.geometry.type!=='LineString',fillColor:mapTint(calais?'administration':'charter'),
     fillOpacity:f.geometry.type==='LineString'?0:.08};
   },
   onEachFeature:(feature,layer)=>{

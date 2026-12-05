@@ -9,7 +9,7 @@
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css?v=pilot1">
-<link rel="stylesheet" href="css/dark-atlas-v2.css?v=timeline-v1800-merged-ch1ch2-singlecard-stablewidth-basemap-compare-20261015-regions-1544-1599-mobile-focus-20261015-newyear-focus-v1-compact-no-milestones-v2-two-pane-desktop-v1-legend-wrap-20261015-year-badge-flush-top-left-v2-reader-navigation-reader-flow-20261125-semantic-colors-v4">
+<link rel="stylesheet" href="css/dark-atlas-v2.css?v=timeline-v1800-merged-ch1ch2-singlecard-stablewidth-basemap-compare-20261015-regions-1544-1599-mobile-focus-20261015-newyear-focus-v1-compact-no-milestones-v2-two-pane-desktop-v1-legend-wrap-20261015-year-badge-flush-top-left-v2-reader-navigation-reader-flow-20261125-semantic-colors-v4-four-families-20261205">
 
 <link rel="stylesheet" href="css/history-stories.css?v=reader-event-action-20261116">
 <link rel="stylesheet" href="css/eighteenth-overlap-right-dossier.css?v=18c-native-right-overlap-20261112-fix44-single-region-">
@@ -69,6 +69,10 @@
      <summary><span>地图图例</span><span aria-hidden="true">▾</span></summary>
      <div class="map-mode-help-body">
       <div id="atlasSemanticColorLegend"></div>
+      <div><i class="swatch atlas-key-solid"></i><span><strong>实线／实色</strong> · 已证实控制范围</span></div>
+      <div><i class="swatch atlas-key-dashed"></i><span><strong>虚线</strong> · 边界近似、声索或范围未核实</span></div>
+      <div><i class="swatch atlas-key-hatch"></i><span><strong>斜纹</strong> · 间接管辖与附属关系</span></div>
+      <div><i class="swatch atlas-key-contested"></i><span><strong>蓝紫交错</strong> · 争夺范围（虚线）</span></div>
       <div><i class="swatch english-garrison"></i><span><strong>圆形</strong> · 驻军、港口与历史地点</span></div>
       <div><i class="swatch major"></i><span><strong>事件标记</strong> · 战争、掠夺、奴役与反抗</span></div>
       <div class="basemap-option"><label for="showDetailedClaimBoundaries"><input type="checkbox" id="showDetailedClaimBoundaries"><span><strong>显示殖民地区轮廓</strong></span></label></div>
@@ -146,9 +150,9 @@
 <script src="js/atlas-reader-copy.js?v=atlas47-public-copy-lock-20261112-20261128-t068-dossier-copy-boundary-t071-copy-t054-dates"></script>
 <script src="js/century-chapter-narratives.js?v=atlas45-19c-gulf-batch3-20c-1999-review"></script>
 <script src="js/atlas-density-policy.js?v=atlas52-display-density-20261113"></script>
-<script src="js/atlas-map-colors.js?v=20261126-semantic-v3"></script>
-<script>document.getElementById("atlasSemanticColorLegend").innerHTML=window.AtlasMapColors.legend.map(([kind,label])=>`<div data-map-color-kind="${kind}"><i class="swatch" style="background:transparent;border:2px dashed ${window.AtlasMapColors.resolve(kind)}"></i><span>${label}</span></div>`).join("");</script>
- <script src="app.js?v=atlas46-click-notes-20261112-atlas52-display-density-20261113-editor24-chapter35-batch4-editor23-19c-opening-editor26-chapter36-awadh-kanpur-route-reader-navigation-chapter43-cork-batch1-street-zoom-editor29-west-africa-archives-19c-1800-territory-continuity-18c-utrecht-atlantic-18c-louisbourg-layout-madras-bengal-frontier-pane-18c-quebec-editor36-5z-20261121-reader-clean-20261125-reader-flow-20261125-20c-territorial-continuity-review-review20c-shared-gate-territorial-batch8-hk-australia-1982-semantic-colors-v4"></script>
+<script src="js/atlas-map-colors.js?v=four-families-20261205"></script>
+<script>document.getElementById("atlasSemanticColorLegend").innerHTML=window.AtlasMapColors.legend.map(([kind,label])=>`<div data-map-color-kind="${kind}"><i class="swatch" style="background:${window.AtlasMapColors.resolve(kind)};border:1px solid ${window.AtlasMapColors.resolve(kind)}"></i><span>${label}</span></div>`).join("");</script>
+ <script src="app.js?v=atlas46-click-notes-20261112-atlas52-display-density-20261113-editor24-chapter35-batch4-editor23-19c-opening-editor26-chapter36-awadh-kanpur-route-reader-navigation-chapter43-cork-batch1-street-zoom-editor29-west-africa-archives-19c-1800-territory-continuity-18c-utrecht-atlantic-18c-louisbourg-layout-madras-bengal-frontier-pane-18c-quebec-editor36-5z-20261121-reader-clean-20261125-reader-flow-20261125-20c-territorial-continuity-review-review20c-shared-gate-territorial-batch8-hk-australia-1982-semantic-colors-v4-four-families-20261205"></script>
 <script src="js/history-stories.js?v=18c12-cape-indigenous-resistance-20261110-18c13-westafrica-20261110-18c14-sierra-leone-20261110-18c15-india-fiscal-20261110-18c16-ceylon-20261110-18c17-frontier-20261110-18c18-garifuna-20261110-18c19-fedon-20261110-18c20-t11-20261111-18c28-t20-20261111-18c29-t23-20261111-18c30-t28-20261111-18c31-t33-20261111-18c33-gaps-20261112-fix44-single-region-editor23-19c-opening-release-chapter35-irish-narrative-editor25-chapter39-reader-event-action-19c-gulf-maritime-order-editor29-18c-archive-gaps-reader-clean-20261125-release-fix-reader-flow-20261125-review20c-shared-gate"></script>
 <script src="js/eighteenth-dynamic-spatial.js?v=18c-map-first-dynamic-areas-20261112-19c-release-18c-louisbourg-manila-madras-bengal-semantic-colors-v4"></script>
 <script src="js/eighteenth-mass-spatial.js?v=atlas46-click-notes-20261112-19c-release-18c-mediterranean-outlines-18c-utrecht-atlantic-18c-louisbourg-chignecto-madras-bengal-18c-quebec-18c-boston-florida-semantic-colors-v4"></script>
