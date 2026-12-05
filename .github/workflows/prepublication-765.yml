@@ -1,0 +1,30 @@
+name: Two prepublication fixes desktop QA
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e18-a06-jamaica-punishment-laws-1718-1788.json'
+      - 'data/stories/serial/e19-t10-irish-famine-evictions-estates-1842-1861.json'
+      - 'scripts/browser_prepublication_765.py'
+      - '.github/workflows/prepublication-765.yml'
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node scripts/test_19c_t10_irish_famine.cjs
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/prepublication-765.log 2>&1 &
+          python3 scripts/browser_prepublication_765.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prepublication-765-desktop
+          path: browser-smoke-results/prepublication-765-*.png
+          if-no-files-found: ignore
