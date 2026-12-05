@@ -10,7 +10,7 @@ assert.equal(meta.publication_review,'approved');
 assert(meta.publication_note.includes('正式出版核验'));
 
 assert.equal(story.sections.length,18);assert.equal(story.sources.length,19);
-assert.equal(story.sections.reduce((n,s)=>n+s.paragraphs.length,0),54);
+assert.equal(story.sections.reduce((n,s)=>n+s.paragraphs.length,0),55);
 assert(story.sections.flatMap(s=>s.paragraphs).join('').length>4000);
 assert.deepEqual(story.sections.reduce((a,s)=>(a[s.narrative_chapter]=(a[s.narrative_chapter]||0)+1,a),{}),{'T05.1':14,'T05.2':4});
 const src=new Set(story.sources.map(s=>s.id));assert.equal(src.size,19);
@@ -63,4 +63,4 @@ assert(geo60.find(f=>f.id==='t05-kingston-civil-jurisdiction-1865').properties.s
 const all=load('data/stories/serial/index.json').topics;
 for(const topic of ['E19-T37-MAQDALA-EXPEDITION-LOOTING','E19-T46-AUSTRALIAN-FRONTIER-LAND-VIOLENCE'])
  assert(all.some(t=>t.id===topic&&t.status==='published'),topic);
-console.log('PASS T05 two chapters / 18 sections / 54 paragraphs / 19 sources / 23 links / 6 GIS / zero fabricated Surrey polygons');
+console.log('PASS T05 two chapters / 18 sections / 55 paragraphs / 19 sources / 23 links / 6 GIS / zero fabricated Surrey polygons');
