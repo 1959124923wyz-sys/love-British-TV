@@ -90,7 +90,7 @@ for(const [p,ns] of byPath){
   exactRead(p,REFS[ns.includes('758')?'758':ns[0]]);
 }
 assert.equal(addedEvents,29,'shared decade additions'); // 1950:8,1960:7,1970:9,1980:3,1860:2
-assert.equal(sourceAdds,58,'shared decade source additions');
+assert.equal(sourceAdds,60,'shared decade source additions');
 const html=fs.readFileSync('index.html','utf8'),reader=fs.readFileSync('js/history-stories.js','utf8'),app=fs.readFileSync('app.js','utf8');
 new Function(reader);new Function(app);
 assert(reader.includes('storyGeographyHtml(article)+relatedMarkup+storyChronologyHtml(article)+quantitativeHistoryHtml(article)+'));
