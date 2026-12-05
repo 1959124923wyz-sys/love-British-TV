@@ -1,0 +1,15 @@
+name: Early Atlantic indigenous land editorial regression
+on:
+  pull_request:
+    paths:
+      - 'data/stories/**'
+      - 'scripts/test_early_atlantic_land.cjs'
+      - '.github/workflows/early-atlantic-land.yml'
+permissions:
+  contents: read
+jobs:
+  editorial-contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/test_early_atlantic_land.cjs
