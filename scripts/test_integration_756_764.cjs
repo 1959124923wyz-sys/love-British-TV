@@ -96,7 +96,7 @@ for(const [p,ns] of byPath){
   }
   if(p===d+'e18-a06-jamaica-punishment-laws-1718-1788.json'){
     const want=load(REFS[ns.includes('758')?'758':ns[0]],p),src=load(REFS[762],d+'chronology-preview-jamaica-1700-1799.json').sources.find(z=>z.id==='CAR26-TACKY');
-    want.sources.push(src);want.sections.find(z=>z.id==='control').source_keys.push(src.id);assert.deepEqual(JSON.parse(fs.readFileSync(p,'utf8')),want);continue;
+    want.sources.push({...src,label:'英国历史研究所｜Colonial History Collections（殖民史馆藏导览）'});want.sections.find(z=>z.id==='control').source_keys.push(src.id);assert.deepEqual(JSON.parse(fs.readFileSync(p,'utf8')),want);continue;
   }
   if(p==='scripts/browser_reading_navigation.py'){
     const old=read(REFS[758],p),actual=fs.readFileSync(p,'utf8');
@@ -108,12 +108,18 @@ for(const [p,ns] of byPath){
     const old=read(REFS[764],p),needle="for(const t of ['E19-T15-INDIA-1857-REPRISALS','E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS'])if(notice.find(x=>x.id===t))assert.equal(notice.find(x=>x.id===t).status,'editorial_review','never prematurely approve unrelated T15/T26');";
     assert(old.includes(needle));assert.equal(fs.readFileSync(p,'utf8'),old.replace(needle,"for(const id of ['E19-T15-INDIAN-UPRISING-REPRISALS','E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS'])assert(notice.some(x=>x.id===id&&x.status==='published'&&x.publication_review==='approved'),'preserve already approved topic on pinned main '+id);"));continue;
   }
+  if(p===d+'e19-t10-irish-famine-evictions-estates-1842-1861.json'){
+    const want=read(REFS[ns.includes('758')?'758':ns[0]],p);
+    const before='1846年工赈欠薪抗议与地方施粥',after='1846年卡赫拉工赈工人到斯基伯林追讨欠薪';
+    assert.equal(want.split(before).length,2);
+    assert.equal(fs.readFileSync(p,'utf8'),want.replace(before,after));continue;
+  }
   exactRead(p,REFS[ns.includes('758')?'758':ns[0]]);
 }
 // Even if the Jamaica article is not a draft-changed path, verify the exact source registration from its event dataset.
 {
  const p=d+'e18-a06-jamaica-punishment-laws-1718-1788.json',want=load(byPath.has(p)?REFS[byPath.get(p)[0]]:BASE,p),src=load(REFS[762],d+'chronology-preview-jamaica-1700-1799.json').sources.find(z=>z.id==='CAR26-TACKY');
- assert(src);want.sources.push(src);want.sections.find(z=>z.id==='control').source_keys.push(src.id);assert.deepEqual(JSON.parse(fs.readFileSync(p,'utf8')),want);
+ assert(src);want.sources.push({...src,label:'英国历史研究所｜Colonial History Collections（殖民史馆藏导览）'});want.sections.find(z=>z.id==='control').source_keys.push(src.id);assert.deepEqual(JSON.parse(fs.readFileSync(p,'utf8')),want);
 }
 {
  const p=d+'e18-b03-b06-bengal-awadh-company-revenue-1756-1765.json',want=load(BASE,p),src=load(REFS[763],d+'chronology-preview-bengal-1750-1779.json').sources.find(z=>z.id==='SA26-DIWANI-GEOGRAPHY');
