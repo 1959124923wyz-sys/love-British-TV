@@ -73,6 +73,5 @@ assert.equal(all.get('E19-T46-1897-TUNNEL').lat,null,'Tunnel Creek death spot no
 assert(gis.some(x=>x.id==='t46-roebourne-murujuga-1868'&&x.properties.dash_only===true));
 const notice=load('data/stories/serial/index.json').topics;
 for(const t of ['E19-T37-MAQDALA-EXPEDITION-LOOTING'])assert(notice.some(x=>x.id===t&&x.status==='published'),'do not alter released T37');
-assert(!notice.some(x=>x.id==='E19-T15-INDIA-1857-REPRISALS'),'preserve baseline absence of obsolete T15 id');
-assert(notice.some(x=>x.id==='E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS'&&x.status==='published'&&x.publication_review==='approved'),'preserve already approved T26 on pinned main');
+for(const id of ['E19-T15-INDIAN-UPRISING-REPRISALS','E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS'])assert(notice.some(x=>x.id===id&&x.status==='published'&&x.publication_review==='approved'),'preserve already approved topic on pinned main '+id);
 console.log('PASS published T46: 25 sections, 51 sources, 39 unique live links (29 new, 10 reused), 17 GIS (16 named heritage references / 1 dashed endpoint line), all 5 chapters and 1829-1897 chronology, no invented territories');

@@ -104,12 +104,20 @@ for(const [p,ns] of byPath){
     assert(old.includes(target));assert(actual.includes('WebDriverWait(driver,10).until(visible_cabot_button).click()'));
     assert.equal(git('hash-object',p).trim(),'437753781a15f7e79f0d8e5e431d7276e07cc16b');continue;
   }
+  if(p==='scripts/test_19c_t46_australian_frontier.cjs'){
+    const old=read(REFS[764],p),needle="for(const t of ['E19-T15-INDIA-1857-REPRISALS','E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS'])if(notice.find(x=>x.id===t))assert.equal(notice.find(x=>x.id===t).status,'editorial_review','never prematurely approve unrelated T15/T26');";
+    assert(old.includes(needle));assert.equal(fs.readFileSync(p,'utf8'),old.replace(needle,"for(const id of ['E19-T15-INDIAN-UPRISING-REPRISALS','E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS'])assert(notice.some(x=>x.id===id&&x.status==='published'&&x.publication_review==='approved'),'preserve already approved topic on pinned main '+id);"));continue;
+  }
   exactRead(p,REFS[ns.includes('758')?'758':ns[0]]);
 }
 // Even if the Jamaica article is not a draft-changed path, verify the exact source registration from its event dataset.
 {
  const p=d+'e18-a06-jamaica-punishment-laws-1718-1788.json',want=load(byPath.has(p)?REFS[byPath.get(p)[0]]:BASE,p),src=load(REFS[762],d+'chronology-preview-jamaica-1700-1799.json').sources.find(z=>z.id==='CAR26-TACKY');
  assert(src);want.sources.push(src);want.sections.find(z=>z.id==='control').source_keys.push(src.id);assert.deepEqual(JSON.parse(fs.readFileSync(p,'utf8')),want);
+}
+{
+ const p=d+'e18-b03-b06-bengal-awadh-company-revenue-1756-1765.json',want=load(BASE,p),src=load(REFS[763],d+'chronology-preview-bengal-1750-1779.json').sources.find(z=>z.id==='SA26-DIWANI-GEOGRAPHY');
+ assert(src);want.sources.push(src);want.sections.find(z=>z.id==='allahabad').source_keys.push(src.id);assert.deepEqual(JSON.parse(fs.readFileSync(p,'utf8')),want);
 }
 assert.equal(addedEvents,29,'shared decade additions'); // 1950:8,1960:7,1970:9,1980:3,1860:2
 assert.equal(sourceAdds,60,'shared decade source additions');
