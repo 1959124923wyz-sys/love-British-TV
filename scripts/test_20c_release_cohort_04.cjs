@@ -16,7 +16,7 @@ for(let y=1900;y<2000;y+=10) {
 for(const r of cohort) {
   const t = registry.topics.find(t=>t.id===r.id);
   assert(t, r.id);
-  const eligible = t.status==='published'&&t.publication_review==='approved';
+  const eligible=(t.status==='published'&&t.publication_review==='approved')||(t.public_preview===true&&t.id.startsWith('E20-')&&t.status==='editorial_review'&&t.publication_review==='not_submitted');
   assert(eligible||(t.status==='editorial_review'&&t.publication_review==='not_submitted'));
   assert(fs.existsSync(t.source_register_path));
   assert.equal(t.review_chapter_start, Math.floor(t.origin_year/10)*10, t.id+' review decade');
