@@ -9,7 +9,7 @@
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css?v=pilot1">
-<link rel="stylesheet" href="css/dark-atlas-v2.css?v=timeline-v1800-merged-ch1ch2-singlecard-stablewidth-basemap-compare-20261015-regions-1544-1599-mobile-focus-20261015-newyear-focus-v1-compact-no-milestones-v2-two-pane-desktop-v1-legend-wrap-20261015-year-badge-flush-top-left-v2-reader-navigation-reader-flow-20261125-semantic-colors-v4-four-families-20261205">
+<link rel="stylesheet" href="css/dark-atlas-v2.css?v=timeline-v1800-merged-ch1ch2-singlecard-stablewidth-basemap-compare-20261015-regions-1544-1599-mobile-focus-20261015-newyear-focus-v1-compact-no-milestones-v2-two-pane-desktop-v1-legend-wrap-20261015-year-badge-flush-top-left-v2-reader-navigation-reader-flow-20261125-semantic-colors-v4-four-families-20261205-persistent-legend-v1">
 
 <link rel="stylesheet" href="css/history-stories.css?v=reader-event-action-20261116">
 <link rel="stylesheet" href="css/eighteenth-overlap-right-dossier.css?v=18c-native-right-overlap-20261112-fix44-single-region-">
@@ -66,9 +66,8 @@
    <div id="eventList" class="event-list"><div class="loading">正在读取历史资料……</div></div>
    <div class="sidebar-settings-wrap">
     <details class="map-mode-help" id="mapModeHelp">
-     <summary><span>地图图例</span><span aria-hidden="true">▾</span></summary>
+     <summary><span>地图设置与线型说明</span><span aria-hidden="true">▾</span></summary>
      <div class="map-mode-help-body">
-      <div id="atlasSemanticColorLegend"></div>
       <div><i class="swatch atlas-key-solid"></i><span><strong>实线／实色</strong> · 已证实控制范围</span></div>
       <div><i class="swatch atlas-key-dashed"></i><span><strong>虚线</strong> · 边界近似、声索或范围未核实</span></div>
       <div><i class="swatch atlas-key-hatch"></i><span><strong>斜纹</strong> · 间接管辖与附属关系</span></div>
@@ -106,6 +105,11 @@
 
   <div class="map-top">
    <div class="map-year-card"><strong id="bigYear">1497</strong><div class="map-year-copy"><span id="periodTitle">亨利七世时期 · 英格兰王国</span></div></div>
+    <section class="atlas-persistent-legend" id="atlasPersistentLegend" aria-label="地图色彩图例">
+     <h2>地图色彩图例</h2>
+     <div id="atlasSemanticColorLegend"></div>
+     <div class="atlas-legend-certainty"><i class="atlas-legend-dashed" aria-hidden="true"></i><span>虚线 · 边界近似或未核实</span></div>
+    </section>
 
   </div>
   <div class="time-panel" aria-label="世纪、十年和逐年历史时间轴">
