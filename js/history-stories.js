@@ -194,6 +194,29 @@
    '<summary>专题史事年表 · '+years.size+'个年份 / '+found.length+'项关联事件</summary>'+
    '<div class="story-chronology-scroll">'+markup+'</div></details>';
  }
+ function storyGeographyHtml(article){
+  // Optional short guide: no geometry or new event IDs are created here.
+  const g=article.geography_guide;
+  if(!g||g.schema!=='atlas-story-geography-guide-v1'||typeof g.summary!=='string'||!g.summary.trim()||!Array.isArray(g.places))return '';
+  const allowed=new Set(storyMeta.get(article.id)?.event_ids||[]);
+  const sourceIds=new Set((article.sources||[]).map(s=>s.id));
+  const cited=keys=>Array.isArray(keys)&&keys.length>0&&keys.every(k=>sourceIds.has(k));
+  if(!cited(g.source_keys))return '';
+  const seen=new Set();
+  const places=g.places.slice(0,6).filter(p=>{
+   if(!p||typeof p.event_id!=='string'||!allowed.has(p.event_id)||seen.has(p.event_id)||typeof p.label!=='string'||!p.label.trim()||typeof p.note!=='string'||!cited(p.source_keys))return false;
+   seen.add(p.event_id);return true;
+  });
+  if(!places.length)return '';
+  const rows=places.map(p=>{
+   const e=eventInMemory(p.event_id);
+   const content='<strong>'+esc(readerFriendly(p.label))+'</strong><small>'+esc(readerFriendly(p.note))+'</small>';
+   return e&&Number.isFinite(e.lat)&&Number.isFinite(e.lng)?
+    '<li><button type="button" class="story-geography-place" data-story-index-event="'+esc(p.event_id)+'" title="定位到'+esc(e.year)+'年事件">'+content+'</button></li>':
+    '<li class="story-geography-text">'+content+'</li>';
+  }).join('');
+  return '<section class="story-geography-guide" aria-label="地理导读"><h3>地理导读</h3><p>'+esc(readerFriendly(g.summary))+'</p><ul>'+rows+'</ul><p class="story-geography-hint">点击地点可切换至事件年份并定位地图。</p></section>';
+ }
  function storyHtml(article){
   // 17C predecessor links forward to the 18C successor ONLY in an explicit research preview.
   const oldStoryContinuation=article.id==='E6-T10-ACADIA'&&
@@ -307,7 +330,7 @@
     (storyHeadline(article)!==article.title?'<details class="atlas-complete-title"><summary>完整专题题名</summary><p>'+esc(article.title)+'</p></details>':'')+
     '<p class="story-subtitle">'+esc(readerFriendly(article.subtitle))+'</p>'+
     '<p class="story-lead">'+esc(readerFriendly(article.lead))+'</p></header>'+
-    relatedMarkup+storyChronologyHtml(article)+quantitativeHistoryHtml(article)+
+    storyGeographyHtml(article)+relatedMarkup+storyChronologyHtml(article)+quantitativeHistoryHtml(article)+
     '<div class="story-body">'+article.sections.map(sec=>
      '<section class="story-section" id="story-section-'+esc(sec.id)+'"><h3 title="'+esc(window.AtlasReaderCopy.label(sec.heading))+'">'+esc(sectionHeadline(sec.heading))+'</h3>'+
       sec.paragraphs.map(p=>readerFriendly(p)).filter(Boolean).map(p=>'<p>'+renderInline(p)+'</p>').join('')+

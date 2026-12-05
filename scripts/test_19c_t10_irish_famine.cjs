@@ -63,3 +63,16 @@ const textBody=story.sections.flatMap(x=>x.paragraphs).join('\n');
 for(const phrase of ['1847年','四分之一','302万','1849年','1861年','244人','43名户主','47份','500万英亩','1858年'])assert(textBody.includes(phrase),phrase);
 for(const t of ['E19-T05-MORANT-BAY-MARTIAL-LAW-CROWN-COLONY','E19-T14-SINDH-PUNJAB-AWADH-CONQUEST-EXPROPRIATION','E19-T37-MAQDALA-EXPEDITION-LOOTING','E19-T46-AUSTRALIAN-FRONTIER-LAND-VIOLENCE'])assert.equal(index.topics.find(x=>x.id===t)?.status,'published','prior published work preserved '+t);
 console.log('PASS 19C T10: 28 sections / 84 paragraphs / '+story.sources.length+' sources / 34 linked events / six 1861 nodes / one accurately located named point');
+
+// Optional short geography-guide contract: actual existing points, source scope and escaped markup.
+const guide=story.geography_guide;
+assert.equal(guide.schema,'atlas-story-geography-guide-v1');
+assert(guide.summary.length>=60&&guide.summary.length<=180);
+assert(guide.source_keys.every(k=>sourceIds.has(k)));
+assert.equal(guide.places.length,5);
+assert.equal(new Set(guide.places.map(p=>p.event_id)).size,5);
+for(const p of guide.places){const e=eventById.get(p.event_id);assert(entry.event_ids.includes(p.event_id));assert(e&&Number.isFinite(e.lat)&&Number.isFinite(e.lng));assert(p.source_keys.length&&p.source_keys.every(k=>sourceIds.has(k)));assert(p.label.length<=40&&p.note.length<=60);}
+const reader=fs.readFileSync(path.join(root,'js/history-stories.js'),'utf8');
+const render=new Function('storyMeta','eventInMemory','readerFriendly','esc',reader.slice(reader.indexOf(' function storyGeographyHtml('),reader.indexOf(' function storyHtml('))+'\\nreturn storyGeographyHtml;'.replace('\\n','\n'))(new Map([[id,entry]]),k=>eventById.get(k),s=>s,s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'));
+const markup=render(story);assert.equal((markup.match(/data-story-index-event=/g)||[]).length,5);assert(markup.includes('地理导读'));assert.equal(render({...story,geography_guide:undefined}),'');assert.equal(render({...story,geography_guide:{...guide,source_keys:['missing']}}),'');const bad={...guide,places:[{...guide.places[0],label:'<img>',note:'<script>'},{...guide.places[0]},{...guide.places[1],event_id:'unknown'}]};const safe=render({...story,geography_guide:bad});assert.equal((safe.match(/data-story-index-event=/g)||[]).length,1);assert(safe.includes('&lt;img&gt;')&&!safe.includes('<img>')&&!safe.includes('<script>'));
+console.log('PASS T10 optional geography guide: 5 existing points, no duplicate inline links, source and escaping guards');
