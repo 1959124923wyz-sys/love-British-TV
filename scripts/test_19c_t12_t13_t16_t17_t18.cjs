@@ -37,7 +37,7 @@ for(const [topic,file] of Object.entries(files)){
 }
 assert.equal(sections,68);
 assert.equal(linked.size,68);
-assert.equal(sourced,81);
+assert.equal(sourced,84);
 
 const plan=read('research/19c/consolidated/T12_T13_T16_T17_T18_RELEASE_PLAN.json');
 assert.equal(plan.eventPlans.filter(x=>x.reuse).length,22);
@@ -69,4 +69,4 @@ assert.equal(points.length,8);
 const bad=points.find(f=>f.id.includes('BADINLOSKIN'));
 assert(Math.abs(bad.geometry.coordinates[0]+4.183678044765837)<1e-8);
 assert(Math.abs(bad.geometry.coordinates[1]-58.3151306713437)<1e-8);
-console.log('PASS five topics: 68 sections, 81 source records, 46 new + 22 reused events, 8 documentary points; no territorial geometry.');
+console.log('PASS five topics: 68 sections, 84 source records, 46 new + 22 reused events, 8 documentary points; no territorial geometry.');
