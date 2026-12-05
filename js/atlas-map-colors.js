@@ -29,7 +29,7 @@
  const map=kinds=>Object.freeze(Object.fromEntries(kinds.map(k=>[k,resolve(k)])));
  const legend=Object.freeze([
   ['administration','直接统治、殖民行政与实际占领'],
-  ['diplomacy','间接管辖、保护关系与政治声索'],
+  ['charter','间接管辖、保护关系与纸面声索'],
   ['revenue','经济掠夺、土地剥夺与贸易特许'],
   ['military_impact','军事暴力、镇压与强制行为'],
   ['neutral','其他政权、抵抗及地理背景']
