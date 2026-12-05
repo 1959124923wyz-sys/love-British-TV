@@ -16,7 +16,7 @@ const resume=button('atlasMobileResumeDossier','继续阅读');resume.setAttribu
 tools.append(legend,resume);top.insertBefore(tools,byId('atlasPersistentLegend'));
 const collapse=button('atlasMobileTimelineToggle','收起时间轴');collapse.setAttribute('aria-expanded','true');collapse.setAttribute('aria-controls','centuryNav chapterTrack yearRange');timeline.prepend(collapse);
 const peek=button('atlasMobilePeekMap','查看地图');peek.setAttribute('aria-controls','map');dossier.querySelector('.dossier-top').insertBefore(peek,byId('resetDossier'));
-let parked=null,legendOpen=false,timelineCollapsed=short.matches,frame=0,wasNarrow=false,lastSize='',lastArticle=null;
+let parked=null,desktopReading=null,legendOpen=false,timelineCollapsed=short.matches,frame=0,wasNarrow=false,lastSize='',lastArticle=null;
 const bridge=()=>window.atlasStoryBridge;
 const closed=()=>workspace.classList.contains('dossier-collapsed');
 const sidebarClosed=()=>workspace.classList.contains('sidebar-collapsed');
@@ -90,6 +90,7 @@ function sync(){
   if(wasNarrow){
    // The desktop map can show the dossier beside the map: restore a parked reader.
    const saved=isCurrent(parked)&&closed()?parked:null;
+   desktopReading=saved;
    setLegend(false);timeline.classList.remove('atlas-mobile-timeline-collapsed');
    for(const el of [sidebar,dossier,stage]){el.inert=false;el.removeAttribute('aria-hidden');}
    for(const el of body.querySelectorAll('.atlas-mobile-story-map'))el.remove();
@@ -102,7 +103,16 @@ function sync(){
   }
   tools.hidden=true;wasNarrow=false;return;
  }
- if(!wasNarrow){setTimeline(short.matches);wasNarrow=true;}
+ if(!wasNarrow){
+  setTimeline(short.matches);wasNarrow=true;
+  // Desktop typography and width reflow the article. Restore the original narrow
+  // offset after the narrow layout settles, unless the visitor read/navigated there.
+  const saved=desktopReading;desktopReading=null;
+  if(isCurrent(saved)&&!closed()){
+   const restore=()=>{if(narrow.matches&&body.firstElementChild===saved.root&&!closed())body.scrollTop=saved.scroll;};
+   requestAnimationFrame(()=>{restore();requestAnimationFrame(restore);});
+  }
+ }
  tools.hidden=false;
  if(!isCurrent(parked))parked=null;
  const dossierOpen=!closed(),listOpen=!sidebarClosed();
@@ -124,7 +134,9 @@ legend.addEventListener('click',()=>setLegend(!legendOpen));
 collapse.addEventListener('click',()=>setTimeline(!timelineCollapsed));
 peek.addEventListener('click',parkDossier);
 resume.addEventListener('click',restoreDossier);
-byId('resetDossier')?.addEventListener('click',()=>{parked=null;schedule();},{capture:true});
+byId('resetDossier')?.addEventListener('click',()=>{parked=null;desktopReading=null;schedule();},{capture:true});
+// Do not undo intentional desktop scrolling or navigation when narrowing again.
+for(const type of ['wheel','pointerdown','keydown'])body.addEventListener(type,()=>{if(!narrow.matches)desktopReading=null;},{passive:true});
 body.addEventListener('click',e=>{
  if(!narrow.matches)return;
  const loc=e.target.closest('[data-locate-event]');
