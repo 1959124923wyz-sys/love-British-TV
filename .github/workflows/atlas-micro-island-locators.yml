@@ -1,0 +1,36 @@
+name: Atlas micro-island locators
+on:
+  pull_request:
+    paths:
+      - app.js
+      - index.html
+      - js/atlas-island-locators.js
+      - js/eighteenth-editor37-5ab-physical-areas.js
+      - scripts/test_atlas_island_locators.js
+      - scripts/browser_atlas_island_locators.cjs
+      - .github/workflows/atlas-micro-island-locators.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  locator-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --check app.js
+          node --check js/atlas-island-locators.js
+          node scripts/test_atlas_island_locators.js
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/atlas-http.log 2>&1 &
+          node scripts/browser_atlas_island_locators.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: micro-island-desktop
+          path: browser-smoke-results/
+          if-no-files-found: ignore
