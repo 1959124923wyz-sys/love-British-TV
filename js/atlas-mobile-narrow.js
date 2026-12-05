@@ -140,10 +140,19 @@ for(const type of ['wheel','pointerdown','keydown'])body.addEventListener(type,(
 body.addEventListener('click',e=>{
  if(!narrow.matches)return;
  const loc=e.target.closest('[data-locate-event]');
- // Native touch clicks may drain microtasks between capture and the target handler.
- // Wait for the entire click dispatch and the archive replacement, not a microtask.
+ // An archive is already open. Reuse the existing focus gate without rebuilding
+ // its DOM, so expanded sources, complete titles and scroll position survive.
  if(loc&&!loc.disabled){
-  const id=loc.dataset.locateEvent;
+  const id=loc.dataset.locateEvent,api=bridge(),item=api?.eventById(id);
+  if(api?.focusEvent&&item&&Number.isInteger(Number(item.year))&&item.year!=null&&
+     api.currentYear()>=Number(item.year)&&Number.isFinite(item.lat)&&Number.isFinite(item.lng)&&
+     Math.abs(item.lat)<=90&&Math.abs(item.lng)<=180&&parkDossier()){
+   e.preventDefault();e.stopPropagation();
+   api.focusEvent(item,{keepDossier:true,revealMap:true});
+   return;
+  }
+  // Fallback for a dossier record not exposed by the bridge: let the existing
+  // handler run. Native touch clicks can drain microtasks before the target phase.
   setTimeout(()=>{if(narrow.matches&&closed()&&available()&&body.querySelector('[data-locate-event]')?.dataset.locateEvent===id){parked=snapshotReading();schedule();}},0);
  }
  const action=e.target.closest('[data-mobile-story-map]');
