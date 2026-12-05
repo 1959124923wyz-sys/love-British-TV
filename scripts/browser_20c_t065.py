@@ -11,7 +11,7 @@ topic = 'E20-T065-SEYCHELLES-PLANTATIONS-LABOUR-EXILE-1900-1976'
 first = 'E20-T065-CIN08'
 idx = json.loads(Path('data/stories/serial/index.json').read_text())
 entry = next(t for t in idx['topics'] if t['id'] == topic)
-published = entry['status'] == 'published' and entry['publication_review'] == 'approved'
+published = (entry['status'] == 'published' and entry['publication_review'] == 'approved') or (entry.get('public_preview') is True and entry['status'] == 'editorial_review' and entry['publication_review'] == 'not_submitted')
 base = os.environ.get('ATLAS_TEST_URL', 'http://127.0.0.1:8765/')
 opts = Options()
 for arg in ('--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--window-size=1780,1020'):
@@ -40,6 +40,8 @@ try:
     js('window.HistoryStories.openStory(arguments[0],false,arguments[1])', topic, first)
     article = wait.until(lambda _: driver.find_element(By.CSS_SELECTOR, '.major-story-article'))
     assert '男女、工作时数与住房改变法定工资' in article.get_attribute('textContent')
+    if entry.get('public_preview') is True:
+        assert article.find_element(By.CSS_SELECTOR, '[data-public-preview="true"]').is_displayed()
     assert article.find_elements(By.CSS_SELECTOR, '.story-body [data-story-event="E20-T065-WAGETABLE56"]')
     for eid,year in [('E20-T051-YAA01',1901),('E20-T027-EXILE2',1922),('E20-T032-EXILE',1937),('E20-T065-WAGE47',1947),('E20-T065-WAGETABLE56',1956),('E20-T040-REL57',1957),('E20-T065-PARTY64',1964),('E20-EXIT-SEYCHELLES',1976),('E20-T065-CIN08',1908)]:
         el=wait.until(lambda _:driver.find_element(By.CSS_SELECTOR,'.major-story-article [data-story-event="'+eid+'"]'))
