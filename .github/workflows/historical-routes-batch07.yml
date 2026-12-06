@@ -1,0 +1,70 @@
+name: Historical routes batch 07 evidence and pointer QA
+on:
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'index.html'
+      - 'data/historical-routes-batch07.json'
+      - 'docs/research/HISTORICAL_ROUTES_BATCH07_20261206.md'
+      - 'scripts/*historical_routes_batch07*'
+      - '.github/workflows/historical-routes-batch07.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Check original sources and approved events, unchanged maps and route meaning
+        run: |
+          node scripts/test_historical_routes_batch07.cjs
+          node scripts/test_historical_routes_batch06.cjs
+          node scripts/test_historical_routes_batch05.cjs
+          node scripts/test_historical_routes_batch04.cjs
+          node scripts/test_historical_routes_batch03.cjs
+          node scripts/test_historical_routes_batch01.cjs
+          node scripts/test_historical_routes_batch02.cjs
+          node scripts/test_19c_t19_t20_t31_t38.cjs
+          node scripts/test_voyage_routes.js
+          node scripts/test_serial_story_contract.js
+          python3 scripts/audit_spatial_semantics.py --strict
+          node scripts/test_atlas_47_public_copy_guard.js
+  desktop-and-touch:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python3 -m pip install --quiet playwright==1.51.0 basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python3 -m playwright install --with-deps chromium
+      - name: Independent modern shoreline intersection (GSHHS and repository Natural Earth)
+        run: python3 scripts/audit_historical_routes_batch07_water.py
+      - name: Real mouse and simulated touch, source dossier, event priority and year/layer controls
+        run: |
+          baseline="$(mktemp -d)/site"
+          git worktree add --detach "$baseline" 99820bc1cb5d724c7b98fd8fe360221bb82d255a
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$baseline" >/tmp/routes-baseline.log 2>&1 &
+          bp=$!
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/routes-candidate.log 2>&1 &
+          cp=$!
+          trap 'kill "$bp" "$cp" 2>/dev/null || true; git worktree remove --force "$baseline"' EXIT
+          python3 scripts/browser_historical_routes_batch07.py baseline
+          python3 scripts/browser_historical_routes_batch07.py candidate
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-routes-batch07-real-pointer
+          path: |
+            browser-smoke-results/routes-b07-*.png
+            browser-smoke-results/routes-b07-*-calendar.json
+          if-no-files-found: ignore

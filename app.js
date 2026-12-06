@@ -4387,6 +4387,56 @@ async function boot(){
     }
    }catch(error){console.warn('Batch06 route dossiers withheld; existing chronology retained',error);}
   }
+  // Seventh batch: independent archive-backed forced-migration dossiers
+  // Offshore direction only; no story, event, port, or territory changes.
+  if(preview18cReady&&[1760,1770].every(d=>serialPreviewByDecade.has(d))){
+   try{
+    const response=await fetch('data/historical-routes-batch07.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Batch07 route dossiers missing');
+    const doc=await response.json();
+    const expected=new Map([["B07-1774-FOX-CAMEROONS-DOMINICA",[1774,[[4,9.5],[15.4,-61.3]],[[[1,5],[1,-9]],[[1,-15],[14.5,-58]]],["B07-FOX-2012.5.1","B07-FOX-TRANSCRIPTION","B07-FOX-P03","B07-GEO-GSHHG"],["喀麦隆沿岸（区域）","多米尼克岛（区域）"],"1774年启航的船次（1775年2月22日返英）；中间航段确切日期未核"]],["B07-1764-BLACK-PRINCE-GOLD-COAST-ANTIGUA",[1764,[[5,-1],[17.1,-61.8]],[[[3.3,-1.8],[2.9,-10]],[[3,-15],[16.5,-59]]],["B07-BLACK-PRINCE-26","B07-BLACK-PRINCE-LIST","B07-GEO-GSHHG"],["黄金海岸（今加纳沿岸区域）","安提瓜岛（区域）"],"1764年（馆藏单件日期）；中间航段确切日期未核"]]]);
+    const {sources,routes}=doc;
+    const sourceIds=new Set((sources||[]).map(s=>s.id));
+    const ids=new Set((routes||[]).map(r=>r.id));
+    const knownRoutes=new Set([...serialPreviewByDecade.values()].flatMap(d=>(d.routes||[]).map(r=>r.id)));
+    const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if(doc.schema!=='atlas-public-route-dossiers-batch07-v1'||doc.scope!=='route_dossiers_only'||
+       Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
+       !Array.isArray(sources)||sources.length!==6||sourceIds.size!==6||
+       !equal(sources.map(s=>[s.id,s.url]),[["B07-FOX-2012.5.1","https://nmaahc.si.edu/object/nmaahc_2012.5.1"],["B07-FOX-TRANSCRIPTION","https://transcription.si.edu/projects/nmaahc/27039"],["B07-FOX-P03","https://transcription.si.edu/projects/nmaahc/27039/NMAAHC-2012_5_1_003/view"],["B07-BLACK-PRINCE-26","https://www.discoveringbristol.org.uk/browse/slavery/muster-roll361"],["B07-BLACK-PRINCE-LIST","https://www.discoveringbristol.org.uk/browse/slavery/moravian-/P450/"],["B07-GEO-GSHHG","https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html"]])||
+       sources.some(s=>sourcesById.has(s.id)||!s.publisher||!s.title||!s.access)||
+       !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
+       routes.some(r=>{
+        const e=expected.get(r.id);
+        return !e||knownRoutes.has(r.id)||r.year!==e[0]||r.start_year!==e[0]||r.end_year!==e[0]||
+         !equal(r.valid_years,[e[0]])||!equal(r.coords,e[1])||!equal(r.segments,e[2])||
+         !equal(r.source_ids,e[3])||!equal(r.endpoint_labels,e[4])||r.date_label!==e[5]||
+         !r.name||!r.note||!r.source_ids.every(id=>sourceIds.has(id))||
+         !equal(r.related_event_ids,[])||r.story_id!==undefined||r.story_entry_event_id!==undefined||r.port_calls!==undefined||
+         r.travel_mode!=="sea"||
+         r.route_kind!=="documented-endpoints-connection"||
+         r.category!=="voyage"||
+         r.certainty!=="documented_endpoint_order_schematic_only"||
+         r.geometry_precision!=="documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions"||
+         r.dash_only!==true||
+         r.position_is_historical_survey!==false||
+         r.historical_control_boundary_verified!==false||
+         r.territorial_claim!==false||
+         r.fill_authorized!==false||
+         r.area_sqkm!==null||
+         r.exclude_from_area_aggregation!==true||
+         r.no_intermediate_stops_implied!==true||
+         r.geometry_status!=="partial_separate_ocean_directions_unknown_ports_and_passages_withheld"||
+         r.route_purpose!=="transatlantic_slave_transport"||
+         r.evidence_status!=="institutional_archive_catalogue_documented_sequence";
+       }))throw new Error('Batch07 route-only evidence/geometry gate failed');
+    for(const s of sources)sourcesById.set(s.id,s);
+    for(const r of routes){
+     const d=decadeForYear(r.year),base=serialPreviewByDecade.get(d);
+     serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
+    }
+   }catch(error){console.warn('Batch07 route dossiers withheld; existing chronology retained',error);}
+  }
   // Independent historic urban-core date sources; unlike 18C events these
   // are PERIODIC control states, never loaded as area polygons.
   if(preview18cReady){

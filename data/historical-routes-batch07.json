@@ -1,0 +1,199 @@
+{
+  "schema": "atlas-public-route-dossiers-batch07-v1",
+  "scope": "route_dossiers_only",
+  "sources": [
+    {
+      "id": "B07-FOX-2012.5.1",
+      "publisher": "Smithsonian NMAAHC",
+      "title": "Wage book for the slave trading ship Fox captained by Robert Mitchell, 2012.5.1",
+      "url": "https://nmaahc.si.edu/object/nmaahc_2012.5.1",
+      "access": "馆藏检索摘要核船名、航次及多米尼克为首个加勒比登陆地；馆藏主页面直接打开失败，以同馆转录项目全文互核。",
+      "kind": "institutional_archive_catalogue"
+    },
+    {
+      "id": "B07-FOX-TRANSCRIPTION",
+      "publisher": "Smithsonian Transcription Center / NMAAHC",
+      "title": "Wage book for the slave trading ship Fox, project 27039",
+      "url": "https://transcription.si.edu/projects/nmaahc/27039",
+      "access": "馆方项目说明：1774年3月8日离利物浦；喀麦隆沿岸148人遭奴役并登船；17人横渡期间死亡；抵多米尼克；其他加勒比停靠为推测；1775年2月22日返英。人数为馆方说明口径，未独立从账簿逐项重算。",
+      "kind": "institutional_archive_catalogue"
+    },
+    {
+      "id": "B07-FOX-P03",
+      "publisher": "Smithsonian Transcription Center / NMAAHC",
+      "title": "2012.5.1, transcription page 3 of 30",
+      "url": "https://transcription.si.edu/projects/nmaahc/27039/NMAAHC-2012_5_1_003/view",
+      "access": "馆方公开转录第3页含船长工资结算、多米尼克账项及1775年结算字样；部分字迹有疑问，不据此补写登陆日期或人数。",
+      "kind": "primary_document_transcription"
+    },
+    {
+      "id": "B07-BLACK-PRINCE-26",
+      "publisher": "PortCities Bristol / Society of Merchant Venturers",
+      "title": "Black Prince — Muster roll no. 26, 1764",
+      "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll361",
+      "access": "独立馆藏条目全文：1764，第八次航行，黄金海岸300名被奴役者遭购买；安提瓜幸存人数未知。馆藏批次栏为1767–1768，单件日期为1764；按单件标年，不将批次当航次日期。未逐项辨读原件。",
+      "kind": "institutional_archive_catalogue"
+    },
+    {
+      "id": "B07-BLACK-PRINCE-LIST",
+      "publisher": "PortCities Bristol / Society of Merchant Venturers",
+      "title": "Slavery collection, page 46 — Black Prince, muster roll no. 26",
+      "url": "https://www.discoveringbristol.org.uk/browse/slavery/moravian-/P450/",
+      "access": "用户所指定目录页，核同一名册No.26，不是独立第二份原始证据。",
+      "kind": "institutional_archive_catalogue"
+    },
+    {
+      "id": "B07-GEO-GSHHG",
+      "publisher": "NOAA NCEI / GSHHG",
+      "title": "Global Self-consistent, Hierarchical, High-resolution Geography Database",
+      "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
+      "access": "现代海岸避陆检查；不作历史港口或航道证据。",
+      "kind": "modern_shoreline_reference"
+    }
+  ],
+  "routes": [
+    {
+      "id": "B07-1774-FOX-CAMEROONS-DOMINICA",
+      "year": 1774,
+      "start_year": 1774,
+      "end_year": 1774,
+      "valid_years": [
+        1774
+      ],
+      "name": "Fox号｜强制迁移：喀麦隆沿岸 → 多米尼克",
+      "date_label": "1774年启航的船次（1775年2月22日返英）；中间航段确切日期未核",
+      "coords": [
+        [
+          4,
+          9.5
+        ],
+        [
+          15.4,
+          -61.3
+        ]
+      ],
+      "endpoint_labels": [
+        "喀麦隆沿岸（区域）",
+        "多米尼克岛（区域）"
+      ],
+      "segments": [
+        [
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            -9
+          ]
+        ],
+        [
+          [
+            1,
+            -15
+          ],
+          [
+            14.5,
+            -58
+          ]
+        ]
+      ],
+      "source_ids": [
+        "B07-FOX-2012.5.1",
+        "B07-FOX-TRANSCRIPTION",
+        "B07-FOX-P03",
+        "B07-GEO-GSHHG"
+      ],
+      "note": "史密森学会馆藏工资簿2012.5.1及转录项目27039的馆方说明：Robert Mitchell船长的Fox号1774年3月8日离利物浦，在喀麦隆沿岸将148名非洲人奴役并强制带上船，随后向西横渡大西洋，首个加勒比登陆地为多米尼克。馆方记载17名被奴役者在横渡中死亡；不据此推算登陆或出售人数。馆方对其他加勒比停靠仅作推测，故不绘；1775年2月22日返抵利物浦也不纳入本航段。按启航年份1774索引，不指定横渡或抵岛的确切日期。两端为区域参考，非港口；近岸航道和具体海路留空。只绘分离的外海方向示意。这不是船舶实际航迹。折点为海上方向示意，不是历史船位或停靠地点。",
+      "related_event_ids": [],
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "category": "voyage",
+      "certainty": "documented_endpoint_order_schematic_only",
+      "geometry_precision": "documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions",
+      "dash_only": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "cartographic_note": "Regional reference coordinates only, not ports. Separate offshore direction strokes; no inferred joins, positions, berth or stops.",
+      "no_intermediate_stops_implied": true,
+      "geometry_status": "partial_separate_ocean_directions_unknown_ports_and_passages_withheld",
+      "route_purpose": "transatlantic_slave_transport",
+      "evidence_status": "institutional_archive_catalogue_documented_sequence"
+    },
+    {
+      "id": "B07-1764-BLACK-PRINCE-GOLD-COAST-ANTIGUA",
+      "year": 1764,
+      "start_year": 1764,
+      "end_year": 1764,
+      "valid_years": [
+        1764
+      ],
+      "name": "Black Prince号｜强制迁移：黄金海岸 → 安提瓜",
+      "date_label": "1764年（馆藏单件日期）；中间航段确切日期未核",
+      "coords": [
+        [
+          5,
+          -1
+        ],
+        [
+          17.1,
+          -61.8
+        ]
+      ],
+      "endpoint_labels": [
+        "黄金海岸（今加纳沿岸区域）",
+        "安提瓜岛（区域）"
+      ],
+      "segments": [
+        [
+          [
+            3.3,
+            -1.8
+          ],
+          [
+            2.9,
+            -10
+          ]
+        ],
+        [
+          [
+            3,
+            -15
+          ],
+          [
+            16.5,
+            -59
+          ]
+        ]
+      ],
+      "source_ids": [
+        "B07-BLACK-PRINCE-26",
+        "B07-BLACK-PRINCE-LIST",
+        "B07-GEO-GSHHG"
+      ],
+      "note": "布里斯托尔商人冒险家协会船员名册第26号（PortCities Bristol馆藏说明）标明1764年Black Prince号第八次奴隶贩运航行：在黄金海岸购买300名被奴役者，并强制运往安提瓜。馆方明确指出幸存并抵岛出售的人数未知；300为购买人数，不填登陆人数、死亡人数或实际售卖人数。单件日期1764，馆藏批次栏1767—1768不作为航行日期。与1762—1763年第七次航行不混用，不沿用前航次港口、人数或日期。两端为区域参考，非港口；具体装卸港、停靠与近岸航道留空。只绘分离的外海方向示意。这不是船舶实际航迹。折点为海上方向示意，不是历史船位或停靠地点。",
+      "related_event_ids": [],
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "category": "voyage",
+      "certainty": "documented_endpoint_order_schematic_only",
+      "geometry_precision": "documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions",
+      "dash_only": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "cartographic_note": "Regional reference coordinates only, not ports. Separate offshore direction strokes; no inferred joins, positions, berth or stops.",
+      "no_intermediate_stops_implied": true,
+      "geometry_status": "partial_separate_ocean_directions_unknown_ports_and_passages_withheld",
+      "route_purpose": "transatlantic_slave_transport",
+      "evidence_status": "institutional_archive_catalogue_documented_sequence"
+    }
+  ]
+}
