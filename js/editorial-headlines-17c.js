@@ -73,6 +73,7 @@
  '1690S-E132':'Albion Frigate号船上反抗'
  };
  const storyTitles={
+ 'E18-T05-GARIFUNA-STVINCENT-WAR-DEPORTATION-1763-1797':'圣文森特加里富纳抵抗与强迫流放',
  'E20-T064-MAURITIUS-SUGAR-LAND-INDENTURE-1900-1968':'毛里求斯：糖业、土地与劳工',
  'E20-T055-TOGOLAND-CAMEROONS-MANDATES-1914-1961':'英属多哥与喀麦隆：委任与托管',
  'E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965':'冈比亚：花生贸易、殖民税收与劳工抗争',

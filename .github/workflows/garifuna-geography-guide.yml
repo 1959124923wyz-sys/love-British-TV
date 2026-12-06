@@ -8,6 +8,8 @@ on:
       - 'scripts/test_18c_garifuna_deportation_map.js'
       - 'scripts/browser_e18_t05_publication_gate.py'
       - 'scripts/test_e18_t05_release_integrity.py'
+      - 'js/editorial-headlines-17c.js'
+      - 'scripts/audit_18c_1126_coverage.py'
       - 'scripts/browser_e18_t05_release.py'
       - 'docs/research/E18_T05_RELEASE_APPROVAL_20261206.json'
       - 'docs/research/E18_T05_RELEASE_20261206.md'
@@ -34,6 +36,8 @@ jobs:
           node scripts/test_18c_garifuna_deportation_map.js
           node scripts/test_serial_story_contract.js
           node scripts/test_early_story_share.cjs
+          node scripts/test_editor23_expansive_17c_claims.js
+          python3 scripts/test_18c_final_priority_records.py
           node scripts/test_atlas_47_public_copy_guard.js
           node scripts/lint_atlas_47_frontend_copy.js
           python3 scripts/audit_18c_garifuna_original_A_sources.py
@@ -63,6 +67,74 @@ jobs:
           python3 scripts/browser_e18_t05_publication_gate.py --base-url http://127.0.0.1:8765/ --mode published --environment candidate
           python3 scripts/browser_e18_t05_publication_gate.py --base-url http://127.0.0.1:8766/ --mode blocked --environment rollback
           python3 scripts/browser_e18_t05_release.py
+          python3 - <<'PY'
+          from pathlib import Path
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.common.keys import Keys
+          from selenium.webdriver.support.ui import WebDriverWait
+          from selenium.common.exceptions import NoSuchElementException,StaleElementReferenceException
+          out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
+          opts=Options()
+          for a in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'):opts.add_argument(a)
+          driver=webdriver.Chrome(options=opts);wait=WebDriverWait(driver,150);js=driver.execute_script
+          topic='E18-T05-GARIFUNA-STVINCENT-WAR-DEPORTATION-1763-1797'
+          origin='E18C-GAR-1795-CALLIAQUA-ASSAULT'
+          ids=['E18C-GAR-'+x for x in ('1795-DORSETSHIRE-TAKEN','1796-BALICEAUX-MASS-DETENTION','1797-APR-ROATAN-ARRIVE','1797-TRUJILLO-REBUILD')]
+          policy='E18C-GAR-1795-SETON-EXTIRPATION';g='.story-geography-guide'
+          def hit(selector):
+              def ready(_):
+                  try:
+                      el=driver.find_element(By.CSS_SELECTOR,selector)
+                      js("arguments[0].scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})",el)
+                      return el if el.is_enabled() and js("const b=arguments[0],r=b.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!h&&(h===b||b.contains(h))",el) else False
+                  except (NoSuchElementException,StaleElementReferenceException):return False
+              return wait.until(ready)
+          def story_ready(_):
+              return [e.get_attribute('data-story-index-event') for e in driver.find_elements(By.CSS_SELECTOR,g+' [data-story-index-event]')]==ids
+          try:
+              driver.get('http://127.0.0.1:8765/?year=1795')
+              wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",origin))
+              hit('#eventList [data-eid="'+origin+'"]').click()
+              wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",origin))
+              entry=hit('#dossierBody [data-story-open="'+topic+'"]')
+              assert entry.get_attribute('data-story-source')==origin
+              entry.click()
+              wait.until(story_ready)
+              article=driver.find_element(By.CSS_SELECTOR,'.major-story-article')
+              assert article.get_attribute('data-story-id')==topic
+              assert len(article.find_elements(By.CSS_SELECTOR,'.story-section'))==26
+              assert len(article.find_elements(By.CSS_SELECTOR,'.story-event-link'))==23
+              rows=driver.find_elements(By.CSS_SELECTOR,g+' .story-geography-text')
+              assert len(rows)==1 and 'Seton' in rows[0].text and 'WO 1/83' in rows[0].text
+              assert not rows[0].find_elements(By.CSS_SELECTOR,'button')
+              assert js("return window.atlasStoryBridge.eventById(arguments[0]).lat===null",policy)
+              guide=driver.find_element(By.CSS_SELECTOR,g)
+              assert all(x in guide.text for x in ('Yurumein','Balliceaux','Roatán','Trujillo','4月12日','Sáenz','Taylor','11日'))
+              driver.save_screenshot(str(out/'garifuna-guide-overview.png'))
+              for i,(eid,year) in enumerate(zip(ids,(1795,1796,1797,1797))):
+                  button=hit(g+' [data-story-index-event="'+eid+'"]')
+                  zoom=js("return window.atlasReadViewport().zoom")
+                  if i==1: button.send_keys(Keys.ENTER)
+                  else: button.click()
+                  wait.until(lambda _:js("return window.atlasStoryBridge.activeFocusId()===arguments[0]&&window.atlasStoryBridge.currentYear()===arguments[1]",eid,year))
+                  wait.until(lambda _:js("const e=window.atlasStoryBridge.eventById(arguments[0]),v=window.atlasReadViewport(),tol=2*360/(256*2**v.zoom);return Math.abs(v.center.lat-e.lat)<=tol&&Math.abs(((v.center.lng-e.lng)%360+540)%360-180)<=tol",eid))
+                  assert js("return window.atlasReadViewport().zoom")==zoom
+                  action=g+' [data-story-open-event="'+eid+'"]'
+                  driver.save_screenshot(str(out/('garifuna-guide-point-'+str(i)+'.png')))
+                  hit(action).click()
+                  wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",eid))
+                  hit('[data-story-back]').click()
+                  wait.until(story_ready)
+              hit('.major-story-article [data-story-return]').click()
+              wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]&&window.atlasStoryBridge.currentYear()===1795",origin))
+              driver.save_screenshot(str(out/'garifuna-guide-origin.png'))
+              print('PASS original guide regression: four point locations, keyboard, exact viewport, text-only policy, original event',flush=True)
+          except Exception:
+              driver.save_screenshot(str(out/'garifuna-guide-failure.png'));raise
+          finally:driver.quit()
+          PY
           git worktree remove --force /tmp/garifuna-rollback
           git diff --exit-code
       - if: always()
