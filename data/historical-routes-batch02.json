@@ -1,0 +1,209 @@
+{
+  "schema": "atlas-public-route-dossiers-batch02-v1",
+  "scope": "route_dossiers_only",
+  "sources": [
+    {
+      "id": "R02B-BRISTOL-247",
+      "publisher": "PortCities Bristol / Society of Merchant Venturers",
+      "title": "Africa — Muster roll No.247",
+      "url": "https://www.discoveringbristol.org.uk/browse/slavery/mustor-roll52",
+      "access": "馆藏独立条目全文，账期1774-09-29至1775-09-29；1774年自布里斯托尔至New Calabar，随后至St Kitts出售被奴役者。未逐页辨读原件。",
+      "kind": "institutional_archive_catalogue"
+    },
+    {
+      "id": "R02B-BRISTOL-AC-MU-2-12D",
+      "publisher": "PortCities Bristol / BCC Record Office",
+      "title": "Eleanor — Bill of lading for sugar, AC MU 2 12d",
+      "url": "https://www.discoveringbristol.org.uk/browse/slavery/bill-of-lading-for-sugar7",
+      "access": "馆藏独立条目全文；日期1767-06-12至1768-04-23；Thomas Whitlock、糖货及两地。未逐页辨读原件，无抵港凭证。",
+      "kind": "institutional_archive_catalogue"
+    },
+    {
+      "id": "R02B-NEW-CALABAR-HISTORY",
+      "publisher": "SlaveVoyages / Stephen D. Behrendt",
+      "title": "Seasonality in the Trans-Atlantic Slave Trade",
+      "url": "https://www.slavevoyages.org/blog/seasonality-in-the-transatlantic-slave-trade/155",
+      "access": "历史地名互证：New Calabar 即 Elem Kalabari，位于尼日尔河三角洲，不是Old Calabar。仅地名及贸易背景，不作Africa号航次证明。",
+      "kind": "academic_historical_geography"
+    },
+    {
+      "id": "R02B-GEO-ELEM",
+      "publisher": "GeoNames",
+      "title": "Elem Kalabari 2343495",
+      "url": "https://www.geonames.org/2343495/elem-kalabari.html",
+      "access": "现代聚落参考4.57032,6.97427；不是1774年锚地。",
+      "kind": "modern_named_locality_gazetteer"
+    },
+    {
+      "id": "R02B-GEO-BRISTOL",
+      "publisher": "CoordMap",
+      "title": "Bristol",
+      "url": "https://www.coordmap.com/cities/bristol",
+      "access": "现代城市参考51.4545,-2.5879，与既有1497路线布里斯托尔参考一致；不指定历史码头。",
+      "kind": "modern_named_locality_gazetteer"
+    },
+    {
+      "id": "R02B-GEO-KITTS",
+      "publisher": "GeoNames",
+      "title": "Saint Kitts island — island search",
+      "url": "https://www.geonames.org/advanced-search.html?q=islands&startRow=4500",
+      "access": "现代岛屿参考17.33653,-62.75769；档案未指定圣基茨卸船港。",
+      "kind": "modern_named_locality_gazetteer"
+    },
+    {
+      "id": "R02B-GEO-CARLISLE",
+      "publisher": "GeoNames",
+      "title": "Carlisle Bay (Bridgetown Harbor), Barbados",
+      "url": "https://www.geonames.org/advanced-search.html?q=Bridgetown%2F&startRow=0",
+      "access": "现代海湾参考13.08787,-59.61475；不指定装货泊位。",
+      "kind": "modern_named_locality_gazetteer"
+    }
+  ],
+  "routes": [
+    {
+      "id": "R01-1774-AFRICA-BRISTOL-NEW-CALABAR",
+      "name": "Africa号｜奴隶贸易出程：布里斯托尔 → 新卡拉巴尔",
+      "date_label": "1774年；船员名册账期1774年9月29日—1775年9月29日",
+      "year": 1774,
+      "start_year": 1774,
+      "end_year": 1774,
+      "valid_years": [
+        1774
+      ],
+      "coords": [
+        [
+          51.4545,
+          -2.5879
+        ],
+        [
+          4.57032,
+          6.97427
+        ]
+      ],
+      "source_ids": [
+        "R02B-BRISTOL-247",
+        "R02B-NEW-CALABAR-HISTORY",
+        "R02B-GEO-ELEM",
+        "R02B-GEO-BRISTOL"
+      ],
+      "note": "布里斯托尔港口史料馆藏目录（船员名册 No.247）记载，Africa号于1774年由布里斯托尔驶向西非新卡拉巴尔（Elem Kalabari），随后驶往圣基茨，属于奴隶贸易出程。船员名册用于核算船员应缴的海员医院基金。账期为1774年9月29日至1775年9月29日。具体出港日、货物种类和数量均未核定。本线为起讫地的方向示意。这不是船舶实际航迹。具体经停和历史码头均未核定。与Eleanor号糖货提单属于不同船次。",
+      "route_purpose": "outbound_slave_trade",
+      "evidence_status": "archive_catalogue_documented_departure_year",
+      "endpoint_labels": [
+        "布里斯托尔",
+        "新卡拉巴尔（Elem Kalabari）"
+      ],
+      "related_event_ids": [],
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "category": "voyage",
+      "certainty": "documented_endpoint_order_schematic_only",
+      "geometry_precision": "named_modern_reference_endpoints_not_measured_navigation",
+      "dash_only": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "cartographic_note": "Only the named endpoints and direction; date ranges are evidence windows, not continuous activity. No inferred waypoint, berth, event, area or sovereignty."
+    },
+    {
+      "id": "R02-1774-1775-AFRICA-NEW-CALABAR-ST-KITTS",
+      "name": "Africa号｜奴隶贩运：新卡拉巴尔 → 圣基茨",
+      "date_label": "1774—1775年船员名册账期；航段具体日期不详",
+      "year": 1774,
+      "start_year": 1774,
+      "end_year": 1775,
+      "valid_years": [
+        1774,
+        1775
+      ],
+      "coords": [
+        [
+          4.57032,
+          6.97427
+        ],
+        [
+          17.33653,
+          -62.75769
+        ]
+      ],
+      "source_ids": [
+        "R02B-BRISTOL-247",
+        "R02B-NEW-CALABAR-HISTORY",
+        "R02B-GEO-ELEM",
+        "R02B-GEO-KITTS"
+      ],
+      "note": "同一Africa号船员名册 No.247 的馆藏目录记载，船只从新卡拉巴尔（Elem Kalabari）驶往加勒比圣基茨，被奴役的非洲人在圣基茨遭到出售。这是跨大西洋奴隶贩运的中间航段。1774—1775年是船员名册账期，并非该航段的确切起讫日或持续时间。被贩运人数、伤亡和圣基茨的具体卸船港均未核定。本线为起讫地的方向示意。这不是船舶实际航迹。具体经停均未核定。Eleanor号并非Africa号的返程。",
+      "route_purpose": "transatlantic_slave_transport",
+      "evidence_status": "archive_catalogue_documented_sequence_date_range_only",
+      "endpoint_labels": [
+        "新卡拉巴尔（Elem Kalabari）",
+        "圣基茨岛"
+      ],
+      "related_event_ids": [],
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "category": "voyage",
+      "certainty": "documented_endpoint_order_schematic_only",
+      "geometry_precision": "named_modern_reference_endpoints_not_measured_navigation",
+      "dash_only": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "cartographic_note": "Only the named endpoints and direction; date ranges are evidence windows, not continuous activity. No inferred waypoint, berth, event, area or sovereignty."
+    },
+    {
+      "id": "R03-1767-1768-ELEANOR-CARLISLE-BAY-BRISTOL",
+      "name": "Eleanor号｜糖货提单：卡莱尔湾 → 布里斯托尔（目的地）",
+      "date_label": "1767年6月12日—1768年4月23日；提单目录日期",
+      "year": 1767,
+      "start_year": 1767,
+      "end_year": 1768,
+      "valid_years": [
+        1767,
+        1768
+      ],
+      "coords": [
+        [
+          13.08787,
+          -59.61475
+        ],
+        [
+          51.4545,
+          -2.5879
+        ]
+      ],
+      "source_ids": [
+        "R02B-BRISTOL-AC-MU-2-12D",
+        "R02B-GEO-CARLISLE",
+        "R02B-GEO-BRISTOL"
+      ],
+      "note": "布里斯托尔档案馆糖货提单 AC MU 2 12d 的馆藏目录记载，Thomas Whitlock 在Eleanor号上承运由巴巴多斯卡莱尔湾发往布里斯托尔的糖货。1767年6月12日至1768年4月23日为提单目录日期范围。布里斯托尔是提单所列目的地；该提单不证明已到港。具体离港日、货重及交货日期均未核定。这是另一艘船的殖民商品运输记录，与1774年Africa号没有同船闭环关系。本线为起讫地的方向示意。这不是船舶实际航迹。具体经停和历史码头均未核定。",
+      "route_purpose": "colonial_sugar_cargo_declared_destination",
+      "evidence_status": "bill_of_lading_destination_only_arrival_unverified",
+      "endpoint_labels": [
+        "卡莱尔湾（巴巴多斯）",
+        "布里斯托尔（提单目的地）"
+      ],
+      "related_event_ids": [],
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "category": "voyage",
+      "certainty": "documented_endpoint_order_schematic_only",
+      "geometry_precision": "named_modern_reference_endpoints_not_measured_navigation",
+      "dash_only": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "cartographic_note": "Only the named endpoints and direction; date ranges are evidence windows, not continuous activity. No inferred waypoint, berth, event, area or sovereignty."
+    }
+  ]
+}
