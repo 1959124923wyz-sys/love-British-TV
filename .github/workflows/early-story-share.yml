@@ -24,8 +24,25 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 -m pip install --quiet selenium==4.28.1
-      - run: |
+      - name: Reproduce previous reader restriction, then run candidate Chrome regression
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/atlas-early-share.log 2>&1 &
+          # Reproduce on the previous actual reader when this PR extends the old cap.
+          # Only a runner-local source swap; never commit or deploy the old reader.
+          if ! git show "$BASE_SHA:js/history-stories.js" > /tmp/atlas-share-base.js 2>/dev/null; then
+            git fetch --depth=1 origin "$BASE_SHA"
+            git show "$BASE_SHA:js/history-stories.js" > /tmp/atlas-share-base.js
+          fi
+          if grep -Fq 'Number(year)>1699' /tmp/atlas-share-base.js; then
+            cp js/history-stories.js /tmp/atlas-share-candidate.js
+            trap 'cp /tmp/atlas-share-candidate.js js/history-stories.js' EXIT
+            cp /tmp/atlas-share-base.js js/history-stories.js
+            python3 scripts/browser_early_story_share.py --baseline
+            cp /tmp/atlas-share-candidate.js js/history-stories.js
+            trap - EXIT
+          fi
           python3 scripts/browser_early_story_share.py
       - if: always()
         uses: actions/upload-artifact@v4

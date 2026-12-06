@@ -20,7 +20,7 @@ jobs:
           node --check js/atlas-area-readability.js
           node scripts/test_area_readability.cjs
           python3 -m py_compile scripts/browser_narrow_locator_touch.py
-          git diff --exit-code 41b813e3e089cda124252569678c17d4dd40e50d HEAD -- data app.js research editorial js/history-stories.js
+          git diff --exit-code ${{ github.event.pull_request.base.sha }} HEAD -- data app.js research editorial js/history-stories.js
           pip install --quiet playwright==1.58.0
           python -m playwright install chromium
       - name: Candidate only (not live site) - narrow touch selection

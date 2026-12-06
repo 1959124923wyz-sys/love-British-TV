@@ -25,7 +25,7 @@ jobs:
           node scripts/test_atlas_52_density_policy.js
           node scripts/test_two_public_layers.js
           python3 -m py_compile scripts/browser_area_readability.py
-          git diff --exit-code 41b813e3e089cda124252569678c17d4dd40e50d HEAD -- data app.js research editorial
+          git diff --exit-code ${{ github.event.pull_request.base.sha }} HEAD -- data app.js research editorial
           python3 scripts/audit_spatial_semantics.py --strict
   desktop:
     needs: contract
@@ -41,7 +41,7 @@ jobs:
       - run: python3 -m pip install --quiet selenium==4.28.1
       - name: Compare real browser baseline and candidate
         run: |
-          git worktree add --detach /tmp/atlas-base 41b813e3e089cda124252569678c17d4dd40e50d
+          git worktree add --detach /tmp/atlas-base ${{ github.event.pull_request.base.sha }}
           python3 -m http.server 8766 --bind 127.0.0.1 --directory /tmp/atlas-base >/tmp/atlas-base-http.log 2>&1 &
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/atlas-candidate-http.log 2>&1 &
           ATLAS_AREA_MODE=baseline ATLAS_TEST_URL=http://127.0.0.1:8766/ python3 scripts/browser_area_readability.py
@@ -59,7 +59,10 @@ jobs:
           def low(x):return sum(s['color'].lower() in ('#4b82be','#8055ad') and s['dash'] and s['alpha']<.8 for s in x['strokes'])
           old,new=low(a['hudson-east-coast']),low(b['hudson-east-coast'])
           print('Hudson/east coast low-opacity blue/purple paths',old,'->',new,flush=True)
-          assert old>0 and new<old,(old,new)
+          # Already-published #789 established zero low-alpha blue/purple paths.
+          # Future display-only changes must retain that result, not require
+          # the pre-#789 defect to exist on the current baseline.
+          assert new==0 and new<=old,(old,new)
           print('PASS original geometry and event hashes identical in all nine frames; improved contrast',flush=True)
           PY
       - if: always()
