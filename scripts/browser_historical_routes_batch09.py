@@ -184,7 +184,7 @@ def run(browser,mobile):
         audit=p.evaluate("window.atlasDensityAudit?.()||null")
         assert audit and audit['eligibleKeys']==audit['groupedKeys'],audit
         assert all(not row[0].startswith(('B03-','B04-','B05-','B06-','B07-','B08-','B09-')) for row in rows)
-        snapshots[device+'-'+str(year)]={'rows':rows,'oldRoutes':[x for x in ids if x not in NEW],'eventKeys':audit['eligibleKeys']}
+        snapshots[device+'-'+str(year)]={'rows':rows,'oldRoutes':[x for x in ids if x not in NEW and x != 'B10-1764-SALLY-ANGOLA-SOUTH-CAROLINA'],'eventKeys':audit['eligibleKeys']}
         print('CALENDAR',MODE,device,year,len(rows),'rows',len(audit['eligibleKeys']),'eligible map records',flush=True)
     def event_path(eid,story,year,rid):
         ensure_map()

@@ -4537,6 +4537,56 @@ async function boot(){
     }
    }catch(error){console.warn('Batch09 route dossiers withheld; existing chronology retained',error);}
   }
+  // Tenth batch: independent Nonsuch return and Sally forced transport dossiers
+  // Two independent route dossiers only; no new events, stories or borders.
+  if(preview18cReady&&[1660,1760].every(d=>serialPreviewByDecade.has(d))){
+   try{
+    const response=await fetch('data/historical-routes-batch10.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Batch10 route dossiers missing');
+    const doc=await response.json();
+    const expected=new Map([["B10-1669-NONSUCH-RUPERT-LONDON",[1669,[[51.49,-78.76],[51.50853,-0.12574]],[[[52.5,-79.65],[53.2,-79.7]],[[51.65,2.8],[51.62,1.95]]],["B10-CREE-HISTORY","B10-HESTER","B10-HBRS-RICH","B10-ARCHIVARIA","B10-HBCA-CATALOGUE","B10-CANADA-HISTORY","B10-RS-1672","B10-GEO-RUPERT-LONDON","B10-GEO-REGIONS"],["詹姆斯湾鲁珀特河口（区域参考）","伦敦（城市参考）"],"1669年春交易；10月返英（确切到港日留空）","pre_charter_fur_trade_return","archival_edition_indigenous_history_return_crosscheck"]],["B10-1764-SALLY-ANGOLA-SOUTH-CAROLINA",[1764,[[-11,12.5],[32.8,-79.5]],[[[-11,10],[-11,5]],[[30,-75],[32,-78]]],["B10-BRISTOL-53","B10-LLOYDS-1764","B10-SV-SEARCH","B10-BROWN-OTHER-SALLY","B10-GEO-REGIONS"],["安哥拉沿岸（区域参考，非装船港）","南卡罗来纳沿岸（区域参考，非卸船港）"],"1763年离布里斯托尔；1764年8月3日报道已抵南卡罗来纳","transatlantic_enslaved_people_forced_transport","museum_catalogue_and_contemporary_shipping_news_transcription"]]]);
+    const {sources,routes}=doc;
+    const sourceIds=new Set((sources||[]).map(s=>s.id));
+    const ids=new Set((routes||[]).map(r=>r.id));
+    const knownRoutes=new Set([...serialPreviewByDecade.values()].flatMap(d=>(d.routes||[]).map(r=>r.id)));
+    const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if(doc.schema!=='atlas-public-route-dossiers-batch10-v1'||doc.scope!=='route_dossiers_only'||
+       Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
+       !Array.isArray(sources)||sources.length!==13||sourceIds.size!==13||
+       !equal(sources.map(s=>[s.id,s.url]),[["B10-CREE-HISTORY","https://waskaganish.ca/initial-european-contact/"],["B10-HESTER","https://canadiangeographic.ca/podcasts/explore-presents-the-hudsons-bay-company-part-1-waskaganish/"],["B10-HBRS-RICH","https://www.metismuseum.ca/media/document.php/12484.Minutes%20of%20the%20HBC%20Introduction%20Part%201.pdf#page=19"],["B10-ARCHIVARIA","https://archivaria.ca/index.php/archivaria/article/download/12230/13255/13960#page=4"],["B10-HBCA-CATALOGUE","https://www.gov.mb.ca/chc/archives/hbca/ships_histories.html"],["B10-CANADA-HISTORY","https://www.canadashistory.ca/explore/business-industry/charting-a-course"],["B10-RS-1672","https://makingscience.royalsociety.org/items/rbo_4_50/queries-proposed-to-and-answered-by-captain-guilliaum-and-mr-baily-concerning-the-voyage-and-country-of-the-bottom-of-the-east-hudsons-bay-one-of-the-chiefe-places-of-the-beavor-beaver-trade-by-henry-oldenburg"],["B10-BRISTOL-53","https://www.discoveringbristol.org.uk/browse/slavery/muster-roll201"],["B10-LLOYDS-1764","https://catalogs.marinersmuseum.org/media/Media/00001/slaveslloyd00635822369288688217.pdf#page=11"],["B10-SV-SEARCH","https://www.slavevoyages.org/voyage/database/"],["B10-BROWN-OTHER-SALLY","https://cds.library.brown.edu/projects/sally/"],["B10-GEO-RUPERT-LONDON","https://github.com/1959124923wyz-sys/love-British-TV/blob/d57ab6c35bea82d97aff485cc07a69c4c03aeb7d/data/historical-routes-batch03.json"],["B10-GEO-REGIONS","https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html"]])||
+       sources.some(s=>sourcesById.has(s.id)||!s.publisher||!s.title||!s.access)||
+       !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
+       routes.some(r=>{
+        const e=expected.get(r.id);
+        return !e||knownRoutes.has(r.id)||r.year!==e[0]||r.start_year!==e[0]||r.end_year!==e[0]||
+         !equal(r.valid_years,[e[0]])||!equal(r.coords,e[1])||!equal(r.segments,e[2])||
+         !equal(r.source_ids,e[3])||!equal(r.endpoint_labels,e[4])||r.date_label!==e[5]||
+         !r.name||!r.note||!r.source_ids.every(id=>sourceIds.has(id))||
+         !equal(r.related_event_ids,[])||r.story_id!==undefined||r.story_entry_event_id!==undefined||r.port_calls!==undefined||
+         r.travel_mode!=="sea"||
+         r.route_kind!=="documented-endpoints-connection"||
+         r.category!=="voyage"||
+         r.certainty!=="documented_endpoint_order_schematic_only"||
+         r.geometry_precision!=="documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions"||
+         r.dash_only!==true||
+         r.position_is_historical_survey!==false||
+         r.historical_control_boundary_verified!==false||
+         r.territorial_claim!==false||
+         r.fill_authorized!==false||
+         r.area_sqkm!==null||
+         r.exclude_from_area_aggregation!==true||
+         r.no_intermediate_stops_implied!==true||
+         r.geometry_status!=="partial_departure_arrival_directions_intermediate_passage_withheld"||
+         r.route_purpose!==e[6]||
+         r.evidence_status!==e[7];
+       }))throw new Error('Batch10 route-only evidence/geometry gate failed');
+    for(const s of sources)sourcesById.set(s.id,s);
+    for(const r of routes){
+     const d=decadeForYear(r.year),base=serialPreviewByDecade.get(d);
+     serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
+    }
+   }catch(error){console.warn('Batch10 route dossiers withheld; existing chronology retained',error);}
+  }
   // Independent historic urban-core date sources; unlike 18C events these
   // are PERIODIC control states, never loaded as area polygons.
   if(preview18cReady){
