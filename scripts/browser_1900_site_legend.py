@@ -87,7 +87,7 @@ try:
         click('#resetDossier');time.sleep(.8)
         a=state();log('LOCAL 1900',a);assert a['rings'] and all(x['fill']!='none' for x in a['rings'])
         assert len(a['rings'])==49 and a['areaIds']==s['areaIds'] and a['eligible']==s['eligible'],a
-        assert js("return [...document.querySelectorAll('path.atlas-20c-site[tabindex=0]')].every(p=>p.getAttribute('d')!=='M0 0')")
+        assert js("return [...document.querySelectorAll('path.atlas-20c-site[tabindex=\"0\"]')].every(p=>p.getAttribute('d')!=='M0 0')")
         shot('local-1900')
         # Disable only event icons so the co-located named-place reference is directly available.
         click('#mapLayerEvents')
