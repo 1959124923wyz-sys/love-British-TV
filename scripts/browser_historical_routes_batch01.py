@@ -24,6 +24,13 @@ CASES=[
   'https://api.icj-cij.org/sites/default/files/case-related/169/169-20180215-WRI-01-00-EN.pdf#page=62')
 ]
 NEW={x[1] for x in CASES[1:]}
+# Read complete original geometry, including all pre-existing Cabot vertices.
+# Candidate route records are also the expected identities in the baseline,
+# where they must be absent. No data attributes are added to the rendered DOM.
+ROUTES={}
+for file in ('data/atlas-1497-1500.json','data/atlas-1600-1609.json','data/stories/serial/chronology-1860-1869.json','data/stories/serial/chronology-1970-1979.json'):
+    for route in json.loads(Path(file).read_text(encoding='utf-8'))['routes']:
+        ROUTES[route['id']]=route['coords']
 snapshots={}
 def run(browser,mobile):
     device='touch390x844' if mobile else 'desktop1780x1020'
@@ -59,11 +66,29 @@ def run(browser,mobile):
         ensure_list();click(sel)
         p.wait_for_function("(id)=>document.querySelector(id).getAttribute('aria-pressed')==='true'",arg=sel)
         ensure_map()
-    def path_sel(rid):return '#map .atlas-voyage-hit[data-route-id="'+rid+'"]'
+    def install_read_only_route_lookup():
+        # Leaflet recreates SVG nodes when the detached group is added again.
+        # The existing renderer can omit data-route-id on these recreated nodes.
+        # Identify that same physical stroke by full layer coordinates, never
+        # by path count, and never manufacture a selector in the DOM.
+        p.evaluate("""()=>{
+          window.__routeQaFindStroke=(id,coords)=>{
+            const map=window.__eighteenthSpatialHost.map,found=[];
+            map.eachLayer(l=>{
+              if(l.options?.className!=='atlas-voyage-hit'||typeof l.getLatLngs!=='function')return;
+              const ll=l.getLatLngs(),el=l.getElement?.();
+              if(!el?.isConnected||!Array.isArray(ll)||ll.length!==coords.length)return;
+              if(!ll.every((v,i)=>Number.isFinite(v.lat)&&Math.abs(v.lat-coords[i][0])<1e-7&&Math.abs(v.lng-coords[i][1])<1e-7))return;
+              if(el.getAttribute('data-route-id')&&el.getAttribute('data-route-id')!==id)return;
+              found.push(el);
+            });
+            return found.length===1?found[0]:null;
+          };
+        }""")
     def visible_route(rid,yes,year):
         if year>=1600:
             p.wait_for_function("([id,yes])=>window.atlasStoryBridge.activeEventWindow().routeIds.includes(id)===yes",arg=[rid,yes])
-        p.wait_for_function("([sel,yes])=>Boolean(document.querySelector(sel))===yes",arg=[path_sel(rid),yes])
+        p.wait_for_function("([id,coords,yes])=>Boolean(window.__routeQaFindStroke(id,coords))===yes",arg=[rid,ROUTES[rid],yes])
     def set_view(lat,lon,z):
         ensure_map()
         p.evaluate("([lat,lon,z])=>{const map=window.__eighteenthSpatialHost.map;map.invalidateSize({pan:false});map.setView([lat,lon],z,{animate:false});}",[lat,lon,z])
@@ -72,8 +97,8 @@ def run(browser,mobile):
     def route_pixel(rid):
         # Sample actual SVG centerline after screen transform. Never dispatch to
         # a path by DOM call, and never accept a point intercepted by another layer.
-        q=p.evaluate("""sel=>{
-          const line=document.querySelector(sel);if(!line)return null;
+        q=p.evaluate("""([id,coords])=>{
+          const line=window.__routeQaFindStroke(id,coords);if(!line)return null;
           const map=document.getElementById('map').getBoundingClientRect();
           const len=line.getTotalLength(),ctm=line.getScreenCTM();
           if(!len||!ctm)return null;
@@ -81,10 +106,10 @@ def run(browser,mobile):
             const v=line.getPointAtLength(len*f).matrixTransform(ctm);
             const x=Math.round(v.x),y=Math.round(v.y),top=document.elementFromPoint(x,y);
             if(x<map.left+16||y<map.top+16||x>map.right-16||y>map.bottom-16||top!==line)continue;
-            return {x,y,hit:top.getAttribute('data-route-id'),stroke:getComputedStyle(line).strokeWidth,zoom:atlasReadViewport().zoom};
+            return {x,y,hit:id,domRouteId:top.getAttribute('data-route-id'),stroke:getComputedStyle(line).strokeWidth,zoom:atlasReadViewport().zoom};
           }
           return null;
-        }""",path_sel(rid))
+        }""",[rid,ROUTES[rid]])
         assert q and q['hit']==rid,(MODE,device,rid,'no actual unobstructed route pixel',q)
         return q
     def route_dossier(rid,coords,facts,url):
@@ -93,9 +118,9 @@ def run(browser,mobile):
         q=route_pixel(rid)
         # The visible line and transparent hit stroke share the original pane.
         if rid in NEW:
-            style=p.evaluate("""sel=>{const hit=document.querySelector(sel),prev=hit.previousElementSibling;
+            style=p.evaluate("""([id,coords])=>{const hit=window.__routeQaFindStroke(id,coords),prev=hit.previousElementSibling;
               return {dash:prev?.getAttribute('stroke-dasharray'),stroke:prev?.getAttribute('stroke'),opacity:prev?.getAttribute('stroke-opacity'),visualClass:prev?.getAttribute('class'),pointer:getComputedStyle(hit).pointerEvents};
-            }""",path_sel(rid))
+            }""",[rid,ROUTES[rid]])
             assert style['dash'] and 'atlas-voyage-schematic' in style['visualClass'],style
             assert style['pointer']!='none',style
         p.screenshot(path=str(OUT/f'routes-{MODE}-{device}-{rid}-map.png'))
@@ -187,6 +212,7 @@ def run(browser,mobile):
             p.wait_for_function("(y)=>document.getElementById('workspace')?.dataset.atlasReady==='true'&&!!window.HistoryStories&&atlasStoryBridge.currentYear()===y",arg=start,timeout=240000)
             assert 'review' not in p.url
             assert p.evaluate("matchMedia('(pointer:coarse)').matches")==mobile
+            install_read_only_route_lookup()
             ensure_map()
             present=MODE=='candidate' or rid not in NEW
             if rid in NEW:
@@ -204,6 +230,10 @@ def run(browser,mobile):
                 click('label[for="mapLayerEvents"]')
                 p.wait_for_function("document.getElementById('mapLayerEvents').checked&&document.getElementById('toggleRoutes').checked")
                 visible_route(rid,True,year)
+                # Reopen the actual restored stroke and verify the exact route
+                # selection and sources, including the 1497 baseline control.
+                route_dossier(rid,coords,facts,url)
+                print('RESTORED_REAL_ROUTE',MODE,device,rid,flush=True)
                 if rid in NEW:
                     window_mode('#showYearEventsOnly')
                     click('#nextYear');wait_year(year+1);visible_route(rid,False,year+1)
