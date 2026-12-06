@@ -1,0 +1,31 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process');
+const paths=["data/stories/serial/e6-t02-ireland-conquest-land-finance.json","data/stories/serial/e6-t03-ireland-land-1642-1698.json"];
+const base=process.env.ATLAS_EDITOR_BASE||'51ae23d8df2107a29402031883b5276d1db59e8d';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const prior=p=>JSON.parse(cp.execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:20*1024*1024}));
+const index=read('data/stories/serial/index.json');
+const links=s=>[...new Set(s.paragraphs.flatMap(p=>[...p.matchAll(/\[\[([A-Z0-9-]+)\|([^\]\n]+)\]\]/g)].map(m=>m[1])))].sort();
+const articleLinks=a=>[...new Set(a.sections.flatMap(links))].sort();
+const immutable=a=>Object.fromEntries(Object.entries(a).filter(([k])=>k!=='lead'&&k!=='sections'));
+const sectionMeta=s=>Object.fromEntries(Object.entries(s).filter(([k])=>k!=='heading'&&k!=='paragraphs'));
+for(const p of paths){
+ const old=prior(p),now=read(p),t=index.topics.find(x=>x.id===now.id);
+ assert.deepEqual(immutable(now),immutable(old),'all metadata, citations, original approval and related IDs immutable '+now.id);
+ assert.equal(t.status,'published');assert.equal(t.publication_review,'approved');assert.equal(t.article_file,p);
+ assert.deepEqual(t.event_ids.slice().sort(),now.related_event_ids.slice().sort());
+ assert.deepEqual(now.sections.map(s=>s.id).sort(),old.sections.map(s=>s.id).sort(),'section anchors preserved');
+ for(const sec of now.sections)assert.deepEqual(sectionMeta(sec),sectionMeta(old.sections.find(s=>s.id===sec.id)),'original section source mapping retained '+sec.id);
+ for(const id of articleLinks(old))assert(articleLinks(now).includes(id),'original inline map link lost '+id);
+ assert(articleLinks(now).every(id=>t.event_ids.includes(id)));
+ const chars=a=>a.sections.flatMap(s=>s.paragraphs).join('').length;
+ assert(chars(now)<chars(old)*.85,'editorial consolidation must materially reduce text');
+ assert(!now.sections.some(s=>s.paragraphs.some(p=>/GIS|本轮研究|本轮任务|下轮补充|地图不应画|地图上一整块|动态地图|一键归还/.test(p))));
+ console.log('PASS preserved',now.id,'sources',now.sources.length,'registered events',t.event_ids.length,'inline links',articleLinks(now).length,'sections',now.sections.length,'characters',chars(old),'->',chars(now));
+}
+const [a,b]=paths.map(read),body=x=>x.sections.flatMap(s=>s.paragraphs).join('\n');
+for(const term of ['8,000','波特当桥','岛麦吉','因奇金','布拉德肖','巴巴多斯','铁、皮革、桶板','三艘船只','休·杜布·奥尼尔','300英镑','2,995英镑','10,404爱尔兰英亩','45,000英亩','1657年','22郡','72868—72873','1654年1月24日','49个教区','90个男爵领地','794个教区','1,500名','2,200名','四分之一','84%','79%','5个百分点','50%','20%'])assert(body(a).includes(term),'missing T02 unique evidence '+term);
+for(const term of ['598—603','722—753','香农河','约翰·坎宁安','1659年5月7日','1671年10月25日','汉斯·汉密尔顿','亨利·洛夫特斯','詹姆斯·沃霍普','玛丽·特雷尔','约翰·特雷尔','TNA SP 63/330/2/219','考文垂书信','1641年与1670年','1691年10月3日','遗漏词句','波图姆纳'])assert(body(b).includes(term),'missing T03 unique evidence '+term);
+assert.deepEqual(articleLinks(b),b.related_event_ids.slice().sort(),'all existing T03 indexed events now directly referenced');
+assert.deepEqual(articleLinks(a),a.related_event_ids.slice().sort());
+console.log('PASS unique resident/finance evidence, laws, restitution and late-century evidence; original published entries preserved');
