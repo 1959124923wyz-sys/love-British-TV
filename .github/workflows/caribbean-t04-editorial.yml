@@ -125,7 +125,15 @@ jobs:
               found=[e.get_attribute('data-story-event') for e in a.find_elements(By.CSS_SELECTOR,'.story-section [data-story-event]')]
               assert found==anchors,found
               assert all(x in a.text for x in ('史密斯','宽赦','Parris','Boyce','Colar'))
-              if mode=='candidate':assert all(x in a.text for x in ('夸米纳','制桶工','大陆东海岸','人口普查','牛税','住房'))
+              if mode=='candidate':
+                  # Check actual geographical statements and named residents in the
+                  # Demerara section, not a synthesized phrase or normalized heading.
+                  dem=a.find_element(By.CSS_SELECTOR,'#story-section-T04-4')
+                  facts=('南美洲北部大陆沿岸','今圭亚那','东海岸萨克塞斯','勒雷苏韦尼尔','伯特利礼拜堂','夸米纳','木匠','杰克·格莱斯顿','制桶工')
+                  missing=[x for x in facts if x not in dem.text]
+                  assert not missing,('Demerara regional/resident evidence missing',missing)
+                  missing=[x for x in ('人口普查','牛税','住房') if x not in a.text]
+                  assert not missing,('Post-emancipation demands missing',missing)
               return a
           def visit(year,eid,all_links=False,peer=None):
               d.get(f'http://127.0.0.1:{port}/?year={year}')
