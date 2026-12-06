@@ -4142,6 +4142,50 @@ async function boot(){
     }catch(error){console.warn('18C topic supplement excluded',file,error);}
    }
   }
+  // Public archive-backed route dossiers only: deliberately independent of the
+  // research story gates. Load after all 18C chronology/supplement replacements.
+  if(preview18cReady){
+   try{
+    const response=await fetch('data/historical-routes-batch02.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Atlantic route dossiers missing');
+    const doc=await response.json();
+    const expected=new Map([
+     ['R01-1774-AFRICA-BRISTOL-NEW-CALABAR',[1774,1774,'outbound_slave_trade','archive_catalogue_documented_departure_year']],
+     ['R02-1774-1775-AFRICA-NEW-CALABAR-ST-KITTS',[1774,1775,'transatlantic_slave_transport','archive_catalogue_documented_sequence_date_range_only']],
+     ['R03-1767-1768-ELEANOR-CARLISLE-BAY-BRISTOL',[1767,1768,'colonial_sugar_cargo_declared_destination','bill_of_lading_destination_only_arrival_unverified']]
+    ]);
+    const {sources,routes}=doc;
+    const sourceIds=new Set((sources||[]).map(s=>s.id));
+    const ids=new Set((routes||[]).map(r=>r.id));
+    const knownRoutes=new Set([...serialPreviewByDecade.values()].flatMap(d=>(d.routes||[]).map(r=>r.id)));
+    const validPoint=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180;
+    if(doc.schema!=='atlas-public-route-dossiers-batch02-v1'||doc.scope!=='route_dossiers_only'||
+       Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
+       !Array.isArray(sources)||sources.length!==7||sourceIds.size!==7||
+       sources.some(s=>!s.id?.startsWith('R02B-')||sourcesById.has(s.id)||!s.publisher||!s.title||!/^https:\/\//.test(s.url))||
+       !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
+       routes.some(r=>{
+        const e=expected.get(r.id);
+        return !e||knownRoutes.has(r.id)||r.year!==e[0]||r.start_year!==e[0]||r.end_year!==e[1]||
+         r.route_purpose!==e[2]||r.evidence_status!==e[3]||
+         JSON.stringify(r.valid_years)!==JSON.stringify(Array.from({length:e[1]-e[0]+1},(_,i)=>e[0]+i))||
+         !serialPreviewByDecade.has(decadeForYear(r.year))||!r.name||!r.date_label||!r.note||
+         r.coords?.length!==2||!r.coords.every(validPoint)||r.segments!==undefined||
+         r.story_id!==undefined||!Array.isArray(r.related_event_ids)||r.related_event_ids.length!==0||
+         !r.source_ids?.length||!r.source_ids.every(id=>sourceIds.has(id))||
+         !r.source_ids.includes(r.id.startsWith('R03-')?'R02B-BRISTOL-AC-MU-2-12D':'R02B-BRISTOL-247')||
+         r.route_kind!=='documented-endpoints-connection'||r.travel_mode!=='sea'||r.dash_only!==true||
+         r.position_is_historical_survey!==false||r.historical_control_boundary_verified!==false||
+         r.territorial_claim!==false||r.fill_authorized!==false||r.area_sqkm!==null||r.exclude_from_area_aggregation!==true;
+       }))throw new Error('Atlantic route-only evidence/geometry gate failed');
+    // Commit only after full validation; no events, topics, approvals or GIS features are added.
+    for(const s of sources)sourcesById.set(s.id,s);
+    for(const r of routes){
+     const d=decadeForYear(r.year),base=serialPreviewByDecade.get(d);
+     serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
+    }
+   }catch(error){console.warn('Atlantic route dossiers withheld; existing chronology retained',error);}
+  }
   // Independent historic urban-core date sources; unlike 18C events these
   // are PERIODIC control states, never loaded as area polygons.
   if(preview18cReady){
