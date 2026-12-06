@@ -62,28 +62,43 @@ jobs:
   desktop:
     needs: evidence
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python3 -m pip install --quiet selenium==4.28.1
-      - name: Ordinary visitor shared and independent event entries and returns
+      - name: Compare original main and candidate calendar lists, actual choices and reading returns
         run: |
+          baseline="$(mktemp -d)/site"
+          git worktree add --detach "$baseline" 6267dc8838ad0ef3844f02aa68de8eb043518112
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$baseline" >/tmp/ceylon-kandy-baseline.log 2>&1 &
+          base_pid=$!
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/ceylon-kandy-editorial.log 2>&1 &
-          python3 - <<'PY'
+          candidate_pid=$!
+          trap 'kill "$base_pid" "$candidate_pid" 2>/dev/null || true; git worktree remove --force "$baseline"' EXIT
+          cat > /tmp/ceylon-kandy-editorial.py <<'PY'
+          import json,sys
           from selenium import webdriver
           from selenium.webdriver.chrome.options import Options
           from selenium.webdriver.common.by import By
           from selenium.webdriver.support.ui import WebDriverWait
           from selenium.common.exceptions import NoSuchElementException,StaleElementReferenceException,TimeoutException
           from pathlib import Path
+          mode=sys.argv[1]
+          assert mode in ('baseline','candidate')
+          observations={}
           opts=Options()
           for a in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'): opts.add_argument(a)
           d=webdriver.Chrome(options=opts);wait=WebDriverWait(d,120);js=d.execute_script
           out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
           k='E19-KANDY-OPENING';t='E19-T18-CEYLON-LAND-PLANTATIONS-PADDY-TAX-1815-1892'
+          # Existing, separate editorial_review article is exposed in the 1840 chapter
+          # by the normal chapter-preview policy; it is not newly published by this PR.
+          matale='E19-CEYLON-LAND-MATALE'
           def hit(sel):
               def ready(_):
                   try:
@@ -96,46 +111,71 @@ jobs:
                   print('HIT_TIMEOUT',sel,js("const e=document.querySelector(arguments[0]);return {workspace:document.getElementById('workspace')?.className,present:!!e,rect:e?.getBoundingClientRect().toJSON(),year:window.atlasStoryBridge?.currentYear(),selected:window.atlasStoryBridge?.selectedEventId()}",sel),flush=True)
                   raise
           def assert_choices(year,eid,expected):
-              wait.until(lambda _:js("return window.atlasStoryBridge.currentYear()===arguments[0]&&window.atlasStoryBridge.selectedEventId()===arguments[1]",year,eid))
+              wait.until(lambda _:js("return window.atlasStoryBridge.currentYear()===arguments[0]&&window.atlasStoryBridge.selectedEventId()===arguments[1]",year,eid),message='exact selection '+eid)
               selector='#dossierBody .major-story-entry [data-story-open]'
-              wait.until(lambda _:len(d.find_elements(By.CSS_SELECTOR,selector))==len(expected))
+              wait.until(lambda _:d.find_elements(By.CSS_SELECTOR,selector),message='visible story choices '+eid)
               found=[(e.get_attribute('data-story-open'),e.get_attribute('data-story-source')) for e in d.find_elements(By.CSS_SELECTOR,selector)]
-              assert found==[(x,eid) for x in expected],(year,eid,found)
+              print(mode,'ACTUAL_CHOICES',year,eid,found,flush=True)
+              assert found==[(x,eid) for x in expected],(year,eid,expected,found)
+              return found
           def visit(year,eid,expected,topics):
-              d.get(f'http://127.0.0.1:8765/?year={year}')
+              port=8766 if mode=='baseline' else 8765
+              d.get(f'http://127.0.0.1:{port}/?year={year}')
               wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.atlasStoryBridge?.currentYear()===arguments[0]&&window.atlasStoryBridge?.activeHasEvent(arguments[1])&&window.HistoryStories?.isLinkedEvent({id:arguments[1]},'event')",year,eid))
               assert 'review' not in d.current_url
               if js("return document.getElementById('workspace').classList.contains('sidebar-collapsed')"):
                   hit('#resetDossier').click()
                   wait.until(lambda _:js("return !document.getElementById('workspace').classList.contains('sidebar-collapsed')"))
-              hit('#eventList [data-eid="'+eid+'"]').click()
-              assert_choices(year,eid,expected)
-              print('ENTRY',year,eid,expected,flush=True)
+              sel='#eventList [data-eid="'+eid+'"]'
+              hit(sel)
+              # Compare all original calendar rows, in displayed order, not a guessed count.
+              rows=js("return Array.from(document.querySelectorAll('#eventList [data-eid]'),e=>[e.dataset.eid,e.textContent.trim()])")
+              assert rows and sum(row[0]==eid for row in rows)==1,(year,eid,rows)
+              hit(sel).click()
+              found=assert_choices(year,eid,expected)
+              observations[str(year)]={'rows':rows,'choices':found,'event':eid}
+              print(mode,'ENTRY',year,eid,'calendar rows',len(rows),'choices',found,flush=True)
               for topic in topics:
                   hit('#dossierBody [data-story-open="'+topic+'"]').click()
                   wait.until(lambda _:js("return document.querySelector('.major-story-article')?.dataset.storyId===arguments[0]",topic))
                   article=d.find_element(By.CSS_SELECTOR,'.major-story-article')
                   assert len(article.find_elements(By.CSS_SELECTOR,'.story-section'))==(10 if topic==k else 11)
                   assert len(article.find_elements(By.CSS_SELECTOR,'.story-section [data-story-event]'))==(12 if topic==k else 11)
-                  assert all(x in article.text for x in (('高地居民','庄园劳动与农村税负','1818年') if topic==k else ('1840年','2584件','1892年')))
-                  d.save_screenshot(str(out/f'ceylon-kandy-editorial-{year}-{eid}-{topic}.png'))
+                  facts=('康提','1818年','灌溉') if topic==k else ('1840年','2584件','1892年')
+                  assert all(x in article.text for x in facts),(mode,topic,facts)
+                  if mode=='candidate' and topic==k: assert '庄园劳动与农村税负' in article.text
+                  d.save_screenshot(str(out/f'ceylon-kandy-editorial-{mode}-{year}-{eid}-{topic}.png'))
                   hit('.major-story-article [data-story-return]').click()
                   assert_choices(year,eid,expected)
-                  print('READ_RETURN',year,eid,topic,flush=True)
+                  print(mode,'READ_RETURN',year,eid,topic,flush=True)
           try:
               visit(1815,'E19-CEY-1815-CONVENTION',[k,t],[k,t])
               visit(1818,'E19-CEY-1818-DEVASTATION',[k,t],[k,t])
               visit(1802,'E19-CEY-1802-CROWN',[k],[k])
-              visit(1840,'E19-CEY-1840-CROWN-LANDS',[t],[t])
+              visit(1840,'E19-CEY-1840-CROWN-LANDS',[matale,t],[t])
               visit(1892,'E19-T18-1892-B65-E06',[t],[t])
-              print('PASS ordinary desktop: two shared double entries, three independent entries, seven exact reading returns',flush=True)
+              # JSON normalization ensures tuples from Selenium compare with stored arrays.
+              snapshot=json.loads(json.dumps(observations,ensure_ascii=False))
+              proof=out/'ceylon-kandy-editorial-calendar-baseline.json'
+              if mode=='baseline':
+                  proof.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2),encoding='utf-8')
+              else:
+                  (out/'ceylon-kandy-editorial-calendar-candidate.json').write_text(json.dumps(snapshot,ensure_ascii=False,indent=2),encoding='utf-8')
+                  baseline=json.loads(proof.read_text(encoding='utf-8'))
+                  assert snapshot==baseline,'calendar rows or actual choices changed from original main'
+                  print('PASS exact calendar rows and actual ordered choices unchanged for all five years',flush=True)
+              print('PASS',mode,'ordinary desktop: two shared double entries, all three original later/earlier scenarios, seven exact reading returns',flush=True)
           except Exception:
-              d.save_screenshot(str(out/'ceylon-kandy-editorial-failure.png'));raise
+              d.save_screenshot(str(out/f'ceylon-kandy-editorial-{mode}-failure.png'));raise
           finally:d.quit()
           PY
+          python3 /tmp/ceylon-kandy-editorial.py baseline
+          python3 /tmp/ceylon-kandy-editorial.py candidate
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ceylon-kandy-land-editorial-desktop
-          path: browser-smoke-results/ceylon-kandy-editorial-*.png
+          path: |
+            browser-smoke-results/ceylon-kandy-editorial-*.png
+            browser-smoke-results/ceylon-kandy-editorial-calendar-*.json
           if-no-files-found: ignore
