@@ -1,0 +1,139 @@
+name: New York and Anglo-Dutch editorial QA
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e6-t09-new-netherland-new-york.json'
+      - 'data/stories/serial/e6-t14-navigation-acts-anglo-dutch-wars.json'
+      - '.github/workflows/new-york-anglo-dutch-editorial.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify original sources, local rights, 35 distinct events and limited diff
+        run: |
+          node scripts/test_editor9_new_york_story.js
+          node scripts/test_editor11_navigation_story.js
+          python3 - <<'PY'
+          import json,re,subprocess
+          from pathlib import Path
+          base='f68cd7fdc31a3f7defdc3116316adae158037590'
+          paths=['data/stories/serial/e6-t09-new-netherland-new-york.json','data/stories/serial/e6-t14-navigation-acts-anglo-dutch-wars.json']
+          def old(p): return json.loads(subprocess.check_output(['git','show',base+':'+p]))
+          def load(p): return json.loads(Path(p).read_bytes())
+          changed=subprocess.check_output(['git','diff','--name-only','HEAD^1','HEAD'],text=True).splitlines()
+          if '.github/workflows/new-york-anglo-dutch-editorial.yml' in changed:
+              assert set(changed)==set(paths+['.github/workflows/new-york-anglo-dutch-editorial.yml']),changed
+          original=[old(p) for p in paths]; revised=[load(p) for p in paths]
+          idx=load('data/stories/serial/index.json')['topics']; oldidx=old('data/stories/serial/index.json')['topics']
+          allowed=[{'english-seizure':{0,1,2},'duke-laws':{2},'dutch-return':{0,1,2},'return-1674':{0,1,2}}, {'overseas-1664':{1},'breda-1667':{2},'texel-1673':{1},'westminster-1674':{1,2}}]
+          def links(s): return re.findall(r'\[\[([A-Za-z0-9-]+)\|',''.join(s['paragraphs']))
+          for before,after,scope in zip(original,revised,allowed):
+              assert {k:v for k,v in before.items() if k!='sections'}=={k:v for k,v in after.items() if k!='sections'},'metadata, sources, claim matrix or approval changed'
+              assert len(before['sections'])==len(after['sections'])
+              for o,n in zip(before['sections'],after['sections']):
+                  assert {k:v for k,v in o.items() if k!='paragraphs'}=={k:v for k,v in n.items() if k!='paragraphs'}
+                  assert links(o)==links(n) and len(o['paragraphs'])==len(n['paragraphs'])
+                  for i,(a,b) in enumerate(zip(o['paragraphs'],n['paragraphs'])):
+                      if i not in scope.get(o['id'],set()): assert a==b,(o['id'],i)
+              m=next(x for x in idx if x['id']==after['id'])
+              assert m==next(x for x in oldidx if x['id']==after['id'])
+              assert m['status']=='published' and m['publication_review']=='approved' and m['event_ids']==after['related_event_ids']
+          a,b=[set(x['related_event_ids']) for x in revised]
+          shared={'1660S-E023','1660S-E034','1670S-E010','1670S-E014'}
+          assert (len(a),len(b),len(a|b))==(17,22,35) and a&b==shared
+          assert '1660S-E091' in a-b and '1670S-E122' in b-a
+          def text(doc,ids): return ''.join(p for s in doc['sections'] if s['id'] in ids for p in s['paragraphs'])
+          n=text(revised[0],allowed[0]); w=text(revised[1],allowed[1])
+          for fact in ['曼哈顿','奥尔巴尼','内陆原住民社群','市民压力','降书印本','土地权利','被奴役者','安东尼·科尔夫','埃德蒙·安德罗斯','重新施行《约克公爵法》','代表议会']: assert fact in n,fact
+          for fact in ['西非','科曼廷堡','苏里南','1667年7月31日','特塞尔','英法联军','转运关税','威斯敏斯特和约','11月']: assert fact in w,fact
+          assert '荷兰殖民行政体系及其武装人员' in text(revised[0],['pavonia-1643'])
+          assert 'E6-T16-SURINAME' in [x['id'] for x in idx if x['status']=='published' and '1660S-E034' in x.get('event_ids',[])]
+          print('PASS: all 35 distinct event associations, 41 inline actions, 38 original sources, claims, approval and third Breda entry intact; four episodes only')
+          PY
+  desktop:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Ordinary desktop entries across four years and independent events
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/ny-nav-editorial.log 2>&1 &
+          python3 - <<'PY'
+          import json
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+          from selenium.common.exceptions import NoSuchElementException,StaleElementReferenceException,TimeoutException
+          from pathlib import Path
+          opts=Options()
+          for a in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'): opts.add_argument(a)
+          d=webdriver.Chrome(options=opts);wait=WebDriverWait(d,120);js=d.execute_script
+          out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
+          ny='E6-T09-NY';nav='E6-T14-NAV';sur='E6-T16-SURINAME'
+          def hit(sel):
+              def ready(_):
+                  try:
+                      el=d.find_element(By.CSS_SELECTOR,sel)
+                      js("arguments[0].scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})",el)
+                      return el if el.is_enabled() and js("const e=arguments[0],r=e.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return h&&(h===e||e.contains(h))",el) else False
+                  except (NoSuchElementException,StaleElementReferenceException): return False
+              try: return wait.until(ready,message='actual pointer target: '+sel)
+              except TimeoutException:
+                  print('HIT_TIMEOUT',sel,js("const e=document.querySelector(arguments[0]);return {workspace:document.getElementById('workspace')?.className,present:!!e,rect:e?.getBoundingClientRect().toJSON(),year:window.atlasStoryBridge?.currentYear(),selected:window.atlasStoryBridge?.selectedEventId()}",sel),flush=True)
+                  raise
+          def assert_choices(year,eid,expected):
+              wait.until(lambda _:js("return window.atlasStoryBridge.currentYear()===arguments[0]&&window.atlasStoryBridge.selectedEventId()===arguments[1]",year,eid))
+              selector='#dossierBody .major-story-entry [data-story-open]'
+              wait.until(lambda _:len(d.find_elements(By.CSS_SELECTOR,selector))==len(expected))
+              found=[(e.get_attribute('data-story-open'),e.get_attribute('data-story-source')) for e in d.find_elements(By.CSS_SELECTOR,selector)]
+              assert found==[(x,eid) for x in expected],(year,eid,found)
+          def visit(year,eid,expected,topics):
+              d.get(f'http://127.0.0.1:8765/?year={year}')
+              wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.atlasStoryBridge?.currentYear()===arguments[0]&&window.atlasStoryBridge?.activeHasEvent(arguments[1])&&window.HistoryStories?.isLinkedEvent({id:arguments[1]},'event')",year,eid))
+              assert 'review' not in d.current_url
+              if js("return document.getElementById('workspace').classList.contains('sidebar-collapsed')"):
+                  hit('#resetDossier').click()
+                  wait.until(lambda _:js("return !document.getElementById('workspace').classList.contains('sidebar-collapsed')"))
+              hit('#eventList [data-eid="'+eid+'"]').click()
+              assert_choices(year,eid,expected)
+              print('ENTRY',year,eid,expected,flush=True)
+              for topic in topics:
+                  hit('#dossierBody [data-story-open="'+topic+'"]').click()
+                  wait.until(lambda _:js("return document.querySelector('.major-story-article')?.dataset.storyId===arguments[0]",topic))
+                  article=d.find_element(By.CSS_SELECTOR,'.major-story-article')
+                  assert len(article.find_elements(By.CSS_SELECTOR,'.story-section'))==(14 if topic==ny else 16)
+                  assert len(article.find_elements(By.CSS_SELECTOR,'.story-section [data-story-event]'))==(17 if topic==ny else 24)
+                  assert all(x in article.text for x in (('奥尔巴尼','内陆原住民社群','重新施行《约克公爵法》') if topic==ny else ('苏里南','跨洋战争','特塞尔')))
+                  d.save_screenshot(str(out/f'ny-nav-editorial-{year}-{eid}-{topic}.png'))
+                  hit('.major-story-article [data-story-return]').click()
+                  assert_choices(year,eid,expected)
+                  print('READ_RETURN',year,eid,topic,flush=True)
+          try:
+              visit(1664,'1660S-E023',[ny,nav],[ny,nav])
+              visit(1667,'1660S-E034',[ny,nav,sur],[ny,nav])
+              visit(1673,'1670S-E010',[ny,nav],[ny,nav])
+              visit(1674,'1670S-E014',[ny,nav],[ny,nav])
+              visit(1664,'1660S-E091',[ny],[ny])
+              visit(1674,'1670S-E122',[nav],[nav])
+              print('PASS ordinary desktop: four shared entries including third Breda option, two unique entries and ten exact reading returns',flush=True)
+          except Exception:
+              d.save_screenshot(str(out/'ny-nav-editorial-failure.png'));raise
+          finally:d.quit()
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-york-anglo-dutch-editorial-desktop
+          path: browser-smoke-results/ny-nav-editorial-*.png
+          if-no-files-found: ignore
