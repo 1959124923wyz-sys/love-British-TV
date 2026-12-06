@@ -837,7 +837,11 @@ html,body,.site{background:var(--atlas-bg);color:var(--atlas-text)}
   box-shadow:-9px 0 28px #0008;transform:none;
   transition:none;
  }
- .workspace.dossier-collapsed .dossier{transform:none;pointer-events:none}
+ .workspace.dossier-collapsed .dossier{transform:none;pointer-events:none;visibility:hidden}
+ .workspace.sidebar-collapsed .sidebar{visibility:hidden}
+ /* Collapsed desktop panes must leave the sequential keyboard order. */
+ #dossierBody h2[tabindex="-1"]:focus-visible{outline:2px solid #e9bb91;outline-offset:3px}
+ #dossierBody[tabindex="-1"]:focus-visible{outline:2px solid #e9bb91;outline-offset:-3px}
  /* Only show a way back to the archive when that archive is out of view. */
  .site:has(.workspace.sidebar-collapsed:not(.dossier-collapsed)) .mobile-events-toggle{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
