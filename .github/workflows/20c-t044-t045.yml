@@ -7,6 +7,8 @@ on:
       - 'research/20c/T044_T045_PRODUCTION_AUDIT.md'
       - 'scripts/test_20c_t044_t045.cjs'
       - 'scripts/browser_20c_t044_t045.py'
+      - 'scripts/test_kenya_land_hola_editorial.cjs'
+      - 'scripts/browser_kenya_land_hola_editorial.py'
       - '.github/workflows/20c-t044-t045.yml'
 permissions:
   contents: read
@@ -15,8 +17,14 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - run: |
           node scripts/test_20c_t044_t045.cjs
+          # The editorial diff comparison is scoped to the Kenya editorial PR.
+          if git diff --name-only HEAD^1 HEAD | grep -qx 'scripts/test_kenya_land_hola_editorial.cjs'; then
+            node scripts/test_kenya_land_hola_editorial.cjs
+          fi
           node scripts/test_serial_story_contract.js
           python3 scripts/audit_spatial_semantics.py --strict
           node scripts/test_atlas_47_public_copy_guard.js
@@ -32,6 +40,7 @@ jobs:
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/atlas-t044-t045.log 2>&1 &
           python3 scripts/browser_20c_t044_t045.py
+          python3 scripts/browser_kenya_land_hola_editorial.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
