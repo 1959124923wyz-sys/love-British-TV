@@ -4,7 +4,7 @@
 const assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const root=path.resolve(__dirname,'..');
 const load=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
-const expected={'1600':1,'1640':2,'1650':3,'1690':2};
+const expected={'1600':2,'1640':2,'1650':3,'1690':2};
 let routeCount=0;const stable=new Set();
 for(let d=1600;d<=1690;d+=10){
  const a=load('data/atlas-'+d+'-'+(d+9)+'.json');
@@ -16,14 +16,22 @@ for(let d=1600;d<=1690;d+=10){
   assert(Number.isInteger(r.year)&&r.year>=d&&r.year<=d+9);
   assert(r.valid_years?.every(y=>Number.isInteger(y)&&y>=d&&y<=d+9),'invalid year-scoped route');
   assert(r.coords?.length===2&&r.coords.every(c=>c?.length===2&&Math.abs(c[0])<=90&&Math.abs(c[1])<=180),'historical waypoints invented');
-  assert(r.route_kind.includes('schematic')&&r.geometry_precision.includes('not_measured'));
-  assert(r.note.includes('非历史实测航迹'),'route must disclaim survey geometry');
+  if(r.id==='R15-1608-HECTOR-QALANSIYAH-SURAT'){
+   assert.equal(r.year,1608);assert.deepEqual(r.valid_years,[1608]);
+   assert.equal(r.route_kind,'documented-endpoints-connection');assert.equal(r.dash_only,true);
+   assert.deepEqual(r.related_event_ids,['1600S-E016']);
+   assert(r.note.includes('方向示意')&&r.note.includes('不是船舶实际航迹'));
+  }else{
+   assert(r.route_kind.includes('schematic'));
+   assert(r.note.includes('非历史实测航迹'),'route must disclaim survey geometry');
+  }
+  assert(r.geometry_precision.includes('not_measured'));
   assert(r.territorial_claim===false&&r.exclude_from_area_aggregation===true);
   assert(r.source_ids?.length&&r.source_ids.every(s=>sourceIds.has(s)),'route source missing in same decade');
   assert(r.related_event_ids?.length&&r.related_event_ids.every(id=>eventIds.has(id)),'route event link unknown');
  }
 }
-assert.equal(routeCount,8);
+assert.equal(routeCount,9);assert(stable.has('R15-1608-HECTOR-QALANSIYAH-SURAT'));
 const geo=load('data/seventeenth-century-spatial-evidence-1600-1699.geojson');
 assert.equal(geo.type,'FeatureCollection');
 assert.equal(geo.features.length,192);
