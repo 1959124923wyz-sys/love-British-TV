@@ -50,6 +50,47 @@ def verify_return(d,y,s,e):
     click(d,'[data-story-open="'+s+'"]')
     article(d,y,s)
 
+
+def reading_position(d):
+    return js(d,"""
+        const body=document.getElementById('dossierBody'), top=body.getBoundingClientRect().top+body.clientTop;
+        const section=[...body.querySelectorAll('.major-story-article .story-section')].find(s=>{
+            const r=s.getBoundingClientRect();return r.top<=top+2&&r.bottom>top+2;
+        });
+        return {scroll:body.scrollTop,section:section?.id||null,offset:section?top-section.getBoundingClientRect().top:0};
+    """)
+def scroll_to_section(d,section_id):
+    js(d,"""
+        const body=document.getElementById('dossierBody'), section=document.getElementById(arguments[0]);
+        body.scrollTop+=section.getBoundingClientRect().top-body.getBoundingClientRect().top-body.clientTop+32;
+    """,section_id)
+    WebDriverWait(d,10).until(lambda _:reading_position(d)['section']==section_id)
+    return reading_position(d)
+
+def resume_case(y,s,e,section_id):
+    d=browser()
+    try:
+        link=expected(y,s,e)
+        d.get(link);ready(d,y);article(d,y,s)
+        before=scroll_to_section(d,section_id)
+        assert before['scroll']>200
+        d.save_screenshot(str(OUT/f'early-share-resume-{y}-before.png'))
+        d.refresh();ready(d,y);article(d,y,s)
+        # Require the asynchronous reader to finish rendering before sampling.
+        time.sleep(.5)
+        after=reading_position(d)
+        same_link(d.current_url,y,s,e)
+        d.save_screenshot(str(OUT/f'early-share-resume-{y}-after.png'))
+        print(f'BASELINE {y}: before={before}, after={after}',flush=True)
+        assert after['scroll']<=2 and after['section']!=section_id, 'expected the shipped reader to lose its position on reload'
+    except Exception:
+        d.save_screenshot(str(OUT/f'early-share-resume-{y}-failure.png'));raise
+    finally:d.quit()
+
+# Real public long-form stories in different centuries.
+resume_case(1568,CASES[1][1],CASES[1][2],'story-section-capture')
+resume_case(1847,CASES[2][1],CASES[2][2],'story-section-t10-06')
+
 # Visible does not imply published. In particular, the 18C Cape predecessor
 # remains a research preview even in the default anonymous reader.
 EXCLUDED=[
