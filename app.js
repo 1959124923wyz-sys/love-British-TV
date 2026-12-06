@@ -4487,6 +4487,56 @@ async function boot(){
     }
    }catch(error){console.warn('Batch08 route dossiers withheld; existing chronology retained',error);}
   }
+  // Ninth batch: independent Ormonde child migration dossier
+  // Independent route only; no personal records, new event or story release.
+  if(preview18cReady&&serialPreviewByDecade.has(1940)){
+   try{
+    const response=await fetch('data/historical-routes-batch09.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Batch09 route dossiers missing');
+    const doc=await response.json();
+    const expected=new Map([["B09-1947-ORMONDE-TILBURY-FREMANTLE",[1947,[[51.46,0.345],[-32.05,115.73333]],[[[51.54,1.6],[51.55,2.1]],[[-32.18,113.8],[-32.12,115.35]]],["B09-SLWA-DAILY-NEWS","B09-RMG-PLOWMAN","B09-SCAI-FINDINGS","B09-SCAI-WIT-3074","B09-SCAI-WIT-3019","B09-NAA-K269","B09-NAA-A436","B09-LYNCH-2021","B09-BBM-RECOLLECTION","B09-IICSA","B09-NAA-POLICY","B09-GEO-TILBURY","B09-GEO-FREMANTLE","B09-GEO-GSHHG"],["蒂尔伯里（伦敦港区参考）","弗里曼特尔（港区参考）"],"1947年10月10日蒂尔伯里出航；11月7日弗里曼特尔抵达"]]]);
+    const {sources,routes}=doc;
+    const sourceIds=new Set((sources||[]).map(s=>s.id));
+    const ids=new Set((routes||[]).map(r=>r.id));
+    const knownRoutes=new Set([...serialPreviewByDecade.values()].flatMap(d=>(d.routes||[]).map(r=>r.id)));
+    const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if(doc.schema!=='atlas-public-route-dossiers-batch09-v1'||doc.scope!=='route_dossiers_only'||
+       Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
+       !Array.isArray(sources)||sources.length!==14||sourceIds.size!==14||
+       !equal(sources.map(s=>[s.id,s.url]),[["B09-SLWA-DAILY-NEWS","https://exhibitions.slwa.wa.gov.au/s/migration/item/431"],["B09-RMG-PLOWMAN","https://www.rmg.co.uk/collections/library/rmgl-153376"],["B09-SCAI-FINDINGS","https://www.childabuseinquiry.scot/sites/default/files/2023-04/CM%20-%20Case%20Study%20Findings%20-%20Volume%201.pdf#page=146"],["B09-SCAI-WIT-3074","https://www.childabuseinquiry.scot/sites/default/files/2025-05/Bert%20McGregor%20Witness%20Statement.pdf#page=5"],["B09-SCAI-WIT-3019","https://www.childabuseinquiry.scot/sites/default/files/2025-06/%28Rose%29%20MDK%20Witness%20Statement.pdf#page=4"],["B09-NAA-K269","https://www.naa.gov.au/help-your-research/fact-sheets/passenger-records-held-perth"],["B09-NAA-A436","https://www.naa.gov.au/sites/default/files/2020-06/research-guide-good-british-stock.pdf#page=117"],["B09-LYNCH-2021","https://www.research.ed.ac.uk/files/475252535/LynchG2021UKChildMigrationToAustralia.pdf#page=179"],["B09-BBM-RECOLLECTION","https://www.bbmaustralia.org.au/little-brothers/anthony-edwards"],["B09-IICSA","https://www.iicsa.org.uk/reports-recommendations/publications/investigation/child-migration/executive-summary.html"],["B09-NAA-POLICY","https://www.naa.gov.au/explore-collection/immigration-and-citizenship/child-migration"],["B09-GEO-TILBURY","https://forthports.co.uk/marine/"],["B09-GEO-FREMANTLE","https://www.bodc.ac.uk/resources/inventories/gloss_handbook/stations/53/"],["B09-GEO-GSHHG","https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html"]])||
+       sources.some(s=>sourcesById.has(s.id)||!s.publisher||!s.title||!s.access)||
+       !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
+       routes.some(r=>{
+        const e=expected.get(r.id);
+        return !e||knownRoutes.has(r.id)||r.year!==e[0]||r.start_year!==e[0]||r.end_year!==e[0]||
+         !equal(r.valid_years,[e[0]])||!equal(r.coords,e[1])||!equal(r.segments,e[2])||
+         !equal(r.source_ids,e[3])||!equal(r.endpoint_labels,e[4])||r.date_label!==e[5]||
+         !r.name||!r.note||!r.source_ids.every(id=>sourceIds.has(id))||
+         !equal(r.related_event_ids,[])||r.story_id!==undefined||r.story_entry_event_id!==undefined||r.port_calls!==undefined||
+         r.travel_mode!=="sea"||
+         r.route_kind!=="documented-endpoints-connection"||
+         r.category!=="voyage"||
+         r.certainty!=="documented_endpoint_order_schematic_only"||
+         r.geometry_precision!=="documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions"||
+         r.dash_only!==true||
+         r.position_is_historical_survey!==false||
+         r.historical_control_boundary_verified!==false||
+         r.territorial_claim!==false||
+         r.fill_authorized!==false||
+         r.area_sqkm!==null||
+         r.exclude_from_area_aggregation!==true||
+         r.no_intermediate_stops_implied!==true||
+         r.geometry_status!=="partial_departure_arrival_directions_intermediate_passage_withheld"||
+         r.route_purpose!=="postwar_child_migration"||
+         r.evidence_status!=="contemporary_newspaper_manifest_cited_by_official_inquiry_and_departure_catalogue";
+       }))throw new Error('Batch09 route-only evidence/geometry gate failed');
+    for(const s of sources)sourcesById.set(s.id,s);
+    for(const r of routes){
+     const d=decadeForYear(r.year),base=serialPreviewByDecade.get(d);
+     serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
+    }
+   }catch(error){console.warn('Batch09 route dossiers withheld; existing chronology retained',error);}
+  }
   // Independent historic urban-core date sources; unlike 18C events these
   // are PERIODIC control states, never loaded as area polygons.
   if(preview18cReady){
