@@ -1,0 +1,184 @@
+name: E18 T05 Garifuna geography guide
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e18-t05-garifuna-forced-exile-1763-1797.json'
+      - '.github/workflows/garifuna-geography-guide.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Guide-only diff, sources and review-state contract
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          base='530791220683e3ff9fe9ae56107c29dab83dc9c5'
+          d='data/stories/serial/'
+          p=d+'e18-t05-garifuna-forced-exile-1763-1797.json'
+          def read(path):
+              return json.loads(Path(path).read_bytes())
+          def old(path):
+              return json.loads(subprocess.check_output(['git','show',base+':'+path]))
+          a=read(p)
+          g=a.pop('geography_guide')
+          assert a==old(p),'Original article, sources or status changed'
+          assert len(a['sections'])==26 and len(a['sources'])==24 and len(a['related_event_ids'])==23
+          assert (a['publication_status'],a['publication_review'],a['publication_approval'])==('research_only','not_submitted','not_submitted')
+          idx=d+'preview-18c-index.json'
+          t=next(x for x in read(idx)['stories'] if x['id']==a['id'])
+          assert t==next(x for x in old(idx)['stories'] if x['id']==a['id'])
+          assert (t['status'],t['publication_review'])==('research_preview','not_submitted')
+          assert not any(x['id']==a['id'] for x in read(d+'index.json')['topics'])
+          dataset=d+'chronology-preview-garifuna-1763-1797.json'
+          e=read(dataset)
+          assert e==old(dataset)
+          assert e['routes']==[] and e['colonial_polygons']==[] and e['places']==[]
+          assert len(e['events'])==23
+          events={x['id']:x for x in e['events']}
+          keys={x['id'] for x in a['sources']}
+          assert len(keys)==24 and keys=={s['id'] for s in e['sources']}
+          assert g['schema']=='atlas-story-geography-guide-v1'
+          assert 60<=len(g['summary'])<=180 and g['source_keys'] and set(g['source_keys'])<=keys
+          assert all(x in g['summary'] for x in ('Yurumein','小安的列斯','格林纳丁斯','西加勒比海','非船只实际航线或历史疆界'))
+          ids=['E18C-GAR-'+x for x in ('1795-DORSETSHIRE-TAKEN','1795-SETON-EXTIRPATION','1796-BALICEAUX-MASS-DETENTION','1797-APR-ROATAN-ARRIVE','1797-TRUJILLO-REBUILD')]
+          assert [x['event_id'] for x in g['places']]==ids
+          assert set(ids)<=set(t['event_ids'])==set(a['related_event_ids'])
+          expected=[(1795,13.15527,-61.22742),(1795,None,None),(1796,12.94773,-61.14522),(1797,16.37219,-86.42807),(1797,15.9174115,-85.95262764)]
+          for row,coords in zip(g['places'],expected):
+              assert 0<len(row['label'])<=40 and 0<len(row['note'])<=60
+              assert row['source_keys'] and set(row['source_keys'])<=keys
+              assert set(row)=={'event_id','label','note','source_keys'}
+              item=events[row['event_id']]
+              assert (item['year'],item['lat'],item['lng'])==coords
+              assert item['representative_map_point']==(coords[1] is not None)
+              assert item['historical_control_boundary_verified'] is False
+              assert item['territorial_claim'] is False and item['fill_authorized'] is False
+              assert item['actual_English_land_area_sqkm'] is None
+              assert item['publication_status']=='research_only'
+          assert 'WO 1/83' in g['places'][1]['note'] and '主张' in g['places'][1]['note']
+          assert '饥渴与疾病' in g['places'][2]['note'] and '妇孺' in g['places'][2]['note']
+          assert '11日、12日两说' in g['places'][3]['note']
+          assert '交涉' in g['places'][4]['note'] and '延续' in g['places'][4]['note']
+          refs=g['archive_references']
+          assert len(refs)==5 and all(x['url'].startswith('https://') and x['access'] for x in refs)
+          assert 'Article IX' in refs[0]['title'] and 'WO 1/83' in refs[1]['title']
+          assert '原始信件未独立调阅' in refs[1]['access']
+          print('PASS: only geography guide added; original 26 sections, 24 sources, 23 event records, review gate, four reference points and one text-only policy row intact.')
+          PY
+          node scripts/test_18c_garifuna_deportation_map.js
+  desktop:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Research preview guide navigation, exact map location and origin return
+        run: |
+          # The first parent of the PR test merge is the actual target main.
+          git worktree add --detach /tmp/garifuna-guide-baseline HEAD^1
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory /tmp/garifuna-guide-baseline >/tmp/garifuna-guide-baseline.log 2>&1 &
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/garifuna-guide.log 2>&1 &
+          python3 - <<'PY'
+          from pathlib import Path
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.common.keys import Keys
+          from selenium.webdriver.support.ui import WebDriverWait
+          from selenium.common.exceptions import NoSuchElementException,StaleElementReferenceException
+          out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
+          opts=Options()
+          for a in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'):opts.add_argument(a)
+          driver=webdriver.Chrome(options=opts);wait=WebDriverWait(driver,150);js=driver.execute_script
+          topic='E18-T05-GARIFUNA-STVINCENT-WAR-DEPORTATION-1763-1797'
+          origin='E18C-GAR-1795-CALLIAQUA-ASSAULT'
+          ids=['E18C-GAR-'+x for x in ('1795-DORSETSHIRE-TAKEN','1796-BALICEAUX-MASS-DETENTION','1797-APR-ROATAN-ARRIVE','1797-TRUJILLO-REBUILD')]
+          policy='E18C-GAR-1795-SETON-EXTIRPATION';g='.story-geography-guide'
+          def hit(selector):
+              def ready(_):
+                  try:
+                      el=driver.find_element(By.CSS_SELECTOR,selector)
+                      js("arguments[0].scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})",el)
+                      return el if el.is_enabled() and js("const b=arguments[0],r=b.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!h&&(h===b||b.contains(h))",el) else False
+                  except (NoSuchElementException,StaleElementReferenceException):return False
+              return wait.until(ready)
+          def story_ready(_):
+              return [e.get_attribute('data-story-index-event') for e in driver.find_elements(By.CSS_SELECTOR,g+' [data-story-index-event]')]==ids
+          try:
+              driver.get('http://127.0.0.1:8765/?review18c=1&year=1795')
+              wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",origin))
+              hit('#eventList [data-eid="'+origin+'"]').click()
+              wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",origin))
+              entry=hit('#dossierBody [data-story-open="'+topic+'"]')
+              assert entry.get_attribute('data-story-source')==origin
+              entry.click()
+              wait.until(story_ready)
+              article=driver.find_element(By.CSS_SELECTOR,'.major-story-article')
+              assert article.get_attribute('data-story-id')==topic
+              assert len(article.find_elements(By.CSS_SELECTOR,'.story-section'))==26
+              assert len(article.find_elements(By.CSS_SELECTOR,'.story-event-link'))==23
+              rows=driver.find_elements(By.CSS_SELECTOR,g+' .story-geography-text')
+              assert len(rows)==1 and 'Seton' in rows[0].text and 'WO 1/83' in rows[0].text
+              assert not rows[0].find_elements(By.CSS_SELECTOR,'button')
+              assert js("return window.atlasStoryBridge.eventById(arguments[0]).lat===null",policy)
+              guide=driver.find_element(By.CSS_SELECTOR,g)
+              assert all(x in guide.text for x in ('Yurumein','Balliceaux','Roatán','Trujillo','11日、12日两说'))
+              driver.save_screenshot(str(out/'garifuna-guide-overview.png'))
+              for i,(eid,year) in enumerate(zip(ids,(1795,1796,1797,1797))):
+                  button=hit(g+' [data-story-index-event="'+eid+'"]')
+                  zoom=js("return window.atlasReadViewport().zoom")
+                  if i==1: button.send_keys(Keys.ENTER)
+                  else: button.click()
+                  wait.until(lambda _:js("return window.atlasStoryBridge.activeFocusId()===arguments[0]&&window.atlasStoryBridge.currentYear()===arguments[1]",eid,year))
+                  wait.until(lambda _:js("const e=window.atlasStoryBridge.eventById(arguments[0]),v=window.atlasReadViewport(),tol=2*360/(256*2**v.zoom);return Math.abs(v.center.lat-e.lat)<=tol&&Math.abs(((v.center.lng-e.lng)%360+540)%360-180)<=tol",eid))
+                  assert js("return window.atlasReadViewport().zoom")==zoom
+                  action=g+' [data-story-open-event="'+eid+'"]'
+                  driver.save_screenshot(str(out/('garifuna-guide-point-'+str(i)+'.png')))
+                  hit(action).click()
+                  wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",eid))
+                  hit('[data-story-back]').click()
+                  wait.until(story_ready)
+              hit('.major-story-article [data-story-return]').click()
+              wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]&&window.atlasStoryBridge.currentYear()===1795",origin))
+              driver.save_screenshot(str(out/'garifuna-guide-origin.png'))
+              # Ordinary map visibility predates this guide. Compare the actual
+              # main parent against the PR merge instead of inventing a new gate.
+              def ordinary(port,name):
+                  driver.get(f'http://127.0.0.1:{port}/?year=1797')
+                  wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:'1650S-E121'},'event')"))
+                  state=js("const b=window.atlasStoryBridge,e=b.eventById(arguments[0]);return {year:b.currentYear(),record:!!e,active:b.activeHasEvent(arguments[0]),linked:window.HistoryStories.isLinkedEvent({id:arguments[0]},'event')}",ids[2])
+                  assert not state['linked'],f'{name}: research article must not be registered for an ordinary reader'
+                  if state['active']:
+                      hit('#eventList [data-eid="'+ids[2]+'"]').click()
+                      wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",ids[2]))
+                      assert not driver.find_elements(By.CSS_SELECTOR,'#dossierBody [data-story-open="'+topic+'"]'),name
+                  assert not driver.find_elements(By.CSS_SELECTOR,g),name
+                  driver.save_screenshot(str(out/('garifuna-guide-ordinary-'+name+'.png')))
+                  print(name,state,flush=True)
+                  return state
+              baseline=ordinary(8766,'main')
+              candidate=ordinary(8765,'candidate')
+              assert baseline==candidate,(baseline,candidate)
+              print('PASS desktop: four map points, one text-only policy row, exact years and viewport, mouse and keyboard, dossier return, original event; ordinary map visibility matches main and research article remains gated',flush=True)
+          except Exception:
+              driver.save_screenshot(str(out/'garifuna-guide-failure.png'));raise
+          finally:driver.quit()
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: garifuna-geography-guide-desktop
+          path: browser-smoke-results/garifuna-guide-*.png
+          if-no-files-found: ignore
