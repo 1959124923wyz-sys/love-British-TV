@@ -1,0 +1,141 @@
+name: Ceylon Kandy and land editorial QA
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e19-ceylon-kandy-uva-resistance-1802-1818.json'
+      - 'data/stories/serial/e19-t18-ceylon-land-plantations-paddy-tax-1815-1892.json'
+      - '.github/workflows/ceylon-kandy-land-editorial.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Preserve original sources, claims, 20 associations and post-1840 narrative
+        run: |
+          node scripts/test_19c_t12_t13_t16_t17_t18.cjs
+          node scripts/test_serial_story_contract.js
+          python3 - <<'PY'
+          import json,re,subprocess
+          from pathlib import Path
+          base='6267dc8838ad0ef3844f02aa68de8eb043518112'
+          paths=['data/stories/serial/e19-ceylon-kandy-uva-resistance-1802-1818.json','data/stories/serial/e19-t18-ceylon-land-plantations-paddy-tax-1815-1892.json']
+          def old(p): return json.loads(subprocess.check_output(['git','show',base+':'+p]))
+          def load(p): return json.loads(Path(p).read_bytes())
+          changed=subprocess.check_output(['git','diff','--name-only','HEAD^1','HEAD'],text=True).splitlines()
+          if '.github/workflows/ceylon-kandy-land-editorial.yml' in changed:
+              assert set(changed)==set(paths+['.github/workflows/ceylon-kandy-land-editorial.yml']),changed
+          original=[old(p) for p in paths]; revised=[load(p) for p in paths]
+          idx=load('data/stories/serial/index.json')['topics']; oldidx=old('data/stories/serial/index.json')['topics']
+          allowed=[{'kandy-tax-and-office':{3}}, {'T18-1':{0,1,2},'T18-2':{0,1,2}}]
+          def links(s): return re.findall(r'\[\[([A-Za-z0-9-]+)\|',''.join(s['paragraphs']))
+          associations=[]
+          for before,after,scope in zip(original,revised,allowed):
+              assert {k:v for k,v in before.items() if k!='sections'}=={k:v for k,v in after.items() if k!='sections'}
+              assert len(before['sections'])==len(after['sections'])
+              for o,n in zip(before['sections'],after['sections']):
+                  assert {k:v for k,v in o.items() if k!='paragraphs'}=={k:v for k,v in n.items() if k!='paragraphs'}
+                  assert links(o)==links(n) and len(o['paragraphs'])==len(n['paragraphs'])
+                  for i,(a,b) in enumerate(zip(o['paragraphs'],n['paragraphs'])):
+                      if i not in scope.get(o['id'],set()): assert a==b,(o['id'],i)
+              m=next(x for x in idx if x['id']==after['id'])
+              assert m==next(x for x in oldidx if x['id']==after['id'])
+              assert m['status']=='published' and m['publication_review']=='approved'
+              associations.append(set(m['event_ids']))
+          a,b=associations
+          assert (len(a),len(b),len(a|b))==(11,11,20)
+          assert a&b=={'E19-CEY-1815-CONVENTION','E19-CEY-1818-DEVASTATION'}
+          assert 'E19-CEY-1802-CROWN' in a-b and 'E19-CEY-1840-CROWN-LANDS' in b-a
+          assert [len(d['sources']) for d in revised]==[18,9]
+          assert [sum(len(links(s)) for s in d['sections']) for d in revised]==[12,11]
+          assert 'E18C-CEY-1796-COLOMBO-FORT-ENTRY' in links(revised[0]['sections'][0])
+          k=''.join(p for s in revised[0]['sections'] for p in s['paragraphs'])
+          t=''.join(p for s in revised[1]['sections'][:2] for p in s['paragraphs'])
+          for fact in ['沿海','康提王廷','第四条','第五条','稻田','蓄水工程','寺院','免税','2018年','纪念修复计划','1840年以后']: assert fact in k,fact
+          for fact in ['沿海','内陆康提','1815年3月2日','佛教保护','1817—1818年','稻田','灌溉设施','1840年后']: assert fact in t,fact
+          assert revised[1]['sections'][2:]==original[1]['sections'][2:]
+          print('PASS: 20 distinct published event associations, 23 inline links including 1796, 27 original source objects, all claims and 1840–1892 land chapters intact')
+          PY
+  desktop:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Ordinary visitor shared and independent event entries and returns
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/ceylon-kandy-editorial.log 2>&1 &
+          python3 - <<'PY'
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+          from selenium.common.exceptions import NoSuchElementException,StaleElementReferenceException,TimeoutException
+          from pathlib import Path
+          opts=Options()
+          for a in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'): opts.add_argument(a)
+          d=webdriver.Chrome(options=opts);wait=WebDriverWait(d,120);js=d.execute_script
+          out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
+          k='E19-KANDY-OPENING';t='E19-T18-CEYLON-LAND-PLANTATIONS-PADDY-TAX-1815-1892'
+          def hit(sel):
+              def ready(_):
+                  try:
+                      el=d.find_element(By.CSS_SELECTOR,sel)
+                      js("arguments[0].scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})",el)
+                      return el if el.is_enabled() and js("const e=arguments[0],r=e.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return h&&(h===e||e.contains(h))",el) else False
+                  except (NoSuchElementException,StaleElementReferenceException): return False
+              try: return wait.until(ready,message='actual pointer target: '+sel)
+              except TimeoutException:
+                  print('HIT_TIMEOUT',sel,js("const e=document.querySelector(arguments[0]);return {workspace:document.getElementById('workspace')?.className,present:!!e,rect:e?.getBoundingClientRect().toJSON(),year:window.atlasStoryBridge?.currentYear(),selected:window.atlasStoryBridge?.selectedEventId()}",sel),flush=True)
+                  raise
+          def assert_choices(year,eid,expected):
+              wait.until(lambda _:js("return window.atlasStoryBridge.currentYear()===arguments[0]&&window.atlasStoryBridge.selectedEventId()===arguments[1]",year,eid))
+              selector='#dossierBody .major-story-entry [data-story-open]'
+              wait.until(lambda _:len(d.find_elements(By.CSS_SELECTOR,selector))==len(expected))
+              found=[(e.get_attribute('data-story-open'),e.get_attribute('data-story-source')) for e in d.find_elements(By.CSS_SELECTOR,selector)]
+              assert found==[(x,eid) for x in expected],(year,eid,found)
+          def visit(year,eid,expected,topics):
+              d.get(f'http://127.0.0.1:8765/?year={year}')
+              wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.atlasStoryBridge?.currentYear()===arguments[0]&&window.atlasStoryBridge?.activeHasEvent(arguments[1])&&window.HistoryStories?.isLinkedEvent({id:arguments[1]},'event')",year,eid))
+              assert 'review' not in d.current_url
+              if js("return document.getElementById('workspace').classList.contains('sidebar-collapsed')"):
+                  hit('#resetDossier').click()
+                  wait.until(lambda _:js("return !document.getElementById('workspace').classList.contains('sidebar-collapsed')"))
+              hit('#eventList [data-eid="'+eid+'"]').click()
+              assert_choices(year,eid,expected)
+              print('ENTRY',year,eid,expected,flush=True)
+              for topic in topics:
+                  hit('#dossierBody [data-story-open="'+topic+'"]').click()
+                  wait.until(lambda _:js("return document.querySelector('.major-story-article')?.dataset.storyId===arguments[0]",topic))
+                  article=d.find_element(By.CSS_SELECTOR,'.major-story-article')
+                  assert len(article.find_elements(By.CSS_SELECTOR,'.story-section'))==(10 if topic==k else 11)
+                  assert len(article.find_elements(By.CSS_SELECTOR,'.story-section [data-story-event]'))==(12 if topic==k else 11)
+                  assert all(x in article.text for x in (('高地居民','庄园劳动与农村税负','1818年') if topic==k else ('1840年','2584件','1892年')))
+                  d.save_screenshot(str(out/f'ceylon-kandy-editorial-{year}-{eid}-{topic}.png'))
+                  hit('.major-story-article [data-story-return]').click()
+                  assert_choices(year,eid,expected)
+                  print('READ_RETURN',year,eid,topic,flush=True)
+          try:
+              visit(1815,'E19-CEY-1815-CONVENTION',[k,t],[k,t])
+              visit(1818,'E19-CEY-1818-DEVASTATION',[k,t],[k,t])
+              visit(1802,'E19-CEY-1802-CROWN',[k],[k])
+              visit(1840,'E19-CEY-1840-CROWN-LANDS',[t],[t])
+              visit(1892,'E19-T18-1892-B65-E06',[t],[t])
+              print('PASS ordinary desktop: two shared double entries, three independent entries, seven exact reading returns',flush=True)
+          except Exception:
+              d.save_screenshot(str(out/'ceylon-kandy-editorial-failure.png'));raise
+          finally:d.quit()
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceylon-kandy-land-editorial-desktop
+          path: browser-smoke-results/ceylon-kandy-editorial-*.png
+          if-no-files-found: ignore
