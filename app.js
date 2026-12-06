@@ -4687,6 +4687,56 @@ async function boot(){
     }
    }catch(error){console.warn('Batch12 route dossiers withheld; existing chronology retained',error);}
   }
+  // Thirteenth batch: independent Sutlej V indentured migration dossier
+  // Single source-linked route dossier; no new events, stories or borders.
+  if(preview18cReady&&serialPreviewByDecade.has(1910)){
+   try{
+    const response=await fetch('data/historical-routes-batch13.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Batch13 route dossiers missing');
+    const doc=await response.json();
+    const expected=new Map([["B13-1916-SUTLEJ-V-CALCUTTA-MADRAS-FIJI",[1916,[[22.56263,88.36304],[-18.13683,178.42531]],[[[20.5,88.3],[17.5,85.5]],[[13,81],[10.5,82]],[[-20,177.6],[-19.35,177.8]]],["B13-NAF-NLA","B13-NLA-REEL","B13-LAL-2016","B13-PERSAUD","B13-LAL-ANU","B13-HANSARD-FIJI","B13-HANSARD-CROWN","B13-NATT-Q","B13-FIJI-TIMES-2016","B13-GEO-CALCUTTA","B13-GEO-SUVA","B13-GEO-GSHHG"],["加尔各答（城市参考）","苏瓦（抵达区域参考）"],"1916年10月2日加尔各答登船；经马德拉斯；11月抵斐济（2日／11日异文）","indian_indentured_labour_migration_to_fiji","official_emigration_pass_index_and_historian_voyage_account_with_date_variants"]]]);
+    const {sources,routes}=doc;
+    const sourceIds=new Set((sources||[]).map(s=>s.id));
+    const ids=new Set((routes||[]).map(r=>r.id));
+    const knownRoutes=new Set([...serialPreviewByDecade.values()].flatMap(d=>(d.routes||[]).map(r=>r.id)));
+    const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if(doc.schema!=='atlas-public-route-dossiers-batch13-v1'||doc.scope!=='route_dossiers_only'||
+       Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
+       !Array.isArray(sources)||sources.length!==12||sourceIds.size!==12||
+       !equal(sources.map(s=>[s.id,s.url]),[["B13-NAF-NLA","https://www.library.gov.au/research/family-history/family-history-research-guide/indian-emigration-passes-fiji-1879-1916"],["B13-NLA-REEL","https://nla.gov.au/nla.obj-2696272541"],["B13-LAL-2016","https://islandsbusiness.com/archives/2016/2016-december/the-journey-of-girmit/"],["B13-PERSAUD","https://onlinelibrary.wiley.com/doi/full/10.1111/aehr.12306"],["B13-LAL-ANU","https://press-files.anu.edu.au/downloads/press/p151821/html/Text/ch01.html?page=3"],["B13-HANSARD-FIJI","https://hansard.parliament.uk/Commons/1920-02-24/debates/cd78734a-90c4-40fb-b5bf-fd5d7b447da0/Fiji(IndenturedLabour)"],["B13-HANSARD-CROWN","https://hansard.parliament.uk/commons/1920-02-24/debates/b7508b31-0dab-421e-b92e-d3c0454efb62/IndenturedLabour(CrownColoniesAndSurinam)"],["B13-NATT-Q","https://natt.gov.tt/sites/default/files/images/General-Registers-of-Indian-Indentured-Labourers.pdf#page=22"],["B13-FIJI-TIMES-2016","https://www.fijitimes.com.fj/descendants-mark-arrival-of-sutlej-v/"],["B13-GEO-CALCUTTA","https://github.com/1959124923wyz-sys/love-British-TV/blob/3aa9b1acf558a2f7102bb3b3b454eaf4b6be46ca/data/historical-routes-batch08.json"],["B13-GEO-SUVA","https://www.geonames.org/2198148/suva.html"],["B13-GEO-GSHHG","https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html"]])||
+       sources.some(s=>sourcesById.has(s.id)||!s.publisher||!s.title||!s.access)||
+       !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
+       routes.some(r=>{
+        const e=expected.get(r.id);
+        return !e||knownRoutes.has(r.id)||r.year!==e[0]||r.start_year!==e[0]||r.end_year!==e[0]||
+         !equal(r.valid_years,[e[0]])||!equal(r.coords,e[1])||!equal(r.segments,e[2])||
+         !equal(r.source_ids,e[3])||!equal(r.endpoint_labels,e[4])||r.date_label!==e[5]||
+         !r.name||!r.note||!r.source_ids.every(id=>sourceIds.has(id))||
+         !equal(r.related_event_ids,[])||r.story_id!==undefined||r.story_entry_event_id!==undefined||r.port_calls!==undefined||
+         r.travel_mode!=="sea"||
+         r.route_kind!=="documented-endpoints-connection"||
+         r.category!=="voyage"||
+         r.certainty!=="documented_endpoint_order_schematic_only"||
+         r.geometry_precision!=="documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions"||
+         r.dash_only!==true||
+         r.position_is_historical_survey!==false||
+         r.historical_control_boundary_verified!==false||
+         r.territorial_claim!==false||
+         r.fill_authorized!==false||
+         r.area_sqkm!==null||
+         r.exclude_from_area_aggregation!==true||
+         r.no_intermediate_stops_implied!==true||
+         r.geometry_status!=="partial_departure_arrival_directions_intermediate_passage_withheld"||
+         r.route_purpose!==e[6]||
+         r.evidence_status!==e[7];
+       }))throw new Error('Batch13 route-only evidence/geometry gate failed');
+    for(const s of sources)sourcesById.set(s.id,s);
+    for(const r of routes){
+     const d=decadeForYear(r.year),base=serialPreviewByDecade.get(d);
+     serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
+    }
+   }catch(error){console.warn('Batch13 route dossiers withheld; existing chronology retained',error);}
+  }
   // Independent historic urban-core date sources; unlike 18C events these
   // are PERIODIC control states, never loaded as area polygons.
   if(preview18cReady){
