@@ -52,7 +52,7 @@ jobs:
           prior=old(dataset)
           assert e['publication']==prior['publication'] and e['editorial_status']==prior['editorial_status']
           assert [x['id'] for x in e['events']]==[x['id'] for x in prior['events']]
-          allowed={'name','control_state','description','short_description','source_ids'}
+          allowed={'name','control_state','description','short_description','source_ids','historical_context_limit'}
           for new,orig in zip(e['events'],prior['events']):
               assert {k:v for k,v in new.items() if k not in allowed}=={k:v for k,v in orig.items() if k not in allowed}
               assert set(orig['source_ids'])<=set(new['source_ids'])
@@ -89,12 +89,36 @@ jobs:
               assert item['publication_status']=='research_only'
           assert 'WO 1/83' in g['places'][1]['note'] and '主张' in g['places'][1]['note']
           assert '饥渴与疾病' in g['places'][2]['note'] and '妇孺' in g['places'][2]['note']
-          assert '11日、12日两说' in g['places'][3]['note']
+          assert all(x in g['places'][3]['note'] for x in ('4月12日','Sáenz','Taylor','11日'))
           assert '交涉' in g['places'][4]['note'] and '延续' in g['places'][4]['note']
           refs=g['archive_references']
           assert len(refs)==9 and all(x['url'].startswith('https://') and x['access'] for x in refs)
           assert 'Article IX' in refs[0]['title'] and 'WO 1/83' in refs[1]['title']
           assert '原始信件未独立调阅' in refs[1]['access']
+          # Freeze all non-editorial fields against the independently reviewed db9b82aa candidate.
+          reviewed='db9b82aa3f7ff513abb3025e5a012eb1d23a81fb'
+          def reviewed_json(path):
+              return json.loads(subprocess.check_output(['git','show',reviewed+':'+path]))
+          prev=reviewed_json(dataset)
+          assert {k:v for k,v in e.items() if k not in {'events','sources'}}=={k:v for k,v in prev.items() if k not in {'events','sources'}}
+          for n,o in zip(e['events'],prev['events']):
+              permit={'name','description','short_description','control_state'}
+              if n['id']=='E18C-GAR-1796-JUN-SURRENDER': permit.add('source_ids')
+              if n['id']=='E18C-GAR-1797-OCT-206-ON-ROATAN': permit.add('historical_context_limit')
+              assert {k:v for k,v in n.items() if k not in permit}=={k:v for k,v in o.items() if k not in permit},n['id']
+              assert set(o['source_ids'])<=set(n['source_ids'])
+          for current,previous in [(e['sources'],prev['sources']),(a['sources'],reviewed_json(p)['sources'])]:
+              assert len(current)==len(previous)==28
+              for n,o in zip(current,previous):
+                  permit={'access'} if n['id'] in {'18CGAR-TAYLOR-ROATAN','18CGAR-BELIZE'} else set()
+                  assert {k:v for k,v in n.items() if k not in permit}=={k:v for k,v in o.items() if k not in permit}
+          prev_geo=reviewed_json(transition)
+          assert {k:v for k,v in now.items() if k!='transitions'}=={k:v for k,v in prev_geo.items() if k!='transitions'}
+          for n,o in zip(now['transitions'],prev_geo['transitions']):
+              assert {k:v for k,v in n.items() if k not in {'evidence','control_state'}}=={k:v for k,v in o.items() if k not in {'evidence','control_state'}}
+          for fixed in ['research/18c/consolidated/series/T05.json','research/18c/consolidated/COMPLETE_1126_ARCHIVE_CROSSWALK.csv']:
+              assert Path(fixed).read_bytes()==subprocess.check_output(['git','show',reviewed+':'+fixed]),fixed
+          print('PASS db9b82aa freeze: every coordinate, year, geometry, event identity, raw research record, numeric statistic and approval unchanged.')
           print('PASS: 26 sections, 28 sources, 23 event records, original provenance and geometry unchanged; independent review gate intact.')
           PY
           node scripts/test_18c_garifuna_deportation_map.js
@@ -162,7 +186,7 @@ jobs:
               assert not rows[0].find_elements(By.CSS_SELECTOR,'button')
               assert js("return window.atlasStoryBridge.eventById(arguments[0]).lat===null",policy)
               guide=driver.find_element(By.CSS_SELECTOR,g)
-              assert all(x in guide.text for x in ('Yurumein','Balliceaux','Roatán','Trujillo','11日、12日两说'))
+              assert all(x in guide.text for x in ('Yurumein','Balliceaux','Roatán','Trujillo','4月12日','Sáenz','Taylor','11日'))
               driver.save_screenshot(str(out/'garifuna-guide-overview.png'))
               for i,(eid,year) in enumerate(zip(ids,(1795,1796,1797,1797))):
                   button=hit(g+' [data-story-index-event="'+eid+'"]')

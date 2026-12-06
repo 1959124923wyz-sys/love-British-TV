@@ -52,7 +52,7 @@ A.equal(E('1797-APR-ROATAN-ARRIVE').lat,16.37219);
 A.equal(E('1797-TRUJILLO-REBUILD').lat,15.9174115);
 A.equal(E('1795-SETON-EXTIRPATION').lat,null);
 A.equal(E('1795-ROEBUCK-SHELLS').lat,null);
-A(E('1795-SETON-EXTIRPATION').name.includes('消灭') && E('1795-SETON-EXTIRPATION').description.includes('清除'));
+A(E('1795-SETON-EXTIRPATION').name.includes('清除') && E('1795-SETON-EXTIRPATION').description.includes('Vaughan') && E('1795-SETON-EXTIRPATION').description.includes('更困难'));
 A(E('1796-BALICEAUX-MORTALITY').description.includes('死亡'));
 A(E('1797-APR-ROATAN-ARRIVE').description.includes('4月12'));
 A.equal(d.statistics.Hamilton_baliceaux_displacement,4776);
@@ -88,7 +88,7 @@ console.log('PASS T05: 9 original T05 candidate IDs/5 archival A source keys; 23
 // Total-editor review: text-only correction, no change to maps or source registry.
 const sec=id=>story.sections.find(s=>s.id===id).paragraphs.join(' ');
 const arrive=sec('gar-1797-apr-roatan-arrive'),oct=sec('gar-1797-oct-206-on-roatan'),truj=sec('gar-1797-trujillo-rebuild'),rossi=sec('gar-1797-rossi-spanish-talks');
-for(const word of ['4月12日','11日','本人不在场','Taylor章节摘要','2,026','664','1,362','未分别列数','返回罗阿坦'])A(arrive.includes(word),word);
+for(const word of ['4月12日','11日','本人不在场','Taylor章节摘要','2,026','664','1,362','未获分别清点','返回罗阿坦'])A(arrive.includes(word),word);
 for(const word of ['10月16日','exp.2025 b','David船长所属群体206人','10月17日','不能当作当时全岛人口'])A(oct.includes(word),word);
 A(truj.includes('1,465')&&truj.includes('1,490')&&truj.includes('16个群体'));
 A(rossi.includes('Jack')&&rossi.includes('自行造船')&&rossi.includes('不同立场'));
@@ -97,3 +97,22 @@ A(!/GPS|坐标|地图只|未绘制|不画|审核|本轮/.test(story.sections.fla
 A.equal(story.publication_status,'research_only');A.equal(story.publication_review,'not_submitted');A.equal(story.publication_approval,'not_submitted');
 A(story.topic_source_claims.every(c=>c.review_status==='not_submitted'));
 console.log('PASS total-editor text review: April dates and provenance, bounded 206 roster, separate Trujillo counts, resident choices, no reader-facing map audit prose; publication gate preserved');
+
+// Final review: identical factual scope across reader text, event cards and derivative evidence.
+for(const [tag,words] of Object.entries({
+ '1795-CALLIAQUA-ASSAULT':['一带抵抗者','Hamilton'],
+ '1796-COUNT-CONFLICTS':['拘押及捕获人数的不同记载','4,338','4,776','5,080'],
+ '1797-MAR11-2248-EMBARK':['3月11日登船表登记2,248人','统计节点','3月12日'],
+ '1797-APR-ROATAN-ARRIVE':['4月12日','4月11日','非在场','Taylor章节摘要','2,026','未获分别清点','军事冲突及俘虏交换','返回罗阿坦'],
+ '1797-OCT-206-ON-ROATAN':['David船长所属群体','10月16日','exp.2025 b','10月17日','并非全岛人口统计'],
+ '1797-TRUJILLO-REBUILD':['1,465','1,490','16组名册'],
+ '1796-JUN-SURRENDER':['只能代表自己和家人']
+})){const e=E(tag),t=geo.transitions.find(x=>x.related_event_id===e.id);for(const word of words)A((e.name+' '+e.description).includes(word),tag+' '+word);A.equal(e.short_description,e.description);A.equal(t.evidence,e.description);A.equal(t.control_state,e.control_state);}
+for(const e of d.events)A(!/九磅|六磅|30人登陆|Calliaqua村落|岛上余206人/.test(e.name+' '+e.description+' '+e.short_description));
+A(E('1796-JUN-SURRENDER').source_ids.includes('18CGAR-HONDURAS'));
+A(E('1797-OCT-206-ON-ROATAN').historical_context_limit.includes('仅为David船长所属群体'));
+A(sec('gar-1795-seton-extirpation').includes('Vaughan')&&sec('gar-1795-seton-extirpation').includes('更困难'));
+A(arrive.includes('军事冲突及俘虏交换'));
+for(const registry of [d.sources,story.sources]){const t=registry.find(s=>s.id==='18CGAR-TAYLOR-ROATAN');A(t.access.includes('4月11日')&&t.access.includes('10.14325/mississippi/9781617033100.003.0009'));A.equal(t.original_manuscript_personally_inspected,false);}
+A(!story.source_verification_scope.includes('。；'));
+console.log('PASS final #798 review: event cards, roster scope, source access notes and derivative evidence agree');
