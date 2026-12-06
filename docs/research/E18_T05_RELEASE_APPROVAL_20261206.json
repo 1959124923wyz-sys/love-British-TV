@@ -1,0 +1,38 @@
+{
+  "schema": "atlas-publication-approval-v1",
+  "topic_id": "E18-T05-GARIFUNA-STVINCENT-WAR-DEPORTATION-1763-1797",
+  "approved_source_pr": 798,
+  "approved_source_commit": "7d66ad4f237bbc995f0310f456c60d78680fc38f",
+  "preparation_pr": 806,
+  "preparation_commit": "1f1c044fb8a23900ea27ccc0dd162c503a7f6196",
+  "base_main": "e6e2ba2006405bd7c4258fb85ad9099a4f274034",
+  "approval": {
+    "decision": "approved_for_publication",
+    "approver_role": "project_owner",
+    "authority_record": "Explicit owner approval reported in the current task by the project user; recorded by the release preparer, not signed by the preparer.",
+    "approved_at_approx": "2026-12-06T19:41:00+08:00",
+    "approved_at_utc_approx": "2026-12-06T11:41:00Z",
+    "time_precision": "approximately minute",
+    "scope": "Exact independently reviewed #798 version; publish only E18-T05, retain date/number variants, documented point locations only; no inferred boundaries, areas or routes.",
+    "independent_review": "总控1 independent final historical review recommended release; owner separately authorized publication."
+  },
+  "release_state": "approved_candidate_not_merged_or_deployed",
+  "production_verified": false,
+  "frozen_git_blobs": {
+    "data/stories/serial/e18-t05-garifuna-forced-exile-1763-1797.json": "ac52ca207001406fbca8265d9b02c85ce6efbb42",
+    "data/stories/serial/chronology-preview-garifuna-1763-1797.json": "deb6c66edc2bfc716f173464564a4771b6017ea1",
+    "research/continuity/1763-1797-garifuna/BRITISH_GARIFUNA_EXILE_LAND_CONTROL_TRANSITIONS.json": "dbb1c9ea3bd2f8cf4d44347519d4df8940f6aba2",
+    "docs/research/E18_T05_PUBLICATION_EVIDENCE_20261206.md": "0ec7c934674fb1d38e87108c2ac3b9486a035461",
+    "scripts/test_18c_garifuna_deportation_map.js": "189c98e1cc5b73a0492c4400770d894b0e172416",
+    "scripts/browser_e18_t05_publication_gate.py": "662b8fd4d5ade429ee5ebbe5cb5d53e457df5f43",
+    ".github/workflows/garifuna-geography-guide.yml": "dac1058110e3642d34a4ef55a764ad604cb5d40b",
+    "research/18c/consolidated/series/T05.json": "9da2cf16ac466180aea79b98c8d606903bb8a00e",
+    "research/18c/consolidated/COMPLETE_1126_ARCHIVE_CROSSWALK.csv": "5a676f9735d8195d0328e42e9127f7b4a278f5fd",
+    "research/18c/consolidated/18C_Consolidated_Research_Handoff_20261108.zip": "6de1e1fa0b592237820dc0791c20d6f5a3a80dfd"
+  },
+  "evidence_limits": [
+    "Original British and Spanish archival manuscripts not personally examined; scholarly transcriptions and institutional evidence retained.",
+    "Taylor 2012 chapter abstract only; retain April 11/12 and October 16/17 variants and named group roster scope.",
+    "No verified total detainee deaths, military killings or English controlled area. No surveyed control polygons or route geometry."
+  ]
+}

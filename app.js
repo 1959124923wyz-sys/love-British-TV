@@ -3654,11 +3654,20 @@ async function boot(){
     const r=await fetch('data/stories/serial/chronology-preview-garifuna-1763-1797.json',{cache:'no-store'});
     if(!r.ok)throw new Error('T05 source research unavailable');
     const ds=await r.json(),e=ds.events||[],keys=new Set((ds.sources||[]).map(s=>s.id));
-    if(ds.schema!=='atlas-18c-garifuna-forced-deportation-v1'||ds.editorial_status!=='research_preview_not_published'||
+    const research=ds.editorial_status==='research_preview_not_published'&&ds.publication?.status==='research_only'&&ds.publication?.review==='not_submitted';
+    let published=false;
+    if(ds.editorial_status==='published'&&ds.publication?.status==='published'&&ds.publication?.review==='approved'){
+     const rr=await fetch('data/stories/serial/index.json',{cache:'no-store'});
+     if(!rr.ok)throw new Error('T05 publication registry unavailable');
+     const reg=await rr.json(),rows=(reg.topics||[]).filter(t=>t.id==='E18-T05-GARIFUNA-STVINCENT-WAR-DEPORTATION-1763-1797');
+     const ids=new Set(e.map(x=>x.id));
+     published=reg.schema==='atlas-serial-stories-v1'&&rows.length===1&&rows[0].status==='published'&&rows[0].publication_review==='approved'&&rows[0].article_file==='data/stories/serial/e18-t05-garifuna-forced-exile-1763-1797.json'&&Array.isArray(rows[0].event_ids)&&rows[0].event_ids.length===23&&new Set(rows[0].event_ids).size===23&&ids.size===23&&rows[0].event_ids.every(id=>ids.has(id));
+    }
+    if(ds.schema!=='atlas-18c-garifuna-forced-deportation-v1'||(!research&&!published)||
        e.length!==23||ds.colonial_polygons?.length||ds.places?.length||ds.routes?.length||
        ds.provenance?.original_candidate_ids!==9||ds.provenance?.original_A_keys!==5||
        e.some(x=>x.year<1700||x.year>1799||x.start_year!==x.year||x.end_year!==x.year||
-         x.publication_status!=='research_only'||x.historical_control_boundary_verified!==false||
+         x.publication_status!==(published?'published':'research_only')||x.historical_control_boundary_verified!==false||
          x.area_sqkm!==null||x.actual_English_land_area_sqkm!==null||x.fill_authorized!==false||
          x.territorial_claim!==false||!x.source_ids?.length||x.source_ids.some(k=>!keys.has(k))||
          (x.lat===null?x.lng!==null:!Number.isFinite(x.lat)||!Number.isFinite(x.lng))))
