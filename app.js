@@ -359,6 +359,15 @@ function conciseRegionTitle(name){
  const first=full.split('：')[0].replace(/^(?:1[6][0-9]{2})(?:—1[6][0-9]{2})?年(?:后)?/,'').trim();
  return first.length>=4&&first.length<=25?first:full;
 }
+// Desktop keyboard activation must leave the collapsed event list and start reading.
+function focusKeyboardDossier(){
+ if(isCompactMap())return;
+ const body=$('dossierBody'),heading=body.querySelector('h2');
+ if(!heading)return;
+ heading.tabIndex=-1;
+ body.scrollTop=0;
+ heading.focus({preventScroll:true});
+}
 function openDossier(item,typ){
  if(!item)return;
  stopPlay();cancelMapFocus(true);
@@ -503,7 +512,23 @@ function openCollection(items,title){
  openPanel('dossier');
  $('dossierBody').querySelectorAll('.cluster-entry').forEach(btn=>btn.addEventListener('click',()=>{const x=choices[Number(btn.dataset.record)];openDossier(x.item,x.type)}));
 }
-function resetDossier(){cancelEventListClick();window.HistoryStories?.onReset?.();selected='';selectedItemYear=null;cancelMapFocus();$('dossierBody').innerHTML=infoDefault;document.querySelectorAll('.event-item').forEach(n=>n.classList.remove('selected'));workspace.classList.add('dossier-collapsed');if(!isCompactMap())workspace.classList.remove('sidebar-collapsed');syncMobileEventsButton();syncPanels();if(atlas)renderPoints()}
+function resetDossier(event){
+ const keyboard=!isCompactMap()&&event?.detail===0;
+ const prior=selected||keyboardEventListOrigin;
+ keyboardEventListOrigin=null;
+ cancelEventListClick();window.HistoryStories?.onReset?.();selected='';selectedItemYear=null;cancelMapFocus();
+ $('dossierBody').innerHTML=infoDefault;
+ document.querySelectorAll('.event-item').forEach(n=>n.classList.remove('selected'));
+ workspace.classList.add('dossier-collapsed');
+ if(!isCompactMap())workspace.classList.remove('sidebar-collapsed');
+ syncMobileEventsButton();syncPanels();if(atlas)renderPoints();
+ if(keyboard){
+  const rows=Array.from($('eventList').querySelectorAll('[data-eid]'));
+  const target=rows.find(n=>n.dataset.eid===prior)||rows[0]||
+   (!$('seventeenthEventTools').hidden?$('seventeenthEventSearch'):$('chapterCard').querySelector('summary'));
+  target?.focus();
+ }
+}
 
 // Only event symbols use this rolling window. Map territories remain tied to
 // the selected single year and cannot be combined into an invented 4-year border.
@@ -548,6 +573,7 @@ function setSeventeenthEventWindowMode(mode){
 }
 function isNewEventThisYear(item){return item&&item.category!=='status'&&Number(item.year)===year;}
 let eventListClickTimer=null;
+let keyboardEventListOrigin=null;
 function cancelEventListClick(){if(eventListClickTimer!==null){clearTimeout(eventListClickTimer);eventListClickTimer=null;}}
 function renderEventList(){
  cancelEventListClick();
@@ -596,7 +622,15 @@ function renderEventList(){
    if(ev.detail>1)return;
    const item=events.find(e=>e.id===node.dataset.eid);
    stopPlay();
-   if(ev.detail===0){if(item)openDossier(item,'event');return;}
+   if(ev.detail===0){
+    if(item){
+     keyboardEventListOrigin=item.id;
+     openDossier(item,'event');
+     focusKeyboardDossier();
+    }
+    return;
+   }
+   keyboardEventListOrigin=null;
    eventListClickTimer=setTimeout(()=>{
     eventListClickTimer=null;
     if(item&&node.isConnected&&!workspace.classList.contains('sidebar-collapsed'))openDossier(item,'event');
