@@ -1,0 +1,49 @@
+name: Event icon pixel regression
+on:
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'scripts/browser_event_icon_pixels.py'
+      - 'scripts/test_event_icon_mapping.cjs'
+      - '.github/workflows/event-icon-pixels.yml'
+permissions:
+  contents: read
+jobs:
+  live-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1 pillow
+      - name: Read-only official site reproduction
+        env:
+          ATLAS_TEST_URL: https://1959124923wyz-sys.github.io/love-British-TV/
+          ATLAS_ICON_MODE: baseline
+        run: python3 scripts/browser_event_icon_pixels.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-event-icon-baseline
+          path: browser-smoke-results/event-icon-audit/
+          if-no-files-found: ignore
+  checkout-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1 pillow
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/atlas-icons-http.log 2>&1 &
+          python3 scripts/browser_event_icon_pixels.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkout-event-icon-baseline
+          path: browser-smoke-results/event-icon-audit/
+          if-no-files-found: ignore
