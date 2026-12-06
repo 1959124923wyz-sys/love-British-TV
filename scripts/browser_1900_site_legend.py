@@ -6,6 +6,7 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.action_chains import ActionChains
+from selenium.webdriver.common.actions.wheel_input import ScrollOrigin
 from selenium.webdriver.support.ui import WebDriverWait
 OUT=Path('browser-smoke-results');OUT.mkdir(exist_ok=True)
 BASE=os.environ.get('ATLAS_TEST_URL','http://127.0.0.1:8765/')
@@ -29,6 +30,18 @@ def state():
 def log(name,s):
     print(name,json.dumps({**s,'rings':len(s['rings']),'areaIds':len(s['areaIds']),'eligible':len(s['eligible']),'grouped':len(s['grouped'])},ensure_ascii=False),flush=True)
 def key(k):ActionChains(d).send_keys(k).perform()
+def zoom_to(target):
+    for i in range(10):
+        before=js('return window.atlasReadViewport().zoom')
+        if before==target:return
+        # One real wheel gesture at a time: Leaflet ignores rapid zoom requests
+        # during animation. The center of the map is the wheel anchor.
+        origin=ScrollOrigin.from_element(d.find_element(By.ID,'map'))
+        ActionChains(d).scroll_from_origin(origin,0,-120 if before<target else 120).perform()
+        WebDriverWait(d,12).until(lambda _:js('return window.atlasReadViewport().zoom')!=before)
+        time.sleep(.55)
+        print('WHEEL zoom',before,'->',js('return window.atlasReadViewport().zoom'),flush=True)
+    raise AssertionError('did not reach zoom '+str(target))
 try:
     ready(1900);s=state();log('GLOBAL 1900',s);shot('global-1900')
     assert s['mode']=='rolling4' and s['zoom']<=4
@@ -70,11 +83,11 @@ try:
         w.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",eid))
         click('[data-locate-event="'+eid+'"]')
         w.until(lambda _:js("const v=window.atlasReadViewport();return Math.abs(v.center.lat+29.12107)<1&&Math.abs(v.center.lng-26.214)<1"))
-        click('#resetDossier')
-        d.find_element(By.ID,'map').send_keys(Keys.ADD,Keys.ADD,Keys.ADD,Keys.ADD)
-        w.until(lambda _:js('return window.atlasReadViewport().zoom>=7'));time.sleep(.8)
+        zoom_to(7)
+        click('#resetDossier');time.sleep(.8)
         a=state();log('LOCAL 1900',a);assert a['rings'] and all(x['fill']!='none' for x in a['rings'])
         assert len(a['rings'])==49 and a['areaIds']==s['areaIds'] and a['eligible']==s['eligible'],a
+        assert js("return [...document.querySelectorAll('path.atlas-20c-site[tabindex=0]')].every(p=>p.getAttribute('d')!=='M0 0')")
         shot('local-1900')
         # Disable only event icons so the co-located named-place reference is directly available.
         click('#mapLayerEvents')
@@ -82,13 +95,12 @@ try:
         selector='path[data-atlas-site-id="'+site+'"]'
         hit=js("""const p=document.querySelector(arguments[0]),b=p?.getBoundingClientRect();if(!b)return null;const x=b.x+b.width/2,y=b.y+b.height/2;return document.elementFromPoint(x,y)===p?{x,y}:null""",selector)
         assert hit,'local site center must accept real pointer hits'
-        ActionChains(d).move_by_offset(hit['x'],hit['y']).click().perform()
+        d.find_element(By.CSS_SELECTOR,selector).click()
         w.until(lambda _:js("return !document.getElementById('workspace').classList.contains('dossier-collapsed')&&document.querySelector('#dossierBody h2')?.textContent.includes('布隆方丹')"))
         print('PASS mouse local site dossier',d.find_element(By.CSS_SELECTOR,'#dossierBody h2').text,flush=True)
         shot('local-site-dossier')
         click('#resetDossier')
         # Real Tab/Enter, no script focus or synthetic click.
-        d.find_element(By.ID,'map').send_keys(Keys.NULL)
         for i in range(250):
             if js("return document.activeElement?.matches(arguments[0])",selector):break
             key(Keys.TAB)
@@ -98,8 +110,7 @@ try:
         print('PASS keyboard local site dossier',flush=True)
         shot('local-site-keyboard')
         click('#resetDossier');click('#mapLayerEvents')
-        d.find_element(By.ID,'map').send_keys(Keys.SUBTRACT,Keys.SUBTRACT,Keys.SUBTRACT,Keys.SUBTRACT)
-        w.until(lambda _:js('return window.atlasReadViewport().zoom<=4'));time.sleep(.6)
+        zoom_to(3);time.sleep(.6)
         assert not state()['rings']
         print('PASS zoom-out removes only local points',flush=True)
         print('PASS global circle suppression, data/aggregation conservation, legend order and four switch states',flush=True)

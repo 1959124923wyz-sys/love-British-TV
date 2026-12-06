@@ -1454,11 +1454,23 @@ function loadNineteenthTerritorialAreas(data){
 }
 // Keep 19C/20C archival named-place anchors on the same local scale; polygons and historical lines stay visible.
 const nineteenthSiteMarkers=L.layerGroup();
+function syncNineteenthSiteKeyboardStops(){
+ // Leaflet retains off-screen SVG paths. Never put those invisible targets in
+ // the Tab order just because their historical record is valid at this year.
+ if(year<1900||!map.hasLayer(nineteenthSiteMarkers))return;
+ const size=map.getSize();
+ nineteenthSiteMarkers.eachLayer(layer=>{
+  const node=layer.getElement?.();if(!node)return;
+  const pt=map.latLngToContainerPoint(layer.getLatLng());
+  node.setAttribute('tabindex',pt.x>=0&&pt.y>=0&&pt.x<size.x&&pt.y<size.y?'0':'-1');
+ });
+}
 function syncNineteenthSiteVisibility(){
  const group=groups.nineteenthAreas;
  const local=window.AtlasDensityPolicy?.modeForZoom(map.getZoom())==='local';
  if(local&&year>=1800&&$('toggleTerritorialFootprints').checked){
   group.addLayer(nineteenthSiteMarkers);
+  syncNineteenthSiteKeyboardStops();
  }else{
   group.removeLayer(nineteenthSiteMarkers);
  }
@@ -1528,7 +1540,7 @@ function renderNineteenthSpatial(){
    if(!node)return;
    node.dataset.atlasSiteId=feature.id;
    if(!localSiteStyle){
-    node.setAttribute('tabindex','0');
+    node.setAttribute('tabindex','-1');
     node.setAttribute('role','button');
     node.setAttribute('aria-label','历史地点：'+site.properties.name);
     node.onkeydown=e=>{
@@ -4570,6 +4582,7 @@ let dragClearedFocus=false;
 map.on('dragstart',()=>{dragClearedFocus=focusedEventId!==null;cancelMapFocus(false,false);closeCluster()});
 map.on('dragend',()=>{if(dragClearedFocus&&atlas)renderPoints();dragClearedFocus=false;});
 map.on('zoomend',syncNineteenthSiteVisibility);
+map.on('moveend resize',syncNineteenthSiteKeyboardStops);
 map.on('zoomend',()=>{if(atlas){if(year>lastPublishedYear){renderPoints();renderSeventeenthSpatialEvidence();renderSeventeenthRegionalStudies();renderEighteenthAcadiaControlCores();renderEighteenthReviewEvidenceCores();return;}renderPoints();renderControlAreas();renderWartimeControls();renderSeventhControlSites();renderEighthControlSites();renderNinthControlSites();renderTenthControlSites();renderEleventhControlCores();renderEleventhInfluenceAreas();renderTenthInvasionImpactAreas();renderTenthLandRaidImpactAreas();renderEarlyRegionalImpactAreas();renderAtlanticContactSites()}});
 // Opening/closing dossier or sidebar changes the map viewport without changing zoom.
 map.on('resize',()=>{if(atlas)renderPoints()});

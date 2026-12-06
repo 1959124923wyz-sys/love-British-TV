@@ -28,10 +28,10 @@ def goto(year,required,forbidden=None):
  wait.until(lambda _:j("return document.querySelectorAll('path.atlas-17c-expansive-claim').length>=arguments[0]",threshold(year,required)))
  active=j("return [...document.querySelectorAll('path.atlas-17c-expansive-claim')].length")
  assert active>=threshold(year,required)
- # Persistent map color key is visible before opening sidebar settings.
- assert j("""const key=document.getElementById('atlasPersistentLegend'),year=document.querySelector('.map-year-card'),time=document.querySelector('.time-panel'),map=document.querySelector('.map-stage');
-  const k=key.getBoundingClientRect(),y=year.getBoundingClientRect(),t=time.getBoundingClientRect(),m=map.getBoundingClientRect();
-  return key.querySelectorAll('[data-map-color-kind]').length===5&&k.width>0&&k.height>0&&k.top>=y.bottom&&k.bottom<t.top&&k.left>=m.left&&k.right<=m.right&&getComputedStyle(key).pointerEvents==='none'"""), 'persistent map legend must fit below year and above timeline'
+ # Persistent key remains available without settings, in the sidebar and never over the map.
+ assert j("""const key=document.getElementById('atlasPersistentLegend'),facts=document.querySelector('.chapter-facts'),events=document.querySelector('.side-section-head'),sidebar=document.getElementById('sidebar'),map=document.querySelector('.map-stage');
+  const k=key.getBoundingClientRect(),f=facts.getBoundingClientRect(),e=events.getBoundingClientRect(),s=sidebar.getBoundingClientRect(),m=map.getBoundingClientRect();
+  return key.querySelectorAll('[data-map-color-kind]').length===5&&key.previousElementSibling===facts&&sidebar.contains(key)&&!map.contains(key)&&k.width>0&&k.height>0&&k.top>=f.bottom&&k.bottom<=e.top&&k.left>=s.left&&k.right<=s.right&&k.right<=m.left+1&&getComputedStyle(key).visibility==='visible'"""), 'persistent legend must follow statistics, precede events, and stay outside map'
  if forbidden:assert j("return !document.querySelector(arguments[0])",forbidden)
  d.save_screenshot(str(out/f'editor23-wide-paper-claims-{year}.png'))
  print('PASS',year,active,'large-area SVG polygons')
