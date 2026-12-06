@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          pip install --quiet playwright==1.58.2
+          pip install --quiet playwright==1.58.0
           python -m playwright install chromium
       - name: Verify public site release bytes
         run: |
