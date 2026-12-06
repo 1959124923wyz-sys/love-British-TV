@@ -97,10 +97,58 @@ def locator_test(p,row,label=None,multi=False):
     first=expected.split('｜')[0].split(' · ')[0]
     assert expected in content or first in content,('wrong locator record',expected,content[:500])
     row['locator_pass']=True;shot(p,row['name']+'-locator-selected')
+def menu_edge_test(p,session,row,index):
+    inv=inventory(p)
+    group=next(g for g in inv['locators'] if g.get('inMap') and g.get('hit') and g['count']==7 and any('迪克斯科夫' in x for x in g['labels']))
+    row['locator_target']=group
+    tap(p,group)
+    menu=p.locator('.atlas-locator-menu');menu.wait_for(state='visible',timeout=5000)
+    assert menu.locator('button').all_text_contents()==group['labels']
+    expected=group['labels'][index];row['locator_expected']=expected
+    def state():
+        return menu.evaluate("""(m,index)=>{
+          const e=m.querySelectorAll('button')[index<0?m.querySelectorAll('button').length-1:index],b=e.getBoundingClientRect(),r=m.getBoundingClientRect(),map=document.querySelector('#map').getBoundingClientRect();
+          const x=b.x+b.width/2,y=b.y+b.height/2;
+          const sc=m.closest('.leaflet-popup-scrolled')||m;
+          const hit=e.contains(document.elementFromPoint(x,y));
+          const points=[...m.querySelectorAll('button')].map(e=>{const b=e.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;return {x,y,hit:e.contains(document.elementFromPoint(x,y))}})
+          return {x,y,hit,scrollTop:sc.scrollTop,scrollHeight:sc.scrollHeight,clientHeight:sc.clientHeight,points,map:{x:map.x,y:map.y,w:map.width,h:map.height},menu:{x:r.x,y:r.y,w:r.width,h:r.height}};
+        }""",index)
+    row['edge_initial']=state();shot(p,row['name']+'-initial-menu')
+    # Swipe inside a visible menu row, never programmatically scroll it.
+    for n in range(3):
+        st=state()
+        if st['hit']:break
+        visible=[q for q in st['points'] if q['hit']]
+        if not visible:break
+        q=visible[len(visible)//2];direction=1 if index==0 else -1
+        x=q['x'];y=q['y']
+        # Move within the available map, with real touch events.
+        amount=min(90,max(15,st['map']['h']/3))
+        session.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y,'id':0}]})
+        for k in range(1,8):
+            yy=max(st['map']['y']+5,min(st['map']['y']+st['map']['h']-5,y+direction*amount*k/7))
+            session.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':yy,'id':0}]})
+            p.wait_for_timeout(45)
+        session.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+        p.wait_for_timeout(500)
+        if not menu.is_visible():break
+    if menu.is_visible():
+        row['edge_after']=state();shot(p,row['name']+'-after-swipes')
+        assert row['edge_after']['hit'],('target row remains outside touchable menu after swipes',expected,row['edge_initial'],row['edge_after'])
+        tap(p,row['edge_after'])
+        p.wait_for_function("!document.getElementById('workspace').classList.contains('dossier-collapsed')&&!!document.querySelector('#dossierBody h2')",timeout=5000)
+        content=p.locator('#dossierBody').inner_text();row['locator_dossier']=content[:1400]
+        first=expected.split('｜')[0].split(' · ')[0]
+        assert expected in content or first in content,('wrong locator record',expected,content[:500])
+        row['locator_pass']=True
+        shot(p,row['name']+'-selected')
+    else:raise AssertionError('menu dismissed during touch scrolling')
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
     for width,height in [(390,844),(320,568)]:
-        for kind,year,lat,lng,z,which in [('gold-event',1750,5.1,-1.3,4,'event'),('hudson-event',1750,43,-71,4,'event'),('gold-locator',1750,5.1,-1.3,5,'multi'),('island',1900,-15.95,-5.72,3,'island')]:
+        for kind,year,lat,lng,z,which in [('gold-event',1750,5.1,-1.3,4,'event'),('hudson-event',1750,43,-71,4,'event'),('gold-locator',1750,5.1,-1.3,5,'multi'),('island',1900,-15.95,-5.72,3,'island'),('gold-menu-first',1750,5.1,-1.3,5,'first'),('gold-menu-last',1750,5.1,-1.3,5,'last')]:
             ctx=browser.new_context(viewport={'width':width,'height':height},is_mobile=True,has_touch=True,device_scale_factor=2)
             p=ctx.new_page();session=ctx.new_cdp_session(p);session.send('Emulation.setTouchEmulationEnabled',{'enabled':True,'maxTouchPoints':5})
             row={'name':f'{kind}-{width}x{height}','url':BASE,'viewport':[width,height],'year':year}
@@ -108,6 +156,7 @@ with sync_playwright() as pw:
                 home(p,year,lat,lng,z)
                 row['initial']=inventory(p)
                 if which=='event':event_test(p,row,lat,lng)
+                elif which in ('first','last'):menu_edge_test(p,session,row,0 if which=='first' else -1)
                 else:locator_test(p,row,label='圣赫勒拿' if which=='island' else None,multi=which=='multi')
                 row['status']='pass'
             except Exception as e:
