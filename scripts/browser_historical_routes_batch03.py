@@ -5,6 +5,7 @@ and timeline interactions use real Playwright pointer or touchscreen input.
 import json, os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from audit_historical_routes_batch03_water import coasts
 MODE=sys.argv[1]
 assert MODE in ('baseline','candidate')
 PORT=8766 if MODE=='baseline' else 8765
@@ -12,13 +13,11 @@ OUT=Path('browser-smoke-results')
 OUT.mkdir(exist_ok=True)
 CASES=[
  (1668,'B03-1668-NONSUCH-GRAVESEND-RUPERT',[(51.44206,0.37106),(51.49,-78.76)],['1660S-E095'],'E6-T10-HBC',
-  ['Nonsuch','1752','6月3日','9月29日','皮毛贸易探索','Louis Bird','克里人','方向示意','不是船舶实际航迹'], 'https://manitobamuseum.ca/shedding-light-on-the-darker-history-of-nonsuch/'),
+  ['Nonsuch','1752','6月3日','9月29日','皮毛贸易探索','Louis Bird','克里人','方向示意','不是船舶实际航迹','Resolution岛','Diggs群岛','岛间通道留空','折点为海上方向示意，不是历史船位或停靠地点'], 'https://manitobamuseum.ca/shedding-light-on-the-darker-history-of-nonsuch/'),
  (1773,'B03-1773-DARTMOUTH-LONDON-BOSTON',[(51.50853,-0.12574),(42.35843,-71.05977)],[],None,
-  ['Dartmouth','James Hall','Francis Rotch','伦敦装运','11月28日','波士顿外港','正式清关有别','公司立场','方向示意','不是船舶实际航迹'], 'https://www.colonialsociety.org/publications/4959/tea-ships-arrive'),
+  ['Dartmouth','James Hall','Francis Rotch','伦敦装运','11月28日','波士顿外港','正式清关有别','公司立场','方向示意','不是船舶实际航迹','泰晤士河口外水域','入港水道尚未核实，留空','折点为海上方向示意，不是历史船位或停靠地点'], 'https://www.colonialsociety.org/publications/4959/tea-ships-arrive'),
  (1792,'B03-1792-HALIFAX-FREETOWN-BLACK-MIGRATION',[(44.647401,-63.590651),(8.48714,-13.2356)],[],None,
-  ['Thomas Peters','John Clarkson','请愿争取土地','1,196','15艘','土地、自由和自治','区别于奴隶贩运','1800年','方向示意','不是船舶实际航迹'], 'https://parks.canada.ca/culture/designation/evenement-event/migrations-sierra-leone'),
- (1870,'B03-1870-CUTTY-SARK-SHANGHAI-LONDON',[(31.22222,121.45806),(51.50853,-0.12574)],[],None,
-  ['Cutty Sark','上海','10月13日','RSS/CL/CS/2','2月14日至10月18日','文书涵盖期','茶货运输','方向示意','不是船舶实际航迹'], 'https://www.rmg.co.uk/collections/archive/rmgc-object-565176'),
+  ['Thomas Peters','John Clarkson','请愿争取土地','1,196','15艘','土地、自由和自治','区别于奴隶贩运','1800年','方向示意','不是船舶实际航迹','哈利法克斯港外及弗里敦港外水域','折点为海上方向示意，不是历史船位或停靠地点'], 'https://parks.canada.ca/culture/designation/evenement-event/migrations-sierra-leone'),
  (1497,'route1497',[(51.4545,-2.5879),(48.8,-57.2)],[],None,
   ['1497年航行方向示意'],None),
  (1608,'R15-1608-HECTOR-QALANSIYAH-SURAT',[(12.68958,53.48709),(21.19594,72.83023)],[],None,
@@ -43,11 +42,25 @@ ROUTES={}
 END={}
 for file in ('data/atlas-1497-1500.json','data/atlas-1600-1609.json','data/stories/serial/chronology-1860-1869.json','data/stories/serial/chronology-1970-1979.json','data/historical-routes-batch02.json','data/historical-routes-batch03.json'):
     for route in json.loads(Path(file).read_text(encoding='utf-8'))['routes']:
-        ROUTES[route['id']]=route['coords']
+        ROUTES[route['id']]=route.get('segments') or route['coords']
         END[route['id']]=route.get('end_year',route.get('year'))
 batch=json.loads(Path('data/historical-routes-batch03.json').read_text(encoding='utf-8'))
 sources={s['id']:s['url'] for s in batch['sources']}
 expected_sources={r['id']:{sources[s] for s in r['source_ids']} for r in batch['routes']}
+held=json.loads(Path('docs/research/HISTORICAL_ROUTES_BATCH03_R20_WITHHELD.json').read_text(encoding='utf-8'))
+HELD=held['route']['id']
+ROUTES[HELD]=held['route']['coords']
+PRIMARY={
+    'B03-1668-NONSUCH-GRAVESEND-RUPERT':(62.1,-71.8,5),
+    'B03-1773-DARTMOUTH-LONDON-BOSTON':(44.8,-40,3),
+    'B03-1792-HALIFAX-FREETOWN-BLACK-MIGRATION':(28,-43,3)
+}
+COAST_VIEWS={
+    'B03-1668-NONSUCH-GRAVESEND-RUPERT':[('digges',62.65,-78.2,7),('james-bay',53.8,-80.3,6),('rupert-approach',51.76,-79.5,7)],
+    'B03-1773-DARTMOUTH-LONDON-BOSTON':[('thames-offshore',51.71,1.9,8),('boston-offshore',42.4,-70.4,7)],
+    'B03-1792-HALIFAX-FREETOWN-BLACK-MIGRATION':[('halifax-offshore',44.45,-63.45,8),('freetown-offshore',8.55,-13.7,7)]
+}
+MASKS=coasts() if MODE=='candidate' else {}
 snapshots={}
 def run(browser,mobile):
     device='touch390x844' if mobile else 'desktop1780x1020'
@@ -89,18 +102,23 @@ def run(browser,mobile):
         # Identify that same physical stroke by full layer coordinates, never
         # by path count, and never manufacture a selector in the DOM.
         p.evaluate("""()=>{
-          window.__routeQaFindStroke=(id,coords)=>{
+          const same=(ll,coords)=>{
+            if(Array.isArray(coords)&&coords.length===2&&coords.every(Number.isFinite))
+              return Number.isFinite(ll?.lat)&&Math.abs(ll.lat-coords[0])<1e-7&&Math.abs(ll.lng-coords[1])<1e-7;
+            return Array.isArray(ll)&&Array.isArray(coords)&&ll.length===coords.length&&ll.every((v,i)=>same(v,coords[i]));
+          };
+          window.__routeQaFindLayer=(id,coords,cls='atlas-voyage-hit')=>{
             const map=window.__eighteenthSpatialHost.map,found=[];
             map.eachLayer(l=>{
-              if(l.options?.className!=='atlas-voyage-hit'||typeof l.getLatLngs!=='function')return;
-              const ll=l.getLatLngs(),el=l.getElement?.();
-              if(!el?.isConnected||!Array.isArray(ll)||ll.length!==coords.length)return;
-              if(!ll.every((v,i)=>Number.isFinite(v.lat)&&Math.abs(v.lat-coords[i][0])<1e-7&&Math.abs(v.lng-coords[i][1])<1e-7))return;
+              if(l.options?.className!==cls||typeof l.getLatLngs!=='function')return;
+              const el=l.getElement?.();
+              if(!el?.isConnected||!same(l.getLatLngs(),coords))return;
               if(el.getAttribute('data-route-id')&&el.getAttribute('data-route-id')!==id)return;
-              found.push(el);
+              found.push(l);
             });
             return found.length===1?found[0]:null;
           };
+          window.__routeQaFindStroke=(id,coords)=>window.__routeQaFindLayer(id,coords)?.getElement()||null;
         }""")
     def visible_route(rid,yes,year):
         if year>=1600:
@@ -129,18 +147,35 @@ def run(browser,mobile):
         }""",[rid,ROUTES[rid]])
         assert q and q['hit']==rid,(MODE,device,rid,'no actual unobstructed route pixel',q)
         return q
-    def route_dossier(rid,coords,facts,url):
+    def route_dossier(rid,coords,facts,url,view=None,tag='primary'):
         lat=sum(c[0] for c in coords)/2;lon=sum(c[1] for c in coords)/2
-        set_view(lat,lon,4 if rid.startswith('R29') else 3)
+        center=view or PRIMARY.get(rid) or (lat,lon,4 if rid.startswith('R29') else 3)
+        set_view(*center)
         q=route_pixel(rid)
         # The visible line and transparent hit stroke share the original pane.
         if rid in NEW:
-            style=p.evaluate("""([id,coords])=>{const hit=window.__routeQaFindStroke(id,coords),prev=hit.previousElementSibling;
-              return {dash:prev?.getAttribute('stroke-dasharray'),stroke:prev?.getAttribute('stroke'),opacity:prev?.getAttribute('stroke-opacity'),visualClass:prev?.getAttribute('class'),pointer:getComputedStyle(hit).pointerEvents};
-            }""",[rid,ROUTES[rid]])
-            assert style['dash'] and 'atlas-voyage-schematic' in style['visualClass'],style
-            assert style['pointer']!='none',style
-        p.screenshot(path=str(OUT/f'routes-b03-{MODE}-{device}-{rid}-map.png'))
+            style=p.evaluate("""([id,coords,archival])=>{
+              const map=window.__eighteenthSpatialHost.map,hit=window.__routeQaFindLayer(id,coords),visual=window.__routeQaFindLayer(id,coords,'atlas-voyage-schematic');
+              const h=hit?.getElement(),v=visual?.getElement();
+              if(!h||!v)return null;
+              // Inspect actual post-projection, clipped/simplified Leaflet SVG
+              // geometry, not merely the requested coords or a synthetic path.
+              const parts=(visual._parts||[]).filter(p=>p.length>=2).map(p=>p.map(q=>{const a=map.layerPointToLatLng(q);return [a.lat,a.lng]}));
+              return {dash:v.getAttribute('stroke-dasharray'),stroke:v.getAttribute('stroke'),opacity:v.getAttribute('stroke-opacity'),visualClass:v.getAttribute('class'),pointer:getComputedStyle(h).pointerEvents,
+               exactSegments:visual.getLatLngs().length,oldDirect:!!window.__routeQaFindStroke(id,archival),sameSvg:v.getAttribute('d')===h.getAttribute('d'),parts,zoom:map.getZoom()};
+            }""",[rid,ROUTES[rid],coords])
+            assert style and style['dash'] and 'atlas-voyage-schematic' in style['visualClass'],style
+            assert style['pointer']!='none' and not style['oldDirect'] and style['sameSvg'],style
+            assert style['exactSegments']==len(ROUTES[rid]) and style['parts'],style
+            # Exact source geometry is checked separately with zero land overlap.
+            # At this zoom permit only the 1.5-pixel coastline/rounding margin
+            # before measuring actual rendered centerline penetrating inland.
+            pixel_m=40075016.68557849/(256*2**style['zoom'])
+            for name,coast in MASKS.items():
+                deep=coast.overlap_m(style['parts'],margin_m=1.5*pixel_m)
+                assert deep<1,(rid,tag,device,name,deep)
+            print('RENDERED_WATER',MODE,device,rid,tag,'zoom',style['zoom'],'segments',style['exactSegments'],'deep land m 0',flush=True)
+        p.screenshot(path=str(OUT/f'routes-b03-{MODE}-{device}-{rid}-{tag}-map.png'))
         point(q)
         p.wait_for_function("(id)=>atlasStoryBridge.selectedEventId()===id",arg=rid)
         p.locator('#dossierBody h2').wait_for(state='visible')
@@ -155,7 +190,7 @@ def run(browser,mobile):
         urls=p.locator('#dossierBody .source-details .source-link').evaluate_all("(es)=>es.map(e=>e.getAttribute('href'))")
         assert urls and (url is None or url in urls),(rid,urls)
         if rid in NEW:assert set(urls)==expected_sources[rid],(rid,urls)
-        p.screenshot(path=str(OUT/f'routes-b03-{MODE}-{device}-{rid}-dossier.png'))
+        p.screenshot(path=str(OUT/f'routes-b03-{MODE}-{device}-{rid}-{tag}-dossier.png'))
         print('ROUTE_POINTER',MODE,device,rid,json.dumps(q),len(urls),'source links',flush=True)
         ensure_map()
     def snapshot(year,rid):
@@ -273,9 +308,21 @@ def run(browser,mobile):
                     install_read_only_route_lookup()
                     visible_route(rid,True,year)
                     route_dossier(rid,coords,facts,url)
+                    for tag,lat,lon,z in COAST_VIEWS[rid]:
+                        route_dossier(rid,coords,facts,url,view=(lat,lon,z),tag=tag)
             for eid in events:
                 p.wait_for_function("(id)=>window.HistoryStories.isLinkedEvent({id},'event')",arg=eid)
                 event_path(eid,story,year,rid)
+        # R20 remains a research candidate only: absent on direct 1870 and
+        # subsequent rolling-window URLs in both original and corrected site.
+        for withheld_year in [1870,1871,1873]:
+            p.goto(f'http://127.0.0.1:{PORT}/?year={withheld_year}',wait_until='domcontentloaded',timeout=90000)
+            p.wait_for_function("(y)=>document.getElementById('workspace')?.dataset.atlasReady==='true'&&atlasStoryBridge.currentYear()===y",arg=withheld_year,timeout=240000)
+            install_read_only_route_lookup()
+            visible_route(HELD,False,withheld_year)
+            assert p.locator('#map [data-route-id="'+HELD+'"]').count()==0
+            snapshot(withheld_year,'withheld')
+            print('R20_WITHHELD',MODE,device,withheld_year,flush=True)
         # Ordinary 1797 calendar/control snapshot: no approval or study release changes.
         p.goto(f'http://127.0.0.1:{PORT}/?year=1797',wait_until='domcontentloaded',timeout=90000)
         p.wait_for_function("document.getElementById('workspace')?.dataset.atlasReady==='true'&&atlasStoryBridge.currentYear()===1797",timeout=240000)
