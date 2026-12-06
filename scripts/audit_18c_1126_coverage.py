@@ -75,9 +75,9 @@ def audit():
             assert approval["topic_id"]==story["id"] and approval["approved_source_commit"]=="7d66ad4f237bbc995f0310f456c60d78680fc38f"
             assert approval["approval"]["decision"]=="approved_for_publication" and approval["approval"]["approver_role"]=="project_owner"
             assert story["schema"]=="atlas-major-story-v1" and story["publication_review"]==story["publication_approval"]=="approved"
-            rows=[t for t in read_json(READER/"index.json")["topics"] if t["id"]==story["id"]]
-            assert len(rows)==1 and rows[0]["status"]=="published" and rows[0]["publication_review"]=="approved"
-            assert rows[0]["article_file"]==s["file"] and rows[0]["event_ids"]==s["event_ids"]==story["related_event_ids"] and len(s["event_ids"])==23
+            published_rows=[t for t in read_json(READER/"index.json")["topics"] if t["id"]==story["id"]]
+            assert len(published_rows)==1 and published_rows[0]["status"]=="published" and published_rows[0]["publication_review"]=="approved"
+            assert published_rows[0]["article_file"]==s["file"] and published_rows[0]["event_ids"]==s["event_ids"]==story["related_event_ids"] and len(s["event_ids"])==23
         else:
             assert story.get("publication_status")=="research_only"
         story_sections[s["id"]]={section["id"] for section in story.get("sections",[]) if "id" in section}
