@@ -22,6 +22,23 @@
   }
   return buckets;
  }
+ // Choose the closest free screen position. The original coordinate stays
+ // attached to the marker; a short leader links a displaced face to it.
+ function locatorPlacement(group,blockers,size,allowed=()=>true){
+  const candidates=[[0,0]];
+  for(const r of [32,48,64])for(const angle of [0,Math.PI/2,Math.PI,3*Math.PI/2,Math.PI/4,3*Math.PI/4,5*Math.PI/4,7*Math.PI/4])
+   candidates.push([Math.round(r*Math.cos(angle)),Math.round(r*Math.sin(angle))]);
+  let best=null;
+  for(const [dx,dy] of candidates){
+   const x=group.x+dx,y=group.y+dy,box={x:x-17,y:y-17,w:34,h:34};
+   if(box.x<0||box.y<0||box.x+box.w>size.x||box.y+box.h>size.y||!allowed(box))continue;
+   const count=blockers.filter(b=>near(box,b,2)).length;
+   const result={dx,dy,box,free:count===0,count};
+   if(!count)return result;
+   if(!best||count<best.count)best=result;
+  }
+  return best;
+ }
  // Spatial bins avoid quadratic comparisons across the world. Only small
  // screen rectangles participate; large enclosing regions are not clutter.
  function crowdedKeys(items,pad=4){
@@ -42,9 +59,10 @@
   return result;
  }
  function install(map,win){
-  const L=win.L,doc=win.document,pane='atlasSmallAreaLocatorPane';
+  const L=win.L,doc=win.document,pane='atlasSmallAreaLocatorPane',fallbackPane='atlasSmallAreaLocatorBehindSitesPane';
   const container=map.getContainer(),palette=new Set(Object.values(win.AtlasMapColors.families).map(c=>c.toLowerCase()));
-  map.createPane(pane);map.getPane(pane).style.zIndex='464';
+  map.createPane(pane);map.getPane(pane).style.zIndex='490';
+  map.createPane(fallbackPane);map.getPane(fallbackPane).style.zIndex='464';
   const markers=new Map(),painted=new Map(),geometryCache=new WeakMap();
   let pending=false,audit={locators:[],crowded:0,readable:0,areaLayers:0};
   const gate=()=>doc.getElementById('mapLayerTerritory')?.checked&&doc.getElementById('toggleTerritorialFootprints')?.checked;
@@ -151,16 +169,26 @@
    L.popup({autoPan:false,maxWidth:300,maxHeight:250,className:'atlas-locator-popup'}).setLatLng(group.anchor.c.anchor).setContent(el).openOn(map);
    if(keyboard)el.querySelector('button')?.focus();
   }
-  function addMarker(group,key){
+  function addMarker(group,key,placement){
    const records=uniqueRecords(group),n=records.length;
    const label=n===1?records[0].label:'附近 '+n+' 条历史地点记录';
    const colors=[...new Set(records.map(x=>x.color))];
-   const icon=doc.createElement('span');icon.className='atlas-locator-face';
+   const wrapper=doc.createElement('span');wrapper.className='atlas-locator-wrap';
+   const {dx,dy}=placement;
+   if(dx||dy){
+    const leader=doc.createElement('span');leader.className='atlas-locator-leader';
+    leader.style.width=Math.hypot(dx,dy)+'px';
+    leader.style.transform='rotate('+Math.atan2(-dy,-dx)+'rad)';
+    const anchor=doc.createElement('span');anchor.className='atlas-locator-anchor';
+    anchor.style.left=(13-dx)+'px';anchor.style.top=(13-dy)+'px';
+    wrapper.append(leader,anchor);
+   }
+   const icon=doc.createElement('span');icon.className='atlas-locator-face';wrapper.append(icon);
    icon.style.setProperty('--atlas-locator-color',colors.length===1?colors[0]:'#A4A8AE');
    const dot=doc.createElement('i');icon.append(dot);
    if(n>1){const count=doc.createElement('b');count.textContent=String(n);icon.append(count);}
-   const marker=L.marker(group.anchor.c.anchor,{pane,keyboard:true,alt:label,bubblingMouseEvents:false,
-    icon:L.divIcon({className:'atlas-small-area-locator',html:icon,iconSize:[26,26],iconAnchor:[13,13]})});
+   const marker=L.marker(group.anchor.c.anchor,{pane:placement.free?pane:fallbackPane,keyboard:true,alt:label,bubblingMouseEvents:false,
+    icon:L.divIcon({className:'atlas-small-area-locator',html:wrapper,iconSize:[26,26],iconAnchor:[13-dx,13-dy],tooltipAnchor:[dx,dy]})});
    const tip=doc.createElement('strong');tip.textContent=label;
    marker.bindTooltip(tip,{pane:'eventTooltipPane',className:'atlas-hover',direction:'auto',offset:[12,0]});
    marker.on('click',e=>activate(group,e.originalEvent?.detail===0||e.originalEvent?.type==='keypress'));
@@ -172,12 +200,22 @@
     if(e.key!==' '&&e.key!=='Enter')return;
     e.preventDefault();e.stopPropagation();activate(group,true);
    });
-   markers.set(key,{marker,group});
+   markers.set(key,{marker,group,placement});
   }
   function refresh(){
    pending=false;
-   const zoom=map.getZoom(),size=map.getSize(),nextPaint=new Map(),boxes=[],small=[],paths=[];
+   const zoom=map.getZoom(),size=map.getSize(),nextPaint=new Map(),boxes=[],small=[],paths=[],blockers=[];
+   const mapRect=container.getBoundingClientRect();
    if(gate())map.eachLayer(layer=>{
+    // Event glyphs and independently clickable site targets keep priority.
+    // Read the actual screen footprint, not the geographic bounding box.
+    if((layer instanceof L.Marker||layer instanceof L.CircleMarker)&&![pane,fallbackPane].includes(layer.options?.pane)){
+     const el=layer.getElement?.(),rect=el?.getBoundingClientRect();
+     if(el?.isConnected&&rect?.width>0&&rect?.height>0){
+      const box={x:rect.left-mapRect.left,y:rect.top-mapRect.top,w:rect.width,h:rect.height};
+      if(visible(box,size))blockers.push(box);
+     }
+    }
     const type=pathType(layer);if(!eligible(layer,type))return;
     const node=layer.getElement(),key=String(L.stamp(layer));
     const color=String(layer.options.color),bounds=type==='area'?components(layer):[];
@@ -211,23 +249,32 @@
    for(const node of painted.keys())if(!nextPaint.has(node))clearPaint(node);
    painted.clear();for(const node of nextPaint.keys())painted.set(node,true);
    const groups=groupLocators(small),wanted=new Map();
+   const usable=box=>[[box.x+17,box.y+17],[box.x+3,box.y+3],[box.x+31,box.y+31]].every(([x,y])=>{
+    const node=doc.elementFromPoint(mapRect.left+x,mapRect.top+y);
+    return node&&container.contains(node);
+   });
    for(const group of groups){
-    const key=group.items.map(x=>x.key+':'+x.c.index).sort().join('|');
-    wanted.set(key,group);
+    const placement=locatorPlacement(group,blockers,size,usable);
+    // Under an opaque timeline/sidebar, nothing should enter the tab order.
+    // All original source paths remain available when that location is panned into view.
+    if(!placement)continue;
+    const key=group.items.map(x=>x.key+':'+x.c.index).sort().join('|')+'@'+placement.dx+','+placement.dy+','+Number(placement.free);
+    blockers.push(placement.box);wanted.set(key,{group,placement});
    }
    for(const [key,entry] of markers)if(!wanted.has(key)){map.removeLayer(entry.marker);markers.delete(key);}
-   for(const [key,group] of wanted)if(!markers.has(key))addMarker(group,key);
+   for(const [key,v] of wanted)if(!markers.has(key))addMarker(v.group,key,v.placement);
    audit={zoom,areaLayers:paths.filter(x=>x.type==='area').length,readable:paths.filter(x=>x.node.classList.contains('atlas-readable-boundary')).length,
     crowded:paths.filter(x=>x.node.classList.contains('atlas-readable-crowded')).length,
-    locators:[...markers].map(([key,v])=>({key,count:uniqueRecords(v.group).length,labels:uniqueRecords(v.group).map(x=>x.label),lat:v.group.anchor.c.anchor.lat,lng:v.group.anchor.c.anchor.lng}))};
+    locators:[...markers].map(([key,v])=>({key,count:uniqueRecords(v.group).length,labels:uniqueRecords(v.group).map(x=>x.label),lat:v.group.anchor.c.anchor.lat,lng:v.group.anchor.c.anchor.lng,offset:[v.placement.dx,v.placement.dy],clearOfSymbols:v.placement.free}))};
   }
   function schedule(){if(!pending){pending=true;win.requestAnimationFrame(refresh);}}
-  map.on('layeradd layerremove',e=>{if(pathType(e.layer))schedule();});
+  map.on('layeradd layerremove',e=>{if(pathType(e.layer)||e.layer instanceof L.Marker&&![pane,fallbackPane].includes(e.layer.options?.pane))schedule();});
   map.on('zoomend moveend resize',schedule);
   doc.getElementById('mapLayerTerritory').addEventListener('change',schedule);
+  doc.getElementById('mapLayerEvents').addEventListener('change',schedule);
   doc.getElementById('toggleTerritorialFootprints').addEventListener('change',schedule);
   win.atlasAreaReadabilityAudit=()=>JSON.parse(JSON.stringify(audit));
   schedule();
  }
- return Object.freeze({tiny,near,visible,groupLocators,crowdedKeys,install});
+ return Object.freeze({tiny,near,visible,groupLocators,locatorPlacement,crowdedKeys,install});
 });

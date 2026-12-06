@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {tiny,near,visible,groupLocators,crowdedKeys}=require('../js/atlas-area-readability.js');
+const {tiny,near,visible,groupLocators,locatorPlacement,crowdedKeys}=require('../js/atlas-area-readability.js');
 const b=(key,x,y,w,h)=>({key,x,y,w,h});
 assert(tiny(b('island',0,0,1,1)));
 assert(tiny(b('island',0,0,8,10)));
@@ -21,4 +21,10 @@ assert.deepEqual([...crowdedKeys([b('a',0,0,6,6),b('b',3,0,6,6),b('c',5,5,6,6)])
 assert.equal(crowdedKeys([b('a',0,0,6,6),b('a',1,1,6,6),b('b',3,0,6,6)]).size,0);
 assert.equal(crowdedKeys([b('a',0,0,6,6),b('b',3,0,6,6),b('huge',0,0,100,100)]).size,0);
 assert.equal(crowdedKeys([b('a',0,0,6,6),b('b',80,0,6,6),b('c',0,80,6,6)]).size,0);
+const size={x:200,y:200},g={x:100,y:100};
+assert.deepEqual([locatorPlacement(g,[],size).dx,locatorPlacement(g,[],size).dy],[0,0]);
+const shifted=locatorPlacement(g,[b('event',86,86,28,28)],size);
+assert(shifted.free&&Math.hypot(shifted.dx,shifted.dy)>0);
+assert(!near(shifted.box,b('event',86,86,28,28),2));
+assert.equal(locatorPlacement(g,[],size,()=>false),null);
 console.log('PASS screen thresholds, component visibility, bounded locator grouping, distinct-record crowding, no large-region grouping');

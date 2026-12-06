@@ -148,9 +148,10 @@ try:
     ready(1750);frame(5.1,-1.3,5);results['gold-coast-regional']=report('gold-coast-regional')
     if MODE!='baseline':
         assert results['gold-coast-regional']['crowded']>0
-        assert any(x['count']>1 for x in results['gold-coast-regional']['locators']),results['gold-coast-regional']['locators']
+        assert any(x['count']>1 and x['clearOfSymbols'] for x in results['gold-coast-regional']['locators']),results['gold-coast-regional']['locators']
+        assert any(any(x['offset']) for x in results['gold-coast-regional']['locators']), 'dense coast needs collision avoidance'
         toggle('mapLayerEvents')
-        t=w.until(lambda _:target(multiple=True));mouse(t)
+        t=w.until(lambda _:target(multiple=True));assert t['clearOfSymbols'];mouse(t)
         w.until(lambda _:js("return !!document.querySelector('.atlas-locator-menu')"))
         shot('gold-coast-record-list');menu_or_dossier(t)
         toggle('mapLayerEvents')

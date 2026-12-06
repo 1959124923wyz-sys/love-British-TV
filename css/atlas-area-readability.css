@@ -38,3 +38,8 @@
 }
 .atlas-locator-menu button:focus-visible{outline:2px solid #fff0b2;outline-offset:1px}
 #map .atlas-locator-popup .leaflet-popup-content-wrapper,#map .atlas-locator-popup .leaflet-popup-tip{background:#102438;color:#e5edf5}
+
+.atlas-locator-wrap{display:block;position:relative;width:26px;height:26px;overflow:visible}
+.atlas-locator-leader{position:absolute;left:13px;top:13px;height:1.5px;transform-origin:left center;background:#dce5ef;box-shadow:0 0 1px #102438;pointer-events:none}
+.atlas-locator-anchor{position:absolute;width:4px;height:4px;margin:-2px;border-radius:50%;background:#dce5ef;box-shadow:0 0 0 1px #102438;pointer-events:none}
+.atlas-locator-face{z-index:1}
