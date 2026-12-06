@@ -164,8 +164,7 @@ def run(browser,mobile):
         missing=[f for f in facts if f not in text]
         assert not missing,(MODE,device,rid,missing,text)
         if rid in NEW:
-            assert p.locator('#dossierBody [data-story-open]').count()==1
-            assert p.locator('#dossierBody [data-story-open="E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899"][data-story-source="E19-GUI-1838-INDENTURE-ARRIVAL"]').count()==1
+            assert p.locator('#dossierBody [data-story-open]').count()==0
             assert p.locator('#dossierBody [data-locate-event]').count()==0
         assert p.locator('#dossierBody .source-details').count()==1
         click('#dossierBody .source-details summary')
@@ -293,17 +292,6 @@ def run(browser,mobile):
                     route_dossier(rid,coords,facts,url)
                     for tag,lat,lon,z in COAST_VIEWS[rid]:
                         route_dossier(rid,coords,facts,url,view=(lat,lon,z),tag=tag)
-                    # New route opens the already approved broad indenture story, not a research draft.
-                    set_view(*PRIMARY[rid]);point(route_pixel(rid))
-                    p.wait_for_function("(id)=>atlasStoryBridge.selectedEventId()===id",arg=rid)
-                    entry='#dossierBody [data-story-open="E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899"][data-story-source="E19-GUI-1838-INDENTURE-ARRIVAL"]'
-                    p.locator(entry).wait_for(state='visible')
-                    click(entry)
-                    p.locator('.major-story-article[data-story-id="E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899"]').wait_for(state='visible')
-                    p.screenshot(path=str(OUT/f'routes-b08-{MODE}-{device}-{rid}-story.png'))
-                    click('.major-story-article [data-story-return]')
-                    p.wait_for_function("(id)=>atlasStoryBridge.selectedEventId()===id",arg="E19-GUI-1838-INDENTURE-ARRIVAL")
-                    ensure_map()
             for eid in events:
                 p.wait_for_function("(id)=>window.HistoryStories.isLinkedEvent({id},'event')",arg=eid)
                 event_path(eid,story,year,rid)

@@ -4445,7 +4445,6 @@ async function boot(){
     if(!response.ok)throw new Error('Batch08 route dossiers missing');
     const doc=await response.json();
     const expected=new Map([["B08-1838-HESPERUS-CALCUTTA-DEMERARA",[1838,[[22.56263,88.36304],[6.80448,-58.15527]],[[[20.5,88.3],[15,88.3]],[[12,-49],[8,-56.5]]],["B08-BL-F728","B08-RHS-DIARY","B08-BOMBAY-18391123","B08-GUYANA-NT","B08-GUYANA-NAG","B08-GEO-SANDHEADS","B08-GEO-DEMERARA","B08-GEO-GSHHG"],["加尔各答（城市参考）","德梅拉拉／乔治敦（区域参考）"],"1838年1月29日离加尔各答；5月5日官方抵达纪念口径"]]]);
-    const registry=await fetchModern20cReviewRegistry();
     const {sources,routes}=doc;
     const sourceIds=new Set((sources||[]).map(s=>s.id));
     const ids=new Set((routes||[]).map(r=>r.id));
@@ -4463,9 +4462,7 @@ async function boot(){
          !equal(r.valid_years,[e[0]])||!equal(r.coords,e[1])||!equal(r.segments,e[2])||
          !equal(r.source_ids,e[3])||!equal(r.endpoint_labels,e[4])||r.date_label!==e[5]||
          !r.name||!r.note||!r.source_ids.every(id=>sourceIds.has(id))||
-         !equal(r.related_event_ids,[])||r.story_id!=="E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899"||r.story_entry_event_id!=="E19-GUI-1838-INDENTURE-ARRIVAL"||r.port_calls!==undefined||
-         !registry.topics.some(t=>t.id===r.story_id&&t.status==='published'&&t.publication_review==='approved'&&t.event_ids.includes(r.story_entry_event_id))||
-         !serialPreviewByDecade.get(1830).events?.some(v=>v.id===r.story_entry_event_id)||
+         !equal(r.related_event_ids,[])||r.story_id!==undefined||r.story_entry_event_id!==undefined||r.port_calls!==undefined||
          r.travel_mode!=="sea"||
          r.route_kind!=="documented-endpoints-connection"||
          r.category!=="voyage"||
