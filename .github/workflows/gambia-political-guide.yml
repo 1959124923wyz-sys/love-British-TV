@@ -1,0 +1,39 @@
+name: Gambia T054 political geography and public desktop
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e20-t054-gambia-groundnut-tax-labour-1900-1965.json'
+      - 'scripts/test_gambia_political_guide.cjs'
+      - 'scripts/browser_gambia_political_guide.py'
+      - '.github/workflows/gambia-political-guide.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node scripts/test_gambia_political_guide.cjs
+          node scripts/test_20c_t054.cjs
+  desktop:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/gambia-political-guide.log 2>&1 &
+          python3 scripts/browser_gambia_political_guide.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gambia-political-guide-desktop
+          path: browser-smoke-results/gambia-political-guide-*.png
+          if-no-files-found: ignore
