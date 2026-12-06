@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'data/stories/serial/e18-t05-garifuna-forced-exile-1763-1797.json'
+      - 'data/stories/serial/chronology-preview-garifuna-1763-1797.json'
+      - 'research/continuity/1763-1797-garifuna/**'
+      - 'scripts/test_18c_garifuna_deportation_map.js'
+      - 'scripts/browser_e18_t05_publication_gate.py'
+      - 'docs/research/E18_T05_PUBLICATION_EVIDENCE_20261206.md'
       - '.github/workflows/garifuna-geography-guide.yml'
 permissions:
   contents: read
@@ -13,12 +18,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Guide-only diff, sources and review-state contract
+      - name: Evidence-only diff, provenance, geometry and review-state contract
         run: |
           python3 - <<'PY'
           import json, subprocess
           from pathlib import Path
-          base='530791220683e3ff9fe9ae56107c29dab83dc9c5'
+          base='3f9bec37998e69107858e85954243781a522fd13'
           d='data/stories/serial/'
           p=d+'e18-t05-garifuna-forced-exile-1763-1797.json'
           def read(path):
@@ -26,9 +31,16 @@ jobs:
           def old(path):
               return json.loads(subprocess.check_output(['git','show',base+':'+path]))
           a=read(p)
-          g=a.pop('geography_guide')
-          assert a==old(p),'Original article, sources or status changed'
-          assert len(a['sections'])==26 and len(a['sources'])==24 and len(a['related_event_ids'])==23
+          g=a['geography_guide']
+          before=old(p)
+          assert a['id']==before['id'] and a['schema']==before['schema']
+          assert a['related_event_ids']==before['related_event_ids']
+          assert [s['id'] for s in a['sections']]==[s['id'] for s in before['sections']]
+          assert [len(s['paragraphs']) for s in a['sections']]==[len(s['paragraphs']) for s in before['sections']]
+          assert {s['id'] for s in before['sources']} <= {s['id'] for s in a['sources']}
+          assert a['editorial_status']==before['editorial_status']
+          assert len(a['topic_source_claims'])==26
+          assert len(a['sections'])==26 and len(a['sources'])==28 and len(a['related_event_ids'])==23
           assert (a['publication_status'],a['publication_review'],a['publication_approval'])==('research_only','not_submitted','not_submitted')
           idx=d+'preview-18c-index.json'
           t=next(x for x in read(idx)['stories'] if x['id']==a['id'])
@@ -37,15 +49,29 @@ jobs:
           assert not any(x['id']==a['id'] for x in read(d+'index.json')['topics'])
           dataset=d+'chronology-preview-garifuna-1763-1797.json'
           e=read(dataset)
-          assert e==old(dataset)
+          prior=old(dataset)
+          assert e['publication']==prior['publication'] and e['editorial_status']==prior['editorial_status']
+          assert [x['id'] for x in e['events']]==[x['id'] for x in prior['events']]
+          allowed={'name','control_state','description','short_description','source_ids','historical_context_limit'}
+          for new,orig in zip(e['events'],prior['events']):
+              assert {k:v for k,v in new.items() if k not in allowed}=={k:v for k,v in orig.items() if k not in allowed}
+              assert set(orig['source_ids'])<=set(new['source_ids'])
+          assert all(e['statistics'][k]==v for k,v in prior['statistics'].items())
+          transition='research/continuity/1763-1797-garifuna/BRITISH_GARIFUNA_EXILE_LAND_CONTROL_TRANSITIONS.json'
+          now=read(transition); was=old(transition)
+          assert now['status']==was['status']
+          assert now['georeferenced_historic_boundaries_approved']==was['georeferenced_historic_boundaries_approved']
+          assert len(now['transitions'])==len(was['transitions'])==23
+          for n,o in zip(now['transitions'],was['transitions']):
+              assert {k:v for k,v in n.items() if k not in {'evidence','control_state'}}=={k:v for k,v in o.items() if k not in {'evidence','control_state'}}
           assert e['routes']==[] and e['colonial_polygons']==[] and e['places']==[]
           assert len(e['events'])==23
           events={x['id']:x for x in e['events']}
           keys={x['id'] for x in a['sources']}
-          assert len(keys)==24 and keys=={s['id'] for s in e['sources']}
+          assert len(keys)==28 and keys=={s['id'] for s in e['sources']}
           assert g['schema']=='atlas-story-geography-guide-v1'
           assert 60<=len(g['summary'])<=180 and g['source_keys'] and set(g['source_keys'])<=keys
-          assert all(x in g['summary'] for x in ('Yurumein','小安的列斯','格林纳丁斯','西加勒比海','非船只实际航线或历史疆界'))
+          assert all(x in g['summary'] for x in ('Yurumein','小安的列斯','1773年','1779—1783年','洪都拉斯'))
           ids=['E18C-GAR-'+x for x in ('1795-DORSETSHIRE-TAKEN','1795-SETON-EXTIRPATION','1796-BALICEAUX-MASS-DETENTION','1797-APR-ROATAN-ARRIVE','1797-TRUJILLO-REBUILD')]
           assert [x['event_id'] for x in g['places']]==ids
           assert set(ids)<=set(t['event_ids'])==set(a['related_event_ids'])
@@ -63,15 +89,41 @@ jobs:
               assert item['publication_status']=='research_only'
           assert 'WO 1/83' in g['places'][1]['note'] and '主张' in g['places'][1]['note']
           assert '饥渴与疾病' in g['places'][2]['note'] and '妇孺' in g['places'][2]['note']
-          assert '11日、12日两说' in g['places'][3]['note']
+          assert all(x in g['places'][3]['note'] for x in ('4月12日','Sáenz','Taylor','11日'))
           assert '交涉' in g['places'][4]['note'] and '延续' in g['places'][4]['note']
           refs=g['archive_references']
-          assert len(refs)==5 and all(x['url'].startswith('https://') and x['access'] for x in refs)
+          assert len(refs)==9 and all(x['url'].startswith('https://') and x['access'] for x in refs)
           assert 'Article IX' in refs[0]['title'] and 'WO 1/83' in refs[1]['title']
           assert '原始信件未独立调阅' in refs[1]['access']
-          print('PASS: only geography guide added; original 26 sections, 24 sources, 23 event records, review gate, four reference points and one text-only policy row intact.')
+          # Freeze all non-editorial fields against the independently reviewed db9b82aa candidate.
+          reviewed='db9b82aa3f7ff513abb3025e5a012eb1d23a81fb'
+          def reviewed_json(path):
+              return json.loads(subprocess.check_output(['git','show',reviewed+':'+path]))
+          prev=reviewed_json(dataset)
+          assert {k:v for k,v in e.items() if k not in {'events','sources'}}=={k:v for k,v in prev.items() if k not in {'events','sources'}}
+          for n,o in zip(e['events'],prev['events']):
+              permit={'name','description','short_description','control_state'}
+              if n['id']=='E18C-GAR-1796-JUN-SURRENDER': permit.add('source_ids')
+              if n['id']=='E18C-GAR-1797-OCT-206-ON-ROATAN': permit.add('historical_context_limit')
+              assert {k:v for k,v in n.items() if k not in permit}=={k:v for k,v in o.items() if k not in permit},n['id']
+              assert set(o['source_ids'])<=set(n['source_ids'])
+          for current,previous in [(e['sources'],prev['sources']),(a['sources'],reviewed_json(p)['sources'])]:
+              assert len(current)==len(previous)==28
+              for n,o in zip(current,previous):
+                  permit={'access'} if n['id'] in {'18CGAR-TAYLOR-ROATAN','18CGAR-BELIZE'} else set()
+                  assert {k:v for k,v in n.items() if k not in permit}=={k:v for k,v in o.items() if k not in permit}
+          prev_geo=reviewed_json(transition)
+          assert {k:v for k,v in now.items() if k!='transitions'}=={k:v for k,v in prev_geo.items() if k!='transitions'}
+          for n,o in zip(now['transitions'],prev_geo['transitions']):
+              assert {k:v for k,v in n.items() if k not in {'evidence','control_state'}}=={k:v for k,v in o.items() if k not in {'evidence','control_state'}}
+          for fixed in ['research/18c/consolidated/series/T05.json','research/18c/consolidated/COMPLETE_1126_ARCHIVE_CROSSWALK.csv']:
+              assert Path(fixed).read_bytes()==subprocess.check_output(['git','show',reviewed+':'+fixed]),fixed
+          print('PASS db9b82aa freeze: every coordinate, year, geometry, event identity, raw research record, numeric statistic and approval unchanged.')
+          print('PASS: 26 sections, 28 sources, 23 event records, original provenance and geometry unchanged; independent review gate intact.')
           PY
           node scripts/test_18c_garifuna_deportation_map.js
+          python3 scripts/audit_18c_garifuna_original_A_sources.py
+          python3 scripts/audit_spatial_semantics.py --strict
   desktop:
     needs: evidence
     runs-on: ubuntu-24.04
@@ -134,7 +186,7 @@ jobs:
               assert not rows[0].find_elements(By.CSS_SELECTOR,'button')
               assert js("return window.atlasStoryBridge.eventById(arguments[0]).lat===null",policy)
               guide=driver.find_element(By.CSS_SELECTOR,g)
-              assert all(x in guide.text for x in ('Yurumein','Balliceaux','Roatán','Trujillo','11日、12日两说'))
+              assert all(x in guide.text for x in ('Yurumein','Balliceaux','Roatán','Trujillo','4月12日','Sáenz','Taylor','11日'))
               driver.save_screenshot(str(out/'garifuna-guide-overview.png'))
               for i,(eid,year) in enumerate(zip(ids,(1795,1796,1797,1797))):
                   button=hit(g+' [data-story-index-event="'+eid+'"]')
@@ -176,6 +228,10 @@ jobs:
               driver.save_screenshot(str(out/'garifuna-guide-failure.png'));raise
           finally:driver.quit()
           PY
+      - name: Ordinary URL publication gate (expected BLOCKED, not a release pass)
+        run: |
+          python3 -m http.server 8767 --bind 127.0.0.1 >/tmp/garifuna-public-gate.log 2>&1 &
+          python3 scripts/browser_e18_t05_publication_gate.py --base-url http://127.0.0.1:8767/ --mode blocked
       - if: always()
         uses: actions/upload-artifact@v4
         with:
