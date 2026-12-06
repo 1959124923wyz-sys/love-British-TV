@@ -201,8 +201,11 @@ def run(browser,mobile):
         p.locator('.major-story-article[data-story-id="'+story+'"]').wait_for(state='visible')
         p.screenshot(path=str(OUT/f'routes-{MODE}-{device}-{eid}-story.png'))
         click('.major-story-article [data-story-return]')
-        p.wait_for_function("([id,y])=>atlasStoryBridge.selectedEventId()===id&&atlasStoryBridge.currentYear()===y",arg=[eid,year])
-        print('EVENT_POINTER_RETURN',MODE,device,eid,json.dumps(q),story,flush=True)
+        # Desktop returns to the record's own dated year; narrow reading restores
+        # the map frame at entry. In R15 the original event is dated 1607.
+        return_year=year if mobile else int(event['year'])
+        p.wait_for_function("([id,y])=>atlasStoryBridge.selectedEventId()===id&&atlasStoryBridge.currentYear()===y",arg=[eid,return_year])
+        print('EVENT_POINTER_RETURN',MODE,device,eid,json.dumps(q),story,'year',return_year,flush=True)
         ensure_map()
     try:
         for year,rid,coords,events,story,facts,url in CASES:
