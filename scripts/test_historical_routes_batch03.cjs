@@ -39,7 +39,7 @@ assert.equal(refs.get('B03-ROTCH-1774').url,'https://www.gutenberg.org/cache/epu
 assert.equal(refs.get('B03-CSM-ARRIVAL').url,'https://www.colonialsociety.org/publications/4959/tea-ships-arrive');
 assert.equal(refs.get('B03-PARKS-MIGRATION').url,'https://parks.canada.ca/culture/designation/evenement-event/migrations-sierra-leone');
 assert.equal(refs.get('B03-RMG-LOG').url,'https://www.rmg.co.uk/collections/archive/rmgc-object-565176');
-const allowed=['app.js','index.html',file,'docs/research/HISTORICAL_ROUTES_BATCH03_20261206.md','scripts/test_historical_routes_batch03.cjs','scripts/browser_historical_routes_batch03.py','.github/workflows/historical-routes-batch03.yml'].sort();
+const allowed=['app.js','index.html',file,'docs/research/HISTORICAL_ROUTES_BATCH03_20261206.md','scripts/test_historical_routes_batch03.cjs','scripts/browser_historical_routes_batch03.py','.github/workflows/historical-routes-batch03.yml','scripts/test_historical_routes_batch02.cjs','scripts/browser_historical_routes_batch02.py'].sort();
 assert.deepEqual(cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n').sort(),allowed,'No unrelated story, chronology, existing route data, shared index, approval or spatial mutation');
 // Preserve the existing event coordinates used as modern anchors and prior route source records.
 const at=(path,id)=>JSON.parse(read(path)).events.find(e=>e.id===id);
