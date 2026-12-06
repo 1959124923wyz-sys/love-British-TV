@@ -16,7 +16,7 @@ CASES=[
 ]
 def browser():
     opts=Options()
-    for arg in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020','--incognito'):
+    for arg in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'):
         opts.add_argument(arg)
     return webdriver.Chrome(options=opts)
 def js(d,code,*args): return d.execute_script(code,*args)
@@ -74,7 +74,7 @@ for i,(y,s,e) in enumerate(CASES):
     except Exception:
         d.save_screenshot(str(OUT/f'early-share-{y}-copy-failure.png'));raise
     finally:d.quit()
-    # Separate incognito browser, no prior app state; open the actual copied URL.
+    # Separate fresh WebDriver profile, no prior app state; open the actual copied URL.
     d=browser()
     try:
         d.get(link);ready(d,y);article(d,y,s)
