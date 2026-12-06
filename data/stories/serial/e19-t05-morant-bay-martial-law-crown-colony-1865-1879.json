@@ -8,6 +8,56 @@
   "period": "1865—1870年代",
   "subtitle": "两章史事：乡村抗议与殖民镇压／皇家委员会追责与土地政制",
   "lead": "1865年牙买加东部黑人小农与劳工针对税负、土地和不公司法组织请愿。10月11日Morant Bay的冲突引来总督Eyre宣布戒严，英军与殖民武装实施大规模处刑、鞭打和焚屋。1866年皇家委员会及英国议会记录了这场镇压的责任争议；随后的王室殖民地改革又将政治权力集中于总督及英国政府。",
+  "geography_guide": {
+    "schema": "atlas-story-geography-guide-v1",
+    "summary": "牙买加位于加勒比海；莫兰特湾在岛东南岸，当时属圣托马斯东教区，斯托尼古特是附近内陆村落。解放后的黑人小农借浸礼会、村社请愿和跨教区集会争取土地、工资与司法公正。1865年戒严公告覆盖萨里郡但排除金斯敦；议员戈登从金斯敦的普通司法辖区被移交莫兰特湾军法庭，引发法律争议。下列地点仅作地理参照。",
+    "source_keys": [
+      "19C-T05-JNHT-STONY",
+      "19C-T05-CAMBRIDGE",
+      "19C-T05-HANSARD66"
+    ],
+    "places": [
+      {
+        "event_id": "E19-T05-1865-OCT10-PETITION",
+        "label": "内陆村社 · 斯托尼古特",
+        "note": "保罗·博格尔任浸礼会执事；村民借教会和请愿表达土地、工资及司法诉求。",
+        "source_keys": [
+          "19C-T05-JNHT-STONY",
+          "19C-T05-CAMBRIDGE",
+          "19C-T05-DISPATCH"
+        ]
+      },
+      {
+        "event_id": "E19-T05-1865-OCT17-GORDON-SURRENDER",
+        "label": "岛南港城 · 金斯敦",
+        "note": "安德希尔集会的城市节点；戒严公告排除金斯敦，戈登在此投案被拘。",
+        "source_keys": [
+          "19C-T05-CAMBRIDGE",
+          "19C-T05-DISPATCH",
+          "19C-T05-GEONAMES-KINGSTON"
+        ]
+      },
+      {
+        "event_id": "E19-T05-1865-OCT21-GORDON-TRIAL",
+        "label": "东南岸 · 莫兰特湾",
+        "note": "当地原有教区司法；戒严期间军法庭审理戈登，跨辖区移送成为追责争议。",
+        "source_keys": [
+          "19C-T05-JNHT-COURT",
+          "19C-T05-CAMBRIDGE",
+          "19C-T05-COMMISSION"
+        ]
+      },
+      {
+        "event_id": "E19-T05-1865-OCT13-MARTIAL-LAW",
+        "label": "萨里郡 · 戒严公告范围（文字）",
+        "note": "1865年10月13日公告排除金斯敦；未核定当年界线，不画辖区边界。",
+        "source_keys": [
+          "19C-T05-CAMBRIDGE",
+          "19C-T05-DISPATCH"
+        ]
+      }
+    ]
+  },
   "sections": [
     {
       "id": "antecedents",
@@ -18,12 +68,15 @@
       "paragraphs": [
         "奴隶制废除后的牙买加并未实现平均的土地和财富分配。乡村小农争取可负担的耕地，劳工则面对工资压低、税款及法庭费用。英国殖民行政同种植园产权和地方司法紧密相连。",
         "1865年，名为Underhill meetings的多地集会讨论税负、劳动条件、土地政策和政治代表。[[E19-T05-1865-UNDERHILL-MEETINGS|春夏持续的乡村申诉动员]]，把地方经济问题带入全岛政治争论。",
-        "George William Gordon既是牙买加立法机构的成员，也是总督Eyre的公开批评者；Paul Bogle则是Stony Gut的浸礼会执事和基层组织者。二人身份、活动地点和所承担的法律责任各不相同。"
+        "George William Gordon既是牙买加立法机构的成员，也是总督Eyre的公开批评者；Paul Bogle则是Stony Gut的浸礼会执事和基层组织者。二人身份、活动地点和所承担的法律责任各不相同。",
+        "莫兰特湾位于牙买加东南岸的圣托马斯教区，斯托尼古特（Stony Gut）是其附近的内陆乡村，而西班牙镇位于更西面的岛南部，当时是殖民地行政中心。牙买加国家遗产信托记载，保罗·博格尔、其兄弟摩西与村民曾前往西班牙镇，试图向总督爱德华·艾尔反映教区所受的不公待遇。地方小农及教会组织的政治诉求，早于1865年10月法院前的冲突。"
       ],
       "source_keys": [
         "19C-T05-CAMBRIDGE",
         "19C-T05-JNHT",
-        "19C-T05-JIS-BOGLE"
+        "19C-T05-JIS-BOGLE",
+        "19C-T05-JNHT-STONY",
+        "19C-T05-JNHT-COURT"
       ]
     },
     {

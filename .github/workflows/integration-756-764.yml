@@ -1,0 +1,23 @@
+name: Pinned draft integration 756-764 (no deployment)
+on:
+  pull_request:
+    paths:
+      - 'scripts/test_integration_756_764.cjs'
+      - '.github/workflows/integration-756-764.yml'
+      - 'docs/research/INTEGRATION_756_764_QA.md'
+permissions:
+  contents: read
+jobs:
+  pinned-draft-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch pinned source commits if not already available
+        run: |
+          for sha in 842d29a64c5be1a1aafcb9d3c35b2359ff5a2131 9d11d4819d80e5134fd2603da5bc382351844333 d0267cac1ebefd9e7e4d4b4c1e40d2dbfd2b69b8 5fd2c290612dc146061579cc45dc604a998c2c42 3439b26947f9afa1569f8a7cd97be93f12efcdee f07d14b19139f6c99b5ef033709ddcfc534e1154 f7faab516f691a45a274b07df281e592fd711be8 f68433d2b5f204f40ea0f3b76bd34e99c0dd0e06 895ac5abd0d28b0053dad1d9c9dcea6f13000540; do
+            git cat-file -e "$sha^{commit}" 2>/dev/null || git fetch --no-tags origin "$sha"
+          done
+      - run: node scripts/test_integration_756_764.cjs

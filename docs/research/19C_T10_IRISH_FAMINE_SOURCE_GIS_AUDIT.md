@@ -66,3 +66,11 @@
 - [Pages #45003796678](https://github.com/1959124923wyz-sys/love-British-TV/actions/runs/45003796678)：**build=success；deploy=success**；正式地图 [1847年](https://1959124923wyz-sys.github.io/love-British-TV/?year=1847) 和 [1861年](https://1959124923wyz-sys.github.io/love-British-TV/?year=1861) 不需编审预览。母篇 `E19-T10-IRISH-FAMINE-EVICTIONS-ESTATES` `published/approved`；章节T10.1及T10.2均 `published_new`。
 - **冻结本轮制成品总量**：28节84段、50具名来源、34自然语言历史事件内链、28旧ID复用、6新1861事件、1个具名Letterkenny点，零新历史地籍主权面。旧版七节饥荒稿仍为未批准母篇，不重复公开。
 - 法令形成、司法执行、地产司法出售、房屋毁损及受害者实际入院需分别查证。旧研究6项问题继续保留，具体卷宗详 [T10_NEXT_ACTIONS](../../research/19c/consolidated/T10_NEXT_ACTIONS.md)。
+
+
+## 2026-12-05 地理短导读与内容维护草稿（主编79）
+- 保留已发布T10母篇的28节、84段、34个正文锚点、历史年表及现有地理图元；旧七节稿不修改。仅草稿PR，不重新出版。
+- 增补可选地理导读：短导语、五个按西南至西北排列的现有地点按钮，复用地图定位和年份切换；未添加航线、灾区界线、地籍或面积。
+- 史料补充：[Atlas of the Great Irish Famine 1845–1852](https://www.ucc.ie/en/cacsss/research/researchimpact/atlasofthegreatirishfamine1845-1852/)；[Greatest ravages: the 1851 census and Famine Mortality](https://www.rte.ie/history/post-famine/2020/0915/1165372-greatest-ravages-the-1851-census-and-famine-mortality/)；[Treasures of the Strokestown Famine Archive](https://strokestownpark.ie/treasures-of-the-strokestown-famine-archive/)；[1847: A tragic year at Grosse Île](https://parks.canada.ca/lhn-nhs/qc/grosseile/~/link.aspx?_id=016D729DA1874BADAE45951A02897549&_z=z)；[Grosse Île: Frequently Asked Questions](https://parks.canada.ca/lhn-nhs/qc/grosseile/visit/info/faq)。原地方行动研究细化至1846年请愿和赴伦敦募款；庄园博物馆原档编号及加拿大检疫统计分列。
+- 人口口径：1841/1851全岛两次普查净减1,622,739（约19.8%），不是死亡总数；格罗斯岛5424为墓葬最大估计，含检疫船死者；1490是斯特罗克斯敦庄园计划涉及佃户人数，不是逐佃执行令或航程死亡数。
+- 可复用规范：docs/research/STORY_GEOGRAPHY_GUIDE_TEMPLATE.md；新增静态和桌面回归断言。实际CI结果以PR为准。

@@ -6,8 +6,9 @@
  const storyByEvent=new Map();
  const storyMeta=new Map();
  const storyCache=new Map();
- let sourceEventId=null, lastStoryId=null, readingScroll=0, returnStoryId=null;
- let chronologyExpanded=false;
+ let sourceEventId=null, lastStoryId=null, readingScroll=0, returnStoryId=null,returnEventId=null;
+ let chronologyExpanded=false,chronologyScroll=0;
+ let readingAnchor=null;
  let clickTimer=null, requestSerial=0, preview=null;
  function cancelPendingClick(){if(clickTimer!==null){clearTimeout(clickTimer);clickTimer=null;}}
  function closePreview(){if(preview){preview.remove();preview=null;}}
@@ -57,7 +58,7 @@
   ++requestSerial;
   closePreview();
   document.getElementById('workspace').classList.remove('story-reading');
-  if(typ!=='event')returnStoryId=null;
+  if(typ!=='event'||item?.id!==returnEventId){returnStoryId=null;returnEventId=null;}
   if(!returnStoryId||!storyMeta.has(returnStoryId))return;
   const body=activeBody();
   if(!body)return;
@@ -69,13 +70,13 @@
   ++requestSerial;
   closePreview();
   document.getElementById('workspace').classList.remove('story-reading');
-  returnStoryId=null;
+  returnStoryId=null;returnEventId=null;
   sourceEventId=null;
   lastStoryId=null;
-  chronologyExpanded=false;
+  chronologyExpanded=false;chronologyScroll=0;readingAnchor=null;
  }
  function removeInlineEventAction(){
-  activeBody().querySelector('.story-inline-action')?.remove();
+  activeBody().querySelectorAll('.story-inline-action').forEach(n=>n.remove());
  }
  function showInlineEventAction(item,anchor){
   removeInlineEventAction();
@@ -194,6 +195,29 @@
    '<summary>专题史事年表 · '+years.size+'个年份 / '+found.length+'项关联事件</summary>'+
    '<div class="story-chronology-scroll">'+markup+'</div></details>';
  }
+ function storyGeographyHtml(article){
+  // Optional short guide: no geometry or new event IDs are created here.
+  const g=article.geography_guide;
+  if(!g||g.schema!=='atlas-story-geography-guide-v1'||typeof g.summary!=='string'||!g.summary.trim()||!Array.isArray(g.places))return '';
+  const allowed=new Set(storyMeta.get(article.id)?.event_ids||[]);
+  const sourceIds=new Set((article.sources||[]).map(s=>s.id));
+  const cited=keys=>Array.isArray(keys)&&keys.length>0&&keys.every(k=>sourceIds.has(k));
+  if(!cited(g.source_keys))return '';
+  const seen=new Set();
+  const places=g.places.filter(p=>{
+   if(!p||typeof p.event_id!=='string'||!allowed.has(p.event_id)||seen.has(p.event_id)||typeof p.label!=='string'||!p.label.trim()||typeof p.note!=='string'||!cited(p.source_keys))return false;
+   seen.add(p.event_id);return true;
+  }).slice(0,6);
+  if(!places.length)return '';
+  const rows=places.map(p=>{
+   const e=eventInMemory(p.event_id);
+   const content='<strong>'+esc(readerFriendly(p.label))+'</strong><small>'+esc(readerFriendly(p.note))+'</small>';
+   return e&&Number.isFinite(e.lat)&&Number.isFinite(e.lng)&&Math.abs(e.lat)<=90&&Math.abs(e.lng)<=180?
+    '<li><button type="button" class="story-geography-place" data-story-index-event="'+esc(p.event_id)+'" title="定位到'+esc(Number(e.year)===1496&&Number(e.visible_from)===1497?1497:e.year)+'年地图">'+content+'</button></li>':
+    '<li class="story-geography-text">'+content+'</li>';
+  }).join('');
+  return '<section class="story-geography-guide" aria-label="地理导读"><h3>地理导读</h3><p>'+esc(readerFriendly(g.summary))+'</p><ul>'+rows+'</ul><p class="story-geography-hint">点击可定位地点可切换至事件对应地图年份；没有可靠坐标的地点仅提供文字导读。</p></section>';
+ }
  function storyHtml(article){
   // 17C predecessor links forward to the 18C successor ONLY in an explicit research preview.
   const oldStoryContinuation=article.id==='E6-T10-ACADIA'&&
@@ -306,8 +330,8 @@
     (storyMeta.get(article.id)?.public_preview?'<p class="story-subtitle" data-public-preview="true">公开初稿 · 史料独立复核尚未完成</p>':'')+
     (storyHeadline(article)!==article.title?'<details class="atlas-complete-title"><summary>完整专题题名</summary><p>'+esc(article.title)+'</p></details>':'')+
     '<p class="story-subtitle">'+esc(readerFriendly(article.subtitle))+'</p>'+
-    '<p class="story-lead">'+esc(readerFriendly(article.lead))+'</p></header>'+
-    relatedMarkup+storyChronologyHtml(article)+quantitativeHistoryHtml(article)+
+    '<p class="story-lead">'+esc(readerFriendly(article.lead))+'</p><p class="story-navigation-status" role="status" hidden></p></header>'+
+    storyGeographyHtml(article)+relatedMarkup+storyChronologyHtml(article)+quantitativeHistoryHtml(article)+
     '<div class="story-body">'+article.sections.map(sec=>
      '<section class="story-section" id="story-section-'+esc(sec.id)+'"><h3 title="'+esc(window.AtlasReaderCopy.label(sec.heading))+'">'+esc(sectionHeadline(sec.heading))+'</h3>'+
       sec.paragraphs.map(p=>readerFriendly(p)).filter(Boolean).map(p=>'<p>'+renderInline(p)+'</p>').join('')+
@@ -333,12 +357,12 @@
    sourceEventId=current&&eventInMemory(current)?current:
      metaEventIds.find(eventId=>eventInMemory(eventId))||null;
    readingScroll=0;
-   chronologyExpanded=false;
+   chronologyExpanded=false;chronologyScroll=0;readingAnchor=null;
   }
   closePreview();
-  returnStoryId=null;lastStoryId=id;
+  returnStoryId=null;returnEventId=null;lastStoryId=id;
   document.getElementById('workspace').classList.add('story-reading');
-  window.atlasStoryBridge?.clearSelectedEventYear?.();
+  window.atlasStoryBridge?.clearSelection?.();
   const container=activeBody();
   container.innerHTML='<p class="loading">正在打开历史专题……</p>';
   window.atlasStoryBridge?.showDossier?.();
@@ -352,8 +376,15 @@
    if(restore){
     const chronology=container.querySelector('.major-story-article .story-chronology');
     if(chronology)chronology.open=chronologyExpanded;
+    const scroll=chronology?.querySelector('.story-chronology-scroll');
+    if(scroll)scroll.scrollTop=chronologyScroll;
    }
    container.scrollTop=restore?readingScroll:0;
+   if(restore&&readingAnchor){
+    const saved=readingAnchor;
+    const matches=Array.from(container.querySelectorAll('['+saved.kind+']')).filter(n=>n.getAttribute(saved.kind)===saved.id);
+    matches[saved.index]?.focus({preventScroll:true});
+   }
   }catch(err){
    if(!stillCurrent())return;
    container.innerHTML='<p>历史专题暂时无法读取，请稍后再试。</p><button class="story-back" type="button" data-story-return="1">← 返回原事件</button>';
@@ -361,23 +392,37 @@
  }
  // Inline article links are deliberate navigation requests; a future event
  // advances the timeline to its own year without disclosing unsourced geography.
+ function showNavigationStatus(message=''){
+  const node=activeBody()?.querySelector('.story-navigation-status');
+  if(node){node.hidden=!message;node.textContent=message;}
+ }
+ function onPanelHidden(){cancelPendingClick();closePreview();}
+ function onYearChanged(){onPanelHidden();removeInlineEventAction();showNavigationStatus();}
  function navigateToEventYear(item){
   const bridge=window.atlasStoryBridge;
-  if(!bridge)return false;
+  if(!bridge||!item||item.year==null||!Number.isInteger(Number(item.year)))return false;
   bridge.pause?.();
-  const desired=Number(item.year);
-  if(!Number.isFinite(desired))return false;
+  // The explicitly registered 1496 prehistory appears in the first 1497 map frame.
+  const historicalYear=Number(item.year);
+  const desired=historicalYear===1496&&Number(item.visible_from)===1497?1497:historicalYear;
   if(desired!==bridge.currentYear()||!bridge.activeHasEvent(item.id)){
    bridge.clearSelectedEventYear();
    bridge.setYear(desired);
   }
-  return bridge.activeHasEvent(item.id)&&bridge.currentYear()>=desired;
+  return bridge.activeHasEvent(item.id)&&bridge.currentYear()===desired;
+ }
+ function prepareStoryNavigation(item,anchor){
+  cancelPendingClick();closePreview();removeInlineEventAction();showNavigationStatus();
+  if(navigateToEventYear(item))return true;
+  const message='该事件暂未能跳转，请检查对应年份是否已加载。';
+  showNavigationStatus(message);
+  if(anchor?.isConnected){const note=document.createElement('span');note.className='story-inline-action story-navigation-error';note.setAttribute('role','status');note.textContent=message;anchor.insertAdjacentElement('afterend',note);}
+  return false;
  }
  function focusStoryEvent(item,anchor){
-  if(!item||!navigateToEventYear(item))return;
+  if(!prepareStoryNavigation(item,anchor))return;
   readingScroll=activeBody().scrollTop;
-  removeInlineEventAction();
-  if(!Number.isFinite(item.lat)||!Number.isFinite(item.lng)){
+  if(!Number.isFinite(item.lat)||!Number.isFinite(item.lng)||Math.abs(item.lat)>90||Math.abs(item.lng)>180){
    showUnlocatedPreview(item,anchor);
    return;
   }
@@ -386,32 +431,29 @@
   showInlineEventAction(item,anchor);
  }
  function doubleOpen(item){
-  if(!item||!navigateToEventYear(item))return;
-  closePreview();
+  const anchor=arguments[1];
+  const originalLink=anchor?.matches?.('[data-story-open-event]')?anchor.previousElementSibling:anchor;
+  if(!prepareStoryNavigation(item,originalLink))return;
   readingScroll=activeBody().scrollTop;
-  chronologyExpanded=Boolean(activeBody().querySelector('.major-story-article .story-chronology')?.open);
-  returnStoryId=lastStoryId;
+  // Distinguish repeated appearances of the same event in the guide and prose.
+  const original=originalLink;
+  const kind=original?.hasAttribute?.('data-story-index-event')?'data-story-index-event':'data-story-event';
+  const same=Array.from(activeBody().querySelectorAll('['+kind+']')).filter(n=>n.getAttribute(kind)===item.id);
+  readingAnchor=original&&same.includes(original)?{kind,id:item.id,index:same.indexOf(original)}:null;
+  const chronology=activeBody().querySelector('.major-story-article .story-chronology');
+  chronologyExpanded=Boolean(chronology?.open);
+  chronologyScroll=chronology?.querySelector('.story-chronology-scroll')?.scrollTop||0;
+  returnStoryId=lastStoryId;returnEventId=item.id;
   window.atlasStoryBridge.openEvent(item);
  }
  async function returnToOrigin(){
   const meta=storyMeta.get(lastStoryId);
   const fallbackId=(meta?.event_ids||[]).find(id=>eventInMemory(id));
   const item=eventInMemory(sourceEventId)||eventInMemory(fallbackId);
-  if(item){
-   const bridge=window.atlasStoryBridge;
-   // "Return to original event" restores its own year, not the last year
-   // visited while reading later or earlier events in the article.
-   bridge.clearSelectedEventYear();
-   if(bridge.currentYear()!==Number(item.year))bridge.setYear(item.year);
-   if(bridge.activeHasEvent(item.id)){
-    returnStoryId=null;
-    bridge.openEvent(item);
-    return;
-   }
-  }
-  // Never exit the article into a blank sidebar when its source is unavailable.
-  // This can occur if story data and atlas data are temporarily out of sync.
-  if(lastStoryId)await openStory(lastStoryId,true);
+  // Keep the article visible on failure; use the same exact-year gate as all event links.
+  if(!prepareStoryNavigation(item))return;
+  returnStoryId=null;returnEventId=null;
+  window.atlasStoryBridge.openEvent(item);
  }
  document.addEventListener('click',function(e){
   const el=e.target.closest('[data-story-open],[data-story-event],[data-story-index-event],[data-story-back],[data-story-return],[data-story-preview-close],[data-story-open-event]');
@@ -421,7 +463,7 @@
    return;
   }
   if(el.hasAttribute('data-story-preview-close')){closePreview();return;}
-  if(el.hasAttribute('data-story-open-event')){doubleOpen(eventInMemory(el.dataset.storyOpenEvent));return;}
+  if(el.hasAttribute('data-story-open-event')){doubleOpen(eventInMemory(el.dataset.storyOpenEvent),el);return;}
   if(el.hasAttribute('data-story-open')){openStory(el.dataset.storyOpen,false,el.dataset.storySource);return;}
   if(el.hasAttribute('data-story-back')){openStory(returnStoryId||lastStoryId,true);return;}
   if(el.hasAttribute('data-story-return')){returnToOrigin();return;}
@@ -440,7 +482,7 @@
   if(!el)return;
   e.preventDefault();
   cancelPendingClick();
-  doubleOpen(eventInMemory(el.dataset.storyEvent||el.dataset.storyIndexEvent));
+  doubleOpen(eventInMemory(el.dataset.storyEvent||el.dataset.storyIndexEvent),el);
  });
  async function init(){
   try{
@@ -509,12 +551,12 @@
    // An event may already be open while the optional manifest is loading.
    const current=window.atlasStoryBridge?.selectedEventId?.();
    const currentEvent=eventInMemory(current);
-   if(current&&storyByEvent.has(current)&&Number(currentEvent?.year)<1800&&currentEvent?.show_dossier_sources!==true)
+   if(current&&activeBody()?.querySelector('[data-locate-event]')?.dataset.locateEvent===current&&storyByEvent.has(current)&&Number(currentEvent?.year)<1800&&currentEvent?.show_dossier_sources!==true)
     activeBody()?.querySelector('.source-details')?.remove();
    // An archive may already be open while the optional manifest is loading.
    if(window.atlasStoryBridge?.selectedEventId?.()){
     const record=eventInMemory(window.atlasStoryBridge.selectedEventId()),body=activeBody();
-    if(record&&body&&!body.querySelector('.major-story-entry')){
+    if(record&&body?.querySelector('[data-locate-event]')?.dataset.locateEvent===record.id&&!body.querySelector('.major-story-entry')){
      const markup=linkMarkupForEvent(record,'event');
      const p=body.querySelector('h2+p');
      if(markup&&p)p.insertAdjacentHTML('afterend',markup);
@@ -522,6 +564,6 @@
    }
   }catch(err){ /* Reading library is optional; the entire original atlas keeps working. */ }
  }
- window.HistoryStories={eventLinkMarkup:linkMarkupForEvent,isLinkedEvent:isLinkedEvent,onEventOpened:onEventOpened,onReset:onReset,openStory:openStory};
+ window.HistoryStories={eventLinkMarkup:linkMarkupForEvent,isLinkedEvent:isLinkedEvent,onEventOpened:onEventOpened,onReset:onReset,onPanelHidden:onPanelHidden,onYearChanged:onYearChanged,openStory:openStory};
  init();
 })();

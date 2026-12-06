@@ -6,12 +6,12 @@ const story=load('data/stories/serial/e6-t05-virginia-powhatan-slavery.json');
 assert(topic?.status==='published'&&topic.publication_review==='approved'&&topic.article_file==='data/stories/serial/e6-t05-virginia-powhatan-slavery.json');
 assert.equal(story.id,'E6-T05');assert.equal(story.schema,'atlas-major-story-v1');
 assert.equal(story.start_year,1606);assert.equal(story.end_year,1677);assert.equal(story.historical_end_year,null);
-assert.equal(story.sections.length,14);assert.equal(story.sources.length,15);assert.equal(story.topic_source_claims.length,14);
+assert.equal(story.sections.length,14);assert.equal(story.sources.length,17);assert.equal(story.topic_source_claims.length,14);
 assert(story.sections.flatMap(s=>s.paragraphs).join('').length>=5500,'entire narrative may not be reduced to placeholders');
 const ev=new Map();
 for(let year=1600;year<=1690;year+=10)for(const e of load('data/atlas-'+year+'-'+(year+9)+'.json').events)ev.set(e.id,e);
 const used=[],known=new Set(story.sources.map(s=>s.id));
-assert.equal(known.size,15);
+assert.equal(known.size,17);
 for(const s of story.sources){assert(s.url.startsWith('https://'));assert(!s.access.includes('placeholder'));}
 const numerals=/^[一二三四五六七八九十]+、/;
 for(const sect of story.sections){
@@ -58,4 +58,4 @@ for(const y of [1600,1610,1620,1630,1640,1650,1660,1670,1680,1690])assert.equal(
 const js=fs.readFileSync(path.join(root,'js/history-stories.js'),'utf8');
 assert(js.includes('function renderInline(text)')&&js.includes('function doubleOpen(item)')&&js.includes('function returnToOrigin()'));
 const app=fs.readFileSync(path.join(root,'app.js'),'utf8');assert(app.includes('map.panTo(position,{animate:true'));
-console.log('PASS Virginia-Powhatan E6-T05: 14 chapters/15 published sources/14 audited claims/36 semantic links, 12 source-backed cues, one 1610 schematic reference region; 1646/1677 NOT territorial sovereignty');
+console.log('PASS Virginia-Powhatan E6-T05: 14 chapters/17 published sources/14 audited claims/36 semantic links, 12 source-backed cues, one 1610 schematic reference region; 1646/1677 NOT territorial sovereignty');

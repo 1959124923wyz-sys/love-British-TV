@@ -21,11 +21,13 @@
   "related_story_ids": [
     "E6-T16-PROVIDENCE",
     "E6-T09-CAR",
-    "E6-T07-BARBADOS"
+    "E6-T07-BARBADOS",
+    "E6-T07-LEEWARD",
+    "E6-T05"
   ],
   "reading_note": "巴哈马政府宪法委员会载伊柳塞拉殖民1647，旅游署载1649，正文以1647—1649范围处理。1616年百慕大两名来自西印度群岛者官方记为契约仆役，不能自动写成终身世袭奴隶；1695年拿骚更名仅为地方旅游机构记述，尚未确核同期改名公告。",
   "map_note": "百慕大、伊柳塞拉及新普罗维登斯的现代代表点不是1629/1670年王室与领主实际占有全岛的地理测绘数据，绝不以现代海岛面积冒充当年英国实控面积。",
-  "lead": "百慕大的英格兰殖民始于1609年一艘本拟向弗吉尼亚运货船只的意外海难，1612年才进入有组织移民定居阶段。随后萨默斯群岛公司、地方议会、不同来源的契约劳工和1684年王室接管构成岛屿政治经济史。巴哈马则在1629年出现英王私人特许，1640年代后期迎来伊柳塞拉冒险者定居，1670年又转入卡罗来纳领主的特许治理。两者均展示殖民公司的资本、宗教移民与土地声索，但不能将法权授予理解为对全部岛屿的实际占领。",
+  "lead": "百慕大是北大西洋中的孤立群岛，巴哈马位于佛罗里达东南与古巴以北。英格兰殖民者在1609年海难后于1612年组织百慕大定居；巴哈马早先的卢卡亚人遭西班牙人口掠夺和疾病重创，1629年英王特许及1640年代伊柳塞拉移民建立后续殖民据点。两地的土地、公司治理与强制劳动制度各有历史，不能混作同一征服过程。",
   "sections": [
     {
       "id": "sea",
@@ -109,12 +111,13 @@
       "period_end_year": 1629,
       "source_keys": [
         "BA1",
-        "BA2"
+        "BA2",
+        "EA79-LUCAYAN"
       ],
       "paragraphs": [
         "[[1620S-E031|1629年英王查理一世向罗伯特·希思授予巴哈马群岛特许]]，巴哈马政府2013年宪法委员会报告第5.2节能够明确核对这一时点。但王室声称可以授予远方岛屿，不能证明希思当年已经建立驻军、开发全群岛或取得所有岛屿上居民的土地同意。",
         "英格兰和其他欧洲殖民国家对巴哈马提出主张的历史发生在更早的卢卡亚原住民遭遇西班牙殖民掳掠与人口破坏之后。巴哈马官方旅游史概述了卢卡亚人的惨重遭遇，但这些早于17世纪的灾难不能被重新归到1629年英国希思特许的直接死亡账中。",
-        "巴哈马不是单一小岛，其数百岛屿构成复杂群岛。即使有英国王室特许，也不能从现代国家海域或陆地边界推断1629年某个领主在所有岛屿都拥有实际行政机构。群岛现代参考点只代表王室授地涉及的地名，不表示历史实测殖民面积。"
+        "巴哈马不是单一小岛，其数百岛屿构成复杂群岛。即使有英国王室特许，也不能从现代国家海域或陆地边界推断1629年某个领主在所有岛屿都拥有实际行政机构。群岛现代参考点只代表王室授地涉及的地名，不表示历史实测殖民面积。 考古与环境研究确认卢卡亚人在巴哈马群岛的定居远早于欧洲殖民；15世纪末接触以后，西班牙人将当地居民掳往伊斯帕尼奥拉岛和古巴劳动，疾病与强制迁移导致人口大减。这一发生在英格兰1629年特许之前的过程，不能归为英方1629年直接实施的驱逐。"
       ]
     },
     {
@@ -215,6 +218,12 @@
       "label": "Nassau Paradise Island tourism bureau: Island History and Culture (Nassau Charles Town renamed 1695)",
       "url": "https://www.nassauparadiseisland.com/experiences/history-culture",
       "access": "web indexed primary-edition, government museum archive or academic publication read 2026-10-28; original handwritten manuscript and all settlement rolls uninspected"
+    },
+    {
+      "id": "EA79-LUCAYAN",
+      "label": "PNAS｜Human arrival and landscape dynamics in the northern Bahamas（2021）",
+      "url": "https://doi.org/10.1073/pnas.2015764118",
+      "access": "同行评审考古环境研究摘要，卢卡亚定居及西班牙奴役、疾病人口损失；未核逐人名单。"
     }
   ],
   "topic_source_claims": [
@@ -283,9 +292,10 @@
       "section_id": "bah-charter",
       "source_keys": [
         "BA1",
-        "BA2"
+        "BA2",
+        "EA79-LUCAYAN"
       ],
-      "original_document_page": "Bermuda Government official constitutional history and historical facts, Bahamas Constitutional Commission official 2013 chapter 5 pp47+, NOAA Sea Venture historical summary, Bahamas tourism history; handwritten shipping and settlers rolls uninspected",
+      "original_document_page": "Bermuda Government official constitutional history and historical facts, Bahamas Constitutional Commission official 2013 chapter 5 pp47+, NOAA Sea Venture historical summary, Bahamas tourism history; handwritten shipping and settlers rolls uninspected；2026-12-05补充来源：EA79-LUCAYAN（详见专题来源及本批审计）。",
       "verification_depth": "2026-10-28 editor22 government historical secondary and archival source register crosscheck",
       "publication_approval": true,
       "conflicting_evidence_or_limits": "1647 governmental versus 1649 tourism settlement accounts, exact arrival date unknown; 1616 indentured workers not automatically heritable chattel slaves; 1695 Nassau renaming insufficient independent primary source."

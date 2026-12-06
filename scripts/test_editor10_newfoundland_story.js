@@ -8,9 +8,9 @@ assert(meta?.parent_topic_id==='E6-T10'&&meta.status==='published'&&meta.publica
 assert(reg.topics.find(t=>t.id==='E6-T10')?.status==='research_only','mother arc not all covered');
 const story=load(meta.article_file);
 assert.equal(story.id,meta.id);assert.equal(story.schema,'atlas-major-story-v1');
-assert.equal(story.sections.length,16);assert.equal(story.sources.length,20);assert.equal(story.topic_source_claims.length,16);
+assert.equal(story.sections.length,16);assert.equal(story.sources.length,23);assert.equal(story.topic_source_claims.length,16);
 assert(story.sections.flatMap(s=>s.paragraphs).join('').length>5500,'substantive popular history needed');
-const keys=new Set(story.sources.map(s=>s.id));assert.equal(keys.size,20);
+const keys=new Set(story.sources.map(s=>s.id));assert.equal(keys.size,23);
 assert(story.sources.some(s=>s.url.includes('lawfoundation/articles/doc2_1699william.html')));
 assert(story.sources.some(s=>s.url.includes('john-guy-letter-1612.php')));
 assert(story.sources.some(s=>s.url.includes('baudoin-extracts-1696.php')));
@@ -68,4 +68,4 @@ const reader=fs.readFileSync(path.join(root,'js/history-stories.js'),'utf8'),
  app=fs.readFileSync(path.join(root,'app.js'),'utf8');
 assert(app.includes('...serialPreviewByDecade.values()')&&app.includes('map.panTo(position,{animate:true'));
 for(const s of ['function renderInline(text)','function doubleOpen(item)','function returnToOrigin()'])assert(reader.includes(s));
-console.log('PASS NEWFOUNDLAND: 16 narrative chapters; 20 sources; 16 meaningful map links / 14 unique Atlas events; 12 independently attested events, 14 cues and two 1696 nonmetric dashed port frames; Beothuk autonomy preserved.');
+console.log('PASS NEWFOUNDLAND: 16 narrative chapters; 23 sources; 16 meaningful map links / 14 unique Atlas events; 12 independently attested events, 14 cues and two 1696 nonmetric dashed port frames; Beothuk autonomy preserved.');

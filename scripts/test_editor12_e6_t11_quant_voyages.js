@@ -7,9 +7,9 @@ assert(topic?.parent_topic_id==='E6-T11'&&topic.status==='published'&&topic.publ
 assert(registry.topics.find(t=>t.id==='E6-T11').status==='research_only','individual undocumented shipboard revolt cases not automatically published');
 const article=read(topic.article_file);
 assert(article.id===topic.id&&article.schema==='atlas-major-story-v1'&&article.sections.length===18);
-assert(article.sources.length===33&&article.topic_source_claims.length===18);
+assert(article.sources.length===35&&article.topic_source_claims.length===18);
 assert(article.sections.flatMap(s=>s.paragraphs).join('').length>5800,'historical narrative must be substantive');
-const srcKeys=new Set(article.sources.map(s=>s.id));assert(srcKeys.size===33);
+const srcKeys=new Set(article.sources.map(s=>s.id));assert(srcKeys.size===35);
 assert(article.sources.every(s=>s.url.startsWith('https://')&&s.access));
 const stats=article.quantitative_summary,a=quantitative.primary_estimate;
 assert.equal(stats.rows.length,4);
@@ -57,7 +57,7 @@ assert.equal(evs.get('1680S-E123').year,1681);assert.equal(evs.get('1690S-E133')
 assert(Math.abs(evs.get('1680S-E123').lat-13.3176417)<0.000001&&Math.abs(evs.get('1680S-E123').lng+16.3613528)<0.000001,'UNESCO mapped James Island is not a guessed city centroid');
 assert(evs.get('1690S-E024').description.includes('700'),'preexisting 1694 Whydah entry retained');
 const markup=[];
-for(const section of article.sections){assert(/^[一二三四五六七八九十]+、/.test(section.heading));assert(section.paragraphs.length===3&&section.source_keys.length>=2);
+for(const section of article.sections){assert(/^[一二三四五六七八九十]+、/.test(section.heading));assert(section.paragraphs.length===(['plantations','cohort-1680'].includes(section.id)?4:3)&&section.source_keys.length>=2);
 assert(section.source_keys.every(key=>srcKeys.has(key)));
 for(const p of section.paragraphs){
 assert.equal((p.match(/\[\[/g)||[]).length,(p.match(/\]\]/g)||[]).length);
