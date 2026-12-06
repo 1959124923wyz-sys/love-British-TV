@@ -8,18 +8,40 @@ const app=read('app.js'),prior=old('app.js'),begin='  // Third batch: independen
 const a=app.indexOf(begin),b=app.indexOf(end,a);
 assert(a>=0&&b>a);
 assert.equal(app.slice(0,a)+app.slice(b),prior,'Only isolated loader may change app.js; both prior batch loaders untouched');
-assert.equal(read('index.html').replace('-historical-route-dossiers-batch03-20261206',''),old('index.html'));
+assert.equal(read('index.html').replace('-historical-route-dossiers-batch03-20261206-water-only-r20-withheld',''),old('index.html'));
 new vm.Script(app,{filename:'app.js'});
 const clean=require('../js/atlas-reader-copy.js').clean;
 const checks=[
- ['B03-1668-NONSUCH-GRAVESEND-RUPERT',1668,[[51.44206,0.37106],[51.49,-78.76]],'pre_charter_fur_trade_exploration',['ROBSON-1752','MANITOBA-NONSUCH','MANITOBA-CREE','GEO-GRAVESEND','GEO-RUPERT'],['1752','6月3日','9月29日','皮毛贸易探索','1670','Louis Bird','克里人','原日志手稿未逐页核读']],
- ['B03-1773-DARTMOUTH-LONDON-BOSTON',1773,[[51.50853,-0.12574],[42.35843,-71.05977]],'east_india_company_tea_cargo',['TNA-TEA','ROTCH-1774','CSM-ARRIVAL','GEO-LONDON','GEO-BOSTON'],['James Hall','Francis Rotch','伦敦装运','11月28日','波士顿外港','正式清关有别','公司立场']],
- ['B03-1792-HALIFAX-FREETOWN-BLACK-MIGRATION',1792,[[44.647401,-63.590651],[8.48714,-13.2356]],'black_community_organized_migration',['PARKS-PETERS','PARKS-MIGRATION','GEO-HALIFAX','GEO-FREETOWN'],['Thomas Peters','John Clarkson','请愿争取土地','1,196','15艘','土地、自由和自治','区别于奴隶贩运','1800年']],
- ['B03-1870-CUTTY-SARK-SHANGHAI-LONDON',1870,[[31.22222,121.45806],[51.50853,-0.12574]],'china_tea_return_cargo',['LONDON-MUSEUM-CUTTY','RMG-TEA','RMG-LOG','GEO-SHANGHAI','GEO-LONDON'],['10月13日','RSS/CL/CS/2','2月14日至10月18日','文书涵盖期','茶货运输','未将该船说成鸦片运输船']]
+ ['B03-1668-NONSUCH-GRAVESEND-RUPERT',1668,[[51.44206,0.37106],[51.49,-78.76]],'pre_charter_fur_trade_exploration',['ROBSON-1752','MANITOBA-NONSUCH','MANITOBA-CREE','GEO-GRAVESEND','GEO-RUPERT','ROBSON-1752-FULLTEXT','GEO-GSHHG'],['1752','6月3日','9月29日','皮毛贸易探索','1670','Louis Bird','克里人','原日志手稿未逐页核读','8月4日','Resolution岛','8月19日','Diggs群岛','57°49′N','55°30′N','51°20′N','未具名岛','岛间通道留空']],
+ ['B03-1773-DARTMOUTH-LONDON-BOSTON',1773,[[51.50853,-0.12574],[42.35843,-71.05977]],'east_india_company_tea_cargo',['TNA-TEA','ROTCH-1774','CSM-ARRIVAL','GEO-LONDON','GEO-BOSTON','GEO-GSHHG'],['James Hall','Francis Rotch','伦敦装运','11月28日','波士顿外港','正式清关有别','公司立场','泰晤士河口外水域','绕行英国的具体通道和入港水道尚未核实，留空']],
+ ['B03-1792-HALIFAX-FREETOWN-BLACK-MIGRATION',1792,[[44.647401,-63.590651],[8.48714,-13.2356]],'black_community_organized_migration',['PARKS-PETERS','PARKS-MIGRATION','GEO-HALIFAX','GEO-FREETOWN','GEO-GSHHG'],['Thomas Peters','John Clarkson','请愿争取土地','1,196','15艘','土地、自由和自治','区别于奴隶贩运','1800年','哈利法克斯港外及弗里敦港外水域']]
 ];
 assert.deepEqual(Object.keys(data).sort(),['routes','schema','scope','sources']);
-assert.equal(data.sources.length,18);assert.equal(new Set(data.sources.map(s=>s.id)).size,18);assert.equal(data.routes.length,4);
+assert.equal(data.sources.length,16);assert.equal(new Set(data.sources.map(s=>s.id)).size,16);assert.equal(data.routes.length,3);
 const refs=new Map(data.sources.map(s=>[s.id,s]));
+const waterGeometry={"B03-1668-NONSUCH-GRAVESEND-RUPERT":[[[61.05,-63.6],[61.45,-66.8],[62.05,-70.2],[62.85,-73.8],[62.95,-75],[62.8,-76.8],[62.75,-78.6],[61.5,-79],[59.5,-79],[57.8,-79.2]],[[55.5,-80.6],[54.2,-80.6],[53.2,-80.4],[52.6,-80.5],[52,-80.1],[51.75,-79.5],[51.72,-79.12]]],"B03-1773-DARTMOUTH-LONDON-BOSTON":[[[51.62,1.7],[51.8,2.1]],[[48,-12],[46.5,-30],[42.45,-69],[42.37,-70.6],[42.37,-70.7]]],"B03-1792-HALIFAX-FREETOWN-BLACK-MIGRATION":[[[44.54,-63.48],[44.4,-63.4],[43.5,-62.7],[22,-35],[12,-27],[8.6,-14.2],[8.55,-13.6],[8.52,-13.24]]]};
+const heldFile='docs/research/HISTORICAL_ROUTES_BATCH03_R20_WITHHELD.json';
+const held=JSON.parse(read(heldFile));
+assert.equal(held.schema,'atlas-withheld-historical-route-research-v1');assert.equal(held.map_eligible,false);
+assert.equal(held.scope,'research_only_not_loaded');assert.equal(held.planning_id,'R20');
+assert.equal(held.route.id,'B03-1870-CUTTY-SARK-SHANGHAI-LONDON');
+assert.equal(held.route.year,1870);assert.equal(held.route.segments,undefined);
+assert.equal(held.sources.length,5);assert(!data.routes.some(r=>r.id===held.route.id));
+assert(!app.includes(heldFile),'Research-only R20 cannot be fetched by map loader');
+const previous=JSON.parse(cp.execFileSync('git',['show','6bb06bca183b2d330915b944d8a92f64fa736113:'+file],{encoding:'utf8',maxBuffer:32*1024*1024}));
+assert.deepEqual(held.route,previous.routes.find(r=>r.id===held.route.id),'Original R20 dossier preserved exactly');
+for(const source of previous.sources){
+ const now=refs.get(source.id)||held.sources.find(s=>s.id===source.id);
+ assert.deepEqual(now,source,'Original archive record unchanged: '+source.id);
+}
+for(const source of held.sources)assert.deepEqual(source,previous.sources.find(s=>s.id===source.id));
+for(const r of data.routes){
+ const original=previous.routes.find(q=>q.id===r.id);
+ for(const field of Object.keys(original).filter(k=>!['source_ids','note','cartographic_note','geometry_precision'].includes(k)))
+   assert.deepEqual(r[field],original[field],'Only geometry/evidence additions allowed: '+r.id+' '+field);
+ assert(r.note.startsWith(original.note),'Original historical account preserved');
+ assert.deepEqual(r.source_ids.slice(0,original.source_ids.length),original.source_ids);
+}
 for(const [id,year,coords,purpose,sourceIds,facts] of checks){
  const r=data.routes.find(r=>r.id===id);
  assert(r);assert.deepEqual(r.coords,coords);assert.deepEqual(r.valid_years,[year]);
@@ -27,9 +49,9 @@ for(const [id,year,coords,purpose,sourceIds,facts] of checks){
  assert.equal(r.route_purpose,purpose);assert.equal(r.route_kind,'documented-endpoints-connection');assert.equal(r.dash_only,true);
  assert.equal(r.area_sqkm,null);assert.equal(r.exclude_from_area_aggregation,true);
  for(const k of ['position_is_historical_survey','historical_control_boundary_verified','territorial_claim','fill_authorized'])assert.equal(r[k],false);
- assert.deepEqual(r.related_event_ids,[]);assert.equal(r.story_id,undefined);assert.equal(r.segments,undefined);
+ assert.deepEqual(r.related_event_ids,[]);assert.equal(r.story_id,undefined);assert.deepEqual(r.segments,waterGeometry[id]);assert.equal(r.no_intermediate_stops_implied,true);assert(r.segments.every(s=>s.length>=2));
  assert.deepEqual(r.source_ids,sourceIds.map(x=>'B03-'+x));assert(r.source_ids.every(id=>refs.get(id)?.url.startsWith('https://')));
- const visible=clean(r.note);for(const fact of [...facts,'方向示意','不是船舶实际航迹','经停'])assert(visible.includes(fact),id+' public text missing '+fact+': '+visible);
+ const visible=clean(r.note);for(const fact of [...facts,'方向示意','不是船舶实际航迹','经停','折点为海上方向示意，不是历史船位或停靠地点'])assert(visible.includes(fact),id+' public text missing '+fact+': '+visible);
  assert(r.name.includes('→'));
  console.log('PASS',id,visible);
 }
@@ -38,8 +60,8 @@ assert.equal(refs.get('B03-TNA-TEA').url,'https://www.nationalarchives.gov.uk/ex
 assert.equal(refs.get('B03-ROTCH-1774').url,'https://www.gutenberg.org/cache/epub/24321/pg24321-images.html');
 assert.equal(refs.get('B03-CSM-ARRIVAL').url,'https://www.colonialsociety.org/publications/4959/tea-ships-arrive');
 assert.equal(refs.get('B03-PARKS-MIGRATION').url,'https://parks.canada.ca/culture/designation/evenement-event/migrations-sierra-leone');
-assert.equal(refs.get('B03-RMG-LOG').url,'https://www.rmg.co.uk/collections/archive/rmgc-object-565176');
-const allowed=['app.js','index.html',file,'docs/research/HISTORICAL_ROUTES_BATCH03_20261206.md','scripts/test_historical_routes_batch03.cjs','scripts/browser_historical_routes_batch03.py','.github/workflows/historical-routes-batch03.yml','scripts/test_historical_routes_batch02.cjs','scripts/browser_historical_routes_batch02.py'].sort();
+assert.equal(held.sources.find(s=>s.id==='B03-RMG-LOG').url,'https://www.rmg.co.uk/collections/archive/rmgc-object-565176');
+const allowed=['app.js','index.html',file,'docs/research/HISTORICAL_ROUTES_BATCH03_20261206.md','scripts/test_historical_routes_batch03.cjs','scripts/browser_historical_routes_batch03.py','.github/workflows/historical-routes-batch03.yml','scripts/test_historical_routes_batch02.cjs','scripts/browser_historical_routes_batch02.py',heldFile,'scripts/audit_historical_routes_batch03_water.py'].sort();
 assert.deepEqual(cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n').sort(),allowed,'No unrelated story, chronology, existing route data, shared index, approval or spatial mutation');
 // Preserve the existing event coordinates used as modern anchors and prior route source records.
 const at=(path,id)=>JSON.parse(read(path)).events.find(e=>e.id===id);
@@ -64,12 +86,16 @@ async function load(payload,ok=true,partial=false){
  return {ids:[...buckets.values()].flatMap(d=>d.routes.slice(1).map(r=>r.id)).sort(),size:refs.size,warnings};
 }
 (async()=>{
- const pass=await load(data);assert.deepEqual(pass.ids,checks.map(x=>x[0]).sort());assert.equal(pass.size,19);assert.equal(pass.warnings.length,0);
+ const pass=await load(data);assert.deepEqual(pass.ids,checks.map(x=>x[0]).sort());assert.equal(pass.size,17);assert.equal(pass.warnings.length,0);
  for(const corrupt of [
   d=>d.events=[{id:'bad'}],d=>d.routes[1].related_event_ids=['bad'],d=>d.routes[0].coords.push([0,0]),
-  d=>d.routes[2].fill_authorized=true,d=>d.routes[0].id='old-route',d=>d.routes[2].source_ids=['bad'],d=>d.routes[3].end_year=1871,
+  d=>d.routes[2].fill_authorized=true,d=>d.routes[0].id='old-route',d=>d.routes[2].source_ids=['bad'],d=>d.routes[2].end_year=1793,
   d=>d.routes[1].story_id='draft',d=>d.sources[0].id='old-source',d=>d.routes.pop(),
-  d=>d.routes[2].route_purpose='transatlantic_slave_transport'
+  d=>d.routes[2].route_purpose='transatlantic_slave_transport',
+  d=>delete d.routes[0].segments,d=>d.routes[0].segments=[d.routes[0].coords],
+  d=>d.routes[0].segments=[d.routes[0].segments.flat()],d=>d.routes[1].segments[1][0]=[51.50853,-0.12574],
+  d=>d.routes[2].segments[0].splice(2,1),d=>d.routes[2].no_intermediate_stops_implied=false,
+  d=>{d.routes[2]=structuredClone(held.route);}
  ]){
   const d=structuredClone(data);corrupt(d);const rejected=await load(d);assert.equal(rejected.ids.length,0);assert.equal(rejected.size,1);assert.equal(rejected.warnings.length,1);
  }
