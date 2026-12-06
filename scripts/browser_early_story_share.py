@@ -1,0 +1,165 @@
+"""Independent desktop visitor tests; run against a checkout served by http.server."""
+import os
+import time
+from pathlib import Path
+from urllib.parse import urlencode, urlparse, parse_qs
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+
+BASE=os.environ.get('ATLAS_TEST_URL','http://127.0.0.1:8765/').rstrip('/')+'/'
+OUT=Path(__file__).resolve().parents[1]/'browser-smoke-results'
+OUT.mkdir(exist_ok=True)
+CASES=[
+    (1497,'cabot-bristol-atlantic-voyages-1496-1498','bristol-sail-1497'),
+    (1568,'hawkins-lovell-atlantic-enslavement-1562-1569','1560S-E021'),
+]
+def browser():
+    opts=Options()
+    for arg in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'):
+        opts.add_argument(arg)
+    return webdriver.Chrome(options=opts)
+def js(d,code,*args): return d.execute_script(code,*args)
+def ready(d,y):
+    WebDriverWait(d,180).until(lambda _:js(d,"return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.atlasStoryBridge?.currentYear()===arguments[0]",y))
+def click(d,selector):
+    def hit(_):
+        nodes=d.find_elements(By.CSS_SELECTOR,selector)
+        if not nodes:return False
+        b=nodes[0]
+        js(d,"arguments[0].scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})",b)
+        return b if b.is_displayed() and b.is_enabled() and js(d,"const b=arguments[0],r=b.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!h&&(h===b||b.contains(h))",b) else False
+    WebDriverWait(d,30).until(hit).click()
+def article(d,y,s):
+    WebDriverWait(d,180).until(lambda _:js(d,"return document.querySelector('.major-story-article')?.dataset.storyId===arguments[0]&&!!document.querySelector('[data-story-share]')&&window.atlasStoryBridge.currentYear()===arguments[1]",s,y))
+    assert d.find_element(By.CSS_SELECTOR,'[data-story-share]').is_displayed()
+def expected(y,s,e):return BASE+'?'+urlencode({'year':y,'story':s,'event':e})
+def same_link(actual,y,s,e):
+    assert parse_qs(urlparse(actual).query)=={'year':[str(y)],'story':[s],'event':[e]},actual
+    assert urlparse(actual).path==urlparse(BASE).path
+def verify_return(d,y,s,e):
+    click(d,'.major-story-header [data-story-return]')
+    WebDriverWait(d,30).until(lambda _:js(d,"return window.atlasStoryBridge.selectedEventId()===arguments[0]&&!document.querySelector('.major-story-article')",e))
+    assert js(d,"return window.atlasStoryBridge.currentYear()")==y
+    assert parse_qs(urlparse(d.current_url).query)=={'year':[str(y)]}
+    click(d,'[data-story-open="'+s+'"]')
+    article(d,y,s)
+
+for i,(y,s,e) in enumerate(CASES):
+    d=browser()
+    try:
+        d.get(BASE+'?year='+str(y));ready(d,y)
+        js(d,"window.atlasStoryBridge.openEvent(window.atlasStoryBridge.eventById(arguments[0]))",e)
+        click(d,'[data-story-open="'+s+'"]');article(d,y,s)
+        same_link(d.current_url,y,s,e)
+        if i==0:
+            # Grant the local test origin clipboard permissions and read actual clipboard.
+            p=urlparse(BASE)
+            d.execute_cdp_cmd('Browser.grantPermissions',{'origin':p.scheme+'://'+p.netloc,'permissions':['clipboardReadWrite','clipboardSanitizedWrite']})
+        else:
+            # Deliberate clipboard denial: the selectable fallback must be visible.
+            js(d,"Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('test denial'))}})")
+        click(d,'[data-story-share]')
+        WebDriverWait(d,20).until(lambda _:js(d,"return !document.querySelector('[data-story-share-status]').hidden"))
+        if i==0:
+            assert '已复制' in d.find_element(By.CSS_SELECTOR,'[data-story-share-status]').text
+            link=d.execute_async_script("const done=arguments[0];navigator.clipboard.readText().then(done,e=>done(String(e)))")
+        else:
+            fallback=d.find_element(By.CSS_SELECTOR,'[data-story-share-url]')
+            assert fallback.is_displayed()
+            link=fallback.get_attribute('value')
+            assert js(d,"const n=document.querySelector('[data-story-share-url]');return n.selectionStart===0&&n.selectionEnd===n.value.length")
+        same_link(link,y,s,e)
+        d.save_screenshot(str(OUT/f'early-share-{y}-copy.png'))
+    except Exception:
+        d.save_screenshot(str(OUT/f'early-share-{y}-copy-failure.png'));raise
+    finally:d.quit()
+    # Separate fresh WebDriver profile, no prior app state; open the actual copied URL.
+    d=browser()
+    try:
+        d.get(link);ready(d,y);article(d,y,s)
+        d.refresh();ready(d,y);article(d,y,s)
+        same_link(d.current_url,y,s,e)
+        verify_return(d,y,s,e)
+        d.save_screenshot(str(OUT/f'early-share-{y}-restored.png'))
+        print(f'PASS {y}: copy/direct fresh browser, refresh and exact origin return',flush=True)
+    except Exception:
+        d.save_screenshot(str(OUT/f'early-share-{y}-restore-failure.png'));raise
+    finally:d.quit()
+
+d=browser()
+try:
+    # Existing published 17C story: fresh deep link, refresh and exact return.
+    y,s,e=1606,'E6-T05','1600S-E018'
+    d.get(expected(y,s,e));ready(d,y);article(d,y,s)
+    same_link(d.current_url,y,s,e)
+    d.refresh();ready(d,y);article(d,y,s)
+    same_link(d.current_url,y,s,e);verify_return(d,y,s,e)
+    d.save_screenshot(str(OUT/'early-share-1606-restored.png'))
+    print('PASS 1606: direct open, refresh and exact origin return',flush=True)
+except Exception:
+    d.save_screenshot(str(OUT/'early-share-1606-restore-failure.png'));raise
+finally:d.quit()
+
+def rejected_link(y,s,e,control_event,control_story,article_file,label):
+    """Do not interact with the page before verifying rejection; doing so cancels restoration."""
+    d=browser()
+    try:
+        d.execute_cdp_cmd('Page.addScriptToEvaluateOnNewDocument',{'source':'performance.setResourceTimingBufferSize(10000);'})
+        d.get(expected(y,s,e));ready(d,y)
+        # Wait for the real event/story registry and last optional manifest request,
+        # without clicking an event or invalidating the pending restoration.
+        WebDriverWait(d,180).until(lambda _:js(d,"""
+            const bridge=window.atlasStoryBridge, reader=window.HistoryStories;
+            const record=bridge?.eventById(arguments[0]);
+            return !!record&&!!reader?.eventLinkMarkup(record,'event').includes(arguments[1])&&
+                performance.getEntriesByType('resource').some(r=>r.name.includes('/data/stories/serial/preview-18c-index.json')&&r.responseEnd>0);
+            """,control_event,control_story))
+        # A wrong link used to start an article fetch. Assert both no request and
+        # no article/dossier takeover during a quiet post-initialization interval.
+        until=time.monotonic()+5
+        while time.monotonic()<until:
+            assert js(d,"return !document.querySelector('.major-story-article,[data-story-share]')"), 'invalid link rendered an article'
+            assert not js(d,"return performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname.endsWith(arguments[0]))",'/'+article_file), 'invalid link fetched an article'
+            assert js(d,"return window.atlasStoryBridge.currentYear()")==y
+            time.sleep(.1)
+        d.save_screenshot(str(OUT/f'early-share-{label}-rejected.png'))
+        # A visitor can still open the actual related story after rejection.
+        js(d,"window.atlasStoryBridge.openEvent(window.atlasStoryBridge.eventById(arguments[0]))",control_event)
+        click(d,'[data-story-open="'+control_story+'"]')
+        article(d,y,control_story)
+        print(f'PASS {label}: rejected without interaction; valid entry remains usable',flush=True)
+    except Exception:
+        d.save_screenshot(str(OUT/f'early-share-{label}-failure.png'));raise
+    finally:d.quit()
+
+# The origin really exists, predates 1568, and belongs ONLY to the Cabot story.
+# Its year is valid, so a future-date guard cannot mask the membership bug.
+rejected_link(1568,CASES[1][1],CASES[0][2],CASES[1][2],CASES[1][1],
+              'data/stories/hawkins-lovell-atlantic-enslavement-1562-1569.json','mismatched-origin')
+# Preserve the distinct future-event guard using a genuinely associated pair.
+rejected_link(1497,CASES[1][1],CASES[1][2],CASES[0][2],CASES[0][1],
+              'data/stories/hawkins-lovell-atlantic-enslavement-1562-1569.json','future-origin')
+
+# A genuinely multi-linked event must open each associated article, not just
+# the first registry entry. Check refresh, exact return and both entry buttons.
+for i,s in enumerate(('munster-desmond-1579-1586','munster-plantation-land-grants-and-aftermath-1584-1589')):
+    d=browser()
+    try:
+        y,e=1586,'1580S-E029'
+        d.get(expected(y,s,e));ready(d,y);article(d,y,s)
+        same_link(d.current_url,y,s,e)
+        d.refresh();ready(d,y);article(d,y,s)
+        click(d,'.major-story-header [data-story-return]')
+        WebDriverWait(d,30).until(lambda _:js(d,"return window.atlasStoryBridge.selectedEventId()===arguments[0]&&!document.querySelector('.major-story-article')",e))
+        assert js(d,"return window.atlasStoryBridge.currentYear()")==y
+        assert parse_qs(urlparse(d.current_url).query)=={'year':[str(y)]}
+        assert all(d.find_elements(By.CSS_SELECTOR,'[data-story-open="'+related+'"]') for related in
+                   ('munster-desmond-1579-1586','munster-plantation-land-grants-and-aftermath-1584-1589'))
+        click(d,'[data-story-open="'+s+'"]');article(d,y,s)
+        d.save_screenshot(str(OUT/f'early-share-1586-multi-{i}.png'))
+        print(f'PASS shared event {e}: {s}',flush=True)
+    except Exception:
+        d.save_screenshot(str(OUT/f'early-share-1586-multi-{i}-failure.png'));raise
+    finally:d.quit()

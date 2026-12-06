@@ -6,6 +6,8 @@
  const storyByEvent=new Map();
  const storyMeta=new Map();
  const storyCache=new Map();
+ const publicEarlyStories=new Set();
+ let activeStoryShare=null;
  let sourceEventId=null, lastStoryId=null, readingScroll=0, returnStoryId=null,returnEventId=null;
  let chronologyExpanded=false,chronologyScroll=0;
  let readingAnchor=null;
@@ -45,6 +47,103 @@
   if(!node||!window.matchMedia('(min-width:981px)').matches)return;
   if(!node.matches('button,a,input,summary,[tabindex]'))node.tabIndex=-1;
   node.focus({preventScroll:true});
+ }
+ // Public early-reader links reuse the atlas's existing ?year= entry point.
+ function parseStoryShare(href){
+  const params=new URL(href).searchParams;
+  if(['year','story','event'].some(key=>params.getAll(key).length!==1))return null;
+  const year=params.get('year'),story=params.get('story'),event=params.get('event');
+  if(!/^\d{4}$/.test(year)||Number(year)<1497||Number(year)>1699||
+     !/^[A-Za-z0-9-]{1,180}$/.test(story)||!/^[A-Za-z0-9-]{1,180}$/.test(event))return null;
+  return {year:Number(year),story,event};
+ }
+ function storyShareUrl(href,state,clean=false){
+  const url=new URL(href);
+  if(clean){url.search='';url.hash='';}
+  url.searchParams.set('year',String(state.year));
+  url.searchParams.set('story',state.story);
+  url.searchParams.set('event',state.event);
+  return url;
+ }
+ function validStoryShare(state){
+  if(!state||!publicEarlyStories.has(state.story)||!storyMeta.has(state.story)||!storyByEvent.get(state.event)?.includes(state.story))return false;
+  const source=eventInMemory(state.event);
+  return Boolean(source&&Number.isInteger(source.year)&&source.year<=state.year&&
+   (source.year>=1497||(source.year===1496&&Number(source.visible_from)===1497)));
+ }
+ function replaceStoryAddress(url){
+  try{window.history.replaceState(window.history.state,'',url.href);}catch(_error){/* copy remains available */}
+ }
+ function clearStoryShare(){
+  if(!activeStoryShare)return;
+  const previous=activeStoryShare;
+  activeStoryShare=null;
+  const url=new URL(window.location.href);
+  if(url.searchParams.get('story')!==previous.story)return;
+  url.searchParams.delete('story');url.searchParams.delete('event');
+  const year=window.atlasStoryBridge?.currentYear?.();
+  if(Number.isInteger(year))url.searchParams.set('year',String(year));
+  replaceStoryAddress(url);
+ }
+ function installStoryShare(container,id,restore){
+  const state=restore&&activeStoryShare?.story===id?activeStoryShare:
+   {year:window.atlasStoryBridge?.currentYear?.(),story:id,event:sourceEventId};
+  if(!Number.isInteger(state.year)||state.year<1497||state.year>1699||!validStoryShare(state)){
+   clearStoryShare();return;
+  }
+  const header=container.querySelector('.major-story-header');
+  if(!header)return;
+  activeStoryShare=state;
+  replaceStoryAddress(storyShareUrl(window.location.href,state));
+  const url=storyShareUrl(window.location.href,state,true).href;
+  const button=document.createElement('button');
+  button.type='button';button.className='story-back';button.dataset.storyShare='1';
+  button.textContent='复制专题链接';
+  const status=document.createElement('p');
+  status.setAttribute('role','status');status.hidden=true;status.dataset.storyShareStatus='1';
+  const fallback=document.createElement('input');
+  fallback.type='text';fallback.readOnly=true;fallback.value=url;fallback.hidden=true;
+  fallback.setAttribute('aria-label','专题分享链接');fallback.dataset.storyShareUrl='1';
+  button.addEventListener('click',async()=>{
+   try{
+    await navigator.clipboard.writeText(url);
+    fallback.hidden=true;status.textContent='专题链接已复制。';
+   }catch(_error){
+    fallback.hidden=false;fallback.focus();fallback.select();
+    status.textContent='请手动复制下方专题链接。';
+   }
+   status.hidden=false;
+  });
+  header.querySelector('[data-story-return]').after(button,status,fallback);
+ }
+ async function restoreSharedStory(){
+  const requested=parseStoryShare(window.location.href);
+  if(!requested||!publicEarlyStories.has(requested.story))return;
+  const workspace=document.getElementById('workspace');
+  const serial=requestSerial;
+  let abandoned=false;
+  const abandon=()=>{abandoned=true;};
+  document.addEventListener('pointerdown',abandon,true);
+  document.addEventListener('keydown',abandon,true);
+  try{
+   if(workspace.dataset.atlasReady!=='true'){
+    await new Promise(resolve=>{
+     let timer;
+     const done=()=>{observer.disconnect();clearTimeout(timer);resolve();};
+     const observer=new MutationObserver(()=>{if(workspace.dataset.atlasReady==='true')done();});
+     observer.observe(workspace,{attributes:true,attributeFilter:['data-atlas-ready']});
+     timer=setTimeout(done,180000);
+    });
+   }
+   const now=parseStoryShare(window.location.href);
+   if(abandoned||serial!==requestSerial||workspace.dataset.atlasReady!=='true'||
+      !now||now.story!==requested.story||now.event!==requested.event||now.year!==requested.year||
+      window.atlasStoryBridge?.currentYear?.()!==requested.year||!validStoryShare(requested))return;
+   await openStory(requested.story,false,requested.event);
+  }finally{
+   document.removeEventListener('pointerdown',abandon,true);
+   document.removeEventListener('keydown',abandon,true);
+  }
  }
  function eventInMemory(id){return window.atlasStoryBridge?.eventById?.(id)||null;}
  function isLinkedEvent(item,typ){return typ==='event'&&Boolean(item&&storyByEvent.has(item.id));}
@@ -358,6 +457,7 @@
   const meta=storyMeta.get(id);if(!meta)return;
   window.atlasStoryBridge?.pause?.();
   if(!restore){
+   if(activeStoryShare?.story!==id)clearStoryShare();
    // Anchor the return path to the exact child from which this article opened.
    // The selected map event can change as the reader explores links and years.
    const current=originId||window.atlasStoryBridge?.selectedEventId?.()||null;
@@ -387,6 +487,7 @@
    if(!stillCurrent())return;
    const ownsKeyboardFocus=keyboard&&document.activeElement===container;
    container.innerHTML=storyHtml(story);
+   installStoryShare(container,id,restore);
    if(restore){
     const chronology=container.querySelector('.major-story-article .story-chronology');
     if(chronology)chronology.open=chronologyExpanded;
@@ -535,7 +636,7 @@
      storyByEvent.set(id,choices);
     }
    }
-   for(const story of index.stories||[])registerStory(story);
+   for(const story of index.stories||[]){registerStory(story);if(storyMeta.has(story?.id))publicEarlyStories.add(story.id);}
    const review=new URLSearchParams(window.location.search);
    const review19c=review.get('review19c')==='1';
    const allowModernPreview=review.get('review18c')!=='1'||review19c;
@@ -557,6 +658,7 @@
        if(typeof topic.article_file!=='string'||!topic.article_file.startsWith('data/stories/serial/')||
           !/^[a-z0-9-]+[.]json$/.test(topic.article_file.slice('data/stories/serial/'.length)))continue;
        if(!Array.isArray(topic.event_ids))continue;
+        if(published&&Number(topic.origin_year)<1700)publicEarlyStories.add(topic.id);
        registerStory({
         id:topic.id,title:topic.title,file:topic.article_file,
         origin_year:topic.origin_year,region:topic.region||'',event_ids:topic.event_ids,
@@ -601,6 +703,6 @@
    }
   }catch(err){ /* Reading library is optional; the entire original atlas keeps working. */ }
  }
- window.HistoryStories={eventLinkMarkup:linkMarkupForEvent,isLinkedEvent:isLinkedEvent,onEventOpened:onEventOpened,onReset:onReset,onPanelHidden:onPanelHidden,onYearChanged:onYearChanged,openStory:openStory};
- init();
+ window.HistoryStories={eventLinkMarkup:linkMarkupForEvent,isLinkedEvent:isLinkedEvent,onEventOpened:(item,typ)=>{onEventOpened(item,typ);if(!returnStoryId)clearStoryShare();},onReset:()=>{onReset();clearStoryShare();},onPanelHidden:onPanelHidden,onYearChanged:onYearChanged,openStory:openStory};
+ init().then(restoreSharedStory).catch(()=>{});
 })();
