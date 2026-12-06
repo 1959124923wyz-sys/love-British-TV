@@ -127,7 +127,10 @@
    const ll=item.c.anchor,p=map.latLngToContainerPoint(ll);
    // A real Leaflet source-layer activation, with its original dossier
    // handler. The component coordinate is from that same source path.
-   item.layer.fire('click',{latlng:ll,layerPoint:map.containerPointToLayerPoint(p),containerPoint:p},true);
+   const host=win.__historicOverlapHost,feature=item.layer.feature;
+   const owned=feature?.id&&host?.visibleAreaFeatures?.().some(r=>r.layer===item.layer);
+   if(!owned||!win.historicOverlapDossier?.openAt?.(ll,'small-area-locator',feature.id))
+    item.layer.fire('click',{latlng:ll,layerPoint:map.containerPointToLayerPoint(p),containerPoint:p},true);
    if(keyboard)focusHeading();
   }
   function uniqueRecords(group){
@@ -177,13 +180,15 @@
     const node=layer.getElement(),key=String(L.stamp(layer));
     const color=String(layer.options.color),bounds=type==='area'?components(layer):[];
     if(type==='area'){
-     const label=tooltipLabel(layer);
+     let label;
      for(const c of bounds){
       const b=projected(c);if(!visible(b,size))continue;
       boxes.push({...b,key});
       const p=map.latLngToContainerPoint(c.anchor);
-      if(label&&tiny(b)&&visible({x:p.x,y:p.y,w:0,h:0},size,13))
-       small.push({key,layer,c,label,color,x:p.x,y:p.y});
+      if(tiny(b)&&visible({x:p.x,y:p.y,w:0,h:0},size,13)){
+       if(label===undefined)label=tooltipLabel(layer);
+       if(label)small.push({key,layer,c,label,color,x:p.x,y:p.y});
+      }
      }
      if(bounds.length&&!bounds.some(c=>visible(projected(c),size)))return;
     }else if(type==='point'){
