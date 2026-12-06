@@ -466,7 +466,8 @@
    focusKeyboardReader(activeBody().querySelector('[data-story-back]')||activeBody().querySelector('h2'));
   }
  }
- async function returnToOrigin(keyboard=false){
+ async function returnToOrigin(){
+  const keyboard=arguments[0]===true;
   const returningStoryId=lastStoryId;
   const meta=storyMeta.get(returningStoryId);
   const fallbackId=(meta?.event_ids||[]).find(id=>eventInMemory(id));
