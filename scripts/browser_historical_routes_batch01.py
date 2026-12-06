@@ -145,7 +145,7 @@ def run(browser,mobile):
         # aggregated. Preserve marker precedence at the route endpoint.
         p.wait_for_function("""()=>[...document.querySelectorAll('#map .atlas-target-marker,#map .atlas-target-aggregate')].some(e=>{const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;const m=e.closest('.leaflet-marker-icon');return m&&document.elementFromPoint(x,y)?.closest('.leaflet-marker-icon')===m})""")
         q=p.evaluate("""()=>{
-          const nodes=[...document.querySelectorAll('#map .atlas-target-marker,#map .atlas-target-aggregate')];
+          const nodes=[...document.querySelectorAll('#map .atlas-target-marker'),...document.querySelectorAll('#map .atlas-target-aggregate')];
           for(const e of nodes){const r=e.getBoundingClientRect(),x=Math.round(r.x+r.width/2),y=Math.round(r.y+r.height/2);
             const top=document.elementFromPoint(x,y),m=e.closest('.leaflet-marker-icon');
             if(m&&top?.closest('.leaflet-marker-icon')===m)return {x,y,kind:e.classList.contains('atlas-target-aggregate')?'aggregate':'marker',hit:top.className?.baseVal||String(top.className||'')};
