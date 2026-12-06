@@ -114,6 +114,14 @@ for(const [p,ns] of byPath){
     assert.equal(want.split(before).length,2);
     assert.equal(fs.readFileSync(p,'utf8'),want.replace(before,after));continue;
   }
+  if(p===d+'e19-t05-morant-bay-martial-law-crown-colony-1865-1879.json'){
+    // Child draft extends only the optional guide; all original integrated history stays exact.
+    const a=JSON.parse(fs.readFileSync(p,'utf8')),want=load(REFS[ns.includes('758')?'758':ns[0]],p);
+    assert.equal(a.geography_guide?.schema,'atlas-story-geography-guide-v1');
+    delete a.geography_guide;
+    assert.deepEqual(a,want,p+' original integrated article');
+    continue;
+  }
   exactRead(p,REFS[ns.includes('758')?'758':ns[0]]);
 }
 // Even if the Jamaica article is not a draft-changed path, verify the exact source registration from its event dataset.
