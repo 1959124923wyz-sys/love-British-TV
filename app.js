@@ -4937,6 +4937,56 @@ async function boot(){
     }
    }catch(error){console.warn('Batch17 route dossiers withheld; existing chronology retained',error);}
   }
+  // Eighteenth batch: independent Dwarka political exile dossier
+  // Single source-linked route dossier; no new events, stories or borders.
+  if(preview18cReady&&serialPreviewByDecade.has(1900)){
+   try{
+    const response=await fetch('data/historical-routes-batch18.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Batch18 route dossiers missing');
+    const doc=await response.json();
+    const expected=new Map([["B18-1900-DWARKA-SIERRA-LEONE-MAHE",[1900,[[8.48714,-13.2356],[-4.67643,55.47426]],[[[8.5,-13.8],[8.1,-14.6]],[[-5.2,54.6],[-4.9,55.05]]],["B18-SPHERE","B18-TROPICAL","B18-CHAMBERLAIN","B18-BOAHEN","B18-CAMBRIDGE","B18-HANSARD","B18-SEYCHELLES","B18-GEO-FREETOWN","B18-GEO-GSHHG"],["弗里敦（现代地区参考，非历史码头）","马埃岛（既有抵达事件地区参考，非泊位）"],"1900年8月20日离塞拉利昂；9月11日上午抵马埃","coerced_asante_political_exile_to_seychelles","contemporary_departure_and_arrival_press_facsimile_checked_by_dot_with_telegram_quotation"]]]);
+    const {sources,routes}=doc;
+    const sourceIds=new Set((sources||[]).map(s=>s.id));
+    const ids=new Set((routes||[]).map(r=>r.id));
+    const knownRoutes=new Set([...serialPreviewByDecade.values()].flatMap(d=>(d.routes||[]).map(r=>r.id)));
+    const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if(doc.schema!=='atlas-public-route-dossiers-batch18-v1'||doc.scope!=='route_dossiers_only'||
+       Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
+       !Array.isArray(sources)||sources.length!==9||sourceIds.size!==9||
+       !equal(sources.map(s=>[s.id,s.url]),[["B18-SPHERE","https://www.battle-of-qurman.com.cn/literature/Peking1900.pdf#page=165"],["B18-TROPICAL","https://archive.org/download/tropicalagricult2019ceyl/page/329/mode/1up"],["B18-CHAMBERLAIN","https://honoraryconsularcorpsghana.com/the-king-of-ashanti-24-years-of-exile-in-seychelles/"],["B18-BOAHEN","https://pdfproc.lib.msu.edu/?file=%2FDMC%2FAfrican+Journals%2Fpdfs%2FInstitue+of+African+Studies+Research+Review%2F1972v8n3%2Fasrv008003002.pdf#page=6"],["B18-CAMBRIDGE","https://www.cambridge.org/core/books/imperial-incarceration/consolidating-colonial-rule-detentions-in-the-gold-coast-and-sierra-leone-18961901/E812C29E7083C2BD57894929115865B0"],["B18-HANSARD","https://hansard.parliament.uk/Commons/1924-02-14/debates/e021ffa5-2499-406a-851c-376aab678fe0/KingPrempehOfAshanti%28Deportation%29"],["B18-SEYCHELLES","https://www.statehouse.gov.sc/speeches/6292/goodwill-message-delivered-by-president-wavel-ramkalawan-on-the-occasion-commemorating-the-100-years-anniversary-of-the-return-of-king-prempeh-is-from-exile-in-seychelles"],["B18-GEO-FREETOWN","https://www.geonames.org/2409306"],["B18-GEO-GSHHG","https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html"]])||
+       sources.some(s=>sourcesById.has(s.id)||!s.publisher||!s.title||!s.access)||
+       !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
+       routes.some(r=>{
+        const e=expected.get(r.id);
+        return !e||knownRoutes.has(r.id)||r.year!==e[0]||r.start_year!==e[0]||r.end_year!==e[0]||
+         !equal(r.valid_years,[e[0]])||!equal(r.coords,e[1])||!equal(r.segments,e[2])||
+         !equal(r.source_ids,e[3])||!equal(r.endpoint_labels,e[4])||r.date_label!==e[5]||
+         !r.name||!r.note||!r.source_ids.every(id=>sourceIds.has(id))||
+         !equal(r.related_event_ids,[])||r.story_id!==undefined||r.story_entry_event_id!==undefined||r.port_calls!==undefined||
+         r.travel_mode!=="sea"||
+         r.route_kind!=="documented-endpoints-connection"||
+         r.category!=="voyage"||
+         r.certainty!=="documented_endpoint_order_schematic_only"||
+         r.geometry_precision!=="documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions"||
+         r.dash_only!==true||
+         r.position_is_historical_survey!==false||
+         r.historical_control_boundary_verified!==false||
+         r.territorial_claim!==false||
+         r.fill_authorized!==false||
+         r.area_sqkm!==null||
+         r.exclude_from_area_aggregation!==true||
+         r.no_intermediate_stops_implied!==true||
+         r.geometry_status!=="partial_departure_arrival_directions_intermediate_passage_withheld"||
+         r.route_purpose!==e[6]||
+         r.evidence_status!==e[7];
+       }))throw new Error('Batch18 route-only evidence/geometry gate failed');
+    for(const s of sources)sourcesById.set(s.id,s);
+    for(const r of routes){
+     const d=decadeForYear(r.year),base=serialPreviewByDecade.get(d);
+     serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
+    }
+   }catch(error){console.warn('Batch18 route dossiers withheld; existing chronology retained',error);}
+  }
   // Independent historic urban-core date sources; unlike 18C events these
   // are PERIODIC control states, never loaded as area polygons.
   if(preview18cReady){
