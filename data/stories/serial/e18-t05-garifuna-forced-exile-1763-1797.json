@@ -665,5 +665,99 @@
   ],
   "quantitative_claims": [],
   "historic_control_note": "European colonial treaty title and native actual control are not equivalent; only verified places with modern references, no invented historic polygons.",
-  "future_history_note": "1797以后Garifuna后人迁居和十九世纪殖民地续篇分别研究。"
+  "future_history_note": "1797以后Garifuna后人迁居和十九世纪殖民地续篇分别研究。",
+  "geography_guide": {
+    "schema": "atlas-story-geography-guide-v1",
+    "summary": "圣文森特（Yurumein）是加里富纳人的祖地，位于小安的列斯群岛南部。1763年《巴黎和约》第九条确认英国声索，当地土地权利与实际控制仍有争夺。巴利索岛（Balliceaux）是附近格林纳丁斯群岛的拘押地；罗阿坦岛（Roatán）在西加勒比海、今洪都拉斯北岸外海。殖民当局强迫居民离乡，幸存者在中美洲重建社群。以下为事件地点，非船只实际航线或历史疆界。",
+    "source_keys": [
+      "18CGAR-TAYLOR",
+      "18CGAR-SVG-CULTURE",
+      "18CGAR-HAMILTON",
+      "18CGAR-UNESCO",
+      "18CGAR-A-N50",
+      "18CGAR-GEO-BAL",
+      "18CGAR-GEO-ROATAN"
+    ],
+    "places": [
+      {
+        "event_id": "E18C-GAR-1795-DORSETSHIRE-TAKEN",
+        "label": "圣文森特 · 金斯敦附近（1795）",
+        "note": "加里富纳人抵抗殖民夺地，一度攻取金斯敦外围高地据点。点位是现代城镇参照。",
+        "source_keys": [
+          "18CGAR-HAMILTON",
+          "18CGAR-TAYLOR",
+          "18CGAR-GEO-KING"
+        ]
+      },
+      {
+        "event_id": "E18C-GAR-1795-SETON-EXTIRPATION",
+        "label": "1795年 · 殖民当局的清除主张（文字）",
+        "note": "总督Seton致信主张清除当地族群，英方随后执行集体流放。档案WO 1/83，见Hamilton注69。",
+        "source_keys": [
+          "18CGAR-HAMILTON",
+          "18CGAR-SVG-CULTURE"
+        ]
+      },
+      {
+        "event_id": "E18C-GAR-1796-BALICEAUX-MASS-DETENTION",
+        "label": "巴利索岛（Balliceaux）· 1796年拘押",
+        "note": "圣文森特东南的小岛。7月起英方押来包括妇孺的家庭，饥渴与疾病造成大量死亡；岛屿参考点并非营址或墓地。",
+        "source_keys": [
+          "18CGAR-HAMILTON",
+          "18CGAR-SVG-CULTURE",
+          "18CGAR-UNHRC",
+          "18CGAR-GEO-BAL"
+        ]
+      },
+      {
+        "event_id": "E18C-GAR-1797-APR-ROATAN-ARRIVE",
+        "label": "罗阿坦岛（Roatán）· 1797年抵达",
+        "note": "英方于3月强迫幸存者再度离乡，4月抵达；史料有11日、12日两说。岛屿参考点并非实际登陆码头。",
+        "source_keys": [
+          "18CGAR-HAMILTON",
+          "18CGAR-TAYLOR-ROATAN",
+          "18CGAR-GARIFUNA-MEMORY",
+          "18CGAR-GEO-ROATAN"
+        ]
+      },
+      {
+        "event_id": "E18C-GAR-1797-TRUJILLO-REBUILD",
+        "label": "特鲁希略（Trujillo）· 1797年重建",
+        "note": "幸存者与西班牙官员交涉迁往大陆，重建村社。语言、音乐和舞蹈在洪都拉斯等中美洲国家延续。",
+        "source_keys": [
+          "18CGAR-TAYLOR-ROATAN",
+          "18CGAR-HONDURAS",
+          "18CGAR-UNESCO",
+          "18CGAR-GEO-TRUJILLO"
+        ]
+      }
+    ],
+    "archive_references": [
+      {
+        "title": "Treaty of Paris, 10 February 1763, Article IX",
+        "url": "https://avalon.law.yale.edu/18th_century/paris763.asp",
+        "access": "耶鲁法学院Avalon Project条约转录全文，第九条；已核读条款，非原件影像。"
+      },
+      {
+        "title": "The National Archives WO 1/83 (154–155): Seton to Vaughan, 22 March 1795; Vaughan to Dundas, 25 March 1795",
+        "url": "https://journals.sagepub.com/doi/full/10.1177/08438714231219455",
+        "access": "Hamilton 2024正文及注69已核读；原始信件未独立调阅，不把消灭主张直接写成实际死亡数字。"
+      },
+      {
+        "title": "Garifuna Exile Story — Saint Vincent and the Grenadines Culture Department",
+        "url": "https://tourism.gov.vc/tourism/index.php?Itemid=260&catid=51&id=324&option=com_content&view=article",
+        "access": "官方文化部门网页的可检索文字：英国政府决定放逐，1796年7月起先押往Balliceaux，后至Roatán。"
+      },
+      {
+        "title": "Aftermath, Christopher Taylor, The Black Carib Wars",
+        "url": "https://doi.org/10.14325/mississippi/9781617033100.003.0009",
+        "access": "Oxford Academic可检索章节摘要：4月11日抵达、与西班牙代表José Rossi y Rubí谈判获得向大陆迁移安排；未调阅付费正文。"
+      },
+      {
+        "title": "Language, dance and music of the Garifuna — UNESCO",
+        "url": "https://ich.unesco.org/es/RL/lengua-danza-y-musica-de-los-garifunas-00001",
+        "access": "UNESCO非遗条目可检索内容，跨国文化延续；与Garifuna Nation社区自述互证。"
+      }
+    ]
+  }
 }
