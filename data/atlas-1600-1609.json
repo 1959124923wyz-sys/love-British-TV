@@ -1228,6 +1228,27 @@
       "evidence_read_level": "web indexed primary-edition, government museum archive or academic publication read 2026-10-28; original handwritten manuscript and all settlement rolls uninspected",
       "verification_status": "editor22_verified_institutional_history",
       "precision_warning": "Point is modern representative locality; historical area, property and casualties not surveyed"
+    },
+    {
+      "id": "R15-BL-IOR-L-MAR-A-VIII",
+      "publisher": "British Library",
+      "title": "Hector: Fragment of Hawkins’ journal — IOR/L/MAR/A/VIII",
+      "url": "https://searcharchives.bl.uk/catalog/040-001104334",
+      "access": "馆藏目录全文，1608-07-17至08-19，两地及航次明确；未逐页校读航海日志原件。"
+    },
+    {
+      "id": "R15-GEO-QALANSIYAH",
+      "publisher": "GeoNames",
+      "title": "Qalansīyah 71799",
+      "url": "https://www.geonames.org/71799/qalansiyah.html",
+      "access": "现代城镇参考 12.68958,53.48709；非1608年码头。"
+    },
+    {
+      "id": "R15-GEO-SURAT",
+      "publisher": "GeoNames",
+      "title": "Surat 1255364",
+      "url": "https://www.geonames.org/1255364/surat.html",
+      "access": "现代城镇参考 21.19594,72.83023；非1608年码头。"
     }
   ],
   "routes": [
@@ -1264,6 +1285,51 @@
       "note": "1602年船队先后访问亚齐与万丹；当地贸易准入不构成英格兰领土。两地连接只表现史料确证的地点关系与先后顺序，非历史实测航迹或行军道路，也不说明沿线地区为英国控制。",
       "cartographic_note": "No hypothetical ocean waypoints; exclude from area statistics",
       "territorial_claim": false,
+      "exclude_from_area_aggregation": true
+    },
+    {
+      "id": "R15-1608-HECTOR-QALANSIYAH-SURAT",
+      "name": "Hector号：索科特拉卡兰西亚 → 苏拉特",
+      "date_label": "1608年7月17日—8月19日日志覆盖期",
+      "coords": [
+        [
+          12.68958,
+          53.48709
+        ],
+        [
+          21.19594,
+          72.83023
+        ]
+      ],
+      "related_event_ids": [
+        "1600S-E016"
+      ],
+      "source_ids": [
+        "R15-BL-IOR-L-MAR-A-VIII",
+        "R15-GEO-QALANSIYAH",
+        "R15-GEO-SURAT",
+        "1600S-S014"
+      ],
+      "note": "英国图书馆 IOR/L/MAR/A/VIII 航海日志残卷目录记载，霍金斯率东印度公司Hector号从索科特拉岛Dellisha（Qalansiyah，卡兰西亚）前往Surett（苏拉特），卷册覆盖1608年7月17日至8月19日。既有苏拉特接触事件1600S-E016依另一公司史目录列1607年，本线采用1608年日志纪年，原事件保持不变。虚线为起点→终点的方向示意，使用现代具名地点参考；非实际航迹、非精确码头或经停记录，不表示沿线主权。",
+      "route_purpose": "commercial_company_voyage",
+      "story_id": "E6-T12",
+      "year": 1608,
+      "start_year": 1608,
+      "end_year": 1608,
+      "valid_years": [
+        1608
+      ],
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "category": "voyage",
+      "certainty": "documented_endpoint_order_schematic_only",
+      "geometry_precision": "named_modern_reference_endpoints_not_measured_navigation",
+      "dash_only": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
       "exclude_from_area_aggregation": true
     }
   ],
