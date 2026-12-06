@@ -1,0 +1,45 @@
+name: Indian Ocean primary documents and geography guide QA
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e20-t064-*.json'
+      - 'data/stories/serial/e20-t065-*.json'
+      - 'data/stories/serial/e20-t066-*.json'
+      - 'scripts/test_indian_ocean_primary_767.cjs'
+      - 'scripts/browser_indian_ocean_primary_767.py'
+      - '.github/workflows/indian-ocean-primary-767.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node scripts/test_indian_ocean_primary_767.cjs
+          node scripts/test_indian_ocean_decolonization.cjs
+          node scripts/test_20c_t064.cjs
+          node scripts/test_20c_t065.cjs
+          node scripts/test_20c_t066.cjs
+          python3 scripts/audit_spatial_semantics.py --strict
+  desktop:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/io767.log 2>&1 &
+          python3 scripts/browser_indian_ocean_primary_767.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: io767-desktop
+          path: browser-smoke-results/io767-*.png
+          if-no-files-found: ignore

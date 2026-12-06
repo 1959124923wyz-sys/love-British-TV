@@ -2,7 +2,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const reg=read('research/20c/T066_EVIDENCE_REGISTER.json'),geo=read('research/20c/T066_CANDIDATE_GIS.geojson'),index=read('data/stories/serial/index.json');
 const es=new Map(reg.events.map(e=>[e.id,e])),ss=new Map(reg.sources.map(s=>[s.id,s])),features=new Map(geo.features.map(f=>[f.id,f]));
-assert.equal(es.size,29);assert.equal(ss.size,24);assert.equal(features.size,14);assert.equal(reg.quantitative.length,27);
+assert.equal(es.size,29);assert.equal(ss.size,25);assert.equal(features.size,14);assert.equal(reg.quantitative.length,27);
 const observed=new Set(),observedPoints=new Set(),reused=new Set();
 for(let d=1900;d<=1990;d+=10){
  const c=read('data/stories/serial/chronology-'+d+'-'+(d+9)+'.json'),g=read('data/twentieth-century-spatial-'+d+'-'+(d+9)+'.geojson'),ids=new Set(c.sources.map(s=>s.id));
