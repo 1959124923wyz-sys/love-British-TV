@@ -8,7 +8,7 @@ const base='51ae23d8df2107a29402031883b5276d1db59e8d';
 const old=p=>JSON.parse(cp.execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:20*1024*1024}));
 const land='data/stories/serial/e20-t044-kenya-land-1900-1963.json';
 const hola='data/stories/serial/e20-hola-kenya-1950-1959.json';
-const allowed=['.github/workflows/20c-t044-t045.yml',land,hola,'scripts/test_20c_t044_t045.cjs','scripts/test_kenya_land_hola_editorial.cjs','scripts/browser_kenya_land_hola_editorial.py'].sort();
+const allowed=['.github/workflows/20c-t044-t045.yml',land,hola,'scripts/test_kenya_land_hola_editorial.cjs','scripts/browser_kenya_land_hola_editorial.py'].sort();
 const changed=cp.execFileSync('git',['diff','--name-only','HEAD^1','HEAD'],{encoding:'utf8'}).trim().split('\n').filter(Boolean).sort();
 assert.deepEqual(changed,allowed,'only topic-specific text and QA files allowed');
 const [a,h]=[land,hola].map(load),[ao,ho]=[land,hola].map(old);
@@ -41,9 +41,7 @@ const check=(now,prev,editable,allowSource)=>{
   }
  }
 };
-const c56=ho.sources.find(s=>s.id==='E20-KEN-SRC-C56');
-assert(c56);
-check(a,ao,['t044-8','t044-9'],[c56]);
+check(a,ao,['t044-8','t044-9'],[]);
 check(h,ho,['land-before','forfeiture','money'],[]);
 assert.deepEqual(a.sections.find(s=>s.id==='t044-10'),ao.sections.find(s=>s.id==='t044-10'),'#752 1961–63 reserved paragraph and sources must not change');
 assert.deepEqual(a.sources.slice(-4),ao.sources.slice(-4),'#752 append region must remain untouched');
@@ -56,12 +54,12 @@ for(const item of [a,h]){
 }
 assert.deepEqual(a.related_story_ids,[h.id]);assert.deepEqual(h.related_story_ids,[a.id]);
 // Institutional figures occur in the main article; no unique data discarded.
-for(const fact of ['720万英亩','60,000英亩','1,735英亩','10,609名','100株种苗','111,746份永久产权','89.4万英镑','126.6万英镑','218.9万英镑','770万英镑']){
+for(const fact of ['720万英亩','60,000英亩','1,735英亩','10,609名','111,746份永久产权','89.4万英镑','126.6万英镑','218.9万英镑','770万英镑']){
  assert(body(a).includes(fact),'main article loses existing fact '+fact);
  assert(!body(h).includes(fact),'duplicate institution detail '+fact);
 }
 // Specific community experiences and distinct emergency fiscal evidence stay.
-for(const fact of ['基库尤家庭','佃工','324名领导者','3,097名成员','共有地使用权益','12.5%','25,846英长吨','1,057.7万英镑','682.6万英镑','120.3万英镑','73.6万英镑','东非合计数']){
+for(const fact of ['基库尤家庭','佃工','100株种苗','324名领导者','3,097名成员','共有地使用权益','12.5%','25,846英长吨','1,057.7万英镑','682.6万英镑','120.3万英镑','73.6万英镑','东非合计数']){
  assert(body(h).includes(fact),'Hola loses local or distinct economic evidence '+fact);
 }
 assert(body(a).includes('马赛')&&body(a).includes('效忠者')&&body(a).includes('茅茅支持者'));
