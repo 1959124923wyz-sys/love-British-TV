@@ -302,6 +302,14 @@
       "url": "https://icj-web.leman.un-icc.cloud/sites/default/files/case-related/187/187-20240322-wri-05-01-en.pdf#page=33",
       "access": "图瓦卢递交国际法院的材料，附分离程序历史文献",
       "label": "Government of Tuvalu｜Written statement, annexes"
+    },
+    {
+      "id": "E20-T087-SRC-VOTE74",
+      "publisher": "UK Parliament",
+      "title": "Gilbert And Ellice Islands, 12 November 1974",
+      "label": "UK Parliament｜Gilbert And Ellice Islands, 12 November 1974",
+      "url": "https://hansard.parliament.uk/Commons/1974-11-12/debates/a633fe3d-2343-4e75-8267-e88290ed3a8f/GilbertAndElliceIslands",
+      "access": "同期议会书面答复全文：1974年8—9月分离公投，3,799票赞成、293票反对、40张废票；殖民地部长会议同意分离。"
     }
   ],
   "topic_source_claims": [
@@ -422,5 +430,63 @@
       "verification_depth": "对照本节列出的档案、法律文献与当事人材料。"
     }
   ],
-  "related_story_ids": []
+  "related_story_ids": [],
+  "geography_guide": {
+    "schema": "atlas-story-geography-guide-v1",
+    "summary": "埃利斯群岛（今图瓦卢）位于斐济与吉尔伯特群岛之间。原共同殖民地还辖巴纳巴、凤凰群岛和部分莱恩群岛。埃利斯居民以公投争取分离，随后经历独立殖民行政与主权独立两个阶段；其余殖民辖地后来成为基里巴斯，巴纳巴居民另有分离诉求。",
+    "source_keys": [
+      "E20-T087-SRC-TUV",
+      "E20-T087-SRC-VOTE74",
+      "E20-T087-SRC-END"
+    ],
+    "places": [
+      {
+        "event_id": "E20-T087-WAG64",
+        "label": "所罗门群岛 · 瓦吉纳岛（迁居目的地）",
+        "note": "1963—1964年部分凤凰群岛居民被安排迁往瓦吉纳岛；这里属于所罗门群岛，与后来独立的图瓦卢、基里巴斯是不同辖地。",
+        "source_keys": [
+          "E20-T087-SRC-TABE",
+          "E20-T087-SRC-SOLO",
+          "E20-T087-SRC-GEOW"
+        ]
+      },
+      {
+        "event_id": "E20-T087-VOTE74",
+        "label": "埃利斯群岛 · 1974年分离公投",
+        "note": "1974年8—9月，联合国访察团观察公投。英国议会11月12日答复记载3,799票赞成分离、293票反对、40张废票；殖民地部长会议随后同意分离。",
+        "source_keys": [
+          "E20-T087-SRC-VOTE74",
+          "E20-T087-SRC-UN"
+        ]
+      },
+      {
+        "event_id": "E20-T087-SEP75",
+        "label": "埃利斯群岛 · 1975年行政分离",
+        "note": "10月1日，埃利斯群岛成为单独的图瓦卢殖民地，仍由英国管辖。凤凰群岛、部分莱恩群岛和巴纳巴留在吉尔伯特群岛殖民地。",
+        "source_keys": [
+          "E20-T087-SRC-UN75",
+          "E20-T087-SRC-TUV",
+          "E20-T087-SRC-END"
+        ]
+      },
+      {
+        "event_id": "E20-T087-INDEP78",
+        "label": "图瓦卢 · 1978年独立",
+        "note": "图瓦卢由九座岛屿组成。10月1日英国政府的治理责任结束；当地代表此前曾就共同储备及凤凰、莱恩群岛的归属提出异议。",
+        "source_keys": [
+          "E20-T087-SRC-TUVACT",
+          "E20-T087-SRC-TUV"
+        ]
+      },
+      {
+        "event_id": "E20-T087-INDEP79",
+        "label": "基里巴斯 · 1979年独立",
+        "note": "7月12日，原吉尔伯特群岛殖民地独立为基里巴斯，包括吉尔伯特群岛、凤凰群岛、部分莱恩群岛及巴纳巴。巴纳巴代表要求分离，英国政府最终决定将巴纳巴留在基里巴斯。",
+        "source_keys": [
+          "E20-T087-SRC-KIRACT",
+          "E20-T087-SRC-END"
+        ]
+      }
+    ]
+  }
 }
