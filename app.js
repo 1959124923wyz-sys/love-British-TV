@@ -4336,6 +4336,57 @@ async function boot(){
     }
    }catch(error){console.warn('Batch05 route dossiers withheld; existing chronology retained',error);}
   }
+  // Sixth batch: independent Lancaster homeward dossier, never events or story releases.
+  // Require the existing approved company story; Unity remains research only.
+  if(preview18cReady&&serialPreviewByDecade.has(1600)){
+   try{
+    const response=await fetch('data/historical-routes-batch06.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Batch06 route dossiers missing');
+    const doc=await response.json();
+    // Pinned water-only geometry: no fallback to land-based archival endpoints.
+    const expected=new Map([["B06-1603-LANCASTER-BANTAM-DOWNS",[1603,1603,"east_india_company_first_voyage_homeward_pepper_trade","primary_published_voyage_account_checked",["B06-PURCHAS-FOSTER","B06-FOSTER-CATALOGUE","B06-GEO-BANTAM","B06-GEO-DOWNS","B06-GEO-GSHHG"],"partial_journal_supported_water_corridors_storm_and_strait_gaps",[[-6.03,106.16],[51.2333,1.4333]],[[[-8.8,103],[-13,97]],[[-34,48],[-34.5,40]],[[-36,19.5],[-36,17],[-34,13.5],[-29,8],[-24,-0.5],[-19,-4.7],[-17,-7.2]],[[-15.7,-7.1],[-11,-11.6],[-8.3,-13.5],[-4,-16.8],[0,-19.5],[9,-23],[13.8,-25.5],[15.5,-25.7],[17.5,-27.3],[23.44,-27],[32,-27]],[[37.6,-24.5],[42,-19],[47.8,-12]],[[49.8,-5.8],[49.85,-3.6],[50.05,-2],[50.35,-0.6],[50.65,0.65],[50.92,1.3]]],"E6-T12","1600S-E014"]]]);
+    const registry=await fetchModern20cReviewRegistry();
+    const {sources,routes}=doc;
+    const sourceIds=new Set((sources||[]).map(s=>s.id));
+    const ids=new Set((routes||[]).map(r=>r.id));
+    const knownRoutes=new Set([...serialPreviewByDecade.values()].flatMap(d=>(d.routes||[]).map(r=>r.id)));
+    const validPoint=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180;
+    if(doc.schema!=='atlas-public-route-dossiers-batch06-v1'||doc.scope!=='route_dossiers_only'||
+       Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
+       !Array.isArray(sources)||sources.length!==5||sourceIds.size!==5||
+       sources.some(s=>!s.id?.startsWith('B06-')||sourcesById.has(s.id)||!s.publisher||!s.title||!/^https:\/\//.test(s.url))||
+       !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
+       routes.some(r=>{
+        const e=expected.get(r.id);
+        return !e||knownRoutes.has(r.id)||r.year!==e[0]||r.start_year!==e[0]||r.end_year!==e[1]||
+         r.route_purpose!==e[2]||r.evidence_status!==e[3]||
+         JSON.stringify(r.valid_years)!==JSON.stringify(Array.from({length:e[1]-e[0]+1},(_,i)=>e[0]+i))||
+         !serialPreviewByDecade.has(decadeForYear(r.year))||!r.name||!r.date_label||!r.note||
+         r.coords?.length!==2||!r.coords.every(validPoint)||
+         JSON.stringify(r.coords)!==JSON.stringify(e[6])||
+         r.geometry_status!==e[5]||r.no_intermediate_stops_implied!==true||
+         r.geometry_precision!=='documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions'||
+         !Array.isArray(r.segments)||!r.segments.length||
+         r.segments.some(s=>!Array.isArray(s)||s.length<2||!s.every(validPoint))||
+         JSON.stringify(r.segments)!==JSON.stringify(e[7])||
+         r.story_id!==e[8]||r.story_entry_event_id!==e[9]||
+         !registry.topics.some(t=>t.id===e[8]&&t.status==='published'&&t.publication_review==='approved'&&t.event_ids.includes(e[9]))||
+         ![...serialPreviewByDecade.values()].some(d=>d.events?.some(v=>v.id===e[9]))||
+         !Array.isArray(r.related_event_ids)||r.related_event_ids.length!==0||
+         !r.source_ids?.length||!r.source_ids.every(id=>sourceIds.has(id))||
+         JSON.stringify(r.source_ids)!==JSON.stringify(e[4])||!r.source_ids.includes('B06-GEO-GSHHG')||
+         r.route_kind!=='documented-endpoints-connection'||r.travel_mode!=='sea'||r.dash_only!==true||
+         r.position_is_historical_survey!==false||r.historical_control_boundary_verified!==false||
+         r.territorial_claim!==false||r.fill_authorized!==false||r.area_sqkm!==null||r.exclude_from_area_aggregation!==true;
+       }))throw new Error('Batch06 route-only evidence/geometry gate failed');
+    // Commit only after full validation; no events, topics, approvals or GIS features are added.
+    for(const s of sources)sourcesById.set(s.id,s);
+    for(const r of routes){
+     const d=decadeForYear(r.year),base=serialPreviewByDecade.get(d);
+     serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
+    }
+   }catch(error){console.warn('Batch06 route dossiers withheld; existing chronology retained',error);}
+  }
   // Independent historic urban-core date sources; unlike 18C events these
   // are PERIODIC control states, never loaded as area polygons.
   if(preview18cReady){
