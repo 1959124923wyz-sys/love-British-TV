@@ -1,0 +1,82 @@
+name: Gulf maritime encyclopedia article integrity
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e19-gulf-maritime-treaty-1820-1823.json'
+      - 'data/stories/serial/e19-t24-aden-gulf-oman-persian-war-1809-1899.json'
+      - 'scripts/test_gulf_encyclopedia_integrity.cjs'
+      - '.github/workflows/gulf-encyclopedia-integrity.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify only the two articles and independent QA changed
+        env:
+          ATLAS_EDITOR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only "$ATLAS_EDITOR_BASE" HEAD | sort > /tmp/gulf-changes
+          printf '%s\n' 'data/stories/serial/e19-gulf-maritime-treaty-1820-1823.json' 'data/stories/serial/e19-t24-aden-gulf-oman-persian-war-1809-1899.json' 'scripts/test_gulf_encyclopedia_integrity.cjs' '.github/workflows/gulf-encyclopedia-integrity.yml' | sort > /tmp/gulf-allowed
+          diff -u /tmp/gulf-allowed /tmp/gulf-changes
+          node scripts/test_gulf_encyclopedia_integrity.cjs
+          node scripts/test_19c_t24.cjs
+          node scripts/test_serial_story_contract.js
+          node scripts/test_atlas_47_public_copy_guard.js
+          node scripts/lint_atlas_47_frontend_copy.js
+  desktop:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install selenium==4.28.1
+      - name: Existing T24 desktop navigation and public treaty entries
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/gulf-http.log 2>&1 &
+          python scripts/browser_19c_t24.py
+          python - <<'PY'
+          from pathlib import Path
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+          opts=Options()
+          for flag in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--window-size=1680,1000'):opts.add_argument(flag)
+          d=webdriver.Chrome(options=opts);w=WebDriverWait(d,120);js=d.execute_script
+          out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
+          try:
+              for year,eid in [(1820,'E19-GUL-1820-RAK-GENERAL-TREATY'),(1868,'E19-GO-QAT68'),(1892,'E19-GO-BHR92')]:
+                  d.get(f'http://127.0.0.1:8765/?year={year}')
+                  w.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",eid))
+                  el=w.until(lambda _:d.find_element(By.CSS_SELECTOR,f'#eventList [data-eid="{eid}"]'))
+                  js("arguments[0].scrollIntoView({block:'center'})",el);el.click()
+                  w.until(lambda _:js('return window.atlasStoryBridge.selectedEventId()===arguments[0]',eid))
+                  for tid,num in [('E19-GULF-MARITIME-TREATY',13),('E19-T24-ADEN-GULF-OMAN-PERSIAN-WAR-1809-1899',14)]:
+                      button=w.until(lambda _:d.find_element(By.CSS_SELECTOR,f'#dossierBody [data-story-open="{tid}"]'))
+                      js("arguments[0].scrollIntoView({block:'center'})",button);button.click()
+                      w.until(lambda _:js("return document.querySelector('.major-story-article')?.dataset.storyId===arguments[0]&&document.querySelectorAll('.major-story-article .story-section').length===arguments[1]",tid,num))
+                      assert d.find_elements(By.CSS_SELECTOR,f'.major-story-article [data-story-event="{eid}"]')
+                      d.save_screenshot(str(out/f'gulf-encyclopedia-{year}-{num}.png'))
+                      ret=d.find_element(By.CSS_SELECTOR,'.major-story-article [data-story-return]')
+                      js("arguments[0].scrollIntoView({block:'center'})",ret);ret.click()
+                      w.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]&&!document.querySelector('.major-story-article')",eid))
+                      assert js("return window.atlasStoryBridge.currentYear()")==year
+                      print('PASS ordinary visitor',year,eid,tid,flush=True)
+          finally:d.quit()
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gulf-encyclopedia-desktop
+          path: browser-smoke-results/
+          if-no-files-found: ignore
