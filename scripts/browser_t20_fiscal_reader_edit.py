@@ -57,7 +57,11 @@ try:
  w.until(lambda _:js("const v=window.atlasReadViewport(),e=window.atlasStoryBridge.eventById(arguments[0]),tol=2*360/(256*2**v.zoom);return Math.abs(v.center.lat-e.lat)<=tol&&Math.abs(((v.center.lng-e.lng)%360+540)%360-180)<=tol",corrected))
  entry=hit('#dossierBody [data-story-open="'+topic+'"]');assert entry.get_attribute('data-story-source')==corrected
  entry.send_keys(Keys.ENTER);article()
- assert '研究正文' in d.find_element(By.ID,'story-section-T20-4').text and '表1' in d.find_element(By.ID,'story-section-T20-4').text
+ prose=d.find_element(By.ID,'story-section-T20-4').text
+ # Verify the existing actual article wording, not the shorter card's wording.
+ for phrase in ('作者稿第5页称平均97%','第34页表1','按公司简单平均约86.3%','股本加权份额'):
+  assert phrase in prose,prose
+ print('PASS new ordinary card and existing article source disagreement',flush=True)
  # Travel from the same article to a different year, open that event and restore its exact body anchor.
  other='E19-T20-1853-B69-E02'
  hit('.story-body [data-story-event="'+other+'"]').send_keys(Keys.ENTER)
