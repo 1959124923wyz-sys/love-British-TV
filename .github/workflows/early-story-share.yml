@@ -1,0 +1,35 @@
+name: Early story share regression
+on:
+  pull_request:
+    paths:
+      - 'js/history-stories.js'
+      - 'scripts/test_early_story_share.cjs'
+      - 'scripts/browser_early_story_share.py'
+      - '.github/workflows/early-story-share.yml'
+permissions:
+  contents: read
+jobs:
+  share-state:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/test_early_story_share.cjs
+  share-desktop:
+    needs: share-state
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/atlas-early-share.log 2>&1 &
+          python3 scripts/browser_early_story_share.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: early-story-share-desktop
+          path: browser-smoke-results/early-share-*.png
+          if-no-files-found: ignore
