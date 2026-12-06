@@ -67,23 +67,35 @@ jobs:
   desktop:
     needs: evidence
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python3 -m pip install --quiet selenium==4.28.1
-      - name: Ordinary 1588 visitor, actual event entries and return
+      - name: Reproduce hidden-list fixture on original main; exercise baseline and candidate through actual event entries
         run: |
+          # Preserve the precise baseline of the failed run, using its complete site.
+          baseline="$(mktemp -d)/site"
+          git worktree add --detach "$baseline" 9f913d01e4278a5c1b5e51be93d965d51d09f653
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$baseline" >/tmp/armada-connacht-base.log 2>&1 &
+          base_pid=$!
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/armada-connacht.log 2>&1 &
-          python3 - <<'PY'
+          candidate_pid=$!
+          trap 'kill "$base_pid" "$candidate_pid" 2>/dev/null || true; git worktree remove --force "$baseline"' EXIT
+          cat > /tmp/armada-connacht-desktop.py <<'PY'
+          import json,sys
           from selenium import webdriver
           from selenium.webdriver.chrome.options import Options
           from selenium.webdriver.common.by import By
           from selenium.webdriver.support.ui import WebDriverWait
-          from selenium.common.exceptions import NoSuchElementException,StaleElementReferenceException
+          from selenium.common.exceptions import NoSuchElementException,StaleElementReferenceException,TimeoutException
           from pathlib import Path
+          mode=sys.argv[1]
+          assert mode in ('baseline','candidate')
           opts=Options()
           for a in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'): opts.add_argument(a)
           d=webdriver.Chrome(options=opts);wait=WebDriverWait(d,120);js=d.execute_script
@@ -91,6 +103,13 @@ jobs:
           connacht='bingham-connacht-military-exactions-1586-1591'
           fleet='spanish-armada-invasion-channel-battles-and-war-1585-1599'
           shared=['ARM1588-STREEDAGH-STORM','ARM1588-STREEDAGH-SHORE-KILLING','ARM1588-ROSCLOGHER-REFUGE','GAP1588-SLIGO-ARMADA-EXECUTIONS']
+          def diagnostic(sel):
+              return js("""const el=document.querySelector(arguments[0]),r=el?.getBoundingClientRect();
+                  const h=r&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+                  return {selector:arguments[0],workspace:document.getElementById('workspace')?.className,
+                  present:!!el,rect:r?.toJSON(),hit:h?.outerHTML?.slice(0,240),
+                  hitTarget:!!(el&&h&&(h===el||el.contains(h))),
+                  selected:window.atlasStoryBridge?.selectedEventId(),year:window.atlasStoryBridge?.currentYear()};""",sel)
           def hit(sel):
               def ready(_):
                   try:
@@ -98,37 +117,69 @@ jobs:
                       js("arguments[0].scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})",el)
                       return el if el.is_enabled() and js("const e=arguments[0],r=e.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return h&&(h===e||e.contains(h))",el) else False
                   except (NoSuchElementException,StaleElementReferenceException):return False
-              return wait.until(ready)
-          def choices(eid,expected):
-              hit('#eventList [data-eid="'+eid+'"]').click()
-              wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",eid))
+              try:
+                  return wait.until(ready,message='actual pointer target: '+sel)
+              except TimeoutException:
+                  print(mode,'HIT_TIMEOUT',json.dumps(diagnostic(sel),ensure_ascii=False),flush=True)
+                  raise
+          def assert_choices(eid,expected):
+              wait.until(lambda _:js("return window.atlasStoryBridge.currentYear()===1588&&window.atlasStoryBridge.selectedEventId()===arguments[0]",eid),message='selected event '+eid)
               sel='#dossierBody .major-story-entry [data-story-open]'
-              wait.until(lambda _:len(d.find_elements(By.CSS_SELECTOR,sel))==len(expected))
+              wait.until(lambda _:len(d.find_elements(By.CSS_SELECTOR,sel))==len(expected),message='article buttons for '+eid)
               found=[(el.get_attribute('data-story-open'),el.get_attribute('data-story-source')) for el in d.find_elements(By.CSS_SELECTOR,sel)]
               assert found==[(x,eid) for x in expected],(eid,found)
-          def read_return(topic,eid):
+          def choices(eid,expected):
+              # Selecting an event intentionally closes the left panel on desktop.
+              # Use the public close-details control, never JS actions or a map layer override.
+              if js("return document.getElementById('workspace').classList.contains('sidebar-collapsed')"):
+                  hit('#resetDossier').click()
+                  wait.until(lambda _:js("const w=document.getElementById('workspace');return !w.classList.contains('sidebar-collapsed')&&w.classList.contains('dossier-collapsed')"),message='event list restored after closing details')
+              sel='#eventList [data-eid="'+eid+'"]'
+              wait.until(lambda _:js("return window.atlasStoryBridge.activeHasEvent(arguments[0])&&!!document.querySelector(arguments[1])",eid,sel),message='active list record '+eid)
+              hit(sel).click()
+              assert_choices(eid,expected)
+              print(mode,'ENTRY',eid,expected,flush=True)
+          def read_return(topic,eid,expected):
               hit('#dossierBody [data-story-open="'+topic+'"]').click()
               wait.until(lambda _:js("return document.querySelector('.major-story-article')?.dataset.storyId===arguments[0]",topic))
               article=d.find_element(By.CSS_SELECTOR,'.major-story-article')
               assert len(article.find_elements(By.CSS_SELECTOR,'.story-section'))==(12 if topic==connacht else 15)
-              assert all(x in article.text for x in (('梅尔文湖','麦克兰西','追诉') if topic==connacht else ('三舰沉没','博伊蒂乌斯·克兰西')))
-              d.save_screenshot(str(out/('armada-connacht-'+topic+'.png')))
+              if mode=='candidate':
+                  assert all(x in article.text for x in (('梅尔文湖','麦克兰西','追诉') if topic==connacht else ('三舰沉没','博伊蒂乌斯·克兰西')))
+              else:
+                  assert '斯特里达' in article.text
+              d.save_screenshot(str(out/('armada-connacht-'+mode+'-'+eid+'-'+topic+'.png')))
               hit('.major-story-article [data-story-return]').click()
-              wait.until(lambda _:js("return window.atlasStoryBridge.currentYear()===1588&&window.atlasStoryBridge.selectedEventId()===arguments[0]",eid))
+              assert_choices(eid,expected)
+              print(mode,'READ_RETURN',topic,eid,flush=True)
           try:
-              d.get('http://127.0.0.1:8765/?year=1588')
+              port=8766 if mode=='baseline' else 8765
+              d.get(f'http://127.0.0.1:{port}/?year=1588')
               wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",shared[0]))
-              for eid in shared: choices(eid,[connacht,fleet])
-              choices(shared[0],[connacht,fleet]);read_return(connacht,shared[0]);read_return(fleet,shared[0])
+              choices(shared[0],[connacht,fleet])
+              # Reproduce the old runner's second-list-click precondition without
+              # waiting 120s: a DOM row still exists, but its parent is collapsed.
+              sel='#eventList [data-eid="'+shared[1]+'"]'
+              state=diagnostic(sel)
+              assert state['present'] and 'sidebar-collapsed' in state['workspace'].split(),state
+              wait.until(lambda _:not diagnostic(sel)['hitTarget'],message='collapsed list row is not a pointer target')
+              print(mode,'OLD_FIXTURE_REPRODUCED',json.dumps(diagnostic(sel),ensure_ascii=False),flush=True)
+              d.save_screenshot(str(out/('armada-connacht-'+mode+'-collapsed-list.png')))
+              for eid in shared[1:]: choices(eid,[connacht,fleet])
+              choices(shared[0],[connacht,fleet])
+              read_return(connacht,shared[0],[connacht,fleet])
+              read_return(fleet,shared[0],[connacht,fleet])
               clare='ARM1588-CLARE-SPANISHPOINT-EXECUTIONS'
-              choices(clare,[fleet]);read_return(fleet,clare)
+              choices(clare,[fleet]);read_return(fleet,clare,[fleet])
               ohart='ARM1588-SLIGO-OHART-TORTURE'
-              choices(ohart,[connacht]);read_return(connacht,ohart)
-              print('PASS desktop ordinary visitor: four shared double entries, two independent entries, both stories and exact 1588 returns',flush=True)
+              choices(ohart,[connacht]);read_return(connacht,ohart,[connacht])
+              print('PASS',mode,'desktop ordinary visitor: four shared double entries, two independent entries, both stories and exact 1588 returns',flush=True)
           except Exception:
-              d.save_screenshot(str(out/'armada-connacht-failure.png'));raise
+              d.save_screenshot(str(out/('armada-connacht-'+mode+'-failure.png')));raise
           finally:d.quit()
           PY
+          python3 /tmp/armada-connacht-desktop.py baseline
+          python3 /tmp/armada-connacht-desktop.py candidate
       - if: always()
         uses: actions/upload-artifact@v4
         with:
