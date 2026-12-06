@@ -1,0 +1,52 @@
+name: Mobile origin 775 live Pages touch verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/live-mobile-origin-775.yml'
+permissions:
+  contents: read
+jobs:
+  live-touch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ATLAS_TEST_URL: https://1959124923wyz-sys.github.io/love-British-TV/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4678523a27c2fcda1e63c576b3c22600fdd98c4a
+          persist-credentials: false
+      - name: Compare public HTTP bytes with deployed main
+        run: |
+          python3 - <<'PY'
+          import pathlib,urllib.request,hashlib,time
+          base='https://1959124923wyz-sys.github.io/love-British-TV/'
+          for p in ['index.html','app.js','js/history-stories.js','js/atlas-mobile-narrow.js','css/atlas-mobile-narrow.css']:
+              expected=pathlib.Path(p).read_bytes()
+              for i in range(12):
+                  try:
+                      req=urllib.request.Request(base+('' if p=='index.html' else p)+'?verify=4678523a27c2fcda1e63c576b3c22600fdd98c4a',headers={'User-Agent':'Atlas release QA','Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req,timeout=25) as res:
+                          assert res.status==200 and res.geturl().startswith(base)
+                          actual=res.read()
+                      assert actual==expected, 'content mismatch'
+                      print('PASS HTTP 200 exact bytes',p,hashlib.sha256(actual).hexdigest(),flush=True)
+                      break
+                  except Exception as exc:
+                      print('Attempt',i+1,p,repr(exc),flush=True);time.sleep(10)
+              else:raise SystemExit('LIVE SITE VERIFICATION FAILED '+p)
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Actual anonymous touch Chromium on public Pages
+        run: python scripts/browser_mobile_map_origin.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-775-live-touch-screenshots
+          path: browser-smoke-results/mobile-origin-*.png
+          if-no-files-found: ignore
