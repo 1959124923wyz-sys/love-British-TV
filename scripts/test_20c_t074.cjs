@@ -17,9 +17,9 @@ for(let y=1900;y<=1990;y+=10){
 }
 assert.equal(found.size,34);assert.equal(points.size,8);
 const t=idx.topics.find(t=>t.id==='E20-T074-BRITISH-CHILD-MIGRATION-1902-1998'),a=read(t.article_file);
-assert.equal(t.status,'published');assert.equal(t.publication_review,'approved');assert.equal(t.review_entry_required,true);assert.equal(a.sections.length,18);assert(a.sections.flatMap(s=>s.paragraphs).join('').replace(/\[\[[^|]+\|([^\]]+)\]\]/g,'$1').length>=3000);const src=new Set(a.sources.map(s=>s.id));
+assert.equal(t.status,'published');assert.equal(t.publication_review,'approved');assert.equal(t.review_entry_required,true);assert.equal(a.sections.length,11);assert.equal(a.topic_source_claims.length,18);assert.equal(a.sources.length,35);assert(a.sections.flatMap(s=>s.paragraphs).join('').replace(/\[\[[^|]+\|([^\]]+)\]\]/g,'$1').length>=3000);const src=new Set(a.sources.map(s=>s.id));
 const links=a.sections.flatMap(s=>s.paragraphs.flatMap(p=>[...p.matchAll(/\[\[([A-Za-z0-9-]+)\|[^\]]+\]\]/g)].map(m=>m[1])));
-assert.equal(new Set(links).size,34);assert.deepEqual(links,t.event_ids);assert.deepEqual(new Set(t.review_event_ids),found);assert.deepEqual(new Set(t.review_feature_ids),points);
+assert.equal(links.length,34);assert.equal(new Set(links).size,34);assert.deepEqual(links,t.event_ids);assert.deepEqual(new Set(t.review_event_ids),found);assert.deepEqual(new Set(t.review_feature_ids),points);
 for(const s of a.sections){assert(s.paragraphs.length>=2);assert(s.source_keys.every(k=>src.has(k)));for(const p of s.paragraphs)assert(!/原109题|母题截止|地图不填充|地图使用|推测区域|地理参考点/.test(p),s.id);}
 for(const q of reg.quantitative){assert(ss.has(q.source_id));assert(q.event_id?es.has(q.event_id):q.scope_context===true);assert(Number.isFinite(q.value));}
 assert.equal(reg.quantitative.find(q=>q.unit==='planned_children').value,50000);assert.equal(reg.quantitative.find(q=>q.metric.includes('八家获准组织')).value,3170);assert.equal(reg.quantitative.find(q=>q.metric.includes('名额')&&q.unit==='places').value,2117);
@@ -27,4 +27,4 @@ const app=fs.readFileSync('app.js','utf8'),gate=app.slice(app.indexOf('function 
 const pub=getGate({get:()=>null})(1900,idx),rev=getGate({get:()=> '1'})(1900,idx);assert([...found].every(id=>!pub.eventIds.has(id)));assert([...points].every(id=>!pub.featureIds.has(id)));assert.equal(rev.eventIds.size,0);assert.equal(rev.featureIds.size,0);
 const pending=JSON.parse(JSON.stringify(idx));const at=pending.topics.find(x=>x.id===t.id);at.status='editorial_review';at.publication_review='not_submitted';const release=getGate({get:()=>null})(1900,pending);assert([...found].every(id=>release.eventIds.has(id)));assert([...points].every(id=>release.featureIds.has(id)));
 assert(fs.readFileSync('js/history-stories.js','utf8').includes("topic.review_entry_required!==true||review.get('review20c')==='1'"));
-console.log('PASS T074: 34 events, 36 sources, 20 scoped statistics, 8 point features, 18 sections and isolation');
+console.log('PASS T074: 34 events, 36 sources, 20 scoped statistics, 8 point features, 11 grouped sections, 18 original claims and isolation');
