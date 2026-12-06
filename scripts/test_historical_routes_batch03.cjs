@@ -1,0 +1,78 @@
+#!/usr/bin/env node
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),vm=require('node:vm');
+const base='e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e';
+const read=p=>fs.readFileSync(p,'utf8'),old=p=>cp.execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
+const file='data/historical-routes-batch03.json',data=JSON.parse(read(file));
+const app=read('app.js'),prior=old('app.js'),begin='  // Third batch: independent named-endpoint dossiers',end='  // Independent historic urban-core date sources;';
+const a=app.indexOf(begin),b=app.indexOf(end,a);
+assert(a>=0&&b>a);
+assert.equal(app.slice(0,a)+app.slice(b),prior,'Only isolated loader may change app.js; both prior batch loaders untouched');
+assert.equal(read('index.html').replace('-historical-route-dossiers-batch03-20261206',''),old('index.html'));
+new vm.Script(app,{filename:'app.js'});
+const clean=require('../js/atlas-reader-copy.js').clean;
+const checks=[
+ ['B03-1668-NONSUCH-GRAVESEND-RUPERT',1668,[[51.44206,0.37106],[51.49,-78.76]],'pre_charter_fur_trade_exploration',['ROBSON-1752','MANITOBA-NONSUCH','MANITOBA-CREE','GEO-GRAVESEND','GEO-RUPERT'],['1752','6月3日','9月29日','皮毛贸易探索','1670','Louis Bird','克里人','原日志手稿未逐页核读']],
+ ['B03-1773-DARTMOUTH-LONDON-BOSTON',1773,[[51.50853,-0.12574],[42.35843,-71.05977]],'east_india_company_tea_cargo',['TNA-TEA','ROTCH-1774','CSM-ARRIVAL','GEO-LONDON','GEO-BOSTON'],['James Hall','Francis Rotch','伦敦装运','11月28日','波士顿外港','正式清关有别','公司立场']],
+ ['B03-1792-HALIFAX-FREETOWN-BLACK-MIGRATION',1792,[[44.647401,-63.590651],[8.48714,-13.2356]],'black_community_organized_migration',['PARKS-PETERS','PARKS-MIGRATION','GEO-HALIFAX','GEO-FREETOWN'],['Thomas Peters','John Clarkson','请愿争取土地','1,196','15艘','土地、自由和自治','区别于奴隶贩运','1800年']],
+ ['B03-1870-CUTTY-SARK-SHANGHAI-LONDON',1870,[[31.22222,121.45806],[51.50853,-0.12574]],'china_tea_return_cargo',['LONDON-MUSEUM-CUTTY','RMG-TEA','RMG-LOG','GEO-SHANGHAI','GEO-LONDON'],['10月13日','RSS/CL/CS/2','2月14日至10月18日','文书涵盖期','茶货运输','未将该船说成鸦片运输船']]
+];
+assert.deepEqual(Object.keys(data).sort(),['routes','schema','scope','sources']);
+assert.equal(data.sources.length,18);assert.equal(new Set(data.sources.map(s=>s.id)).size,18);assert.equal(data.routes.length,4);
+const refs=new Map(data.sources.map(s=>[s.id,s]));
+for(const [id,year,coords,purpose,sourceIds,facts] of checks){
+ const r=data.routes.find(r=>r.id===id);
+ assert(r);assert.deepEqual(r.coords,coords);assert.deepEqual(r.valid_years,[year]);
+ assert.equal(r.year,year);assert.equal(r.start_year,year);assert.equal(r.end_year,year);
+ assert.equal(r.route_purpose,purpose);assert.equal(r.route_kind,'documented-endpoints-connection');assert.equal(r.dash_only,true);
+ assert.equal(r.area_sqkm,null);assert.equal(r.exclude_from_area_aggregation,true);
+ for(const k of ['position_is_historical_survey','historical_control_boundary_verified','territorial_claim','fill_authorized'])assert.equal(r[k],false);
+ assert.deepEqual(r.related_event_ids,[]);assert.equal(r.story_id,undefined);assert.equal(r.segments,undefined);
+ assert.deepEqual(r.source_ids,sourceIds.map(x=>'B03-'+x));assert(r.source_ids.every(id=>refs.get(id)?.url.startsWith('https://')));
+ const visible=clean(r.note);for(const fact of [...facts,'方向示意','不是船舶实际航迹','经停'])assert(visible.includes(fact),id+' public text missing '+fact+': '+visible);
+ assert(r.name.includes('→'));
+ console.log('PASS',id,visible);
+}
+assert.equal(refs.get('B03-ROBSON-1752').url.endsWith('#page=107'),true);
+assert.equal(refs.get('B03-TNA-TEA').url,'https://www.nationalarchives.gov.uk/explore-the-collection/stories/request-for-compensation-for-the-boston-tea-party/');
+assert.equal(refs.get('B03-ROTCH-1774').url,'https://www.gutenberg.org/cache/epub/24321/pg24321-images.html');
+assert.equal(refs.get('B03-CSM-ARRIVAL').url,'https://www.colonialsociety.org/publications/4959/tea-ships-arrive');
+assert.equal(refs.get('B03-PARKS-MIGRATION').url,'https://parks.canada.ca/culture/designation/evenement-event/migrations-sierra-leone');
+assert.equal(refs.get('B03-RMG-LOG').url,'https://www.rmg.co.uk/collections/archive/rmgc-object-565176');
+const allowed=['app.js','index.html',file,'docs/research/HISTORICAL_ROUTES_BATCH03_20261206.md','scripts/test_historical_routes_batch03.cjs','scripts/browser_historical_routes_batch03.py','.github/workflows/historical-routes-batch03.yml'].sort();
+assert.deepEqual(cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n').sort(),allowed,'No unrelated story, chronology, existing route data, shared index, approval or spatial mutation');
+// Preserve the existing event coordinates used as modern anchors and prior route source records.
+const at=(path,id)=>JSON.parse(read(path)).events.find(e=>e.id===id);
+const xy=e=>[e.lat,e.lng];
+assert.deepEqual(xy(at('data/atlas-1660-1669.json','1660S-E095')),checks[0][2][1]);
+assert.deepEqual(xy(at('data/stories/serial/chronology-preview-t20-eic-parliament-loan-monopoly-1702-1793.json','E18C-T20-1773-BOSTON')),checks[1][2][1]);
+assert.deepEqual(xy(at('data/stories/serial/chronology-preview-sierra-leone-1728-1799.json','E18C-SLE-1792-HALIFAX-EMBARK')),checks[2][2][0]);
+assert.deepEqual(xy(at('data/stories/serial/chronology-preview-sierra-leone-1728-1799.json','E18C-SLE-1792-FREETOWN-ARRIVAL')),checks[2][2][1]);
+const owner=JSON.parse(read('data/stories/serial/index.json')).topics.find(t=>t.id==='E6-T10-HBC');
+assert(owner.event_ids.includes('1660S-E095'));assert.equal(owner.status,'published');assert.equal(owner.publication_review,'approved');
+// Run actual new loader in an isolated VM against valid and malicious/invalid inputs.
+async function load(payload,ok=true,partial=false){
+ const event={id:'old-event'},route={id:'old-route'},source={id:'old-source'};
+ const buckets=new Map((partial?[1660,1770,1790]:[1660,1770,1790,1870]).map(y=>[y,{events:[event],routes:[route]}]));
+ const refs=new Map([[source.id,source]]);
+ const warnings=[];
+ await vm.runInNewContext('(async()=>{'+app.slice(a,b)+'})()',{
+  preview18cReady:true,fetch:async()=>({ok,json:async()=>payload}),serialPreviewByDecade:buckets,sourcesById:refs,
+  decadeForYear:y=>Math.floor(y/10)*10,console:{warn:(...x)=>warnings.push(x)}
+ });
+ for(const d of buckets.values()){assert.equal(d.events.length,1);assert.equal(d.events[0],event);assert.equal(d.routes[0],route);}
+ return {ids:[...buckets.values()].flatMap(d=>d.routes.slice(1).map(r=>r.id)).sort(),size:refs.size,warnings};
+}
+(async()=>{
+ const pass=await load(data);assert.deepEqual(pass.ids,checks.map(x=>x[0]).sort());assert.equal(pass.size,19);assert.equal(pass.warnings.length,0);
+ for(const corrupt of [
+  d=>d.events=[{id:'bad'}],d=>d.routes[1].related_event_ids=['bad'],d=>d.routes[0].coords.push([0,0]),
+  d=>d.routes[2].fill_authorized=true,d=>d.routes[0].id='old-route',d=>d.routes[2].source_ids=['bad'],d=>d.routes[3].end_year=1871,
+  d=>d.routes[1].story_id='draft',d=>d.sources[0].id='old-source',d=>d.routes.pop(),
+  d=>d.routes[2].route_purpose='transatlantic_slave_transport'
+ ]){
+  const d=structuredClone(data);corrupt(d);const rejected=await load(d);assert.equal(rejected.ids.length,0);assert.equal(rejected.size,1);assert.equal(rejected.warnings.length,1);
+ }
+ for(const result of [await load(data,false),await load(data,true,true)]){assert.equal(result.ids.length,0);assert.equal(result.size,1);}
+ console.log('PASS batch03 route-only loader all-or-nothing; unchanged events, existing routes, source/approval registry and renderer');
+})().catch(e=>{console.error(e);process.exitCode=1});
