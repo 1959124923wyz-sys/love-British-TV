@@ -1,0 +1,58 @@
+name: Live global readability verification 789
+on:
+  pull_request:
+    paths: ['.github/workflows/live-global-readability-789.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 86a22fc042bba6796a20698e68f0e6f8a0f0fff0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Require exact published candidate bytes before testing visitor site
+        run: |
+          python3 - <<'PY'
+          import time,hashlib,urllib.request
+          from pathlib import Path
+          base='https://1959124923wyz-sys.github.io/love-British-TV/'
+          paths=['index.html','js/atlas-area-readability.js','css/atlas-area-readability.css','app.js','js/atlas-map-colors.js']
+          end=time.monotonic()+360
+          while True:
+              try:
+                  for p in paths:
+                      req=urllib.request.Request(base+p+'?live789='+str(time.time_ns()),headers={'Cache-Control':'no-cache','User-Agent':'atlas-live-QA'})
+                      with urllib.request.urlopen(req,timeout=20) as res:
+                          assert res.status==200,(p,res.status)
+                          b=res.read()
+                      assert b==Path(p).read_bytes(),p
+                      print('EXACT LIVE BYTES',p,hashlib.sha256(b).hexdigest(),flush=True)
+                  break
+              except Exception as e:
+                  if time.monotonic()>end: raise
+                  print('Awaiting exact publication:',str(e),flush=True)
+                  time.sleep(8)
+          PY
+      - name: Real visitor desktop mouse keyboard touch, nine map scenes
+        run: |
+          ATLAS_AREA_MODE=live ATLAS_TEST_URL=https://1959124923wyz-sys.github.io/love-British-TV/ python3 scripts/browser_area_readability.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path('browser-smoke-results/area-live-state.json').read_text())
+          expected={'atlantic-small-islands':'3aaa9a78f60ea3c20c7da14378e46641d1f4db06fe1f8f1b10076572c516c2be','atlantic-island-local':'3aaa9a78f60ea3c20c7da14378e46641d1f4db06fe1f8f1b10076572c516c2be','gold-coast-regional':'00a7ac2a2c5919254edb16bb4349324a833477b940730eaf8d03531a1424d582','gold-coast-local':'00a7ac2a2c5919254edb16bb4349324a833477b940730eaf8d03531a1424d582','hudson-east-coast':'00a7ac2a2c5919254edb16bb4349324a833477b940730eaf8d03531a1424d582','17c-atlantic':'22f2380a49d47debb933c3545cd48b8bdd3bf6ae47d6056ac7166fad0dc5fe61','16c-british-isles':'419dc246aceecff7afa98186a8cee532a410c09337e42b147709f5972f95a56e','19c-south-asia':'6d70c9a4532ea606d2f52c57548c7f6508ff7d2f6fc5e83a6c5e98a9fbcf84','20c-pacific':'180164fe561e05226b621e6bafca335bf51aa7b2b27c83823b0dc063677f9b3f'}
+          assert {k:v['geometryHash'] for k,v in a.items()}==expected
+          print('PASS official site geometry matches pre-release main baseline for all nine scenes')
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-global-readability-evidence
+          path: browser-smoke-results/area-live-*
+          if-no-files-found: ignore
