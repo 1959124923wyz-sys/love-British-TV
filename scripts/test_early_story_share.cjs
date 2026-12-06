@@ -8,16 +8,22 @@ const id='cabot-bristol-atlantic-voyages-1496-1498',hawk='hawkins-lovell-atlanti
 // Use the actual public manifests and chronology, not a permissive event-only mock.
 const read=rel=>JSON.parse(fs.readFileSync(path.join(__dirname,'..',rel),'utf8'));
 const legacy=read('data/stories/index.json').stories;
-const serial=read('data/stories/serial/index.json').topics.filter(t=>t.status==='published'&&t.publication_review==='approved'&&Number(t.origin_year)<1700);
-const metas=new Map([...legacy,...serial].map(t=>[t.id,t]));
+const serial=read('data/stories/serial/index.json').topics;
+const drafts18=read('data/stories/serial/preview-18c-index.json').stories;
+const approved=serial.filter(t=>t.status==='published'&&t.publication_review==='approved'&&!t.public_preview&&Number(t.origin_year)<=1999);
+const metas=new Map([...legacy,...serial,...drafts18].map(t=>[t.id,t]));
+const shareable=new Set([...legacy.filter(t=>t.status==='published'||t.status==='pilot'),...approved].map(t=>t.id));
 const links=new Map();
 for(const [story,meta] of metas)for(const event of meta.event_ids||[]){
   const choices=links.get(event)||[];if(!choices.includes(story))choices.push(story);links.set(event,choices);
 }
 const events=new Map(['1497-1509','1560-1569','1580-1589','1600-1609'].flatMap(period=>read('data/atlas-'+period+'.json').events.map(e=>[e.id,e])));
+for(const file of ['chronology-preview-cape-1795-1799.json','chronology-1840-1849.json','chronology-1890-1899.json','chronology-1900-1909.json','chronology-1950-1959.json','chronology-1990-1999.json']){
+  for(const event of read('data/stories/serial/'+file).events)events.set(event.id,event);
+}
 events.set('bad-prehistory',{year:1496});links.set('bad-prehistory',[id]);
 events.set('future',{year:1600});links.set('future',[id]);
-const f=new Function('publicEarlyStories','storyMeta','storyByEvent','eventInMemory',source.slice(start,end)+'\nreturn {parseStoryShare,storyShareUrl,validStoryShare};')(new Set(metas.keys()),metas,links,e=>events.get(e));
+const f=new Function('publicShareStories','storyMeta','storyByEvent','eventInMemory',source.slice(start,end)+'\nreturn {parseStoryShare,storyShareUrl,validStoryShare};')(shareable,metas,links,e=>events.get(e));
 const root='https://example.org/love-British-TV/';
 const state={year:1497,story:id,event:'bristol-sail-1497'};
 const link=f.storyShareUrl(root+'?review18c=1&other=x#old',state,true);
@@ -42,7 +48,37 @@ assert.deepEqual([...links.get(shared)].sort(),[...sharedStories].sort());
 for(const story of sharedStories)assert(f.validStoryShare({year:1586,story,event:shared}),story);
 assert(!f.validStoryShare({year:1586,story:hawk,event:shared}),'a multi-linked event still cannot anchor an unrelated story');
 for(const s of [{...state,event:'bad-prehistory'},{...state,event:'future'},{...state,event:'unknown'},{...state,story:'research-only'}])assert(!f.validStoryShare(s));
-for(const q of ['?year=1497','?year=1497&story=x&event=x&event=y','?year=1496&story=x&event=x','?year=1700&story=x&event=x','?year=1568x&story=x&event=x','?year=1568&story=%3Cscript%3E&event=x'])assert.equal(f.parseStoryShare(root+q),null,q);
+for(const q of ['?year=1497','?year=1497&story=x&event=x&event=y','?year=1496&story=x&event=x','?year=2000&story=x&event=x','?year=1568x&story=x&event=x','?year=1568&story=%3Cscript%3E&event=x'])assert.equal(f.parseStoryShare(root+q),null,q);
+// Later examples must have real membership, real chronology and the correct release status.
+const modern=[
+  [1847,'E19-T10-IRISH-FAMINE-EVICTIONS-ESTATES','E19-IR-1847-QUARTER-ACRE-RULE'],
+  [1959,'E20-KEN-HOLA','E20-KEN-LAW59'],
+  [1999,'E20-T089-PACIFIC-NUCLEAR-COMMUNITIES-1957-1999','E20-T089-ACT']
+];
+for(const [year,story,event] of modern){
+  assert.equal(metas.get(story).status,'published');
+  assert.equal(metas.get(story).publication_review,'approved');
+  assert.equal(events.get(event).year,year);
+  assert(links.get(event).includes(story));
+  const state={year,story,event};
+  assert.deepEqual(f.parseStoryShare(f.storyShareUrl(root,state,true).href),state);
+  assert(f.validStoryShare(state),story);
+  assert(!f.validStoryShare({...state,event:'bristol-sail-1497'}),'unrelated past event cannot anchor '+story);
+  assert(!f.validStoryShare({...state,year:year-1}),'future event rejected');
+}
+for(const [year,story,event] of [
+  [1795,'E18-T25-CAPE-INVASION-KHOEKHOE-XHOSA-1795-1799','E18C-CAP-1795-SIMONS-BAY-BRITISH-FLEET'],
+  [1892,'E19-BENIN-PALACE-LOOTING','E19-BEN-1892-TREATY'],
+  [1903,'E20-T065-SEYCHELLES-PLANTATIONS-LABOUR-EXILE-1900-1976','E20-T065-CROWN03']
+]){
+  assert.equal(events.get(event).year,year);
+  assert(links.get(event).includes(story));
+  assert.notEqual(metas.get(story).status,'published');
+  assert(!f.validStoryShare({year,story,event}),'unpublished story excluded: '+story);
+}
+assert(!f.validStoryShare({year:1700,story:sharedStories[0],event:shared}),'legacy pilot retains only its original sharing range');
+assert(!f.validStoryShare({...state,year:2000}),'upper bound enforced independently of URL parsing');
+assert.deepEqual(f.parseStoryShare(root+'?year=1700&story=x&event=x'),{year:1700,story:'x',event:'x'});
 assert(source.includes("workspace.dataset.atlasReady!=='true'"));
 assert(source.includes('init().then(restoreSharedStory)'));
 console.log('PASS early share URL, real event gates, public manifest and first-frame rules');
