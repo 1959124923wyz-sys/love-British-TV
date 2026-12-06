@@ -156,7 +156,7 @@ def run(browser,mobile):
         audit=p.evaluate("window.atlasDensityAudit?.()||null")
         assert audit and audit['eligibleKeys']==audit['groupedKeys'],audit
         assert all(not row[0].startswith(('R01-','R02-','R03-')) for row in rows)
-        snapshots[device+'-'+str(year)]={'rows':rows,'oldRoutes':[x for x in ids if x not in NEW and x not in LATER_BATCH03 and x not in ["B07-1774-FOX-CAMEROONS-DOMINICA","B07-1764-BLACK-PRINCE-GOLD-COAST-ANTIGUA"]],'eventKeys':audit['eligibleKeys']}
+        snapshots[device+'-'+str(year)]={'rows':rows,'oldRoutes':[x for x in ids if x not in NEW and x != 'B10-1764-SALLY-ANGOLA-SOUTH-CAROLINA' and x not in LATER_BATCH03 and x not in ["B07-1774-FOX-CAMEROONS-DOMINICA","B07-1764-BLACK-PRINCE-GOLD-COAST-ANTIGUA"]],'eventKeys':audit['eligibleKeys']}
         print('CALENDAR',MODE,device,year,len(rows),'rows',len(audit['eligibleKeys']),'eligible map records',flush=True)
     try:
         for year,rid,coords,events,story,facts,url in CASES:
