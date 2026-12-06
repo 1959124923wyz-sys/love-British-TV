@@ -4570,6 +4570,28 @@ window.atlasStoryBridge={
   atlasEleventh,atlasTenth,atlasNinth,atlasEighth,atlasSeventh,atlasSixth,
   atlasFifth,atlasFourth,atlasThird,atlasFirstMerged]
   .map(a=>a?.events?.find(e=>e.id===id)).find(Boolean)||null,
+ // A narrow reader's explicit return restores the original map frame, not the
+ // date of an older record opened from that frame. No historical data is changed.
+ captureReaderOrigin:item=>{
+  if(!window.matchMedia('(max-width:680px), (max-width:980px) and (max-height:480px) and (pointer:coarse)').matches||
+     !item||!occurredByYear(item,year)||
+     !(atlas?.events?.some(e=>e.id===item.id)||(year>=1600&&seventeenthEventsForWindow(year).some(e=>e.id===item.id))))return null;
+  const center=map.getCenter();
+  return {eventId:item.id,year,zoom:map.getZoom(),center:{lat:center.lat,lng:center.lng}};
+ },
+ restoreReaderOrigin:(item,origin)=>{
+  if(!window.matchMedia('(max-width:680px), (max-width:980px) and (max-height:480px) and (pointer:coarse)').matches||
+     !item||origin?.eventId!==item.id||!Number.isInteger(origin.year)||!occurredByYear(item,origin.year)||
+     !Number.isFinite(origin.zoom)||!Number.isFinite(origin.center?.lat)||!Number.isFinite(origin.center?.lng)||
+     Math.abs(origin.center.lat)>90)return false;
+  stopPlay();
+  if(year!==origin.year){selectedItemYear=null;setYear(origin.year);}
+  if(year!==origin.year||!(atlas?.events?.some(e=>e.id===item.id)||(year>=1600&&seventeenthEventsForWindow(year).some(e=>e.id===item.id))))return false;
+  openDossier(item,'event');
+  map.stop();map.invalidateSize({pan:false});
+  map.setView([origin.center.lat,origin.center.lng],origin.zoom,{animate:false});
+  return true;
+ },
  clearSelectedEventYear:()=>{selectedItemYear=null},
  clearSelection:()=>{selectedItemYear=null;selected='';cancelMapFocus(true);document.querySelectorAll('.event-item.selected').forEach(n=>n.classList.remove('selected'));},
  showDossier:()=>openPanel('dossier',true),

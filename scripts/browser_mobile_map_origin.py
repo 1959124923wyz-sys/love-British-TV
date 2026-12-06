@@ -91,6 +91,7 @@ def marker_entry(p,eid,topic):
     print('MAP TAP ENTRY',eid,original,flush=True)
     return original
 def peek(p):
+    print('PEEK DIAGNOSTIC',p.evaluate("""()=>{const e=document.getElementById('atlasMobilePeekMap'),r=e.getBoundingClientRect();return {w:innerWidth,h:innerHeight,coarse:matchMedia('(pointer:coarse)').matches,narrow:matchMedia('(max-width:680px), (max-width:980px) and (max-height:480px) and (pointer:coarse)').matches,display:getComputedStyle(e).display,hidden:e.hidden,rect:[r.x,r.y,r.width,r.height],dossier:document.getElementById('workspace').className,docWidth:document.documentElement.scrollWidth}}"""),flush=True)
     tap(p,'#atlasMobilePeekMap');p.wait_for_selector('#atlasMobileResumeDossier',state='visible');wait_map(p)
 def resume(p):
     tap(p,'#atlasMobileResumeDossier');p.wait_for_selector('.major-story-article',state='visible');p.wait_for_timeout(300)

@@ -9,6 +9,7 @@
  let sourceEventId=null, lastStoryId=null, readingScroll=0, returnStoryId=null,returnEventId=null;
  let chronologyExpanded=false,chronologyScroll=0;
  let readingAnchor=null;
+ let sourceMapOrigin=null;
  let clickTimer=null, requestSerial=0, preview=null;
  function cancelPendingClick(){if(clickTimer!==null){clearTimeout(clickTimer);clickTimer=null;}}
  function closePreview(){if(preview){preview.remove();preview=null;}}
@@ -58,7 +59,7 @@
   ++requestSerial;
   closePreview();
   document.getElementById('workspace').classList.remove('story-reading');
-  if(typ!=='event'||item?.id!==returnEventId){returnStoryId=null;returnEventId=null;}
+  if(typ!=='event'||item?.id!==returnEventId){returnStoryId=null;returnEventId=null;sourceMapOrigin=null;}
   if(!returnStoryId||!storyMeta.has(returnStoryId))return;
   const body=activeBody();
   if(!body)return;
@@ -72,6 +73,7 @@
   document.getElementById('workspace').classList.remove('story-reading');
   returnStoryId=null;returnEventId=null;
   sourceEventId=null;
+  sourceMapOrigin=null;
   lastStoryId=null;
   chronologyExpanded=false;chronologyScroll=0;readingAnchor=null;
  }
@@ -356,6 +358,9 @@
    const metaEventIds=meta.event_ids||[];
    sourceEventId=current&&eventInMemory(current)?current:
      metaEventIds.find(eventId=>eventInMemory(eventId))||null;
+   // Keep the first entry frame through related reading and child archives.
+   if(!activeBody()?.querySelector('.major-story-article')||sourceMapOrigin?.eventId!==sourceEventId)
+    sourceMapOrigin=window.atlasStoryBridge?.captureReaderOrigin?.(eventInMemory(sourceEventId))||null;
    readingScroll=0;
    chronologyExpanded=false;chronologyScroll=0;readingAnchor=null;
   }
@@ -450,6 +455,15 @@
   const meta=storyMeta.get(lastStoryId);
   const fallbackId=(meta?.event_ids||[]).find(id=>eventInMemory(id));
   const item=eventInMemory(sourceEventId)||eventInMemory(fallbackId);
+  // On a narrow reader, explicit return means the map frame at entry.
+  // Temporary map peeks and inline navigation continue to use the current frame.
+  const origin=sourceMapOrigin;
+  if(origin){
+   cancelPendingClick();closePreview();removeInlineEventAction();showNavigationStatus();
+   if(window.atlasStoryBridge?.restoreReaderOrigin?.(item,origin)){
+    sourceMapOrigin=null;returnStoryId=null;returnEventId=null;return;
+   }
+  }
   // Keep the article visible on failure; use the same exact-year gate as all event links.
   if(!prepareStoryNavigation(item))return;
   returnStoryId=null;returnEventId=null;
