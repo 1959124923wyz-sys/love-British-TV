@@ -6,6 +6,7 @@ on:
       - 'index.html'
       - 'data/historical-routes-batch03.json'
       - 'docs/research/HISTORICAL_ROUTES_BATCH03_20261206.md'
+      - 'docs/research/HISTORICAL_ROUTES_BATCH03_R20_WITHHELD.json'
       - 'scripts/*historical_routes_batch03*'
       - '.github/workflows/historical-routes-batch03.yml'
 permissions:
@@ -38,8 +39,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          python3 -m pip install --quiet playwright==1.51.0
+          python3 -m pip install --quiet playwright==1.51.0 basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
           python3 -m playwright install --with-deps chromium
+      - name: Independent modern shoreline intersection (GSHHS and repository Natural Earth)
+        run: python3 scripts/audit_historical_routes_batch03_water.py
       - name: Real mouse and simulated touch, source dossier, event priority and year/layer controls
         run: |
           baseline="$(mktemp -d)/site"
