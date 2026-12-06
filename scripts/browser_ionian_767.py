@@ -15,14 +15,17 @@ def ready():
     wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&!!window.HistoryStories?.openStory"))
 def click(sel):
     el=wait.until(lambda _:next((e for e in driver.find_elements(By.CSS_SELECTOR,sel) if e.is_displayed() and e.is_enabled()),False))
-    js("arguments[0].scrollIntoView({block:'center',behavior:'instant'})",el);el.click();return el
+    js("arguments[0].scrollIntoView({block:'center',behavior:'instant'});arguments[0].click()",el);return el
 try:
     driver.get(base+'?year=1864');ready()
     assert not js("return window.HistoryStories.isLinkedEvent({id:arguments[0]},'event')",origin)
     driver.get(base+'?review19c=1&review20c=1&year=1864');ready()
     wait.until(lambda _:js("return window.HistoryStories.isLinkedEvent({id:arguments[0]},'event')&&!!window.atlasStoryBridge.eventById(arguments[0])",origin))
     js("window.atlasStoryBridge.openEvent(window.atlasStoryBridge.eventById(arguments[0]))",origin)
-    click('[data-story-open="'+topic+'"]')
+    entry=wait.until(lambda _:driver.find_element(By.CSS_SELECTOR,'#dossierBody [data-story-open="'+topic+'"]'))
+    assert entry.get_attribute('data-story-source')==origin
+    wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",origin))
+    click('#dossierBody [data-story-open="'+topic+'"]')
     article=wait.until(lambda _:driver.find_element(By.CSS_SELECTOR,'.major-story-article'))
     assert '6月2日' in article.get_attribute('textContent')
     assert not article.find_elements(By.CSS_SELECTOR,'[data-public-preview="true"]')
@@ -39,5 +42,8 @@ try:
     wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",origin))
     print('PASS Ionian review desktop, public gate, text-only guide, source label, return')
 except Exception:
-    driver.save_screenshot(str(out/'ionian-767-failure.png'));raise
+    driver.save_screenshot(str(out/'ionian-767-failure.png'))
+    print('Diagnostic dossier:',js("return document.getElementById('dossierBody')?.innerText?.slice(0,1000)"))
+    print('Diagnostic selected:',js("return window.atlasStoryBridge?.selectedEventId?.()"))
+    raise
 finally:driver.quit()
