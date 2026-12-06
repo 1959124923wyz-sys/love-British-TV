@@ -1,8 +1,8 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const base='e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e',p='data/stories/serial/e19-t20-india-fiscal-railway-resource-transfer-1849-1899.json';
-const allowed=new Set([p,'data/stories/serial/chronology-1860-1869.json','scripts/test_19c_t19_t20_t31_t38.cjs','scripts/test_t20_fiscal_reader_edit.cjs','scripts/browser_t20_fiscal_reader_edit.py','.github/workflows/t20-fiscal-reader-edit.yml']);
+const allowed=new Set([p,'data/stories/serial/chronology-1860-1869.json','scripts/test_19c_t19_t20_t31_t38.cjs','scripts/test_historical_routes_batch01.cjs','scripts/test_t20_fiscal_reader_edit.cjs','scripts/browser_t20_fiscal_reader_edit.py','.github/workflows/t20-fiscal-reader-edit.yml']);
 const diff=execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n');
-assert(diff.includes(p)&&diff.every(f=>allowed.has(f)),diff.join(', '));
+assert.deepEqual(diff.slice().sort(),[...allowed].sort(),'#815 exact independent change paths');
 const load=p=>JSON.parse(fs.readFileSync(p,'utf8')),old=p=>JSON.parse(execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}));
 const a=load(p),b=old(p);
 // Check whole-file equality to the exact two replacements in the previous approved candidate.

@@ -3,7 +3,13 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process');
 const clean=require('../js/atlas-reader-copy.js').clean;
 const base='92cc950b6d5fdcddef1ca8e5f1852504e2c6e5aa';
-const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),old=p=>JSON.parse(cp.execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}));
+// Preserve the original route-batch base and published snapshot; #815 is a later isolated editorial candidate.
+const routeRelease='e120d9f0d319a7ba8d8e4a3abc98d73e0f0f3dfa',candidateBase='e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e';
+const gitText=(sha,p)=>cp.execFileSync('git',['show',sha+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),old=p=>JSON.parse(gitText(base,p));
+const correctionId='E19-T20-1869-B69-E03';
+const oldCopy={description:"经济史学者Bogart和Chaudhary整理铁路公司记录，1869年样本公司英格兰登记持股比例平均约97%。 印度财政承担保证风险，资本所有权却主要登记于英国金融体系。",short_description:"经济史学者Bogart和Chaudhary整理铁路公司记录，1869年样本公司英格兰登记持股比例平均约97%。"};
+const correctedCopy={"description":"Bogart与Chaudhary整理的1869年3月31日铁路公司资料显示，样本公司多数股东登记在英格兰。研究正文与表1所列比例不一致，1868—1869年铁路报告Statement No.1原页尚未确核，暂不确定具体比例。各公司简单平均并非全体股东或股本加权比例，登记地也不等于国籍。印度财政承担保息差额风险。","short_description":"1869年样本铁路公司多数股东登记在英格兰；研究正文与表1所列比例不一致，原报告Statement No.1待核，暂不定具体比例。"};
 const items=[
  ['data/atlas-1600-1609.json','R15-1608-HECTOR-QALANSIYAH-SURAT',1608,3,'E6-T12',['1600S-E016'],[[12.68958,53.48709],[21.19594,72.83023]],['1608','1607','IOR/L/MAR/A/VIII']],
  ['data/stories/serial/chronology-1860-1869.json','R24-1860-TRURO-MADRAS-DURBAN',1860,2,'E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899',['E19-T03-1860-TRURO'],[[13.08784,80.27847],[-29.8511,31.0255]],['1860年11月16日','契约劳工','马德拉斯']],
@@ -13,7 +19,20 @@ const index='data/stories/serial/index.json',idx=read(index);
 assert.deepEqual(idx,old(index),'shared registry/approval unchanged');
 for(const [path,id,year,sourceAdd,story,events,coords,facts] of items){
  const o=old(path),n=read(path),r=n.routes.at(-1);
- assert.deepEqual({...n,routes:o.routes,sources:o.sources},o,'non-route/source fields changed: '+path);
+ // Only the two explicitly approved literal replacements on this single event may
+ // differ from the old non-route/source structure. No fields are removed or ignored.
+ const expected=structuredClone(o);
+ if(path==='data/stories/serial/chronology-1860-1869.json'){
+  const matches=expected.events.filter(e=>e.id===correctionId);
+  assert.equal(matches.length,1);
+  for(const [key,value] of Object.entries(oldCopy))assert.equal(matches[0][key],value,'original archived wording '+key);
+  Object.assign(matches[0],correctedCopy);
+ }
+ assert.deepEqual({...n,routes:o.routes,sources:o.sources},expected,'non-route/source fields changed: '+path);
+ // Lock all route/source payloads, including new entries, to the first batch's released snapshot.
+ const published=JSON.parse(gitText(routeRelease,path));
+ assert.deepEqual(n.routes,published.routes,'released route payload changed: '+path);
+ assert.deepEqual(n.sources,published.sources,'released source payload changed: '+path);
  assert.deepEqual(n.routes.slice(0,-1),o.routes);
  assert.deepEqual(n.sources.slice(0,o.sources.length),o.sources);
  assert.equal(n.sources.length,o.sources.length+sourceAdd);
@@ -34,9 +53,16 @@ for(const [path,id,year,sourceAdd,story,events,coords,facts] of items){
  for(const fact of [...facts,'方向示意','不是船舶实际航迹','经停'])assert(publicText.includes(fact),id+' public text lost '+fact+' : '+publicText);
  console.log('PASS',id,'exact old data and approved event crosswalk; '+sourceAdd+' new sources; visible direction/track distinction');
 }
-const doc=fs.readFileSync('docs/research/HISTORICAL_ROUTES_BATCH01_20261206.md','utf8');
+const docPath='docs/research/HISTORICAL_ROUTES_BATCH01_20261206.md',doc=fs.readFileSync(docPath,'utf8');
+assert.equal(doc,gitText(routeRelease,docPath),'first-batch original archive notes changed');
 for(const term of ['No.247','AC MU 2 12d','R01','R02','R03','未证明实际到港','不合画成同船三角','不加载地图'])assert(doc.includes(term),term);
 const allowed=[...items.map(x=>x[0]),'docs/research/HISTORICAL_ROUTES_BATCH01_20261206.md','scripts/test_editor6_17c_spatial_batch01.js','scripts/test_historical_routes_batch01.cjs','scripts/browser_historical_routes_batch01.py','.github/workflows/historical-routes-batch01.yml'].sort();
-const changed=cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n').sort();
-assert.deepEqual(changed,allowed,'only three chronological datasets, evidence register and isolated tests');
-console.log('PASS R01/R02/R03 research-only; no event, index, map UI, Garifuna or old route mutation');
+const changed=(from,to)=>cp.execFileSync('git',['diff','--name-only',from,to],{encoding:'utf8'}).trim().split('\n').sort();
+assert.deepEqual(changed(base,routeRelease),allowed,'original route batch publication path contract unchanged');
+// These intervening changes are already on the fixed main used by #815: two phosphate articles
+// and the second route batch. Keep their historical path list separate from this candidate.
+const inherited=['.github/workflows/historical-routes-batch02.yml','.github/workflows/phosphate-reader-edit.yml','app.js','data/historical-routes-batch02.json','data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json','data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json','docs/research/HISTORICAL_ROUTES_BATCH02_20261206.md','index.html','scripts/browser_historical_routes_batch02.py','scripts/browser_phosphate_reader_edit.py','scripts/test_historical_routes_batch02.cjs','scripts/test_phosphate_reader_edit.cjs'].sort();
+assert.deepEqual(changed(routeRelease,candidateBase),inherited,'fixed intervening main path contract');
+const candidateAllowed=['.github/workflows/t20-fiscal-reader-edit.yml','data/stories/serial/chronology-1860-1869.json','data/stories/serial/e19-t20-india-fiscal-railway-resource-transfer-1849-1899.json','scripts/browser_t20_fiscal_reader_edit.py','scripts/test_19c_t19_t20_t31_t38.cjs','scripts/test_historical_routes_batch01.cjs','scripts/test_t20_fiscal_reader_edit.cjs'].sort();
+assert.deepEqual(changed(candidateBase,'HEAD'),candidateAllowed,'#815 exact independent editorial and QA path contract');
+console.log('PASS original route batch, fixed intervening main, and #815 exact path contracts; only authorized T20 two-field correction; original events, archive notes, approvals and route/source payloads preserved');
