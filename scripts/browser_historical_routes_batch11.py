@@ -12,7 +12,7 @@ PORT=8766 if MODE=='baseline' else 8765
 OUT=Path('browser-smoke-results')
 OUT.mkdir(exist_ok=True)
 CASES=[
- (1866,"B11-1866-TAEPING-FUZHOU-LONDON",[[26.06139,119.30611],[51.50853,-0.12574]],[],None,["Taeping","1866年5月30日","9月6日21:45","PAH8572","Lloyd’s List","Ariel","East India Dock","Serica","画作不是船舶日志","异文","南京条约","五个通商口岸","中国领土","第61页","买办","内地税费","建宁府","茶农","PBH4569","每吨10先令","留空","方向示意","不是船舶实际航迹"],"https://www.rmg.co.uk/collections/objects/rmgc-object-148519"),
+ (1866,"B11-1866-TAEPING-FUZHOU-LONDON",[[26.06139,119.30611],[51.50853,-0.12574]],[],None,["Taeping","1866年5月30日","9月6日21:45","PAH8572","Lloyd’s List","Ariel","East India Dock","Serica","画作不是船舶日志","The Public Ledger","6月20日","6月22日","异文","南京条约","五个通商口岸","中国领土","第61页","买办","内地税费","建宁府","茶农","PBH4569","每吨10先令","留空","方向示意","不是船舶实际航迹"],"https://www.rmg.co.uk/collections/objects/rmgc-object-148519"),
  (1860,'R24-1860-TRURO-MADRAS-DURBAN',[[13.08784,80.27847],[-29.8511,31.0255]],[],None,['Truro','马德拉斯','德班','契约劳工'],'https://www.gov.za/news/speeches/premier-sihle-zikalala-arrival-indian-indentured-workers-south-africa-16-nov-2020'),
  (1669,"B10-1669-NONSUCH-RUPERT-LONDON",[[51.49,-78.76],[51.50853,-0.12574]],[],None,["Nonsuch","1669年返程","1669年春季","Charles Hester","主动建议","拉布拉多","166/80","RBO/4/50","1672年","不反向复制1668年去程","留空","方向示意","不是船舶实际航迹"],"https://waskaganish.ca/initial-european-contact/"),
  (1764,"B10-1764-SALLY-ANGOLA-SOUTH-CAROLINA",[[-11,12.5],[32.8,-79.5]],[],None,["Sally","第53号","Gullan","Gallan","1764年8月3日","报道日","330","不推算幸存人数","SlaveVoyages","Providence","种植园","留空","方向示意","不是船舶实际航迹"],"https://catalogs.marinersmuseum.org/media/Media/00001/slaveslloyd00635822369288688217.pdf#page=11"),

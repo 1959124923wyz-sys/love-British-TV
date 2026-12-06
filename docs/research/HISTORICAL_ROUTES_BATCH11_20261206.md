@@ -3,7 +3,7 @@
 
 ## 航次证据与限制
 - RMG指定馆藏 PAH8572（1866-11-24彩色石版画）目录确认1866-05-30载茶出航、09-06 21:45入London Docks；Ariel另入East India Dock 22:15。New Zealand Herald vol. IV issue 947 1866-11-26 p.4 “Shipping Intelligence / Great Ship Race from China”（转载Home News 9月26日）完整索引转录可读，转引Lloyd’s List的福州外口出航日，与馆藏的实到时间相合。Papers Past原网页直开失败，报纸影像未能直接阅；Lloyd’s List原页、港务原登记、船舶日志未取得，不冒称原件直读。
-- 报道记6月22日Anger巽他海峡附近，9月5日Lizard外海，9月6日Dungeness、Downs及Gravesend；画题Lizard日期为9月6日，与报道异文。画作非日志，不据它推定船位。零散中途记载不够绘完整航路，保留文本、地图不补中段，不借Ariel或Serica的日志、货量、船位。
+- 补核Memorial University of Newfoundland藏1866-10-12 The Public Ledger vol.VII no.84 首页原报影像（https://dai.mun.ca/pdfs/publicledger/PublicLedger18661012.pdf#page=1），确认Taeping 21:45入London Docks、Ariel和Serica分别入其他码头。该报既称5月30日三船同过福州外口又紧接称Taeping次日出发，保留内部异文，采用RMG与明确援引Lloyd’s List的转载口径。Anjer日期为6月20日下午，与New Zealand Herald所载6月22日不同；两份同期报道均称9月5日Lizard外海，9月6日Dungeness、Downs及Gravesend；画题Lizard日期为9月6日，与报道异文。画作非日志，不据它推定船位。零散中途记载不够绘完整航路，保留文本、地图不补中段，不借Ariel或Serica的日志、货量、船位。
 - 只在1866年度登记Taeping单船单次，两段分离外海方向：福州外海、泰晤士河口外；城市参考点非泊位，折点非实际历史船位。未绘入港细水道、其他港口及远洋中段。不是英国领土图。
 
 ## 茶叶供应链与市场
