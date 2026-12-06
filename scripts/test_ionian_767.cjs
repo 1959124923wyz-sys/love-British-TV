@@ -12,4 +12,5 @@ for(const e of c.events.filter(e=>ids.includes(e.id))){const o=prev.events.find(
 assert.deepEqual(c.routes,prev.routes);assert.deepEqual(c.sources.slice(0,prev.sources.length),prev.sources);
 assert.equal(c.events.find(e=>e.id===ids[1]).date_label,'1864年6月2日（希腊旧历5月21日）');
 assert(a.sections[0].paragraphs.join('').includes('第V—VI条'));assert(a.sections[2].paragraphs.join('').includes('1859年1月29日'));
+assert(a.sections[1].paragraphs.join('').includes('一年内'));assert(a.sections[1].source_keys.includes('E19-E79-IO-C1817'));
 console.log('PASS Ionian primary evidence, two text-only guide nodes, chronology isolation, unchanged review and map permissions');

@@ -52,4 +52,6 @@
 - E19-E79-IO-H1864MAY｜英国议会｜State of the Ionian Islands, 26 May 1864｜https://hansard.parliament.uk/Commons/1864-05-26/debates/eb7a5073-affa-4795-b762-0aade42803b5/StateOfTheIonianIslands｜殖民大臣答复6月2日移交；同期议会记录，非移交公告扫描
 - E19-E79-IO-GRDATE｜希腊文化部｜Zakynthos Castle｜https://castleroute.culture.gov.gr/en/zakynthos/｜地方官方历史说明：扎金索斯位于伯罗奔尼撒半岛对面，希腊传统日期1864年5月21日合并
 
-1815年11月5日是签署日，第IX条规定批准书交换，尚未取得交换记录原件，不补实际生效日。1817年宪章通过日期及权力运作使用同期英国议会记录，不宣称已阅完整宪章；选举法、新闻法、地方档案原件与具体执行仍待核。1864年3月29日条约采用Holland历史汇编的公开转录；Hertslet第361号公告扫描直接打开失败，6月2日采用英国议会5月26日答复与希腊文化部旧历5月21日互证。1863年10月19日采用条约序言双历日期；不补未经核实的投票人数、确切损失或历史属岛地籍。保留 editorial_review / not_submitted，不开放19世纪普通候审专题为公开初稿。
+1815年11月5日是签署日，第IX条规定批准书交换，尚未取得交换记录原件，不补实际生效日。1817年宪章补取得历史印本扫描并核对具体条文；同期英国议会记录用于实际运作及争议。未取得签署正本，选举法、新闻法、地方档案原件与具体执行仍待核。1864年3月29日条约采用Holland历史汇编的公开转录；Hertslet第361号公告扫描直接打开失败，6月2日采用英国议会5月26日答复与希腊文化部旧历5月21日互证。1863年10月19日采用条约序言双历日期；不补未经核实的投票人数、确切损失或历史属岛地籍。保留 editorial_review / not_submitted，不开放19世纪普通候审专题为公开初稿。
+
+- E19-E79-IO-C1817｜1817年宪章同期印本（WorldStatesmen 托管扫描）｜Constitutional Chart of the United States of the Ionian Islands, 2 May 1817｜https://www.worldstatesmen.org/Ionian_Islands-charter1817.pdf｜核读印本扫描第362—364、369—372页（PDF第1—3、8—11页），第I章第2、7、19—20条，第II章第1—2节，第III章第13—24、32—35条，第IV章第1—3节；印本自称据1818年3月18日英国下院印行文本转载，未取得签署正本
