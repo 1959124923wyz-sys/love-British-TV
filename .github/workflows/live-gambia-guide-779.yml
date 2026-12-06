@@ -49,13 +49,13 @@ jobs:
           s=p.read_text()
           anchor="    assert len(article.find_elements(By.CSS_SELECTOR,'.story-section'))==12"
           assert s.count(anchor)==1, anchor
-          s=s.replace(anchor,anchor+chr(10)+chr(10).join(["    body=article.text","    for term in ['人民进步党','保护国名册','1963年10月4日','逐选区']:","        assert term in body, term","    print('PASS live rendered body: 12 sections, party, register dispute, autonomy and constituency wording',flush=True)","    print('LIVE browser',driver.capabilities.get('browserVersion'),'viewport',js('return [innerWidth,innerHeight]'),'URL',driver.current_url,flush=True)","    js(\"arguments[0].scrollIntoView({block:'center',behavior:'instant'})\",article.find_elements(By.CSS_SELECTOR,'.story-section')[-1])","    driver.save_screenshot(str(out/'gambia-political-guide-body.png'))"]))
+          s=s.replace(anchor,anchor+chr(10)+chr(10).join(["    body=article.find_elements(By.CSS_SELECTOR,'.story-section')[-1].text","    for term in ['人民进步党','保护国名册','1963年10月4日','1964年独立会议上','待核：地方判决原件、各选区名册与村级投票分布']:","        assert term in body, term","    print('PASS live rendered body: 12 sections, party, register dispute, autonomy, independence negotiations and exact pending-review wording',flush=True)","    print('LIVE browser',driver.capabilities.get('browserVersion'),'viewport',js('return [innerWidth,innerHeight]'),'URL',driver.current_url,flush=True)","    js(\"arguments[0].scrollIntoView({block:'center',behavior:'instant'})\",article.find_elements(By.CSS_SELECTOR,'.story-section')[-1])","    driver.save_screenshot(str(out/'gambia-political-guide-body.png'))"]))
           anchor="        assert js(\"return window.atlasReadViewport().zoom\")==zoom"
           assert s.count(anchor)==1, anchor
           s=s.replace(anchor,anchor+chr(10)+chr(10).join(["        print('LIVE location',eid,js('return {year:window.atlasStoryBridge.currentYear(),viewport:window.atlasReadViewport()}'),flush=True)"]))
           anchor="        print('PASS guide map/year, archive, return focus',eid,flush=True)"
           assert s.count(anchor)==1, anchor
-          s=s.replace(anchor,anchor+chr(10)+chr(10).join(["        print('LIVE return focus',js('return document.activeElement?.dataset.storyIndexEvent'),flush=True)"]))
+          s=s.replace(anchor,anchor+chr(10)+chr(10).join(["        print('LIVE return focus',js('const e=document.activeElement,r=e.getBoundingClientRect();return {id:e.dataset.storyIndexEvent,rect:{x:r.x,y:r.y,width:r.width,height:r.height},visible:r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth}'),flush=True)"]))
           compile(s,str(p),'exec')
           p.write_text(s)
           PY
