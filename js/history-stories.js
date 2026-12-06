@@ -10,7 +10,9 @@
  let activeStoryShare=null;
  let sourceEventId=null, lastStoryId=null, readingScroll=0, returnStoryId=null,returnEventId=null;
  let chronologyExpanded=false,chronologyScroll=0;
- let readingAnchor=null;
+ let readingAnchor=null,readingSection=null;
+ const READING_RESUME_KEY='atlas.reader.reload.v1';
+ const pendingTabReading=takeTabReadingPosition();
  let sourceMapOrigin=null;
  let clickTimer=null, requestSerial=0, preview=null;
  function cancelPendingClick(){if(clickTimer!==null){clearTimeout(clickTimer);clickTimer=null;}}
@@ -73,6 +75,60 @@
   const source=eventInMemory(state.event);
   return Boolean(source&&Number.isInteger(source.year)&&source.year<=state.year&&
    (source.year>=1497||(source.year===1496&&Number(source.visible_from)===1497)));
+ }
+ // One transient snapshot, consumed on load. A copied URL, normal navigation,
+ // or a new tab (including opener-cloned sessionStorage) must start at the top.
+ function sameReadingShare(a,b){
+  return Boolean(a&&b&&a.year===b.year&&a.story===b.story&&a.event===b.event);
+ }
+ function takeTabReadingPosition(){
+  try{
+   const raw=window.sessionStorage.getItem(READING_RESUME_KEY);
+   window.sessionStorage.removeItem(READING_RESUME_KEY);
+   if(window.performance.getEntriesByType('navigation')[0]?.type!=='reload'||!raw)return null;
+   return JSON.parse(raw);
+  }catch(_error){return null;}
+ }
+ function matchingTabReading(state,saved){
+  const number=n=>Number.isFinite(n)&&n>=0;
+  if(!saved||!sameReadingShare(state,saved.share)||!number(saved.scroll)||
+     !number(saved.chronologyScroll)||typeof saved.chronologyExpanded!=='boolean')return null;
+  if(saved.section!==null&&(!saved.section||typeof saved.section.id!=='string'||
+     !saved.section.id.startsWith('story-section-')||!number(saved.section.offset)))return null;
+  return saved;
+ }
+ function captureReadingPosition(container){
+  readingScroll=container.scrollTop;
+  const chronology=container.querySelector('.major-story-article .story-chronology');
+  chronologyExpanded=Boolean(chronology?.open);
+  chronologyScroll=chronology?.querySelector('.story-chronology-scroll')?.scrollTop||0;
+  const top=container.getBoundingClientRect().top+container.clientTop;
+  const section=Array.from(container.querySelectorAll('.major-story-article .story-section')).find(node=>{
+   const rect=node.getBoundingClientRect();return rect.top<=top+2&&rect.bottom>top+2;
+  });
+  readingSection=section?{id:section.id,offset:Math.max(0,top-section.getBoundingClientRect().top)}:null;
+ }
+ function saveTabReadingPosition(){
+  try{
+   const state=activeStoryShare,container=activeBody();
+   const article=container?.querySelector('.major-story-article');
+   if(!sameReadingShare(state,parseStoryShare(window.location.href))||
+      (article?.dataset.storyId!==state?.story&&returnStoryId!==state?.story)){
+    window.sessionStorage.removeItem(READING_RESUME_KEY);return;
+   }
+   if(article?.dataset.storyId===state.story)captureReadingPosition(container);
+   window.sessionStorage.setItem(READING_RESUME_KEY,JSON.stringify({
+    share:state,scroll:readingScroll,section:readingSection,chronologyExpanded,chronologyScroll
+   }));
+  }catch(_error){/* Storage denial must not affect reading or sharing. */}
+ }
+ function restoreReadingSection(container){
+  if(!readingSection)return;
+  const section=Array.from(container.querySelectorAll('.major-story-article .story-section'))
+   .find(node=>node.id===readingSection.id);
+  if(!section)return; // Keep the existing scroll offset fallback if an edit removed the section.
+  const rect=section.getBoundingClientRect(),top=container.getBoundingClientRect().top+container.clientTop;
+  container.scrollTop+=rect.top-top+Math.min(readingSection.offset,Math.max(0,rect.height-2));
  }
  function replaceStoryAddress(url){
   try{window.history.replaceState(window.history.state,'',url.href);}catch(_error){/* copy remains available */}
@@ -142,7 +198,7 @@
    if(abandoned||serial!==requestSerial||workspace.dataset.atlasReady!=='true'||
       !now||now.story!==requested.story||now.event!==requested.event||now.year!==requested.year||
       window.atlasStoryBridge?.currentYear?.()!==requested.year||!validStoryShare(requested))return;
-   await openStory(requested.story,false,requested.event);
+   await openStory(requested.story,false,requested.event,false,matchingTabReading(requested,pendingTabReading));
   }finally{
    document.removeEventListener('pointerdown',abandon,true);
    document.removeEventListener('keydown',abandon,true);
@@ -183,7 +239,7 @@
   sourceEventId=null;
   sourceMapOrigin=null;
   lastStoryId=null;
-  chronologyExpanded=false;chronologyScroll=0;readingAnchor=null;
+  chronologyExpanded=false;chronologyScroll=0;readingAnchor=null;readingSection=null;
  }
  function removeInlineEventAction(){
   activeBody().querySelectorAll('.story-inline-action').forEach(n=>n.remove());
@@ -455,7 +511,7 @@
     '<footer class="story-footer"><button type="button" class="story-back" data-story-return="1">← 返回原事件</button></footer>'+ 
    '</article>';
  }
- async function openStory(id,restore,originId,keyboard=false){
+ async function openStory(id,restore,originId,keyboard=false,resume=null){
   cancelPendingClick();
   const meta=storyMeta.get(id);if(!meta)return;
   window.atlasStoryBridge?.pause?.();
@@ -471,7 +527,11 @@
    if(!activeBody()?.querySelector('.major-story-article')||sourceMapOrigin?.eventId!==sourceEventId)
     sourceMapOrigin=window.atlasStoryBridge?.captureReaderOrigin?.(eventInMemory(sourceEventId))||null;
    readingScroll=0;
-   chronologyExpanded=false;chronologyScroll=0;readingAnchor=null;
+   chronologyExpanded=false;chronologyScroll=0;readingAnchor=null;readingSection=null;
+   if(resume){
+    readingScroll=resume.scroll;readingSection=resume.section;
+    chronologyExpanded=resume.chronologyExpanded;chronologyScroll=resume.chronologyScroll;
+   }
   }
   closePreview();
   returnStoryId=null;returnEventId=null;lastStoryId=id;
@@ -487,17 +547,25 @@
   try{
    let story=storyCache.get(id);
    if(!story){const res=await fetch(meta.file,{cache:'no-store'});if(!res.ok)throw new Error('article not available');story=await res.json();if(story.id!==id)throw new Error('article identifier mismatch');storyCache.set(id,story);}
+   if(resume){
+    // The existing desktop grid changes width during dossier opening. Wait for
+    // its finite transition before measuring the restored section.
+    container.getBoundingClientRect();
+    const animations=document.getElementById('workspace').getAnimations?.()||[];
+    await Promise.allSettled(animations.filter(a=>a.transitionProperty==='grid-template-columns').map(a=>a.finished));
+   }
    if(!stillCurrent())return;
    const ownsKeyboardFocus=keyboard&&document.activeElement===container;
    container.innerHTML=storyHtml(story);
    installStoryShare(container,id,restore);
-   if(restore){
+   if(restore||resume){
     const chronology=container.querySelector('.major-story-article .story-chronology');
     if(chronology)chronology.open=chronologyExpanded;
     const scroll=chronology?.querySelector('.story-chronology-scroll');
     if(scroll)scroll.scrollTop=chronologyScroll;
    }
-   container.scrollTop=restore?readingScroll:0;
+   container.scrollTop=restore||resume?readingScroll:0;
+   if(resume)restoreReadingSection(container);
    if(restore&&readingAnchor){
     const saved=readingAnchor;
     const matches=Array.from(container.querySelectorAll('['+saved.kind+']')).filter(n=>n.getAttribute(saved.kind)===saved.id);
@@ -554,15 +622,12 @@
   const anchor=arguments[1],keyboard=arguments[2]===true;
   const originalLink=anchor?.matches?.('[data-story-open-event]')?anchor.previousElementSibling:anchor;
   if(!prepareStoryNavigation(item,originalLink))return;
-  readingScroll=activeBody().scrollTop;
+  captureReadingPosition(activeBody());
   // Distinguish repeated appearances of the same event in the guide and prose.
   const original=originalLink;
   const kind=original?.hasAttribute?.('data-story-index-event')?'data-story-index-event':'data-story-event';
   const same=Array.from(activeBody().querySelectorAll('['+kind+']')).filter(n=>n.getAttribute(kind)===item.id);
   readingAnchor=original&&same.includes(original)?{kind,id:item.id,index:same.indexOf(original)}:null;
-  const chronology=activeBody().querySelector('.major-story-article .story-chronology');
-  chronologyExpanded=Boolean(chronology?.open);
-  chronologyScroll=chronology?.querySelector('.story-chronology-scroll')?.scrollTop||0;
   returnStoryId=lastStoryId;returnEventId=item.id;
   window.atlasStoryBridge.openEvent(item);
   if(keyboard){
@@ -618,6 +683,10 @@
  });
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){cancelPendingClick();closePreview();}});
  activeBody().addEventListener('scroll',closePreview,{passive:true});
+ window.addEventListener('pagehide',saveTabReadingPosition);
+ window.addEventListener('pageshow',event=>{
+  if(event.persisted)try{window.sessionStorage.removeItem(READING_RESUME_KEY);}catch(_error){}
+ });
  document.addEventListener('dblclick',function(e){
   const el=e.target.closest('[data-story-event],[data-story-index-event]');
   if(!el)return;
