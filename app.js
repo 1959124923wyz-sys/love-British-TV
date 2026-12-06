@@ -4437,6 +4437,59 @@ async function boot(){
     }
    }catch(error){console.warn('Batch07 route dossiers withheld; existing chronology retained',error);}
   }
+  // Eighth batch: independent Hesperus labour migration dossier
+  // Druid remains research only; never release an event or story.
+  if(preview18cReady&&serialPreviewByDecade.has(1830)){
+   try{
+    const response=await fetch('data/historical-routes-batch08.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Batch08 route dossiers missing');
+    const doc=await response.json();
+    const expected=new Map([["B08-1838-HESPERUS-CALCUTTA-DEMERARA",[1838,[[22.56263,88.36304],[6.80448,-58.15527]],[[[20.5,88.3],[15,88.3]],[[12,-49],[8,-56.5]]],["B08-BL-F728","B08-RHS-DIARY","B08-BOMBAY-18391123","B08-GUYANA-NT","B08-GUYANA-NAG","B08-GEO-SANDHEADS","B08-GEO-DEMERARA","B08-GEO-GSHHG"],["加尔各答（城市参考）","德梅拉拉／乔治敦（区域参考）"],"1838年1月29日离加尔各答；5月5日官方抵达纪念口径"]]]);
+    const registry=await fetchModern20cReviewRegistry();
+    const {sources,routes}=doc;
+    const sourceIds=new Set((sources||[]).map(s=>s.id));
+    const ids=new Set((routes||[]).map(r=>r.id));
+    const knownRoutes=new Set([...serialPreviewByDecade.values()].flatMap(d=>(d.routes||[]).map(r=>r.id)));
+    const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if(doc.schema!=='atlas-public-route-dossiers-batch08-v1'||doc.scope!=='route_dossiers_only'||
+       Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
+       !Array.isArray(sources)||sources.length!==8||sourceIds.size!==8||
+       !equal(sources.map(s=>[s.id,s.url]),[["B08-BL-F728","https://searcharchives.bl.uk/catalog/032-003433059"],["B08-RHS-DIARY","https://blog.royalhistsoc.org/2020/01/29/beyond-this-day-29-january-1838-indian-indentured-trade-and-the-first-crossing/"],["B08-BOMBAY-18391123","https://upload.wikimedia.org/wikipedia/commons/e/ee/Bombay_Courier%2C_23_November_1839_%28IA_dli.granth.3312%29.pdf#page=4"],["B08-GUYANA-NT","https://ntg.gov.gy/monument/indian-arrival-monument/"],["B08-GUYANA-NAG","https://nationalarchives.gov.gy/indian-immigration/"],["B08-GEO-SANDHEADS","https://searcharchives.bl.uk/catalog/041-002239768"],["B08-GEO-DEMERARA","https://www.geonames.org/advanced-search.html?country=GY&q=Guyana"],["B08-GEO-GSHHG","https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html"]])||
+       sources.some(s=>sourcesById.has(s.id)||!s.publisher||!s.title||!s.access)||
+       !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
+       routes.some(r=>{
+        const e=expected.get(r.id);
+        return !e||knownRoutes.has(r.id)||r.year!==e[0]||r.start_year!==e[0]||r.end_year!==e[0]||
+         !equal(r.valid_years,[e[0]])||!equal(r.coords,e[1])||!equal(r.segments,e[2])||
+         !equal(r.source_ids,e[3])||!equal(r.endpoint_labels,e[4])||r.date_label!==e[5]||
+         !r.name||!r.note||!r.source_ids.every(id=>sourceIds.has(id))||
+         !equal(r.related_event_ids,[])||r.story_id!=="E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899"||r.story_entry_event_id!=="E19-GUI-1838-INDENTURE-ARRIVAL"||r.port_calls!==undefined||
+         !registry.topics.some(t=>t.id===r.story_id&&t.status==='published'&&t.publication_review==='approved'&&t.event_ids.includes(r.story_entry_event_id))||
+         !serialPreviewByDecade.get(1830).events?.some(v=>v.id===r.story_entry_event_id)||
+         r.travel_mode!=="sea"||
+         r.route_kind!=="documented-endpoints-connection"||
+         r.category!=="voyage"||
+         r.certainty!=="documented_endpoint_order_schematic_only"||
+         r.geometry_precision!=="documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions"||
+         r.dash_only!==true||
+         r.position_is_historical_survey!==false||
+         r.historical_control_boundary_verified!==false||
+         r.territorial_claim!==false||
+         r.fill_authorized!==false||
+         r.area_sqkm!==null||
+         r.exclude_from_area_aggregation!==true||
+         r.no_intermediate_stops_implied!==true||
+         r.geometry_status!=="partial_departure_arrival_directions_intermediate_passage_withheld"||
+         r.route_purpose!=="indian_indenture_plantation_labour_transport"||
+         r.evidence_status!=="contemporary_departure_letter_arrival_report_and_diary_catalogue";
+       }))throw new Error('Batch08 route-only evidence/geometry gate failed');
+    for(const s of sources)sourcesById.set(s.id,s);
+    for(const r of routes){
+     const d=decadeForYear(r.year),base=serialPreviewByDecade.get(d);
+     serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
+    }
+   }catch(error){console.warn('Batch08 route dossiers withheld; existing chronology retained',error);}
+  }
   // Independent historic urban-core date sources; unlike 18C events these
   // are PERIODIC control states, never loaded as area polygons.
   if(preview18cReady){
