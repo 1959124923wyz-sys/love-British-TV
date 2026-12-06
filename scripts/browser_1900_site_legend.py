@@ -40,6 +40,7 @@ try:
         assert s['rings'] and s['legendInMap']
     else:
         assert not s['rings'] and s['legendAfterFacts'] and s['legendBeforeEvents'] and not s['legendInMap'],s
+    assert len(s['areaIds'])==160 and len(s['eligible'])==14 and s['hubs']==6 and s['clusters']==1
     expected=s
     click('#mapLayerTerritory');a=state();log('EVENT ONLY',a);assert not a['rings'] and not a['areaIds'] and a['eligible']==s['eligible']
     click('#mapLayerTerritory');a=state();assert a['areaIds']==s['areaIds']
@@ -49,6 +50,7 @@ try:
     click('#mapLayerTerritory');click('#mapLayerEvents')
     for y in (1899,1901,1900):
         yr(y);a=state();log('YEAR '+str(y),a);assert a['eligible']==a['grouped'] and a['areaIds']
+        assert (len(a['areaIds']),len(a['eligible']),a['hubs'],a['clusters'])=={1899:(155,131,19,11),1901:(163,34,8,6),1900:(160,14,6,1)}[y],a
         if not baseline:assert not a['rings']
     # Preserve data in artifact for exact before/after comparisons.
     (OUT/'site-legend-state.json').write_text(json.dumps(expected,ensure_ascii=False))
@@ -61,21 +63,45 @@ try:
             print('BASELINE center dossier',js("return !document.getElementById('workspace').classList.contains('dossier-collapsed')"),flush=True)
         print('BASELINE COMPLETE',flush=True)
     else:
-        # Zoom using actual keyboard on map: retain all named locations at local scale.
+        # A real event row and locate button put the camera near an independently registered site.
+        eid='E20-SAW-1900-BLOEM'
+        row=d.find_element(By.CSS_SELECTOR,'#eventList [data-eid="'+eid+'"]')
+        row.click()
+        w.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",eid))
+        click('[data-locate-event="'+eid+'"]')
+        w.until(lambda _:js("const v=window.atlasReadViewport();return Math.abs(v.center.lat+29.12107)<1&&Math.abs(v.center.lng-26.214)<1"))
+        click('#resetDossier')
         d.find_element(By.ID,'map').send_keys(Keys.ADD,Keys.ADD,Keys.ADD,Keys.ADD)
         w.until(lambda _:js('return window.atlasReadViewport().zoom>=7'));time.sleep(.8)
         a=state();log('LOCAL 1900',a);assert a['rings'] and all(x['fill']!='none' for x in a['rings'])
+        assert len(a['rings'])==49 and a['areaIds']==s['areaIds'] and a['eligible']==s['eligible'],a
         shot('local-1900')
-        # Site click target is a filled SVG point; verify real mouse hit at an unoccluded center.
-        hit=js("""return [...document.querySelectorAll('path.atlas-19c-site')].map(p=>{const b=p.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;return document.elementFromPoint(x,y)===p?{x,y}:null}).find(Boolean)||null""")
-        if not hit:
-            # Keyboard zoom centered on current map may not be near a site: use a known existing site via map pan in regression only.
-            print('LOCAL no exposed center in current viewport',flush=True)
-        else:
-            ActionChains(d).move_by_offset(hit['x'],hit['y']).click().perform()
-            w.until(lambda _:js("return !document.getElementById('workspace').classList.contains('dossier-collapsed')"))
-            print('PASS mouse local site dossier',d.find_element(By.CSS_SELECTOR,'#dossierBody h2').text,flush=True)
-            shot('local-site-dossier')
+        # Disable only event icons so the co-located named-place reference is directly available.
+        click('#mapLayerEvents')
+        site='south-africa-bloemfontein-camp'
+        selector='path[data-atlas-site-id="'+site+'"]'
+        hit=js("""const p=document.querySelector(arguments[0]),b=p?.getBoundingClientRect();if(!b)return null;const x=b.x+b.width/2,y=b.y+b.height/2;return document.elementFromPoint(x,y)===p?{x,y}:null""",selector)
+        assert hit,'local site center must accept real pointer hits'
+        ActionChains(d).move_by_offset(hit['x'],hit['y']).click().perform()
+        w.until(lambda _:js("return !document.getElementById('workspace').classList.contains('dossier-collapsed')&&document.querySelector('#dossierBody h2')?.textContent.includes('布隆方丹')"))
+        print('PASS mouse local site dossier',d.find_element(By.CSS_SELECTOR,'#dossierBody h2').text,flush=True)
+        shot('local-site-dossier')
+        click('#resetDossier')
+        # Real Tab/Enter, no script focus or synthetic click.
+        d.find_element(By.ID,'map').send_keys(Keys.NULL)
+        for i in range(250):
+            if js("return document.activeElement?.matches(arguments[0])",selector):break
+            key(Keys.TAB)
+        else:raise AssertionError('local site unreachable by Tab')
+        key(Keys.ENTER)
+        w.until(lambda _:js("return document.activeElement?.matches('#dossierBody h2')&&document.activeElement.textContent.includes('布隆方丹')"))
+        print('PASS keyboard local site dossier',flush=True)
+        shot('local-site-keyboard')
+        click('#resetDossier');click('#mapLayerEvents')
+        d.find_element(By.ID,'map').send_keys(Keys.SUBTRACT,Keys.SUBTRACT,Keys.SUBTRACT,Keys.SUBTRACT)
+        w.until(lambda _:js('return window.atlasReadViewport().zoom<=4'));time.sleep(.6)
+        assert not state()['rings']
+        print('PASS zoom-out removes only local points',flush=True)
         print('PASS global circle suppression, data/aggregation conservation, legend order and four switch states',flush=True)
 except Exception:
     shot('failure');raise

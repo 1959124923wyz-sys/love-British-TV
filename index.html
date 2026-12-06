@@ -9,12 +9,12 @@
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css?v=pilot1">
-<link rel="stylesheet" href="css/dark-atlas-v2.css?v=timeline-v1800-merged-ch1ch2-singlecard-stablewidth-basemap-compare-20261015-regions-1544-1599-mobile-focus-20261015-newyear-focus-v1-compact-no-milestones-v2-two-pane-desktop-v1-legend-wrap-20261015-year-badge-flush-top-left-v2-reader-navigation-reader-flow-20261125-semantic-colors-v4-four-families-20261205-persistent-legend-v1-keyboard-focus-20261206">
+<link rel="stylesheet" href="css/dark-atlas-v2.css?v=timeline-v1800-merged-ch1ch2-singlecard-stablewidth-basemap-compare-20261015-regions-1544-1599-mobile-focus-20261015-newyear-focus-v1-compact-no-milestones-v2-two-pane-desktop-v1-legend-wrap-20261015-year-badge-flush-top-left-v2-reader-navigation-reader-flow-20261125-semantic-colors-v4-four-families-20261205-persistent-legend-v1-keyboard-focus-20261206-sidebar-legend-local-sites-20261206">
 
 <link rel="stylesheet" href="css/history-stories.css?v=reader-event-action-20261116-reading-nav-20261205-integrated-guide-20261205">
 <link rel="stylesheet" href="css/eighteenth-overlap-right-dossier.css?v=18c-native-right-overlap-20261112-fix44-single-region-">
 <link rel="stylesheet" href="css/atlas-density-map.css?v=atlas52-display-density-20261113">
-<link rel="stylesheet" href="css/atlas-mobile-narrow.css?v=20261205-1">
+<link rel="stylesheet" href="css/atlas-mobile-narrow.css?v=20261205-1-sidebar-legend-local-sites-20261206">
 </head>
 <body>
 <div class="site">
@@ -38,6 +38,13 @@
     <div class="chapter-body"><p class="intro" id="chapterIntro">1497年5月，“马修号”从布里斯托尔驶向大西洋。卡博特持有英王亨利七世的特许状，希望找到通往亚洲的西方航路和新的贸易机会。数周后，船员们望见北美海岸；那里早已有人居住，而他们尚不知眼前的土地究竟位于何处。</p></div>
    </details>
    <div class="chapter-facts"><div><b id="factA">0</b><span id="factADesc">已证实北美<br>永久殖民据点</span></div><div><b id="factB">1497</b><span id="factBDesc">英格兰远航<br>抵达北美沿岸</span></div><div><b id="factC">—</b><span id="factCDesc"></span></div></div>
+   <section class="atlas-persistent-legend" id="atlasPersistentLegend" aria-label="地图色彩图例">
+    <h2>地图色彩图例</h2>
+    <div id="atlasSemanticColorLegend"></div>
+    <div class="atlas-legend-certainty"><i class="atlas-legend-dashed" aria-hidden="true"></i><span>虚线 · 大致界线、声索或尚无定论的范围</span></div>
+    <div class="atlas-legend-symbol"><i class="atlas-legend-site" aria-hidden="true"></i><span>近现代小圆点 · 放大查看历史地点，可点开档案</span></div>
+    <div class="atlas-legend-symbol"><i class="atlas-legend-event" aria-hidden="true">2</i><span>数字圈 · 同一地区的多条事件，可展开</span></div>
+   </section>
    <section class="historical-region-guide" id="historicalRegionGuide" aria-label="当年地区说明" hidden>
     <details id="historicalRegionGuideDetails">
      <summary><span>地区影响</span><b id="historicalRegionCount">0</b></summary>
@@ -106,11 +113,6 @@
 
   <div class="map-top">
    <div class="map-year-card"><strong id="bigYear">1497</strong><div class="map-year-copy"><span id="periodTitle">亨利七世时期 · 英格兰王国</span></div></div>
-    <section class="atlas-persistent-legend" id="atlasPersistentLegend" aria-label="地图色彩图例">
-     <h2>地图色彩图例</h2>
-     <div id="atlasSemanticColorLegend"></div>
-     <div class="atlas-legend-certainty"><i class="atlas-legend-dashed" aria-hidden="true"></i><span>虚线 · 大致界线、声索或尚无定论的范围</span></div>
-    </section>
 
   </div>
   <div class="time-panel" aria-label="世纪、十年和逐年历史时间轴">
@@ -157,7 +159,7 @@
 <script src="js/atlas-density-policy.js?v=atlas52-display-density-20261113"></script>
 <script src="js/atlas-map-colors.js?v=four-families-20261205"></script>
 <script>document.getElementById("atlasSemanticColorLegend").innerHTML=window.AtlasMapColors.legend.map(([kind,label])=>`<div data-map-color-kind="${kind}"><i class="swatch" style="background:${window.AtlasMapColors.resolve(kind)};border:1px solid ${window.AtlasMapColors.resolve(kind)}"></i><span>${label}</span></div>`).join("");</script>
- <script src="app.js?v=atlas46-click-notes-20261112-atlas52-display-density-20261113-editor24-chapter35-batch4-editor23-19c-opening-editor26-chapter36-awadh-kanpur-route-reader-navigation-chapter43-cork-batch1-street-zoom-editor29-west-africa-archives-19c-1800-territory-continuity-18c-utrecht-atlantic-18c-louisbourg-layout-madras-bengal-frontier-pane-18c-quebec-editor36-5z-20261121-reader-clean-20261125-reader-flow-20261125-20c-territorial-continuity-review-review20c-shared-gate-territorial-batch8-hk-australia-1982-semantic-colors-v4-four-families-20261205-approved-preview-integration-v1-reading-nav-20261205-integrated-guide-20261205-live-obstacle-projection-mobile-origin-return-20261206-keyboard-focus-20261206"></script>
+ <script src="app.js?v=atlas46-click-notes-20261112-atlas52-display-density-20261113-editor24-chapter35-batch4-editor23-19c-opening-editor26-chapter36-awadh-kanpur-route-reader-navigation-chapter43-cork-batch1-street-zoom-editor29-west-africa-archives-19c-1800-territory-continuity-18c-utrecht-atlantic-18c-louisbourg-layout-madras-bengal-frontier-pane-18c-quebec-editor36-5z-20261121-reader-clean-20261125-reader-flow-20261125-20c-territorial-continuity-review-review20c-shared-gate-territorial-batch8-hk-australia-1982-semantic-colors-v4-four-families-20261205-approved-preview-integration-v1-reading-nav-20261205-integrated-guide-20261205-live-obstacle-projection-mobile-origin-return-20261206-keyboard-focus-20261206-sidebar-legend-local-sites-20261206"></script>
 <script src="js/history-stories.js?v=18c12-cape-indigenous-resistance-20261110-18c13-westafrica-20261110-18c14-sierra-leone-20261110-18c15-india-fiscal-20261110-18c16-ceylon-20261110-18c17-frontier-20261110-18c18-garifuna-20261110-18c19-fedon-20261110-18c20-t11-20261111-18c28-t20-20261111-18c29-t23-20261111-18c30-t28-20261111-18c31-t33-20261111-18c33-gaps-20261112-fix44-single-region-editor23-19c-opening-release-chapter35-irish-narrative-editor25-chapter39-reader-event-action-19c-gulf-maritime-order-editor29-18c-archive-gaps-reader-clean-20261125-release-fix-reader-flow-20261125-review20c-shared-gate-public-preview-20261205-reading-nav-20261205-integrated-guide-20261205-keep-quantitative-evidence-mobile-origin-return-20261206-keyboard-focus-20261206"></script>
 <script src="js/eighteenth-dynamic-spatial.js?v=18c-map-first-dynamic-areas-20261112-19c-release-18c-louisbourg-manila-madras-bengal-semantic-colors-v4"></script>
 <script src="js/eighteenth-mass-spatial.js?v=atlas46-click-notes-20261112-19c-release-18c-mediterranean-outlines-18c-utrecht-atlantic-18c-louisbourg-chignecto-madras-bengal-18c-quebec-18c-boston-florida-semantic-colors-v4"></script>
@@ -176,6 +178,6 @@
 <script src="js/eighteenth-overlap-right-dossier.js?v=atlas49-independent-click-20261112-editor29-west-africa-archives-19c-territory-first-18c-mediterranean-outlines-18c-utrecht-atlantic-chignecto-reader-clean-20261125-semantic-colors-v4"></script>
 <script src="js/historic-overlap-dossier-1497-1699.js?v=editor23-19c-opening-release-chapter35-batch3-zone-event-links-hes-official-sources-reader-clean-20261125-cshapes-attribution"></script>
 <script src="js/atlas-public-ui-guard.js?v=atlas47-public-copy-lock-20261112-sentence-boundaries-reader-clean-20261128-t068-dossier-t071-copy-t054-dates"></script>
-<script src="js/atlas-mobile-narrow.js?v=20261205-1"></script>
+<script src="js/atlas-mobile-narrow.js?v=20261205-1-sidebar-legend-local-sites-20261206"></script>
 </body>
 </html>

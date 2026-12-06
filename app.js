@@ -1452,12 +1452,12 @@ function loadNineteenthTerritorialAreas(data){
  for(const source of sources)sourcesById.set(source.id,source);
  nineteenthSpatial.features=[...features,...nineteenthSpatial.features];
 }
-// Keep archival site markers on their own scale while territorial shapes stay visible.
+// Keep 19C/20C archival named-place anchors on the same local scale; polygons and historical lines stay visible.
 const nineteenthSiteMarkers=L.layerGroup();
 function syncNineteenthSiteVisibility(){
  const group=groups.nineteenthAreas;
  const local=window.AtlasDensityPolicy?.modeForZoom(map.getZoom())==='local';
- if(local&&year>=1800&&year<1900&&$('toggleTerritorialFootprints').checked){
+ if(local&&year>=1800&&$('toggleTerritorialFootprints').checked){
   group.addLayer(nineteenthSiteMarkers);
  }else{
   group.removeLayer(nineteenthSiteMarkers);
@@ -1506,19 +1506,38 @@ function renderNineteenthSpatial(){
    continue;
   }
   const [lon,lat]=feature.geometry.coordinates;
+  // Fixed-size named-place points are not territorial outlines or event circles.
+  // Fill the 20C symbol so the whole painted interior is a usable hit target.
+  const openSite=()=>{
+   if(p.opens_area_id&&window.historicOverlapDossier?.openAt?.(L.latLng(lat,lon),'site-marker',p.opens_area_id))return;
+   openTerritoryDossier(site);
+  };
   L.circleMarker([lat,lon],{
    pane:'controlAreaPane',renderer:wartimeRenderer,
-   radius:localSiteStyle?(p.opens_area_id?7:5):(p.opens_area_id?13:9),
-   weight:1.8,fill:localSiteStyle,fillOpacity:.45,
-   dashArray:localSiteStyle?'3 3':'5 3',color:stage?.controller==='british'&&['administrative','local_governance'].includes(p.display_kind)?mapTint('administration'):color,
-   bubblingMouseEvents:false,className:'atlas-19c-site'
+   radius:localSiteStyle?(p.opens_area_id?7:5):(p.opens_area_id?8:6),
+   weight:1.8,fill:true,fillOpacity:localSiteStyle?.45:.72,
+   dashArray:localSiteStyle?'3 3':null,color:stage?.controller==='british'&&['administrative','local_governance'].includes(p.display_kind)?mapTint('administration'):color,
+   bubblingMouseEvents:false,className:'atlas-19c-site'+(localSiteStyle?'':' atlas-20c-site')
   }).bindTooltip(hoverCard(site.properties.name,site.properties.summary_zh),{
    pane:'eventTooltipPane',className:'atlas-hover',direction:'auto',offset:[12,0]
   }).on('click',e=>{
    if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);
-   if(p.opens_area_id&&window.historicOverlapDossier?.openAt?.(L.latLng(lat,lon),'site-marker',p.opens_area_id))return;
-   openTerritoryDossier(site);
-  }).addTo(localSiteStyle?nineteenthSiteMarkers:group);
+   openSite();
+  }).on('add',function(){
+   const node=this.getElement();
+   if(!node)return;
+   node.dataset.atlasSiteId=feature.id;
+   if(!localSiteStyle){
+    node.setAttribute('tabindex','0');
+    node.setAttribute('role','button');
+    node.setAttribute('aria-label','历史地点：'+site.properties.name);
+    node.onkeydown=e=>{
+     if(e.key!=='Enter'&&e.key!==' ')return;
+     e.preventDefault();e.stopPropagation();
+     this.closeTooltip();openSite();focusKeyboardDossier();
+    };
+   }
+  }).addTo(nineteenthSiteMarkers);
  }
  ensureTerritorialPatterns();
  syncNineteenthSiteVisibility();

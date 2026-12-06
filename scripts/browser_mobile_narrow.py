@@ -34,9 +34,16 @@ with sync_playwright() as p:
         wait_ready(page);assert_layout(page,200)
         page.screenshot(path=str(OUT/'mobile-map-390.png'))
         page.locator('#atlasMobileLegendToggle').tap()
-        assert page.locator('#atlasPersistentLegend').is_visible()
-        assert page.locator('#atlasSemanticColorLegend>[data-map-color-kind]').count()>0
-        page.locator('#atlasMobileLegendToggle').tap()
+        page.wait_for_selector('#sidebar:not([aria-hidden=true]) #atlasPersistentLegend',state='visible')
+        assert page.locator('#atlasPersistentLegend').evaluate("(e)=>e.previousElementSibling.classList.contains('chapter-facts')&&!e.closest('.map-stage')")
+        assert page.locator('#atlasSemanticColorLegend>[data-map-color-kind]').count()==5
+        assert page.locator('#atlasPersistentLegend').evaluate("(e)=>e.scrollWidth<=e.clientWidth+1")
+        assert page.locator('#atlasPersistentLegend').evaluate("(e)=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}")
+        page.screenshot(path=str(OUT/'mobile-sidebar-legend-390.png'))
+        page.locator('#mobileEventsToggle').tap()
+        page.wait_for_function("document.getElementById('workspace').classList.contains('sidebar-collapsed')")
+        page.wait_for_timeout(400)
+        assert not page.locator('#atlasPersistentLegend').is_visible()
         g=geom(page)
         page.locator('#atlasMobileTimelineToggle').tap();page.wait_for_timeout(500)
         assert geom(page)['map']['h']>g['map']['h']+35

@@ -11,23 +11,26 @@ const button=(id,text,extra='')=>{
  el.className='atlas-mobile-only atlas-mobile-button '+extra;return el;
 };
 const tools=document.createElement('div');tools.id='atlasMobileMapTools';tools.className='atlas-mobile-only';tools.hidden=true;
-const legend=button('atlasMobileLegendToggle','图例');legend.setAttribute('aria-controls','atlasPersistentLegend');legend.setAttribute('aria-expanded','false');
+const legend=button('atlasMobileLegendToggle','图例');legend.setAttribute('aria-controls','atlasPersistentLegend');legend.setAttribute('aria-label','查看左栏地图色彩图例');
 const resume=button('atlasMobileResumeDossier','继续阅读');resume.setAttribute('aria-controls','dossier');resume.hidden=true;
-tools.append(legend,resume);top.insertBefore(tools,byId('atlasPersistentLegend'));
+tools.append(legend,resume);top.append(tools);
 const collapse=button('atlasMobileTimelineToggle','收起时间轴');collapse.setAttribute('aria-expanded','true');collapse.setAttribute('aria-controls','centuryNav chapterTrack yearRange');timeline.prepend(collapse);
 const peek=button('atlasMobilePeekMap','查看地图');peek.setAttribute('aria-controls','map');dossier.querySelector('.dossier-top').insertBefore(peek,byId('resetDossier'));
-let parked=null,desktopReading=null,legendOpen=false,timelineCollapsed=short.matches,frame=0,wasNarrow=false,lastSize='',lastArticle=null;
+let parked=null,desktopReading=null,timelineCollapsed=short.matches,frame=0,wasNarrow=false,lastSize='',lastArticle=null;
 const bridge=()=>window.atlasStoryBridge;
 const closed=()=>workspace.classList.contains('dossier-collapsed');
 const sidebarClosed=()=>workspace.classList.contains('sidebar-collapsed');
 const available=()=>Boolean(body.firstElementChild&&!body.querySelector('.loading'));
 function snapshotReading(){return {root:body.firstElementChild,scroll:body.scrollTop,isStory:Boolean(body.querySelector('.major-story-article'))};}
 function isCurrent(saved){return Boolean(saved&&saved.root===body.firstElementChild&&available());}
-function setLegend(open){
- legendOpen=Boolean(open&&narrow.matches);
- top.classList.toggle('atlas-mobile-legend-open',legendOpen);
- legend.setAttribute('aria-expanded',String(legendOpen));
- legend.textContent=legendOpen?'收起图例':'图例';
+function showLegendInSidebar(){
+ if(!narrow.matches)return;
+ if(sidebarClosed())byId('mobileEventsToggle')?.click();
+ requestAnimationFrame(()=>{
+  if(sidebarClosed())return;
+  const panel=sidebar.querySelector('.sidebar-main'),target=byId('atlasPersistentLegend');
+  if(panel&&target)panel.scrollTop+=target.getBoundingClientRect().top-panel.getBoundingClientRect().top-8;
+ });
 }
 function setTimeline(collapsed){
  timelineCollapsed=Boolean(collapsed);
@@ -38,7 +41,7 @@ function setTimeline(collapsed){
 function closePreview(){document.querySelector('.story-event-preview [data-story-preview-close]')?.click();}
 function parkDossier(){
  if(!narrow.matches||closed()||!available())return false;
- bridge()?.pause?.();parked=snapshotReading();closePreview();setLegend(false);
+ bridge()?.pause?.();parked=snapshotReading();closePreview();
  workspace.classList.add('dossier-collapsed','sidebar-collapsed');
  schedule();return true;
 }
@@ -91,7 +94,7 @@ function sync(){
    // The desktop map can show the dossier beside the map: restore a parked reader.
    const saved=isCurrent(parked)&&closed()?parked:null;
    desktopReading=saved;
-   setLegend(false);timeline.classList.remove('atlas-mobile-timeline-collapsed');
+   timeline.classList.remove('atlas-mobile-timeline-collapsed');
    for(const el of [sidebar,dossier,stage]){el.inert=false;el.removeAttribute('aria-hidden');}
    for(const el of body.querySelectorAll('.atlas-mobile-story-map'))el.remove();
    for(const wrapper of body.querySelectorAll('.atlas-mobile-table-scroll'))wrapper.replaceWith(...wrapper.childNodes);
@@ -116,7 +119,6 @@ function sync(){
  tools.hidden=false;
  if(!isCurrent(parked))parked=null;
  const dossierOpen=!closed(),listOpen=!sidebarClosed();
- if(dossierOpen||listOpen)setLegend(false);
  resume.hidden=!(parked&&closed());resume.textContent=parked?.isStory?'继续阅读':'返回档案';
  peek.hidden=!available();
  for(const [el,hidden] of [[sidebar,!listOpen],[dossier,!dossierOpen],[stage,dossierOpen||listOpen]]){
@@ -130,7 +132,7 @@ function sync(){
  syncStoryActions();
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
-legend.addEventListener('click',()=>setLegend(!legendOpen));
+legend.addEventListener('click',showLegendInSidebar);
 collapse.addEventListener('click',()=>setTimeline(!timelineCollapsed));
 peek.addEventListener('click',parkDossier);
 resume.addEventListener('click',restoreDossier);
@@ -160,7 +162,6 @@ body.addEventListener('click',e=>{
   if(!locateFromStory(item)){action.textContent='该事件暂无法定位';action.setAttribute('aria-label','该事件暂无法定位');}
  }
 },{capture:true});
-map.addEventListener('pointerdown',()=>{if(narrow.matches&&legendOpen)setLegend(false);},{passive:true});
 narrow.addEventListener('change',schedule);
 short.addEventListener('change',()=>{if(narrow.matches)setTimeline(short.matches);});
 new MutationObserver(schedule).observe(workspace,{attributes:true,attributeFilter:['class']});
