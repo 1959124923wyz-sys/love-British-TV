@@ -54,3 +54,18 @@
 - `scripts/browser_e18_t05_publication_gate.py --base-url http://127.0.0.1:8767/ --mode blocked` 使用普通 ?year=1797，分别真实点击罗阿坦与特鲁希略，检查现有事件存在但无正式阅读入口。日志 BLOCKED_AS_EXPECTED 是封门回归通过，不是公开验收通过。
 - 独立批准并协调正式登记后，同一脚本 `--mode published` 检查真实已批准索引、正式文章schema、普通1797双入口、导读、跨年1796定位、档案及返回原1797事件。未批准时此模式拒绝继续；禁止注入伪造索引或使用review参数。
 - 此候选不自行合并、部署。实际生产验收必须在获授权部署后用正式站根URL运行 published 模式。
+
+
+## 6. 总控1独立复审后文字修订（同一 #798，待复审）
+
+只调整专题文字、逐节证据说明与本专项断言；#798 原事件数据、23条控制转换、现有13点/10无坐标、所有28个来源对象及5个A键保持逐字节不变。研究母稿、共享索引、页面与地图未改；仍 research_only / not_submitted。
+
+| 复审意见 | 本轮独立核读依据与处置 |
+|---|---|
+| 4月11/12日 | [Davidson 1983](https://cdihh.ihah.hn/revistayaxkin/1983_01_02/Ryaxkin1983_01_02EtnohistoriaHondure%C3%B1a_LaLlegadaDeLosGar%C3%ADfunasAHonduras_1797.pdf) 印页92、101注5（PDF第5、14页）明确引用英国航海日志 ADM 51/1226，12日抵达；Sáenz不在场，11日属转述，作者认为英方日志较强。[Taylor 2012 Aftermath DOI摘要](https://doi.org/10.14325/mississippi/9781617033100.003.0009)确写11日，并非仅旧稿误录。Palacio表1及Garifuna Nation纪念采用12日。正文12日为主，11日异文保留；原日志未直接调阅。 |
+| 人数 | [Palacio 2024](https://nichbelize.org/wp-content/uploads/2024/06/The-First-Primer-on-the-People-Called-Garifuna-by-I.-Myrtle-Palacio-2024-Edition.pdf) 印页32表1（PDF第38页），转引Gonzalez p.21；4,338为押岛、2,248为3月11日登船表、2,026抵达（664男、1,362妇孺合计，未分别列计）。[Hamilton 2024](https://journals.sagepub.com/doi/full/10.1177/08438714231219455) 4,776为押岛，SVG文化网页5,080为捕获（原文men，性别范围不明）。不同口径不相减作死亡。9月23日Palacio/Gonzalez 1,465与Davidson p.99转引AGCA A3.16 leg.194 exp.2025 a的16组登记1,490分列。10月16日Davidson p.100转引同卷exp.2025 b为David船长所属206人，含姓名、性别、年龄、宗教；Taylor摘要16日，Palacio 17日。全岛总量未知。 |
+| 殖民责任 | Hamilton注39、69（CO 260/13 ff.29–29v，WO 1/83 ff.154–155）：Seton 3月22/29日清除主张；Davidson pp.90–91（CO 260/1 ff.1–5；WO 1/85 ff.260/262；ADM 1/1515 B131a）依次支持殖民立法机构暂押、1796年10月末伦敦确定流放方向、1797年2月5日Harvey向Barrett传达押送命令。不是同一行为。 |
+| 战争与居民选择 | Hamilton正文及注38–41、60–62支持Dorsetshire Hill 3月争夺及5月重占、Calliaqua附近抵抗阵地、海军镇压；原军报、日志未调阅，旧稿军事装备、行动细节和人员损失数留原始证据记录，不作为读者正文细述。Vigie英方约220损失的分类不明，不等于死亡人数。Davidson p.90 引CO 260/13 f.250：Chatoyer之子仅能代表自己与家庭，不能替他人投降。p.95–96、99：Rossi日记所见法语共和派、亲英者、不依附外国的居民；Jack拒绝依附，部分居民请求迁往特鲁希略或自行造船。p.92、95：运输船曾被截往特鲁希略，交涉及交换俘虏后船及被押居民返回罗阿坦，不能把前一次截获直接算作永久迁居。p.100引1803公报仅证后续农业发展。 |
+| 空间与文案 | 将GPS、炮位、真实舰位、制图和审核过程的段落移出正文。原点位与证据层不动：Kingstown附近、Calliaqua附近、Chateaubelair附近、巴利索岛、罗阿坦岛及Trujillo，现代参照坐标仅识别具名地；Port Royal为有历史出处的抵达地而非精确坐标；没有已核战场、登陆点、拘押营、墓地或村社地籍。具体空间约束见上文第3节及原控制转换档。 |
+
+本次实际复核Davidson印页90、91、92、95、96、99、100、101及Palacio印页11、32扫描图；Hamilton开放全文；Taylor DOI可检索摘要；SVG文化网页及Garifuna Nation社区页。旧稿其他引用保留，不宣称原件新核。需由独立编辑复审后决定批准，正式发布路径仍另行协调。

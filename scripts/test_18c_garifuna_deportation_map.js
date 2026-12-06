@@ -84,3 +84,16 @@ A(html.includes('18c18-garifuna-20261110'));
 A(!ui.includes('story-reading-toolbar')&&!ui.includes('story-toc')&&!ui.includes('story-reading-progress-meter')&&!ui.includes('data-story-nav'));
 A(!css.includes('.story-reading-toolbar')&&!css.includes('.story-toc'));
 console.log('PASS T05: 9 original T05 candidate IDs/5 archival A source keys; 23 event nodes/28 source references, 26 chapters 79 paragraphs/23 correct links, 13 modern named-place reference points and 0 fabricated coast-control polygons or forced-shipping routes, prior 17 topics and 16C intact.');
+
+// Total-editor review: text-only correction, no change to maps or source registry.
+const sec=id=>story.sections.find(s=>s.id===id).paragraphs.join(' ');
+const arrive=sec('gar-1797-apr-roatan-arrive'),oct=sec('gar-1797-oct-206-on-roatan'),truj=sec('gar-1797-trujillo-rebuild'),rossi=sec('gar-1797-rossi-spanish-talks');
+for(const word of ['4月12日','11日','本人不在场','Taylor章节摘要','2,026','664','1,362','未分别列数','返回罗阿坦'])A(arrive.includes(word),word);
+for(const word of ['10月16日','exp.2025 b','David船长所属群体206人','10月17日','不能当作当时全岛人口'])A(oct.includes(word),word);
+A(truj.includes('1,465')&&truj.includes('1,490')&&truj.includes('16个群体'));
+A(rossi.includes('Jack')&&rossi.includes('自行造船')&&rossi.includes('不同立场'));
+A(sec('gar-1796-jun-surrender').includes('只能代表自己和家人'));
+A(!/GPS|坐标|地图只|未绘制|不画|审核|本轮/.test(story.sections.flatMap(s=>s.paragraphs).join('')));
+A.equal(story.publication_status,'research_only');A.equal(story.publication_review,'not_submitted');A.equal(story.publication_approval,'not_submitted');
+A(story.topic_source_claims.every(c=>c.review_status==='not_submitted'));
+console.log('PASS total-editor text review: April dates and provenance, bounded 206 roster, separate Trujillo counts, resident choices, no reader-facing map audit prose; publication gate preserved');
