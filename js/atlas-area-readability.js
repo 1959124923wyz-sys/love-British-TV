@@ -159,8 +159,10 @@
    icon.style.setProperty('--atlas-locator-color',colors.length===1?colors[0]:'#A4A8AE');
    const dot=doc.createElement('i');icon.append(dot);
    if(n>1){const count=doc.createElement('b');count.textContent=String(n);icon.append(count);}
-   const marker=L.marker(group.anchor.c.anchor,{pane,keyboard:true,title:label,alt:label,bubblingMouseEvents:false,
+   const marker=L.marker(group.anchor.c.anchor,{pane,keyboard:true,alt:label,bubblingMouseEvents:false,
     icon:L.divIcon({className:'atlas-small-area-locator',html:icon,iconSize:[26,26],iconAnchor:[13,13]})});
+   const tip=doc.createElement('strong');tip.textContent=label;
+   marker.bindTooltip(tip,{pane:'eventTooltipPane',className:'atlas-hover',direction:'auto',offset:[12,0]});
    marker.on('click',e=>activate(group,e.originalEvent?.detail===0||e.originalEvent?.type==='keypress'));
    marker.addTo(map);
    const node=marker.getElement();
