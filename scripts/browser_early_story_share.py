@@ -1,5 +1,6 @@
 """Independent desktop visitor tests; run against a checkout served by http.server."""
 import os
+import time
 from pathlib import Path
 from urllib.parse import urlencode, urlparse, parse_qs
 from selenium import webdriver
@@ -89,13 +90,76 @@ for i,(y,s,e) in enumerate(CASES):
 
 d=browser()
 try:
-    # Existing published 17C story; no regional whitelist in implementation.
+    # Existing published 17C story: fresh deep link, refresh and exact return.
     y,s,e=1606,'E6-T05','1600S-E018'
-    d.get(expected(y,s,e));ready(d,y);article(d,y,s);verify_return(d,y,s,e)
-    d.get(expected(1497,CASES[0][1],'1560S-E021'));ready(d,1497)
-    # Manifest and restore are asynchronous: wait for actual public entry on a valid event.
-    js(d,"window.atlasStoryBridge.openEvent(window.atlasStoryBridge.eventById('bristol-sail-1497'))")
-    WebDriverWait(d,30).until(lambda _:d.find_elements(By.CSS_SELECTOR,'[data-story-open="'+CASES[0][1]+'"]'))
-    assert not d.find_elements(By.CSS_SELECTOR,'.major-story-article')
-    print('PASS 17C public link and invalid future-origin fallback',flush=True)
+    d.get(expected(y,s,e));ready(d,y);article(d,y,s)
+    same_link(d.current_url,y,s,e)
+    d.refresh();ready(d,y);article(d,y,s)
+    same_link(d.current_url,y,s,e);verify_return(d,y,s,e)
+    d.save_screenshot(str(OUT/'early-share-1606-restored.png'))
+    print('PASS 1606: direct open, refresh and exact origin return',flush=True)
+except Exception:
+    d.save_screenshot(str(OUT/'early-share-1606-restore-failure.png'));raise
 finally:d.quit()
+
+def rejected_link(y,s,e,control_event,control_story,article_file,label):
+    """Do not interact with the page before verifying rejection; doing so cancels restoration."""
+    d=browser()
+    try:
+        d.execute_cdp_cmd('Page.addScriptToEvaluateOnNewDocument',{'source':'performance.setResourceTimingBufferSize(10000);'})
+        d.get(expected(y,s,e));ready(d,y)
+        # Wait for the real event/story registry and last optional manifest request,
+        # without clicking an event or invalidating the pending restoration.
+        WebDriverWait(d,180).until(lambda _:js(d,"""
+            const bridge=window.atlasStoryBridge, reader=window.HistoryStories;
+            const record=bridge?.eventById(arguments[0]);
+            return !!record&&!!reader?.eventLinkMarkup(record,'event').includes(arguments[1])&&
+                performance.getEntriesByType('resource').some(r=>r.name.includes('/data/stories/serial/preview-18c-index.json')&&r.responseEnd>0);
+            """,control_event,control_story))
+        # A wrong link used to start an article fetch. Assert both no request and
+        # no article/dossier takeover during a quiet post-initialization interval.
+        until=time.monotonic()+5
+        while time.monotonic()<until:
+            assert js(d,"return !document.querySelector('.major-story-article,[data-story-share]')"), 'invalid link rendered an article'
+            assert not js(d,"return performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname.endsWith(arguments[0]))",'/'+article_file), 'invalid link fetched an article'
+            assert js(d,"return window.atlasStoryBridge.currentYear()")==y
+            time.sleep(.1)
+        d.save_screenshot(str(OUT/f'early-share-{label}-rejected.png'))
+        # A visitor can still open the actual related story after rejection.
+        js(d,"window.atlasStoryBridge.openEvent(window.atlasStoryBridge.eventById(arguments[0]))",control_event)
+        click(d,'[data-story-open="'+control_story+'"]')
+        article(d,y,control_story)
+        print(f'PASS {label}: rejected without interaction; valid entry remains usable',flush=True)
+    except Exception:
+        d.save_screenshot(str(OUT/f'early-share-{label}-failure.png'));raise
+    finally:d.quit()
+
+# The origin really exists, predates 1568, and belongs ONLY to the Cabot story.
+# Its year is valid, so a future-date guard cannot mask the membership bug.
+rejected_link(1568,CASES[1][1],CASES[0][2],CASES[1][2],CASES[1][1],
+              'data/stories/hawkins-lovell-atlantic-enslavement-1562-1569.json','mismatched-origin')
+# Preserve the distinct future-event guard using a genuinely associated pair.
+rejected_link(1497,CASES[1][1],CASES[1][2],CASES[0][2],CASES[0][1],
+              'data/stories/hawkins-lovell-atlantic-enslavement-1562-1569.json','future-origin')
+
+# A genuinely multi-linked event must open each associated article, not just
+# the first registry entry. Check refresh, exact return and both entry buttons.
+for i,s in enumerate(('munster-desmond-1579-1586','munster-plantation-land-grants-and-aftermath-1584-1589')):
+    d=browser()
+    try:
+        y,e=1586,'1580S-E029'
+        d.get(expected(y,s,e));ready(d,y);article(d,y,s)
+        same_link(d.current_url,y,s,e)
+        d.refresh();ready(d,y);article(d,y,s)
+        click(d,'.major-story-header [data-story-return]')
+        WebDriverWait(d,30).until(lambda _:js(d,"return window.atlasStoryBridge.selectedEventId()===arguments[0]&&!document.querySelector('.major-story-article')",e))
+        assert js(d,"return window.atlasStoryBridge.currentYear()")==y
+        assert parse_qs(urlparse(d.current_url).query)=={'year':[str(y)]}
+        assert all(d.find_elements(By.CSS_SELECTOR,'[data-story-open="'+related+'"]') for related in
+                   ('munster-desmond-1579-1586','munster-plantation-land-grants-and-aftermath-1584-1589'))
+        click(d,'[data-story-open="'+s+'"]');article(d,y,s)
+        d.save_screenshot(str(OUT/f'early-share-1586-multi-{i}.png'))
+        print(f'PASS shared event {e}: {s}',flush=True)
+    except Exception:
+        d.save_screenshot(str(OUT/f'early-share-1586-multi-{i}-failure.png'));raise
+    finally:d.quit()
