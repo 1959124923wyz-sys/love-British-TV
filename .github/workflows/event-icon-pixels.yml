@@ -3,47 +3,51 @@ on:
   pull_request:
     paths:
       - 'app.js'
+      - 'assets/atlas-icons.svg'
+      - 'data/icon-categories.json'
+      - 'js/atlas-map-colors.js'
       - 'scripts/browser_event_icon_pixels.py'
       - 'scripts/test_event_icon_mapping.cjs'
       - '.github/workflows/event-icon-pixels.yml'
 permissions:
   contents: read
 jobs:
-  live-baseline:
+  mapping-contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/test_event_icon_mapping.cjs
+  desktop-pixels:
+    needs: mapping-contract
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python3 -m pip install --quiet selenium==4.28.1 pillow
-      - name: Read-only official site reproduction
+      - name: Compare actual base and candidate map pixels and record selection
         env:
-          ATLAS_TEST_URL: https://1959124923wyz-sys.github.io/love-British-TV/
-          ATLAS_ICON_MODE: baseline
-        run: python3 scripts/browser_event_icon_pixels.py
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: official-event-icon-baseline
-          path: browser-smoke-results/event-icon-audit/
-          if-no-files-found: ignore
-  checkout-baseline:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python3 -m pip install --quiet selenium==4.28.1 pillow
-      - run: |
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/atlas-icons-http.log 2>&1 &
-          python3 scripts/browser_event_icon_pixels.py
+          git show "$BASE_SHA:app.js" > /tmp/atlas-icons-base.js
+          # Baseline reproduction is only applicable while the base has the bug.
+          if grep -Fq "const code=item.icon_code||fallbackCodes[item.category]||'DOC';" /tmp/atlas-icons-base.js; then
+            cp app.js /tmp/atlas-icons-candidate.js
+            trap 'cp /tmp/atlas-icons-candidate.js app.js' EXIT
+            cp /tmp/atlas-icons-base.js app.js
+            ATLAS_ICON_MODE=baseline python3 scripts/browser_event_icon_pixels.py
+            cp /tmp/atlas-icons-candidate.js app.js
+            trap - EXIT
+          fi
+          ATLAS_ICON_MODE=candidate python3 scripts/browser_event_icon_pixels.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: checkout-event-icon-baseline
+          name: event-icon-before-after-pixels
           path: browser-smoke-results/event-icon-audit/
           if-no-files-found: ignore

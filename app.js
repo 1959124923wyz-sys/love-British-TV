@@ -153,10 +153,18 @@ const isUncertain=item=>{
  return /regional|associated|representative|approximate|modern|unverified|reference|unknown|not[-_ ]?(?:historic|historical|exact|geocoded|measured|precise)/.test(precision)
   || /uncertain/i.test(String(item?.certainty||''));
 };
-const fallbackCodes={political:'POL',voyage:'EXP',colonial_control:'TER',war:'WAR',repression:'REP',enslavement:'SLV',slavery:'SLV',forced_labour:'LAB',wealth_flow:'ECO',economy:'ECO',displacement:'DIS',famine:'FAM',resistance:'RES',abolition:'ABO',independence:'IND',infrastructure:'INF',claim:'CLM',documentary:'DOC',status:'DOC'};
+const fallbackCodes={political:'POL',royal_charter:'POL',law:'POL',voyage:'EXP',colonial_control:'TER',war:'WAR',military:'WAR',repression:'REP',enslavement:'SLV',slavery:'SLV',forced_labour:'LAB',wealth_flow:'ECO',economy:'ECO',economic:'ECO',land_dispossession:'ECO',displacement:'DIS',famine:'FAM',resistance:'RES',abolition:'ABO',independence:'IND',infrastructure:'INF',claim:'CLM',documentary:'DOC',status:'DOC'};
+// Historical datasets include legacy codes absent from the approved sprite.
+// Keep valid explicit codes first; use the source category for more specific
+// distinctions (MIL/repression, ECN/infrastructure), then known legacy aliases.
+const legacyIconCodes={LAW:'POL',MIL:'WAR',ECN:'ECO',LAND:'ECO',SOC:'REP',TRADE:'ECO',POLITICAL:'POL'};
 let iconCatalog=null;
 const iconMeta=item=>{
- const code=item.icon_code||fallbackCodes[item.category]||'DOC';
+ const raw=String(item.icon_code??'').trim().toUpperCase(),category=String(item.category??'').trim().toLowerCase();
+ const approved=code=>Object.prototype.hasOwnProperty.call(mapColors.eventKinds,code);
+ const fallback=Object.prototype.hasOwnProperty.call(fallbackCodes,category)?fallbackCodes[category]:null;
+ const legacy=Object.prototype.hasOwnProperty.call(legacyIconCodes,raw)?legacyIconCodes[raw]:null;
+ const code=approved(raw)?raw:approved(fallback)?fallback:approved(legacy)?legacy:'DOC';
  return {code,color:mapColors.eventColor(code)};
 };
 const svgIcon=(item,klass='atlas-glyph')=>{

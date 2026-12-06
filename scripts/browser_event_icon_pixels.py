@@ -99,7 +99,21 @@ def cluster_check():
     clusters=js("""return [...document.querySelectorAll('#map .atlas-aggregate')].map(p=>({n:p.querySelector('strong')?.textContent,aria:p.getAttribute('aria-label')}))""")
     assert clusters and all(c['n'] and c['n'].isdigit() and int(c['n'])>1 for c in clusters),clusters
     print('AGGREGATE',json.dumps({'year':1900,'hubs':a['hubCount'],'clusterCount':a['clusterCount'],'clusters':clusters,'eligible':a['eligibleKeys']},ensure_ascii=False),flush=True)
-    return {'eligibleKeys':a['eligibleKeys'],'groupedKeys':a['groupedKeys'],'hubCount':a['hubCount'],'clusterCount':a['clusterCount'],'clusters':clusters}
+    # Real aggregate click must still open the original collection and a child.
+    # The 1900 global sample contains a nine-item hub (not a singleton).
+    hubs=d.find_elements(By.CSS_SELECTOR,'#map .atlas-aggregate')
+    hub=next((p for p in hubs if p.find_element(By.CSS_SELECTOR,'strong').text=='9'),None)
+    assert hub is not None,clusters
+    hub.click()
+    w.until(lambda _:len(d.find_elements(By.CSS_SELECTOR,'#dossierBody .cluster-entry'))==9)
+    entries=d.find_elements(By.CSS_SELECTOR,'#dossierBody .cluster-entry')
+    labels=[x.find_element(By.CSS_SELECTOR,'strong').text for x in entries]
+    entries[0].click()
+    w.until(lambda _:bool(js("return window.atlasStoryBridge.selectedEventId()")))
+    child=js("return window.atlasStoryBridge.selectedEventId()")
+    assert 'event:'+child in a['eligibleKeys'] and js("return window.atlasStoryBridge.currentYear()")==1900
+    print('AGGREGATE CLICK PASS',child,flush=True)
+    return {'eligibleKeys':a['eligibleKeys'],'groupedKeys':a['groupedKeys'],'hubCount':a['hubCount'],'clusterCount':a['clusterCount'],'clusters':clusters,'collectionLabels':labels,'firstChild':child}
 try:
     try:
         ready(1900)
@@ -126,8 +140,18 @@ try:
             assert result['resolved'] not in APPROVED and result['painted_pixels']<=2,result
         else:
             assert result['resolved'] in APPROVED and result['painted_pixels']>=5,result
+            assert result['bbox'][2]>0 and result['bbox'][3]>0,result
+            expected={'E19-T33-1851-LAGOS-ATTACK':'WAR','E19-T37-1867-BOMBAY-DEPART':'WAR','E19-T29-1890-B51-E02':'ECO'}
+            if result['id'] in expected:assert result['resolved']==expected[result['id']],result
         rows.append(result)
     cluster=cluster_check()
+    if MODE=='candidate' and (OUT/'baseline.json').exists():
+        baseline=json.loads((OUT/'baseline.json').read_text())
+        assert cluster==baseline['aggregate'],'numeric aggregate membership/count changed'
+        for old,new in zip(baseline['pins'],rows):
+            assert (old['id'],old['year'],old['zoom'])==(new['id'],new['year'],new['zoom'])
+            assert old['painted_pixels']<=2 and new['painted_pixels']>=5
+        print('PASS exact before/after aggregate and same three singleton IDs',flush=True)
     (OUT/f'{MODE}.json').write_text(json.dumps({'base':BASE,'pins':rows,'aggregate':cluster},ensure_ascii=False,indent=2))
     print('PASS',MODE,'three actual regions, pixels and exact event click; numeric aggregate',flush=True)
 finally:
