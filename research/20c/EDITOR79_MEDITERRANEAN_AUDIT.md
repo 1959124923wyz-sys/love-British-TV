@@ -39,3 +39,19 @@
 ## 审核状态
 
 直布罗陀按20世纪公开初稿标记；爱奥尼亚群岛按19世纪普通候审标记（现有公开初稿契约仅适用于E20专题）。两篇均为 editorial_review / not_submitted，T041保留待审核状态，T040既有发布状态不变。静态结构验证见 scripts/test_editor79_mediterranean.cjs；本次连接器内核对事件/来源/文章锚点及地图权限。未执行完整本地CI或桌面浏览器；待PR检查结果。
+
+
+## #767 爱奥尼亚群岛专项补证（2026-12-06）
+基于 #771 合并后的 main 4e07edc，仅改专题、1860年代两条既有年表、此登记及专项检查。保留全部事件ID、坐标、地图权限、索引候审状态。未将现代行政区当作历史领土。
+
+- E19-E79-IO-T1815｜英国议会｜1815年11月5日巴黎条约，1816年2月2日呈报（第XIV号）｜https://hansard.parliament.uk/commons/1816-02-02/debates/b7761027-6d3e-4581-9faa-da0d3f4c56a2/DefinitiveTreatyBetweenGreatBritainAndFranceSignedAtParisThe20ThNovember1815AndOtherConventionsAndDocuments｜议会档案原文转录，第I—IX条；七岛及属岛、保护权、制宪、军事与港口权限；签署日与批准书交换分开
+- E19-E79-IO-H1822｜英国议会｜Ionian Islands, 14 May 1822｜https://hansard.parliament.uk/commons/1822-05-14/debates/af5afdfe-e1e1-4fbc-b5a8-99017d0c567c/IonianIslands｜同期议会辩论及对1817年宪章、驻军费用公约的引述；批评意见归发言者
+- E19-E79-IO-H1852｜英国议会｜The Ionian Islands, 5 April 1852｜https://api.parliament.uk/historic-hansard/commons/1852/apr/05/the-ionian-islands｜同期辩论，议员P. Peel说明选举改革、新闻审查及高级警察权；选民数字为发言所述
+- E19-E79-IO-H1861｜英国议会｜The Ionian Islands, 7 May 1861｜https://hansard.parliament.uk/Commons/1861-05-07/debates/4beb8d44-063f-48a8-9b88-e5f02bd89ea3/TheIonianIslands｜Maguire转引1859年地方议会决议、请愿及英国王室答复；不采用辩论中被Gladstone否认的报纸引语
+- E19-E79-IO-T1864｜历史条约汇编（Holland, 1885；Wikisource转录）｜The European Concert in the Eastern Question, ch. II：1864年3月29日伦敦条约｜https://en.wikisource.org/wiki/The_European_Concert_in_the_Eastern_Question/Chapter_2｜原条约汇编转录，序言、第I—II条；1863年议会表决、列强同意、英国放弃保护权及柯孚和帕克索斯中立条款；未核纸本扫描
+- E19-E79-IO-H1864MAY｜英国议会｜State of the Ionian Islands, 26 May 1864｜https://hansard.parliament.uk/Commons/1864-05-26/debates/eb7a5073-affa-4795-b762-0aade42803b5/StateOfTheIonianIslands｜殖民大臣答复6月2日移交；同期议会记录，非移交公告扫描
+- E19-E79-IO-GRDATE｜希腊文化部｜Zakynthos Castle｜https://castleroute.culture.gov.gr/en/zakynthos/｜地方官方历史说明：扎金索斯位于伯罗奔尼撒半岛对面，希腊传统日期1864年5月21日合并
+
+1815年11月5日是签署日，第IX条规定批准书交换，尚未取得交换记录原件，不补实际生效日。1817年宪章补取得历史印本扫描并核对具体条文；同期英国议会记录用于实际运作及争议。未取得签署正本，选举法、新闻法、地方档案原件与具体执行仍待核。1864年3月29日条约采用Holland历史汇编的公开转录；Hertslet第361号公告扫描直接打开失败，6月2日采用英国议会5月26日答复与希腊文化部旧历5月21日互证。1863年10月19日采用条约序言双历日期；不补未经核实的投票人数、确切损失或历史属岛地籍。保留 editorial_review / not_submitted，不开放19世纪普通候审专题为公开初稿。
+
+- E19-E79-IO-C1817｜1817年宪章同期印本（WorldStatesmen 托管扫描）｜Constitutional Chart of the United States of the Ionian Islands, 2 May 1817｜https://www.worldstatesmen.org/Ionian_Islands-charter1817.pdf｜核读印本扫描第362—364、369—372页（PDF第1—3、8—11页），第I章第2、7、19—20条，第II章第1—2节，第III章第13—24、32—35条，第IV章第1—3节；印本自称据1818年3月18日英国下院印行文本转载，未取得签署正本
