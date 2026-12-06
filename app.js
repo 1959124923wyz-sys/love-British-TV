@@ -4737,6 +4737,56 @@ async function boot(){
     }
    }catch(error){console.warn('Batch13 route dossiers withheld; existing chronology retained',error);}
   }
+  // Fourteenth batch: independent Columbus colonial timber dossier
+  // Single source-linked route dossier; no new events, stories or borders.
+  if(preview18cReady&&serialPreviewByDecade.has(1820)){
+   try{
+    const response=await fetch('data/historical-routes-batch14.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Batch14 route dossiers missing');
+    const doc=await response.json();
+    const expected=new Map([["B14-1824-COLUMBUS-QUEBEC-LONDON",[1824,[[46.81389,-71.20806],[51.509714,-0.001602]],[[[48.65,-68.9],[49,-67.8]],[[49.5,-6.8],[49.7,-5.4]],[[50.8,1.2],[51.05,1.55]]],["B14-RMG","B14-EXAMINER","B14-LLOYDS","B14-MECHANICS","B14-RIJK","B14-WILLIAMS","B14-FOREST","B14-TARIFF","B14-GEO-QUEBEC","B14-GEO-BLACKWALL","B14-GEO-GSHHG"],["魁北克（奥尔良岛出发区域的城市参考）","伦敦Blackwall（地区参考）"],"1824年9月5日出航；11月1日抵Downs；12月12日前已在Blackwall","colonial_timber_export_to_britain","museum_voyage_summary_and_contemporary_newspaper_text_confirm_arrival"]]]);
+    const {sources,routes}=doc;
+    const sourceIds=new Set((sources||[]).map(s=>s.id));
+    const ids=new Set((routes||[]).map(r=>r.id));
+    const knownRoutes=new Set([...serialPreviewByDecade.values()].flatMap(d=>(d.routes||[]).map(r=>r.id)));
+    const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if(doc.schema!=='atlas-public-route-dossiers-batch14-v1'||doc.scope!=='route_dossiers_only'||
+       Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
+       !Array.isArray(sources)||sources.length!==11||sourceIds.size!==11||
+       !equal(sources.map(s=>[s.id,s.url]),[["B14-RMG","https://www.rmg.co.uk/collections/objects/rmgc-object-102536"],["B14-EXAMINER","https://upload.wikimedia.org/wikipedia/commons/5/56/The_Examiner_1824-12-12-_Iss_880_%28IA_sim_examiner-a-weekly-paper-on-politics-literature-music_1824-12-12_880%29.pdf#page=7"],["B14-LLOYDS","https://www.maritimearchives.co.uk/lloyds-list.html"],["B14-MECHANICS","https://commons.princeton.edu/josephhenry/wp-content/uploads/sites/71/2019/08/Seebeck_apparatus_p_406.pdf"],["B14-RIJK","https://www.rijksmuseum.nl/en/collection/object/Model-of-a-Timber-Ship--1992de8a49f155c0184dd8b38d236aa4?tab=catalogue"],["B14-WILLIAMS","https://snr.org.uk/bulk-carriers-timber-imports-british-north-american-trade-shipping-boom-1824-5/"],["B14-FOREST","https://www.sciencedirect.com/science/article/pii/S0305748822000378"],["B14-TARIFF","https://www.biographi.ca/en/theme_essays.html?p=36"],["B14-GEO-QUEBEC","https://geonames.nrcan.gc.ca/search-place-names/unique?id=EHTWR&wbdisable=true"],["B14-GEO-BLACKWALL","https://www.geonames.org/2655438/blackwall.html"],["B14-GEO-GSHHG","https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html"]])||
+       sources.some(s=>sourcesById.has(s.id)||!s.publisher||!s.title||!s.access)||
+       !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
+       routes.some(r=>{
+        const e=expected.get(r.id);
+        return !e||knownRoutes.has(r.id)||r.year!==e[0]||r.start_year!==e[0]||r.end_year!==e[0]||
+         !equal(r.valid_years,[e[0]])||!equal(r.coords,e[1])||!equal(r.segments,e[2])||
+         !equal(r.source_ids,e[3])||!equal(r.endpoint_labels,e[4])||r.date_label!==e[5]||
+         !r.name||!r.note||!r.source_ids.every(id=>sourceIds.has(id))||
+         !equal(r.related_event_ids,[])||r.story_id!==undefined||r.story_entry_event_id!==undefined||r.port_calls!==undefined||
+         r.travel_mode!=="sea"||
+         r.route_kind!=="documented-endpoints-connection"||
+         r.category!=="voyage"||
+         r.certainty!=="documented_endpoint_order_schematic_only"||
+         r.geometry_precision!=="documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions"||
+         r.dash_only!==true||
+         r.position_is_historical_survey!==false||
+         r.historical_control_boundary_verified!==false||
+         r.territorial_claim!==false||
+         r.fill_authorized!==false||
+         r.area_sqkm!==null||
+         r.exclude_from_area_aggregation!==true||
+         r.no_intermediate_stops_implied!==true||
+         r.geometry_status!=="partial_departure_arrival_directions_intermediate_passage_withheld"||
+         r.route_purpose!==e[6]||
+         r.evidence_status!==e[7];
+       }))throw new Error('Batch14 route-only evidence/geometry gate failed');
+    for(const s of sources)sourcesById.set(s.id,s);
+    for(const r of routes){
+     const d=decadeForYear(r.year),base=serialPreviewByDecade.get(d);
+     serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
+    }
+   }catch(error){console.warn('Batch14 route dossiers withheld; existing chronology retained',error);}
+  }
   // Independent historic urban-core date sources; unlike 18C events these
   // are PERIODIC control states, never loaded as area polygons.
   if(preview18cReady){
