@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),vm=require('node:vm');
-const base='e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e';
+// Combination baseline differs from the fixed historical archive snapshot.
+const base='c22b079b160f47df2de7d3746bd901b7c44bee5d';
+assert.equal(cp.spawnSync('git',['merge-base','--is-ancestor',base,'HEAD']).status,0,'Latest published main must be an ancestor');
 const read=p=>fs.readFileSync(p,'utf8'),old=p=>cp.execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
 const file='data/historical-routes-batch03.json',data=JSON.parse(read(file));
 const app=read('app.js'),prior=old('app.js'),begin='  // Third batch: independent named-endpoint dossiers',end='  // Independent historic urban-core date sources;';
@@ -28,7 +30,23 @@ assert.equal(held.route.id,'B03-1870-CUTTY-SARK-SHANGHAI-LONDON');
 assert.equal(held.route.year,1870);assert.equal(held.route.segments,undefined);
 assert.equal(held.sources.length,5);assert(!data.routes.some(r=>r.id===held.route.id));
 assert(!app.includes(heldFile),'Research-only R20 cannot be fetched by map loader');
-const previous=JSON.parse(cp.execFileSync('git',['show','6bb06bca183b2d330915b944d8a92f64fa736113:'+file],{encoding:'utf8',maxBuffer:32*1024*1024}));
+// The first withdrawal commit still contains the original four-route file
+// unmodified. Its independently verified Git blob is pinned; never read HEAD
+// or a moving main for original evidence. The old draft SHA lacked the path in CI.
+const archive='5aed64a34d3861426cd99ff025ea455917fb48c3',archiveBlob='5231fafa3d665e6bb9e4538d49d10d536f7058e8';
+const originalRaw=cp.execFileSync('git',['show',archive+':'+file],{encoding:'utf8',maxBuffer:32*1024*1024});
+assert.equal(cp.execFileSync('git',['hash-object','--stdin'],{input:originalRaw,encoding:'utf8'}).trim(),archiveBlob,'Fixed original four-route archive blob');
+const previous=JSON.parse(originalRaw);assert.equal(previous.routes.length,4);assert.equal(previous.sources.length,18);
+// Freeze the exact already-corrected three routes, R20 archive, loader,
+// cache marker and water audit: this integration is test-only.
+const frozen={
+ 'app.js':'5254d35615bfdc65e11cb65d7ecba7d9d667ef9c',
+ 'index.html':'60b597ad42d9a5675f570f9008dd69591c94b73e',
+ [file]:'45569cacf3a58e7d334f5c069784b06af507e422',
+ [heldFile]:'92dcbb12f2a6e5f9459823ee64b19d5c7feb25d5',
+ 'scripts/audit_historical_routes_batch03_water.py':'2871af4f8258c3029999049d6e3e0bb6832159ca'
+};
+for(const [path,sha] of Object.entries(frozen))assert.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),sha,'Correction payload changed: '+path);
 assert.deepEqual(held.route,previous.routes.find(r=>r.id===held.route.id),'Original R20 dossier preserved exactly');
 for(const source of previous.sources){
  const now=refs.get(source.id)||held.sources.find(s=>s.id===source.id);
@@ -61,7 +79,7 @@ assert.equal(refs.get('B03-ROTCH-1774').url,'https://www.gutenberg.org/cache/epu
 assert.equal(refs.get('B03-CSM-ARRIVAL').url,'https://www.colonialsociety.org/publications/4959/tea-ships-arrive');
 assert.equal(refs.get('B03-PARKS-MIGRATION').url,'https://parks.canada.ca/culture/designation/evenement-event/migrations-sierra-leone');
 assert.equal(held.sources.find(s=>s.id==='B03-RMG-LOG').url,'https://www.rmg.co.uk/collections/archive/rmgc-object-565176');
-const allowed=['app.js','index.html',file,'docs/research/HISTORICAL_ROUTES_BATCH03_20261206.md','scripts/test_historical_routes_batch03.cjs','scripts/browser_historical_routes_batch03.py','.github/workflows/historical-routes-batch03.yml','scripts/test_historical_routes_batch02.cjs','scripts/browser_historical_routes_batch02.py',heldFile,'scripts/audit_historical_routes_batch03_water.py'].sort();
+const allowed=['app.js','index.html',file,'docs/research/HISTORICAL_ROUTES_BATCH03_20261206.md','scripts/test_historical_routes_batch03.cjs','scripts/browser_historical_routes_batch03.py','.github/workflows/historical-routes-batch03.yml','scripts/test_historical_routes_batch02.cjs','scripts/browser_historical_routes_batch02.py',heldFile,'scripts/audit_historical_routes_batch03_water.py','scripts/test_historical_routes_batch01.cjs'].sort();
 assert.deepEqual(cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n').sort(),allowed,'No unrelated story, chronology, existing route data, shared index, approval or spatial mutation');
 // Preserve the existing event coordinates used as modern anchors and prior route source records.
 const at=(path,id)=>JSON.parse(read(path)).events.find(e=>e.id===id);

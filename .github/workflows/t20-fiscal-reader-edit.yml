@@ -1,0 +1,48 @@
+name: T20 India fiscal reader editorial conservation and desktop QA
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e19-t20-india-fiscal-railway-resource-transfer-1849-1899.json'
+      - 'data/stories/serial/chronology-1860-1869.json'
+      - 'scripts/test_19c_t19_t20_t31_t38.cjs'
+      - 'scripts/test_t20_fiscal_reader_edit.cjs'
+      - 'scripts/browser_t20_fiscal_reader_edit.py'
+      - '.github/workflows/t20-fiscal-reader-edit.yml'
+permissions:
+  contents: read
+jobs:
+  conservation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: git fetch --no-tags --depth=1 origin e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e 8e6bbc537eb2f60d0f5730db38e2bcb807ac0b3f
+      - run: |
+          node scripts/test_t20_fiscal_reader_edit.cjs
+          node scripts/test_19c_t19_t20_t31_t38.cjs
+          node scripts/test_serial_story_contract.js
+          python3 scripts/audit_spatial_semantics.py --strict
+  desktop:
+    needs: conservation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet selenium==4.28.1
+      - name: Actual ordinary desktop reader and all existing event entries
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/atlas-t20.log 2>&1 &
+          python3 scripts/browser_t20_fiscal_reader_edit.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t20-fiscal-reader
+          path: browser-smoke-results/t20-fiscal-*.png
+          if-no-files-found: ignore

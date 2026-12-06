@@ -22,10 +22,19 @@ jobs:
       - name: Check original sources and approved events, unchanged maps and route meaning
         run: |
           node scripts/test_historical_routes_batch03.cjs
+          node scripts/test_historical_routes_batch01.cjs
+          node scripts/test_historical_routes_batch02.cjs
+          node scripts/test_19c_t19_t20_t31_t38.cjs
           node scripts/test_voyage_routes.js
           node scripts/test_serial_story_contract.js
           python3 scripts/audit_spatial_semantics.py --strict
           node scripts/test_atlas_47_public_copy_guard.js
+      - name: Re-run #815 original strict scope proof on its fixed published snapshot
+        run: |
+          fiscal="$(mktemp -d)/site"
+          git worktree add --detach "$fiscal" c22b079b160f47df2de7d3746bd901b7c44bee5d
+          trap 'git worktree remove --force "$fiscal"' EXIT
+          (cd "$fiscal" && node scripts/test_t20_fiscal_reader_edit.cjs)
   desktop-and-touch:
     needs: evidence
     runs-on: ubuntu-24.04
@@ -46,7 +55,7 @@ jobs:
       - name: Real mouse and simulated touch, source dossier, event priority and year/layer controls
         run: |
           baseline="$(mktemp -d)/site"
-          git worktree add --detach "$baseline" e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e
+          git worktree add --detach "$baseline" c22b079b160f47df2de7d3746bd901b7c44bee5d
           python3 -m http.server 8766 --bind 127.0.0.1 --directory "$baseline" >/tmp/routes-baseline.log 2>&1 &
           bp=$!
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/routes-candidate.log 2>&1 &
