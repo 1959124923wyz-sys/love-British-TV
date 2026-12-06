@@ -57,15 +57,34 @@ def marker_entry(p,eid,topic):
     sel='#map .map-pin[aria-label^='+json.dumps(item['name']+' · ',ensure_ascii=False)+']'
     def hits():
         return p.locator(sel).evaluate_all("""es=>es.map(e=>{let r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return {x,y,hit:!!document.elementFromPoint(x,y)?.closest('.leaflet-marker-icon')&&e.closest('.leaflet-marker-icon')===document.elementFromPoint(x,y).closest('.leaflet-marker-icon')}}).filter(x=>x.hit)""")
-    if not hits():
-        # Expand the hub closest to the prepared historical center, then tap its real child.
-        groups=p.locator('#map .atlas-aggregate').evaluate_all("""es=>{let m=document.querySelector('#map').getBoundingClientRect();return es.map(e=>{let r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return {x,y,d:Math.hypot(x-m.x-m.width/2,y-m.y-m.height/2),hit:document.elementFromPoint(x,y)?.closest('.atlas-aggregate')===e}}).filter(x=>x.hit).sort((a,b)=>a.d-b.d)}""")
-        for g in groups[:6]:
-            p.touchscreen.tap(g['x'],g['y']);p.wait_for_timeout(350)
-            if hits():break
-    assert hits(),('historical map pin not hittable',eid, state(p))
+    # At world scale, large clusters intentionally open a scrollable collection,
+    # rather than individual child pins. Follow that real visitor path too.
+    title=p.locator('[data-eid="'+eid+'"] strong').first.evaluate("(e)=>e.firstChild.textContent.trim()")
     original=state(p)
-    q=hits()[0];p.touchscreen.tap(q['x'],q['y'])
+    if hits():
+        q=hits()[0];p.touchscreen.tap(q['x'],q['y'])
+    else:
+        tried=[]
+        found=False
+        for attempt in range(8):
+            current=state(p);b=p.locator('#map').bounding_box()
+            n=256*2**current['zoom']
+            def my(lat):return (1-math.asinh(math.tan(math.radians(lat)))/math.pi)/2
+            tx=b['x']+b['width']/2+((item['lng']-current['center']['lng']+180)%360-180)*n/360
+            ty=b['y']+b['height']/2+(my(item['lat'])-my(current['center']['lat']))*n
+            groups=p.locator('#map .atlas-aggregate').evaluate_all("""(es,t)=>es.map(e=>{let r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return {x,y,d:Math.hypot(x-t[0],y-t[1]),hit:document.elementFromPoint(x,y)?.closest('.atlas-aggregate')===e}}).filter(x=>x.hit).sort((a,b)=>a.d-b.d)""",[tx,ty])
+            g=next((g for g in groups if not any(math.hypot(g['x']-x,g['y']-y)<8 for x,y in tried)),None)
+            if not g:break
+            tried.append((g['x'],g['y']))
+            original=state(p);p.touchscreen.tap(g['x'],g['y']);p.wait_for_timeout(450)
+            entry=p.locator('#dossierBody .cluster-entry').filter(has=p.get_by_text(title,exact=True))
+            if entry.count() and entry.first.is_visible():
+                entry.first.tap(timeout=12000);found=True;break
+            if hits():
+                q=hits()[0];p.touchscreen.tap(q['x'],q['y']);found=True;break
+            if p.locator('#resetDossier').is_visible():
+                tap(p,'#resetDossier');wait_map(p)
+        assert found,('target not reached through actual map pin/collection',eid,title,tried,state(p))
     p.wait_for_function("(id)=>atlasStoryBridge.selectedEventId()===id",arg=eid,timeout=10000)
     tap(p,'#dossierBody [data-story-open="'+topic+'"]')
     p.wait_for_selector('.major-story-article[data-story-id="'+topic+'"]',timeout=20000)
