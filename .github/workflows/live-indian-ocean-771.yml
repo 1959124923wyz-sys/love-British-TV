@@ -1,0 +1,54 @@
+name: Indian Ocean 771 live Pages visitor verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/live-indian-ocean-771.yml'
+permissions:
+  contents: read
+jobs:
+  visitor-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ATLAS_TEST_URL: https://1959124923wyz-sys.github.io/love-British-TV/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2d26bde3658686e83e0563fbe98d88a856fb0083
+      - name: Compare public HTTP bytes with release candidate
+        run: |
+          python3 - <<'PY'
+          import hashlib,pathlib,time,urllib.request
+          base='https://1959124923wyz-sys.github.io/love-British-TV/'
+          paths=['index.html','app.js','js/history-stories.js','data/stories/serial/index.json','data/stories/serial/chronology-1960-1969.json','data/stories/serial/chronology-1970-1979.json','data/stories/serial/e20-t064-mauritius-sugar-land-indenture-1900-1968.json','data/stories/serial/e20-t065-seychelles-plantations-labour-exile-1900-1976.json','data/stories/serial/e20-t066-chagos-forced-displacement-1964-1998.json']
+          for p in paths:
+              expected=pathlib.Path(p).read_bytes()
+              for i in range(8):
+                  try:
+                      req=urllib.request.Request(base+('' if p=='index.html' else p)+'?verify=2d26bde3658686e83e0563fbe98d88a856fb0083',headers={'User-Agent':'Atlas release QA','Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req,timeout=25) as response:
+                          assert response.status==200
+                          actual=response.read()
+                      if actual==expected:
+                          print('PASS HTTP 200 exact bytes',p,hashlib.sha256(actual).hexdigest(),flush=True)
+                          break
+                      error='content mismatch'
+                  except Exception as exc:
+                      error=repr(exc)
+                  print('Attempt',i+1,p,error,flush=True)
+                  time.sleep(8)
+              else:
+                  raise SystemExit('LIVE SITE VERIFICATION FAILED: '+p)
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Actual anonymous desktop Chrome geography and reading
+        run: python3 scripts/browser_indian_ocean_primary_767.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: io771-live-visitor-screenshots
+          path: browser-smoke-results/io767-*.png
+          if-no-files-found: ignore
