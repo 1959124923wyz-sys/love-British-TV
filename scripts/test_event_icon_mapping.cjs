@@ -18,7 +18,15 @@ const expected=[
  [' mil ','repression','REP'],[' war ','political','WAR'],
  ['UNKNOWN','resistance','RES'],['UNKNOWN','unknown','DOC'],[null,'royal_charter','POL'],
  [null,'economic','ECO'],['constructor','__proto__','DOC'],['toString','toString','DOC'],
- ['MIL','unknown','WAR'],['TRADE','unknown','ECO']
+ ['MIL','unknown','WAR'],['TRADE','unknown','ECO'],
+ ['SLA','enslavement','SLV'],['DIP','diplomacy','POL'],['FIN','financial_infrastructure','ECO'],
+ ['PORT','slave_ship_arrival','SLV'],['JUS','insurance_litigation','POL'],
+ ['GOV','peace_treaty','POL'],['GOV','colonial_administration_transfer','TER'],
+ ['TAX','economic_extraction','ECO'],['EXL','british_colonial_deportation_land_dispossession_and_garifuna_resistance','DIS'],
+ ['OPI','colonial_opium_monopoly_and_peasant_rights','ECO'],['EIC','eic_parliament_state_loan_trade_monopoly','ECO'],
+ ['FORT','west_africa_archive_followup','INF'],['HUM','colonial_economy_famine_human_harm','FAM'],
+ ['MIL','ceylon_indigenous_resistance_and_military_repression','REP'],
+ ['TRA',null,'DOC'],['COL','colonial_slave_trade_resistance','DOC']
 ];
 for(const [icon_code,category,code] of expected){
  assert.deepEqual(iconMeta({icon_code,category}),{code,color:mapColors.eventColor(code)},icon_code+' / '+category);

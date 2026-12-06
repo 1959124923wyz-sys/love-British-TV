@@ -157,12 +157,15 @@ const fallbackCodes={political:'POL',royal_charter:'POL',law:'POL',voyage:'EXP',
 // Historical datasets include legacy codes absent from the approved sprite.
 // Keep valid explicit codes first; use the source category for more specific
 // distinctions (MIL/repression, ECN/infrastructure), then known legacy aliases.
-const legacyIconCodes={LAW:'POL',MIL:'WAR',ECN:'ECO',LAND:'ECO',SOC:'REP',TRADE:'ECO',POLITICAL:'POL'};
+// Audited legacy abbreviations: keep mixed/undefined place codes TRA and COL
+// neutral rather than guessing trade, violence or territorial control.
+const legacyIconCodes={LAW:'POL',MIL:'WAR',ECN:'ECO',LAND:'ECO',SOC:'REP',TRADE:'ECO',POLITICAL:'POL',SLA:'SLV',DIP:'POL',FIN:'ECO',PORT:'INF',JUS:'POL',GOV:'POL',TAX:'ECO',EXL:'DIS',OPI:'ECO',EIC:'ECO',FORT:'INF'};
+const legacyCategoryCodes={slave_ship_arrival:'SLV',colonial_economy_famine_human_harm:'FAM',ceylon_indigenous_resistance_and_military_repression:'REP',colonial_settlement:'TER',colonial_capitulation:'TER',colonial_administration_transfer:'TER'};
 let iconCatalog=null;
 const iconMeta=item=>{
  const raw=String(item.icon_code??'').trim().toUpperCase(),category=String(item.category??'').trim().toLowerCase();
  const approved=code=>Object.prototype.hasOwnProperty.call(mapColors.eventKinds,code);
- const fallback=Object.prototype.hasOwnProperty.call(fallbackCodes,category)?fallbackCodes[category]:null;
+ const fallback=Object.prototype.hasOwnProperty.call(fallbackCodes,category)?fallbackCodes[category]:Object.prototype.hasOwnProperty.call(legacyCategoryCodes,category)?legacyCategoryCodes[category]:null;
  const legacy=Object.prototype.hasOwnProperty.call(legacyIconCodes,raw)?legacyIconCodes[raw]:null;
  const code=approved(raw)?raw:approved(fallback)?fallback:approved(legacy)?legacy:'DOC';
  return {code,color:mapColors.eventColor(code)};

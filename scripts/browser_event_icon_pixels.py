@@ -101,13 +101,24 @@ def cluster_check():
     print('AGGREGATE',json.dumps({'year':1900,'hubs':a['hubCount'],'clusterCount':a['clusterCount'],'clusters':clusters,'eligible':a['eligibleKeys']},ensure_ascii=False),flush=True)
     # Real aggregate click must still open the original collection and a child.
     # The 1900 global sample contains a nine-item hub (not a singleton).
-    hubs=d.find_elements(By.CSS_SELECTOR,'#map .atlas-aggregate')
-    hub=next((p for p in hubs if p.find_element(By.CSS_SELECTOR,'strong').text=='9'),None)
+    def find_hub():
+        return js("return [...document.querySelectorAll('#map .atlas-aggregate')].find(p=>p.querySelector('strong')?.textContent.trim()==='9')||null")
+    hub=find_hub()
     assert hub is not None,clusters
+    # Leaflet retains off-viewport markers in the DOM. Centre the unchanged
+    # map camera on the actual rendered hub, then reacquire it for a real click.
+    centre=js("""const p=arguments[0],r=p.getBoundingClientRect(),m=window.__historicOverlapHost.map,mr=m.getContainer().getBoundingClientRect();
+      const ll=m.containerPointToLatLng([r.x+r.width/2-mr.x,r.y+r.height/2-mr.y]);return [ll.lat,ll.lng,m.getZoom()]""",hub)
+    view(*centre)
+    hub=find_hub()
+    assert hub is not None
+    assert js("""const p=arguments[0],r=p.getBoundingClientRect();return p.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))""",hub)
+    d.save_screenshot(str(OUT/f'{MODE}-aggregate-map.png'))
     hub.click()
     w.until(lambda _:len(d.find_elements(By.CSS_SELECTOR,'#dossierBody .cluster-entry'))==9)
     entries=d.find_elements(By.CSS_SELECTOR,'#dossierBody .cluster-entry')
-    labels=[x.find_element(By.CSS_SELECTOR,'strong').text for x in entries]
+    labels=[x.find_element(By.CSS_SELECTOR,'strong').get_attribute('textContent') for x in entries]
+    d.save_screenshot(str(OUT/f'{MODE}-aggregate-collection.png'))
     entries[0].click()
     w.until(lambda _:bool(js("return window.atlasStoryBridge.selectedEventId()")))
     child=js("return window.atlasStoryBridge.selectedEventId()")
