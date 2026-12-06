@@ -9,9 +9,9 @@ A.deepEqual(story.predecessor_17c_story_ids,['E6-T08']);A(published.topics.some(
 A(!published.topics.some(x=>x.id===story.id));
 A.equal(d.schema,'atlas-18c-garifuna-forced-deportation-v1');
 A.equal(d.editorial_status,'research_preview_not_published');
-A.equal(d.events.length,23);A.equal(d.sources.length,24);
+A.equal(d.events.length,23);A.equal(d.sources.length,28);
 A.equal(d.sources.filter(s=>s.original_registry_key?.startsWith('A:')).length,5);
-A.equal(d.sources.filter(s=>s.original_registry_key===null).length,19);
+A.equal(d.sources.filter(s=>s.original_registry_key===null).length,23);
 A(d.sources.every(s=>s.url.startsWith('https://')&&s.original_manuscript_personally_inspected===false));
 A.equal(d.places.length,0);A.equal(d.routes.length,0);A.equal(d.colonial_polygons.length,0);
 A.equal(d.publication.actual_control_polygons_approved,0);
@@ -61,6 +61,16 @@ A.equal(d.statistics.SVG_public_banishment_report,5080);
 A.equal(d.statistics.Gonzalez_march_1797_embarked,2248);
 A.equal(d.statistics.Taylor_april_1797_roatan_arrival,2026);
 A.equal(d.statistics.verified_all_detainee_deaths,null);
+A.equal(d.statistics.Trujillo_1797_09_23_Palacio_transcription,1465);
+A.equal(d.statistics.Trujillo_1797_09_23_Davidson_transcription,1490);
+A.equal(d.statistics.Roatan_October_1797_reported_206,206);
+A.equal(story.publication_review,'not_submitted');
+A.equal(story.topic_source_claims.length,26);
+A.deepEqual(story.topic_source_claims.map(c=>c.section_id),story.sections.map(s=>s.id));
+for(const c of story.topic_source_claims){A(c.verification_depth&&c.review_status==='not_submitted');A(c.source_keys.every(k=>sourceIds.has(k)));}
+for(const id of ['18CGAR-PARIS1763','18CGAR-PAPERS1773','18CGAR-GAZETTE1773','18CGAR-MAP1773'])A(sourceIds.has(id));
+A(E('1797-APR-ROATAN-ARRIVE').description.includes('4月11'));
+A(E('1797-TRUJILLO-REBUILD').description.includes('1,465')&&E('1797-TRUJILLO-REBUILD').description.includes('1,490'));
 let links=[];
 for(const s of story.sections){A.equal(s.paragraphs.length,s.id==='gar-1797-trujillo-rebuild'?4:3);A(s.source_keys.length>0&&s.source_keys.every(k=>sourceIds.has(k)));
  for(const p of s.paragraphs)for(const m of p.matchAll(/\[\[([A-Za-z0-9-]+)\|([^\]\n]+)\]\]/g)){A(seen.has(m[1]),'missing target '+m[1]);links.push(m[1]);}}
@@ -73,4 +83,4 @@ A(ui.includes("storyMeta.has('E18-T05-GARIFUNA-STVINCENT-WAR-DEPORTATION-1763-17
 A(html.includes('18c18-garifuna-20261110'));
 A(!ui.includes('story-reading-toolbar')&&!ui.includes('story-toc')&&!ui.includes('story-reading-progress-meter')&&!ui.includes('data-story-nav'));
 A(!css.includes('.story-reading-toolbar')&&!css.includes('.story-toc'));
-console.log('PASS T05: 9 original T05 candidate IDs/5 archival A source keys; 23 event nodes/24 source references, 26 chapters 79 paragraphs/23 correct links, 13 modern named-place reference points and 0 fabricated coast-control polygons or forced-shipping routes, prior 17 topics and 16C intact.');
+console.log('PASS T05: 9 original T05 candidate IDs/5 archival A source keys; 23 event nodes/28 source references, 26 chapters 79 paragraphs/23 correct links, 13 modern named-place reference points and 0 fabricated coast-control polygons or forced-shipping routes, prior 17 topics and 16C intact.');
