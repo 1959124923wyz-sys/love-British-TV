@@ -4494,7 +4494,7 @@ async function boot(){
     const response=await fetch('data/historical-routes-batch09.json',{cache:'no-store'});
     if(!response.ok)throw new Error('Batch09 route dossiers missing');
     const doc=await response.json();
-    const expected=new Map([["B09-1947-ORMONDE-TILBURY-FREMANTLE",[1947,[[51.46,0.345],[-32.05,115.73333]],[[[51.52,1.25],[51.55,2.1]],[[-32.18,113.8],[-32.12,115.35]]],["B09-SLWA-DAILY-NEWS","B09-RMG-PLOWMAN","B09-SCAI-FINDINGS","B09-SCAI-WIT-3074","B09-SCAI-WIT-3019","B09-NAA-K269","B09-NAA-A436","B09-LYNCH-2021","B09-BBM-RECOLLECTION","B09-IICSA","B09-NAA-POLICY","B09-GEO-TILBURY","B09-GEO-FREMANTLE","B09-GEO-GSHHG"],["蒂尔伯里（伦敦港区参考）","弗里曼特尔（港区参考）"],"1947年10月10日蒂尔伯里出航；11月7日弗里曼特尔抵达"]]]);
+    const expected=new Map([["B09-1947-ORMONDE-TILBURY-FREMANTLE",[1947,[[51.46,0.345],[-32.05,115.73333]],[[[51.54,1.6],[51.55,2.1]],[[-32.18,113.8],[-32.12,115.35]]],["B09-SLWA-DAILY-NEWS","B09-RMG-PLOWMAN","B09-SCAI-FINDINGS","B09-SCAI-WIT-3074","B09-SCAI-WIT-3019","B09-NAA-K269","B09-NAA-A436","B09-LYNCH-2021","B09-BBM-RECOLLECTION","B09-IICSA","B09-NAA-POLICY","B09-GEO-TILBURY","B09-GEO-FREMANTLE","B09-GEO-GSHHG"],["蒂尔伯里（伦敦港区参考）","弗里曼特尔（港区参考）"],"1947年10月10日蒂尔伯里出航；11月7日弗里曼特尔抵达"]]]);
     const {sources,routes}=doc;
     const sourceIds=new Set((sources||[]).map(s=>s.id));
     const ids=new Set((routes||[]).map(r=>r.id));
