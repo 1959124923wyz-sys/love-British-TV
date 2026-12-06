@@ -1,0 +1,24 @@
+# 历史航线第三批｜1668 Nonsuch / 1773 Dartmouth / 1792 Halifax–Freetown / 1870 Cutty Sark
+基线 `e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e`（#814已合并）。按本轮项目所有者指定四项核查，四项起讫史料保留。经业主陆地穿越复验，#816 同一草稿现仅保留三条水域方向线；R20上海→伦敦撤图留候选。不自行合并、部署或审批其他专题。采用B03稳定ID；R13对应1668 Nonsuch，R20对应1870 Cutty Sark。
+ 
+| 航段 | 核查来源及证据层级 | 决定 |
+|---|---|---|
+| 1668 Nonsuch Gravesend→Rupert River | [Joseph Robson 1752节录Gillam日志，附录印页5/PDF页107](https://upload.wikimedia.org/wikipedia/commons/5/57/An_account_of_six_years_residence_in_Hudson%27s-Bay%2C_from_1733_to_1736%2C_and_1744_to_1747._By_Joseph_Robson_%28IA_accountofsixyear00robs_0%29.pdf#page=107)数字化文本索引清楚记6月3日离Gravesend、9月29日达Rupert's River，页图抓取失败；非Gillam原稿。[Manitoba Museum探索背景](https://manitobamuseum.ca/shedding-light-on-the-darker-history-of-nonsuch/)与[原住民口述历史介绍](https://manitobamuseum.ca/about-us/indigenous-connections/)索引可读，直开失败；克里人长者Louis Bird叙述相遇与帮助。 | 1668单年；[GeoNames Gravesend](https://www.geonames.org/search.html?country=GB&q=Kent)51.44206,0.37106，鲁珀特河口沿用1660S-E095 51.49,-78.76；非历史码头或实测堡址。贸易探索先于1670特许。 |
+| 1773 Dartmouth London→Boston | [TNA公司1774赔偿请求](https://www.nationalarchives.gov.uk/explore-the-collection/stories/request-for-compensation-for-the-boston-tea-party/)转录索引可读、直开失败，列1773年9月托运及James Hall，涉及三艘船。[Rotch 1774-01-06函和1773-12-31运费清单，Tea Leaves印页350–352](https://www.gutenberg.org/cache/epub/24321/pg24321-images.html)全文可读，明确London→Boston。[Colonial Society of Massachusetts Hutchinson书信校编](https://www.colonialsociety.org/publications/4959/tea-ships-arrive)全文与导言支持11月28日抵外港。 | 1773单年；不把外港抵达当清关；不归用三船合计茶货数。GeoNames伦敦51.50853,-0.12574，波士顿沿用E18C-T20-1773-BOSTON 42.35843,-71.05977。 |
+| 1792 Halifax→Freetown | [Parks Canada Thomas Peters](https://parks.canada.ca/culture/~/link.aspx?_id=00F7823EE12F45D79DB1136F3B5F0031&_z=z)及[Black Migrations](https://parks.canada.ca/culture/designation/evenement-event/migrations-sierra-leone)官方全文可读，土地请愿、殖民歧视及社群组织，1792年1月1196人15船出航，建立Freetown；Peters继续争取土地、自由与自治。 | 1792单年；社群在殖民压迫下作出的选择，非奴隶贩运；不混用1800年牙买加马龙迁徙。沿用E18C-SLE-1792-HALIFAX-EMBARK 44.647401,-63.590651及FREETOWN-ARRIVAL 8.48714,-13.2356（GeoNames 2409306互证）。 |
+| 1870 Cutty Sark Shanghai→London | [London Museum](https://www.londonmuseum.org.uk/collections/london-stories/cutty-sark/)全文确认首航至上海、携茶10月13日返抵；[RMG茶贸专题](https://www.rmg.co.uk/stories/maritime-history/cutty-sark-tea-trade)全文交代鸦片战争后贸易扩张；[RMG官方日志目录 RSS/CL/CS/2](https://www.rmg.co.uk/collections/archive/rmgc-object-565176)全文列首航卷册1870-02-14—10-18，未逐页校读手稿。 | **撤图留候选**；1870返程海上走向证据不足，日志文书范围不作实际离港或抵港日，馆方日期分列。茶货非鸦片船。GeoNames上海1796236，31.22222,121.45806，伦敦同上。 |
+
+去重：固定基线1660年代原路线为空，1870年代只有1875 Dido和1879 Leonidas两条，18C Sierra Leone、T12黑人自由、T20公司茶税、Zong及七年战争年代文件无路线；已核普通加载链和十份review补充（仅Statia→St Kitts、Bencoolen→Batavia、1720 Hanover三段、Codrington→Bridgetown及Revenge→Nassau等不同路线）。既有1668抵达和1792起讫、1773茶税事件保持，不新增或改动事件、地图点、共享索引、审批。未把研究事件当作公开专题授权。1870空间数据仅有上海通商背景点，并非同船航线。
+
+独立数据 `data/historical-routes-batch03.json` 现含三条路线与16份来源；原#812/#814数据与加载器不变。普通/研究预览的准入范围保持，畸形批次整体拒绝。原端点坐标作为档案证据保留，只有经审核的嵌套 segments 参与绘图，缺失或不符即拒绝，不回退到端点直连；无新事件、审批、疆界、面积、历史停靠点或专题按钮。旧档案记录逐字保留，R20原条目与5份关联来源原样归档于 [R20未绘制候选](HISTORICAL_ROUTES_BATCH03_R20_WITHHELD.json)，不参与加载。
+
+验收：专项静态检查固定基线差异、所有证据限制、加载器恶意/缺失数据拒绝，原专题审批和原坐标不动。真实Chromium普通URL 1780×1020鼠标、390×844模拟触屏，比较基线候选三个新年、1870及其滚动窗口撤图检查和前两批七条旧线，实点路线、展开全部史料、图层恢复、单年和四年窗、直接年份URL、1668原事件及正式专题返回，1797原事件清单及地图资格对照。实际结果以CI日志及截图为准；不声称实体手机、原档影像或正式站验证。Dot统一发布。
+
+回归脚本衔接：#814 的原专项只允许初次PR的固定差异；已正式合并后，本轮保留该原证明模式，并在其后代版本中逐字比较已发布的第二批加载块、数据与史料登记。第二批浏览器旧路线比较仅排除第三批四个精确新增ID（不排除任意前缀或未知项）；本轮专项反向以#814上线版为基线，三条水域新增及前两批全部路线实点回归。原第二批流程仍运行，不改其工作流、原路线和史料。
+
+## #816 海上走向纠正（业主复验要求，覆盖初稿端点直连方案）
+- **R13 Nonsuch**：[Robson 1752印本完整转录附录印页5](https://www.fadedpage.com/books/20080107/html.php)与[原有PDF页107](https://upload.wikimedia.org/wikipedia/commons/5/57/An_account_of_six_years_residence_in_Hudson%27s-Bay%2C_from_1733_to_1736%2C_and_1744_to_1747._By_Joseph_Robson_%28IA_accountofsixyear00robs_0%29.pdf#page=107)可读节录：1668-08-04望见Resolution岛（海峡东口），08-19抵Diggs岛一带（湾入口），08-31东侧近岸未具名岛57°49′N下锚，09-04东岸55°30′N，09-25约51°20′N湾，09-29鲁珀特河。页图调用仍失败，未读Gillam原手稿。只画海峡、哈德孙湾东部、詹姆斯湾近河口的两个水域段；未核实的格雷夫森德→海峡走向、57°49′N与55°30′N之间未确定的具体岛间通道不连线。折点是避陆制图参考，不是日志记录的船位、停靠或具体岛名；仍保留完整档案起讫点。
+- **1773 Dartmouth**：保留原历史证据、外港抵达与清关区别；分成泰晤士河口外水域短段及大西洋→波士顿外海段，英国绕航及港内水道留空。无额外历史停靠。
+- **1792 Halifax→Freetown**：两港外水域间方向线，海中折点只用于避陆；不指认途经岛屿、具体海峡或各船航迹。社群选择、土地及自治诉求原文不动。
+- **R20 Cutty Sark**：London Museum与RMG档案目录仍证实1870首航返程茶货和抵达，检索未取得足以连续绘制该次返程的走向资料；排除外航及1872竞航记录，不套用好望角或巽他海峡。完整留档、无渲染线或点击命中区，等待同航次航海记录。
+- **现代避陆校核**：[NOAA GSHHG](https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html)中等分辨率（basemap-data 2.0.0）与仓库实际Natural Earth 110m底图均以EPSG:3857投影逐段求相交长度；仅三条新候选受检，旧路线不改。GIS计算不作为历史航迹证据，也非导航海图。旧R13、1773、R20直连作正对照。浏览器验证原 renderer 的实际可见与22px命中多段几何完全对应、无直接端点线、实际岸边投影无明显穿陆（仅给像素量化与现代海岸差异1.5px容差）；各段实点、史料链接、年份、恢复、原事件专题返回及R20在1870/1871/1873缺席。以新固定候选CI为准，原通过的直连版验收不适用。保留草稿，不合并部署，Dot统一复核。

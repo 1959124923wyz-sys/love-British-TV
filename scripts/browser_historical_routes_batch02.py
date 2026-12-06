@@ -30,6 +30,9 @@ CASES=[
   ['Nordvaer','4月27日','拒绝下船','当事方'], 'https://api.icj-cij.org/sites/default/files/case-related/169/169-20180215-WRI-01-00-EN.pdf#page=62')
 ]
 NEW={x[1] for x in CASES if x[1].startswith(('R01-','R02-','R03-'))}
+# Batch03 independently proves these four additions against the published batch02 baseline.
+# Compare all other routes exactly; never ignore a prefix or unknown ID.
+LATER_BATCH03={'B03-1668-NONSUCH-GRAVESEND-RUPERT','B03-1773-DARTMOUTH-LONDON-BOSTON','B03-1792-HALIFAX-FREETOWN-BLACK-MIGRATION','B03-1870-CUTTY-SARK-SHANGHAI-LONDON'}
 # Candidate records identify strokes in both baseline and candidate.
 ROUTES={}
 END={}
@@ -153,7 +156,7 @@ def run(browser,mobile):
         audit=p.evaluate("window.atlasDensityAudit?.()||null")
         assert audit and audit['eligibleKeys']==audit['groupedKeys'],audit
         assert all(not row[0].startswith(('R01-','R02-','R03-')) for row in rows)
-        snapshots[device+'-'+str(year)]={'rows':rows,'oldRoutes':[x for x in ids if x not in NEW],'eventKeys':audit['eligibleKeys']}
+        snapshots[device+'-'+str(year)]={'rows':rows,'oldRoutes':[x for x in ids if x not in NEW and x not in LATER_BATCH03],'eventKeys':audit['eligibleKeys']}
         print('CALENDAR',MODE,device,year,len(rows),'rows',len(audit['eligibleKeys']),'eligible map records',flush=True)
     try:
         for year,rid,coords,events,story,facts,url in CASES:

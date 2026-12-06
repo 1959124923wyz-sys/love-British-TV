@@ -64,5 +64,16 @@ assert.deepEqual(changed(base,routeRelease),allowed,'original route batch public
 const inherited=['.github/workflows/historical-routes-batch02.yml','.github/workflows/phosphate-reader-edit.yml','app.js','data/historical-routes-batch02.json','data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json','data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json','docs/research/HISTORICAL_ROUTES_BATCH02_20261206.md','index.html','scripts/browser_historical_routes_batch02.py','scripts/browser_phosphate_reader_edit.py','scripts/test_historical_routes_batch02.cjs','scripts/test_phosphate_reader_edit.cjs'].sort();
 assert.deepEqual(changed(routeRelease,candidateBase),inherited,'fixed intervening main path contract');
 const candidateAllowed=['.github/workflows/t20-fiscal-reader-edit.yml','data/stories/serial/chronology-1860-1869.json','data/stories/serial/e19-t20-india-fiscal-railway-resource-transfer-1849-1899.json','scripts/browser_t20_fiscal_reader_edit.py','scripts/test_19c_t19_t20_t31_t38.cjs','scripts/test_historical_routes_batch01.cjs','scripts/test_t20_fiscal_reader_edit.cjs'].sort();
-assert.deepEqual(changed(candidateBase,'HEAD'),candidateAllowed,'#815 exact independent editorial and QA path contract');
+// #815 is published. Its original independent path proof remains fixed; a later
+// descendant must retain every #815 payload and the earlier strict route gates.
+const fiscalRelease='c22b079b160f47df2de7d3746bd901b7c44bee5d';
+const descendant=cp.spawnSync('git',['merge-base','--is-ancestor',fiscalRelease,'HEAD']).status===0;
+if(descendant){
+ assert.deepEqual(changed(candidateBase,fiscalRelease),candidateAllowed,'#815 exact published independent path contract');
+ for(const path of candidateAllowed.filter(p=>p!=='scripts/test_historical_routes_batch01.cjs')){
+  assert.equal(fs.readFileSync(path,'utf8'),gitText(fiscalRelease,path),'Published #815 file changed: '+path);
+ }
+}else{
+ assert.deepEqual(changed(candidateBase,'HEAD'),candidateAllowed,'#815 exact independent editorial and QA path contract');
+}
 console.log('PASS original route batch, fixed intervening main, and #815 exact path contracts; only authorized T20 two-field correction; original events, archive notes, approvals and route/source payloads preserved');
