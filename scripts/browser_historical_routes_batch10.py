@@ -35,7 +35,7 @@ batch=json.loads(Path('data/historical-routes-batch10.json').read_text(encoding=
 sources={s['id']:s['url'] for s in batch['sources']}
 expected_sources={r['id']:{sources[s] for s in r['source_ids']} for r in batch['routes']}
 PRIMARY={
- 'B10-1669-NONSUCH-RUPERT-LONDON':(52.6,-79.625,6),
+ 'B10-1669-NONSUCH-RUPERT-LONDON':(52.85,-79.675,6),
  'B10-1764-SALLY-ANGOLA-SOUTH-CAROLINA':(-11,7.5,4),
  'B03-1668-NONSUCH-GRAVESEND-RUPERT':(62.2,-72,4),
  'B09-1947-ORMONDE-TILBURY-FREMANTLE':(51.545,1.85,6),
@@ -47,7 +47,7 @@ PRIMARY={
  'B06-1603-LANCASTER-BANTAM-DOWNS':(-26,2,4)
 }
 COAST_VIEWS={
- 'B10-1669-NONSUCH-RUPERT-LONDON':[('james-bay-offshore',52.6,-79.625,6),('thames-offshore',51.635,2.375,6)],
+ 'B10-1669-NONSUCH-RUPERT-LONDON':[('james-bay-offshore',52.85,-79.675,6),('thames-offshore',51.635,2.375,6)],
  'B10-1764-SALLY-ANGOLA-SOUTH-CAROLINA':[('angola-offshore',-11,7.5,5),('south-carolina-offshore',31,-76.5,5)]
 }
 MASKS=coasts() if MODE=='candidate' else {}
