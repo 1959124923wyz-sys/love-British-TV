@@ -35,7 +35,47 @@ def article():
  assert js("return [...document.querySelectorAll('.major-story-article .story-section')].map(e=>e.id)")==['story-section-'+s['id'] for s in a['sections']]
  assert js("return [...document.querySelectorAll('.major-story-article .story-body [data-story-event]')].map(e=>e.dataset.storyEvent)")==ids
  assert not d.find_elements(By.CSS_SELECTOR,'.major-story-article [data-public-preview=true]')
+corrected='E19-T20-1869-B69-E03'
+new_record=next(e for e in json.loads((root/'data/stories/serial/chronology-1860-1869.json').read_text())['events'] if e['id']==corrected)
+def corrected_card():
+ selected(corrected)
+ w.until(lambda _:js("return document.getElementById('dossierBody').innerText.includes('多数股东登记在英格兰')"))
+ body=d.find_element(By.ID,'dossierBody').text
+ for phrase in ('多数股东登记在英格兰','研究正文与表1所列比例不一致','Statement No.1原页尚未确核','各公司简单平均并非全体股东或股本加权比例'):
+  assert phrase in body,body
+ assert '97%' not in body and '86.3%' not in body,body
+ assert js("const e=window.atlasStoryBridge.eventById(arguments[0]);return [e.description,e.short_description,e.year,e.lat,e.lng]",corrected)==[new_record[k] for k in ('description','short_description','year','lat','lng')]
 try:
+ # Open corrected ordinary 1869 map entry directly, not research preview or JS navigation.
+ d.get(base+'?year=1869')
+ w.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",corrected))
+ assert 'review' not in d.current_url
+ hit('#eventList [data-eid="'+corrected+'"]').click()
+ corrected_card();shot('1869-corrected-card')
+ # The ordinary card's existing locate action must retain the exact London point.
+ hit('#dossierBody [data-locate-event="'+corrected+'"]').click()
+ w.until(lambda _:js("const v=window.atlasReadViewport(),e=window.atlasStoryBridge.eventById(arguments[0]),tol=2*360/(256*2**v.zoom);return Math.abs(v.center.lat-e.lat)<=tol&&Math.abs(((v.center.lng-e.lng)%360+540)%360-180)<=tol",corrected))
+ entry=hit('#dossierBody [data-story-open="'+topic+'"]');assert entry.get_attribute('data-story-source')==corrected
+ entry.send_keys(Keys.ENTER);article()
+ assert '研究正文' in d.find_element(By.ID,'story-section-T20-4').text and '表1' in d.find_element(By.ID,'story-section-T20-4').text
+ # Travel from the same article to a different year, open that event and restore its exact body anchor.
+ other='E19-T20-1853-B69-E02'
+ hit('.story-body [data-story-event="'+other+'"]').send_keys(Keys.ENTER)
+ w.until(lambda _:js("return window.atlasStoryBridge.currentYear()===1853&&window.atlasStoryBridge.activeFocusId()===arguments[0]",other))
+ hit('.story-body [data-story-open-event="'+other+'"]').send_keys(Keys.ENTER);selected(other)
+ hit('[data-story-back]').send_keys(Keys.ENTER);article()
+ w.until(lambda _:js("return document.activeElement?.dataset.storyEvent===arguments[0]",other))
+ # Re-open corrected card from its own inline link; exact anchor restoration.
+ hit('.story-body [data-story-event="'+corrected+'"]').send_keys(Keys.ENTER)
+ w.until(lambda _:js("return window.atlasStoryBridge.currentYear()===1869&&window.atlasStoryBridge.activeFocusId()===arguments[0]",corrected))
+ hit('.story-body [data-story-open-event="'+corrected+'"]').send_keys(Keys.ENTER);corrected_card()
+ hit('[data-story-back]').send_keys(Keys.ENTER);article()
+ w.until(lambda _:js("return document.activeElement?.dataset.storyEvent===arguments[0]",corrected))
+ shot('1869-corrected-anchor-return')
+ hit('.major-story-article [data-story-return]').send_keys(Keys.ENTER);corrected_card()
+ w.until(lambda _:js("return window.atlasStoryBridge.currentYear()===1869&&document.activeElement?.dataset.storyOpen===arguments[0]",topic))
+ shot('1869-corrected-origin-return')
+ print('PASS ordinary 1869 corrected card, both loaded description fields, London locate, same article cross-year, child archive and exact anchor return, original 1869 card and entry focus',flush=True)
  d.get(base+'?year='+str(year))
  w.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",origin))
  print('ENV',d.capabilities.get('browserVersion'),js('return [innerWidth,innerHeight]'),d.current_url,flush=True)

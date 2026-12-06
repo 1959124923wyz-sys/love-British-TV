@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'data/stories/serial/e19-t20-india-fiscal-railway-resource-transfer-1849-1899.json'
+      - 'data/stories/serial/chronology-1860-1869.json'
+      - 'scripts/test_19c_t19_t20_t31_t38.cjs'
       - 'scripts/test_t20_fiscal_reader_edit.cjs'
       - 'scripts/browser_t20_fiscal_reader_edit.py'
       - '.github/workflows/t20-fiscal-reader-edit.yml'
@@ -15,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-      - run: git fetch --no-tags --depth=1 origin e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e
+      - run: git fetch --no-tags --depth=1 origin e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e 8e6bbc537eb2f60d0f5730db38e2bcb807ac0b3f
       - run: |
           node scripts/test_t20_fiscal_reader_edit.cjs
           node scripts/test_19c_t19_t20_t31_t38.cjs
