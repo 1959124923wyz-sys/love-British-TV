@@ -1,0 +1,127 @@
+name: T087 island geography guide
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e20-t087-gilbert-ellice-relocation-phosphate-independence-1916-1979.json'
+      - '.github/workflows/t087-island-guide.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check exact scope, sources and existing geography
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          base='435b25e3533f56a934af8e1b72f446a631b4c106'
+          d='data/stories/serial/'
+          p=d+'e20-t087-gilbert-ellice-relocation-phosphate-independence-1916-1979.json'
+          def old(path):
+              return subprocess.check_output(['git','show',base+':'+path])
+          a=json.loads(Path(p).read_bytes()); b=json.loads(old(p))
+          g=a.pop('geography_guide')
+          added=a['sources'].pop()
+          assert a==b,'Original article changed'
+          assert added['id']=='E20-T087-SRC-VOTE74' and '1974-11-12' in added['url']
+          keys={s['id'] for s in a['sources']+[added]}
+          assert len(keys)==len(a['sources'])+1
+          idx=json.loads(Path(d+'index.json').read_bytes())
+          t=next(x for x in idx['topics'] if x['id']==a['id'])
+          assert t==next(x for x in json.loads(old(d+'index.json'))['topics'] if x['id']==a['id'])
+          assert (t['status'],t['publication_review'],t['public_preview'],t['review_entry_required'])==('editorial_review','not_submitted',True,True)
+          events={}
+          for y in (1960,1970):
+              f=d+f'chronology-{y}-{y+9}.json'
+              for e in json.loads(Path(f).read_bytes())['events']:
+                  if e['id'] in t['event_ids']:events[e['id']]=e
+          assert g['schema']=='atlas-story-geography-guide-v1' and 60<=len(g['summary'])<=180
+          assert g['source_keys'] and set(g['source_keys'])<=keys
+          ids=['E20-T087-'+x for x in ('WAG64','VOTE74','SEP75','INDEP78','INDEP79')]
+          assert [x['event_id'] for x in g['places']]==ids
+          for x in g['places']:
+              assert x['label'] and x['note'] and x['source_keys'] and set(x['source_keys'])<=keys
+              e=events[x['event_id']]
+              assert e['fill_authorized'] is False and e['territorial_claim'] is False
+              if e['id']==ids[0]: assert (e['year'],e['lat'],e['lng'],e['geo_precision'])==(1963,-7.447136,157.770265,'named_region_approximate')
+              else: assert e['lat'] is None and e['lng'] is None
+          assert [events[i]['year'] for i in ids]==[1963,1974,1975,1978,1979]
+          print('PASS: original article, preview flags, one existing point, four text rows, source IDs and years')
+          PY
+  desktop:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Ordinary visitor desktop reader and map return
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/t087-guide.log 2>&1 &
+          python3 - <<'PY'
+          from pathlib import Path
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+          from selenium.common.exceptions import NoSuchElementException,StaleElementReferenceException
+          out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
+          opts=Options()
+          for a in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'):opts.add_argument(a)
+          driver=webdriver.Chrome(options=opts);wait=WebDriverWait(driver,120);js=driver.execute_script
+          topic='E20-T087-GILBERT-ELLICE-RELOCATION-PHOSPHATE-INDEPENDENCE-1916-1979'
+          origin='E20-T087-VOTE74';point='E20-T087-WAG64';g='.story-geography-guide'
+          def hit(selector):
+              def ready(_):
+                  try:
+                      el=driver.find_element(By.CSS_SELECTOR,selector)
+                      js("arguments[0].scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})",el)
+                      return el if el.is_enabled() and js("const b=arguments[0],r=b.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!h&&(h===b||b.contains(h))",el) else False
+                  except (NoSuchElementException,StaleElementReferenceException):return False
+              return wait.until(ready)
+          try:
+              driver.get('http://127.0.0.1:8765/?year=1974')
+              wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",origin))
+              hit('#eventList [data-eid="'+origin+'"]').click()
+              wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",origin))
+              entry=hit('#dossierBody [data-story-open="'+topic+'"]')
+              assert entry.get_attribute('data-story-source')==origin
+              entry.click()
+              wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,g+' [data-story-index-event]'))==1)
+              article=driver.find_element(By.CSS_SELECTOR,'.major-story-article')
+              assert article.find_elements(By.CSS_SELECTOR,'[data-public-preview="true"]')
+              assert len(article.find_elements(By.CSS_SELECTOR,'.story-section'))==12
+              rows=driver.find_elements(By.CSS_SELECTOR,g+' .story-geography-text')
+              assert len(rows)==4 and all(not t.find_elements(By.CSS_SELECTOR,'button') for t in rows)
+              assert all(str(y) in row.text for y,row in zip((1974,1975,1978,1979),rows))
+              assert '3,799' in rows[0].text and '293' in rows[0].text
+              assert '巴纳巴' in rows[-1].text
+              driver.save_screenshot(str(out/'t087-guide-overview.png'))
+              hit(g+' [data-story-index-event="'+point+'"]').click()
+              wait.until(lambda _:js("return window.atlasStoryBridge.activeFocusId()===arguments[0]&&window.atlasStoryBridge.currentYear()===1963",point))
+              wait.until(lambda _:js("const e=window.atlasStoryBridge.eventById(arguments[0]),v=window.atlasReadViewport(),tol=2*360/(256*2**v.zoom);return Math.abs(v.center.lat-e.lat)<=tol&&Math.abs(((v.center.lng-e.lng)%360+540)%360-180)<=tol",point))
+              driver.save_screenshot(str(out/'t087-guide-point.png'))
+              hit(g+' [data-story-open-event="'+point+'"]').click()
+              wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",point))
+              hit('[data-story-back]').click()
+              wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,g+' [data-story-index-event]'))==1)
+              hit('.major-story-article [data-story-return]').click()
+              wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]&&window.atlasStoryBridge.currentYear()===1974",origin))
+              print('PASS ordinary visitor: retained public preview, 1 map point, 4 text rows, map focus, archive and original 1974 event return',flush=True)
+          except Exception:
+              driver.save_screenshot(str(out/'t087-guide-failure.png'));raise
+          finally:driver.quit()
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t087-island-guide-desktop
+          path: browser-smoke-results/t087-guide-*.png
+          if-no-files-found: ignore
