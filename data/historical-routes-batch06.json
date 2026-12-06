@@ -1,0 +1,239 @@
+{
+  "schema": "atlas-public-route-dossiers-batch06-v1",
+  "scope": "route_dossiers_only",
+  "sources": [
+    {
+      "id": "B06-PURCHAS-FOSTER",
+      "publisher": "Hakluyt Society / William Foster (ed.), 澳门虚拟图书馆",
+      "title": "The Voyages of Sir James Lancaster to Brazil and the East Indies, 1591–1603 (1940), Purchas §5–6, pp.113–120, especially The Homeward Voyage pp.116–120",
+      "url": "https://www.macaudata.mo/showbook?bno=b001894",
+      "access": "直接核馆方在线全文及印页标记：§5万丹王廷、港务官、胡椒及商馆；§6 1603年2月20离万丹，22—23巽他海峡，26出诸岛，28南纬8°40′，3月13过南回归线，4月14南纬34°且判断马达加斯加在北，5月风暴、Dragon失舵、Hector相助，绕好望角后未能靠非洲岸，6月5过南回归线、16见圣赫勒拿并锚泊，7月5续航、13经过阿森松、19越赤道、29见福戈未能从东面通过、8月29过Santa Maria、9月7估在Land's End外、11抵Downs。原叙述为刊行旅行记，非逐日船位表；馆方全文可读，澳门记忆PDF另址打不开。",
+      "kind": "primary_published_voyage_account"
+    },
+    {
+      "id": "B06-FOSTER-CATALOGUE",
+      "publisher": "National Library of New Zealand",
+      "title": "The voyages of Sir James Lancaster to Brazil and the East Indies, 1591–1603, new ed., Sir William Foster, Hakluyt Society 1940",
+      "url": "https://natlib.govt.nz/records/37259469",
+      "access": "馆藏目录核1940新版、1591–94、1594–95和1601–03分章；非1877版。",
+      "kind": "institutional_catalogue"
+    },
+    {
+      "id": "B06-GEO-BANTAM",
+      "publisher": "GeoNames",
+      "title": "Teluk Banten / Banten Bay, 1650130",
+      "url": "https://www.geonames.org/1650130/teluk-banten.html",
+      "access": "现代湾区地名核对；起点沿用原项目万丹港代表点[-6.03,106.16]，不是1603年实际锚位。",
+      "kind": "modern_geographic_anchor"
+    },
+    {
+      "id": "B06-GEO-DOWNS",
+      "publisher": "Getty Research Institute, Thesaurus of Geographic Names",
+      "title": "The Downs (anchorage), 7011505",
+      "url": "https://www.getty.edu/vow/TGNFullDisplay?english=N&find=midway&nation=&place=atoll&subjectid=7011505",
+      "access": "现代锚地地名参考51.2333,1.4333；肯特郡Deal外海；不作为1603年精确泊位或穿越Goodwin Sands的证据。",
+      "kind": "modern_geographic_anchor"
+    },
+    {
+      "id": "B06-GEO-GSHHG",
+      "publisher": "NOAA NCEI / GSHHG",
+      "title": "Global Self-consistent, Hierarchical, High-resolution Geography Database",
+      "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
+      "access": "现代海岸避陆控制，与仓库Natural Earth 110m独立交叉检查；不是历史航海证据。",
+      "kind": "modern_shoreline_reference"
+    }
+  ],
+  "routes": [
+    {
+      "id": "B06-1603-LANCASTER-BANTAM-DOWNS",
+      "year": 1603,
+      "start_year": 1603,
+      "end_year": 1603,
+      "valid_years": [
+        1603
+      ],
+      "name": "兰开斯特东印度公司首航返程｜万丹 → 圣赫勒拿 → 英格兰Downs锚地",
+      "date_label": "1603年2月20日离万丹；6月16日圣赫勒拿；9月11日抵Downs",
+      "coords": [
+        [
+          -6.03,
+          106.16
+        ],
+        [
+          51.2333,
+          1.4333
+        ]
+      ],
+      "endpoint_labels": [
+        "万丹（Bantam）",
+        "英格兰Downs锚地（肯特郡Deal外海）"
+      ],
+      "story_id": "E6-T12",
+      "story_entry_event_id": "1600S-E014",
+      "source_ids": [
+        "B06-PURCHAS-FOSTER",
+        "B06-FOSTER-CATALOGUE",
+        "B06-GEO-BANTAM",
+        "B06-GEO-DOWNS",
+        "B06-GEO-GSHHG"
+      ],
+      "route_purpose": "east_india_company_first_voyage_homeward_pepper_trade",
+      "evidence_status": "primary_published_voyage_account_checked",
+      "geometry_status": "partial_journal_supported_water_corridors_storm_and_strait_gaps",
+      "note": "1603年2月20日，James Lancaster率Dragon（红龙号）和Hector号从爪哇万丹（Bantam）返英。澳门虚拟图书馆所藏William Foster编1940年Hakluyt Society版《The Voyages of Sir James Lancaster》印页113—120，Purchas记载1602年底万丹王廷接见来者、经摄政及贵族同意给予交易保护；国王按当地惯例优先购货，港务官与英方商定锚泊费用及按袋征收关税。公司购入胡椒，于1603年2月10日两船备妥货物，留下William Starkey等商人继续贸易。这是经当地政权许可的早期商贸据点，万丹并未成为英格兰领土。原叙述也记载当地暴力冲突，本线只呈现返程贸易，不绘攻击。此处是1601年出航的东印度公司首航之1603年返程，区别于1593年较早的返程、1601年出航和1602年亚齐至万丹航段；Ascension等先行返程不并入本线。Purchas第6节印页116—120记2月22—23日经巽他海峡，26日离诸岛，28日在南纬8°40′并向西南航行；3月13日越南回归线，4月14日在南纬34°，估计马达加斯加在北方。5月风暴使Dragon失舵，Hector留伴并协助修复；绕过好望角后无法靠非洲海岸，遂驶向圣赫勒拿。6月16日见圣赫勒拿并在葡萄牙人早年所建小教堂附近锚泊，修船和补给，7月5日续航。7月13日经过阿森松岛而未停，19日越赤道，29日见福戈岛，未能从岛东面通过；8月29日经过亚速尔群岛Santa Maria，9月7日估在英格兰Land's End外，9月11日抵Downs锚地。好望角是绕行地而非靠港；阿森松、福戈、Santa Maria及Land's End为经过或望见地点，不补写停靠。仅绘巽他海峡以外的西南方向、马达加斯加以南、好望角外海向圣赫勒拿、圣赫勒拿至北大西洋、亚速尔外海向英格兰外海及英吉利海峡的分段方向。万丹与巽他海峡内水道、风暴漂移、各岛近岸和Downs进锚地水道留空。本线为方向示意。这不是船舶实际航迹。折点为海上方向示意，不是历史船位或停靠地点。",
+      "segments": [
+        [
+          [
+            -8.8,
+            103
+          ],
+          [
+            -13,
+            97
+          ]
+        ],
+        [
+          [
+            -34,
+            48
+          ],
+          [
+            -34.5,
+            40
+          ]
+        ],
+        [
+          [
+            -36,
+            19.5
+          ],
+          [
+            -36,
+            17
+          ],
+          [
+            -34,
+            13.5
+          ],
+          [
+            -29,
+            8
+          ],
+          [
+            -24,
+            -0.5
+          ],
+          [
+            -19,
+            -4.7
+          ],
+          [
+            -17,
+            -7.2
+          ]
+        ],
+        [
+          [
+            -15.7,
+            -7.1
+          ],
+          [
+            -11,
+            -11.6
+          ],
+          [
+            -8.3,
+            -13.5
+          ],
+          [
+            -4,
+            -16.8
+          ],
+          [
+            0,
+            -19.5
+          ],
+          [
+            9,
+            -23
+          ],
+          [
+            13.8,
+            -25.5
+          ],
+          [
+            15.5,
+            -25.7
+          ],
+          [
+            17.5,
+            -27.3
+          ],
+          [
+            23.44,
+            -27
+          ],
+          [
+            32,
+            -27
+          ]
+        ],
+        [
+          [
+            37.6,
+            -24.5
+          ],
+          [
+            42,
+            -19
+          ],
+          [
+            47.8,
+            -12
+          ]
+        ],
+        [
+          [
+            49.8,
+            -5.8
+          ],
+          [
+            49.85,
+            -3.6
+          ],
+          [
+            50.05,
+            -2
+          ],
+          [
+            50.35,
+            -0.6
+          ],
+          [
+            50.65,
+            0.65
+          ],
+          [
+            50.92,
+            1.3
+          ]
+        ]
+      ],
+      "related_event_ids": [],
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "category": "voyage",
+      "certainty": "documented_endpoint_order_schematic_only",
+      "geometry_precision": "documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions",
+      "dash_only": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "cartographic_note": "Six incomplete open-water direction segments only. The archival origin and Downs anchor are provenance, not render geometry. Dates and reported latitudes inform direction, but every vertex is modern cartographic control, not a ship position. No joins across gaps, inferred port calls, or attacks.",
+      "no_intermediate_stops_implied": true
+    }
+  ]
+}
