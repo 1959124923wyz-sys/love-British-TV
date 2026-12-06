@@ -1,0 +1,347 @@
+{
+  "schema": "atlas-public-route-dossiers-batch03-v1",
+  "scope": "route_dossiers_only",
+  "sources": [
+    {
+      "id": "B03-ROBSON-1752",
+      "publisher": "Joseph Robson（1752年出版文本）",
+      "title": "An Account of Six Years Residence in Hudson's-Bay，附录印页5（PDF页107），引Gillam日志",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/An_account_of_six_years_residence_in_Hudson%27s-Bay%2C_from_1733_to_1736%2C_and_1744_to_1747._By_Joseph_Robson_%28IA_accountofsixyear00robs_0%29.pdf#page=107",
+      "access": "数字化全文索引读取，PDF页图抓取失败；Robson后出节录记1668年6月3日从Gravesend出航、9月29日抵Rupert's River。非Gillam原手稿。",
+      "kind": "historical_published_journal_abridgment"
+    },
+    {
+      "id": "B03-MANITOBA-NONSUCH",
+      "publisher": "Manitoba Museum",
+      "title": "Shedding Light on the Darker History of Nonsuch",
+      "url": "https://manitobamuseum.ca/shedding-light-on-the-darker-history-of-nonsuch/",
+      "access": "机构网页索引可读，直开失败；确认1668皮毛贸易探索及投资背景。",
+      "kind": "museum_historical_account"
+    },
+    {
+      "id": "B03-MANITOBA-CREE",
+      "publisher": "Manitoba Museum",
+      "title": "Indigenous Connections — Nonsuch Gallery",
+      "url": "https://manitobamuseum.ca/about-us/indigenous-connections/",
+      "access": "机构索引可读，直开失败；展览采用Louis Bird长者的克里人口述历史，讲述当地居民与欧洲来者相遇和提供帮助。",
+      "kind": "museum_indigenous_oral_history_description"
+    },
+    {
+      "id": "B03-GEO-GRAVESEND",
+      "publisher": "GeoNames",
+      "title": "Gravesend, Kent（现代城镇参考）",
+      "url": "https://www.geonames.org/search.html?country=GB&q=Kent",
+      "access": "搜索结果51.44206,0.37106，不指定历史泊位。",
+      "kind": "modern_named_locality_gazetteer"
+    },
+    {
+      "id": "B03-GEO-RUPERT",
+      "publisher": "爱英TV既有地理数据",
+      "title": "1660S-E095 鲁珀特河口参考",
+      "url": "https://github.com/1959124923wyz-sys/love-British-TV/blob/e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e/data/atlas-1660-1669.json",
+      "access": "沿用既有现代河口参考51.49,-78.76；不是堡址或历史锚地。",
+      "kind": "existing_atlas_named_locality_reference"
+    },
+    {
+      "id": "B03-TNA-TEA",
+      "publisher": "The National Archives",
+      "title": "Request for compensation for the Boston Tea Party",
+      "url": "https://www.nationalarchives.gov.uk/explore-the-collection/stories/request-for-compensation-for-the-boston-tea-party/",
+      "access": "档案页索引含1774年东印度公司赔偿请求转录，列Dartmouth、James Hall及1773年9月向波士顿托运；直开失败，未阅原件图。该请求涉及三艘船，不将合计货量归给单船。",
+      "kind": "primary_document_transcription_index"
+    },
+    {
+      "id": "B03-ROTCH-1774",
+      "publisher": "Francis Rotch / Francis S. Drake 编",
+      "title": "Tea Leaves，印页350—352：1774-01-06船主致收货人函及1773-12-31运费清单",
+      "url": "https://www.gutenberg.org/cache/epub/24321/pg24321-images.html",
+      "access": "1884年出版的文件校编全文读取；明确Dartmouth、James Hall、London、Boston及茶货。非手稿原件。",
+      "kind": "published_primary_document_transcription"
+    },
+    {
+      "id": "B03-CSM-ARRIVAL",
+      "publisher": "Colonial Society of Massachusetts",
+      "title": "The Tea Ships Arrive — Thomas Hutchinson papers",
+      "url": "https://www.colonialsociety.org/publications/4959/tea-ships-arrive",
+      "access": "全文读取：编辑导言及1773年11—12月书信校编，11月28日Dartmouth抵外港、随后受监视；不把外港抵达等同清关。",
+      "kind": "scholarly_primary_document_edition"
+    },
+    {
+      "id": "B03-GEO-LONDON",
+      "publisher": "GeoNames",
+      "title": "London（现代城市参考）",
+      "url": "https://www.geonames.org/advanced-search.html?q=London&startRow=0",
+      "access": "51.50853,-0.12574（四舍五入）；不指定历史泊位。",
+      "kind": "modern_named_locality_gazetteer"
+    },
+    {
+      "id": "B03-GEO-BOSTON",
+      "publisher": "GeoNames",
+      "title": "Boston 4930956",
+      "url": "https://www.geonames.org/4930956/boston.html",
+      "access": "沿用E18C-T20-1773-BOSTON现有现代城市参考42.35843,-71.05977；不是历史码头。",
+      "kind": "modern_named_locality_gazetteer"
+    },
+    {
+      "id": "B03-PARKS-PETERS",
+      "publisher": "Parks Canada",
+      "title": "Thomas Peters National Historic Person (c. 1738–1792)",
+      "url": "https://parks.canada.ca/culture/~/link.aspx?_id=00F7823EE12F45D79DB1136F3B5F0031&_z=z",
+      "access": "官方全文：土地请愿、1792年1月从Halifax出航、15船、1196人及Freetown土地自由自治诉求。",
+      "kind": "official_historical_account"
+    },
+    {
+      "id": "B03-PARKS-MIGRATION",
+      "publisher": "Parks Canada",
+      "title": "Black Migrations to Sierra Leone (1792 and 1800) National Historic Event",
+      "url": "https://parks.canada.ca/culture/designation/evenement-event/migrations-sierra-leone",
+      "access": "官方全文：黑人社群自主组织，土地承诺落空、歧视与剥削；1792与1800两批分开。",
+      "kind": "official_historical_account"
+    },
+    {
+      "id": "B03-GEO-HALIFAX",
+      "publisher": "爱英TV既有地理数据",
+      "title": "E18C-SLE-1792-HALIFAX-EMBARK 现代哈利法克斯参考",
+      "url": "https://github.com/1959124923wyz-sys/love-British-TV/blob/e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e/data/stories/serial/chronology-preview-sierra-leone-1728-1799.json",
+      "access": "仅沿用现代地名参考44.647401,-63.590651；不引用该研究稿审批，不指定历史码头。",
+      "kind": "existing_atlas_named_locality_reference"
+    },
+    {
+      "id": "B03-GEO-FREETOWN",
+      "publisher": "GeoNames",
+      "title": "Freetown 2409306",
+      "url": "https://www.geonames.org/2409306/freetown.html",
+      "access": "8.48714,-13.23560，与既有Freetown事件点相同；非历史泊位。",
+      "kind": "modern_named_locality_gazetteer"
+    },
+    {
+      "id": "B03-LONDON-MUSEUM-CUTTY",
+      "publisher": "London Museum",
+      "title": "What is the Cutty Sark?",
+      "url": "https://www.londonmuseum.org.uk/collections/london-stories/cutty-sark/",
+      "access": "全文：1870首航伦敦至上海并带茶回伦敦，馆方记10月13日返抵；不把日志涵盖期当起讫日。",
+      "kind": "museum_historical_account"
+    },
+    {
+      "id": "B03-RMG-TEA",
+      "publisher": "Royal Museums Greenwich",
+      "title": "Cutty Sark and the Tea Trade",
+      "url": "https://www.rmg.co.uk/stories/maritime-history/cutty-sark-tea-trade",
+      "access": "全文：鸦片战争后的通商扩张、茶叶竞速与经营背景；不把船次等同鸦片运输。",
+      "kind": "museum_historical_account"
+    },
+    {
+      "id": "B03-RMG-LOG",
+      "publisher": "Royal Museums Greenwich / Registrar General of Shipping and Seamen",
+      "title": "RSS/CL/CS/2 — Official Logs of the CUTTY SARK 1870–74",
+      "url": "https://www.rmg.co.uk/collections/archive/rmgc-object-565176",
+      "access": "馆藏目录全文：首卷航次覆盖1870-02-14—10-18；未阅日志手稿，不将文书覆盖期等同离港抵港。",
+      "kind": "institutional_archive_catalogue"
+    },
+    {
+      "id": "B03-GEO-SHANGHAI",
+      "publisher": "GeoNames",
+      "title": "Shanghai 1796236",
+      "url": "https://www.geonames.org/1796236/shanghai.html",
+      "access": "现代城市31.22222,121.45806；非历史码头。",
+      "kind": "modern_named_locality_gazetteer"
+    }
+  ],
+  "routes": [
+    {
+      "id": "B03-1668-NONSUCH-GRAVESEND-RUPERT",
+      "year": 1668,
+      "start_year": 1668,
+      "end_year": 1668,
+      "valid_years": [
+        1668
+      ],
+      "name": "Nonsuch号｜皮毛贸易探索：格雷夫森德 → 鲁珀特河口",
+      "date_label": "1668年6月3日出航；9月29日抵河（Robson引日志）",
+      "coords": [
+        [
+          51.44206,
+          0.37106
+        ],
+        [
+          51.49,
+          -78.76
+        ]
+      ],
+      "endpoint_labels": [
+        "格雷夫森德",
+        "詹姆斯湾鲁珀特河口"
+      ],
+      "source_ids": [
+        "B03-ROBSON-1752",
+        "B03-MANITOBA-NONSUCH",
+        "B03-MANITOBA-CREE",
+        "B03-GEO-GRAVESEND",
+        "B03-GEO-RUPERT"
+      ],
+      "route_purpose": "pre_charter_fur_trade_exploration",
+      "evidence_status": "published_journal_abridgment_and_museum_crosscheck",
+      "note": "Joseph Robson于1752年出版的著作附录印页5节录Gillam日志，记Nonsuch号于1668年6月3日从格雷夫森德出航，9月29日抵达詹姆斯湾的鲁珀特河并越冬。Manitoba Museum说明，这是1670年哈德逊湾公司获特许之前，由投资者资助的皮毛贸易探索。博物馆展览还采用克里人长者Louis Bird的口述历史，呈现当地居民如何与来者相遇并提供帮助。日志节录为后出的印本文献，原日志手稿未逐页核读。本线为起讫地的方向示意。这不是船舶实际航迹。未绘具体经停或历史泊位。",
+      "related_event_ids": [],
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "category": "voyage",
+      "certainty": "documented_endpoint_order_schematic_only",
+      "geometry_precision": "named_modern_reference_endpoints_not_measured_navigation",
+      "dash_only": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "cartographic_note": "Only two named modern reference endpoints; direction relationship, not a measured voyage track or port survey. No inferred stopover, event, territory or area."
+    },
+    {
+      "id": "B03-1773-DARTMOUTH-LONDON-BOSTON",
+      "year": 1773,
+      "start_year": 1773,
+      "end_year": 1773,
+      "valid_years": [
+        1773
+      ],
+      "name": "Dartmouth号｜东印度公司茶货：伦敦 → 波士顿",
+      "date_label": "1773年9月托运；11月28日抵波士顿外港",
+      "coords": [
+        [
+          51.50853,
+          -0.12574
+        ],
+        [
+          42.35843,
+          -71.05977
+        ]
+      ],
+      "endpoint_labels": [
+        "伦敦",
+        "波士顿"
+      ],
+      "source_ids": [
+        "B03-TNA-TEA",
+        "B03-ROTCH-1774",
+        "B03-CSM-ARRIVAL",
+        "B03-GEO-LONDON",
+        "B03-GEO-BOSTON"
+      ],
+      "route_purpose": "east_india_company_tea_cargo",
+      "evidence_status": "primary_document_edition_and_arrival_crosscheck",
+      "note": "英国国家档案馆所载1774年东印度公司赔偿请求转录，记公司于1773年9月托运茶叶至波士顿，Dartmouth号船长为James Hall。船主Francis Rotch于1774年1月6日致收货人函明确茶货从伦敦装运，附1773年12月31日运费清单（Tea Leaves印页350—352）。马萨诸塞殖民协会的Hutchinson书信校编记载，Dartmouth于11月28日抵波士顿外港。居民组织监视与抗议茶税及公司特权，12月16日茶货遭倾倒。外港抵达与正式清关有别，赔偿请求是公司立场。本线为起讫地的方向示意。这不是船舶实际航迹。未绘具体经停或历史泊位。",
+      "related_event_ids": [],
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "category": "voyage",
+      "certainty": "documented_endpoint_order_schematic_only",
+      "geometry_precision": "named_modern_reference_endpoints_not_measured_navigation",
+      "dash_only": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "cartographic_note": "Only two named modern reference endpoints; direction relationship, not a measured voyage track or port survey. No inferred stopover, event, territory or area."
+    },
+    {
+      "id": "B03-1792-HALIFAX-FREETOWN-BLACK-MIGRATION",
+      "year": 1792,
+      "start_year": 1792,
+      "end_year": 1792,
+      "valid_years": [
+        1792
+      ],
+      "name": "1792年黑人忠诚派迁徙：哈利法克斯 → 弗里敦",
+      "date_label": "1792年1月自哈利法克斯启航；同年抵塞拉利昂",
+      "coords": [
+        [
+          44.647401,
+          -63.590651
+        ],
+        [
+          8.48714,
+          -13.2356
+        ]
+      ],
+      "endpoint_labels": [
+        "哈利法克斯",
+        "弗里敦"
+      ],
+      "source_ids": [
+        "B03-PARKS-PETERS",
+        "B03-PARKS-MIGRATION",
+        "B03-GEO-HALIFAX",
+        "B03-GEO-FREETOWN"
+      ],
+      "route_purpose": "black_community_organized_migration",
+      "evidence_status": "official_history_documented_community_migration",
+      "note": "加拿大公园局记载，英国未兑现对不少黑人忠诚派的土地和生活保障承诺，种族歧视及劳动剥削仍然存在。曾逃离奴役的Thomas Peters代表黑人社群多次请愿争取土地，与John Clarkson合作组织迁居。1792年1月，1,196名黑人忠诚派分乘15艘船离开哈利法克斯，赴塞拉利昂建立弗里敦社区。抵达后Peters继续争取土地、自由和自治。这是黑人社群在殖民压迫下组织的迁徙，区别于奴隶贩运，也区别于1800年牙买加马龙人的另一次迁徙。本线为起讫地的方向示意。这不是船舶实际航迹。未绘具体经停或各船泊位。",
+      "related_event_ids": [],
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "category": "voyage",
+      "certainty": "documented_endpoint_order_schematic_only",
+      "geometry_precision": "named_modern_reference_endpoints_not_measured_navigation",
+      "dash_only": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "cartographic_note": "Only two named modern reference endpoints; direction relationship, not a measured voyage track or port survey. No inferred stopover, event, territory or area."
+    },
+    {
+      "id": "B03-1870-CUTTY-SARK-SHANGHAI-LONDON",
+      "year": 1870,
+      "start_year": 1870,
+      "end_year": 1870,
+      "valid_years": [
+        1870
+      ],
+      "name": "Cutty Sark号｜茶叶返程：上海 → 伦敦",
+      "date_label": "1870年首航返程；伦敦博物馆记10月13日返抵",
+      "coords": [
+        [
+          31.22222,
+          121.45806
+        ],
+        [
+          51.50853,
+          -0.12574
+        ]
+      ],
+      "endpoint_labels": [
+        "上海",
+        "伦敦"
+      ],
+      "source_ids": [
+        "B03-LONDON-MUSEUM-CUTTY",
+        "B03-RMG-TEA",
+        "B03-RMG-LOG",
+        "B03-GEO-SHANGHAI",
+        "B03-GEO-LONDON"
+      ],
+      "route_purpose": "china_tea_return_cargo",
+      "evidence_status": "museum_documented_voyage_archive_catalogue_crosscheck",
+      "note": "伦敦博物馆记载，Cutty Sark号1870年首航由伦敦至上海，携茶叶于10月13日返回伦敦。皇家格林尼治博物馆官方日志目录RSS/CL/CS/2列首航卷册日期1870年2月14日至10月18日，这是文书涵盖期，与馆方所述抵港日分列。皇家格林尼治博物馆将茶叶快船的竞争置于鸦片战争后通商港开放和茶叶市场扩张的背景下。此航段是茶货运输，未将该船说成鸦片运输船。本线为起讫地的方向示意。这不是船舶实际航迹。未绘具体经停或历史泊位。",
+      "related_event_ids": [],
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "category": "voyage",
+      "certainty": "documented_endpoint_order_schematic_only",
+      "geometry_precision": "named_modern_reference_endpoints_not_measured_navigation",
+      "dash_only": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "cartographic_note": "Only two named modern reference endpoints; direction relationship, not a measured voyage track or port survey. No inferred stopover, event, territory or area."
+    }
+  ]
+}
