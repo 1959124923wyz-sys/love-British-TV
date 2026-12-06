@@ -396,7 +396,7 @@ function openDossier(item,typ){
  $('dossierBody').innerHTML='<div class="dossier-kicker">'+escapeHTML(caption)+' · '+escapeHTML(date)+'</div><h2>'+escapeHTML(conciseEventTitle(item))+'</h2>'+
   (conciseEventTitle(item)!==item.name?'<details class="atlas-complete-title"><summary>完整事件名称</summary><p>'+escapeHTML(item.name)+'</p></details>':'')+
   (readerCopy.clean(description)?'<p>'+escapeHTML(readerCopy.clean(description))+'</p>':'')+representativeNote+
-  (window.HistoryStories?.eventLinkMarkup?.(item,typ)||'')+locateAction+
+  ((route&&item.story_entry_event_id&&window.atlasStoryBridge?.eventById(item.story_entry_event_id))?window.HistoryStories?.eventLinkMarkup?.(window.atlasStoryBridge.eventById(item.story_entry_event_id),'event')||'':window.HistoryStories?.eventLinkMarkup?.(item,typ)||'')+locateAction+
   (showEventSources?listSources(item.source_ids,item):'');
  openPanel('dossier',true);
  window.HistoryStories?.onEventOpened?.(item,typ);
@@ -4284,6 +4284,57 @@ async function boot(){
      serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
     }
    }catch(error){console.warn('Batch04 route dossiers withheld; existing chronology retained',error);}
+  }
+  // Fifth batch: independent phosphate export dossiers, never events or story releases.
+  // Require both existing published and approved story owners; no new event or approval.
+  if(serialPreviewByDecade.has(1920)){
+   try{
+    const response=await fetch('data/historical-routes-batch05.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Batch05 route dossiers missing');
+    const doc=await response.json();
+    // Pinned water-only geometry: no fallback to land-based archival endpoints.
+    const expected=new Map([["B05-1926-STROMA-BANABA-AUCKLAND",[1926,1926,"banaba_phosphate_export_single_voyage","contemporary_shipping_reports_and_commission_statistics",["B05-WC19261007.2.78","B05-ODT19261004.2.34","B05-AJHR1928-H29","B05-BAN-ROYALTY","B05-BAN-COMMUNITY","B05-GEO-BAN","B05-GEO-AKL","B05-GEO-GSHHG"],"partial_separate_ocean_directions_island_passages_withheld",[[-0.855,169.539],[-36.85,174.76]],[[[-1.15,169.68],[-5,170.5],[-10,171.8],[-12,172.4]],[[-29.5,175.2],[-33.5,175.6],[-35.3,175.7]]],"E20-T083-BANABA-PHOSPHATE-1900-1997","E20-T083-ROY27",[{"name":"巴纳巴（Ocean Island）","role":"phosphate_loading","coords":[-0.855,169.539],"date":"1926年10月2日前，确切离港日未核"},{"name":"奥克兰","role":"phosphate_discharge","coords":[-36.85,174.76],"date":"1926-10-02"}]]],["B05-1926-STRATHLORNE-NAURU-PORT-CHALMERS",[1926,1926,"nauru_phosphate_export_single_voyage","contemporary_shipping_reports_and_commission_statistics",["B05-ODT19261117.2.55","B05-ESD19261106.2.106","B05-ODT19261102.2.31","B05-ESD19261020.2.2","B05-AJHR1928-H29","B05-NAU-CLAIM","B05-NAU-CASE","B05-GEO-NAU","B05-GEO-AKL","B05-GEO-LYT","B05-GEO-PC","B05-GEO-GSHHG"],"partial_separate_ocean_directions_island_passages_withheld",[[-0.52642,166.93527],[-45.817,170.617]],[[[-0.83,167.05],[-5,167.8],[-9,168.65],[-11.5,169]],[[-43.65,173.45],[-44.1,173.3],[-45,172.1],[-45.7,171.25]]],"E20-T084-NAURU-PHOSPHATE-1906-1994","E20-T084-MAND20",[{"name":"瑙鲁","role":"phosphate_loading","coords":[-0.52642,166.93527],"date":"1926-10-15离港"},{"name":"奥克兰","role":"coal_bunkering","coords":[-36.85,174.76],"date":"1926-11-01抵港"},{"name":"利特尔顿","role":"phosphate_discharge","coords":[-43.6,172.72],"date":"11月1日后、16日前；实到日未核"},{"name":"查尔默斯港","role":"remaining_phosphate_discharge","coords":[-45.817,170.617],"date":"1926-11-16"}]]]]);
+    const registry=await fetchModern20cReviewRegistry();
+    const {sources,routes}=doc;
+    const sourceIds=new Set((sources||[]).map(s=>s.id));
+    const ids=new Set((routes||[]).map(r=>r.id));
+    const knownRoutes=new Set([...serialPreviewByDecade.values()].flatMap(d=>(d.routes||[]).map(r=>r.id)));
+    const validPoint=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180;
+    if(doc.schema!=='atlas-public-route-dossiers-batch05-v1'||doc.scope!=='route_dossiers_only'||
+       Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
+       !Array.isArray(sources)||sources.length!==17||sourceIds.size!==17||
+       sources.some(s=>!s.id?.startsWith('B05-')||sourcesById.has(s.id)||!s.publisher||!s.title||!/^https:\/\//.test(s.url))||
+       !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
+       routes.some(r=>{
+        const e=expected.get(r.id);
+        return !e||knownRoutes.has(r.id)||r.year!==e[0]||r.start_year!==e[0]||r.end_year!==e[1]||
+         r.route_purpose!==e[2]||r.evidence_status!==e[3]||
+         JSON.stringify(r.valid_years)!==JSON.stringify(Array.from({length:e[1]-e[0]+1},(_,i)=>e[0]+i))||
+         !serialPreviewByDecade.has(decadeForYear(r.year))||!r.name||!r.date_label||!r.note||
+         r.coords?.length!==2||!r.coords.every(validPoint)||
+         JSON.stringify(r.coords)!==JSON.stringify(e[6])||
+         r.geometry_status!==e[5]||r.no_intermediate_stops_implied!==true||
+         r.geometry_precision!=='documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions'||
+         !Array.isArray(r.segments)||!r.segments.length||
+         r.segments.some(s=>!Array.isArray(s)||s.length<2||!s.every(validPoint))||
+         JSON.stringify(r.segments)!==JSON.stringify(e[7])||
+         r.story_id!==e[8]||r.story_entry_event_id!==e[9]||JSON.stringify(r.port_calls)!==JSON.stringify(e[10])||
+         !registry.topics.some(t=>t.id===e[8]&&t.status==='published'&&t.publication_review==='approved'&&t.event_ids.includes(e[9]))||
+         ![...serialPreviewByDecade.values()].some(d=>d.events?.some(v=>v.id===e[9]))||
+         !Array.isArray(r.related_event_ids)||r.related_event_ids.length!==0||
+         !r.source_ids?.length||!r.source_ids.every(id=>sourceIds.has(id))||
+         JSON.stringify(r.source_ids)!==JSON.stringify(e[4])||!r.source_ids.includes('B05-GEO-GSHHG')||
+         r.route_kind!=='documented-endpoints-connection'||r.travel_mode!=='sea'||r.dash_only!==true||
+         r.position_is_historical_survey!==false||r.historical_control_boundary_verified!==false||
+         r.territorial_claim!==false||r.fill_authorized!==false||r.area_sqkm!==null||r.exclude_from_area_aggregation!==true;
+       }))throw new Error('Batch05 route-only evidence/geometry gate failed');
+    // Commit only after full validation; no events, topics, approvals or GIS features are added.
+    for(const s of sources)sourcesById.set(s.id,s);
+    for(const r of routes){
+     const d=decadeForYear(r.year),base=serialPreviewByDecade.get(d);
+     serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
+    }
+   }catch(error){console.warn('Batch05 route dossiers withheld; existing chronology retained',error);}
   }
   // Independent historic urban-core date sources; unlike 18C events these
   // are PERIODIC control states, never loaded as area polygons.
