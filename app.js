@@ -4787,6 +4787,56 @@ async function boot(){
     }
    }catch(error){console.warn('Batch14 route dossiers withheld; existing chronology retained',error);}
   }
+  // Fifteenth batch: independent Clove Asian trade dossier
+  // Single source-linked route dossier; no new events, stories or borders.
+  if(preview18cReady&&serialPreviewByDecade.has(1610)){
+   try{
+    const response=await fetch('data/historical-routes-batch15.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Batch15 route dossiers missing');
+    const doc=await response.json();
+    const expected=new Map([["B15-1613-CLOVE-BANTAM-BACAN-HIRADO",[1613,[[-5.97669,106.17213],[33.37103,129.55529]],[[[-5.45,106.4],[-5.35,107.1]],[[-1.5,126.45],[-0.95,126.7]],[[32.25,129.3],[32.58,129.3]]],["B15-QDL","B15-BL","B15-SATOW","B15-KERR","B15-QDL-PRIV","B15-OXFORD","B15-BODLEIAN","B15-MATSURA","B15-MATSURA-TRADE","B15-GEO-BANTEN","B15-GEO-HIRADO","B15-GEO-GSHHG"],["万丹湾（现代湾区参考）","平户港（现代港区参考）"],"1613年1月15日离万丹；2月24日抵巴占；6月11日港外下锚、12日入平户港（旧历）","early_east_india_company_intra_asian_trade","primary_journal_catalogue_and_critical_transcription_two_stage_arrival"]]]);
+    const {sources,routes}=doc;
+    const sourceIds=new Set((sources||[]).map(s=>s.id));
+    const ids=new Set((routes||[]).map(r=>r.id));
+    const knownRoutes=new Set([...serialPreviewByDecade.values()].flatMap(d=>(d.routes||[]).map(r=>r.id)));
+    const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if(doc.schema!=='atlas-public-route-dossiers-batch15-v1'||doc.scope!=='route_dossiers_only'||
+       Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
+       !Array.isArray(sources)||sources.length!==12||sourceIds.size!==12||
+       !equal(sources.map(s=>[s.id,s.url]),[["B15-QDL","https://www.qdl.qa/en/archive/81055/vdc_100000001273.0x0001ad"],["B15-BL","https://searcharchives.bl.uk/catalog/040-001104340"],["B15-SATOW","https://upload.wikimedia.org/wikipedia/commons/4/47/The_voyage_of_Captain_John_Saris_to_Japan%2C_1613_%28IA_captainjvoyageof00saririch%29.pdf"],["B15-KERR","https://darwin-online.org.uk/content/contentblock?basepage=1&hitpage=1&itemID=A6566.09&viewtype=text"],["B15-QDL-PRIV","https://www.qdl.qa/en/archive/81055/vdc_100091031830.0x00005b"],["B15-OXFORD","https://oxfordandempire.site.ox.ac.uk/article/bodleian-shuinj-early-english-trade-japan-1613-1623"],["B15-BODLEIAN","https://digital.bodleian.ox.ac.uk/objects/4cfa9d0b-e863-44e8-af1b-37d3e878c6f1/surfaces/a696359f-aaeb-49aa-90b6-1ea4474f3797/"],["B15-MATSURA","https://www.matsura.or.jp/en/history/timeline/"],["B15-MATSURA-TRADE","https://www.matsura.or.jp/en/history/hirado-european-trade/"],["B15-GEO-BANTEN","https://www.geonames.org/1650130/teluk-banten.html"],["B15-GEO-HIRADO","https://www.geonames.org/12871121/hirado-ko.html"],["B15-GEO-GSHHG","https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html"]])||
+       sources.some(s=>sourcesById.has(s.id)||!s.publisher||!s.title||!s.access)||
+       !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
+       routes.some(r=>{
+        const e=expected.get(r.id);
+        return !e||knownRoutes.has(r.id)||r.year!==e[0]||r.start_year!==e[0]||r.end_year!==e[0]||
+         !equal(r.valid_years,[e[0]])||!equal(r.coords,e[1])||!equal(r.segments,e[2])||
+         !equal(r.source_ids,e[3])||!equal(r.endpoint_labels,e[4])||r.date_label!==e[5]||
+         !r.name||!r.note||!r.source_ids.every(id=>sourceIds.has(id))||
+         !equal(r.related_event_ids,[])||r.story_id!==undefined||r.story_entry_event_id!==undefined||r.port_calls!==undefined||
+         r.travel_mode!=="sea"||
+         r.route_kind!=="documented-endpoints-connection"||
+         r.category!=="voyage"||
+         r.certainty!=="documented_endpoint_order_schematic_only"||
+         r.geometry_precision!=="documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions"||
+         r.dash_only!==true||
+         r.position_is_historical_survey!==false||
+         r.historical_control_boundary_verified!==false||
+         r.territorial_claim!==false||
+         r.fill_authorized!==false||
+         r.area_sqkm!==null||
+         r.exclude_from_area_aggregation!==true||
+         r.no_intermediate_stops_implied!==true||
+         r.geometry_status!=="partial_departure_arrival_directions_intermediate_passage_withheld"||
+         r.route_purpose!==e[6]||
+         r.evidence_status!==e[7];
+       }))throw new Error('Batch15 route-only evidence/geometry gate failed');
+    for(const s of sources)sourcesById.set(s.id,s);
+    for(const r of routes){
+     const d=decadeForYear(r.year),base=serialPreviewByDecade.get(d);
+     serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
+    }
+   }catch(error){console.warn('Batch15 route dossiers withheld; existing chronology retained',error);}
+  }
   // Independent historic urban-core date sources; unlike 18C events these
   // are PERIODIC control states, never loaded as area polygons.
   if(preview18cReady){
