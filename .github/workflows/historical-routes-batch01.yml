@@ -1,0 +1,61 @@
+name: Historical routes batch 01 evidence and pointer QA
+on:
+  pull_request:
+    paths:
+      - 'data/atlas-1600-1609.json'
+      - 'data/stories/serial/chronology-1860-1869.json'
+      - 'data/stories/serial/chronology-1970-1979.json'
+      - 'docs/research/HISTORICAL_ROUTES_BATCH01_20261206.md'
+      - 'scripts/*historical_routes_batch01*'
+      - '.github/workflows/historical-routes-batch01.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Check original sources and approved events, unchanged maps and route meaning
+        run: |
+          node scripts/test_historical_routes_batch01.cjs
+          node scripts/test_voyage_routes.js
+          node scripts/test_serial_story_contract.js
+          python3 scripts/audit_spatial_semantics.py --strict
+          node scripts/test_atlas_47_public_copy_guard.js
+  desktop-and-touch:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python3 -m pip install --quiet playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Real mouse and simulated touch, source dossier, event priority and year/layer controls
+        run: |
+          baseline="$(mktemp -d)/site"
+          git worktree add --detach "$baseline" 92cc950b6d5fdcddef1ca8e5f1852504e2c6e5aa
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$baseline" >/tmp/routes-baseline.log 2>&1 &
+          bp=$!
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/routes-candidate.log 2>&1 &
+          cp=$!
+          trap 'kill "$bp" "$cp" 2>/dev/null || true; git worktree remove --force "$baseline"' EXIT
+          python3 scripts/browser_historical_routes_batch01.py baseline
+          python3 scripts/browser_historical_routes_batch01.py candidate
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-routes-batch01-real-pointer
+          path: |
+            browser-smoke-results/routes-*.png
+            browser-smoke-results/routes-*-calendar.json
+          if-no-files-found: ignore
