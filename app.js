@@ -4987,6 +4987,56 @@ async function boot(){
     }
    }catch(error){console.warn('Batch18 route dossiers withheld; existing chronology retained',error);}
   }
+  // Nineteenth batch: independent Great Eastern telegraph voyage dossier
+  // Single source-linked route dossier; no new events, stories or borders.
+  if(preview18cReady&&serialPreviewByDecade.has(1860)){
+   try{
+    const response=await fetch('data/historical-routes-batch19.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Batch19 route dossiers missing');
+    const doc=await response.json();
+    const expected=new Map([["B19-1866-GREAT-EASTERN-VALENTIA-HEARTS-CONTENT",[1866,[[51.8908,-10.3937],[47.872528,-53.368639]],[[[51.83,-11.1],[52,-14],[52,-26.6],[51.6,-32.8],[50.25,-42.25]],[[48.7,-51.5],[48.5,-52.4]]],["B19-DEANE","B19-MORGAN","B19-DAILYNEWS","B19-SHIPS","B19-DUDLEY","B19-PARKS","B19-IRELAND","B19-TRADE","B19-OEP","B19-TARIFF","B19-GEO-VALENTIA","B19-GEO-HEART","B19-GEO-CATALINA","B19-GEO-GSHHG"],["瓦伦蒂亚 Foilhommerum Bay（现代湾区参考）","Heart’s Content（现代地区参考，非1866泊位）"],"1866年7月13日接缆西行；27日抵达并接岸端；28日公众营业","1866_transatlantic_telegraph_cable_laying","shipboard_diary_transcription_index_daily_record_catalogue_and_commercial_opening_sources"]]]);
+    const {sources,routes}=doc;
+    const sourceIds=new Set((sources||[]).map(s=>s.id));
+    const ids=new Set((routes||[]).map(r=>r.id));
+    const knownRoutes=new Set([...serialPreviewByDecade.values()].flatMap(d=>(d.routes||[]).map(r=>r.id)));
+    const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if(doc.schema!=='atlas-public-route-dossiers-batch19-v1'||doc.scope!=='route_dossiers_only'||
+       Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
+       !Array.isArray(sources)||sources.length!==14||sourceIds.size!==14||
+       !equal(sources.map(s=>[s.id,s.url]),[["B19-DEANE","https://atlantic-cable.co.uk/Article/1866Deane/index.htm"],["B19-MORGAN","https://www.themorgan.org/literary-historical/293284"],["B19-DAILYNEWS","https://atlantic-cable.co.uk/Article/1866-DailyNews/index.htm"],["B19-SHIPS","https://atlantic-cable.co.uk/Cableships/GreatEastern/index.htm"],["B19-DUDLEY","https://atlantic-cable.co.uk/Books/Russell/index.html"],["B19-PARKS","https://parks.canada.ca/culture/spm-whs/indicative-tentative/heartscontent"],["B19-IRELAND","https://www.worldheritageireland.ie/tentative-list/transatlantic-cable-ensemble/"],["B19-TRADE","https://blogs.lse.ac.uk/businessreview/2018/03/20/the-trade-impact-of-the-transatlantc-telegraph/"],["B19-OEP","https://academic.oup.com/oep/article/78/3/642/8753733"],["B19-TARIFF","https://www.gutenberg.org/files/62214/62214-h/62214-h.htm"],["B19-GEO-VALENTIA","https://www.logainm.ie/en/101194/"],["B19-GEO-HEART","https://en.wikipedia.org/wiki/Heart%27s_Content_Cable_Station"],["B19-GEO-CATALINA","https://geonames.nrcan.gc.ca/search-place-names/unique?id=AADRP"],["B19-GEO-GSHHG","https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html"]])||
+       sources.some(s=>sourcesById.has(s.id)||!s.publisher||!s.title||!s.access)||
+       !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
+       routes.some(r=>{
+        const e=expected.get(r.id);
+        return !e||knownRoutes.has(r.id)||r.year!==e[0]||r.start_year!==e[0]||r.end_year!==e[0]||
+         !equal(r.valid_years,[e[0]])||!equal(r.coords,e[1])||!equal(r.segments,e[2])||
+         !equal(r.source_ids,e[3])||!equal(r.endpoint_labels,e[4])||r.date_label!==e[5]||
+         !r.name||!r.note||!r.source_ids.every(id=>sourceIds.has(id))||
+         !equal(r.related_event_ids,[])||r.story_id!==undefined||r.story_entry_event_id!==undefined||r.port_calls!==undefined||
+         r.travel_mode!=="sea"||
+         r.route_kind!=="documented-endpoints-connection"||
+         r.category!=="voyage"||
+         r.certainty!=="documented_endpoint_order_schematic_only"||
+         r.geometry_precision!=="documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions"||
+         r.dash_only!==true||
+         r.position_is_historical_survey!==false||
+         r.historical_control_boundary_verified!==false||
+         r.territorial_claim!==false||
+         r.fill_authorized!==false||
+         r.area_sqkm!==null||
+         r.exclude_from_area_aggregation!==true||
+         r.no_intermediate_stops_implied!==true||
+         r.geometry_status!=="partial_departure_arrival_directions_intermediate_passage_withheld"||
+         r.route_purpose!==e[6]||
+         r.evidence_status!==e[7];
+       }))throw new Error('Batch19 route-only evidence/geometry gate failed');
+    for(const s of sources)sourcesById.set(s.id,s);
+    for(const r of routes){
+     const d=decadeForYear(r.year),base=serialPreviewByDecade.get(d);
+     serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
+    }
+   }catch(error){console.warn('Batch19 route dossiers withheld; existing chronology retained',error);}
+  }
   // Independent historic urban-core date sources; unlike 18C events these
   // are PERIODIC control states, never loaded as area polygons.
   if(preview18cReady){
