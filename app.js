@@ -4837,6 +4837,56 @@ async function boot(){
     }
    }catch(error){console.warn('Batch15 route dossiers withheld; existing chronology retained',error);}
   }
+  // Sixteenth batch: independent Windrush migration dossier
+  // Single source-linked route dossier; no new events, stories or borders.
+  if(preview18cReady&&serialPreviewByDecade.has(1940)){
+   try{
+    const response=await fetch('data/historical-routes-batch16.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Batch16 route dossiers missing');
+    const doc=await response.json();
+    const expected=new Map([["B16-1948-EMPIRE-WINDRUSH-TRINIDAD-TILBURY",[1948,[[10.65,-61.516667],[51.4624834579647,0.35855770111084]],[[[11.65,-62.6],[12.2,-64.2]],[[17.5,-76.75],[17.4,-77.6]],[[32.7,-64],[33.4,-62.5]],[[51.65,1.9],[51.62,1.5]]],["B16-TNA","B16-TNA-BOUND","B16-TNA-CARIBBEAN","B16-RMG","B16-READING","B16-BBC","B16-HERTS","B16-THURROCK","B16-PREDECESSORS","B16-W75","B16-HOME","B16-DURHAM","B16-BNA","B16-GEO-POS","B16-GEO-TILBURY","B16-GEO-GSHHG"],["特立尼达西班牙港（现代港区参考）","蒂尔伯里（既有抵达事件地区参考）"],"1948年5月20日离特立尼达；6月21日抵达英国水域，22日蒂尔伯里下船","postwar_caribbean_migration_to_britain","arrival_register_catalogue_museum_shipping_index_and_contemporary_news_with_variants"]]]);
+    const {sources,routes}=doc;
+    const sourceIds=new Set((sources||[]).map(s=>s.id));
+    const ids=new Set((routes||[]).map(r=>r.id));
+    const knownRoutes=new Set([...serialPreviewByDecade.values()].flatMap(d=>(d.routes||[]).map(r=>r.id)));
+    const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if(doc.schema!=='atlas-public-route-dossiers-batch16-v1'||doc.scope!=='route_dossiers_only'||
+       Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
+       !Array.isArray(sources)||sources.length!==16||sourceIds.size!==16||
+       !equal(sources.map(s=>[s.id,s.url]),[["B16-TNA","https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/postwar-caribbean-migration/"],["B16-TNA-BOUND","https://www.nationalarchives.gov.uk/education/resources/bound-for-britain/"],["B16-TNA-CARIBBEAN","https://www.nationalarchives.gov.uk/education/resources/the-empire-windrush/empire-windrush-caribbean-migration/"],["B16-RMG","https://www.rmg.co.uk/sites/default/files/Empire%20Windrush%20Collections.pdf"],["B16-READING","https://www.readingmuseum.org.uk/online-exhibitions/windrush-day/windrush-day-enigma-arrival/2-arrival"],["B16-BBC","https://bbc.com.im/historyofthebbc/100-voices/people-nation-empire/windrush/"],["B16-HERTS","https://www.hertsmemories.org.uk/content/herts-history/topics/black-history-month/windrush-and-beyond-an-exhibition-for-black-history-month-2020/arrival-of-the-ss-empire-windrush"],["B16-THURROCK","https://www.thurrock.gov.uk/history-on-river-thames/empire-windrush-and-tilbury-docks"],["B16-PREDECESSORS","https://www.nationalarchives.gov.uk/explore-the-collection/stories/ormonde-almanzora-windrush/"],["B16-W75","https://www.nationalarchives.gov.uk/education/resources/archives-live-windrush-75/"],["B16-HOME","https://www.gov.uk/government/publications/the-historical-roots-of-the-windrush-scandal/the-historical-roots-of-the-windrush-scandal-independent-research-report-accessible"],["B16-DURHAM","https://www.durham.ac.uk/departments/academic/english-studies/news/unravelling-the-windrush-myth-the-confidential-government-communications-that-reveal-authorities-did-not-want-caribbean-migrants-to-come-to-britain/"],["B16-BNA","https://www.legislation.gov.uk/ukpga/Geo6/11-12/56/enacted?view=plain"],["B16-GEO-POS","https://www.geonames.org/search.html?country=TT&q=Port&startRow=0"],["B16-GEO-TILBURY","https://github.com/1959124923wyz-sys/love-British-TV/blob/5a506b4b0a2dd959633aa005954b242a827e58b2/data/stories/serial/chronology-1940-1949.json"],["B16-GEO-GSHHG","https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html"]])||
+       sources.some(s=>sourcesById.has(s.id)||!s.publisher||!s.title||!s.access)||
+       !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
+       routes.some(r=>{
+        const e=expected.get(r.id);
+        return !e||knownRoutes.has(r.id)||r.year!==e[0]||r.start_year!==e[0]||r.end_year!==e[0]||
+         !equal(r.valid_years,[e[0]])||!equal(r.coords,e[1])||!equal(r.segments,e[2])||
+         !equal(r.source_ids,e[3])||!equal(r.endpoint_labels,e[4])||r.date_label!==e[5]||
+         !r.name||!r.note||!r.source_ids.every(id=>sourceIds.has(id))||
+         !equal(r.related_event_ids,[])||r.story_id!==undefined||r.story_entry_event_id!==undefined||r.port_calls!==undefined||
+         r.travel_mode!=="sea"||
+         r.route_kind!=="documented-endpoints-connection"||
+         r.category!=="voyage"||
+         r.certainty!=="documented_endpoint_order_schematic_only"||
+         r.geometry_precision!=="documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions"||
+         r.dash_only!==true||
+         r.position_is_historical_survey!==false||
+         r.historical_control_boundary_verified!==false||
+         r.territorial_claim!==false||
+         r.fill_authorized!==false||
+         r.area_sqkm!==null||
+         r.exclude_from_area_aggregation!==true||
+         r.no_intermediate_stops_implied!==true||
+         r.geometry_status!=="partial_departure_arrival_directions_intermediate_passage_withheld"||
+         r.route_purpose!==e[6]||
+         r.evidence_status!==e[7];
+       }))throw new Error('Batch16 route-only evidence/geometry gate failed');
+    for(const s of sources)sourcesById.set(s.id,s);
+    for(const r of routes){
+     const d=decadeForYear(r.year),base=serialPreviewByDecade.get(d);
+     serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
+    }
+   }catch(error){console.warn('Batch16 route dossiers withheld; existing chronology retained',error);}
+  }
   // Independent historic urban-core date sources; unlike 18C events these
   // are PERIODIC control states, never loaded as area polygons.
   if(preview18cReady){
