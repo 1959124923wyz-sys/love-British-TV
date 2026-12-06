@@ -1,0 +1,68 @@
+name: Gambia guide 779 live Pages visitor verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/live-gambia-guide-779.yml'
+permissions:
+  contents: read
+jobs:
+  visitor-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ATLAS_TEST_URL: https://1959124923wyz-sys.github.io/love-British-TV/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0977697c01c7eb6e3572f9f4d9a0db342184d086
+          persist-credentials: false
+      - name: Compare public HTTP bytes with deployed main
+        run: |
+          python3 - <<'PY'
+          import pathlib,urllib.request,hashlib,time
+          base='https://1959124923wyz-sys.github.io/love-British-TV/'
+          paths=['index.html','app.js','js/history-stories.js','data/stories/serial/index.json','data/stories/serial/e20-t054-gambia-groundnut-tax-labour-1900-1965.json','data/stories/serial/chronology-1920-1929.json','data/stories/serial/chronology-1930-1939.json','data/stories/serial/chronology-1940-1949.json','data/stories/serial/chronology-1960-1969.json','data/twentieth-century-spatial-1920-1929.geojson','data/twentieth-century-spatial-1940-1949.geojson']
+          for p in paths:
+              expected=pathlib.Path(p).read_bytes()
+              for i in range(12):
+                  try:
+                      req=urllib.request.Request(base+('' if p=='index.html' else p)+'?verify=0977697c01c7eb6e3572f9f4d9a0db342184d086',headers={'User-Agent':'Atlas release QA','Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req,timeout=25) as res:
+                          assert res.status==200 and res.geturl().startswith(base)
+                          actual=res.read()
+                      assert actual==expected,'content mismatch'
+                      print('PASS HTTP 200 exact bytes',p,hashlib.sha256(actual).hexdigest(),flush=True)
+                      break
+                  except Exception as exc:
+                      print('Attempt',i+1,p,repr(exc),flush=True);time.sleep(10)
+              else:raise SystemExit('LIVE SITE VERIFICATION FAILED '+p)
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Actual anonymous desktop Chrome map and reading path
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('scripts/browser_gambia_political_guide.py')
+          s=p.read_text()
+          anchor="    assert len(article.find_elements(By.CSS_SELECTOR,'.story-section'))==12"
+          assert s.count(anchor)==1, anchor
+          s=s.replace(anchor,anchor+chr(10)+chr(10).join(["    body=article.text","    for term in ['人民进步党','保护国名册','1963年10月4日','逐选区']:","        assert term in body, term","    print('PASS live rendered body: 12 sections, party, register dispute, autonomy and constituency wording',flush=True)","    print('LIVE browser',driver.capabilities.get('browserVersion'),'viewport',js('return [innerWidth,innerHeight]'),'URL',driver.current_url,flush=True)","    js(\"arguments[0].scrollIntoView({block:'center',behavior:'instant'})\",article.find_elements(By.CSS_SELECTOR,'.story-section')[-1])","    driver.save_screenshot(str(out/'gambia-political-guide-body.png'))"]))
+          anchor="        assert js(\"return window.atlasReadViewport().zoom\")==zoom"
+          assert s.count(anchor)==1, anchor
+          s=s.replace(anchor,anchor+chr(10)+chr(10).join(["        print('LIVE location',eid,js('return {year:window.atlasStoryBridge.currentYear(),viewport:window.atlasReadViewport()}'),flush=True)"]))
+          anchor="        print('PASS guide map/year, archive, return focus',eid,flush=True)"
+          assert s.count(anchor)==1, anchor
+          s=s.replace(anchor,anchor+chr(10)+chr(10).join(["        print('LIVE return focus',js('return document.activeElement?.dataset.storyIndexEvent'),flush=True)"]))
+          compile(s,str(p),'exec')
+          p.write_text(s)
+          PY
+          python3 scripts/browser_gambia_political_guide.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gambia-779-live-visitor-screenshots
+          path: browser-smoke-results/gambia-political-guide-*.png
+          if-no-files-found: ignore
