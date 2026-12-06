@@ -1,0 +1,43 @@
+name: E18 T05 isolated publication migration rehearsal
+on:
+  pull_request:
+    paths:
+      - 'docs/research/E18_T05_PUBLICATION_MIGRATION_CANDIDATE_20261206.json'
+      - 'docs/research/E18_T05_PUBLICATION_MIGRATION_CHECKLIST_20261206.md'
+      - 'scripts/test_e18_t05_publication_migration_fixture.py'
+      - '.github/workflows/e18-t05-publication-migration-fixture.yml'
+permissions:
+  contents: read
+jobs:
+  preservation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch pinned review only; no approval or deployment
+        run: git fetch origin refs/pull/798/head
+      - name: Static rehearsal, source and registry contracts in disposable worktree
+        run: python3 scripts/test_e18_t05_publication_migration_fixture.py
+  desktop:
+    needs: preservation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git fetch origin refs/pull/798/head
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install selenium==4.28.1
+      - name: FIXTURE ONLY — blocked, hypothetical publication, preview regression and withdrawal
+        run: python3 scripts/test_e18_t05_publication_migration_fixture.py --browser --report-dir "${RUNNER_TEMP}/t05-fixture-results"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t05-isolated-rehearsal-not-production
+          path: ${{ runner.temp }}/t05-fixture-results
+          if-no-files-found: ignore
