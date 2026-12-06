@@ -28,17 +28,29 @@ def home(p,w,h,year):
     p.goto(BASE+'?review18c=1&review19c=1&year='+str(year),wait_until='domcontentloaded',timeout=90000)
     p.wait_for_function("(y)=>document.getElementById('workspace')?.dataset.atlasReady==='true'&&!!window.HistoryStories&&!!document.getElementById('atlasMobileLegendToggle')&&atlasStoryBridge.currentYear()===y",arg=year,timeout=240000)
     wait_map(p)
-def drag(p,ctx,dx=46,dy=18):
+    assert p.evaluate("matchMedia('(pointer:coarse)').matches"),'test requires a coarse primary pointer'
+def drag(p,session,dx=46,dy=18):
     b=p.locator('#map').bounding_box();x=int(b['x']+b['width']*.57);y=int(b['y']+b['height']*.63)
-    before=state(p);s=ctx.new_cdp_session(p)
-    try:
-        s.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
-        for k in range(1,7):
-            s.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x+dx*k/6,'y':y+dy*k/6}]});p.wait_for_timeout(60)
-        s.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
-    finally:s.detach()
+    before=state(p)
+    session.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y,'id':0}]})
+    for k in range(1,7):
+        session.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x+dx*k/6,'y':y+dy*k/6,'id':0}]});p.wait_for_timeout(60)
+    session.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
     p.wait_for_timeout(900)
+    assert p.evaluate("matchMedia('(pointer:coarse)').matches"),'touch emulation lost its coarse pointer'
     assert not same_map(before,state(p)),('touch pan did not move map',before,state(p))
+def pinch(p,session):
+    b=p.locator('#map').bounding_box();x=int(b['x']+b['width']*.58);y=int(b['y']+b['height']*.64)
+    before=state(p)
+    def points(d):return [{'x':x-d,'y':y,'id':0},{'x':x+d,'y':y,'id':1}]
+    session.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':points(20)})
+    for d in [25,35,45,55,65]:
+        session.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':points(d)});p.wait_for_timeout(50)
+    session.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    p.wait_for_function("(z)=>atlasReadViewport().zoom>z",arg=before['zoom'],timeout=6000)
+    p.wait_for_timeout(800)
+    assert p.evaluate("matchMedia('(pointer:coarse)').matches"),'pinch lost coarse pointer emulation'
+    print('PINCH ZOOM',before['zoom'],'->',state(p)['zoom'],flush=True)
 def place_map(p,eid):
     # Use the existing list-to-map action only to prepare the geographic viewport.
     tap(p,'#mobileEventsToggle')
@@ -99,8 +111,8 @@ def reading(p):
     b=p.locator('#dossierBody');b.evaluate('(e)=>e.scrollTop=620');p.wait_for_timeout(120)
     s=b.evaluate('(e)=>e.scrollTop');assert s>0
     return s
-def cabot_case(p,ctx,w,h):
-    home(p,w,h,1497);place_map(p,'bristol-sail-1497');drag(p,ctx)
+def cabot_case(p,session,w,h):
+    home(p,w,h,1497);place_map(p,'bristol-sail-1497');drag(p,session)
     original=marker_entry(p,'bristol-sail-1497',CABOT)
     scroll=reading(p)
     peek(p);peekstate=state(p)
@@ -113,8 +125,10 @@ def cabot_case(p,ctx,w,h):
     tap(p,'[data-mobile-story-map="departure-1498"]')
     p.wait_for_function("atlasStoryBridge.currentYear()===1498&&atlasStoryBridge.activeFocusId()==='departure-1498'")
     p.wait_for_timeout(1400)
-    drag(p,ctx,60,-30)
+    drag(p,session,60,-30)
+    pinch(p,session)
     explored=state(p)
+    assert explored['zoom']!=original['zoom'],'exercise a genuinely changed zoom'
     resume(p)
     assert p.evaluate('atlasStoryBridge.currentYear()')==1498
     # A deliberate peek/resume must keep the explored map, but explicit return must restore origin.
@@ -126,8 +140,8 @@ def cabot_case(p,ctx,w,h):
     peek(p);after=state(p)
     p.screenshot(path=str(OUT/f'mobile-origin-cabot-{w}x{h}.png'))
     assert after['year']==original['year'] and same_map(original,after),('explicit return lost origin map',original,after)
-def older_case(p,ctx,w,h):
-    home(p,w,h,1857);place_map(p,'E19-AWD-1856-ANNEX');drag(p,ctx,35,8)
+def older_case(p,session,w,h):
+    home(p,w,h,1857);place_map(p,'E19-AWD-1856-ANNEX');drag(p,session,35,8)
     original=marker_entry(p,'E19-AWD-1856-ANNEX',AWADH)
     reading(p);peek(p);resume(p)
     tap(p,'[data-story-return]')
@@ -142,8 +156,12 @@ with sync_playwright() as pw:
         for name,fn in [('cabot',cabot_case),('older',older_case)]:
             ctx=browser.new_context(viewport={'width':w,'height':h},is_mobile=True,has_touch=True,device_scale_factor=2)
             p=ctx.new_page()
+            # Keep the CDP session alive: detaching reset the browser touch profile
+            # and made pointer:coarse false in the previous landscape simulation.
+            session=ctx.new_cdp_session(p)
+            session.send('Emulation.setTouchEmulationEnabled',{'enabled':True,'maxTouchPoints':5})
             try:
-                fn(p,ctx,w,h);print(f'PASS ORIGIN {name} {w}x{h}',flush=True)
+                fn(p,session,w,h);print(f'PASS ORIGIN {name} {w}x{h}',flush=True)
             except Exception as exc:
                 failures.append(f'{name}-{w}x{h}');print(f'FAIL ORIGIN {name} {w}x{h}: {exc}',flush=True);traceback.print_exc()
                 p.screenshot(path=str(OUT/f'mobile-origin-failure-{name}-{w}x{h}.png'))
