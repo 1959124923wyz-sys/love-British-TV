@@ -1,0 +1,252 @@
+{
+  "schema": "atlas-publication-migration-candidate-v1",
+  "candidate_state": "pending_formal_approval",
+  "topic_id": "E18-T05-GARIFUNA-STVINCENT-WAR-DEPORTATION-1763-1797",
+  "content_pr": 798,
+  "frozen_commit": "7d66ad4f237bbc995f0310f456c60d78680fc38f",
+  "preparation_base": "6267dc8838ad0ef3844f02aa68de8eb043518112",
+  "review_recommendation": {
+    "state": "recommended_for_historical_evidence_release",
+    "reported_by": "user",
+    "reviewer_role": "总控1",
+    "formal_approval": false,
+    "reference": "https://chatgpt.com/g/g-p-6acb97da0ba08191857a188b88260ae8-ai-ying-tv/c/6b152462-743c-83e9-910c-3f1e07fbc6a7"
+  },
+  "approval_record": {
+    "decision": null,
+    "approver": null,
+    "approved_commit": null,
+    "evidence_reference": null,
+    "approved_at": null
+  },
+  "production_entry_enabled": false,
+  "frozen_git_blobs": {
+    "data/stories/serial/e18-t05-garifuna-forced-exile-1763-1797.json": "ac52ca207001406fbca8265d9b02c85ce6efbb42",
+    "data/stories/serial/chronology-preview-garifuna-1763-1797.json": "deb6c66edc2bfc716f173464564a4771b6017ea1",
+    "research/continuity/1763-1797-garifuna/BRITISH_GARIFUNA_EXILE_LAND_CONTROL_TRANSITIONS.json": "dbb1c9ea3bd2f8cf4d44347519d4df8940f6aba2",
+    "docs/research/E18_T05_PUBLICATION_EVIDENCE_20261206.md": "0ec7c934674fb1d38e87108c2ac3b9486a035461",
+    "scripts/test_18c_garifuna_deportation_map.js": "189c98e1cc5b73a0492c4400770d894b0e172416",
+    "scripts/browser_e18_t05_publication_gate.py": "662b8fd4d5ade429ee5ebbe5cb5d53e457df5f43",
+    ".github/workflows/garifuna-geography-guide.yml": "dac1058110e3642d34a4ef55a764ad604cb5d40b",
+    "research/18c/consolidated/series/T05.json": "9da2cf16ac466180aea79b98c8d606903bb8a00e",
+    "research/18c/consolidated/COMPLETE_1126_ARCHIVE_CROSSWALK.csv": "5a676f9735d8195d0328e42e9127f7b4a278f5fd",
+    "research/18c/consolidated/18C_Consolidated_Research_Handoff_20261108.zip": "6de1e1fa0b592237820dc0791c20d6f5a3a80dfd"
+  },
+  "overlay_paths": [
+    "data/stories/serial/e18-t05-garifuna-forced-exile-1763-1797.json",
+    "data/stories/serial/chronology-preview-garifuna-1763-1797.json",
+    "research/continuity/1763-1797-garifuna/BRITISH_GARIFUNA_EXILE_LAND_CONTROL_TRANSITIONS.json",
+    "docs/research/E18_T05_PUBLICATION_EVIDENCE_20261206.md",
+    "scripts/test_18c_garifuna_deportation_map.js",
+    "scripts/browser_e18_t05_publication_gate.py"
+  ],
+  "preserved": {
+    "sections": 26,
+    "paragraphs": 79,
+    "source_records": 28,
+    "events": 23,
+    "points": 13,
+    "unlocated": 10,
+    "original_candidate_ids": 9,
+    "original_A_keys": 5,
+    "polygons": 0,
+    "routes": 0,
+    "verified_death_total": null
+  },
+  "proposed_registry_fields": {
+    "id": "E18-T05-GARIFUNA-STVINCENT-WAR-DEPORTATION-1763-1797",
+    "title": "1763—1797年圣文森特：英军镇压Garifuna、强迫流放Balliceaux与Roatán",
+    "origin_year": 1763,
+    "historical_end_year": 1797,
+    "period": "1763—1797年",
+    "region": "圣文森特、Balliceaux、洪都拉斯Roatán与Trujillo",
+    "research_window": {
+      "start_year": 1763,
+      "end_year": 1797
+    },
+    "article_file": "data/stories/serial/e18-t05-garifuna-forced-exile-1763-1797.json",
+    "event_ids": [
+      "E18C-GAR-1763-PARIS-CLAIM",
+      "E18C-GAR-1767-SLAVE-PROPERTY-LAW",
+      "E18C-GAR-1773-ANGLO-CARIB-TREATY",
+      "E18C-GAR-1795-MAR8-RISING",
+      "E18C-GAR-1795-SECOND-CARIB-WAR",
+      "E18C-GAR-1795-DORSETSHIRE-TAKEN",
+      "E18C-GAR-1795-CHATOYER-KILLED",
+      "E18C-GAR-1795-ROEBUCK-SHELLS",
+      "E18C-GAR-1795-SETON-EXTIRPATION",
+      "E18C-GAR-1795-CALLIAQUA-ASSAULT",
+      "E18C-GAR-1795-MAY-DORSETSHIRE-RECOVERED",
+      "E18C-GAR-1795-JUN-VIGIE-BATTLE",
+      "E18C-GAR-1795-CHATEAUBELAIR-BOMBARDMENT",
+      "E18C-GAR-1795-DEC-RESISTANCE-STANDS",
+      "E18C-GAR-1796-JUN-SURRENDER",
+      "E18C-GAR-1796-BALICEAUX-MASS-DETENTION",
+      "E18C-GAR-1796-BALICEAUX-MORTALITY",
+      "E18C-GAR-1796-COUNT-CONFLICTS",
+      "E18C-GAR-1797-MAR11-2248-EMBARK",
+      "E18C-GAR-1797-APR-ROATAN-ARRIVE",
+      "E18C-GAR-1797-ROSSI-SPANISH-TALKS",
+      "E18C-GAR-1797-TRUJILLO-REBUILD",
+      "E18C-GAR-1797-OCT-206-ON-ROATAN"
+    ],
+    "segments": [],
+    "predecessor_ids": [
+      "E6-T08"
+    ],
+    "successor_ids": [],
+    "source_register_path": "docs/research/E18_T05_PUBLICATION_EVIDENCE_20261206.md"
+  },
+  "point_years": [
+    {
+      "id": "E18C-GAR-1763-PARIS-CLAIM",
+      "year": 1763,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "E18C-GAR-1767-SLAVE-PROPERTY-LAW",
+      "year": 1767,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "E18C-GAR-1773-ANGLO-CARIB-TREATY",
+      "year": 1773,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "E18C-GAR-1795-MAR8-RISING",
+      "year": 1795,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "E18C-GAR-1795-SECOND-CARIB-WAR",
+      "year": 1795,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "E18C-GAR-1795-DORSETSHIRE-TAKEN",
+      "year": 1795,
+      "lat": 13.15527,
+      "lng": -61.22742
+    },
+    {
+      "id": "E18C-GAR-1795-CHATOYER-KILLED",
+      "year": 1795,
+      "lat": 13.15527,
+      "lng": -61.22742
+    },
+    {
+      "id": "E18C-GAR-1795-ROEBUCK-SHELLS",
+      "year": 1795,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "E18C-GAR-1795-SETON-EXTIRPATION",
+      "year": 1795,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "E18C-GAR-1795-CALLIAQUA-ASSAULT",
+      "year": 1795,
+      "lat": 13.12867,
+      "lng": -61.19178
+    },
+    {
+      "id": "E18C-GAR-1795-MAY-DORSETSHIRE-RECOVERED",
+      "year": 1795,
+      "lat": 13.15527,
+      "lng": -61.22742
+    },
+    {
+      "id": "E18C-GAR-1795-JUN-VIGIE-BATTLE",
+      "year": 1795,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "E18C-GAR-1795-CHATEAUBELAIR-BOMBARDMENT",
+      "year": 1795,
+      "lat": 13.29069,
+      "lng": -61.24043
+    },
+    {
+      "id": "E18C-GAR-1795-DEC-RESISTANCE-STANDS",
+      "year": 1795,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "E18C-GAR-1796-JUN-SURRENDER",
+      "year": 1796,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "E18C-GAR-1796-BALICEAUX-MASS-DETENTION",
+      "year": 1796,
+      "lat": 12.94773,
+      "lng": -61.14522
+    },
+    {
+      "id": "E18C-GAR-1796-BALICEAUX-MORTALITY",
+      "year": 1796,
+      "lat": 12.94773,
+      "lng": -61.14522
+    },
+    {
+      "id": "E18C-GAR-1796-COUNT-CONFLICTS",
+      "year": 1796,
+      "lat": 12.94773,
+      "lng": -61.14522
+    },
+    {
+      "id": "E18C-GAR-1797-MAR11-2248-EMBARK",
+      "year": 1797,
+      "lat": 12.94773,
+      "lng": -61.14522
+    },
+    {
+      "id": "E18C-GAR-1797-APR-ROATAN-ARRIVE",
+      "year": 1797,
+      "lat": 16.37219,
+      "lng": -86.42807
+    },
+    {
+      "id": "E18C-GAR-1797-ROSSI-SPANISH-TALKS",
+      "year": 1797,
+      "lat": 16.37219,
+      "lng": -86.42807
+    },
+    {
+      "id": "E18C-GAR-1797-TRUJILLO-REBUILD",
+      "year": 1797,
+      "lat": 15.9174115,
+      "lng": -85.95262764
+    },
+    {
+      "id": "E18C-GAR-1797-OCT-206-ON-ROATAN",
+      "year": 1797,
+      "lat": 16.37219,
+      "lng": -86.42807
+    }
+  ],
+  "required_release_files": [
+    "data/stories/serial/index.json",
+    "data/stories/serial/e18-t05-garifuna-forced-exile-1763-1797.json",
+    "data/stories/serial/chronology-preview-garifuna-1763-1797.json",
+    "app.js",
+    "scripts/test_serial_story_contract.js",
+    "scripts/test_18c_garifuna_deportation_map.js",
+    ".github/workflows/garifuna-geography-guide.yml",
+    "scripts/browser_e18_t05_publication_gate.py"
+  ],
+  "preview_index_policy": "leave entire preview index byte-identical; published registry registers before preview, duplicate ID ignored",
+  "fixture_only": true
+}
