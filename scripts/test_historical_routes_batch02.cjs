@@ -5,10 +5,28 @@ const base='622c76b7a562f7ef13a332515e6e98ace94c413f';
 const read=p=>fs.readFileSync(p,'utf8'),old=p=>cp.execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
 const file='data/historical-routes-batch02.json',data=JSON.parse(read(file));
 const app=read('app.js'),prior=old('app.js'),begin='  // Public archive-backed route dossiers only:',end='  // Independent historic urban-core date sources;';
-const a=app.indexOf(begin),b=app.indexOf(end,a);
+// The original isolation proof applies to the original batch02 PR. After its
+// publication, later disjoint batches must preserve the exact approved data
+// and loader bytes rather than be mistaken for changes to batch02.
+const published='e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e';
+const descendant=cp.spawnSync('git',['merge-base','--is-ancestor',published,'HEAD']).status===0;
+const approved=p=>cp.execFileSync('git',['show',published+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
+const a=app.indexOf(begin);
+let b=app.indexOf(end,a);
 assert(a>=0&&b>a);
-assert.equal(app.slice(0,a)+app.slice(b),prior,'Only isolated loader may change app.js');
-assert.equal(read('index.html').replace('-atlantic-route-dossiers-batch02-20261206',''),old('index.html'));
+if(descendant){
+ const frozen=approved('app.js'),fa=frozen.indexOf(begin),fb=frozen.indexOf(end,fa);
+ assert(fa>=0&&fb>fa);
+ const block=frozen.slice(fa,fb);
+ b=a+block.length;
+ assert.equal(app.slice(a,b),block,'Published batch02 loader changed');
+ assert.equal(read(file),approved(file),'Published batch02 evidence/geometry changed');
+ assert.equal(read('docs/research/HISTORICAL_ROUTES_BATCH02_20261206.md'),approved('docs/research/HISTORICAL_ROUTES_BATCH02_20261206.md'));
+ assert(read('index.html').includes('-atlantic-route-dossiers-batch02-20261206'),'Batch02 app version marker lost');
+}else{
+ assert.equal(app.slice(0,a)+app.slice(b),prior,'Only isolated loader may change app.js');
+ assert.equal(read('index.html').replace('-atlantic-route-dossiers-batch02-20261206',''),old('index.html'));
+}
 new vm.Script(app,{filename:'app.js'});
 const clean=require('../js/atlas-reader-copy.js').clean;
 const B=[51.4545,-2.5879],N=[4.57032,6.97427],K=[17.33653,-62.75769],C=[13.08787,-59.61475];
@@ -37,7 +55,7 @@ for(const [id,years,coords,archive,facts] of checks){
  console.log('PASS',id,visible);
 }
 const allowed=['app.js','index.html',file,'docs/research/HISTORICAL_ROUTES_BATCH02_20261206.md','scripts/test_historical_routes_batch02.cjs','scripts/browser_historical_routes_batch02.py','.github/workflows/historical-routes-batch02.yml'].sort();
-assert.deepEqual(cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n').sort(),allowed,'No unrelated story, chronology, shared index or spatial mutation');
+if(!descendant)assert.deepEqual(cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n').sort(),allowed,'No unrelated story, chronology, shared index or spatial mutation');
 // Run the exact inserted loader (not a second mock implementation) in an isolated VM.
 async function load(payload,ok=true){
  const event={id:'old-event'},route={id:'old-route'},source={id:'old-source'};
