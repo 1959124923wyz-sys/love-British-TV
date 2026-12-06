@@ -1,0 +1,52 @@
+{
+  "schema": "atlas-withheld-historical-route-research-v1",
+  "scope": "research_only_not_loaded",
+  "map_eligible": false,
+  "route": {
+    "id": "B04-1879-LEONIDAS-CALCUTTA-LEVUKA",
+    "year": 1879,
+    "name": "Leonidas号｜加尔各答至莱武卡（远洋段候选）",
+    "coords": [
+      [
+        22.5646,
+        88.3427
+      ],
+      [
+        -17.68338,
+        178.83453
+      ]
+    ],
+    "source_ids": [
+      "B04-NLA-PASSES",
+      "B04-NLA-IMAGE",
+      "B04-LAL-LEONIDAS"
+    ],
+    "note": "NLA通行证目录：Leonidas，15 May 1879，登记号1–463，mfm G7502。原始数字影像打开失败，未逐份核阅。Brij V. Lal据档案研究：1月28日Calcutta清关，出Hooghly后出现疾病，5月14日莱武卡外海、翌日港内；与NLA目录日期的指涉区别。未获同航次跨洋方向证据，不绘远洋线。既有E19-ROUTE-1879-LEVUKA-YANUCA-QUARANTINE为5月25—26日检疫转运，完全保留，不重复。"
+  },
+  "sources": [
+    {
+      "id": "B04-NLA-PASSES",
+      "publisher": "National Library of Australia",
+      "title": "Indian emigration passes to Fiji, 1879–1916",
+      "url": "https://www.library.gov.au/research/family-history/family-history-research-guide/indian-emigration-passes-fiji-1879-1916",
+      "access": "目录核Leonidas、15 May、1–463、mfm G7502；号码非人数断言。",
+      "kind": "archive_catalogue"
+    },
+    {
+      "id": "B04-NLA-IMAGE",
+      "publisher": "National Library of Australia",
+      "title": "Leonidas emigration passes digitised record",
+      "url": "https://nla.gov.au/nla.obj-2808546819",
+      "access": "影像打开失败，未称已阅原证。",
+      "kind": "archive_image_unread"
+    },
+    {
+      "id": "B04-LAL-LEONIDAS",
+      "publisher": "Australian National University Press / Brij V. Lal",
+      "title": "The Voyage of the Leonidas，印页143–145",
+      "url": "https://press-files.anu.edu.au/downloads/press/p212781/pdf/8.-The-Voyage-of-the-Leonidas.pdf",
+      "access": "阅读PDF正文及页图；同航次起讫和疾病记载，未见足以绘跨洋方向的连续航海证据。",
+      "kind": "archival_historical_study"
+    }
+  ]
+}

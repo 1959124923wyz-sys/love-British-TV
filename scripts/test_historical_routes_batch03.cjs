@@ -7,10 +7,17 @@ assert.equal(cp.spawnSync('git',['merge-base','--is-ancestor',base,'HEAD']).stat
 const read=p=>fs.readFileSync(p,'utf8'),old=p=>cp.execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
 const file='data/historical-routes-batch03.json',data=JSON.parse(read(file));
 const app=read('app.js'),prior=old('app.js'),begin='  // Third batch: independent named-endpoint dossiers',end='  // Independent historic urban-core date sources;';
-const a=app.indexOf(begin),b=app.indexOf(end,a);
-assert(a>=0&&b>a);
-assert.equal(app.slice(0,a)+app.slice(b),prior,'Only isolated loader may change app.js; both prior batch loaders untouched');
-assert.equal(read('index.html').replace('-historical-route-dossiers-batch03-20261206-water-only-r20-withheld',''),old('index.html'));
+const published='59315f0ccef67cedc50bc12c02b948f74ba3fca6';
+const pub=cp.spawnSync('git',['merge-base','--is-ancestor',published,'HEAD']).status===0;
+const show=(rev,p)=>cp.execFileSync('git',['show',rev+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
+const historicalApp=pub?show(published,'app.js'):app;
+const ha=historicalApp.indexOf(begin),hb=historicalApp.indexOf(end,ha);
+const a=app.indexOf(begin),b=a+(hb-ha);
+assert(ha>=0&&hb>ha&&a>=0);
+assert.equal(app.slice(a,b),historicalApp.slice(ha,hb),'Published batch03 loader unchanged');
+assert.equal(historicalApp.slice(0,ha)+historicalApp.slice(hb),prior,'Original batch03 scope proof');
+assert.equal((pub?show(published,'index.html'):read('index.html')).replace('-historical-route-dossiers-batch03-20261206-water-only-r20-withheld',''),old('index.html'));
+assert(read('index.html').includes('-historical-route-dossiers-batch03-20261206-water-only-r20-withheld'));
 new vm.Script(app,{filename:'app.js'});
 const clean=require('../js/atlas-reader-copy.js').clean;
 const checks=[
@@ -46,7 +53,7 @@ const frozen={
  [heldFile]:'92dcbb12f2a6e5f9459823ee64b19d5c7feb25d5',
  'scripts/audit_historical_routes_batch03_water.py':'2871af4f8258c3029999049d6e3e0bb6832159ca'
 };
-for(const [path,sha] of Object.entries(frozen))assert.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),sha,'Correction payload changed: '+path);
+for(const [path,sha] of Object.entries(frozen))assert.equal(cp.execFileSync('git',pub&&['app.js','index.html'].includes(path)?['rev-parse',published+':'+path]:['hash-object',path],{encoding:'utf8'}).trim(),sha,'Correction payload changed: '+path);
 assert.deepEqual(held.route,previous.routes.find(r=>r.id===held.route.id),'Original R20 dossier preserved exactly');
 for(const source of previous.sources){
  const now=refs.get(source.id)||held.sources.find(s=>s.id===source.id);
@@ -80,7 +87,7 @@ assert.equal(refs.get('B03-CSM-ARRIVAL').url,'https://www.colonialsociety.org/pu
 assert.equal(refs.get('B03-PARKS-MIGRATION').url,'https://parks.canada.ca/culture/designation/evenement-event/migrations-sierra-leone');
 assert.equal(held.sources.find(s=>s.id==='B03-RMG-LOG').url,'https://www.rmg.co.uk/collections/archive/rmgc-object-565176');
 const allowed=['app.js','index.html',file,'docs/research/HISTORICAL_ROUTES_BATCH03_20261206.md','scripts/test_historical_routes_batch03.cjs','scripts/browser_historical_routes_batch03.py','.github/workflows/historical-routes-batch03.yml','scripts/test_historical_routes_batch02.cjs','scripts/browser_historical_routes_batch02.py',heldFile,'scripts/audit_historical_routes_batch03_water.py','scripts/test_historical_routes_batch01.cjs'].sort();
-assert.deepEqual(cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n').sort(),allowed,'No unrelated story, chronology, existing route data, shared index, approval or spatial mutation');
+assert.deepEqual(cp.execFileSync('git',['diff','--name-only',base,pub?published:'HEAD'],{encoding:'utf8'}).trim().split('\n').sort(),allowed,'No unrelated story, chronology, existing route data, shared index, approval or spatial mutation');
 // Preserve the existing event coordinates used as modern anchors and prior route source records.
 const at=(path,id)=>JSON.parse(read(path)).events.find(e=>e.id===id);
 const xy=e=>[e.lat,e.lng];
