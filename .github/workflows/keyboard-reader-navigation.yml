@@ -1,0 +1,30 @@
+name: Desktop keyboard reader navigation
+on:
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'js/history-stories.js'
+      - 'index.html'
+      - 'scripts/browser_keyboard_reader_navigation.py'
+      - '.github/workflows/keyboard-reader-navigation.yml'
+permissions:
+  contents: read
+jobs:
+  keyboard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/keyboard-atlas.log 2>&1 &
+          python3 scripts/browser_keyboard_reader_navigation.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: keyboard-reader-desktop
+          path: browser-smoke-results/keyboard-*.png
+          if-no-files-found: ignore
