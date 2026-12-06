@@ -50,6 +50,113 @@ def verify_return(d,y,s,e):
     click(d,'[data-story-open="'+s+'"]')
     article(d,y,s)
 
+
+def reading_position(d):
+    return js(d,"""
+        const body=document.getElementById('dossierBody'), top=body.getBoundingClientRect().top+body.clientTop;
+        const section=[...body.querySelectorAll('.major-story-article .story-section')].find(s=>{
+            const r=s.getBoundingClientRect();return r.top<=top+2&&r.bottom>top+2;
+        });
+        return {scroll:body.scrollTop,section:section?.id||null,offset:section?top-section.getBoundingClientRect().top:0};
+    """)
+def scroll_to_section(d,section_id):
+    js(d,"""
+        const body=document.getElementById('dossierBody'), section=document.getElementById(arguments[0]);
+        body.scrollTop+=section.getBoundingClientRect().top-body.getBoundingClientRect().top-body.clientTop+32;
+    """,section_id)
+    WebDriverWait(d,10).until(lambda _:reading_position(d)['section']==section_id)
+    return reading_position(d)
+
+RESUME_KEY='atlas.reader.reload.v1'
+def assert_top(d):
+    time.sleep(.4)
+    assert reading_position(d)['scroll']<=2,reading_position(d)
+
+def resume_case(y,s,e,section_id):
+    d=browser()
+    try:
+        link=expected(y,s,e)
+        d.get(link);ready(d,y);article(d,y,s)
+        assert_top(d)
+        if y==1847:
+            # Reuse the existing nested chronology state when present.
+            nested=js(d,"""
+                const n=document.querySelector('.story-chronology');
+                n.open=true;const list=n.querySelector('.story-chronology-scroll');
+                list.scrollTop=140;return list.scrollTop;
+            """)
+            assert nested>0
+        before=scroll_to_section(d,section_id)
+        assert before['scroll']>200
+        assert js(d,"return sessionStorage.getItem(arguments[0])===null",RESUME_KEY)
+        d.save_screenshot(str(OUT/f'early-share-resume-{y}-before.png'))
+        d.refresh();ready(d,y);article(d,y,s)
+        WebDriverWait(d,10).until(lambda _:reading_position(d)['section']==section_id)
+        time.sleep(.5)
+        after=reading_position(d)
+        same_link(d.current_url,y,s,e)
+        assert after['section']==before['section'],(before,after)
+        assert abs(after['offset']-before['offset'])<=10,(before,after)
+        assert js(d,"return sessionStorage.getItem(arguments[0])===null",RESUME_KEY)
+        if y==1847:
+            assert js(d,"return document.querySelector('.story-chronology').open")
+            assert abs(js(d,"return document.querySelector('.story-chronology-scroll').scrollTop")-nested)<=2
+        d.save_screenshot(str(OUT/f'early-share-resume-{y}-after.png'))
+        print(f'PASS resume {y}: before={before}, after={after}',flush=True)
+        # Repeat after a desktop resize, with the same anchor rather than stale pixels.
+        d.set_window_size(1440,900)
+        time.sleep(.4)
+        before=scroll_to_section(d,section_id)
+        d.refresh();ready(d,y);article(d,y,s)
+        WebDriverWait(d,10).until(lambda _:reading_position(d)['section']==section_id)
+        time.sleep(.4)
+        assert abs(reading_position(d)['offset']-before['offset'])<=10
+        same_link(d.current_url,y,s,e)
+        # Even with a cloned sessionStorage snapshot, opener-created new tabs are
+        # ordinary navigations, not reloads. Simulate the snapshot only for this
+        # isolation fixture; both actual reload checks above used native pagehide.
+        js(d,"window.dispatchEvent(new PageTransitionEvent('pagehide'))")
+        assert js(d,"return sessionStorage.getItem(arguments[0])!==null",RESUME_KEY)
+        original=d.current_window_handle
+        js(d,"window.open(arguments[0],'_blank')",link)
+        WebDriverWait(d,15).until(lambda _:len(d.window_handles)==2)
+        d.switch_to.window(next(h for h in d.window_handles if h!=original))
+        ready(d,y);article(d,y,s);assert_top(d)
+        assert js(d,"return sessionStorage.getItem(arguments[0])===null",RESUME_KEY)
+        d.close();d.switch_to.window(original)
+        # Leaving via the normal reader action and opening the same article anew
+        # must not revive a previous scroll position.
+        verify_return(d,y,s,e);assert_top(d)
+        d.refresh();ready(d,y);article(d,y,s);assert_top(d)
+        print(f'PASS isolation {y}: repeat reload, cloned new tab, return/reopen at top',flush=True)
+    except Exception:
+        d.save_screenshot(str(OUT/f'early-share-resume-{y}-failure.png'));raise
+    finally:d.quit()
+    # New profile visiting the identical share link never receives the snapshot.
+    d=browser()
+    try:
+        d.get(link);ready(d,y);article(d,y,s);assert_top(d)
+        same_link(d.current_url,y,s,e)
+        print(f'PASS fresh visitor {y}: article opens at top',flush=True)
+    finally:d.quit()
+
+resume_case(1568,CASES[1][1],CASES[1][2],'story-section-capture')
+resume_case(1847,CASES[2][1],CASES[2][2],'story-section-t10-06')
+
+# Storage denial is an optional capability failure, not a reader failure.
+d=browser()
+try:
+    d.execute_cdp_cmd('Page.addScriptToEvaluateOnNewDocument',{'source':"""
+        Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('blocked','SecurityError')}});
+    """})
+    y,s,e=CASES[2]
+    d.get(expected(y,s,e));ready(d,y);article(d,y,s)
+    scroll_to_section(d,'story-section-t10-06')
+    d.refresh();ready(d,y);article(d,y,s);assert_top(d)
+    verify_return(d,y,s,e)
+    print('PASS storage denial: share, refresh and return remain usable',flush=True)
+finally:d.quit()
+
 # Visible does not imply published. In particular, the 18C Cape predecessor
 # remains a research preview even in the default anonymous reader.
 EXCLUDED=[
