@@ -512,7 +512,8 @@ function openCollection(items,title){
  openPanel('dossier');
  $('dossierBody').querySelectorAll('.cluster-entry').forEach(btn=>btn.addEventListener('click',()=>{const x=choices[Number(btn.dataset.record)];openDossier(x.item,x.type)}));
 }
-function resetDossier(event){
+function resetDossier(){
+ const event=arguments[0];
  const keyboard=!isCompactMap()&&event?.detail===0;
  const prior=selected||keyboardEventListOrigin;
  keyboardEventListOrigin=null;
