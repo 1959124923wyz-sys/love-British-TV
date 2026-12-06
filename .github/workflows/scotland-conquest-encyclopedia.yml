@@ -1,0 +1,52 @@
+name: Scotland conquest encyclopedia integrity
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e6-t04-scotland-conquest-prisoners-1650-1652.json'
+      - 'scripts/test_scotland_conquest_encyclopedia.cjs'
+      - 'scripts/browser_scotland_conquest_encyclopedia.py'
+      - '.github/workflows/scotland-conquest-encyclopedia.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check exact article scope and original historical contracts
+        env:
+          ATLAS_EDITOR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only "$ATLAS_EDITOR_BASE" HEAD | sort > /tmp/scotland-changes
+          printf '%s\n' 'data/stories/serial/e6-t04-scotland-conquest-prisoners-1650-1652.json' 'scripts/test_scotland_conquest_encyclopedia.cjs' 'scripts/browser_scotland_conquest_encyclopedia.py' '.github/workflows/scotland-conquest-encyclopedia.yml' | sort > /tmp/scotland-allowed
+          diff -u /tmp/scotland-allowed /tmp/scotland-changes
+          node scripts/test_scotland_conquest_encyclopedia.cjs
+          node scripts/test_editor20_scotland_conquest_pow.js
+          node scripts/test_serial_story_contract.js
+          node scripts/test_atlas_47_public_copy_guard.js
+          node scripts/lint_atlas_47_frontend_copy.js
+  desktop:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install selenium==4.28.1
+      - name: All twelve original ordinary desktop reading paths
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/scotland-reader.log 2>&1 &
+          python scripts/browser_scotland_conquest_encyclopedia.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scotland-conquest-encyclopedia-desktop
+          path: browser-smoke-results/scotland-conquest-encyclopedia-*.png
+          if-no-files-found: ignore
