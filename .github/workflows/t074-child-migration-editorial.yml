@@ -1,0 +1,224 @@
+name: T074 child migration thematic editorial QA
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e20-t074-british-child-migration-1902-1998.json'
+      - 'scripts/test_20c_t074.cjs'
+      - '.github/workflows/t074-child-migration-editorial.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Preserve ordered anchors, original source and claim records, statistical scopes
+        run: |
+          node scripts/test_20c_t074.cjs
+          node scripts/test_serial_story_contract.js
+          python3 - <<'PY'
+          import json,re,subprocess
+          from pathlib import Path
+          base='fbc38211579cc370e1c58bbb2093274bca55bfd1'
+          path='data/stories/serial/e20-t074-british-child-migration-1902-1998.json'
+          def old(p):return json.loads(subprocess.check_output(['git','show',base+':'+p]))
+          def load(p):return json.loads(Path(p).read_bytes())
+          changed=subprocess.check_output(['git','diff','--name-only','HEAD^1','HEAD'],text=True).splitlines()
+          if '.github/workflows/t074-child-migration-editorial.yml' in changed:
+              assert set(changed)=={path,'scripts/test_20c_t074.cjs','.github/workflows/t074-child-migration-editorial.yml'},changed
+          o,n=old(path),load(path)
+          assert {k:v for k,v in o.items() if k not in ('sections','topic_source_claims')}=={k:v for k,v in n.items() if k not in ('sections','topic_source_claims')}
+          def body(s):return ''.join(s['paragraphs'])
+          def links(s):return re.findall(r'\[\[([A-Za-z0-9-]+)\|',body(s))
+          groups=[[1,2,3],[4],[5,6,7],[8],[9],[10],[11],[12,13],[14,15],[16,17],[18]]
+          before={s['id']:s for s in o['sections']}
+          mapped={}
+          assert len(n['sections'])==len(groups)==11
+          extra={'e20-t074-4':{'E20-T074-SRC-HIST'},'e20-t074-16':{'E20-T074-SRC-CAN','E20-T074-SRC-NZ98'},'e20-t074-18':{'E20-T074-SRC-IMPACT'}}
+          for ns,ids in zip(n['sections'],groups):
+              originals=[before['e20-t074-'+str(i)] for i in ids]
+              for s in originals:mapped[s['id']]=ns['id']
+              assert ns['id']==originals[0]['id']
+              assert ns['period_start_year']==min(s['period_start_year'] for s in originals)
+              assert ns['period_end_year']==max(s['period_end_year'] for s in originals)
+              assert set(ns['source_keys'])=={k for s in originals for k in s['source_keys']}|extra.get(ns['id'],set())
+              assert links(ns)==[e for s in originals for e in links(s)]
+          assert len(mapped)==18
+          assert n['topic_source_claims']==[{**c,'section_id':mapped[c['section_id']]} for c in o['topic_source_claims']]
+          assert len(n['sources'])==35 and len(n['topic_source_claims'])==18
+          ip='data/stories/serial/index.json'
+          def topic(x):return next(t for t in x['topics'] if t['id']==n['id'])
+          assert topic(load(ip))==topic(old(ip))
+          assert topic(load(ip))['status']=='published' and topic(load(ip))['publication_review']=='approved'
+          assert [e for s in n['sections'] for e in links(s)]==topic(load(ip))['event_ids']
+          assert len(topic(load(ip))['event_ids'])==34
+          reg='research/20c/T074_EVIDENCE_REGISTER.json'
+          assert load(reg)==old(reg)
+          assert len(load(reg)['quantitative'])==20
+          alltext=''.join(body(s) for s in n['sections'])
+          plain=re.sub(r'\[\[[^|]+\|([^\]]+)\]\]',r'\1',alltext)
+          assert len(plain.encode('utf-16-le'))//2>=3000
+          assert len(alltext.encode('utf-16-le'))//2>=3000
+          sections={s['id']:body(s) for s in n['sections']}
+          facts={
+              1:['Father Bans','13名','3200英亩','16岁','法律监护','新西兰政府'],
+              4:['Margaret Bondfield','未满14岁','1925年','1928年','较大年龄','考伊琴站','329人','工资'],
+              5:['150万英镑','整体计划的财政上限','Sir Ronald Cross','Wheeler','Garnett'],
+              8:['Curtis','个人利益','地方当局','正式同意程序','自愿发送组织'],
+              9:['南罗得西亚','今津巴布韦','寄宿学校','白人定居人口','种族等级制度'],
+              10:['五万','政策计划目标','实际迁送人数远低于','联邦及各州','日常管理'],
+              11:['国家监护对象','儿童福利主管','亲属或家庭友人','寄养','549名','国籍身份'],
+              12:['未对自愿发送机构正式实施','1954年','假期','804人','530人','194人','18名','不能与调查所估约549人相加'],
+              14:['39个','26个','2117个','1427个','而非累计迁送人数','没有实施'],
+              16:['276名','3170名','约400人','已包含','1970年','1972年','父母死亡','错误告知','记录缺失','主要责任','性虐待'],
+              18:['Child Migrants Trust','身份资料','证言','旅行基金','家庭团聚','政治责任']
+          }
+          # Assert the meaning-bearing clauses from the approved prose; do not
+          # require a phrase that is synthesized from separate sentences.
+          for i,terms in facts.items():
+              for term in terms:assert term in sections['e20-t074-'+str(i)],(i,term)
+          print('PASS T074: 11 thematic sections, 34 ordered anchors, 35 original article sources, 18 original claims, 20 unchanged scoped statistics, both 3000-character floors')
+          PY
+  desktop:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Compare ordinary visitor calendar entries and all 34 actual inline jumps
+        run: |
+          baseline="$(mktemp -d)/site"
+          git worktree add --detach "$baseline" fbc38211579cc370e1c58bbb2093274bca55bfd1
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$baseline" >/tmp/t074-baseline.log 2>&1 &
+          base_pid=$!
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/t074-candidate.log 2>&1 &
+          candidate_pid=$!
+          trap 'kill "$base_pid" "$candidate_pid" 2>/dev/null || true; git worktree remove --force "$baseline"' EXIT
+          cat > /tmp/t074-editorial.py <<'PY'
+          import json,sys
+          from pathlib import Path
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+          from selenium.common.exceptions import NoSuchElementException,StaleElementReferenceException,TimeoutException
+          mode=sys.argv[1]
+          port=8766 if mode=='baseline' else 8765
+          reg=json.loads(Path('research/20c/T074_EVIDENCE_REGISTER.json').read_text())
+          idx=json.loads(Path('data/stories/serial/index.json').read_text())
+          tid='E20-T074-BRITISH-CHILD-MIGRATION-1902-1998'
+          t=next(t for t in idx['topics'] if t['id']==tid)
+          anchors=t['event_ids']
+          records={e['id']:e for e in reg['events']}
+          assert len(anchors)==len(records)==34 and set(anchors)==set(records)
+          out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
+          opts=Options()
+          for a in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'):opts.add_argument(a)
+          d=webdriver.Chrome(options=opts);wait=WebDriverWait(d,120);js=d.execute_script
+          observations={}
+          def hit(sel):
+              def ready(_):
+                  try:
+                      el=d.find_element(By.CSS_SELECTOR,sel)
+                      js("arguments[0].scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})",el)
+                      return el if el.is_enabled() and js("const e=arguments[0],r=e.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return h&&(h===e||e.contains(h))",el) else False
+                  except (NoSuchElementException,StaleElementReferenceException):return False
+              try:return wait.until(ready,message='actual pointer target '+sel)
+              except TimeoutException:
+                  print('HIT_TIMEOUT',mode,sel,js("const e=document.querySelector(arguments[0]);return {workspace:document.getElementById('workspace')?.className,rect:e?.getBoundingClientRect().toJSON(),year:window.atlasStoryBridge?.currentYear(),selected:window.atlasStoryBridge?.selectedEventId()}",sel),flush=True)
+                  raise
+          def choices(year,eid):
+              wait.until(lambda _:js("return window.atlasStoryBridge.currentYear()===arguments[0]&&window.atlasStoryBridge.selectedEventId()===arguments[1]",year,eid),message='exact selection '+eid)
+              sel='#dossierBody .major-story-entry [data-story-open]'
+              wait.until(lambda _:d.find_elements(By.CSS_SELECTOR,sel))
+              found=[[e.get_attribute('data-story-open'),e.get_attribute('data-story-source')] for e in d.find_elements(By.CSS_SELECTOR,sel)]
+              assert [tid,eid] in found and all(x[1]==eid for x in found),found
+              return found
+          def article():
+              wait.until(lambda _:js("return document.querySelector('.major-story-article')?.dataset.storyId===arguments[0]",tid))
+              a=d.find_element(By.CSS_SELECTOR,'.major-story-article')
+              assert len(a.find_elements(By.CSS_SELECTOR,'.story-section'))==(18 if mode=='baseline' else 11)
+              assert [e.get_attribute('data-story-event') for e in a.find_elements(By.CSS_SELECTOR,'.story-section [data-story-event]')]==anchors
+              assert len(a.find_elements(By.CSS_SELECTOR,'.story-sources .source-link'))==35
+              # Source records and counts, not a fixed rendering of heading text.
+              for fact in ('329人','549','3170','2117','1427','五万','家庭','旅行基金'):
+                  assert fact in a.text,(mode,fact)
+              if mode=='candidate':
+                  for section,facts in [(4,('加拿大','考伊琴站','未满14岁','乡村家庭')),(9,('南罗得西亚','寄宿学校','白人定居')),(10,('澳大利亚','五万','政策计划目标','联邦及各州')),(11,('新西兰','国家监护','儿童福利主管','寄养')),(16,('父母死亡','记录缺失','主要责任')),(18,('Child Migrants Trust','身份资料','家庭团聚'))]:
+                      sec=a.find_element(By.CSS_SELECTOR,'#story-section-e20-t074-'+str(section))
+                      missing=[x for x in facts if x not in sec.text]
+                      assert not missing,(section,missing)
+              return a
+          def visit(year,eid,all_links=False):
+              d.get(f'http://127.0.0.1:{port}/?year={year}')
+              wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.atlasStoryBridge?.currentYear()===arguments[0]&&window.atlasStoryBridge?.activeHasEvent(arguments[1])&&window.HistoryStories?.isLinkedEvent({id:arguments[1]},'event')",year,eid))
+              assert 'review' not in d.current_url
+              if js("return document.getElementById('workspace').classList.contains('sidebar-collapsed')"):
+                  hit('#resetDossier').click()
+                  wait.until(lambda _:js("return !document.getElementById('workspace').classList.contains('sidebar-collapsed')"))
+              sel='#eventList [data-eid="'+eid+'"]'
+              hit(sel)
+              rows=js("return Array.from(document.querySelectorAll('#eventList [data-eid]'),e=>[e.dataset.eid,e.textContent.trim()])")
+              assert sum(x[0]==eid for x in rows)==1
+              hit(sel).click()
+              found=choices(year,eid)
+              observations[eid]={'year':year,'rows':rows,'choices':found}
+              print(mode,'ENTRY',year,eid,len(rows),found,flush=True)
+              hit('#dossierBody [data-story-open="'+tid+'"]').click()
+              article()
+              if all_links:
+                  for key in anchors:
+                      e=records[key];target=e['year']
+                      event=js("const x=window.atlasStoryBridge.eventById(arguments[0]);return x?{year:x.year,located:Number.isFinite(x.lat)&&Number.isFinite(x.lng)}:null",key)
+                      assert event and event['year']==target and event['located']==(e['lat'] is not None and e['lng'] is not None),(key,event)
+                      sel='.major-story-article .story-section [data-story-event="'+key+'"]'
+                      hit(sel).click()
+                      wait.until(lambda _:js("return window.atlasStoryBridge.currentYear()===arguments[0]&&window.atlasStoryBridge.activeHasEvent(arguments[1])",target,key),message='exact year '+key)
+                      action=('.major-story-article .story-inline-action' if event['located'] else '.story-event-preview ')+'[data-story-open-event="'+key+'"]'
+                      wait.until(lambda _:d.find_elements(By.CSS_SELECTOR,action),message='real navigation action '+key)
+                      if event['located']:
+                          wait.until(lambda _:js("return window.atlasStoryBridge.activeFocusId()===arguments[0]",key),message='map focus '+key)
+                      else:hit('.story-event-preview [data-story-preview-close]').click()
+                      print(mode,'ANCHOR',key,target,'map' if event['located'] else 'unlocated preview',flush=True)
+                  # Open the original inquiry dossier, then resume the article and origin.
+                  key=anchors[-1]
+                  hit('.major-story-article .story-section [data-story-event="'+key+'"]').click()
+                  hit('[data-story-open-event="'+key+'"]').click()
+                  wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",key))
+                  hit('[data-story-back]').click()
+                  article()
+              hit('.major-story-article [data-story-return]').click()
+              assert choices(year,eid)==found,(year,eid)
+              print(mode,'READ_RETURN',year,eid,flush=True)
+          try:
+              # Four receiving places, early warning, regulatory inquiry, closure and redress.
+              for year,eid in [(1913,'E20-T074-PIN13'),(1935,'E20-T074-COW35'),(1940,'E20-T074-MOL40'),(1946,'E20-T074-ROD46'),(1948,'E20-T074-NZ48'),(1956,'E20-T074-ROSS56'),(1970,'E20-T074-LAST70'),(1998,'E20-T074-UK98')]:
+                  visit(year,eid,all_links=(year==1998))
+              snapshot=out/f't074-editorial-{mode}-choices.json'
+              snapshot.write_text(json.dumps(observations,ensure_ascii=False,indent=2),encoding='utf-8')
+              if mode=='candidate':
+                  assert observations==json.loads((out/'t074-editorial-baseline-choices.json').read_text(encoding='utf-8'))
+                  print('PASS exact original calendar rows and ordered entry choices unchanged',flush=True)
+              print('PASS',mode,'34 real inline jumps, eight original entry/return routes and dossier back',flush=True)
+          except Exception:
+              # Diagnostic only; no survivor imagery is produced or published.
+              print('FAIL',mode,'year',js("return window.atlasStoryBridge?.currentYear()"),'selection',js("return window.atlasStoryBridge?.selectedEventId()"),flush=True)
+              raise
+          finally:d.quit()
+          PY
+          python3 /tmp/t074-editorial.py baseline
+          python3 /tmp/t074-editorial.py candidate
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t074-editorial-calendar-evidence
+          path: browser-smoke-results/t074-editorial-*-choices.json
+          if-no-files-found: ignore
