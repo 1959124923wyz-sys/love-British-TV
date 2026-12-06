@@ -1,0 +1,118 @@
+name: Ionian 773 live Pages visitor verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/live-ionian-773.yml'
+permissions:
+  contents: read
+jobs:
+  visitor-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ATLAS_TEST_URL: https://1959124923wyz-sys.github.io/love-British-TV/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8515855b973ae68e3ab6fcbc9cbbca279d747904
+          persist-credentials: false
+      - name: Compare public HTTP bytes with deployed main
+        run: |
+          python3 - <<'PY'
+          import hashlib,pathlib,time,urllib.request,json
+          base='https://1959124923wyz-sys.github.io/love-British-TV/'
+          paths=['index.html','app.js','js/history-stories.js','js/century-chapter-narratives.js','data/stories/serial/index.json','data/stories/serial/chronology-1860-1869.json','data/stories/serial/e19-e79-ionian-protectorate-1864.json']
+          fetched={}
+          for p in paths:
+              expected=pathlib.Path(p).read_bytes()
+              for i in range(8):
+                  try:
+                      req=urllib.request.Request(base+('' if p=='index.html' else p)+'?verify=8515855b973ae68e3ab6fcbc9cbbca279d747904',headers={'User-Agent':'Atlas release QA','Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req,timeout=25) as response:
+                          assert response.status==200
+                          assert response.geturl().startswith(base),response.geturl()
+                          actual=response.read()
+                      if actual==expected:
+                          fetched[p]=actual
+                          print('PASS HTTP 200 exact bytes',p,hashlib.sha256(actual).hexdigest(),flush=True)
+                          break
+                      error='content mismatch '+hashlib.sha256(actual).hexdigest()
+                  except Exception as exc:
+                      error=repr(exc)
+                  print('Attempt',i+1,p,error,flush=True)
+                  time.sleep(8)
+              else:
+                  raise SystemExit('LIVE SITE VERIFICATION FAILED: '+p)
+          t=next(x for x in json.loads(fetched[paths[4]])['topics'] if x['id']=='E19-E79-IONIAN-PROTECTORATE-1864')
+          a=json.loads(fetched[paths[6]])
+          c=json.loads(fetched[paths[5]])
+          assert t['status']=='editorial_review' and t['publication_review']=='not_submitted' and t['review_entry_required'] is True and t.get('public_preview') is not True
+          assert len(a['sections'])==4 and len(a['sources'])==11 and len(a['geography_guide']['places'])==2
+          e=[x for x in c['events'] if x['id'] in t['event_ids']]
+          assert len(e)==2 and all(x['year']==1864 and x['lat'] is None and x['lng'] is None and x['fill_authorized'] is False and x['territorial_claim'] is False for x in e)
+          print('PASS live candidate flags, four sections, eleven sources, two text-only guide rows and two unlocated 1864 events',flush=True)
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Actual anonymous desktop Chrome geography and reading
+        run: python3 scripts/browser_ionian_767.py
+      - name: Actual anonymous desktop Chrome 1864 list and dossier
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+          opts=Options()
+          for arg in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'):opts.add_argument(arg)
+          driver=webdriver.Chrome(options=opts);wait=WebDriverWait(driver,120);js=driver.execute_script
+          out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
+          base=os.environ['ATLAS_TEST_URL']
+          topic='E19-E79-IONIAN-PROTECTORATE-1864'
+          ids=['E19-E79-IO-NEG64','E19-E79-IO-UNION64']
+          expected={x['id']:x for x in json.loads(Path('data/stories/serial/chronology-1860-1869.json').read_text())['events'] if x['id'] in ids}
+          try:
+              driver.get(base+'?year=1864')
+              wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&!!window.HistoryStories?.openStory"))
+              assert all(not js("return window.HistoryStories.isLinkedEvent({id:arguments[0]},'event')",eid) for eid in ids)
+              driver.get(base+'?review19c=1&review20c=1&year=1864')
+              wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.atlasStoryBridge?.currentYear()===1864"))
+              for eid in ids:
+                  wait.until(lambda _:js("return window.atlasStoryBridge.activeHasEvent(arguments[0])&&window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')",eid))
+                  e=expected[eid]
+                  actual=js("const e=window.atlasStoryBridge.eventById(arguments[0]);return {year:e.year,date_label:e.date_label,description:e.description,lat:e.lat,lng:e.lng,fill_authorized:e.fill_authorized,territorial_claim:e.territorial_claim}",eid)
+                  assert actual=={k:e[k] for k in actual},(eid,actual)
+                  selector='#eventList [data-eid="'+eid+'"]'
+                  row=wait.until(lambda _:driver.find_element(By.CSS_SELECTOR,selector))
+                  assert row.find_element(By.CSS_SELECTOR,'small').get_attribute('textContent').strip()==e['date_label']
+                  assert row.get_attribute('title')=='暂无可靠地图坐标'
+                  assert row.get_attribute('aria-label')==e['name']
+                  js("arguments[0].scrollIntoView({block:'center',behavior:'instant'});arguments[0].click()",row)
+                  wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",eid))
+                  entry=wait.until(lambda _:driver.find_element(By.CSS_SELECTOR,'#dossierBody [data-story-open="'+topic+'"]'))
+                  assert entry.get_attribute('data-story-source')==eid
+                  body=driver.find_element(By.ID,'dossierBody').get_attribute('textContent')
+                  assert e['date_label'] in body,(eid,body[:300])
+                  driver.save_screenshot(str(out/('ionian-live-'+eid+'.png')))
+                  print('PASS live 1864 event list and dossier',eid,e['date_label'],'unlocated, no fill',flush=True)
+                  # Fresh visitor entry ensures the second row is tested independently.
+                  if eid!=ids[-1]:
+                      driver.get(base+'?review19c=1&review20c=1&year=1864')
+                      wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.atlasStoryBridge?.currentYear()===1864"))
+              print('PASS both review-only timeline entries; normal visitor entry remains gated',flush=True)
+          except Exception:
+              driver.save_screenshot(str(out/'ionian-live-timeline-failure.png'))
+              print('Diagnostic dossier',js("return document.getElementById('dossierBody')?.innerText?.slice(0,1000)"))
+              raise
+          finally:driver.quit()
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ionian773-live-visitor-screenshots
+          path: browser-smoke-results/ionian-*.png
+          if-no-files-found: ignore
