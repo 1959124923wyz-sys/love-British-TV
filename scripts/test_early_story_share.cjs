@@ -82,3 +82,26 @@ assert.deepEqual(f.parseStoryShare(root+'?year=1700&story=x&event=x'),{year:1700
 assert(source.includes("workspace.dataset.atlasReady!=='true'"));
 assert(source.includes('init().then(restoreSharedStory)'));
 console.log('PASS early share URL, real event gates, public manifest and first-frame rules');
+
+const resumeStart=source.indexOf('function sameReadingShare('),resumeEnd=source.indexOf('function captureReadingPosition(');
+assert(resumeStart>=0&&resumeEnd>resumeStart);
+const payload={share:state,scroll:2500,section:{id:'story-section-example',offset:32},chronologyExpanded:true,chronologyScroll:120};
+const key='atlas.reader.reload.v1';
+let stored=JSON.stringify(payload),kind='reload';
+const fakeWindow={sessionStorage:{getItem:k=>{assert.equal(k,key);return stored;},removeItem:k=>{assert.equal(k,key);stored=null;}},performance:{getEntriesByType:()=>[{type:kind}]}};
+const resume=new Function('window','READING_RESUME_KEY',source.slice(resumeStart,resumeEnd)+'\nreturn {takeTabReadingPosition,matchingTabReading};')(fakeWindow,key);
+assert.deepEqual(resume.takeTabReadingPosition(),payload);
+assert.equal(stored,null,'snapshot is consumed');
+assert.equal(resume.takeTabReadingPosition(),null);
+for(const type of ['navigate','back_forward']){
+  stored=JSON.stringify(payload);kind=type;assert.equal(resume.takeTabReadingPosition(),null);assert.equal(stored,null);
+}
+kind='reload';stored='invalid json';assert.equal(resume.takeTabReadingPosition(),null);assert.equal(stored,null);
+assert.deepEqual(resume.matchingTabReading(state,payload),payload);
+for(const mismatch of [{...state,year:1498},{...state,story:hawk},{...state,event:'patent-1496'}])assert.equal(resume.matchingTabReading(mismatch,payload),null);
+for(const bad of [{...payload,scroll:-1},{...payload,chronologyScroll:Infinity},{...payload,section:{id:'other',offset:0}},{...payload,section:{id:'story-section-x',offset:-3}},{...payload,chronologyExpanded:'true'}])assert.equal(resume.matchingTabReading(state,bad),null);
+Object.defineProperty(fakeWindow,'sessionStorage',{get(){throw new Error('denied')}});
+assert.equal(resume.takeTabReadingPosition(),null);
+assert(!source.includes('localStorage'),'no persistent reading-history store');
+assert(source.includes("window.addEventListener('pagehide',saveTabReadingPosition)"));
+console.log('PASS tab-session snapshot: consume once, reload only, exact share identity, malformed/blocked storage');
