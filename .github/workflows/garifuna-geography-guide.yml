@@ -78,12 +78,17 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python3 -m pip install --quiet selenium==4.28.1
       - name: Research preview guide navigation, exact map location and origin return
         run: |
+          # The first parent of the PR test merge is the actual target main.
+          git worktree add --detach /tmp/garifuna-guide-baseline HEAD^1
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory /tmp/garifuna-guide-baseline >/tmp/garifuna-guide-baseline.log 2>&1 &
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/garifuna-guide.log 2>&1 &
           python3 - <<'PY'
           from pathlib import Path
@@ -148,11 +153,25 @@ jobs:
               hit('.major-story-article [data-story-return]').click()
               wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]&&window.atlasStoryBridge.currentYear()===1795",origin))
               driver.save_screenshot(str(out/'garifuna-guide-origin.png'))
-              driver.get('http://127.0.0.1:8765/?year=1797')
-              wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&!!window.HistoryStories?.isLinkedEvent"))
-              assert js("return !window.HistoryStories.isLinkedEvent({id:arguments[0]},'event')",ids[2])
-              assert js("return window.atlasStoryBridge.eventById(arguments[0])===null",ids[2])
-              print('PASS desktop: four map points, one text-only policy row, exact years and viewport, mouse and keyboard, dossier return, original event, public review isolation',flush=True)
+              # Ordinary map visibility predates this guide. Compare the actual
+              # main parent against the PR merge instead of inventing a new gate.
+              def ordinary(port,name):
+                  driver.get(f'http://127.0.0.1:{port}/?year=1797')
+                  wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:'1650S-E121'},'event')"))
+                  state=js("const b=window.atlasStoryBridge,e=b.eventById(arguments[0]);return {year:b.currentYear(),record:!!e,active:b.activeHasEvent(arguments[0]),linked:window.HistoryStories.isLinkedEvent({id:arguments[0]},'event')}",ids[2])
+                  assert not state['linked'],f'{name}: research article must not be registered for an ordinary reader'
+                  if state['active']:
+                      hit('#eventList [data-eid="'+ids[2]+'"]').click()
+                      wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",ids[2]))
+                      assert not driver.find_elements(By.CSS_SELECTOR,'#dossierBody [data-story-open="'+topic+'"]'),name
+                  assert not driver.find_elements(By.CSS_SELECTOR,g),name
+                  driver.save_screenshot(str(out/('garifuna-guide-ordinary-'+name+'.png')))
+                  print(name,state,flush=True)
+                  return state
+              baseline=ordinary(8766,'main')
+              candidate=ordinary(8765,'candidate')
+              assert baseline==candidate,(baseline,candidate)
+              print('PASS desktop: four map points, one text-only policy row, exact years and viewport, mouse and keyboard, dossier return, original event; ordinary map visibility matches main and research article remains gated',flush=True)
           except Exception:
               driver.save_screenshot(str(out/'garifuna-guide-failure.png'));raise
           finally:driver.quit()
