@@ -90,6 +90,7 @@ def locator_test(p,row,label=None,multi=False):
         assert candidates,('no tappable matching menu row',row['menu_buttons'])
         b=candidates[0];expected=b['label'];row['locator_expected']=expected
         tap(p,b)
+        menu.wait_for(state='detached',timeout=5000)
     else:expected=t['labels'][0];row['locator_expected']=expected
     p.wait_for_function("!document.getElementById('workspace').classList.contains('dossier-collapsed')&&!!document.querySelector('#dossierBody h2')",timeout=5000)
     content=p.locator('#dossierBody').inner_text();row['locator_dossier']=content[:1400]
@@ -140,10 +141,12 @@ def menu_edge_test(p,session,row,index):
         row['edge_after']=state();shot(p,row['name']+'-after-swipes')
         assert row['edge_after']['hit'],('target row remains outside touchable menu after swipes',expected,row['edge_initial'],row['edge_after'])
         tap(p,row['edge_after'])
+        menu.wait_for(state='detached',timeout=5000)
         p.wait_for_function("!document.getElementById('workspace').classList.contains('dossier-collapsed')&&!!document.querySelector('#dossierBody h2')",timeout=5000)
         content=p.locator('#dossierBody').inner_text();row['locator_dossier']=content[:1400]
         first=expected.split('｜')[0].split(' · ')[0]
         assert expected in content or first in content,('wrong locator record',expected,content[:500])
+        assert not p.locator('.atlas-locator-menu').count(),'selection must replace chooser with original dossier'
         row['locator_pass']=True
         shot(p,row['name']+'-selected')
     else:raise AssertionError('menu dismissed during touch scrolling')
@@ -151,7 +154,10 @@ def menu_edge_test(p,session,row,index):
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
     for width,height in [(390,844),(320,568)]:
-        for kind,year,lat,lng,z,which in [('gold-event',1750,5.1,-1.3,4,'event'),('hudson-event',1750,43,-71,4,'event'),('gold-locator',1750,5.1,-1.3,5,'multi'),('island',1900,-15.95,-5.72,3,'island'),('gold-menu-first',1750,5.1,-1.3,5,'first'),('gold-menu-last',1750,5.1,-1.3,5,'last')]:
+        cases=[('gold-event',1750,5.1,-1.3,4,'event'),('hudson-event',1750,43,-71,4,'event'),('gold-locator',1750,5.1,-1.3,5,'multi'),('island',1900,-15.95,-5.72,3,'island'),('gold-menu-first',1750,5.1,-1.3,5,'first'),('gold-menu-last',1750,5.1,-1.3,5,'last')]
+        if width==320:
+            cases.extend((f'gold-menu-row-{i+1}',1750,5.1,-1.3,5,i) for i in range(1,6))
+        for kind,year,lat,lng,z,which in cases:
             ctx=browser.new_context(viewport={'width':width,'height':height},is_mobile=True,has_touch=True,device_scale_factor=2)
             p=ctx.new_page();session=ctx.new_cdp_session(p);session.send('Emulation.setTouchEmulationEnabled',{'enabled':True,'maxTouchPoints':5})
             row={'name':f'{kind}-{width}x{height}','url':BASE,'viewport':[width,height],'year':year}
@@ -159,7 +165,7 @@ with sync_playwright() as pw:
                 home(p,year,lat,lng,z)
                 row['initial']=inventory(p)
                 if which=='event':event_test(p,row,lat,lng)
-                elif which in ('first','last'):menu_edge_test(p,session,row,0 if which=='first' else -1)
+                elif which in ('first','last') or isinstance(which,int):menu_edge_test(p,session,row,0 if which=='first' else -1 if which=='last' else which)
                 else:locator_test(p,row,label='圣赫勒拿' if which=='island' else None,multi=which=='multi')
                 row['status']='pass'
             except Exception as e:
