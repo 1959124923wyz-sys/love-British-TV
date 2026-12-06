@@ -1,0 +1,32 @@
+name: Modern global site circles and sidebar legend desktop QA
+on:
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'index.html'
+      - 'css/dark-atlas-v2.css'
+      - 'css/atlas-mobile-narrow.css'
+      - 'js/atlas-mobile-narrow.js'
+      - 'scripts/browser_1900_site_legend.py'
+      - '.github/workflows/1900-site-legend.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/atlas.log 2>&1 &
+          python3 scripts/browser_1900_site_legend.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-legend-desktop
+          path: browser-smoke-results/site-legend-*
+          if-no-files-found: ignore

@@ -53,10 +53,11 @@
  #workspace .map-stage>.map-top>.map-year-card #periodTitle{font-size:11px;overflow-wrap:anywhere;word-break:normal}
  #atlasMobileMapTools:not([hidden]){display:flex;gap:5px;max-width:100%;padding:0 5px;pointer-events:none;flex-wrap:wrap}
  #atlasMobileMapTools button{pointer-events:auto}
- /* Original color meanings and dashed uncertainty remain accessible. */
- #workspace .map-stage>.map-top>.atlas-persistent-legend{display:none;margin:0 5px;max-width:calc(100% - 10px);max-height:30vh;max-height:30dvh;overflow:auto;pointer-events:auto;overscroll-behavior:contain}
- #workspace .map-stage>.map-top.atlas-mobile-legend-open>.atlas-persistent-legend{display:block}
- #workspace .map-stage>.map-top>.atlas-persistent-legend #atlasSemanticColorLegend>[data-map-color-kind]{font-size:12px}
+ /* Same legend in the scrolling sidebar, with larger mobile type. */
+ #workspace .sidebar-main>.atlas-persistent-legend{padding:12px;margin-bottom:14px;scroll-margin-top:8px}
+ #workspace .atlas-persistent-legend h2{font-size:15px}
+ #workspace .atlas-persistent-legend #atlasSemanticColorLegend>[data-map-color-kind]{font-size:13px;line-height:1.5}
+ #workspace .atlas-persistent-legend :is(.atlas-legend-certainty,.atlas-legend-symbol){font-size:12px;line-height:1.55}
  #workspace>.sidebar,#workspace>.dossier,#workspace.story-reading>.dossier{width:100%;max-width:100%;height:100%;max-height:none;top:0;bottom:0;left:0;right:0;transform:none;transition:none;border-radius:0;box-shadow:none}
  #workspace.sidebar-collapsed>.sidebar,#workspace.dossier-collapsed>.dossier{visibility:hidden;pointer-events:none}
  #workspace .sidebar-main,#workspace .dossier #dossierBody{min-height:0;min-width:0;max-width:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding:14px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
