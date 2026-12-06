@@ -7288,6 +7288,52 @@
       "territorial_claim": false,
       "area_sqkm": null,
       "dash_only": true
+    },
+    {
+      "id": "R24-1860-TRURO-MADRAS-DURBAN",
+      "name": "Truro号：马德拉斯 → 德班（纳塔尔）",
+      "date_label": "1860年11月16日抵港",
+      "coords": [
+        [
+          13.08784,
+          80.27847
+        ],
+        [
+          -29.8511,
+          31.0255
+        ]
+      ],
+      "related_event_ids": [
+        "E19-T03-1860-TRURO"
+      ],
+      "source_ids": [
+        "R24-GOVZA-TRURO",
+        "R24-GEO-CHENNAI",
+        "19C-T03-NAT",
+        "19C-T03-NAT3",
+        "19C-T03-GDU"
+      ],
+      "note": "南非政府2020年11月16日纪念讲话明确记载，Truro号自马德拉斯（今金奈）抵达德班，日期为1860年11月16日；首批印度契约劳工被输入纳塔尔糖业殖民经济。与既有抵港事件E19-T03-1860-TRURO及UKZN船次索引相互印证。虚线为两处具名地点起点→终点方向示意，非实际航迹、非精确码头或经停记录；未推定绕行路线、船载人数或沿线控制。",
+      "route_purpose": "indentured_labour_transport",
+      "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+      "year": 1860,
+      "start_year": 1860,
+      "end_year": 1860,
+      "valid_years": [
+        1860
+      ],
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "category": "voyage",
+      "certainty": "documented_endpoint_order_schematic_only",
+      "geometry_precision": "named_modern_reference_endpoints_not_measured_navigation",
+      "dash_only": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true
     }
   ],
   "sources": [
@@ -11266,6 +11312,20 @@
       "label": "希腊文化部｜Zakynthos Castle",
       "url": "https://castleroute.culture.gov.gr/en/zakynthos/",
       "access": "地方官方历史说明：扎金索斯位于伯罗奔尼撒半岛对面，希腊传统日期1864年5月21日合并"
+    },
+    {
+      "id": "R24-GOVZA-TRURO",
+      "publisher": "南非政府",
+      "title": "Premier Sihle Zikalala: Arrival of Indian indentured workers in South Africa",
+      "url": "https://www.gov.za/news/speeches/premier-sihle-zikalala-arrival-indian-indentured-workers-south-africa-16-nov-2020",
+      "access": "2020-11-16官方纪念讲话全文：Madras→Durban、1860-11-16；未作原始船舶日志。"
+    },
+    {
+      "id": "R24-GEO-CHENNAI",
+      "publisher": "GeoNames",
+      "title": "Chennai 1264527",
+      "url": "https://www.geonames.org/1264527/chennai.html",
+      "access": "现代城市参考13.08784,80.27847；终点沿用既有德班事件参考。"
     }
   ]
 }
