@@ -4887,6 +4887,56 @@ async function boot(){
     }
    }catch(error){console.warn('Batch16 route dossiers withheld; existing chronology retained',error);}
   }
+  // Seventeenth batch: independent Hindostan diplomatic voyage dossier
+  // Single source-linked route dossier; no new events, stories or borders.
+  if(preview18cReady&&serialPreviewByDecade.has(1790)){
+   try{
+    const response=await fetch('data/historical-routes-batch17.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Batch17 route dossiers missing');
+    const doc=await response.json();
+    const expected=new Map([["B17-1793-HINDOSTAN-CHUSAN-TAKU",[1793,[[30.02778,122.23694],[38.97245,117.68273]],[[[30.5,123.2],[31.2,123.3]],[[37.85,122.15],[37.85,121.5]],[[38.55,119.9],[38.75,119.2],[38.9,118.55]]],["B17-BL","B17-STAUNTON","B17-WELLCOME","B17-RMG-CHART","B17-RMG-SHANTUNG","B17-FOLIO","B17-HUTTNER","B17-MACDONALD","B17-PRITCHARD","B17-QIANLONG","B17-GEO-ZHOUSHAN","B17-GEO-DAGU","B17-GEO-GSHHG"],["舟山（现代地区参考）","大沽（现代地区参考，非海船泊位）"],"1793年7月9日出舟山海域；25日夜大沽外海下锚；8月5日使团换乘入河","macartney_embassy_diplomatic_voyage_to_qing_china","participant_published_account_and_manuscript_catalogue_with_transfer_date_variants"]]]);
+    const {sources,routes}=doc;
+    const sourceIds=new Set((sources||[]).map(s=>s.id));
+    const ids=new Set((routes||[]).map(r=>r.id));
+    const knownRoutes=new Set([...serialPreviewByDecade.values()].flatMap(d=>(d.routes||[]).map(r=>r.id)));
+    const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if(doc.schema!=='atlas-public-route-dossiers-batch17-v1'||doc.scope!=='route_dossiers_only'||
+       Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
+       !Array.isArray(sources)||sources.length!==13||sourceIds.size!==13||
+       !equal(sources.map(s=>[s.id,s.url]),[["B17-BL","https://searcharchives.bl.uk/catalog/032-002088573"],["B17-STAUNTON","https://chineseculture.shanxipingding.org/Authentic%20Account%20Of%20Embassy%20From%20King%20Of%20Great%20Britain%20To%20Emperor%20Of%20China%20volume%20I.pdf#page=9"],["B17-WELLCOME","https://wellcomecollection.org/works/fyyd4z5p"],["B17-RMG-CHART","https://www.rmg.co.uk/collections/objects/rmgc-object-540650"],["B17-RMG-SHANTUNG","https://www.rmg.co.uk/collections/objects/rmgc-object-540656"],["B17-FOLIO","https://chineseculture.shanxipingding.org/Folio%20Volume%20to%20Authentic%20Account%20of%20Embassy%20from%20King%20of%20Britain%20to%20Emperor%20of%20China.pdf#page=19"],["B17-HUTTNER","https://www.hakluyt.com/downloadable_files/Journal/Huttner.pdf#page=9"],["B17-MACDONALD","https://www.electricscotland.com/books/macdonald3.htm"],["B17-PRITCHARD","https://pahar.in/pahar/Books%20and%20Articles/Tibet%20and%20China/1970%20Crucial%20Years%20of%20Early%20Anglo-Chinese%20Relations%201750-1800%20by%20Pritchard%20s.pdf#page=235"],["B17-QIANLONG","https://afe.easia.columbia.edu/main_pop/ps/ps_china-qianlong-edicts.htm"],["B17-GEO-ZHOUSHAN","https://www.geonames.org/advanced-search.html?q=zhejiang%2Cchina&startRow=2950"],["B17-GEO-DAGU","https://mapcarta.com/15974454"],["B17-GEO-GSHHG","https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html"]])||
+       sources.some(s=>sourcesById.has(s.id)||!s.publisher||!s.title||!s.access)||
+       !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
+       routes.some(r=>{
+        const e=expected.get(r.id);
+        return !e||knownRoutes.has(r.id)||r.year!==e[0]||r.start_year!==e[0]||r.end_year!==e[0]||
+         !equal(r.valid_years,[e[0]])||!equal(r.coords,e[1])||!equal(r.segments,e[2])||
+         !equal(r.source_ids,e[3])||!equal(r.endpoint_labels,e[4])||r.date_label!==e[5]||
+         !r.name||!r.note||!r.source_ids.every(id=>sourceIds.has(id))||
+         !equal(r.related_event_ids,[])||r.story_id!==undefined||r.story_entry_event_id!==undefined||r.port_calls!==undefined||
+         r.travel_mode!=="sea"||
+         r.route_kind!=="documented-endpoints-connection"||
+         r.category!=="voyage"||
+         r.certainty!=="documented_endpoint_order_schematic_only"||
+         r.geometry_precision!=="documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions"||
+         r.dash_only!==true||
+         r.position_is_historical_survey!==false||
+         r.historical_control_boundary_verified!==false||
+         r.territorial_claim!==false||
+         r.fill_authorized!==false||
+         r.area_sqkm!==null||
+         r.exclude_from_area_aggregation!==true||
+         r.no_intermediate_stops_implied!==true||
+         r.geometry_status!=="partial_departure_arrival_directions_intermediate_passage_withheld"||
+         r.route_purpose!==e[6]||
+         r.evidence_status!==e[7];
+       }))throw new Error('Batch17 route-only evidence/geometry gate failed');
+    for(const s of sources)sourcesById.set(s.id,s);
+    for(const r of routes){
+     const d=decadeForYear(r.year),base=serialPreviewByDecade.get(d);
+     serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
+    }
+   }catch(error){console.warn('Batch17 route dossiers withheld; existing chronology retained',error);}
+  }
   // Independent historic urban-core date sources; unlike 18C events these
   // are PERIODIC control states, never loaded as area polygons.
   if(preview18cReady){
