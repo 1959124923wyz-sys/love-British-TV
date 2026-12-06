@@ -1,0 +1,35 @@
+name: Narrow locator menu touch regression (789)
+on:
+  pull_request:
+    paths: ['js/atlas-area-readability.js','css/atlas-area-readability.css','index.html','scripts/browser_narrow_locator_touch.py','.github/workflows/narrow-locator-menu-touch.yml']
+permissions:
+  contents: read
+jobs:
+  narrow-touch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          node --check js/atlas-area-readability.js
+          node scripts/test_area_readability.cjs
+          python3 -m py_compile scripts/browser_narrow_locator_touch.py
+          git diff --exit-code 41b813e3e089cda124252569678c17d4dd40e50d HEAD -- data app.js research editorial js/history-stories.js
+          pip install --quiet playwright==1.58.0
+          python -m playwright install chromium
+      - name: Candidate only (not live site) - narrow touch selection
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/narrow-http.log 2>&1 &
+          ATLAS_TEST_URL=http://127.0.0.1:8765/ REQUIRE_COMPACT_DOSSIER=1 python3 scripts/browser_narrow_locator_touch.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-narrow-locator-evidence
+          path: browser-smoke-results/
+          if-no-files-found: ignore

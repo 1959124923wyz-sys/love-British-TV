@@ -166,6 +166,21 @@
     button.addEventListener('click',ev=>{ev.stopPropagation();openRecord(rec,ev.detail===0);});
     el.append(button);
    }
+   // A map-anchored popup can extend above a short map, leaving its first
+   // records unreachable even with touch scrolling. Reuse the normal compact
+   // dossier viewport, with its established scrolling and close controls.
+   const compact=win.matchMedia('(max-width:680px), (max-width:980px) and (max-height:480px) and (pointer:coarse)').matches;
+   const body=doc.getElementById('dossierBody'),host=win.__historicOverlapHost;
+   if(compact&&body&&host?.openPanel){
+    map.closePopup();
+    const heading=doc.createElement('h2');heading.textContent=title.textContent;title.remove();
+    const kicker=doc.createElement('div');kicker.className='dossier-kicker';kicker.textContent='附近 '+records.length+' 条历史地点记录';
+    el.classList.add('atlas-locator-menu-dossier');
+    body.replaceChildren(kicker,heading,el);
+    host.openPanel('dossier');body.scrollTop=0;
+    if(keyboard)win.requestAnimationFrame(()=>el.querySelector('button')?.focus());
+    return;
+   }
    L.popup({autoPan:false,maxWidth:300,maxHeight:250,className:'atlas-locator-popup'}).setLatLng(group.anchor.c.anchor).setContent(el).openOn(map);
    if(keyboard)el.querySelector('button')?.focus();
   }

@@ -43,3 +43,8 @@
 .atlas-locator-leader{position:absolute;left:13px;top:13px;height:1.5px;transform-origin:left center;background:#dce5ef;box-shadow:0 0 1px #102438;pointer-events:none}
 .atlas-locator-anchor{position:absolute;width:4px;height:4px;margin:-2px;border-radius:50%;background:#dce5ef;box-shadow:0 0 0 1px #102438;pointer-events:none}
 .atlas-locator-face{z-index:1}
+
+/* Compact multi-record selection uses the existing dossier scroll container.
+ * Keep the map popup and original locator glyphs unchanged on desktop. */
+#dossierBody .atlas-locator-menu-dossier{min-width:0;gap:8px}
+#dossierBody .atlas-locator-menu-dossier button{min-height:44px;font-size:14px;line-height:1.55;white-space:normal;touch-action:manipulation}

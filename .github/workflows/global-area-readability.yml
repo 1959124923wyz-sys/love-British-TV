@@ -25,7 +25,7 @@ jobs:
           node scripts/test_atlas_52_density_policy.js
           node scripts/test_two_public_layers.js
           python3 -m py_compile scripts/browser_area_readability.py
-          git diff --exit-code 4a01f088c21eb7c3a53c49a462c1f9d5a16c5da9 HEAD -- data app.js research editorial
+          git diff --exit-code 41b813e3e089cda124252569678c17d4dd40e50d HEAD -- data app.js research editorial
           python3 scripts/audit_spatial_semantics.py --strict
   desktop:
     needs: contract
@@ -41,7 +41,7 @@ jobs:
       - run: python3 -m pip install --quiet selenium==4.28.1
       - name: Compare real browser baseline and candidate
         run: |
-          git worktree add --detach /tmp/atlas-base 4a01f088c21eb7c3a53c49a462c1f9d5a16c5da9
+          git worktree add --detach /tmp/atlas-base 41b813e3e089cda124252569678c17d4dd40e50d
           python3 -m http.server 8766 --bind 127.0.0.1 --directory /tmp/atlas-base >/tmp/atlas-base-http.log 2>&1 &
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/atlas-candidate-http.log 2>&1 &
           ATLAS_AREA_MODE=baseline ATLAS_TEST_URL=http://127.0.0.1:8766/ python3 scripts/browser_area_readability.py
