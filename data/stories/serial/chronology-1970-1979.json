@@ -2939,7 +2939,54 @@
       "area_sqkm": null
     }
   ],
-  "routes": [],
+  "routes": [
+    {
+      "id": "R29-1973-NORDVAER-PEROS-BANHOS-PORT-LOUIS",
+      "name": "Nordvaer号：佩罗斯巴纽斯 → 路易港",
+      "date_label": "1973年4月27日离岛；随后抵港",
+      "coords": [
+        [
+          -5.33333,
+          71.85
+        ],
+        [
+          -20.1619444,
+          57.4988889
+        ]
+      ],
+      "related_event_ids": [
+        "E20-T066-LAST73",
+        "E20-T066-RESIST73"
+      ],
+      "source_ids": [
+        "R29-ICJ-UK-WRITTEN-STATEMENT-20180215",
+        "E20-T066-SRC-COURT03",
+        "E20-T066-SRC-PB",
+        "E20-T066-SRC-PL"
+      ],
+      "note": "国际法院网站所存英国2018年2月15日当事方书面陈述（文件169-20180215-WRI-01-00-EN，PDF第62页、印页56）援引英国高等法院案，记载Nordvaer号于1973年4月27日载佩罗斯巴纽斯居民前往毛里求斯；抵达路易港后居民因无住所、金钱及工作而拒绝下船。此线仅表示4月航次；同一书面陈述另记5月26日离岛、6月13日抵达的最后一批迁送，不能混为同一次。既有LAST73及RESIST73事件保持原样。虚线为起点→终点方向示意，沿用两地现代代表点，非实际航迹、非精确码头或经停记录。国际法院网站存档的当事方陈述不是法院裁判本身。",
+      "route_purpose": "forced_displacement",
+      "story_id": "E20-T066-CHAGOS-FORCED-DISPLACEMENT-1964-1998",
+      "year": 1973,
+      "start_year": 1973,
+      "end_year": 1973,
+      "valid_years": [
+        1973
+      ],
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "category": "voyage",
+      "certainty": "documented_endpoint_order_schematic_only",
+      "geometry_precision": "named_modern_reference_endpoints_not_measured_navigation",
+      "dash_only": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "territorial_claim": false,
+      "fill_authorized": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true
+    }
+  ],
   "sources": [
     {
       "id": "20EXIT-UN",
@@ -3997,6 +4044,13 @@
       "label": "联合国条约集｜英塞岛屿协议换文，No.15526",
       "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%201038/v1038.pdf#page=170",
       "access": "UNTS 1038，130–131页原件扫描：曼卡姆总统与英国高级专员在维多利亚换文，1976年6月29日生效；军事准入、紧急防务协商及自然保护。"
+    },
+    {
+      "id": "R29-ICJ-UK-WRITTEN-STATEMENT-20180215",
+      "publisher": "英国政府（国际法院网站存档）",
+      "title": "Written Statement of the United Kingdom, 15 February 2018, case 169 — PDF p.62 / printed p.56",
+      "url": "https://api.icj-cij.org/sites/default/files/case-related/169/169-20180215-WRI-01-00-EN.pdf#page=62",
+      "access": "书面陈述文本明确记载4月27日及路易港拒绝下船、另一次5—6月最后迁送；引高院案。全文索引可读，页图抓取失败，未把当事方陈述当法院结论。"
     }
   ]
 }
