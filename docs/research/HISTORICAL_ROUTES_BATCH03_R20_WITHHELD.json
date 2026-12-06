@@ -1,0 +1,99 @@
+{
+  "schema": "atlas-withheld-historical-route-research-v1",
+  "scope": "research_only_not_loaded",
+  "planning_id": "R20",
+  "reason_zh": "1870年上海返伦敦茶货的起讫地已证实；尚未查得足以绘制海上走向的同次返程航行记录。不得套用1870年外航或1872年竞航的好望角等路线。原档案和原候选完整保存；原coords仅为史料端点，禁止直接绘图。",
+  "prior_candidate_sha": "6bb06bca183b2d330915b944d8a92f64fa736113",
+  "map_eligible": false,
+  "route": {
+    "id": "B03-1870-CUTTY-SARK-SHANGHAI-LONDON",
+    "year": 1870,
+    "start_year": 1870,
+    "end_year": 1870,
+    "valid_years": [
+      1870
+    ],
+    "name": "Cutty Sark号｜茶叶返程：上海 → 伦敦",
+    "date_label": "1870年首航返程；伦敦博物馆记10月13日返抵",
+    "coords": [
+      [
+        31.22222,
+        121.45806
+      ],
+      [
+        51.50853,
+        -0.12574
+      ]
+    ],
+    "endpoint_labels": [
+      "上海",
+      "伦敦"
+    ],
+    "source_ids": [
+      "B03-LONDON-MUSEUM-CUTTY",
+      "B03-RMG-TEA",
+      "B03-RMG-LOG",
+      "B03-GEO-SHANGHAI",
+      "B03-GEO-LONDON"
+    ],
+    "route_purpose": "china_tea_return_cargo",
+    "evidence_status": "museum_documented_voyage_archive_catalogue_crosscheck",
+    "note": "伦敦博物馆记载，Cutty Sark号1870年首航由伦敦至上海，携茶叶于10月13日返回伦敦。皇家格林尼治博物馆官方日志目录RSS/CL/CS/2列首航卷册日期1870年2月14日至10月18日，这是文书涵盖期，与馆方所述抵港日分列。皇家格林尼治博物馆将茶叶快船的竞争置于鸦片战争后通商港开放和茶叶市场扩张的背景下。此航段是茶货运输，未将该船说成鸦片运输船。本线为起讫地的方向示意。这不是船舶实际航迹。未绘具体经停或历史泊位。",
+    "related_event_ids": [],
+    "travel_mode": "sea",
+    "route_kind": "documented-endpoints-connection",
+    "category": "voyage",
+    "certainty": "documented_endpoint_order_schematic_only",
+    "geometry_precision": "named_modern_reference_endpoints_not_measured_navigation",
+    "dash_only": true,
+    "position_is_historical_survey": false,
+    "historical_control_boundary_verified": false,
+    "territorial_claim": false,
+    "fill_authorized": false,
+    "area_sqkm": null,
+    "exclude_from_area_aggregation": true,
+    "cartographic_note": "Only two named modern reference endpoints; direction relationship, not a measured voyage track or port survey. No inferred stopover, event, territory or area."
+  },
+  "sources": [
+    {
+      "id": "B03-GEO-LONDON",
+      "publisher": "GeoNames",
+      "title": "London（现代城市参考）",
+      "url": "https://www.geonames.org/advanced-search.html?q=London&startRow=0",
+      "access": "51.50853,-0.12574（四舍五入）；不指定历史泊位。",
+      "kind": "modern_named_locality_gazetteer"
+    },
+    {
+      "id": "B03-LONDON-MUSEUM-CUTTY",
+      "publisher": "London Museum",
+      "title": "What is the Cutty Sark?",
+      "url": "https://www.londonmuseum.org.uk/collections/london-stories/cutty-sark/",
+      "access": "全文：1870首航伦敦至上海并带茶回伦敦，馆方记10月13日返抵；不把日志涵盖期当起讫日。",
+      "kind": "museum_historical_account"
+    },
+    {
+      "id": "B03-RMG-TEA",
+      "publisher": "Royal Museums Greenwich",
+      "title": "Cutty Sark and the Tea Trade",
+      "url": "https://www.rmg.co.uk/stories/maritime-history/cutty-sark-tea-trade",
+      "access": "全文：鸦片战争后的通商扩张、茶叶竞速与经营背景；不把船次等同鸦片运输。",
+      "kind": "museum_historical_account"
+    },
+    {
+      "id": "B03-RMG-LOG",
+      "publisher": "Royal Museums Greenwich / Registrar General of Shipping and Seamen",
+      "title": "RSS/CL/CS/2 — Official Logs of the CUTTY SARK 1870–74",
+      "url": "https://www.rmg.co.uk/collections/archive/rmgc-object-565176",
+      "access": "馆藏目录全文：首卷航次覆盖1870-02-14—10-18；未阅日志手稿，不将文书覆盖期等同离港抵港。",
+      "kind": "institutional_archive_catalogue"
+    },
+    {
+      "id": "B03-GEO-SHANGHAI",
+      "publisher": "GeoNames",
+      "title": "Shanghai 1796236",
+      "url": "https://www.geonames.org/1796236/shanghai.html",
+      "access": "现代城市31.22222,121.45806；非历史码头。",
+      "kind": "modern_named_locality_gazetteer"
+    }
+  ]
+}
