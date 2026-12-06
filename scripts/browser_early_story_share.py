@@ -1,5 +1,6 @@
 """Independent desktop visitor tests; run against a checkout served by http.server."""
 import os
+import sys
 import time
 from pathlib import Path
 from urllib.parse import urlencode, urlparse, parse_qs
@@ -14,6 +15,9 @@ OUT.mkdir(exist_ok=True)
 CASES=[
     (1497,'cabot-bristol-atlantic-voyages-1496-1498','bristol-sail-1497'),
     (1568,'hawkins-lovell-atlantic-enslavement-1562-1569','1560S-E021'),
+    (1847,'E19-T10-IRISH-FAMINE-EVICTIONS-ESTATES','E19-IR-1847-QUARTER-ACRE-RULE'),
+    (1959,'E20-KEN-HOLA','E20-KEN-LAW59'),
+    (1999,'E20-T089-PACIFIC-NUCLEAR-COMMUNITIES-1957-1999','E20-T089-ACT'),
 ]
 def browser():
     opts=Options()
@@ -46,6 +50,51 @@ def verify_return(d,y,s,e):
     click(d,'[data-story-open="'+s+'"]')
     article(d,y,s)
 
+# Visible does not imply published. In particular, the 18C Cape predecessor
+# remains a research preview even in the default anonymous reader.
+EXCLUDED=[
+    (1795,'E18-T25-CAPE-INVASION-KHOEKHOE-XHOSA-1795-1799','E18C-CAP-1795-SIMONS-BAY-BRITISH-FLEET','data/stories/serial/e18-t25-cape-invasion-khoekhoe-xhosa-1795-1799.json','18c-preview','review18c'),
+    (1892,'E19-BENIN-PALACE-LOOTING','E19-BEN-1892-TREATY','data/stories/serial/e19-benin-palace-looting-1890-1899.json','19c-review','review19c'),
+    (1903,'E20-T065-SEYCHELLES-PLANTATIONS-LABOUR-EXILE-1900-1976','E20-T065-CROWN03','data/stories/serial/e20-t065-seychelles-plantations-labour-exile-1900-1976.json','20c-public-draft','review20c'),
+]
+def no_share(y,s,e,article_file,label,flag=None):
+    """Verify direct rejection before any interaction, then the visible article itself."""
+    d=browser()
+    try:
+        d.execute_cdp_cmd('Page.addScriptToEvaluateOnNewDocument',{'source':'performance.setResourceTimingBufferSize(10000);'})
+        suffix='&'+flag+'=1' if flag else ''
+        d.get(expected(y,s,e)+suffix);ready(d,y)
+        WebDriverWait(d,180).until(lambda _:js(d,"""
+            const bridge=window.atlasStoryBridge, reader=window.HistoryStories;
+            const record=bridge?.eventById(arguments[0]);
+            return !!record&&!!reader?.eventLinkMarkup(record,'event').includes(arguments[1])&&
+                performance.getEntriesByType('resource').some(r=>r.name.includes('/data/stories/serial/preview-18c-index.json')&&r.responseEnd>0);
+            """,e,s))
+        until=time.monotonic()+5
+        while time.monotonic()<until:
+            assert js(d,"return !document.querySelector('.major-story-article,[data-story-share]')"), 'unexpected direct story restoration'
+            assert not js(d,"return performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname.endsWith(arguments[0]))",'/'+article_file), 'unexpected article fetch'
+            assert js(d,"return window.atlasStoryBridge.currentYear()")==y
+            time.sleep(.1)
+        d.get(BASE+'?year='+str(y)+suffix);ready(d,y)
+        js(d,"window.atlasStoryBridge.openEvent(window.atlasStoryBridge.eventById(arguments[0]))",e)
+        click(d,'[data-story-open="'+s+'"]')
+        WebDriverWait(d,180).until(lambda _:js(d,"return document.querySelector('.major-story-article')?.dataset.storyId===arguments[0]",s))
+        assert not d.find_elements(By.CSS_SELECTOR,'[data-story-share]')
+        assert 'story' not in parse_qs(urlparse(d.current_url).query)
+        assert 'event' not in parse_qs(urlparse(d.current_url).query)
+        d.save_screenshot(str(OUT/f'early-share-{label}.png'))
+        print(f'PASS {label}: visible article remains readable but cannot be shared/restored',flush=True)
+    except Exception:
+        d.save_screenshot(str(OUT/f'early-share-{label}-failure.png'));raise
+    finally:d.quit()
+
+if '--baseline' in sys.argv:
+    no_share(*EXCLUDED[0][:-1])
+    no_share(*CASES[2],'data/stories/serial/e19-t10-irish-famine-evictions-estates-1842-1861.json','baseline-1847')
+    no_share(*CASES[3],'data/stories/serial/e20-hola-kenya-1950-1959.json','baseline-1959')
+    sys.exit(0)
+
 for i,(y,s,e) in enumerate(CASES):
     d=browser()
     try:
@@ -53,7 +102,7 @@ for i,(y,s,e) in enumerate(CASES):
         js(d,"window.atlasStoryBridge.openEvent(window.atlasStoryBridge.eventById(arguments[0]))",e)
         click(d,'[data-story-open="'+s+'"]');article(d,y,s)
         same_link(d.current_url,y,s,e)
-        if i==0:
+        if i%2==0:
             # Grant the local test origin clipboard permissions and read actual clipboard.
             p=urlparse(BASE)
             d.execute_cdp_cmd('Browser.grantPermissions',{'origin':p.scheme+'://'+p.netloc,'permissions':['clipboardReadWrite','clipboardSanitizedWrite']})
@@ -62,7 +111,7 @@ for i,(y,s,e) in enumerate(CASES):
             js(d,"Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('test denial'))}})")
         click(d,'[data-story-share]')
         WebDriverWait(d,20).until(lambda _:js(d,"return !document.querySelector('[data-story-share-status]').hidden"))
-        if i==0:
+        if i%2==0:
             assert '已复制' in d.find_element(By.CSS_SELECTOR,'[data-story-share-status]').text
             link=d.execute_async_script("const done=arguments[0];navigator.clipboard.readText().then(done,e=>done(String(e)))")
         else:
@@ -163,3 +212,9 @@ for i,s in enumerate(('munster-desmond-1579-1586','munster-plantation-land-grant
     except Exception:
         d.save_screenshot(str(OUT/f'early-share-1586-multi-{i}-failure.png'));raise
     finally:d.quit()
+
+
+# Default visitor and explicit review mode must both reject unapproved sharing.
+for case in EXCLUDED:
+    no_share(*case[:-1])
+    no_share(*case[:-2],case[-2]+'-review-flag',case[-1])

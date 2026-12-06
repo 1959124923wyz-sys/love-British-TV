@@ -6,7 +6,7 @@
  const storyByEvent=new Map();
  const storyMeta=new Map();
  const storyCache=new Map();
- const publicEarlyStories=new Set();
+ const publicShareStories=new Set();
  let activeStoryShare=null;
  let sourceEventId=null, lastStoryId=null, readingScroll=0, returnStoryId=null,returnEventId=null;
  let chronologyExpanded=false,chronologyScroll=0;
@@ -48,12 +48,12 @@
   if(!node.matches('button,a,input,summary,[tabindex]'))node.tabIndex=-1;
   node.focus({preventScroll:true});
  }
- // Public early-reader links reuse the atlas's existing ?year= entry point.
+ // Public reader links reuse the atlas's existing ?year= entry point.
  function parseStoryShare(href){
   const params=new URL(href).searchParams;
   if(['year','story','event'].some(key=>params.getAll(key).length!==1))return null;
   const year=params.get('year'),story=params.get('story'),event=params.get('event');
-  if(!/^\d{4}$/.test(year)||Number(year)<1497||Number(year)>1699||
+  if(!/^\d{4}$/.test(year)||Number(year)<1497||Number(year)>1999||
      !/^[A-Za-z0-9-]{1,180}$/.test(story)||!/^[A-Za-z0-9-]{1,180}$/.test(event))return null;
   return {year:Number(year),story,event};
  }
@@ -66,7 +66,10 @@
   return url;
  }
  function validStoryShare(state){
-  if(!state||!publicEarlyStories.has(state.story)||!storyMeta.has(state.story)||!storyByEvent.get(state.event)?.includes(state.story))return false;
+  if(!state||!Number.isInteger(state.year)||state.year<1497||state.year>1999||
+     !publicShareStories.has(state.story)||!storyMeta.has(state.story)||!storyByEvent.get(state.event)?.includes(state.story))return false;
+  // Retain the shipped Tudor pilot's existing links, without expanding pilot eligibility.
+  if(state.year>=1700&&storyMeta.get(state.story).status==='pilot')return false;
   const source=eventInMemory(state.event);
   return Boolean(source&&Number.isInteger(source.year)&&source.year<=state.year&&
    (source.year>=1497||(source.year===1496&&Number(source.visible_from)===1497)));
@@ -88,7 +91,7 @@
  function installStoryShare(container,id,restore){
   const state=restore&&activeStoryShare?.story===id?activeStoryShare:
    {year:window.atlasStoryBridge?.currentYear?.(),story:id,event:sourceEventId};
-  if(!Number.isInteger(state.year)||state.year<1497||state.year>1699||!validStoryShare(state)){
+  if(!validStoryShare(state)){
    clearStoryShare();return;
   }
   const header=container.querySelector('.major-story-header');
@@ -118,7 +121,7 @@
  }
  async function restoreSharedStory(){
   const requested=parseStoryShare(window.location.href);
-  if(!requested||!publicEarlyStories.has(requested.story))return;
+  if(!requested||!publicShareStories.has(requested.story))return;
   const workspace=document.getElementById('workspace');
   const serial=requestSerial;
   let abandoned=false;
@@ -626,9 +629,10 @@
   try{
    const res=await fetch(manifestUrl,{cache:'no-store'});if(!res.ok)throw new Error('missing story manifest');
    const index=await res.json();
-   function registerStory(story){
+   function registerStory(story,shareable=false){
     if(!story||typeof story.id!=='string'||typeof story.file!=='string'||storyMeta.has(story.id))return;
     storyMeta.set(story.id,story);
+    if(shareable)publicShareStories.add(story.id);
     for(const id of story.event_ids||[]){
      if(typeof id!=='string')continue;
      const choices=storyByEvent.get(id)||[];
@@ -636,7 +640,7 @@
      storyByEvent.set(id,choices);
     }
    }
-   for(const story of index.stories||[]){registerStory(story);if(storyMeta.has(story?.id))publicEarlyStories.add(story.id);}
+   for(const story of index.stories||[])registerStory(story,story?.status==='published'||story?.status==='pilot');
    const review=new URLSearchParams(window.location.search);
    const review19c=review.get('review19c')==='1';
    const allowModernPreview=review.get('review18c')!=='1'||review19c;
@@ -658,13 +662,12 @@
        if(typeof topic.article_file!=='string'||!topic.article_file.startsWith('data/stories/serial/')||
           !/^[a-z0-9-]+[.]json$/.test(topic.article_file.slice('data/stories/serial/'.length)))continue;
        if(!Array.isArray(topic.event_ids))continue;
-        if(published&&Number(topic.origin_year)<1700)publicEarlyStories.add(topic.id);
        registerStory({
         id:topic.id,title:topic.title,file:topic.article_file,
         origin_year:topic.origin_year,region:topic.region||'',event_ids:topic.event_ids,
         period:topic.period||String(topic.origin_year||'')+'年起',
         is_serial_topic:true,public_preview:publicPreview
-       });
+       },published&&!topic.public_preview&&Number(topic.origin_year)<=1999);
       }
      }
     }
