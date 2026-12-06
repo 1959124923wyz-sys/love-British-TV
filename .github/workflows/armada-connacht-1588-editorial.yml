@@ -1,0 +1,188 @@
+name: Armada and Connacht 1588 editorial QA
+on:
+  pull_request:
+    paths:
+      - 'data/stories/bingham-connacht-military-exactions-1586-1591.json'
+      - 'data/stories/spanish-armada-invasion-channel-battles-and-war-1585-1599.json'
+      - '.github/workflows/armada-connacht-1588-editorial.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Preserve original entries, evidence and geography
+        run: |
+          node scripts/test_spanish_armada_1588_major_story.js
+          node scripts/test_multi_story_entries.js
+          node scripts/test_armada_survivors_1588.js
+          python3 - <<'PY'
+          import json,re,subprocess
+          from pathlib import Path
+          base='9f913d01e4278a5c1b5e51be93d965d51d09f653'
+          paths=['data/stories/bingham-connacht-military-exactions-1586-1591.json','data/stories/spanish-armada-invasion-channel-battles-and-war-1585-1599.json']
+          def old(p): return json.loads(subprocess.check_output(['git','show',base+':'+p]))
+          def load(p): return json.loads(Path(p).read_bytes())
+          if '.github/workflows/armada-connacht-1588-editorial.yml' in subprocess.check_output(['git','diff','--name-only','HEAD^1','HEAD'],text=True).splitlines():
+              assert set(subprocess.check_output(['git','diff','--name-only','HEAD^1','HEAD'],text=True).splitlines())==set(paths+['.github/workflows/armada-connacht-1588-editorial.yml'])
+          original=[old(p) for p in paths]; revised=[load(p) for p in paths]
+          idx=load('data/stories/index.json')['stories']; oldidx=old('data/stories/index.json')['stories']
+          atlas=load('data/atlas-1580-1589.json')
+          atlas_sources={s['id']:s for s in atlas['sources']}
+          allowed=[{'IR-NMS-CUELLAR-1588-2025'},{'IR-NMS-CUELLAR-1588-2025','IR-CLARELIB-ARMADA-1588'}]
+          def links(s): return re.findall(r'\[\[([A-Za-z0-9-]+)\|',''.join(s['paragraphs']))
+          for before,after,section_id,extra in zip(original,revised,['phase-7','retreat'],allowed):
+              assert {k:v for k,v in before.items() if k not in ('sections','sources','source_keys')}=={k:v for k,v in after.items() if k not in ('sections','sources','source_keys')}
+              assert after['sources'][:len(before['sources'])]==before['sources']
+              assert after['source_keys'][:len(before['source_keys'])]==before['source_keys']
+              assert {s['id'] for s in after['sources'][len(before['sources']):]}==extra
+              assert set(after['source_keys'][len(before['source_keys']):])==extra
+              for s in after['sources'][len(before['sources']):]:
+                  assert s['url']==atlas_sources[s['id']]['url'] and s['access']
+              assert len(before['sections'])==len(after['sections'])
+              for o,n in zip(before['sections'],after['sections']):
+                  assert o['id']==n['id'] and links(o)==links(n)
+                  if o['id']!=section_id: assert o==n
+                  else:
+                      assert set(o['source_keys'])<=set(n['source_keys'])
+                      assert len(o['paragraphs'])==len(n['paragraphs'])
+              assert all(set(s['source_keys'])<={x['id'] for x in after['sources']} for s in after['sections'])
+              m=next(x for x in idx if x['id']==after['id'])
+              assert m==next(x for x in oldidx if x['id']==after['id'])
+              assert m['status']=='published' and m['event_ids']==after['related_event_ids']
+          a,b=[set(x['related_event_ids']) for x in revised]
+          shared={'ARM1588-STREEDAGH-STORM','ARM1588-STREEDAGH-SHORE-KILLING','ARM1588-ROSCLOGHER-REFUGE','GAP1588-SLIGO-ARMADA-EXECUTIONS'}
+          assert (len(a),len(b),len(a|b))==(15,26,37) and a&b==shared
+          assert 'ARM1588-CLARE-SPANISHPOINT-EXECUTIONS' in b-a and 'ARM1588-SLIGO-OHART-TORTURE' in a-b
+          c=''.join(next(s for s in revised[0]['sections'] if s['id']=='phase-7')['paragraphs'])
+          f=''.join(next(s for s in revised[1]['sections'] if s['id']=='retreat')['paragraphs'])
+          for fact in ['至少七百人','梅奥','利特里姆','奥罗克','麦克兰西','梅尔文湖','抢掠','追诉']: assert fact in c,fact
+          for fact in ['三舰沉没','La Lavia','La Juliana','Santa Maria de Visón','约1,100','随后数日','克莱尔郡Spanish Point','博伊蒂乌斯·克兰西','另一起事件']: assert fact in f,fact
+          assert '约1,100' not in c and '至少七百人' not in f
+          print('PASS: 37 distinct events, 4 shared, all original sources and link order; only two approved prose sections changed; existing geography unchanged by PR')
+          PY
+  desktop:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Reproduce hidden-list fixture on original main; exercise baseline and candidate through actual event entries
+        run: |
+          # Preserve the precise baseline of the failed run, using its complete site.
+          baseline="$(mktemp -d)/site"
+          git worktree add --detach "$baseline" 9f913d01e4278a5c1b5e51be93d965d51d09f653
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$baseline" >/tmp/armada-connacht-base.log 2>&1 &
+          base_pid=$!
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/armada-connacht.log 2>&1 &
+          candidate_pid=$!
+          trap 'kill "$base_pid" "$candidate_pid" 2>/dev/null || true; git worktree remove --force "$baseline"' EXIT
+          cat > /tmp/armada-connacht-desktop.py <<'PY'
+          import json,sys
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+          from selenium.common.exceptions import NoSuchElementException,StaleElementReferenceException,TimeoutException
+          from pathlib import Path
+          mode=sys.argv[1]
+          assert mode in ('baseline','candidate')
+          opts=Options()
+          for a in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'): opts.add_argument(a)
+          d=webdriver.Chrome(options=opts);wait=WebDriverWait(d,120);js=d.execute_script
+          out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
+          connacht='bingham-connacht-military-exactions-1586-1591'
+          fleet='spanish-armada-invasion-channel-battles-and-war-1585-1599'
+          shared=['ARM1588-STREEDAGH-STORM','ARM1588-STREEDAGH-SHORE-KILLING','ARM1588-ROSCLOGHER-REFUGE','GAP1588-SLIGO-ARMADA-EXECUTIONS']
+          def diagnostic(sel):
+              return js("""const el=document.querySelector(arguments[0]),r=el?.getBoundingClientRect();
+                  const h=r&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+                  return {selector:arguments[0],workspace:document.getElementById('workspace')?.className,
+                  present:!!el,rect:r?.toJSON(),hit:h?.outerHTML?.slice(0,240),
+                  hitTarget:!!(el&&h&&(h===el||el.contains(h))),
+                  selected:window.atlasStoryBridge?.selectedEventId(),year:window.atlasStoryBridge?.currentYear()};""",sel)
+          def hit(sel):
+              def ready(_):
+                  try:
+                      el=d.find_element(By.CSS_SELECTOR,sel)
+                      js("arguments[0].scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})",el)
+                      return el if el.is_enabled() and js("const e=arguments[0],r=e.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return h&&(h===e||e.contains(h))",el) else False
+                  except (NoSuchElementException,StaleElementReferenceException):return False
+              try:
+                  return wait.until(ready,message='actual pointer target: '+sel)
+              except TimeoutException:
+                  print(mode,'HIT_TIMEOUT',json.dumps(diagnostic(sel),ensure_ascii=False),flush=True)
+                  raise
+          def assert_choices(eid,expected):
+              wait.until(lambda _:js("return window.atlasStoryBridge.currentYear()===1588&&window.atlasStoryBridge.selectedEventId()===arguments[0]",eid),message='selected event '+eid)
+              sel='#dossierBody .major-story-entry [data-story-open]'
+              wait.until(lambda _:len(d.find_elements(By.CSS_SELECTOR,sel))==len(expected),message='article buttons for '+eid)
+              found=[(el.get_attribute('data-story-open'),el.get_attribute('data-story-source')) for el in d.find_elements(By.CSS_SELECTOR,sel)]
+              assert found==[(x,eid) for x in expected],(eid,found)
+          def choices(eid,expected):
+              # Selecting an event intentionally closes the left panel on desktop.
+              # Use the public close-details control, never JS actions or a map layer override.
+              if js("return document.getElementById('workspace').classList.contains('sidebar-collapsed')"):
+                  hit('#resetDossier').click()
+                  wait.until(lambda _:js("const w=document.getElementById('workspace');return !w.classList.contains('sidebar-collapsed')&&w.classList.contains('dossier-collapsed')"),message='event list restored after closing details')
+              sel='#eventList [data-eid="'+eid+'"]'
+              wait.until(lambda _:js("return window.atlasStoryBridge.activeHasEvent(arguments[0])&&!!document.querySelector(arguments[1])",eid,sel),message='active list record '+eid)
+              hit(sel).click()
+              assert_choices(eid,expected)
+              print(mode,'ENTRY',eid,expected,flush=True)
+          def read_return(topic,eid,expected):
+              hit('#dossierBody [data-story-open="'+topic+'"]').click()
+              wait.until(lambda _:js("return document.querySelector('.major-story-article')?.dataset.storyId===arguments[0]",topic))
+              article=d.find_element(By.CSS_SELECTOR,'.major-story-article')
+              assert len(article.find_elements(By.CSS_SELECTOR,'.story-section'))==(12 if topic==connacht else 15)
+              if mode=='candidate':
+                  assert all(x in article.text for x in (('梅尔文湖','麦克兰西','追诉') if topic==connacht else ('三舰沉没','博伊蒂乌斯·克兰西')))
+              else:
+                  assert '斯特里达' in article.text
+              d.save_screenshot(str(out/('armada-connacht-'+mode+'-'+eid+'-'+topic+'.png')))
+              hit('.major-story-article [data-story-return]').click()
+              assert_choices(eid,expected)
+              print(mode,'READ_RETURN',topic,eid,flush=True)
+          try:
+              port=8766 if mode=='baseline' else 8765
+              d.get(f'http://127.0.0.1:{port}/?year=1588')
+              wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",shared[0]))
+              choices(shared[0],[connacht,fleet])
+              # Reproduce the old runner's second-list-click precondition without
+              # waiting 120s: a DOM row still exists, but its parent is collapsed.
+              sel='#eventList [data-eid="'+shared[1]+'"]'
+              state=diagnostic(sel)
+              assert state['present'] and 'sidebar-collapsed' in state['workspace'].split(),state
+              wait.until(lambda _:not diagnostic(sel)['hitTarget'],message='collapsed list row is not a pointer target')
+              print(mode,'OLD_FIXTURE_REPRODUCED',json.dumps(diagnostic(sel),ensure_ascii=False),flush=True)
+              d.save_screenshot(str(out/('armada-connacht-'+mode+'-collapsed-list.png')))
+              for eid in shared[1:]: choices(eid,[connacht,fleet])
+              choices(shared[0],[connacht,fleet])
+              read_return(connacht,shared[0],[connacht,fleet])
+              read_return(fleet,shared[0],[connacht,fleet])
+              clare='ARM1588-CLARE-SPANISHPOINT-EXECUTIONS'
+              choices(clare,[fleet]);read_return(fleet,clare,[fleet])
+              ohart='ARM1588-SLIGO-OHART-TORTURE'
+              choices(ohart,[connacht]);read_return(connacht,ohart,[connacht])
+              print('PASS',mode,'desktop ordinary visitor: four shared double entries, two independent entries, both stories and exact 1588 returns',flush=True)
+          except Exception:
+              d.save_screenshot(str(out/('armada-connacht-'+mode+'-failure.png')));raise
+          finally:d.quit()
+          PY
+          python3 /tmp/armada-connacht-desktop.py baseline
+          python3 /tmp/armada-connacht-desktop.py candidate
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: armada-connacht-1588-desktop
+          path: browser-smoke-results/armada-connacht-*.png
+          if-no-files-found: ignore
