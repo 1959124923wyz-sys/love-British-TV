@@ -4187,17 +4187,17 @@ async function boot(){
    }catch(error){console.warn('Atlantic route dossiers withheld; existing chronology retained',error);}
   }
   // Third batch: independent named-endpoint dossiers, never events or story releases.
-  // Ordinary chronology has all four decades; partial review modes keep their existing scope.
+  // Preserve ordinary/review scope; R20 is withheld in research, never registered here.
   if(preview18cReady&&[1660,1770,1790,1870].every(d=>serialPreviewByDecade.has(d))){
    try{
     const response=await fetch('data/historical-routes-batch03.json',{cache:'no-store'});
     if(!response.ok)throw new Error('Batch03 route dossiers missing');
     const doc=await response.json();
+    // Pinned water-only geometry: no fallback to land-based archival endpoints.
     const expected=new Map([
-     ['B03-1668-NONSUCH-GRAVESEND-RUPERT',[1668,1668,'pre_charter_fur_trade_exploration','published_journal_abridgment_and_museum_crosscheck','B03-ROBSON-1752']],
-     ['B03-1773-DARTMOUTH-LONDON-BOSTON',[1773,1773,'east_india_company_tea_cargo','primary_document_edition_and_arrival_crosscheck','B03-ROTCH-1774']],
-     ['B03-1792-HALIFAX-FREETOWN-BLACK-MIGRATION',[1792,1792,'black_community_organized_migration','official_history_documented_community_migration','B03-PARKS-PETERS']],
-     ['B03-1870-CUTTY-SARK-SHANGHAI-LONDON',[1870,1870,'china_tea_return_cargo','museum_documented_voyage_archive_catalogue_crosscheck','B03-LONDON-MUSEUM-CUTTY']]
+     ["B03-1668-NONSUCH-GRAVESEND-RUPERT",[1668,1668,"pre_charter_fur_trade_exploration","published_journal_abridgment_and_museum_crosscheck","B03-ROBSON-1752","partial_journal_supported_water_corridors",[[51.44206,0.37106],[51.49,-78.76]],[[[61.05,-63.6],[61.45,-66.8],[62.05,-70.2],[62.85,-73.8],[62.95,-75],[62.8,-76.8],[62.75,-78.6],[61.5,-79],[59.5,-79],[57.8,-79.2]],[[55.5,-80.6],[54.2,-80.6],[53.2,-80.4],[52.6,-80.5],[52,-80.1],[51.75,-79.5],[51.72,-79.12]]]]],
+     ["B03-1773-DARTMOUTH-LONDON-BOSTON",[1773,1773,"east_india_company_tea_cargo","primary_document_edition_and_arrival_crosscheck","B03-ROTCH-1774","partial_offshore_direction_with_unverified_uk_passage_gap",[[51.50853,-0.12574],[42.35843,-71.05977]],[[[51.62,1.7],[51.8,2.1]],[[48,-12],[46.5,-30],[42.45,-69],[42.37,-70.6],[42.37,-70.7]]]]],
+     ["B03-1792-HALIFAX-FREETOWN-BLACK-MIGRATION",[1792,1792,"black_community_organized_migration","official_history_documented_community_migration","B03-PARKS-PETERS","offshore_direction_only",[[44.647401,-63.590651],[8.48714,-13.2356]],[[[44.54,-63.48],[44.4,-63.4],[43.5,-62.7],[22,-35],[12,-27],[8.6,-14.2],[8.55,-13.6],[8.52,-13.24]]]]]
     ]);
     const {sources,routes}=doc;
     const sourceIds=new Set((sources||[]).map(s=>s.id));
@@ -4206,7 +4206,7 @@ async function boot(){
     const validPoint=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180;
     if(doc.schema!=='atlas-public-route-dossiers-batch03-v1'||doc.scope!=='route_dossiers_only'||
        Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
-       !Array.isArray(sources)||sources.length!==18||sourceIds.size!==18||
+       !Array.isArray(sources)||sources.length!==16||sourceIds.size!==16||
        sources.some(s=>!s.id?.startsWith('B03-')||sourcesById.has(s.id)||!s.publisher||!s.title||!/^https:\/\//.test(s.url))||
        !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
        routes.some(r=>{
@@ -4215,10 +4215,17 @@ async function boot(){
          r.route_purpose!==e[2]||r.evidence_status!==e[3]||
          JSON.stringify(r.valid_years)!==JSON.stringify(Array.from({length:e[1]-e[0]+1},(_,i)=>e[0]+i))||
          !serialPreviewByDecade.has(decadeForYear(r.year))||!r.name||!r.date_label||!r.note||
-         r.coords?.length!==2||!r.coords.every(validPoint)||r.segments!==undefined||
+         r.coords?.length!==2||!r.coords.every(validPoint)||
+         JSON.stringify(r.coords)!==JSON.stringify(e[6])||
+         r.geometry_status!==e[5]||r.no_intermediate_stops_implied!==true||
+         r.geometry_precision!=='documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions'||
+         !Array.isArray(r.segments)||!r.segments.length||
+         r.segments.some(s=>!Array.isArray(s)||s.length<2||!s.every(validPoint))||
+         JSON.stringify(r.segments)!==JSON.stringify(e[7])||
          r.story_id!==undefined||!Array.isArray(r.related_event_ids)||r.related_event_ids.length!==0||
          !r.source_ids?.length||!r.source_ids.every(id=>sourceIds.has(id))||
-         !r.source_ids.includes(e[4])||
+         !r.source_ids.includes(e[4])||!r.source_ids.includes('B03-GEO-GSHHG')||
+         (r.year===1668&&!r.source_ids.includes('B03-ROBSON-1752-FULLTEXT'))||
          r.route_kind!=='documented-endpoints-connection'||r.travel_mode!=='sea'||r.dash_only!==true||
          r.position_is_historical_survey!==false||r.historical_control_boundary_verified!==false||
          r.territorial_claim!==false||r.fill_authorized!==false||r.area_sqkm!==null||r.exclude_from_area_aggregation!==true;
