@@ -742,6 +742,38 @@
       "url": "https://humanrights.gov.au/bringing-them-home/the-report/part-2-tracing-the-history/chapter-6-tasmania.html",
       "label": "Australian Human Rights Commission｜Bringing Them Home, Chapter 6: Tasmania",
       "access": "1997年调查报告在线全文；Cape Barren Island土地制度与福利法"
+    },
+    {
+      "id": "19C-T45-GUIDE-RIS",
+      "publisher": "James Backhouse Walker / Project Gutenberg Australia",
+      "title": "Early Tasmania：1804年殖民信件与证言刊本转录",
+      "label": "James Backhouse Walker / Project Gutenberg Australia｜Early Tasmania：1804年殖民信件与证言刊本转录",
+      "url": "https://www.gutenberg.net.au/ebooks13/1300961h.html",
+      "access": "核读里斯登湾章节：摩尔1804年5月7日致柯林斯信、诺普伍德日记及1830年证言的刊本转录。记录观点有冲突；未核手稿正本。"
+    },
+    {
+      "id": "19C-T45-GUIDE-CAPE",
+      "publisher": "University of Newcastle / Colonial Frontier Massacres",
+      "title": "Cape Grim (2)，地点及档案索引",
+      "label": "University of Newcastle / Colonial Frontier Massacres｜Cape Grim (2)，地点及档案索引",
+      "url": "https://c21ch.newcastle.edu.au/colonialmassacres/detail.php?r=494",
+      "access": "2024年第5阶段记录，既有近似坐标与年表一致；TAHO CSO 1/333 pp.116–117、VDL 5/1 pp.104–105及罗宾逊访谈的研究转引，未核原卷。"
+    },
+    {
+      "id": "19C-T45-GUIDE-LINE",
+      "publisher": "National Museum of Australia / Tasmanian Archive and Heritage Office",
+      "title": "Map showing movements of the Black Line, 1831",
+      "label": "National Museum of Australia / Tasmanian Archive and Heritage Office｜Map showing movements of the Black Line, 1831",
+      "url": "https://digital-classroom.nma.gov.au/images/map-showing-movements-black-line-1831",
+      "access": "G. Frankland殖民测绘档案地图，WL Crowther Library，SD_ILS:994395；馆藏说明记录围捕行动，不能当作行政或连续实控边界。"
+    },
+    {
+      "id": "19C-T45-GUIDE-PETITION",
+      "publisher": "National Museum of Australia / Collaborating for Indigenous Rights",
+      "title": "Petition to Her Majesty Queen Victoria, 17 February 1846",
+      "label": "National Museum of Australia / Collaborating for Indigenous Rights｜Petition to Her Majesty Queen Victoria, 17 February 1846",
+      "url": "https://indigenousrights.net.au/__data/assets/pdf_file/0010/395794/f85.pdf",
+      "access": "已核单页刊本转录全文及8名署名；来源Attwood与Markus编文献集(1999) pp.38–39。请愿者陈述及请求，未核手写原件。"
     }
   ],
   "topic_source_claims": [
@@ -1047,5 +1079,78 @@
       ],
       "verification_depth": "公开原住民请愿转录、官方馆史、州档、地方大学及同行评审研究；档案入口与已核史实分级记录，详细见独立证据审计"
     }
-  ]
+  ],
+  "geography_guide": {
+    "schema": "atlas-story-geography-guide-v1",
+    "summary": "塔斯马尼亚（Lutruwita）位于澳大利亚大陆以南、隔巴斯海峡相望。英国占据先从德文特河驻点展开，继而扩至西北公司牧地及殖民定居区；弗林德斯岛拘禁、南部普塔利纳安置和墨尔本司法涉及不同地点及权力机构。帕拉瓦人保卫家园、请愿并延续文化。点位是既有地点参照，不表示全岛实际控制或原住民领地界线。",
+    "source_keys": [
+      "19C-T45-GUIDE-RIS",
+      "19C-T45-UTAS-FRONTIER",
+      "19C-T45-ALC",
+      "19C-T45-HARMAN",
+      "19C-T45-MEL-MEM"
+    ],
+    "places": [
+      {
+        "event_id": "E19-RIS-FIRE",
+        "label": "东南部德文特河 · 里斯登湾（Piyura Kitina）",
+        "note": "1803年建立英国驻点；1804年向原住民开火。殖民信件和后来证言有出入；湾区参照点不等于枪击精确旧址。",
+        "source_keys": [
+          "19C-T45-GUIDE-RIS",
+          "19C-T45-UTAS-FRONTIER",
+          "AU26-AHRC-TAS"
+        ]
+      },
+      {
+        "event_id": "E19-TAS-1828-CAPE-GRIM-FEB",
+        "label": "西北海岸 · 格里姆角",
+        "note": "范迪门地公司在西北扩张牧地，1828年公司牧工对当地原住民施加致命暴力。近似事件点，不代表公司地界。",
+        "source_keys": [
+          "19C-T45-GUIDE-CAPE",
+          "19C-T45-UTAS-CAPE",
+          "19C-T45-UTAS-FRONTIER"
+        ]
+      },
+      {
+        "event_id": "E19-TAS-1830-BLACK-LINE",
+        "label": "殖民定居区 · 黑线围捕（文字）",
+        "note": "亚瑟政府1830年试图将原住民排除出殖民定居区；围捕未达目标。1831年档案地图记录行动而非管辖界线，不新增点位。",
+        "source_keys": [
+          "19C-T45-NMA",
+          "19C-T45-GUIDE-LINE",
+          "AU26-AHRC-TAS"
+        ]
+      },
+      {
+        "event_id": "E19-TAS-1846-WYBALENNA-PETITION",
+        "label": "巴斯海峡弗林德斯岛 · 怀巴莱纳",
+        "note": "殖民当局集中迁置居民；他们以手写周报表达经验。1846年八名请愿者自称自由人，要求兑现协议并阻止监督官复任。",
+        "source_keys": [
+          "19C-T45-ALC",
+          "19C-T45-LT-WRITERS",
+          "19C-T45-GUIDE-PETITION"
+        ]
+      },
+      {
+        "event_id": "E19-TAS-1847-PUTALINA-REMOVAL",
+        "label": "霍巴特以南 · 普塔利纳（Oyster Cove）",
+        "note": "1847年居民被迁至本岛旧囚站，仍受出行及配给管制；部分儿童被送往霍巴特孤儿学校。居民仍维系亲属、文化与出行网络。",
+        "source_keys": [
+          "19C-T45-ALC",
+          "19C-T45-HARMAN",
+          "AU26-AHRC-TAS"
+        ]
+      },
+      {
+        "event_id": "E19-T45-1842-N-EXECUTION",
+        "label": "巴斯海峡以北 · 菲利普港／墨尔本",
+        "note": "部分帕拉瓦人被带往澳洲大陆，抵抗后受到菲利普港殖民司法追诉，两名男子于1842年遭处决；此为墨尔本城市参照点。",
+        "source_keys": [
+          "19C-T45-MEL-MEM",
+          "19C-T45-MEL-TRIAL",
+          "19C-T45-ADB-TRUG"
+        ]
+      }
+    ]
+  }
 }

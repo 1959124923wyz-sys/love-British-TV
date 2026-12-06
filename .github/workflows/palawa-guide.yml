@@ -1,0 +1,39 @@
+name: Palawa T45 geography guide and public desktop
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e19-t45-palawa-war-removal-remains-1803-1878.json'
+      - 'scripts/test_palawa_guide.cjs'
+      - 'scripts/browser_palawa_guide.py'
+      - '.github/workflows/palawa-guide.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node scripts/test_palawa_guide.cjs
+          node scripts/test_19c_t45_palawa.cjs
+  desktop:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/palawa-guide.log 2>&1 &
+          python3 scripts/browser_palawa_guide.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: palawa-guide-desktop
+          path: browser-smoke-results/palawa-guide-*.png
+          if-no-files-found: ignore
