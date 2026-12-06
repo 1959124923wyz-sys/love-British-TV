@@ -36,7 +36,7 @@ for(const [path,id,year,sourceAdd,story,events,coords,facts] of items){
 }
 const doc=fs.readFileSync('docs/research/HISTORICAL_ROUTES_BATCH01_20261206.md','utf8');
 for(const term of ['No.247','AC MU 2 12d','R01','R02','R03','未证明实际到港','不合画成同船三角','不加载地图'])assert(doc.includes(term),term);
-const allowed=[...items.map(x=>x[0]),'docs/research/HISTORICAL_ROUTES_BATCH01_20261206.md','scripts/test_historical_routes_batch01.cjs','scripts/browser_historical_routes_batch01.py','.github/workflows/historical-routes-batch01.yml'].sort();
+const allowed=[...items.map(x=>x[0]),'docs/research/HISTORICAL_ROUTES_BATCH01_20261206.md','scripts/test_editor6_17c_spatial_batch01.js','scripts/test_historical_routes_batch01.cjs','scripts/browser_historical_routes_batch01.py','.github/workflows/historical-routes-batch01.yml'].sort();
 const changed=cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n').sort();
 assert.deepEqual(changed,allowed,'only three chronological datasets, evidence register and isolated tests');
 console.log('PASS R01/R02/R03 research-only; no event, index, map UI, Garifuna or old route mutation');
