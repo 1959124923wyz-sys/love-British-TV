@@ -1,0 +1,45 @@
+/* Contrast and density are paint-only. Original stroke colors, dash arrays,
+ * coordinates, layer membership and hit areas remain intact. */
+#map path.atlas-readable-boundary:not(:focus-visible):not(:hover){
+ stroke-width:var(--atlas-readable-width)!important;
+ stroke-opacity:var(--atlas-readable-alpha)!important;
+ filter:drop-shadow(0 0 .7px rgba(235,241,252,.62));
+}
+#map path.atlas-readable-crowded:not(:hover):not(:focus-visible){
+ fill-opacity:var(--atlas-readable-fill)!important;
+}
+#map .atlas-small-area-locator{
+ background:none;border:0;cursor:pointer;outline:0;
+}
+#map .atlas-small-area-locator:focus-visible .atlas-locator-face{
+ outline:2px solid #fff0b2;outline-offset:2px;
+}
+.atlas-locator-face,.atlas-legend-locator{
+ display:grid;place-items:center;box-sizing:border-box;position:relative;
+ width:26px;height:26px;border:2px solid var(--atlas-locator-color,#A4A8AE);
+ border-radius:50%;background:rgba(14,30,46,.88);box-shadow:0 0 0 1px #e0e9f3,0 1px 4px #0009;
+}
+.atlas-locator-face i,.atlas-legend-locator i{
+ width:5px;height:5px;background:var(--atlas-locator-color,#A4A8AE);border-radius:50%;
+ box-shadow:0 0 0 1px #f0f4f8;
+}
+.atlas-locator-face b{
+ position:absolute;right:-5px;top:-5px;min-width:14px;height:14px;padding:0 2px;
+ box-sizing:border-box;border:1px solid #dce5ef;border-radius:7px;
+ font:700 10px/12px system-ui;text-align:center;background:#263b50;color:#fff;
+}
+.atlas-legend-locator{width:15px;height:15px;flex:0 0 15px;box-shadow:none;border-width:1.5px}
+.atlas-legend-locator i{width:4px;height:4px;box-shadow:none}
+.atlas-locator-menu{display:grid;gap:6px;color:#e5edf5;min-width:160px}
+.atlas-locator-menu button{
+ text-align:left;line-height:1.4;min-height:32px;padding:6px 8px;
+ border:1px solid #536879;border-left:4px solid var(--atlas-locator-color);border-radius:4px;
+ background:#1c3249;color:#f0f5fa;cursor:pointer;overflow-wrap:anywhere;
+}
+.atlas-locator-menu button:focus-visible{outline:2px solid #fff0b2;outline-offset:1px}
+#map .atlas-locator-popup .leaflet-popup-content-wrapper,#map .atlas-locator-popup .leaflet-popup-tip{background:#102438;color:#e5edf5}
+
+.atlas-locator-wrap{display:block;position:relative;width:26px;height:26px;overflow:visible}
+.atlas-locator-leader{position:absolute;left:13px;top:13px;height:1.5px;transform-origin:left center;background:#dce5ef;box-shadow:0 0 1px #102438;pointer-events:none}
+.atlas-locator-anchor{position:absolute;width:4px;height:4px;margin:-2px;border-radius:50%;background:#dce5ef;box-shadow:0 0 0 1px #102438;pointer-events:none}
+.atlas-locator-face{z-index:1}
