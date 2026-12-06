@@ -1,0 +1,54 @@
+name: African forts and RAC encyclopedia integrity
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e6-t17-cape-coast-tangier-1653-1684.json'
+      - 'data/stories/serial/e6-t13-royal-african-company.json'
+      - 'scripts/test_african_forts_rac_encyclopedia.cjs'
+      - 'scripts/browser_african_forts_rac_encyclopedia.py'
+      - '.github/workflows/african-forts-rac-encyclopedia.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact article-only scope
+        env:
+          ATLAS_EDITOR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only "$ATLAS_EDITOR_BASE" HEAD | sort > /tmp/african-changes
+          printf '%s\n' 'data/stories/serial/e6-t17-cape-coast-tangier-1653-1684.json' 'data/stories/serial/e6-t13-royal-african-company.json' 'scripts/test_african_forts_rac_encyclopedia.cjs' 'scripts/browser_african_forts_rac_encyclopedia.py' '.github/workflows/african-forts-rac-encyclopedia.yml' | sort > /tmp/african-allowed
+          diff -u /tmp/african-allowed /tmp/african-changes
+          node scripts/test_african_forts_rac_encyclopedia.cjs
+          node scripts/test_editor7_rac_story.js
+          node scripts/test_editor18_overlooked_17c_conquests.js
+          node scripts/test_serial_story_contract.js
+          node scripts/test_atlas_47_public_copy_guard.js
+          node scripts/lint_atlas_47_frontend_copy.js
+  desktop:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install selenium==4.28.1
+      - name: Ordinary desktop original event paths
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/african-reader.log 2>&1 &
+          python scripts/browser_african_forts_rac_encyclopedia.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: african-forts-rac-desktop
+          path: browser-smoke-results/african-forts-rac-*.png
+          if-no-files-found: ignore
