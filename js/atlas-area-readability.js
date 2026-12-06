@@ -62,7 +62,7 @@
   const L=win.L,doc=win.document,pane='atlasSmallAreaLocatorPane',fallbackPane='atlasSmallAreaLocatorBehindSitesPane';
   const container=map.getContainer(),palette=new Set(Object.values(win.AtlasMapColors.families).map(c=>c.toLowerCase()));
   map.createPane(pane);map.getPane(pane).style.zIndex='490';
-  map.createPane(fallbackPane);map.getPane(fallbackPane).style.zIndex='464';
+  map.createPane(fallbackPane);map.getPane(fallbackPane).style.zIndex='405';
   const markers=new Map(),painted=new Map(),geometryCache=new WeakMap();
   let pending=false,audit={locators:[],crowded:0,readable:0,areaLayers:0};
   const gate=()=>doc.getElementById('mapLayerTerritory')?.checked&&doc.getElementById('toggleTerritorialFootprints')?.checked;
@@ -216,7 +216,18 @@
       if(visible(box,size))blockers.push(box);
      }
     }
-    const type=pathType(layer);if(!eligible(layer,type))return;
+    const type=pathType(layer);
+    // Local-scale historical geometry is itself an established pointer target.
+    // Reserve its actual small SVG footprint even when a path has its own
+    // overlap dispatcher or is not eligible for readability styling.
+    if(zoom>=7&&(type==='area'||type==='line')){
+     const el=layer.getElement?.(),rect=el?.getBoundingClientRect();
+     if(el?.isConnected&&rect&&rect.width<=96&&rect.height<=96){
+      const box={x:rect.left-mapRect.left-4,y:rect.top-mapRect.top-4,w:Math.max(rect.width,1)+8,h:Math.max(rect.height,1)+8};
+      if(visible(box,size))blockers.push(box);
+     }
+    }
+    if(!eligible(layer,type))return;
     const node=layer.getElement(),key=String(L.stamp(layer));
     const color=String(layer.options.color),bounds=type==='area'?components(layer):[];
     if(type==='area'){
@@ -257,7 +268,7 @@
     const placement=locatorPlacement(group,blockers,size,usable);
     // Under an opaque timeline/sidebar, nothing should enter the tab order.
     // All original source paths remain available when that location is panned into view.
-    if(!placement)continue;
+    if(!placement||zoom>=7&&!placement.free)continue;
     const key=group.items.map(x=>x.key+':'+x.c.index).sort().join('|')+'@'+placement.dx+','+placement.dy+','+Number(placement.free);
     blockers.push(placement.box);wanted.set(key,{group,placement});
    }
