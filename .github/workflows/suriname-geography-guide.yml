@@ -1,0 +1,151 @@
+name: Suriname geography guide desktop QA
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e6-t16-suriname-1650-1667.json'
+      - '.github/workflows/suriname-geography-guide.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Confirm source scope and unchanged historical geography
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          base='ba6280e75f1485f88464abf9ab9b6beb89c205c6'
+          d='data/stories/serial/'
+          p=d+'e6-t16-suriname-1650-1667.json'
+          def old(path):
+              return json.loads(subprocess.check_output(['git','show',base+':'+path]))
+          def read(path):
+              return json.loads(Path(path).read_bytes())
+          a=read(p)
+          g=a.pop('geography_guide')
+          assert a==old(p),'Original article, sources or approval changed'
+          assert len(a['sections'])==11 and len(a['sources'])==8
+          idx=d+'index.json'
+          t=next(x for x in read(idx)['topics'] if x['id']==a['id'])
+          assert t==next(x for x in old(idx)['topics'] if x['id']==a['id'])
+          assert (t['status'],t['publication_review'])==('published','approved')
+          assert a['publication_approval'] is True
+          keys={s['id'] for s in a['sources']}
+          assert g['schema']=='atlas-story-geography-guide-v1'
+          assert 60<=len(g['summary'])<=180 and set(g['source_keys'])<=keys
+          assert all(x in g['summary'] for x in ('原住民','内陆','现代国境','共用现代堡址'))
+          ids=['1650S-E121','1660S-E125','1660S-E126','1660S-E127']
+          assert [x['event_id'] for x in g['places']]==ids
+          assert set(ids)<=set(t['event_ids'])
+          for row in g['places']:
+              assert row['label'] and row['note'] and row['source_keys']
+              assert set(row['source_keys'])<=keys
+              assert not {'lat','lng','geometry','polygon'} & row.keys()
+          assert '7月31日' in g['places'][1]['note']
+          assert '10月' in g['places'][2]['label']
+          assert '4月' in g['places'][3]['note'] and '仍待核' in g['places'][3]['note']
+          assert '奴役制度' in g['places'][3]['note']
+          refs=g['archive_references']
+          assert [x['catalogue_id'] for x in refs]==['JCB C-0028','NL-HaNA 1.01.02, 12589.131A','ZA 2035–007']
+          assert all(x['url'].startswith('https://') and x['access'] for x in refs)
+          events={}
+          for y in (1650,1660):
+              f=f'data/atlas-{y}-{y+9}.json'
+              prior={x['id']:x for x in old(f)['events']}
+              for e in read(f)['events']:
+                  if e['id'] in t['event_ids']:
+                      assert e==prior[e['id']],e['id']
+                      events[e['id']]=e
+          for id,y in zip(ids,(1650,1667,1667,1668)):
+              e=events[id]
+              assert (e['year'],e['lat'],e['lng'])==(y,5.825194,-55.14975)
+              assert e['historical_control_boundary_verified'] is False
+              assert e['actual_English_land_area_sqkm'] is None
+              assert e['exclude_point_buffer_from_area_statistics'] is True
+          assert events['1660S-E034']['lng']==-74.013 and '1660S-E034' not in ids
+          print('PASS: only guide added; 11 chapters, 8 sources, published review and six original event records preserved; four existing fort references; archival catalogue IDs')
+          PY
+          node scripts/test_editor18_overlooked_17c_conquests.js
+  desktop:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Published guide, four dated points and original event return
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/suriname-guide.log 2>&1 &
+          python3 - <<'PY'
+          from pathlib import Path
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.common.keys import Keys
+          from selenium.webdriver.support.ui import WebDriverWait
+          from selenium.common.exceptions import NoSuchElementException, StaleElementReferenceException
+          out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
+          opts=Options()
+          for a in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'):opts.add_argument(a)
+          driver=webdriver.Chrome(options=opts);wait=WebDriverWait(driver,150);js=driver.execute_script
+          topic='E6-T16-SURINAME';origin='1650S-E121';g='.story-geography-guide'
+          ids=[origin,'1660S-E125','1660S-E126','1660S-E127']
+          def hit(selector):
+              def ready(_):
+                  try:
+                      el=driver.find_element(By.CSS_SELECTOR,selector)
+                      js("arguments[0].scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})",el)
+                      return el if el.is_enabled() and js("const b=arguments[0],r=b.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!h&&(h===b||b.contains(h))",el) else False
+                  except (NoSuchElementException,StaleElementReferenceException):return False
+              return wait.until(ready)
+          def story_ready(_):
+              return [e.get_attribute('data-story-index-event') for e in driver.find_elements(By.CSS_SELECTOR,g+' [data-story-index-event]')]==ids
+          try:
+              driver.get('http://127.0.0.1:8765/?year=1650')
+              wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",origin))
+              hit('#eventList [data-eid="'+origin+'"]').click()
+              wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",origin))
+              entry=hit('#dossierBody [data-story-open="'+topic+'"]')
+              assert entry.get_attribute('data-story-source')==origin
+              entry.click()
+              wait.until(story_ready)
+              article=driver.find_element(By.CSS_SELECTOR,'.major-story-article')
+              assert len(article.find_elements(By.CSS_SELECTOR,'.story-section'))==11
+              assert not article.find_elements(By.CSS_SELECTOR,'[data-public-preview="true"]')
+              guide=driver.find_element(By.CSS_SELECTOR,g)
+              assert '现代国境' in guide.text and '原住民' in guide.text
+              assert '7月31日' in guide.text and '1667年10月' in guide.text
+              driver.save_screenshot(str(out/'suriname-guide-overview.png'))
+              for i,(eid,year) in enumerate(zip(ids,(1650,1667,1667,1668))):
+                  button=hit(g+' [data-story-index-event="'+eid+'"]')
+                  if i==2: button.send_keys(Keys.ENTER)
+                  else: button.click()
+                  wait.until(lambda _:js("return window.atlasStoryBridge.activeFocusId()===arguments[0]&&window.atlasStoryBridge.currentYear()===arguments[1]",eid,year))
+                  wait.until(lambda _:js("const e=window.atlasStoryBridge.eventById(arguments[0]),v=window.atlasReadViewport(),tol=2*360/(256*2**v.zoom);return Math.abs(v.center.lat-e.lat)<=tol&&Math.abs(((v.center.lng-e.lng)%360+540)%360-180)<=tol",eid))
+                  action=g+' [data-story-open-event="'+eid+'"]'
+                  driver.save_screenshot(str(out/('suriname-guide-point-'+str(i)+'.png')))
+                  hit(action).click()
+                  wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",eid))
+                  hit('[data-story-back]').click()
+                  wait.until(story_ready)
+              hit('.major-story-article [data-story-return]').click()
+              wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]&&window.atlasStoryBridge.currentYear()===1650",origin))
+              driver.save_screenshot(str(out/'suriname-guide-origin.png'))
+              print('PASS desktop: published story, four same-location distinct events, mouse and keyboard, archives and original year return',flush=True)
+          except Exception:
+              driver.save_screenshot(str(out/'suriname-guide-failure.png'));raise
+          finally:driver.quit()
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: suriname-geography-guide-desktop
+          path: browser-smoke-results/suriname-guide-*.png
+          if-no-files-found: ignore
