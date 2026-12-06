@@ -1,0 +1,40 @@
+name: Ionian #767 primary evidence and desktop QA
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e19-e79-ionian-protectorate-1864.json'
+      - 'scripts/test_ionian_767.cjs'
+      - 'scripts/browser_ionian_767.py'
+      - '.github/workflows/ionian-primary-767.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node scripts/test_ionian_767.cjs
+          node scripts/test_editor79_mediterranean.cjs
+          python3 scripts/audit_spatial_semantics.py --strict
+  desktop:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/ionian767.log 2>&1 &
+          python3 scripts/browser_ionian_767.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ionian-767-desktop
+          path: browser-smoke-results/ionian-767-*.png
+          if-no-files-found: ignore
