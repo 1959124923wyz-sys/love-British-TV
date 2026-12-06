@@ -1,0 +1,57 @@
+name: Unified 769 live Pages read-only verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/live-pages-unified-769.yml'
+permissions:
+  contents: read
+jobs:
+  visitor-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ATLAS_TEST_URL: https://1959124923wyz-sys.github.io/love-British-TV/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 79bd9b4dc9bfe44a34e8010541788bedb29fb3f5
+      - name: Compare public HTTP content with exact unified candidate
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, time, urllib.request
+          base='https://1959124923wyz-sys.github.io/love-British-TV/'
+          files=['index.html','app.js','js/history-stories.js','data/stories/serial/index.json','data/stories/serial/e19-t05-morant-bay-martial-law-crown-colony-1865-1879.json','data/stories/serial/e18-a06-jamaica-punishment-laws-1718-1788.json','data/stories/serial/e19-t10-irish-famine-evictions-estates-1842-1861.json']
+          for name in files:
+              expected=pathlib.Path(name).read_bytes()
+              url=base+('' if name=='index.html' else name)+'?verify=79bd9b4dc9bfe44a34e8010541788bedb29fb3f5'
+              for attempt in range(8):
+                  try:
+                      req=urllib.request.Request(url,headers={'User-Agent':'Atlas publication verification','Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req,timeout=25) as response:
+                          assert response.status==200, response.status
+                          actual=response.read()
+                      if actual==expected:
+                          print('PASS public HTTP 200 exact bytes',name,hashlib.sha256(actual).hexdigest(),flush=True)
+                          break
+                      error='content mismatch'
+                  except Exception as exc:
+                      error=repr(exc)
+                  print('Attempt',attempt+1,name,error,flush=True)
+                  time.sleep(8)
+              else:
+                  raise SystemExit('LIVE SITE VERIFICATION FAILED: '+name)
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Actual anonymous desktop Chrome reading and map checks
+        run: |
+          python3 scripts/browser_prepublication_765.py
+          python3 scripts/browser_morant_bay_geography.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-769-visitor-screenshots
+          path: browser-smoke-results/
+          if-no-files-found: ignore
