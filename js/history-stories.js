@@ -66,7 +66,7 @@
   return url;
  }
  function validStoryShare(state){
-  if(!state||!publicEarlyStories.has(state.story)||!storyMeta.has(state.story))return false;
+  if(!state||!publicEarlyStories.has(state.story)||!storyMeta.has(state.story)||!storyByEvent.has(state.event))return false;
   const source=eventInMemory(state.event);
   return Boolean(source&&Number.isInteger(source.year)&&source.year<=state.year&&
    (source.year>=1497||(source.year===1496&&Number(source.visible_from)===1497)));
