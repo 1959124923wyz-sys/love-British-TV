@@ -1013,8 +1013,10 @@
         "access": "indexed voyage record; prior candidate fields retained",
         "original_image_read": false,
         "departure_year": 1750,
-        "african_arrival_year": null,
-        "matching": "SV only; 1762 Black Prince is a separate voyage"
+        "african_arrival_year": 1750,
+        "matching": "William Miller; Bristol IMP; Bristol registration 1749; departure 1750-03-13; actual first purchase Calabar; St Kitts 1750-10-15; Africa presence bounded in 1750; 1762 Black Prince distinct; original Lloyd's List not read",
+        "african_arrival_day": null,
+        "african_arrival_year_basis": "bounded by actual purchase and same-year departure/landing, not separately dated arrival"
       },
       {
         "route_id": "LR05",
@@ -1036,8 +1038,10 @@
         "access": "indexed voyage record",
         "original_image_read": false,
         "departure_year": 1744,
-        "african_arrival_year": null,
-        "matching": "Thomas Fryer; Liverpool IMP; actual Calabar purchase; Kingston 1744-11-16; no independent same-voyage folio"
+        "african_arrival_year": 1744,
+        "matching": "Thomas Fryer; Liverpool IMP; actual Calabar purchase; Kingston 1744-11-16; no independent same-voyage folio",
+        "african_arrival_day": null,
+        "african_arrival_year_basis": "bounded by same-year departure, actual purchase and American landing; not dated arrival"
       },
       {
         "route_id": "LR06",
@@ -1060,7 +1064,8 @@
         "departure_year": 1708,
         "african_arrival_year": 1708,
         "african_arrival_day": null,
-        "matching": "John Foster; London IMP; 1708-01-15 departure; actual Gold Coast purchase; Africa departure 1708-09-07; Barbados 1708-11-15; year bounded within 1708, arrival day unavailable; CO/T70 folios not read"
+        "matching": "John Foster; London IMP; 1708-01-15 departure; actual Gold Coast purchase; Africa departure 1708-09-07; Barbados 1708-11-15; year bounded within 1708, arrival day unavailable; CO/T70 folios not read",
+        "african_arrival_year_basis": "bounded by recorded departure and Africa activity, not dated arrival"
       },
       {
         "route_id": "LR07",
@@ -1072,7 +1077,8 @@
         "departure_year": 1714,
         "african_arrival_year": 1714,
         "african_arrival_day": null,
-        "matching": "Walter Cronker; London IMP; 1714-02-14 departure; first embarkation 1714-04-22, not arrival; Africa departure 1714-09-02; Barbados 1714-10-26; year bounded within 1714; original folios not read"
+        "matching": "Walter Cronker; London IMP; 1714-02-14 departure; first embarkation 1714-04-22, not arrival; Africa departure 1714-09-02; Barbados 1714-10-26; year bounded within 1714; original folios not read",
+        "african_arrival_year_basis": "bounded by recorded departure and Africa activity, not dated arrival"
       }
     ],
     "additional_observation": {
@@ -1182,7 +1188,7 @@
       {
         "route_id": "LR05",
         "ship": "Africa",
-        "source": "https://www.discoveringbristol.org.uk/",
+        "source": "https://www.discoveringbristol.org.uk/browse/slavery/mustor-roll52",
         "archive_ref": "Bristol museum Africa 1774 voyage catalogue",
         "access": "catalogue description",
         "original_image_read": false,
@@ -1194,7 +1200,7 @@
       {
         "route_id": "LR05",
         "ship": "Kitty",
-        "source": "https://www.discoveringbristol.org.uk/",
+        "source": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll351",
         "archive_ref": "Bristol museum Kitty 1766 voyage catalogue",
         "access": "catalogue description",
         "original_image_read": false,
@@ -1206,7 +1212,7 @@
       {
         "route_id": "LR05",
         "ship": "Indian Queen",
-        "source": "https://www.discoveringbristol.org.uk/",
+        "source": "https://www.discoveringbristol.org.uk/browse/slavery/mustor-roll1",
         "archive_ref": "Bristol museum Indian Queen muster roll 182 (1769–71)",
         "access": "catalogue description",
         "original_image_read": false,
@@ -1230,6 +1236,45 @@
         "african_arrival_year": 1791,
         "claim": "London 7 March, Cape Coast Castle 15 June, letter at Anomabu 9 Dec; John Clark then John Gordon; SV identity not established",
         "status": "hold_scholarly_same_voyage_candidate"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "Chesterfield",
+        "captain": "William Earle",
+        "source": "https://www.cambridge.org/core/books/abs/earles-of-liverpool/slave-ship-captain/07C596D806E8B80129CD28B66698FC60",
+        "access": "Peter Earle, The Earles of Liverpool, ch. 3 pp.45–66, public summary; contemporary letter quoted; no original image",
+        "original_image_read": false,
+        "departure_year": 1751,
+        "african_arrival_year": 1751,
+        "african_arrival_day": "1751-07-23",
+        "claim": "Mersey departure approximately two months before recorded arrival at Old Calabar; captain's letter reports actual trade; entirely distinct from 1757 investment entry. No verified individual SV ID.",
+        "status": "hold_scholarly_same_voyage_candidate"
+      },
+      {
+        "route_id": "LR05",
+        "ship": "Duke of York",
+        "captain": "James Bivins",
+        "source": "https://www.historians.org/presidential-address/james-h-sweet/",
+        "access": "James H. Sweet, AHA presidential address, footnotes 8, 13, 16–18, 21; cited depositions and TSTD, not original documents",
+        "original_image_read": false,
+        "departure_year": null,
+        "african_arrival_year": null,
+        "african_presence_by": "1767-08-17",
+        "claim": "Bristol ship at Old Calabar in August 1767, TSTD 17668 cited by scholar; individual record not verified in this round. Separate from Indian Queen 17671, Concord 17643 and Nancy 17679; do not treat event year as departure.",
+        "status": "hold_scholarly_presence_only"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "Firm",
+        "captain": "James Briggs",
+        "source": "https://www.historians.org/presidential-address/james-h-sweet/",
+        "access": "James H. Sweet, AHA address footnotes 8–9, 15; TSTD record quoted and crew testimony cited",
+        "original_image_read": false,
+        "departure_year": 1767,
+        "african_arrival_year": 1767,
+        "african_arrival_day": "1767-07-27",
+        "claim": "Scholar reports Liverpool departure 27 May and Calabar arrival 27 July; TSTD 91376 cited but individual record not verified; not present in cited accounts of August massacre",
+        "status": "hold_scholarly_same_voyage_candidate"
       }
     ],
     "negative_rules": [
@@ -1239,7 +1284,8 @@
       "archive catalogue and transcription are not inspected original image",
       "one ship cannot validate another",
       "unverified SV ID remains null",
-      "no geometry or production mutation"
+      "no geometry or production mutation",
+      "historian-cited TSTD ID is a lead, not an independently read individual record"
     ]
   }
 }
