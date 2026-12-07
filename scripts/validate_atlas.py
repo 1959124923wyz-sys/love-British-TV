@@ -242,7 +242,9 @@ assert "if(!occurredByYear(e,year))continue;" in app, "Merged first chapter must
 assert "year>=1502?'1502':'—'" in app
 assert "year>=1513?'1513':'—'" in app
 assert "const events=(fullArchive?atlas.events.slice():windowEvents)" in app and "seventeenthEventsForWindow(year)" in app, "Explicit archival browsing and sourced rolling map chronology must remain available"
-assert "if(!occurredByYear(r,year)||!$('toggleRoutes').checked)continue;" in app, "Voyage routes must only show when begun"
+route_gate = app.split("function publicMapRoutesAtYear(", 1)[1].split("function routeAuditCatalog(", 1)[0]
+assert "(occurredByYear(r,atYear)&&(!Array.isArray(r.valid_years)||r.valid_years.includes(atYear)))" in route_gate, "Voyage routes must only show when begun and during explicit valid years"
+assert "const mapRoutes=publicMapRoutesAtYear(year,atlas,eventWindowMode17c);" in app and "if(!$('toggleRoutes').checked)continue;" in app, "Renderer must use the shared route-year gate and layer toggle"
 assert "a.year-b.year||levelOf(b)-levelOf(a)" in app, "List chronology must sort by year first"
 assert "$('showFullChapterArchive').checked=false;" in app, "Full-archive mode must be opt-in"
 assert 'id="showFullChapterArchive"' in html
