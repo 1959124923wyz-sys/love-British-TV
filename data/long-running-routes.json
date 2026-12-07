@@ -695,6 +695,20 @@
       "access": "University of Edinburgh thesis, graph 4.3 p217 visually checked, p216 n63 and p219 read; underlying TNA CO 33/13–14 cited by author, originals not opened"
     },
     {
+      "id": "LR39-MCGUINNESS-2017",
+      "publisher": "University of Edinburgh",
+      "title": "Ryan Dennis McGuinness, They can now digest strong meats: Two Decades of Expansion, Adaptation, Innovation, and Maturation on Barbados, 1680–1700 (PhD, 2017)",
+      "url": "https://era.ed.ac.uk/bitstream/handle/1842/23560/McGuinness2017.pdf?sequence=1#page=252",
+      "access": "印刷页251、252、253、254、255地图4.1–4.5及221、282页逐页目视；TNA CO 33/13系论文图注，档案原卷未打开。"
+    },
+    {
+      "id": "LR39-MUN-SALTFISH",
+      "publisher": "Memorial University / Newfoundland and Labrador Heritage",
+      "title": "19th Century Salt Fish Markets, 1793–1850s",
+      "url": "https://www.heritage.nf.ca/articles/economy/salt-fish-markets-1793.php",
+      "access": "机构历史资料，英属西印度市场、廉价耐储盐鱼与种植园劳动供给；后期区域范围仅用于机制背景，不作为早期巴巴多斯到港证据。"
+    },
+    {
       "id": "LR37-BRADBEER-2021",
       "publisher": "Newfoundland and Labrador Studies",
       "title": "John Bradbeer, Newfoundland and the Trade of North Devon Ports in the Seventeenth Century",
@@ -2265,6 +2279,191 @@
       "exclude_from_area_aggregation": true,
       "position_is_historical_survey": false,
       "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR39",
+      "year": 1684,
+      "start_year": 1684,
+      "end_year": 1698,
+      "valid_years": [
+        1684,
+        1691,
+        1697,
+        1698
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "纽芬兰 → 巴巴多斯殖民地供给",
+      "date_label": "1684、1691、1697、1698年",
+      "coords": [
+        [
+          47.5,
+          -52.1
+        ],
+        [
+          13.2,
+          -58.9
+        ]
+      ],
+      "endpoint_labels": [
+        "纽芬兰东部外海（岛屿渔业参照）",
+        "巴巴多斯东侧外海（岛屿参照）"
+      ],
+      "endpoint_confidence": "岛屿之间的到港关系见四年港务记录；外海点仅作地理参照。1690报表缺一季，不推定全年无船；不将后期区域出口当作单岛到港量。",
+      "segments": [
+        [
+          [
+            47.5,
+            -52.1
+          ],
+          [
+            43,
+            -53
+          ],
+          [
+            35,
+            -54
+          ],
+          [
+            26,
+            -55.5
+          ],
+          [
+            17,
+            -57
+          ],
+          [
+            13.2,
+            -58.9
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR39-MCGUINNESS-2017",
+        "LR39-MUN-SALTFISH"
+      ],
+      "exploitation_mechanism": "纽芬兰渔业、商人和运费收益与巴巴多斯奴役糖业相连；庄园购买可储藏的鱼货，用作劳动者食品配给，配给有限，不能消除长期营养不足。",
+      "note": "巴巴多斯港务记录显示，1684、1691、1697、1698年分别有3、10、2、6艘次从纽芬兰抵岛；1691年的十船鱼货另有正文记录。耐储盐鱼进入加勒比种植园的食物市场，渔商获得销路，糖园主借助外部供给维持被奴役者的强制劳动。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E6-T07-BARBADOS",
+          "section_id": "lasting-structure",
+          "year": 1691
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "From #868 fixed research geometry; offshore endpoint references, no observed ship positions or intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Newfoundland",
+          "scope": "island",
+          "label": "纽芬兰东部外海（岛屿渔业参照）",
+          "coords": [
+            47.5,
+            -52.1
+          ]
+        },
+        {
+          "name": "Barbados",
+          "scope": "island",
+          "label": "巴巴多斯东侧外海（岛屿参照）",
+          "coords": [
+            13.2,
+            -58.9
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1684,
+          "kind": "port_arrivals",
+          "source_id": "LR39-MCGUINNESS-2017",
+          "locator": "1684年，McGuinness（2017）第251页地图4.1；TNA CO 33/13",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "Barbados",
+              "scope": "island"
+            }
+          ],
+          "value": 3,
+          "unit": "recorded_arrivals"
+        },
+        {
+          "year": 1691,
+          "kind": "port_arrivals",
+          "source_id": "LR39-MCGUINNESS-2017",
+          "locator": "1691年，McGuinness（2017）第253页地图4.3；TNA CO 33/13；第221页另载鱼货",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "Barbados",
+              "scope": "island"
+            }
+          ],
+          "value": 10,
+          "unit": "recorded_arrivals"
+        },
+        {
+          "year": 1697,
+          "kind": "port_arrivals",
+          "source_id": "LR39-MCGUINNESS-2017",
+          "locator": "1697年，McGuinness（2017）第254页地图4.4；TNA CO 33/13",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "Barbados",
+              "scope": "island"
+            }
+          ],
+          "value": 2,
+          "unit": "recorded_arrivals"
+        },
+        {
+          "year": 1698,
+          "kind": "port_arrivals",
+          "source_id": "LR39-MCGUINNESS-2017",
+          "locator": "1698年，McGuinness（2017）第255页地图4.5；TNA CO 33/13",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "Barbados",
+              "scope": "island"
+            }
+          ],
+          "value": 6,
+          "unit": "recorded_arrivals"
+        }
+      ]
     },
     {
       "id": "LR37",

@@ -4,9 +4,257 @@
   "dependency_sha": "d5563db25b56cb5cc9e2d43a981323a6c54f4098",
   "research_sha": "5c7f3a59771b16bf8ae95ba0c18373d37b3fb7c7",
   "scope": [
+    "LR39",
     "LR37"
   ],
   "registry": [
+    {
+      "route": {
+        "id": "LR39",
+        "year": 1684,
+        "start_year": 1684,
+        "end_year": 1698,
+        "valid_years": [
+          1684,
+          1691,
+          1697,
+          1698
+        ],
+        "route_scope": "long-running",
+        "publication_review": "research_only",
+        "category": "voyage",
+        "travel_mode": "sea",
+        "route_kind": "documented-endpoints-connection",
+        "name": "纽芬兰 → 巴巴多斯殖民地供给",
+        "date_label": "1684、1691、1697、1698年",
+        "coords": [
+          [
+            47.5,
+            -52.1
+          ],
+          [
+            13.2,
+            -58.9
+          ]
+        ],
+        "endpoint_labels": [
+          "纽芬兰东部外海（岛屿渔业参照）",
+          "巴巴多斯东侧外海（岛屿参照）"
+        ],
+        "endpoint_confidence": "岛屿之间的到港关系见四年港务记录；外海点仅作地理参照。1690报表缺一季，不推定全年无船；不将后期区域出口当作单岛到港量。",
+        "segments": [
+          [
+            [
+              47.5,
+              -52.1
+            ],
+            [
+              43,
+              -53
+            ],
+            [
+              35,
+              -54
+            ],
+            [
+              26,
+              -55.5
+            ],
+            [
+              17,
+              -57
+            ],
+            [
+              13.2,
+              -58.9
+            ]
+          ]
+        ],
+        "gap_notes": [],
+        "source_ids": [
+          "LR39-MCGUINNESS-2017",
+          "LR39-MUN-SALTFISH"
+        ],
+        "exploitation_mechanism": "纽芬兰渔业、商人和运费收益与巴巴多斯奴役糖业相连；庄园购买可储藏的鱼货，用作劳动者食品配给，配给有限，不能消除长期营养不足。",
+        "note": "巴巴多斯港务记录显示，1684、1691、1697、1698年分别有3、10、2、6艘次从纽芬兰抵岛；1691年的十船鱼货另有正文记录。耐储盐鱼进入加勒比种植园的食物市场，渔商获得销路，糖园主借助外部供给维持被奴役者的强制劳动。",
+        "observations": [],
+        "related_event_ids": [],
+        "story_links": [
+          {
+            "story_id": "E6-T07-BARBADOS",
+            "section_id": "lasting-structure",
+            "year": 1691
+          }
+        ],
+        "geometry_status": "continuous_inferred_trade_corridor",
+        "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+        "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+        "cartographic_note": "From #868 fixed research geometry; offshore endpoint references, no observed ship positions or intermediate calls.",
+        "no_intermediate_stops_implied": true,
+        "dash_only": true,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "position_is_historical_survey": false,
+        "historical_control_boundary_verified": false,
+        "evidence_kind": "annual_directional_records",
+        "endpoint_geography": [
+          {
+            "name": "Newfoundland",
+            "scope": "island",
+            "label": "纽芬兰东部外海（岛屿渔业参照）",
+            "coords": [
+              47.5,
+              -52.1
+            ]
+          },
+          {
+            "name": "Barbados",
+            "scope": "island",
+            "label": "巴巴多斯东侧外海（岛屿参照）",
+            "coords": [
+              13.2,
+              -58.9
+            ]
+          }
+        ],
+        "annual_records": [
+          {
+            "year": 1684,
+            "kind": "port_arrivals",
+            "source_id": "LR39-MCGUINNESS-2017",
+            "locator": "1684年，McGuinness（2017）第251页地图4.1；TNA CO 33/13",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Barbados",
+                "scope": "island"
+              }
+            ],
+            "value": 3,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1691,
+            "kind": "port_arrivals",
+            "source_id": "LR39-MCGUINNESS-2017",
+            "locator": "1691年，McGuinness（2017）第253页地图4.3；TNA CO 33/13；第221页另载鱼货",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Barbados",
+                "scope": "island"
+              }
+            ],
+            "value": 10,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1697,
+            "kind": "port_arrivals",
+            "source_id": "LR39-MCGUINNESS-2017",
+            "locator": "1697年，McGuinness（2017）第254页地图4.4；TNA CO 33/13",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Barbados",
+                "scope": "island"
+              }
+            ],
+            "value": 2,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1698,
+            "kind": "port_arrivals",
+            "source_id": "LR39-MCGUINNESS-2017",
+            "locator": "1698年，McGuinness（2017）第255页地图4.5；TNA CO 33/13",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Barbados",
+                "scope": "island"
+              }
+            ],
+            "value": 6,
+            "unit": "recorded_arrivals"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "id": "LR39-MCGUINNESS-2017",
+          "publisher": "University of Edinburgh",
+          "title": "Ryan Dennis McGuinness, They can now digest strong meats: Two Decades of Expansion, Adaptation, Innovation, and Maturation on Barbados, 1680–1700 (PhD, 2017)",
+          "url": "https://era.ed.ac.uk/bitstream/handle/1842/23560/McGuinness2017.pdf?sequence=1#page=252",
+          "access": "印刷页251、252、253、254、255地图4.1–4.5及221、282页逐页目视；TNA CO 33/13系论文图注，档案原卷未打开。"
+        },
+        {
+          "id": "LR39-MUN-SALTFISH",
+          "publisher": "Memorial University / Newfoundland and Labrador Heritage",
+          "title": "19th Century Salt Fish Markets, 1793–1850s",
+          "url": "https://www.heritage.nf.ca/articles/economy/salt-fish-markets-1793.php",
+          "access": "机构历史资料，英属西印度市场、廉价耐储盐鱼与种植园劳动供给；后期区域范围仅用于机制背景，不作为早期巴巴多斯到港证据。"
+        }
+      ],
+      "delta": {
+        "route_id": "LR39",
+        "article_file": "data/stories/serial/e6-t07-barbados.json",
+        "story_id": "E6-T07-BARBADOS",
+        "section_id": "lasting-structure",
+        "ordinary_story_year": 1692,
+        "ordinary_story_event": "1690S-E016",
+        "append_source_keys": [
+          "LR39-MCGUINNESS-2017",
+          "LR39-MUN-SALTFISH"
+        ],
+        "append_sources": [
+          {
+            "id": "LR39-MCGUINNESS-2017",
+            "label": "Ryan Dennis McGuinness, They can now digest strong meats: Two Decades of Expansion, Adaptation, Innovation, and Maturation on Barbados, 1680–1700 (PhD, 2017)",
+            "url": "https://era.ed.ac.uk/bitstream/handle/1842/23560/McGuinness2017.pdf?sequence=1#page=252",
+            "access": "印刷页251、252、253、254、255地图4.1–4.5及221、282页逐页目视；TNA CO 33/13系论文图注，档案原卷未打开。"
+          },
+          {
+            "id": "LR39-MUN-SALTFISH",
+            "label": "19th Century Salt Fish Markets, 1793–1850s",
+            "url": "https://www.heritage.nf.ca/articles/economy/salt-fish-markets-1793.php",
+            "access": "机构历史资料，英属西印度市场、廉价耐储盐鱼与种植园劳动供给；后期区域范围仅用于机制背景，不作为早期巴巴多斯到港证据。"
+          }
+        ],
+        "append_paragraphs": [
+          "巴巴多斯的食物供应也连接着纽芬兰的北大西洋渔业。港务记录显示，1684年从纽芬兰抵达巴巴多斯的船舶记载有3艘次，1691年10艘次，1697年2艘次，1698年6艘次。1691年的十船同时有鱼货供应的记述。九年战争期间海上运输受到干扰，岛上的粮食与鱼货市场因而取决于跨殖民地的运输网络。",
+          "能够长途保存的盐鱼为北方渔商和船主提供了加勒比销路。巴巴多斯种植园主购入鱼货，将其用于被奴役者的食物配给，以维持甘蔗种植和制糖所需的强制劳动。配给的数量和质量受到庄园经营者控制，盐鱼供应并未解决劳动者长期营养不足的问题。纽芬兰的鱼货销售与岛上的奴役生产由此形成经济联系。"
+        ],
+        "append_claim": {
+          "claim_id": "EDITOR117-LR39-ANNUAL-FOLLOWUP",
+          "section_id": "lasting-structure",
+          "source_keys": [
+            "LR39-MCGUINNESS-2017",
+            "LR39-MUN-SALTFISH"
+          ],
+          "original_document_page": "McGuinness (2017), pp.221, 251–255, 282, Maps 4.1–4.5; TNA CO 33/13 cited by author; Memorial University saltfish markets context",
+          "verification_depth": "printed_maps_and_thesis_text_visually_checked; original_CO_folios_not_opened; later_regional_context_separate",
+          "assertion_type": "recurring_directional_shipping_and_plantation_supply_synthesis",
+          "claim_summary": "1684、1691、1697、1698年纽芬兰至巴巴多斯到港记录3、10、2、6艘次；仅1691年鱼货直接归年；鱼货市场与奴役糖业的联系。",
+          "conflicting_evidence_or_limits": "1690地图未画纽芬兰船且缺季，不作全年零船判断；记录艘次非独立船体数，不把船舶吨位当鱼货吨位；后期英属西印度区域出口不属单岛；不作逐船实抵日、停靠或航迹复原。",
+          "publication_approval": false
+        }
+      }
+    },
     {
       "route": {
         "id": "LR37",

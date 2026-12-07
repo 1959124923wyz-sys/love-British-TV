@@ -10,13 +10,14 @@ const fetcher=async p=>({ok:true,json:async()=>get(p)});
   assert.equal(read(p),cp.execFileSync('git',['show',up+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}),p+' exact upstream');
  }
  const result=await prepare({baselineContract:baseline.exports,contract:c,production,fixture:f,fetcher,oldApp:old('app.js'),app:read('app.js'),readerCopy:require('../../js/atlas-reader-copy.js'),baselineArticle:JSON.parse(old(d.article_file)),manifest:get('data/stories/serial/index.json')});
- const priorLive=h.removeCatalogDelta(live,'LR37');
+ const priorLive=['LR39','LR37'].reduce((v,id)=>h.removeCatalogDelta(v,id),live);
+ const priorArticle=h.removeArticleDelta(article,h.registry().all.find(x=>x.route.id==='LR39').delta);
  assert.deepEqual(priorLive,result.catalog);
  const approved=h.registry().all.find(x=>x.route.id==='LR40');
  const expected=result.articles[d.article_file];expected.topic_source_claims.push({...approved.delta.append_claim,publication_approval:true});
- assert.deepEqual(article,expected);
+ assert.deepEqual(priorArticle,expected);
  assert.deepEqual(h.removeCatalogDelta(priorLive,'LR40'),production);
- assert.deepEqual(h.removeArticleDelta(article,approved.delta),JSON.parse(old(d.article_file)));
+ assert.deepEqual(h.removeArticleDelta(priorArticle,approved.delta),JSON.parse(old(d.article_file)));
  h.restoreCatalog(live);h.restoreArticle(article);
  assert.deepEqual(priorLive.routes.slice(0,-1),production.routes);assert.deepEqual(priorLive.sources.slice(0,-1),production.sources);
  for(const r of production.routes)assert.deepEqual(live.routes.find(x=>x.id===r.id),r);

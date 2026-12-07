@@ -24,9 +24,10 @@ for r in routes:
         assert all(v==0 for v in values.values()),(r['id'],i,values)
         out.append({'id':r['id'],'edge':i,'from':a,'to':b,'land_overlap_m':values})
         print('NORTH_WATER_EDGE',r['id'],i,values,flush=True)
-assert len(out)==5
+assert len(out)==10
+assert {rid:sum(e['id']==rid for e in out) for rid in fixture['scope']}=={'LR39':5,'LR37':5}
 # Deliberate land line blocked by both masks, not added to candidate.
 assert all(mask.overlap_m([[[48,2],[48,3]]])>100000 for mask in masks.values())
 p=Path('browser-smoke-results');p.mkdir(exist_ok=True)
 (p/'editor117-north-atlantic-water.json').write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')
-print('PASS 5 physical edges x 2 original coast masks, zero overlap',flush=True)
+print('PASS 10 physical edges x 2 original coast masks, zero overlap',flush=True)

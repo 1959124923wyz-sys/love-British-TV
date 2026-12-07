@@ -18,8 +18,8 @@ NORTH=json.loads(Path('.github/qa/editor117-north-atlantic-evidence.json').read_
 for row in NORTH['registry']:
     ROUTES[row['route']['id']]=row['route'];DELTAS[row['route']['id']]=row['delta']
 ALL_IDS|={'LR39','LR37','LR38'}
-PUBLISHED|={'LR37'}
-SELECTED={'LR40','LR37'}
+PUBLISHED|={'LR39','LR37'}
+SELECTED={'LR40','LR39','LR37'}
 YEARS=[1689,1690,1691,1692]
 RESULTS=[]
 FAILURES=[]

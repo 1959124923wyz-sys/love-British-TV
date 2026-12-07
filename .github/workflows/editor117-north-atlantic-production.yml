@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        route: [LR37]
+        route: [LR39, LR37]
         device: [mouse, touch]
     env:
       ATLAS_TARGET: ${{ matrix.route }}

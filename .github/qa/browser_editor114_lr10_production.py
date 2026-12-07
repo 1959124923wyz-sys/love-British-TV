@@ -12,11 +12,11 @@ S=json.loads(Path('.github/qa/editor114-atlantic-publication-scope.json').read_t
 TARGET=os.environ.get('ATLAS_TARGET','LR10')
 PREFIX='editor114-lr10-production' if TARGET=='LR10' else 'editor114-atlantic-production-'+TARGET
 ALL_IDS={'LR10','LR05','LR06','LR07','LR08','LR09','LR02','LR40','LR39','LR37','LR38'}
-PUBLISHED={'LR10',*S['approved_route_ids'],'LR40','LR37'}
+PUBLISHED={'LR10',*S['approved_route_ids'],'LR40','LR39','LR37'}
 ANNUAL=json.loads(Path('.github/qa/editor115-lr40-candidate.json').read_text(encoding='utf-8'))
 assert TARGET in PUBLISHED
 # LR10's original baseline predates all six; the other five compare to the LR10 release.
-SELECTED=PUBLISHED if TARGET=='LR10' else {*S['approved_route_ids'],'LR40','LR37'}
+SELECTED=PUBLISHED if TARGET=='LR10' else {*S['approved_route_ids'],'LR40','LR39','LR37'}
 ROUTES={r['id']:r for r in E['catalog']['routes'] if r['id'] in SELECTED}
 DELTAS={d['route_id']:d for d in E['article_deltas'] if d['route_id'] in SELECTED}
 ROUTES['LR40']=ANNUAL['catalog']['routes'][0]
@@ -149,7 +149,7 @@ def run(browser,touch):
         assert set(ROUTES)<=cat and OLD_IDS<=cat and not (ALL_IDS-PUBLISHED)&cat
         assert [x for x in actual if x['route']['id'] not in ROUTES]==old_catalog,'old public route catalog changed'
         assert 'catalog' in fulfilled,fulfilled
-        for rid,y in [('LR05',1750),('LR06',1744),('LR07',1708),('LR08',1680),('LR09',1700),('LR02',1839),('LR40',1690),('LR38',1676),('LR39',1691)]:
+        for rid,y in [('LR05',1750),('LR06',1744),('LR07',1708),('LR08',1680),('LR09',1700),('LR02',1839),('LR40',1690),('LR38',1676),('LR37',1676)]:
             if rid in PUBLISHED:continue
             load(y,'&route='+rid)
             assert p.locator(f'#map [data-route-id="{rid}"]').count()==0
