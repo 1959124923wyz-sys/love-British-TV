@@ -1,0 +1,56 @@
+name: Editor121 LR02 research-only desktop
+on:
+  push:
+    branches: ['editor121/lr02-calendar-research-20261207']
+    paths: ['.github/workflows/editor121-lr02-research.yml', '.github/qa/browser_editor121_lr02_research.py', 'docs/research/EDITOR121_LR02_CALENDAR_20261207.*']
+permissions:
+  contents: read
+jobs:
+  research-scope-and-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Exact scope, original data and calendar negative gate
+        run: |
+          node <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process');
+          const base='f21ace17123b9d94864e117f8b7a69fc5d909a45';
+          const expected=['.github/qa/browser_editor121_lr02_research.py','.github/workflows/editor121-lr02-research.yml','docs/research/EDITOR121_LR02_CALENDAR_20261207.json','docs/research/EDITOR121_LR02_CALENDAR_20261207.md'];
+          assert.deepEqual(cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n').sort(),expected.sort());
+          const e=JSON.parse(fs.readFileSync('docs/research/EDITOR121_LR02_CALENDAR_20261207.json','utf8'));
+          assert.equal(e.status,'research_only');assert.equal(e.calendar_mapping,null);
+          assert.deepEqual(e.valid_years,[]);assert.deepEqual(e.segments,[]);assert.deepEqual(e.observations,[]);
+          assert.deepEqual(e.season_rows.map(r=>r.season_label),Array.from({length:16},(_,i)=>String(1821+i)));
+          assert.deepEqual(e.season_rows.map(r=>r.bombay_chests),[1600,1600,1500,1500,2500,2500,2980,2820,3502,3720,4700,11000,null,8985,7337,8224]);
+          assert(e.editor121_research.weekly_exports.every(r=>r.destination===null));
+          assert.equal(e.editor121_research.parliament.thacker.departure_date,null);
+          const cat=JSON.parse(fs.readFileSync('data/long-running-routes.json','utf8'));
+          assert(cat.routes.some(r=>r.id==='LR01'));assert(!cat.routes.some(r=>r.id==='LR02'));
+          require('./js/long-route-contract.js').validate(cat);
+          console.log('PASS research-only scope, 1833 null, no calendar assignment or map activation');
+          NODE
+          node scripts/test_19c_t26_topic_map.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git worktree add --detach /tmp/editor121-research-baseline f21ace17123b9d94864e117f8b7a69fc5d909a45
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/editor121-research-baseline >/tmp/editor121-research-base.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/editor121-research-candidate.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python .github/qa/browser_editor121_lr02_research.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor121-research-desktop-evidence
+          path: browser-smoke-results/editor121-research-*
