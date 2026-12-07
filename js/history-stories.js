@@ -17,7 +17,7 @@
  let routeOrigin=null,returnRouteId=null;
  let clickTimer=null, requestSerial=0, preview=null, previewAnchor=null, previewScroll=0;
  function cancelPendingClick(){if(clickTimer!==null){clearTimeout(clickTimer);clickTimer=null;}}
- function closePreview(restoreFocus=false){
+ function closePreview(restoreFocus=Boolean(preview?.contains(document.activeElement))){
   const anchor=previewAnchor;
   if(preview){preview.remove();preview=null;}
   previewAnchor=null;
@@ -779,7 +779,7 @@
    clickTimer=setTimeout(function(){clickTimer=null;if(anchor.isConnected&&activeBody().contains(anchor)&&!document.getElementById('workspace').classList.contains('dossier-collapsed'))focusStoryEvent(eventInMemory(id),anchor);},285);
   }
  });
- document.addEventListener('keydown',function(e){if(e.key==='Escape'){cancelPendingClick();closePreview(Boolean(preview?.contains(document.activeElement)));}});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){cancelPendingClick();closePreview();}});
  // A queued scroll notification from positioning the anchor is not a new reader scroll.
  activeBody().addEventListener('scroll',()=>{if(preview&&activeBody().scrollTop!==previewScroll)closePreview();},{passive:true});
  window.addEventListener('pagehide',saveTabReadingPosition);
