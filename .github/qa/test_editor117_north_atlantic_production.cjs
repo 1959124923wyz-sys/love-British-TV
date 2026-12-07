@@ -9,8 +9,23 @@ const rows=h.registry().all.filter(x=>['LR08','LR40','LR39'].includes(x.route.id
 for(const a of rows)for(const b of rows.filter(x=>x!==a)){const last=rows.find(x=>x!==a&&x!==b);assert.deepEqual(h.restoreArticle([a,b,last].reduce((v,x)=>add(v,x.delta),structuredClone(bare))),bare);}
 assert.deepEqual(live.routes.find(r=>r.id==='LR39').annual_records.map(o=>[o.year,o.value]),[[1684,3],[1691,10],[1697,2],[1698,6]]);
 assert(!live.routes.some(r=>r.id==='LR38'));
+const merged='81c394b02be996577fd9f4875583a822a531369d',main=p=>JSON.parse(cp.execFileSync('git',['show',merged+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}));
+assert.deepEqual(f.scope,['LR39','LR37']);
+assert.deepEqual(h.removeCatalogDelta(live,'LR37'),main(p),'all 11 main routes, all 93 original sources and order retained');
+const lr37=f.registry.find(x=>x.route.id==='LR37'),lr39=f.registry.find(x=>x.route.id==='LR39');
+assert.deepEqual(live.routes.find(r=>r.id==='LR37').valid_years,[1680,1698]);
+assert.deepEqual(live.routes.find(r=>r.id==='LR39').valid_years,[1684,1691,1697,1698]);
+assert.deepEqual(live.routes.find(r=>r.id==='LR40').valid_years,[1690,1691]);
+assert.deepEqual(live.routes.find(r=>r.id==='LR08').valid_years,[1675,1680,1697,1698,1708,1714]);
+assert.deepEqual(get(lr39.delta.article_file),main(lr39.delta.article_file),'merged Barbados LR08/LR40/LR39 article exactly unchanged');
+assert.deepEqual(h.removeArticleDelta(get(lr37.delta.article_file),lr37.delta),main(lr37.delta.article_file));
+const scoped=cp.execFileSync('git',['diff','--name-only',merged,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort();
+assert.deepEqual(scoped,[p,lr37.delta.article_file].sort(),'only LR37 production increment on merged main');
+for(const id of ['LR08','LR39','LR40']){const baseRoute=main(p).routes.find(r=>r.id===id);assert.deepEqual(live.routes.find(r=>r.id===id),baseRoute);for(const sid of baseRoute.source_ids)assert.deepEqual(live.sources.find(s=>s.id===sid),main(p).sources.find(s=>s.id===sid));}
+for(const row of f.registry)assert.deepEqual(row,JSON.parse(cp.execFileSync('git',['show',(row.route.id==='LR39'?merged:'1c1860dcaa8e6723dc92a6bfc8676824b2d2dcab')+':.github/qa/editor117-north-atlantic-evidence.json'],{encoding:'utf8'})).registry.find(x=>x.route.id===row.route.id));
+console.log('PASS merged main LR08/LR39/LR40 exact sources, geometry, claims, years; only LR37 increment');
 const changed=cp.execFileSync('git',['diff','--name-only',base,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort();assert.deepEqual(changed,[p,...f.registry.map(x=>x.delta.article_file)].sort());
 const a=read('app.js'),selector=a.slice(a.indexOf('function publicMapRoutesAtYear('),a.indexOf('function routeAuditCatalog(')),legacy={id:'legacy',year:1497,coords:[[0,0],[1,1]]};
 const select=vm.runInNewContext(selector+'\npublicMapRoutesAtYear',{longRoutes:live.routes,window:{AtlasLongRoutes:c},drakeCircumnavigation:null,seventeenthRoutesForWindow:()=>[legacy],occurredByYear:(r,y)=>r.year<=y});
 let modes=0;for(const mode of ['year','rolling4','decade'])for(let y=1497;y<=1999;y++){assert.deepEqual(Array.from(select(y,{routes:[legacy]},mode),q=>q.id),['legacy',...live.routes.filter(q=>q.valid_years.includes(y)).map(q=>q.id)],y+' '+mode);modes++;}
-(async()=>{await c.verifySections(live,async p=>({ok:true,json:async()=>get(p)}));console.log('PASS LR39 exact addition, six LR08/LR40/LR39 orders, four mutation negatives, '+modes+' real selector checks');})().catch(e=>{console.error(e);process.exitCode=1;});
+(async()=>{await c.verifySections(live,async p=>({ok:true,json:async()=>get(p)}));console.log('PASS LR39 and LR37 exact additions, six LR08/LR40/LR39 orders, eight mutation negatives, '+modes+' real selector checks');})().catch(e=>{console.error(e);process.exitCode=1;});

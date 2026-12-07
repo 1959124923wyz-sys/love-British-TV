@@ -13,9 +13,9 @@ PREFIX='editor117-north-atlantic-'+TARGET
 ROUTES={x['route']['id']:x['route'] for x in D['registry']}
 DELTAS={x['route']['id']:x['delta'] for x in D['registry']}
 ALL_IDS={'LR01','LR04-MADRAS','LR04-CALCUTTA','LR10','LR08','LR09','LR05','LR06','LR07','LR40','LR02','LR39','LR37','LR38'}
-PUBLISHED=ALL_IDS-{'LR02','LR38','LR37'}
-SELECTED={'LR39'}
-YEARS=sorted({v for r in ROUTES.values() for y in r['valid_years'] for v in (y-1,y,y+1)}|{1690})
+PUBLISHED=ALL_IDS-{'LR02','LR38'}
+SELECTED={'LR39','LR37'}
+YEARS=sorted({v for r in ROUTES.values() for y in r['valid_years'] for v in (y-1,y,y+1)}|{1640,1675,1676,1677,1690,1692})
 RESULTS=[]
 FAILURES=[]
 d=DELTAS[TARGET]
@@ -221,6 +221,42 @@ def run(browser,touch):
             selections.append({'id':rid,'pointer':q,'year':y,'story_return':True})
         print('PASS 1691 SAME VIEW LR39 LR40 PHYSICAL ENDPOINTS AND STORY RETURNS',name,json.dumps(selections),flush=True)
         return {'frame':frame,'selections':selections}
+    def coexist_1698():
+        # The two Newfoundland cues share the exact same geographic anchor.
+        # Their separate rendered offshore strokes must remain independently
+        # selectable in one actual map view; never move the shared coordinates.
+        y=1698;jump(y);click('#showYearEventsOnly');map_ready()
+        a=ROUTES['LR37']['segments'][0];b=ROUTES['LR39']['segments'][0]
+        assert a[-1]==b[0]
+        targets=[('LR37',a[-2],a[-1]),('LR39',b[0],b[1])]
+        view(a[-2],b[1])
+        frame=p.evaluate(FRAME)
+        assert frame['year']==y
+        def both_pixels():
+            for rid,u,v in targets:
+                p.wait_for_function(PAIR,arg=[rid,ROUTES[rid]['segments'],u,v])
+            points=None
+            for _ in range(30):
+                p.wait_for_function("()=>!window.__eighteenthSpatialHost.map._animatingZoom&&!window.__eighteenthSpatialHost.map._panAnim?._inProgress")
+                first=[p.evaluate(PIXEL,[rid,u,v]) for rid,u,v in targets]
+                p.wait_for_timeout(120)
+                second=[p.evaluate(PIXEL,[rid,u,v]) for rid,u,v in targets]
+                if all(first) and first==second and first[0]!=first[1]:points=second;break
+            assert points,(name,'1698 separate real strokes not independently clickable',frame)
+            assert all(p.locator(f'#map [data-route-id="{rid}"]').count()==1 for rid in ('LR37','LR39','LR08'))
+            assert not p.locator('#map [data-route-id="LR40"]').count()
+            return points
+        both_pixels()
+        p.screenshot(path=str(OUT/f'{PREFIX}-{name}-1698-both-strokes.png'))
+        selections=[]
+        for j,(rid,u,v) in enumerate(targets):
+            map_ready();normal_view([frame['lat'],frame['lng']],frame['zoom'])
+            q=both_pixels()[j]
+            assert p.evaluate(FRAME)==frame
+            point(q);selected(rid,y);open_story(rid,y);click('.major-story-header [data-story-return]');selected(rid,y)
+            selections.append({'id':rid,'pointer':q,'year':y,'story_return':True})
+        print('PASS 1698 SAME VIEW LR37 LR39 PHYSICAL STROKES AND STORY RETURNS; LR08 retained',name,json.dumps(selections),flush=True)
+        return {'frame':frame,'selections':selections}
     try:
         # Unapproved candidates must have no entry in the actual, un-intercepted baseline.
         current='production negative shares'
@@ -296,6 +332,11 @@ def run(browser,touch):
                     assert actual==expected,(name,y,mode,attr,actual,expected)
                 actual=p.locator('#map [data-long-route-endpoint]').evaluate_all("els=>els.map(e=>e.dataset.longRouteEndpoint)")
                 assert all(actual.count(rid)==2*int(rid in expected) for rid in ROUTES)
+                joint={'LR37':[1680,1698],'LR39':[1684,1691,1697,1698],'LR40':[1690,1691],'LR08':[1675,1680,1697,1698,1708,1714]}
+                for rid,ys in joint.items():
+                    assert p.locator(f'#map [data-route-id="{rid}"]').count()==int(y in ys),(name,y,mode,rid)
+                    assert p.locator(f'#map [data-route-visual-id="{rid}"]').count()==int(y in ys)
+                    assert actual.count(rid)==2*int(y in ys)
         print('PASS EDITOR117 YEAR MODES',name,len(YEARS)*3,flush=True)
         for rid,r in ROUTES.items():
             if rid!=TARGET:continue
@@ -313,7 +354,9 @@ def run(browser,touch):
             endpoint_clicks=[]
             for i in (0,1):
                 endpoint_clicks.append(hit_endpoint(rid,i,y));open_story(rid,y);click('.major-story-header [data-story-return]');selected(rid,y)
-            coexist=coexist_1691()
+            coexist=coexist_1691() if rid=='LR39' else None
+            joint_1698=coexist_1698() if rid=='LR37' else None
+            jump(y)
             hit_edge(rid,(len(pts)-2)//2,y)
             assert parse_qs(urlparse(p.url).query).get('route')==[rid]
             p.reload(wait_until='domcontentloaded');ready(y);selected(rid,y);frame=p.evaluate(FRAME)
@@ -325,14 +368,14 @@ def run(browser,touch):
             click('#story-section-'+d['section_id']+f' [data-long-route-jump="{rid}"]');selected(rid,y)
             click('[data-story-back]');article(d);section(d)
             # Share on an observed-year gap must fail.
-            for bad in sorted({r['valid_years'][0]-1,r['valid_years'][-1]+1,*([1690,1692] if rid=='LR39' else [])}):
+            for bad in sorted({r['valid_years'][0]-1,r['valid_years'][-1]+1,*([1690,1692] if rid=='LR39' else [1640,1675,1676,1677])}):
                 load(bad,'&route='+rid+'&story='+d['story_id']+'&section='+d['section_id']);assert not p.locator('.major-story-article').count()
                 assert p.locator(f'#map [data-route-id="{rid}"]').count()==0
             load(y,'&route='+rid+'&story='+d['story_id']+'&section=invalid');assert not p.locator('.major-story-article').count()
             load(y);hit_edge(rid,(len(pts)-2)//2,y);p.screenshot(path=str(OUT/f'{PREFIX}-{name}-{rid}-archive.png'))
             open_story(rid,y);p.screenshot(path=str(OUT/f'{PREFIX}-{name}-{rid}-section.png'))
             assert fulfilled=={'catalog',*F['articles']},fulfilled
-            RESULTS.append({'device':name,'id':rid,'status':'PASS','fixture_only':False,'physical_edges':len(pts)-1,'actual_clicks':clicks,'endpoint_clicks':2,'endpoint_pointers':endpoint_clicks,'coexist_1691':coexist,'year_modes':len(YEARS)*3,'refresh_return':True,'ordinary_story_jump':True})
+            RESULTS.append({'device':name,'id':rid,'status':'PASS','fixture_only':False,'physical_edges':len(pts)-1,'actual_clicks':clicks,'endpoint_clicks':2,'endpoint_pointers':endpoint_clicks,'coexist_1691':coexist,'coexist_1698':joint_1698,'year_modes':len(YEARS)*3,'refresh_return':True,'ordinary_story_jump':True})
             print('PASS EDITOR117 PRODUCTION',name,rid,flush=True)
     except Exception:
         print('FAILED EDITOR117',name,current,flush=True)
