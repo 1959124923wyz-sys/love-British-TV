@@ -956,26 +956,25 @@ function renderPoints(){
    .on('click',e=>{
      const event=e.originalEvent;
      if(event)L.DomEvent.stopPropagation(event);
-     // Two reviewed pairs of independent archival records share nearly identical segments.
-     // Only offer the existing collection UI when the real pointer hits both
-     // rendered strokes. Keep their source geometries, styles and direct
-     // selection on the non-overlapping portions unchanged.
-     const pair=[
+     // Reuse the existing archive collection for independently sourced records
+     // sharing an actual rendered segment; no fake offset coordinates.
+     const pairs=[
       ['ch9-Essex-1574-Tyrone-Lifford','uls1574-essex-tyrone-lifford-scorch-direction'],
       ['ch9-Essex-1575-Carrick-Rathlin','uls1575-drake-carrickfergus-rathlin-assault']
-     ].find(ids=>ids.includes(r.id));
-     const otherId=pair?.find(id=>id!==r.id);
-     const other=otherId&&routeHits.get(otherId)?.getElement();
-     const matrix=other?.isConnected&&other.getScreenCTM();
-     const point=event&&matrix&&other.ownerSVGElement.createSVGPoint();
-     if(point){point.x=event.clientX;point.y=event.clientY;}
-     if(point&&other.isPointInStroke(point.matrixTransform(matrix.inverse()))){
-      const alternate=mapRoutes.find(item=>item.id===otherId);
-      if(alternate){
-       stopPlay();cancelMapFocus(true);selected='';selectedItemYear=null;
-       openCollection([r,alternate].map(item=>({item,type:'route'})),'重叠路线 · 选择历史档案');
-       return;
-      }
+     ];
+     const alternatives=mapRoutes.filter(item=>{
+      if(item.id===r.id)return false;
+      const other=routeHits.get(item.id)?.getElement(),matrix=other?.isConnected&&other.getScreenCTM();
+      if(!event||!matrix)return false;
+      const q=other.ownerSVGElement.createSVGPoint();q.x=event.clientX;q.y=event.clientY;
+      if(!other.isPointInStroke(q.matrixTransform(matrix.inverse())))return false;
+      return pairs.some(ids=>ids.includes(r.id)&&ids.includes(item.id))||
+       window.AtlasVoyageGeometry.sharesRouteEdge(routeGeometry,window.AtlasVoyageGeometry.routeGeometryForDisplay(item));
+     });
+     if(alternatives.length){
+      stopPlay();cancelMapFocus(true);selected='';selectedItemYear=null;
+      openCollection([r,...alternatives].map(item=>({item,type:'route'})),'重叠路线 · 选择历史档案');
+      return;
      }
      openDossier(r,'route');
     });
@@ -1244,7 +1243,7 @@ function renderSeventeenthRegionalStudies(){
    const c=mapTint(p.display_kind);
    return {pane:'seventeenthStudiesPane',color:c,weight:isPolygon?2.8:2.5,
     opacity:.88,dashArray:isPolygon?'7 6':'6 7',lineCap:'round',
-    fill:isPolygon,fillColor:c,fillOpacity:isPolygon?.085:0,
+    fill:isPolygon||f.geometry.type==='Point',fillColor:c,fillOpacity:(isPolygon||f.geometry.type==='Point')?.085:0,
     className:isPolygon?'atlas-17c-regional-area atlas-17c-'+p.display_kind.replaceAll('_','-'):
      'atlas-17c-regional-link atlas-17c-'+p.display_kind.replaceAll('_','-'),
     bubblingMouseEvents:false};
@@ -1259,7 +1258,6 @@ function renderSeventeenthRegionalStudies(){
     if(ev.originalEvent)L.DomEvent.stopPropagation(ev.originalEvent);
     openTerritoryDossier(originalStudies.get(f.id)||f,'seventeenth-reference');
    });
-   if(f.geometry.type==='Point'&&window.AtlasVoyageGeometry.relationshipEndpointsFor(originalStudies.get(f.id)))layer.on('add',()=>layer.getElement()?.setAttribute('data-static-relation-id',f.id));
   }
  });
  overlay.addTo(groups.seventeenthStudies);

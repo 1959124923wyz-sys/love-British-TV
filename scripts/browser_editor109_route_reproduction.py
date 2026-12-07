@@ -44,10 +44,27 @@ def main():
                     assert any(x['text'].replace('\\n','').replace(' ','')=='2+1新' for x in row['clusters']),row
                     relation='17c-eic-surat-bantam-textiles-commercial-market-1610'
                     assert not any(x['id']==relation and 'geometry' in x for x in row['rows']),row
-                    assert page.locator('[data-static-relation-id="'+relation+'"]').count()==2,row
+                    endpoints=[x for x in row['rows'] if x['id']==relation and 'at' in x]
+                    assert sorted(x['at'] for x in endpoints)==[[-6.03,106.16],[21.17,72.83]],row
                     hits=[x for x in row['rows'] if x['id']=='R15-1608-HECTOR-QALANSIYAH-SURAT' and 'geometry' in x]
                     assert hits and all(x['geometry']==[[12.9,53.25],[15,58],[18,65],[19.8,70.5],[20.65,71.8]] for x in hits),hits
                     print('EDITOR109_CANDIDATE_1610_PASS',flush=True)
+                if TAG=='candidate' and y==1610 and z==5:
+                    relation='17c-eic-surat-bantam-textiles-commercial-market-1610'
+                    page.evaluate("()=>window.__eighteenthSpatialHost.map.setView([-6.03,106.16],8,{animate:false})")
+                    point=page.wait_for_function("""id=>{
+                     const m=window.__eighteenthSpatialHost.map;let target=null;
+                     m.eachLayer(l=>{if(l.feature?.id===id&&l.getLatLng?.().lat<0&&l.getElement?.()?.isConnected)target=l.getElement()});
+                     if(!target)return false;const r=target.getBoundingClientRect();
+                     for(let i=0;i<36;i++){const a=i*Math.PI/18,x=Math.round(r.x+r.width/2+Math.cos(a)*(r.width/2-1)),y=Math.round(r.y+r.height/2+Math.sin(a)*(r.height/2-1));if(document.elementFromPoint(x,y)===target)return {x,y};}
+                     return false;
+                    }""",arg=relation,timeout=30000).json_value()
+                    page.mouse.click(point['x'],point['y'])
+                    page.locator('#dossierBody h2').wait_for(state='visible')
+                    assert '古吉拉特棉布' in page.locator('#dossierBody').inner_text()
+                    assert page.locator('#dossierBody a[href="https://searcharchives.bl.uk/catalog/032-000173250"]').count()>0
+                    page.locator('#resetDossier').click()
+                    print('EDITOR109_RELATION_REAL_MOUSE_PASS',flush=True)
                 if y==1610 or any(x.get('text','').replace('\\n','').replace(' ','')=='2+1新' for x in row['clusters']):
                     page.screenshot(path=str(OUT/f'{TAG}-{y}-z{z}.png'))
                 print('EDITOR109_VIEW',TAG,y,z,json.dumps({'clusters':row['clusters'],'lines':[{'id':x['id'],'name':x.get('name'),'stroke':x.get('stroke'),'geometry':x.get('geometry')} for x in row['rows'] if 'geometry' in x]},ensure_ascii=False),flush=True)
