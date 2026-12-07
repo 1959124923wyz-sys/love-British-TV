@@ -1,0 +1,171 @@
+{
+  "baseline": "034a56e0e5bbf421ff77403a67cfc5e93f5a6fe6",
+  "evidence_commit": "5c7f3a59771b16bf8ae95ba0c18373d37b3fb7c7",
+  "research_route": "LR40",
+  "notes": "Research-only fixture. The source is the #868 cited thesis, Graph 4.3 p217; figure indexed, screenshot inaccessible. The 1682–1688 aggregate is excluded. Approval is simulated only on a disposable in-memory clone for contract testing; no production registration or approval is granted.",
+  "catalog": {
+    "schema": "atlas-long-running-routes-v1",
+    "scope": "route_dossiers_only",
+    "sources": [
+      {
+        "id": "E111-07",
+        "publisher": "University of Edinburgh",
+        "title": "McGuinness (2017), ‘They can now digest strong meats’: two decades of expansion, adaptation, innovation, and maturation on Barbados, 1680–1700",
+        "url": "https://era.ed.ac.uk/bitstream/handle/1842/23560/McGuinness2017.pdf?isAllowed=y&sequence=1",
+        "access": "doctoral thesis repository text; chapter 4 later text/figures indexed in mirror; requested map screenshots unavailable; TNA originals not opened"
+      }
+    ],
+    "routes": [
+      {
+        "id": "LR40",
+        "year": 1690,
+        "start_year": 1690,
+        "end_year": 1691,
+        "valid_years": [
+          1690,
+          1691
+        ],
+        "route_scope": "long-running",
+        "publication_review": "research_only",
+        "category": "voyage",
+        "travel_mode": "sea",
+        "route_kind": "documented-endpoints-connection",
+        "name": "新英格兰 → 巴巴多斯种植园供给",
+        "date_label": "1690、1691年",
+        "coords": [
+          [
+            40.5,
+            -70.5
+          ],
+          [
+            13.1,
+            -59.8
+          ]
+        ],
+        "endpoint_labels": [
+          "新英格兰南部外海（区域参照）",
+          "巴巴多斯西侧外海（岛屿参照）"
+        ],
+        "endpoint_confidence": "regional_offshore_reference_not_berth",
+        "endpoint_geography": [
+          {
+            "name": "New England",
+            "scope": "region",
+            "label": "新英格兰南部外海（区域参照）",
+            "coords": [
+              40.5,
+              -70.5
+            ]
+          },
+          {
+            "name": "Barbados",
+            "scope": "island",
+            "label": "巴巴多斯西侧外海（岛屿参照）",
+            "coords": [
+              13.1,
+              -59.8
+            ]
+          }
+        ],
+        "segments": [
+          [
+            [
+              40.5,
+              -70.5
+            ],
+            [
+              37,
+              -68.5
+            ],
+            [
+              31,
+              -66
+            ],
+            [
+              24,
+              -63.5
+            ],
+            [
+              17,
+              -60
+            ],
+            [
+              14.5,
+              -60
+            ],
+            [
+              13.1,
+              -59.8
+            ]
+          ]
+        ],
+        "gap_notes": [],
+        "source_ids": [
+          "E111-07"
+        ],
+        "exploitation_mechanism": "北美粮食、木材、盐鱼、牲畜支持糖园；换回奴役劳动生产的蔗糖等；跨殖民地商人、代理和运费收益",
+        "note": "1682至1688年的巴巴多斯船运报表记录了大量来自新英格兰的船只。北美提供的粮食、鱼货、木材和马匹支持糖园的食品配给、运输和生产；蔗糖、糖蜜和朗姆酒则进入北方市场。殖民地之间的商品交换使奴役种植园的收益流向岛外商人，也让北方市场参与维系加勒比强迫劳动制度。",
+        "observations": [],
+        "evidence_kind": "annual_directional_records",
+        "annual_records": [
+          {
+            "year": 1690,
+            "kind": "port_arrivals",
+            "source_id": "E111-07",
+            "locator": "Graph 4.3 p217; figure indexed, screenshot inaccessible; New England to Barbados, 1690 annual row",
+            "endpoints": [
+              {
+                "name": "New England",
+                "scope": "region"
+              },
+              {
+                "name": "Barbados",
+                "scope": "island"
+              }
+            ],
+            "value": 57,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1691,
+            "kind": "port_arrivals",
+            "source_id": "E111-07",
+            "locator": "Graph 4.3 p217; figure indexed, screenshot inaccessible; New England to Barbados, 1691 annual row",
+            "endpoints": [
+              {
+                "name": "New England",
+                "scope": "region"
+              },
+              {
+                "name": "Barbados",
+                "scope": "island"
+              }
+            ],
+            "value": 78,
+            "unit": "recorded_arrivals"
+          }
+        ],
+        "related_event_ids": [],
+        "story_links": [
+          {
+            "story_id": "E6-T07-BARBADOS",
+            "section_id": "lasting-structure",
+            "year": 1691
+          }
+        ],
+        "geometry_status": "continuous_inferred_trade_corridor",
+        "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+        "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+        "cartographic_note": "Offshore reference geometry from #868; no ship positions, port calls or additional stops.",
+        "no_intermediate_stops_implied": true,
+        "dash_only": true,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "position_is_historical_survey": false,
+        "historical_control_boundary_verified": false
+      }
+    ]
+  }
+}
