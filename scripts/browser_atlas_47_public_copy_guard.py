@@ -31,9 +31,9 @@ def inspect(label):
  d.save_screenshot(str(shots/('atlas47-public-copy-'+label+'.png')))
  return errors
 def ready(year):
- args='?review18c=1&year='+str(year)
+ args='?year='+str(year)
  d.get('http://127.0.0.1:8765/'+args)
- wait.until(lambda _:js("return Boolean(window.AtlasPublicCopyGuard) && Number(document.getElementById('bigYear').textContent)===arguments[0]",year))
+ wait.until(lambda _:js("return document.querySelector('#workspace')?.dataset.atlasReady==='true' && Boolean(window.AtlasPublicCopyGuard) && Number(document.getElementById('bigYear').textContent)===arguments[0]",year))
  if year>=1700:
   wait.until(lambda _:js("return window.eighteenthOverlapDossier?.getAudit?.()?.loaded"))
  else:
@@ -45,17 +45,21 @@ def injection():
   body.insertAdjacentHTML('beforeend',`
    <p id="atlas47-injected-text">虚线为概略历史地理参考，边界未经历史地图实测配准。</p>
    <p id="atlas47-injected-mixed"><strong>1762年英军攻取哈瓦那。</strong>重叠的示意区块不能叠加计算历史占地。</p>
-   <span id="atlas47-injected-title" title="区域海河贸易通道，非英国河两岸主权">历史来源</span>`);
+   <span id="atlas47-injected-title" title="区域海河贸易通道，非英国河两岸主权">历史来源</span>
+   <p id="atlas47-injected-positive">日本保有主权，不是英国殖民领土。</p>
+   <p id="atlas47-injected-trade">广泛港口供应与当地商人合作关系，不代表国家主权</p>`);
   document.querySelector('#atlas47-injected-title').setAttribute('aria-label','未经历史地图实测配准');
  """)
  wait.until(lambda _:js("""
   const g=window.AtlasPublicCopyGuard;
   return !g.visibleWarnings().length &&
-   !document.querySelector('#atlas47-injected-title').hasAttribute('title') &&
+   document.querySelector('#atlas47-injected-title').getAttribute('title')==='海河贸易通道' &&
    !document.querySelector('#atlas47-injected-title').hasAttribute('aria-label');
  """))
  assert '1762年英军攻取哈瓦那' in js("return document.getElementById('atlas47-injected-mixed').textContent")
  assert '历史来源' in js("return document.getElementById('atlas47-injected-title').textContent")
+ assert js("return document.getElementById('atlas47-injected-positive').textContent")=='日本保有主权，不是英国殖民领土。'
+ assert js("return document.getElementById('atlas47-injected-trade').textContent")=='广泛港口供应与当地商人合作关系'
  inspect('injected-removed-with-facts-retained')
 try:
  for year in (1497,1558,1609,1655,1692,1700,1762,1783,1799):

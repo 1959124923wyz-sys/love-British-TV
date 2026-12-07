@@ -281,7 +281,7 @@
   if(!metas.length)return '';
   const choices=metas.map(meta=>
    '<button type="button" class="major-story-enter" data-story-open="'+esc(meta.id)+'" data-story-source="'+esc(item.id)+'">'+
-   '<span>'+esc(storyHeadline(meta))+'</span><span aria-hidden="true">›</span></button>').join('');
+   '<span>'+esc(window.AtlasReaderCopy.publicTitle(storyHeadline(meta)))+'</span><span aria-hidden="true">›</span></button>').join('');
   return '<section class="major-story-entry" aria-label="相关重大历史专题">'+
    '<span class="major-story-eyebrow">相关重大历史专题</span>'+choices+
    (metas.length===1?'<small>'+esc(metas[0].period)+'</small>':'')+'</section>';
@@ -555,14 +555,14 @@
   const barbadosContinuation=article.id==='E6-T07-BARBADOS'?['E18-A06-BARBADOS-SUGAR-LAW-1701-1785']:[];
   const relatedStories=[...(article.related_story_ids||[]),...oldStoryContinuation,...islandsContinuation,...barbadosContinuation,
     ...eicStoryContinuation,...mysoreEicContinuation,...marathaEicContinuation,...carnaticEicContinuation,...manilaEicContinuation,...capeIndigenousContinuation,...westAfricanSlaveryContinuation,...sierraLeoneContinuation,...indianFiscalContinuation,...ceylonColonialContinuation,...frontierArchiveContinuation,...garifunaContinuation,...fedonRebellionContinuation,...virginiaNewYorkSlaveContinuation,...carolinaTuscaroraContinuation,...sevenYearsContinuation,...lenapePurchaseContinuation,...revolution24Continuation,...hudsonBay25Continuation,...bengalFamine26Continuation,...bengalLand27Continuation,...eicParliament28Continuation,...penangT23Continuation,...t28HavanaMaltaContinuation,...t33ScottishFreedomContinuation,...r33Dossiers,...jamaicaStoryContinuation,...atlanticContinuation,...irelandContinuation,...scotlandContinuation,...bencoolenContinuation].map(id=>storyMeta.get(id)).filter(Boolean)
-   .map(meta=>'<button type="button" class="major-story-enter" data-story-open="'+esc(meta.id)+'" data-story-source="'+esc(sourceEventId||'')+'"><span>'+esc(storyHeadline(meta))+'</span><span aria-hidden="true">›</span></button>')
+   .map(meta=>'<button type="button" class="major-story-enter" data-story-open="'+esc(meta.id)+'" data-story-source="'+esc(sourceEventId||'')+'"><span>'+esc(window.AtlasReaderCopy.publicTitle(storyHeadline(meta)))+'</span><span aria-hidden="true">›</span></button>')
    .join('');
   const relatedMarkup=relatedStories?'<section class="major-story-entry" aria-label="延伸阅读"><span class="major-story-eyebrow">相关重大历史专题</span>'+relatedStories+'</section>':'';
   return '<article class="major-story-article" data-story-id="'+esc(article.id)+'">'+
     '<header class="major-story-header"><button type="button" class="story-back" data-story-return="1">← 返回原事件</button>'+ 
     '<div class="dossier-kicker">重大历史专题 · '+esc(article.region)+'</div>'+
-    '<h2>'+esc(storyHeadline(article))+'</h2>'+
-    (storyHeadline(article)!==article.title?'<details class="atlas-complete-title"><summary>完整专题题名</summary><p>'+esc(article.title)+'</p></details>':'')+
+    '<h2>'+esc(window.AtlasReaderCopy.publicTitle(storyHeadline(article)))+'</h2>'+
+    (storyHeadline(article)!==article.title?'<details class="atlas-complete-title"><summary>完整专题题名</summary><p>'+esc(window.AtlasReaderCopy.publicTitle(article.title))+'</p></details>':'')+
     '<p class="story-subtitle">'+esc(readerFriendly(article.subtitle))+'</p>'+
     '<p class="story-lead">'+esc(readerFriendly(article.lead))+'</p><p class="story-navigation-status" role="status" hidden></p></header>'+
     storyGeographyHtml(article)+relatedMarkup+storyChronologyHtml(article)+quantitativeHistoryHtml(article)+

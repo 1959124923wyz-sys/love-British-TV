@@ -145,7 +145,7 @@
   if(id==='route1497')return '1497年卡博特航行';
   if(id==='route1498')return '1498年卡博特再次出航';
   return String(value??'').replace(/\s*[（(](?:仅有据端点示意|方向示意|物流示意|示意|虚线)[）)]/g,'')
-   .replace(/航行方向示意$/,'航行').replace(/(?:方向示意|示意方向)$/,'方向').trim();
+   .replace(/[：:]有据起讫地连接$/,'').replace(/航行方向示意$/,'航行').replace(/(?:方向示意|示意方向)$/,'方向').trim();
  }
  // These rewrites remove only specific editor/diagram clauses from the
  // published route corpus. Dates, source comparisons and historical
@@ -194,7 +194,10 @@
   [/具体出港日、货物种类和数量均未核定/g,'具体出港日、货物种类和数量尚不详'],
   [/具体离港日、货重及交货日期均未核定/g,'具体离港日、货重及交货日期尚不详'],
   [/被贩运人数、伤亡和圣基茨的具体卸船港均未核定/g,'被贩运人数、伤亡和圣基茨的具体卸船港尚不详'],
-  [/布里斯托尔是提单所列目的地；该提单不证明已到港/g,'提单所列目的地为布里斯托尔，实际到港日期不详'],
+  [/布里斯托尔是提单所列目的地；该提单不证明已到港/g,'提单所列目的地为布里斯托尔，是否实际到港尚不详'],
+  [/馆方列1824年11月2日Lloyd’s List，数字卷目录可定位但未读该期原页，不据此另证11月1日/g,'馆方著录另列1824年11月2日Lloyd’s List'],
+  [/清廷提供接待并不等于同意贸易诉求，更不产生英国领土/g,'清廷接待使团，拒绝扩大贸易口岸等诉求，并继续行使中国主权'],
+  [/日本保有主权，不是英国殖民领土/g,'日本保有主权'],
   [/原路线把1577\/78哈里奇出发日期误套到1576年，已校正/g,''],
   [/1579年德雷克自北加利福尼亚修船停靠地横渡太平洋至Ternate的方向示意/g,'1579年德雷克自北加利福尼亚修船停靠地横渡太平洋至Ternate'],
   [/1579年从Callao沿美洲太平洋岸航至北加利福尼亚海岸的方向示意/g,'1579年从Callao沿美洲太平洋岸航至北加利福尼亚海岸'],
@@ -204,7 +207,7 @@
  const routeProcessClause=/^(?:本线(?:为|只|仅|不绘|不画|登记)|此线不代表|本图(?:按|不)|本次(?:不统一|依据搜索)|未把.{0,40}写成经停|不画|不绘|不补写|不补停靠|不指认未具名岛|不反向复制|未核.{0,75}留空|[^，；。]{1,100}(?:留空|不在本线范围)|原(?:日志手稿|日记全文|电文|表|字|页)未(?:读|逐页核读|直接取得|核)|未读(?:手稿原页|该期原页)|手稿(?:原页|影像)未读|截图失败|已定位目录|[^，；。]{0,60}(?:截图失败|截图已核|截图均未取得|原件全卷未读)|不抄个人名册|不公布个人名册|不硬定人数|不据名册编号反算|不把.{0,35}画成|不猜绕行路径|该段未作图|不钉钟点|不能据零散报道连接完整航迹|不能据此拼接连续航线|不能假定所有舰艇采取同一真实航迹|[^，；。]{0,40}(?:不是船舶实际航迹|非实际航迹|方向示意|非主船船位)|原研究档|原事件保持不变|保持原样|不将后续行动画入本航次)$/;
  function routeNarrative(route){
   if(route?.id==='route1497')return '1497年卡博特从布里斯托尔出航，抵达北美海岸。具体登陆地点至今存在争议。';
-  if(route?.id==='route1498')return '1498年卡博特从布里斯托尔出航。';
+  if(route?.id==='route1498')return '1498年卡博特从布里斯托尔再次出航，船队此后的去向不详。';
   let raw=String(route?.note??'');
   for(const [pattern,replacement] of routeRewrites)raw=raw.replace(pattern,replacement);
   raw=raw.replace(/船只绕行英国的具体通道和入港水道尚未核实，留空；折点为海上方向示意，不是历史船位或停靠地点[。]?/g,'')
@@ -238,8 +241,21 @@
   }).join('');
  }
 
+ // Only route-date production suffixes; historical dates and genuine
+ // uncertainty stay in the public record.
+ function routeDateLabel(value){
+  return String(value??'')
+   .replace(/；中间航段确切日期未核/g,'；中间航段日期不详')
+   .replace(/（确切到港日留空）/g,'（确切到港日不详）')
+   .replace(/（馆藏单件日期）/g,'（名册日期）')
+   .replace(/（现代(?:港区|地区|城市)参考）/g,'');
+ }
+ function publicTitle(value){
+  return rephrase(value).replace(/\s*[·｜|]\s*(?:公开初稿|史料独立复核尚未完成|研究预览|研究候审)(?=\s*[·｜|]|$)/g,'')
+   .replace(/\s*[（(](?:公开初稿|研究预览|研究候审|仅有据端点示意|方向示意|物流示意)[）)]/g,'').trim();
+ }
  function routeLocator(value){
   return String(value??'').split(/[；;]/).map(s=>s.trim()).filter(s=>s&&!/^(?:未见原日志|原手稿未阅|当次货单及卸货未核|本次交割账未核|原页未读|截图失败)$/.test(s)).join('；');
  }
- return Object.freeze({clean,label,caption,academic,editorial,narrative,routeTitle,routeNarrative,routeLocator,rephrase});
+ return Object.freeze({clean,label,caption,academic,editorial,narrative,routeTitle,routeNarrative,routeLocator,routeDateLabel,publicTitle,rephrase});
 });

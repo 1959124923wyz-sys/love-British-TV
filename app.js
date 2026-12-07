@@ -229,7 +229,7 @@ function togglePanel(which){
  if(workspace.classList.contains('dossier-collapsed'))window.HistoryStories?.onPanelHidden?.();
  syncMobileEventsButton();syncPanels();
 }
-const categoryName={political:'王室授权',voyage:'航海行动',claim:'王室宣称',status:'研究结论'};
+const categoryName={political:'王室授权',voyage:'航海行动',claim:'王室宣称',status:'历史记录'};
 const categorySymbol=fallbackCodes;
 let atlas=null;let atlasEarly=null;let atlasLater=null;let atlasFirstMerged=null;let atlasThird=null;let atlasFourth=null;let atlasFifth=null;let atlasSixth=null;let atlasSeventh=null;let atlasEighth=null;let atlasNinth=null;let atlasTenth=null;let atlasEleventh=null;let drakeCircumnavigation=null;let year=1497;
 // Browsing the multi-century navigator never changes the verified year on the map.
@@ -368,9 +368,9 @@ function listSources(ids,item){
    '</div>'+
    (refs.length?'<div class="mini-heading">文献出处 · '+refs.length+'项</div><div class="source-list">'+refs.map(x=>'<a class="source-link" href="'+escapeHTML(x.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML([x.publisher,x.title||x.label].filter(Boolean).join(' · '))+' ↗</a>').join('')+'</div>':'')+'</details>';
 }
-function conciseEventTitle(item){return window.HistoryHeadlines?.eventTitle?.(item)||item?.name||'';}
+function conciseEventTitle(item){return readerCopy.publicTitle(window.HistoryHeadlines?.eventTitle?.(item)||item?.name||'');}
 function conciseRegionTitle(name){
- const full=String(name||'');
+ const full=readerCopy.publicTitle(name);
  const first=full.split('：')[0].replace(/^(?:1[6][0-9]{2})(?:—1[6][0-9]{2})?年(?:后)?/,'').trim();
  return first.length>=4&&first.length<=25?first:full;
 }
@@ -389,10 +389,10 @@ function openDossier(item,typ){
  const candidate=typ==='candidate',route=typ==='route',place=typ==='place';
  selected=item.id;
  selectedItemYear=(typ==='event'||typ==='route')&&Number.isFinite(Number(item.year))?Number(item.year):null;
- const date=place?'历史政治关系':candidate?'1497年':route?(item.date_label||item.year+'年'):item.date_label;
+ const date=place?'历史政治关系':candidate?'1497年':route?readerCopy.routeDateLabel(item.date_label||item.year+'年'):item.date_label;
  const caption=place?'地理与政治':candidate?'候选登陆地点':route?(item.route_scope==='long-running'?'长期殖民航线':({land:'陆路',river:'水路'}[item.travel_mode]||'航海')):(item.category==='political'&&Number(item.year)>=1800?'政治与行政':categoryName[item.category]||'历史事件');
  const description=candidate?item.note:item.description;
- const fullTitle=route?readerCopy.routeTitle(item.name,item.id):item.name;
+ const fullTitle=route?readerCopy.routeTitle(item.name,item.id):readerCopy.publicTitle(item.name);
  const displayTitle=route?fullTitle:conciseEventTitle(item);
  const displayDescription=route?readerCopy.routeNarrative(item):readerCopy.clean(description);
  const storyChild=typ==='event'&&Boolean(window.HistoryStories?.isLinkedEvent?.(item,typ)); const representativeNote='';
@@ -485,7 +485,7 @@ function openTerritoryDossier(feature,kind='historic'){
  const controller=kind==='historic'?controllerAtYear(p,year):null;
  const label=kind==='seventeenth-claim'?(p.label_type||'17世纪王室殖民声索'):kind==='seventeenth-reference'?(p.label_type||'17世纪地区史料'):kind==='indigenous-encounter'?'原住民接触与抵抗':kind==='rebellion-conflict'?'起义军与王室军事交锋':kind==='domestic-repression'?'王室军事镇压':kind==='colonial-coercion'?'殖民军需与强制征赋':linkedAction?(p.label_type||'军事行动'):atlanticContact?(p.label_type||'大西洋贸易与军事行动'):nineYearsWar?(p.label_type||'九年战争与爱尔兰抵抗'):landDispossession?'殖民土地没收与庄园政策':restoration?'法军收复与英国撤军':invasionImpact?'英军入侵':warReach?'军事行动':occupied?'英军驻地':contested?'战争争夺':'历史政治地理';
  const description=readerCopy.clean(controller?historicAreaDescription(p,year):(p.summary_zh||p.history_description||p.description||p.annotation||''));
- const period=p.start_year!=null?(p.start_year+(p.end_year!=null?'—'+p.end_year:p.ongoing_at_atlas_end?'起（至1599年地图研究范围）':p.observed_through_year!=null?'—'+p.observed_through_year:''))+'年':year+'年';
+ const period=p.start_year!=null?(p.start_year+(p.end_year!=null?'—'+p.end_year:p.ongoing_at_atlas_end?'年起':p.observed_through_year!=null?'—'+p.observed_through_year:''))+(p.ongoing_at_atlas_end&&!p.end_year?'':'年'):year+'年';
 
  // Allow the 53 broad and often overlapping legal envelopes to be inspected individually.
  // Reuse the original point when changing dossier, never treat overlap as shared sovereignty.
@@ -529,7 +529,7 @@ function openTerritoryDossier(feature,kind='historic'){
 function openCollection(items,title){
  if(!items.length)return;
  const choices=items.slice().sort((a,b)=>Number(b.item.significance?.level||1)-Number(a.item.significance?.level||1)||Number(a.item.year||0)-Number(b.item.year||0));
- $('dossierBody').innerHTML='<div class="dossier-kicker">同一地区的历史记录</div><h2>'+escapeHTML(title||'附近事件')+'</h2><div class="cluster-list">'+choices.map((x,i)=>'<button type="button" class="cluster-entry" data-record="'+i+'"'+(x.type==='route'?' data-route-choice="'+escapeHTML(x.item.id)+'"':'')+'><span class="cluster-entry-icon">'+svgIcon(x.item,'atlas-list-icon')+'</span><span><small>'+escapeHTML(x.item.date_label||'持续状态')+'</small><strong>'+escapeHTML(x.type==='route'?readerCopy.routeTitle(x.item.name,x.item.id):conciseEventTitle(x.item))+'</strong></span><span class="cluster-entry-arrow">›</span></button>').join('')+'</div>';
+ $('dossierBody').innerHTML='<div class="dossier-kicker">同一地区的历史记录</div><h2>'+escapeHTML(title||'附近事件')+'</h2><div class="cluster-list">'+choices.map((x,i)=>'<button type="button" class="cluster-entry" data-record="'+i+'"'+(x.type==='route'?' data-route-choice="'+escapeHTML(x.item.id)+'"':'')+'><span class="cluster-entry-icon">'+svgIcon(x.item,'atlas-list-icon')+'</span><span><small>'+escapeHTML(x.type==='route'?readerCopy.routeDateLabel(x.item.date_label||'持续状态'):(x.item.date_label||'持续状态'))+'</small><strong>'+escapeHTML(x.type==='route'?readerCopy.routeTitle(x.item.name,x.item.id):conciseEventTitle(x.item))+'</strong></span><span class="cluster-entry-arrow">›</span></button>').join('')+'</div>';
  openPanel('dossier');
  $('dossierBody').querySelectorAll('.cluster-entry').forEach(btn=>btn.addEventListener('click',()=>{const x=choices[Number(btn.dataset.record)];openDossier(x.item,x.type)}));
 }
@@ -636,7 +636,7 @@ function renderEventList(){
     '本年无新增记录';
   hint.classList.toggle('none',!currentEvents.length);
  }
- $('eventList').innerHTML=(visibleEvents.length?visibleEvents.map(e=>'<button type="button" data-tier="'+levelOf(e)+'" data-eid="'+escapeHTML(e.id)+'" aria-label="'+escapeHTML(e.name)+'" class="event-item '+(isNewEventThisYear(e)?'event-new-this-year ':'')+(e.id===selected?'selected':'')+(e.year>year?' event-upcoming':'')+'" title="'+escapeHTML(Number.isFinite(e.lat)&&Number.isFinite(e.lng)?'双击定位地图（保持当前缩放）':'查看历史档案')+'"><span class="event-icon">'+svgIcon(e,'atlas-list-icon')+'</span><span><small>'+escapeHTML(e.date_label)+(e.representative_map_point?'':'')+(e.year>year?' · 档案预览':'')+'</small><strong>'+escapeHTML(conciseEventTitle(e))+(isNewEventThisYear(e)?' <span class="year-arrival-tag">本年新</span>':'')+(levelOf(e)===3?' <span class="priority-tag">关键</span>':'')+'</strong></span></button>').join(''):'<div class="atlas-event-empty">'+(query?'没有匹配的事件。'+(!fullArchive?'<button type="button" class="atlas-search-entire-chapter" data-search-chapter>搜索本章全部事件</button>':'请更换关键词。'):'本年暂无已收录事件。切换「本十年至今」可查看之前发生的事件。')+'</div>');
+ $('eventList').innerHTML=(visibleEvents.length?visibleEvents.map(e=>'<button type="button" data-tier="'+levelOf(e)+'" data-eid="'+escapeHTML(e.id)+'" aria-label="'+escapeHTML(readerCopy.publicTitle(e.name))+'" class="event-item '+(isNewEventThisYear(e)?'event-new-this-year ':'')+(e.id===selected?'selected':'')+(e.year>year?' event-upcoming':'')+'" title="'+escapeHTML(Number.isFinite(e.lat)&&Number.isFinite(e.lng)?'双击定位地图（保持当前缩放）':'查看历史档案')+'"><span class="event-icon">'+svgIcon(e,'atlas-list-icon')+'</span><span><small>'+escapeHTML(e.date_label)+(e.representative_map_point?'':'')+ (e.year>year?' · 本章后续事件':'')+'</small><strong>'+escapeHTML(conciseEventTitle(e))+(isNewEventThisYear(e)?' <span class="year-arrival-tag">本年新</span>':'')+(levelOf(e)===3?' <span class="priority-tag">关键</span>':'')+'</strong></span></button>').join(''):'<div class="atlas-event-empty">'+(query?'没有匹配的事件。'+(!fullArchive?'<button type="button" class="atlas-search-entire-chapter" data-search-chapter>搜索本章全部事件</button>':'请更换关键词。'):'本年暂无已收录事件。切换「本十年至今」可查看之前发生的事件。')+'</div>');
  $('eventList').querySelectorAll('.event-item').forEach(node=>{
   node.addEventListener('click',ev=>{
    // A double-click must complete before the first click hides its target.
@@ -2306,7 +2306,7 @@ function renderNineYearsWarImpact(){
    style:()=>style,
    onEachFeature:(_feature,layer)=>{
     layer.bindTooltip('<strong>'+escapeHTML(current.properties.name)+'</strong><div class="atlas-hover-summary">'+
-     escapeHTML(p.label_type||'战争研究区')+' · 查看史料</div>',
+     escapeHTML(p.label_type||'战争相关区域')+' · 查看史料</div>',
      {sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover'});
     layer.on('click',e=>{
      if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);
@@ -2676,7 +2676,7 @@ function renderTimelineNavigation(){
   return '<button type="button" class="chapter-segment'+(published?' published':partial?' published partial-century':preview?' published topic-preview':' unpublished')+
     (i===2?' centered':'')+(onMap?' active':'')+'" data-decade="'+d+
     '" aria-pressed="'+onMap+'" title="'+escapeHTML(published?'跳到'+Math.max(d,from)+'年：'+chapter.label:partial?'浏览'+from+'—'+to+'年已入库事件':preview?'浏览专题年表':'此十年无已发布年表')+'">'+
-    '<span>'+(chapter?'第'+chapter.number+'章'+(preview&&d>=1820?' · 预览':''):'尚未发布')+'</span>'+
+    '<span>'+(chapter?'第'+chapter.number+'章':'尚未发布')+'</span>'+
     '<small>'+from+'—'+to+(chapter&&(published||partial||preview)?' · '+escapeHTML(chapter.label):' · 尚未发布')+'</small></button>';
  }).join('');
  frame.querySelectorAll('button[data-decade]').forEach(btn=>btn.addEventListener('click',()=>{

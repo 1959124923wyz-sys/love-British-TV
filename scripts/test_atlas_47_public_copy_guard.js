@@ -48,7 +48,9 @@ assert.equal(guard.strip(withFact),'1762年英军攻占哈瓦那');
 const waterway=JSON.parse(read('data/eighteenth-century-b38-hudson-company.json'))
  .zones.find(x=>x.id==='B38-H-Z006');
 assert(waterway&&waterway.note==='区域海河贸易通道，非英国河两岸主权');
-assert.equal(guard.strip(waterway.note),'');
+assert.equal(guard.strip(waterway.note),'海河贸易通道');
+assert.equal(reader.clean(waterway.note),'海河贸易通道');
+assert.equal(guard.strip('广泛港口供应与当地商人合作关系，不代表国家主权'),'广泛港口供应与当地商人合作关系');
 const html=read('index.html');
 const hook='js/atlas-public-ui-guard.js?v=';
 assert(html.includes(hook),'public guard must be loaded in reader HTML');
@@ -245,8 +247,9 @@ assert.equal(reader.routeTitle('孟加拉鸦片输华贸易走廊｜加尔各答
 const routeFixtures=[
  ['data/historical-routes-batch19.json','B19-1866-GREAT-EASTERN-VALENTIA-HEARTS-CONTENT',
   ['7月27日','7月28日','具体时刻有差异','7月23日后至纽芬兰外海的逐日航经位置不详','两端为电缆登陆地']],
+ ['data/historical-routes-batch14.json','B14-1824-COLUMBUS-QUEBEC-LONDON',['PAF7709','1824年11月2日','Lloyd’s List','12月12日','Clarence']],
  ['data/historical-routes-batch17.json','B17-1793-HINDOSTAN-CHUSAN-TAKU',
-  ['4/5日','异文','礼仪争议','不产生英国领土','Add MS 35174']],
+  ['4/5日','异文','礼仪争议','继续行使中国主权','Add MS 35174']],
  ['data/historical-routes-batch16.json','B16-1948-EMPIRE-WINDRUSH-TRINIDAD-TILBURY',
   ['6月21日','6月22日','异文','492','802']],
  ['data/historical-routes-batch13.json','B13-1916-SUTLEJ-V-CALCUTTA-MADRAS-FIJI',
@@ -258,7 +261,7 @@ for(const [file,id,positives] of routeFixtures){
  assert(r,id);
  const visible=guard.strip(reader.routeNarrative(r));
  for(const p of positives)assert(visible.includes(p),id+' lost '+p);
- for(const n of ['方向示意','不是船舶实际航迹','中途未证段留空','原表未读','未读手稿原页','不公布个人名册','不硬定人数'])
+ for(const n of ['方向示意','不是船舶实际航迹','中途未证段留空','原表未读','未读手稿原页','不公布个人名册','不硬定人数','未读该期原页'])
   assert(!visible.includes(n),id+' leaked '+n);
  assert.equal(JSON.stringify(r),before,'reader projection mutated private source/geometry');
  if(id==='LR01'){
@@ -270,3 +273,7 @@ for(const [file,id,positives] of routeFixtures){
 assert.equal(reader.routeNarrative({note:'双方对某地主权存在争议。原档航海日志记船队去向不详。本线为方向示意。这不是船舶实际航迹。'}),
  '双方对某地主权存在争议。原档航海日志记船队去向不详。');
 console.log('PASS Editor98 reader-only route projection, actual historical variants, private geometry and review status intact.');
+
+assert.equal(reader.routeDateLabel('1774年启航的船次（1775年2月22日返英）；中间航段确切日期未核'),'1774年启航的船次（1775年2月22日返英）；中间航段日期不详');
+assert.equal(reader.publicTitle('地方贸易与政治 · 公开初稿'),'地方贸易与政治');
+assert.equal(reader.publicTitle('1730年当地政权仍有独立主权'),'1730年当地政权仍有独立主权');
