@@ -156,7 +156,7 @@ def run(browser,mobile):
         legend=p.locator('#atlasPersistentLegend .atlas-legend-certainty')
         assert legend.is_visible() and GAP_TEXT in legend.inner_text() and '方向示意' in legend.inner_text()
         p.locator('#mapModeHelp summary').scroll_into_view_if_needed()
-        if not p.locator('#mapModeHelp').get_attribute('open') is not None:click('#mapModeHelp summary')
+        if p.locator('#mapModeHelp').get_attribute('open') is None:click('#mapModeHelp summary')
         help_text=p.locator('#mapModeHelp .map-mode-help-body')
         assert help_text.is_visible() and GAP_TEXT in help_text.inner_text() and '非实际航迹' in help_text.inner_text()
         p.screenshot(path=str(OUT/f'public-route-{device}-legend.png'))

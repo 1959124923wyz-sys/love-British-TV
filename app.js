@@ -920,7 +920,7 @@ function renderPoints(){
   const humanTransport=r.route_kind==='schematic-human-transport-sea-corridor'||r.route_kind==='schematic-forced-person-transport';
   const schematic=r.route_kind==='documented-endpoints-connection'||/schematic/.test(String(r.route_kind||''));
   const baseColor=mapTint(humanTransport?'coercive_policy':coastal?'trade_influence':'neutral');
-  const routeSmooth=r.travel_mode==='sea'&&r.segments?.length?0:1;
+  const routeSmooth=(r.travel_mode==='sea'||r.travel_mode==='mixed'||r.crosses_antimeridian===true)?0:1;
   const style={renderer:voyageRenderer,pane:'voyagePane',smoothFactor:routeSmooth,
    color:baseColor,weight:coastal?4.4:schematic?2.2:2.7,
    dashArray:coastal?'2 11':schematic?'3 10':'8 9',opacity:coastal?.7:.92,
