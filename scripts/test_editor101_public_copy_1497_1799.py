@@ -160,6 +160,16 @@ def static():
         assert len("".join(s["paragraphs"]).encode("utf-16-le"))//2>250,s["id"]
     for id in ["1590S-E001","1590S-E002","1590S-E004","1590S-E008","1590S-E009","1590S-E010","1590S-E013","1590S-E018","1590S-E020","1590S-E023","1590S-E024","1590S-E026","1590S-E029","1590S-E033","1590S-E035","1590S-E036"]:
         assert "现代地理参考坐标" in load("data/chapter11-detail-notes.json")["records"][id]["geography"]
+    assert len("".join(p for s in load("data/stories/spanish-armada-invasion-channel-battles-and-war-1585-1599.json")["sections"] for p in s["paragraphs"]).encode("utf-16-le"))//2>=3700
+    drake=load("data/atlas-1570-1579.json")
+    ev={e["id"]:e for e in drake["events"]}
+    assert ev["GAP1578-VALPARAISO"]["description"]=="1578年12月上旬，德雷克的英格兰私掠船在西属智利的瓦尔帕莱索港突袭载金西班牙商船，并洗劫港口仓储与房屋。智利国家图书馆明确记载黄金、仓库和民居被劫掠；1579年秘鲁总督托莱多致函亦记录该船于1578年12月6日抵达圣地亚哥港（即瓦尔帕莱索）并劫获载金船只。其他历史叙事给出12月4日前后，故不强行唯一化日期。行动属于对西班牙殖民经济的武装私掠；文书记载集中在瓦尔帕莱索港的商船、仓库和房屋，智利其他地区的居民受损情况未见同一文书记述。"
+    assert ev["PAC1578-MOCHA-LAFKENCHE"]["description"]=="1578年11月德雷克船队抵达智利莫查岛（Isla Mocha），从当地取得食物和补给，并与Lafkenche（马普切沿海群体）居民接触。智利国家图书馆提到德雷克在岛上受伤的传统记载；交战细节、先动武方及死伤数量在不同时代叙述中尚有差异。莫查岛当时仍有自己的拉夫肯切居民社会，这次海上接触涉及补给与冲突；参与者范围和人员伤亡缺少一致记载。"
+    for id in ("GAP1578-VALPARAISO","PAC1578-MOCHA-LAFKENCHE"):
+        e=ev[id]
+        assert e["actual_English_territory_created"] is False
+        assert e["actual_English_land_area_sqkm"] is None
+        assert e["historical_control_boundary_verified"] is False
     sur="data/stories/serial/e6-t16-suriname-1650-1667.json"
     assert load(sur)["sources"]==load(sur, True)["sources"], "Suriname original source objects"
     # Exact reviewed Suriname copy allowlist, not a general field exemption.
