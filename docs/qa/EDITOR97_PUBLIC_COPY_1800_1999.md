@@ -52,3 +52,19 @@ T20原专项浅克隆缺少原发布SHA c22b079…，故仅在T20专项工作流
 - e20-t054-gambia-groundnut-tax-labour-1900-1965.json：2 处，正文 3694 字
 
 暂未修改候选：[["e19-t31-east-africa-company-protectorates-railway-1884-1899.json","body below 3000",2724]]。本次不等同逐篇逐事件真实页面验收；共享渲染残项仍交主编98。
+
+## 第三轮：霍伊马正文与可核史料内容及公开初稿残项
+
+T31原正文去锚语法不足3000字，第二轮暂缓；此轮仅依据该篇已有来源中的公报刊期、议会辩论、旧档案及条约研究等明确记载扩充历史叙述，并同步霍伊马正文。新增 22 处，累计 117 处；原引用、锚点、发布状态不变。每份新改正文去锚语法核查 ≥3000 字。
+
+- e19-t31-east-africa-company-protectorates-railway-1884-1899.json：9 处，正文 3279 字
+- e19-t10-irish-famine-evictions-estates-1842-1861.json：1 处，正文 6976 字
+- e19-t40-southern-africa-mines-labour-war-1866-1899.json：1 处，正文 5732 字
+- e20-t047-tanganyika-land-sisal-meru-petition-1916-1961.json：1 处，正文 3060 字
+- e20-t035-iran-oil-concessions-and-revenues-1901-1954.json：1 处，正文 3138 字
+- e20-t076-south-atlantic-islands-governance-mobility-1900-1999.json：3 处，正文 3079 字
+- e20-t078-australia-frontier-wages-land-rights-1900-1979.json：2 处，正文 3447 字
+- e20-t102-congo-crisis-british-diplomacy-1960-1965.json：2 处，正文 3089 字
+- e20-t097-britain-colonial-migration-nationality-entry-1948-1999.json：2 处，正文 3010 字
+
+暂未改：[["e19-t15-indian-uprising-reprisals-1857-1859.json","body below 3000",2826],["e20-t047-tanganyika-land-sisal-meru-petition-1916-1961.json","sections.11.heading","nonunique or anchor"],["e20-t098-collections-provenance-and-restitution-1900-1999.json","body below 3000",2988]]。公开初稿权限原样保留。

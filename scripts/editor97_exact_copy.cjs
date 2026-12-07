@@ -4,10 +4,10 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const main='b6d5e6ba943da7a963a674f4e082ff204c8e5eb2';
 const manifestPath='docs/qa/editor97-public-copy-1800-1999-exact-edits.json';
-const manifestBlob='a4715af0c2042e94c3d7a2ad7964f1f57ac9e8e1';
+const manifestBlob='01dfa76867fe84cead382fdbdea534a515d139d7';
 assert.equal(execFileSync('git',['hash-object',manifestPath],{encoding:'utf8'}).trim(),manifestBlob,'Editor97 exact allowance manifest changed');
 const manifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'));
-assert.equal(manifest.base,main);assert.equal(manifest.edits.length,95);
+assert.equal(manifest.base,main);assert.equal(manifest.edits.length,117);
 const gitText=(sha,p)=>execFileSync('git',['show',sha+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
 const snapshot=(sha,p)=>JSON.parse(gitText(sha,p));
 const mainData=p=>snapshot(main,p);
@@ -92,6 +92,6 @@ if(require.main===module){
  assert.throws(()=>expectedData(path,wrong),/old text must match/);
  const candidate=expectedData(path,b);candidate.events[Number(e.locator[1])].lat=999;
  assert.notDeepEqual(candidate,expectedData(path,b),'unauthorized coordinate mutation must fail');
- console.log('PASS Editor97 pinned 95 exact allowances, all other JSON conserved; negative old-text and coordinate controls');
+ console.log('PASS Editor97 pinned 117 exact allowances, all other JSON conserved; negative old-text and coordinate controls');
 }
 module.exports={main,gitText,snapshot,mainData,expectedData,expectedRaw,expectedFiscalTest,expectedFiscalWorkflow,expectedHoimaTest};
