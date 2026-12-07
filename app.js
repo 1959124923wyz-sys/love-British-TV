@@ -175,7 +175,7 @@ const svgIcon=(item,klass='atlas-glyph')=>{
  return '<svg class="'+klass+'" viewBox="0 0 24 24" aria-hidden="true" style="color:'+escapeHTML(meta.color)+'"><use href="assets/atlas-icons.svg#'+escapeHTML(meta.code)+'"></use></svg>';
 };
 const iconHTML=(item,annualNew=false)=>'<div class="map-pin '+escapeHTML(item.category||'voyage')+' tier-'+levelOf(item)+(isUncertain(item)?' uncertain':'')+(annualNew?' atlas-new-this-year':'')+'" aria-label="'+escapeHTML(item.name||'历史记录')+' · '+escapeHTML(rankName[levelOf(item)])+(annualNew?' · 本年新增事件':'')+'">'+svgIcon(item)+(annualNew?'<span class="atlas-new-mark" aria-hidden="true">新</span>':'')+'</div>';
-const hoverCard=(title,summary,item)=>'<strong>'+escapeHTML(title)+'</strong><div class="atlas-hover-summary">'+escapeHTML(readerCopy.clean(String(summary||'')).replace(/\s+/g,' ').slice(0,56))+'</div>'+'<small>'+(item?escapeHTML(rankName[levelOf(item)])+' · ':'')+'点击查看详情</small>';
+const hoverCard=(title,summary,item,prepared=false)=>'<strong>'+escapeHTML(title)+'</strong><div class="atlas-hover-summary">'+escapeHTML((prepared?String(summary||''):readerCopy.clean(String(summary||''))).replace(/\s+/g,' ').slice(0,56))+'</div>'+'<small>'+(item?escapeHTML(rankName[levelOf(item)])+' · ':'')+'点击查看详情</small>';
 const workspace=$('workspace');
  const readerCopy=window.AtlasReaderCopy;
 const compactMapMedia=window.matchMedia('(max-width:980px)');
@@ -387,15 +387,18 @@ function openDossier(item,typ){
  selectedItemYear=(typ==='event'||typ==='route')&&Number.isFinite(Number(item.year))?Number(item.year):null;
  const date=place?'历史政治关系':candidate?'1497年':route?(item.date_label||item.year+'年'):item.date_label;
  const caption=place?'地理与政治':candidate?'候选登陆地点':route?({land:'陆路',river:'水路'}[item.travel_mode]||'航海'):(item.category==='political'&&Number(item.year)>=1800?'政治与行政':categoryName[item.category]||'历史事件');
- const description=candidate?item.note:route?window.AtlasVoyageGeometry.routeDisplayNote(item):item.description;
+ const description=candidate?item.note:item.description;
+ const fullTitle=route?readerCopy.routeTitle(item.name,item.id):item.name;
+ const displayTitle=route?fullTitle:conciseEventTitle(item);
+ const displayDescription=route?readerCopy.routeNarrative(item):readerCopy.clean(description);
  const storyChild=typ==='event'&&Boolean(window.HistoryStories?.isLinkedEvent?.(item,typ)); const representativeNote='';
  const showEventSources=!storyChild||item.year>=1800||item.show_dossier_sources===true;
  const locateAction=typ==='event'?
    '<div class="dossier-map-action"><button type="button" data-locate-event="'+escapeHTML(item.id)+'">在地图上定位</button>'+
    '<small data-locate-note hidden></small></div>':'';
- $('dossierBody').innerHTML='<div class="dossier-kicker">'+escapeHTML(caption)+' · '+escapeHTML(date)+'</div><h2>'+escapeHTML(conciseEventTitle(item))+'</h2>'+
-  (conciseEventTitle(item)!==item.name?'<details class="atlas-complete-title"><summary>完整事件名称</summary><p>'+escapeHTML(item.name)+'</p></details>':'')+
-  (readerCopy.clean(description)?'<p>'+escapeHTML(readerCopy.clean(description))+'</p>':'')+representativeNote+
+ $('dossierBody').innerHTML='<div class="dossier-kicker">'+escapeHTML(caption)+' · '+escapeHTML(date)+'</div><h2>'+escapeHTML(displayTitle)+'</h2>'+
+  (displayTitle!==fullTitle?'<details class="atlas-complete-title"><summary>完整事件名称</summary><p>'+escapeHTML(fullTitle)+'</p></details>':'')+
+  (displayDescription?'<p>'+escapeHTML(displayDescription)+'</p>':'')+representativeNote+
   ((route&&item.story_entry_event_id&&window.atlasStoryBridge?.eventById(item.story_entry_event_id))?window.HistoryStories?.eventLinkMarkup?.(window.atlasStoryBridge.eventById(item.story_entry_event_id),'event')||'':window.HistoryStories?.eventLinkMarkup?.(item,typ)||'')+locateAction+
   (showEventSources?listSources(item.source_ids,item):'');
  openPanel('dossier',true);
@@ -519,7 +522,7 @@ function openTerritoryDossier(feature,kind='historic'){
 function openCollection(items,title){
  if(!items.length)return;
  const choices=items.slice().sort((a,b)=>Number(b.item.significance?.level||1)-Number(a.item.significance?.level||1)||Number(a.item.year||0)-Number(b.item.year||0));
- $('dossierBody').innerHTML='<div class="dossier-kicker">同一地区的历史记录</div><h2>'+escapeHTML(title||'附近事件')+'</h2><div class="cluster-list">'+choices.map((x,i)=>'<button type="button" class="cluster-entry" data-record="'+i+'"'+(x.type==='route'?' data-route-choice="'+escapeHTML(x.item.id)+'"':'')+'><span class="cluster-entry-icon">'+svgIcon(x.item,'atlas-list-icon')+'</span><span><small>'+escapeHTML(x.item.date_label||'持续状态')+'</small><strong>'+escapeHTML(conciseEventTitle(x.item))+'</strong></span><span class="cluster-entry-arrow">›</span></button>').join('')+'</div>';
+ $('dossierBody').innerHTML='<div class="dossier-kicker">同一地区的历史记录</div><h2>'+escapeHTML(title||'附近事件')+'</h2><div class="cluster-list">'+choices.map((x,i)=>'<button type="button" class="cluster-entry" data-record="'+i+'"'+(x.type==='route'?' data-route-choice="'+escapeHTML(x.item.id)+'"':'')+'><span class="cluster-entry-icon">'+svgIcon(x.item,'atlas-list-icon')+'</span><span><small>'+escapeHTML(x.item.date_label||'持续状态')+'</small><strong>'+escapeHTML(x.type==='route'?readerCopy.routeTitle(x.item.name,x.item.id):conciseEventTitle(x.item))+'</strong></span><span class="cluster-entry-arrow">›</span></button>').join('')+'</div>';
  openPanel('dossier');
  $('dossierBody').querySelectorAll('.cluster-entry').forEach(btn=>btn.addEventListener('click',()=>{const x=choices[Number(btn.dataset.record)];openDossier(x.item,x.type)}));
 }
@@ -626,7 +629,7 @@ function renderEventList(){
     '本年无新增记录';
   hint.classList.toggle('none',!currentEvents.length);
  }
- $('eventList').innerHTML=(visibleEvents.length?visibleEvents.map(e=>'<button type="button" data-tier="'+levelOf(e)+'" data-eid="'+escapeHTML(e.id)+'" aria-label="'+escapeHTML(e.name)+'" class="event-item '+(isNewEventThisYear(e)?'event-new-this-year ':'')+(e.id===selected?'selected':'')+(e.year>year?' event-upcoming':'')+'" title="'+escapeHTML(Number.isFinite(e.lat)&&Number.isFinite(e.lng)?'双击定位地图（保持当前缩放）':'暂无可靠地图坐标')+'"><span class="event-icon">'+svgIcon(e,'atlas-list-icon')+'</span><span><small>'+escapeHTML(e.date_label)+(e.representative_map_point?'':'')+(e.year>year?' · 档案预览':'')+'</small><strong>'+escapeHTML(conciseEventTitle(e))+(isNewEventThisYear(e)?' <span class="year-arrival-tag">本年新</span>':'')+(levelOf(e)===3?' <span class="priority-tag">关键</span>':'')+'</strong></span></button>').join(''):'<div class="atlas-event-empty">'+(query?'没有匹配的事件。'+(!fullArchive?'<button type="button" class="atlas-search-entire-chapter" data-search-chapter>搜索本章全部事件</button>':'请更换关键词。'):'本年暂无已收录事件。切换「本十年至今」可查看之前发生的事件。')+'</div>');
+ $('eventList').innerHTML=(visibleEvents.length?visibleEvents.map(e=>'<button type="button" data-tier="'+levelOf(e)+'" data-eid="'+escapeHTML(e.id)+'" aria-label="'+escapeHTML(e.name)+'" class="event-item '+(isNewEventThisYear(e)?'event-new-this-year ':'')+(e.id===selected?'selected':'')+(e.year>year?' event-upcoming':'')+'" title="'+escapeHTML(Number.isFinite(e.lat)&&Number.isFinite(e.lng)?'双击定位地图（保持当前缩放）':'查看历史档案')+'"><span class="event-icon">'+svgIcon(e,'atlas-list-icon')+'</span><span><small>'+escapeHTML(e.date_label)+(e.representative_map_point?'':'')+(e.year>year?' · 档案预览':'')+'</small><strong>'+escapeHTML(conciseEventTitle(e))+(isNewEventThisYear(e)?' <span class="year-arrival-tag">本年新</span>':'')+(levelOf(e)===3?' <span class="priority-tag">关键</span>':'')+'</strong></span></button>').join(''):'<div class="atlas-event-empty">'+(query?'没有匹配的事件。'+(!fullArchive?'<button type="button" class="atlas-search-entire-chapter" data-search-chapter>搜索本章全部事件</button>':'请更换关键词。'):'本年暂无已收录事件。切换「本十年至今」可查看之前发生的事件。')+'</div>');
  $('eventList').querySelectorAll('.event-item').forEach(node=>{
   node.addEventListener('click',ev=>{
    // A double-click must complete before the first click hides its target.
@@ -940,7 +943,7 @@ function renderPoints(){
   const hitLine=L.polyline(routeGeometry,{renderer:voyageRenderer,pane:'voyagePane',smoothFactor:routeSmooth,
    color:baseColor,weight:22,opacity:.025,interactive:true,bubblingMouseEvents:false,
    className:'atlas-voyage-hit'})
-   .bindTooltip(hoverCard(year>=1600?(Number(r.start_year??r.year)+'年 · '+r.name):r.name,window.AtlasVoyageGeometry.routeDisplayNote(r)),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]})
+   .bindTooltip(hoverCard(year>=1600?(Number(r.start_year??r.year)+'年 · '+readerCopy.routeTitle(r.name,r.id)):readerCopy.routeTitle(r.name,r.id),readerCopy.routeNarrative(r),null,true),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]})
    .on('mouseover',()=>line.setStyle({weight:coastal?5.6:schematic?3.2:4}))
    .on('mouseout',()=>line.setStyle({weight:style.weight}))
    .on('click',e=>{
@@ -2620,7 +2623,7 @@ function browseCentury(century){
 function renderTimelineAvailability(){
  const cap=availableYearCap();
  $('jumpYear').max=cap;
- $('timelineAvailability').textContent='可浏览至'+cap+'年'+(cap>=1820?' · 含预览章节':'');
+ $('timelineAvailability').textContent='可浏览至'+cap+'年';
  $('nextYear').disabled=year>=cap;
 }
 function renderTimelineNavigation(){
