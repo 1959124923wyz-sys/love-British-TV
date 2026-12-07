@@ -20,6 +20,13 @@ jobs:
       - run: |
           python3 scripts/audit_atlas46_editorial_copy.py
           python3 scripts/audit_editor97_public_copy.py
+          node scripts/editor97_exact_copy.cjs
+          node scripts/test_20c_release_cohort_01.cjs
+          node scripts/test_20c_release_cohort_02.cjs
+          node scripts/test_historical_routes_batch01.cjs
+          node scripts/test_t20_fiscal_reader_edit.cjs
+          node scripts/test_palawa_guide.cjs
+          node scripts/test_indian_ocean_primary_767.cjs
           node scripts/test_atlas_47_public_copy_guard.js
           node scripts/lint_atlas_47_frontend_copy.js
       - uses: actions/upload-artifact@v4

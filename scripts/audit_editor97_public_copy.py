@@ -21,7 +21,7 @@ blocked_events={eid for t in idx if t['id'] in deferred for eid in t.get('event_
 byfile=collections.defaultdict(list)
 for e in m['edits']:
     byfile[e['path']].append(e)
-qa={MAN,'docs/qa/EDITOR97_PUBLIC_COPY_1800_1999.md','scripts/audit_editor97_public_copy.py','scripts/browser_editor97_public_copy.py','.github/workflows/editor97-public-copy-1800-1999.yml'}
+qa={MAN,'docs/qa/EDITOR97_PUBLIC_COPY_1800_1999.md','scripts/audit_editor97_public_copy.py','scripts/browser_editor97_public_copy.py','.github/workflows/editor97-public-copy-1800-1999.yml','scripts/editor97_exact_copy.cjs','scripts/test_palawa_guide.cjs','scripts/test_indian_ocean_primary_767.cjs','scripts/test_historical_routes_batch01.cjs','scripts/test_t20_fiscal_reader_edit.cjs','.github/workflows/t074-child-migration-editorial.yml'}
 changed=set(git('diff','--name-only',base,'HEAD').splitlines())
 assert changed==set(byfile)|qa, (changed-set(byfile)-qa, (set(byfile)|qa)-changed)
 anchor=re.compile(r'\[\[[^\]]+\]\]')
