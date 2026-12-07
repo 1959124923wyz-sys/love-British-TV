@@ -801,6 +801,34 @@
       "title": "19th Century Salt Fish Markets, 1793–1850s",
       "url": "https://www.heritage.nf.ca/articles/economy/salt-fish-markets-1793.php",
       "access": "机构历史文章：欧洲与加勒比不同需求、种植园粮食供给；仅机制背景，不计入毕尔巴鄂港账。"
+    },
+    {
+      "id": "LR38-LISBON-1793",
+      "publisher": "Arquivo Municipal de Lisboa",
+      "title": "Nuno Martins (2023), O Marco dos Navios (1769–1837), p. 4, n. 8",
+      "url": "https://cadernosarquivo.cm-lisboa.pt/index.php/am/article/download/313/269/479#page=4",
+      "access": "PT/AMLSB/CMLSBAH/IMPS/003/025, pp.50–55；档案馆作者查账记1793年12月6日两艘英国船自纽芬兰载鳕鱼抵里斯本。已目视出版页，原账该页未见。"
+    },
+    {
+      "id": "LR38-LISBON-1820",
+      "publisher": "Arquivo Municipal de Lisboa",
+      "title": "Nuno Martins (2023), O Marco dos Navios (1769–1837), p. 5, n. 10",
+      "url": "https://cadernosarquivo.cm-lisboa.pt/index.php/am/article/download/313/269/479#page=5",
+      "access": "PT/AMLSB/CMLSBAH/IMPS/003/053, pp.65v–67；档案馆作者查账记1820年9月13日、16日各一艘英国船载纽芬兰鳕鱼到港；16日船拟装盐返原地。已目视出版页，原账该页未见。"
+    },
+    {
+      "id": "LR38-LISBON-1834",
+      "publisher": "Arquivo Municipal de Lisboa",
+      "title": "Nuno Martins (2023), O Marco dos Navios (1769–1837), p. 15, fig. 7, entry 203",
+      "url": "https://cadernosarquivo.cm-lisboa.pt/index.php/am/article/download/313/269/479#page=15",
+      "access": "PT/AMLSB/CMLSBAH/IMPS/002/01, f.10v，第203行原账影像目视核实：英国旗Ringwood，Terra Nova，Bacalhau；入港手稿似3月4日，图注日期范围有歧义，采用1834年3月；出港栏4月10日，目的地Terra Nova、货物Sal，未证返抵。栏目定义见印2页。"
+    },
+    {
+      "id": "LR38-LISBON-MUN",
+      "publisher": "Memorial University / Newfoundland and Labrador Heritage",
+      "title": "Napoleonic Wars and the Economy",
+      "url": "https://www.heritage.nf.ca/articles/economy/napolean-wars-economy.php",
+      "access": "机构历史文章，1809年后葡萄牙、西班牙对英国进口货物的优惠待遇及纽芬兰盐鱼市场；仅机制背景。"
     }
   ],
   "routes": [
@@ -3386,6 +3414,178 @@
             }
           ],
           "value": 9,
+          "unit": "recorded_arrivals"
+        }
+      ]
+    },
+    {
+      "id": "LR38-LISBON",
+      "year": 1793,
+      "start_year": 1793,
+      "end_year": 1834,
+      "valid_years": [
+        1793,
+        1820,
+        1834
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "纽芬兰 → 里斯本鳕鱼贸易",
+      "date_label": "1793、1820、1834年（到港实证年份）",
+      "coords": [
+        [
+          47.1,
+          -52
+        ],
+        [
+          38.55,
+          -9.55
+        ]
+      ],
+      "endpoint_labels": [
+        "纽芬兰东部外海（岛屿渔业区参照）",
+        "里斯本外海（港口参照）"
+      ],
+      "endpoint_confidence": "里斯本港税账记载来自纽芬兰的鳕鱼船。起点为岛屿渔业区，终点为里斯本港；两端采用外海地理参照，具体装货港、海上船位和途中停靠未详。",
+      "segments": [
+        [
+          [
+            47.1,
+            -52
+          ],
+          [
+            46,
+            -45
+          ],
+          [
+            44,
+            -36
+          ],
+          [
+            42,
+            -25
+          ],
+          [
+            40,
+            -15
+          ],
+          [
+            38.55,
+            -10.4
+          ],
+          [
+            38.55,
+            -9.55
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR38-LISBON-1793",
+        "LR38-LISBON-1820",
+        "LR38-LISBON-1834",
+        "LR38-LISBON-MUN"
+      ],
+      "exploitation_mechanism": "纽芬兰捕捞和岸上盐干加工形成面向葡萄牙消费者的商品供给，远洋商人从鱼货买卖及运输获益；盐是加工和保存鱼货所需物资。沿岸生产设施与定居扩张延续了对原住民生计空间的挤压。",
+      "note": "里斯本港账已见1793年12月6日两艘英国鳕鱼船、1820年9月13日及16日各一艘、1834年3月Ringwood一艘，均来自纽芬兰。1820年16日船拟装盐返原地；1834年Ringwood出港栏记载盐货和纽芬兰目的地。这些是已见到港记录，返抵情况及全年船货总量未详。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E6-T10-NEWFOUNDLAND",
+          "section_id": "act-1699",
+          "year": 1793
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Inferred water-only regional connection, not a reconstructed voyage or historical port coordinates; no intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Newfoundland",
+          "scope": "island",
+          "label": "纽芬兰东部外海（岛屿渔业区参照）",
+          "coords": [
+            47.1,
+            -52
+          ]
+        },
+        {
+          "name": "Lisbon",
+          "scope": "port",
+          "label": "里斯本外海（港口参照）",
+          "coords": [
+            38.55,
+            -9.55
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1793,
+          "kind": "port_arrivals",
+          "source_id": "LR38-LISBON-1793",
+          "locator": "1793年12月6日；Martins印4页注8，AML 003/025 pp.50–55；两艘英国船，纽芬兰鳕鱼到港记录下限",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "Lisbon",
+              "scope": "port"
+            }
+          ],
+          "value": 2,
+          "unit": "recorded_arrivals"
+        },
+        {
+          "year": 1820,
+          "kind": "port_arrivals",
+          "source_id": "LR38-LISBON-1820",
+          "locator": "1820年9月13、16日；Martins印5页注10，AML 003/053 pp.65v–67；各一艘英国船，纽芬兰鳕鱼到港记录下限",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "Lisbon",
+              "scope": "port"
+            }
+          ],
+          "value": 2,
+          "unit": "recorded_arrivals"
+        },
+        {
+          "year": 1834,
+          "kind": "port_arrivals",
+          "source_id": "LR38-LISBON-1834",
+          "locator": "1834年3月；Martins印15页图7，AML 002/01 f.10v，第203行Ringwood；原账纽芬兰鳕鱼到港记录下限",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "Lisbon",
+              "scope": "port"
+            }
+          ],
+          "value": 1,
           "unit": "recorded_arrivals"
         }
       ]

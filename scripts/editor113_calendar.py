@@ -88,4 +88,17 @@ def expected_approved_route_calendar(baseline):
             if year in entry['route']['valid_years']:
                 snapshot['oldRoutes'].append('LR38')
                 print('CALENDAR EXACT #886 LR38 ADDITION',key,flush=True)
+    from pathlib import Path
+    import hashlib
+    raw=Path('.github/qa/editor129-lisbon-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='d2e7300a77dc8bb11cb81e72825ebdd234b0a4ca'
+    entry=json.loads(raw)['registry'][0]
+    candidate=[r for r in live['routes'] if r['id']=='LR38-LISBON']
+    if candidate:
+        assert candidate==[entry['route']]
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in entry['sources']}]==entry['sources']
+        for key,snapshot in expected.items():
+            year=int(key.rsplit('-',1)[-1])
+            assert 'LR38-LISBON' not in snapshot['oldRoutes']
+            if year in entry['route']['valid_years']:snapshot['oldRoutes'].append('LR38-LISBON')
     return expected
