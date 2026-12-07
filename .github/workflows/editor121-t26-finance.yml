@@ -1,0 +1,48 @@
+name: Editor121 T26 finance-only desktop
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e19-t26-opium-wars-china-treaty-ports-1839-1899.json'
+      - 'scripts/test_19c_t26_topic_map.cjs'
+      - '.github/qa/*editor121*'
+      - '.github/workflows/editor121-lr02-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  exact-scope:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: node scripts/test_19c_t26_topic_map.cjs
+  real-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git worktree add --detach /tmp/editor121-baseline f21ace17123b9d94864e117f8b7a69fc5d909a45
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/editor121-baseline >/tmp/editor121-base.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/editor121-candidate.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python .github/qa/browser_editor121_t26_finance.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor121-desktop-evidence
+          path: browser-smoke-results/editor121-*
