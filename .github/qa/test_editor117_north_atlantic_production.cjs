@@ -21,7 +21,7 @@ assert.deepEqual(live.routes.find(r=>r.id==='LR08').valid_years,[1675,1680,1697,
 assert.deepEqual(get(lr39.delta.article_file),main(lr39.delta.article_file),'merged Barbados LR08/LR40/LR39 article exactly unchanged');
 assert.deepEqual(h.removeArticleDelta(require('../../scripts/lr38_release_expectations.cjs').restoreArticle(get(lr37.delta.article_file)),lr37.delta),main(lr37.delta.article_file));
 const scoped=cp.execFileSync('git',['diff','--name-only',merged,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort();
-assert.deepEqual(scoped,[p,lr37.delta.article_file,...lr02.t26Changed(main('data/stories/serial/e19-t26-opium-wars-china-treaty-ports-1839-1899.json'))].sort(),'only LR37 production increment on merged main');
+assert.deepEqual(scoped,[...require('../../scripts/mauritius_release_expectations.cjs').assertCurrentIncrement(),p,lr37.delta.article_file,...lr02.t26Changed(main('data/stories/serial/e19-t26-opium-wars-china-treaty-ports-1839-1899.json'))].sort(),'only LR37 and exact reviewed subsequent production increments on merged main');
 for(const id of ['LR08','LR39','LR40']){const baseRoute=main(p).routes.find(r=>r.id===id);assert.deepEqual(live.routes.find(r=>r.id===id),baseRoute);for(const sid of baseRoute.source_ids)assert.deepEqual(live.sources.find(s=>s.id===sid),main(p).sources.find(s=>s.id===sid));}
 for(const row of f.registry)assert.deepEqual(row,JSON.parse(cp.execFileSync('git',['show',(row.route.id==='LR39'?merged:'1c1860dcaa8e6723dc92a6bfc8676824b2d2dcab')+':.github/qa/editor117-north-atlantic-evidence.json'],{encoding:'utf8'})).registry.find(x=>x.route.id===row.route.id));
 console.log('PASS merged main LR08/LR39/LR40 exact sources, geometry, claims, years; only LR37 increment');
