@@ -1,0 +1,51 @@
+name: Editor97 1800-1999 public copy independent review
+on:
+  pull_request:
+    paths:
+      - 'docs/qa/editor97-public-copy-1800-1999-exact-edits.json'
+      - 'scripts/audit_editor97_public_copy.py'
+      - 'scripts/browser_editor97_public_copy.py'
+      - '.github/workflows/editor97-public-copy-1800-1999.yml'
+permissions:
+  contents: read
+jobs:
+  exact-and-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - run: |
+          python3 scripts/audit_atlas46_editorial_copy.py
+          python3 scripts/audit_editor97_public_copy.py
+          node scripts/test_atlas_47_public_copy_guard.js
+          node scripts/lint_atlas_47_frontend_copy.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor97-full-scope-inventory
+          path: browser-smoke-results/editor97-full-scope.*
+  desktop-before-after:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - run: |
+          git worktree add --detach /tmp/editor97-baseline b6d5e6ba943da7a963a674f4e082ff204c8e5eb2
+          python3 -m http.server 8764 --bind 127.0.0.1 --directory /tmp/editor97-baseline >/tmp/editor97-base-http.log 2>&1 &
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/editor97-head-http.log 2>&1 &
+          python3 scripts/browser_editor97_public_copy.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor97-desktop-before-after
+          path: browser-smoke-results/editor97-*
