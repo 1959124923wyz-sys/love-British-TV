@@ -1,0 +1,45 @@
+name: Editor115 LR40 isolated annual archive and reader QA
+on:
+  pull_request:
+    paths:
+      - '.github/qa/editor115-lr40-candidate.json'
+      - '.github/qa/test_editor115_lr40.cjs'
+      - '.github/qa/browser_editor115_lr40.py'
+      - '.github/qa/audit_editor115_lr40_water.py'
+      - '.github/workflows/editor115-lr40-isolated.yml'
+permissions:
+  contents: read
+jobs:
+  lr40-isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      ATLAS_DEVICE: mouse
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Exact contract, approval negatives, append-only text, and old dossier equality
+        run: node .github/qa/test_editor115_lr40.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing QA dependencies
+        run: |
+          python3 -m pip install --quiet playwright==1.51.0 basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python3 -m playwright install --with-deps chromium
+      - name: Verify six edges against both existing coastline masks
+        run: python3 .github/qa/audit_editor115_lr40_water.py
+      - name: Actual desktop browser with isolated candidate responses
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/editor115-lr40-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          python3 .github/qa/browser_editor115_lr40.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor115-lr40-isolated-evidence
+          path: browser-smoke-results/editor115-lr40-*
+          if-no-files-found: warn
