@@ -3,8 +3,11 @@ const base='92cc950b6d5fdcddef1ca8e5f1852504e2c6e5aa';
 const load=p=>JSON.parse(fs.readFileSync(p,'utf8')),old=p=>JSON.parse(execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}));
 const paths=['data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json','data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json'];
 const own=new Set([...paths,'scripts/test_phosphate_reader_edit.cjs','scripts/browser_phosphate_reader_edit.py','.github/workflows/phosphate-reader-edit.yml']);
-const changed=execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n');assert(changed.every(p=>own.has(p)),changed.join(', '));assert(paths.every(p=>changed.includes(p)));
-const idxPath='data/stories/serial/index.json',idx=load(idxPath);assert.deepEqual(idx,old(idxPath));
+const editor97=require('./editor97_exact_copy.cjs'),release='622c76b7a562f7ef13a332515e6e98ace94c413f',takeover='9459586dab8b274e7c15155bc329fb4346f6a4ec';
+execFileSync('git',['merge-base','--is-ancestor',release,takeover]);
+const published=p=>editor97.snapshot(release,p);
+const changed=execFileSync('git',['diff','--name-only',base,release],{encoding:'utf8'}).trim().split('\n');assert(changed.every(p=>own.has(p)),changed.join(', '));assert(paths.every(p=>changed.includes(p)));
+const idxPath='data/stories/serial/index.json',idx=load(idxPath);assert.deepEqual(published(idxPath),old(idxPath));assert.deepEqual(idx,editor97.snapshot(takeover,idxPath));
 const events=new Map();for(let y=1900;y<2000;y+=10){const p='data/stories/serial/chronology-'+y+'-'+(y+9)+'.json';for(const e of load(p).events)events.set(e.id,e);}
 const union=new Set(),results=[];
 function prose(a){return a.sections.flatMap(s=>s.paragraphs).join('')}
@@ -13,7 +16,8 @@ function chars(a){return prose(a).replace(/\[\[[^|]+\|([^\]]+)\]\]/g,'$1').lengt
 for(const [i,path] of paths.entries()){
  const a=load(path),b=old(path),t=idx.topics.find(t=>t.id===a.id),ls=links(a),sourceIds=new Set(a.sources.map(s=>s.id));
  assert(t&&t.status==='published'&&t.publication_review==='approved');
- for(const k of Object.keys(b).filter(k=>!['sections','sources','topic_source_claims'].includes(k)))assert.deepEqual(a[k],b[k],k);
+ assert.deepEqual(a,editor97.expectedData(path,editor97.snapshot(takeover,path)),'exact reader copy only');
+ for(const k of Object.keys(b).filter(k=>!['sections','sources','topic_source_claims'].includes(k)))assert.deepEqual(published(path)[k],b[k],k);
  assert.deepEqual(ls,links(b),'original link tokens and order');assert.deepEqual(ls.map(x=>x[0]),t.event_ids);assert.equal(ls.length,[26,21][i]);ls.forEach(x=>{assert(events.has(x[0]));union.add(x[0])});
  assert.equal(a.sections.length,[14,15][i]);assert(chars(a)>=3000);assert(chars(a)<=chars(b),'edited prose should reduce repetition without weakening floor');
  assert.deepEqual(a.sections.map(s=>s.id),b.sections.map(s=>s.id),'stable reload/resume section IDs');

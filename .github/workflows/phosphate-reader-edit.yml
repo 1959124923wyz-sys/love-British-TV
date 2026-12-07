@@ -16,7 +16,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-      - run: git fetch --no-tags --depth=1 origin 92cc950b6d5fdcddef1ca8e5f1852504e2c6e5aa
+          fetch-depth: 0
+      - run: |
+          for sha in 92cc950b6d5fdcddef1ca8e5f1852504e2c6e5aa 622c76b7a562f7ef13a332515e6e98ace94c413f 9459586dab8b274e7c15155bc329fb4346f6a4ec; do
+            git cat-file -e "$sha^{commit}" || git fetch --no-tags origin "$sha"
+          done
       - run: |
           node scripts/test_phosphate_reader_edit.cjs
           node scripts/test_20c_t083_t084.cjs
