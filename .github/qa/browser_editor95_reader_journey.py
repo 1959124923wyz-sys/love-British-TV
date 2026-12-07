@@ -148,6 +148,17 @@ def candidate(browser,name,w,h,touch=False,keyboard=False):
         assert year(p)==1497 and p.evaluate("atlasReadViewport()")==state
         assert focus_matches(p,"#atlasTopicFinderOpen")
         open_finder(p,touch,keyboard)
+        # First visit with no matching place, then recover with a real query.
+        query(p,"ZZZZZZ-NO-TOPIC",touch=touch,keyboard=keyboard)
+        assert p.locator(".atlas-topic-result").count()==0
+        assert "没有匹配" in p.locator("#atlasTopicStatus").inner_text()
+        assert year(p)==1497 and p.evaluate("atlasReadViewport()")==state
+        shot(p,name+"-first-no-result")
+        query(p,term,2000,touch,keyboard)
+        assert p.locator(".atlas-topic-result").count()==0
+        assert "1497" in p.locator("#atlasTopicStatus").inner_text()
+        assert year(p)==1497 and p.evaluate("atlasReadViewport()")==state
+        report("FIRST_VISIT_NO_RESULT_RECOVERY",case=name,year=1497,viewport_unchanged=True)
         # Unknown date is the key improvement: discover the topic from the opening year.
         query(p,term,touch=touch,keyboard=keyboard)
         result=f'[data-atlas-finder-topic="{topic}"]'
@@ -240,10 +251,158 @@ def candidate(browser,name,w,h,touch=False,keyboard=False):
         shot(p,name+"-failure");raise
     finally:ctx.close()
 
+
+# Paired, counted keyboard paths with the identical event and article.
+# Counts are real Playwright key activations, not a predicted minimum: a Tab,
+# Shift+Tab, Enter, Escape or Ctrl+A is one gesture; inserting a text field
+# is one text-entry gesture regardless of text length (IME not simulated).
+class KeysJourney:
+    def __init__(self,p,case):
+        self.p=p;self.case=case;self.actions=[]
+    def key(self,k):
+        self.p.keyboard.press(k);self.actions.append(k)
+    def text(self,s):
+        self.p.keyboard.insert_text(s);self.actions.append("text-entry")
+    def reach(self,sel,back=False):
+        for _ in range(801):
+            if focus_matches(self.p,sel):return
+            self.key("Shift+Tab" if back else "Tab")
+        raise AssertionError(("cannot reach",sel,focus_state(self.p)))
+    def replace(self,s):
+        self.key("ControlOrMeta+A");self.text(str(s))
+    def counts(self,phase,start):
+        actions=self.actions[start:]
+        report("KEYBOARD_STEPS",case=self.case,phase=phase,gestures=len(actions),
+               tabs=actions.count("Tab")+actions.count("Shift+Tab"),
+               text_entries=actions.count("text-entry"),actions=actions)
+        return len(self.actions)
+
+def paired_keyboard(browser,url,name,finder=False):
+    ctx,p=new_page(browser,1440,900)
+    k=KeysJourney(p,name)
+    origin="E20-T054-UNION29"
+    other="E20-T054-DEV49"
+    topic=GAMBIA
+    def story_entry(t):
+        return f'#dossierBody [data-story-open="{t}"]'
+    def story_open(t):
+        k.reach(story_entry(t));k.key("Enter")
+        p.locator(f'.major-story-article[data-story-id="{t}"]').wait_for(state="visible",timeout=60000)
+        p.wait_for_function("!!document.activeElement?.closest('.major-story-article')")
+    def search_entry(t,e,y,term,again=False):
+        if finder:
+            k.reach("#atlasTopicFinderOpen",back=again);k.key("Enter")
+            p.locator("#atlasTopicFinder[open]").wait_for()
+            assert focus_matches(p,"#atlasTopicQuery")
+            k.replace(term);k.reach("#atlasTopicYear");k.replace(y);k.key("Enter")
+            result=f'[data-atlas-finder-topic="{t}"][data-atlas-finder-event="{e}"][data-atlas-finder-year="{y}"]'
+            p.locator(result).wait_for()
+            k.reach(result);k.key("Enter")
+            p.wait_for_function("!document.getElementById('atlasTopicFinder').open")
+        else:
+            if again:
+                k.reach("#resetDossier",back=True);k.key("Enter")
+            k.reach("#jumpYear");k.replace(y);k.key("Enter")
+            p.wait_for_function("y=>atlasStoryBridge.currentYear()===y",arg=y)
+            k.reach("#seventeenthEventSearch");k.replace(term)
+            row=f'#eventList [data-eid="{e}"]'
+            p.locator(row).wait_for(state="visible")
+            k.reach(row);k.key("Enter")
+        selected(p,e);assert year(p)==y
+        p.wait_for_function("document.activeElement?.matches('#dossierBody h2')")
+    def read_first():
+        sec=p.locator("#story-section-e20-t054-1")
+        target=sec.locator("button[data-story-event]").first
+        assert target.count()
+        eid=target.get_attribute("data-story-event")
+        k.reach(f'#story-section-e20-t054-1 button[data-story-event="{eid}"]')
+        assert sec.inner_text().strip()
+        assert p.locator("#dossierBody").evaluate("(e)=>e.scrollTop")>0
+        return sec
+    def exit_story(e,y,t):
+        k.reach(".major-story-header [data-story-return]",back=True);k.key("Enter")
+        selected(p,e)
+        p.wait_for_function("y=>atlasStoryBridge.currentYear()===y",arg=y)
+        p.wait_for_function("!document.querySelector('.major-story-article')")
+        assert focus_matches(p,story_entry(t))
+    try:
+        p.goto(url,wait_until="domcontentloaded",timeout=90000);ready(p)
+        shot(p,name+"-home")
+        assert visible(p,"#atlasTopicFinderOpen")==finder
+        search_entry(topic,origin,1929,"巴瑟斯特")
+        shot(p,name+"-event")
+        mark=k.counts("first-event",0)
+        story_open(topic)
+        mark=k.counts("archive-to-article",mark)
+        sec=read_first()
+        shot(p,name+"-read-section")
+        mark=k.counts("article-to-section",mark)
+        # Keyboard reaches the same real geography link on both versions.
+        guide=f'.story-geography-guide [data-story-index-event="{other}"]'
+        k.reach(guide,back=True);k.key("Enter")
+        p.wait_for_function("atlasStoryBridge.currentYear()===1949&&atlasStoryBridge.activeFocusId()==='E20-T054-DEV49'")
+        assert focus_matches(p,guide)
+        k.reach(f'.story-geography-guide [data-story-open-event="{other}"]');k.key("Enter")
+        selected(p,other)
+        k.reach("[data-story-back]");k.key("Enter")
+        p.locator(f'.major-story-article[data-story-id="{topic}"]').wait_for()
+        p.wait_for_function("sel=>document.activeElement?.matches(sel)",arg=guide)
+        shot(p,name+"-resume-anchor")
+        report("KEYBOARD_CHILD_RESUME",case=name,event=other,year=year(p),exact_focus=True,scroll=p.locator("#dossierBody").evaluate("(e)=>e.scrollTop"))
+        mark=k.counts("section-child-archive-resume",mark)
+        exit_story(origin,1929,topic)
+        shot(p,name+"-exit")
+        mark=k.counts("article-to-origin",mark)
+        # Reopen the exact same article from its original entry and reach the same
+        # section. This is ordinary re-entry, distinct from the child-anchor resume.
+        story_open(topic);read_first()
+        shot(p,name+"-reopen")
+        mark=k.counts("reopen-and-read",mark)
+        exit_story(origin,1929,topic)
+        mark=k.counts("second-exit",mark)
+        # Do not stop at a second search dialog: actually open a different article.
+        search_entry(NATAL,"E19-T03-1860-TRURO",1860,"纳塔尔",again=True)
+        mark=k.counts("continue-second-event",mark)
+        story_open(NATAL)
+        p.locator("#story-section-T03-20").wait_for()
+        shot(p,name+"-second-article")
+        mark=k.counts("second-event-to-article",mark)
+        report("PAIRED_KEYBOARD_PASS",case=name,total_gestures=mark,final_year=year(p),final_topic=NATAL)
+    except Exception:
+        report("PAIRED_KEYBOARD_DIAGNOSTIC",case=name,focus=focus_state(p),year=year(p),actions=k.actions)
+        try:shot(p,name+"-failure")
+        except Exception:pass
+        raise
+    finally:ctx.close()
+
+def natal_calendar(browser,url,name):
+    # Actual year-control and time-window clicks. No mutations of data or bridge.
+    ctx,p=new_page(browser,1440,900)
+    try:
+        p.goto(url,wait_until="domcontentloaded",timeout=90000);ready(p)
+        madras={1860,1864,1878,1896,1897,1898}
+        calcutta={1860,1864,1874,1878,1884,1896,1897,1898,1899}
+        for y in (1859,1860,1861,1863,1864,1865,1871,1874,1878,1884,1896,1897,1898,1899,1900):
+            p.locator("#jumpYear").fill(str(y));p.locator("#jumpYear").press("Enter")
+            p.wait_for_function("y=>atlasStoryBridge.currentYear()===y",arg=y)
+            expected=({"LR04-MADRAS"} if y in madras else set())|({"LR04-CALCUTTA"} if y in calcutta else set())
+            for button,mode in (("#showYearEventsOnly","year"),("#showRollingFourYears","rolling4"),("#showDecadeEventsToYear","decade")):
+                click(p,button)
+                audit=p.evaluate("atlasStoryBridge.activeEventWindow()")
+                actual=[x for x in audit["routeIds"] if x.startswith("LR04-")]
+                assert audit["mode"]==mode and len(actual)==len(expected) and set(actual)==expected,(name,y,mode,actual,expected)
+            report("NATAL_EXACT_YEAR",case=name,year=y,modes=3,ids=sorted(expected))
+        shot(p,name+"-1900")
+    finally:ctx.close()
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
     failures=[]
     cases=[
+        ("paired-keyboard-baseline",lambda:paired_keyboard(browser,BASE,"paired-keyboard-baseline")),
+        ("paired-keyboard-candidate",lambda:paired_keyboard(browser,CANDIDATE,"paired-keyboard-candidate",True)),
+        ("calendar-baseline",lambda:natal_calendar(browser,BASE,"calendar-baseline")),
+        ("calendar-candidate",lambda:natal_calendar(browser,CANDIDATE,"calendar-candidate")),
         ("baseline-desktop",lambda:baseline(browser,BASE,"baseline-desktop",1440,900)),
         ("baseline-narrow",lambda:baseline(browser,BASE,"baseline-narrow",640,850)),
         ("baseline-keyboard",lambda:baseline(browser,BASE,"baseline-keyboard",1440,900,keyboard=True)),

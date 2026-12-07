@@ -17,3 +17,25 @@
 [旧 batch02 47773047210](https://github.com/1959124923wyz-sys/love-British-TV/actions/runs/47773047210) 史料与真实指针通过、旧日历快照失败。原始附件 16038938361 的14个键逐字段比较：仅1860桌面和触屏 oldRoutes 从12增至14，分别添加 LR04-MADRAS、LR04-CALCUTTA，原顺序不变，其余字段完全相同。新增是已发布基线中的航线；本PR不改数据、旧脚本及发布门槛，交总控处理旧预期。
 
 首轮失败截图 `reader-journey-candidate-keyboard-failure.png` 显示搜索框仍开着、查询文字被浏览器清空：Chromium 的 search input 默认 Escape 清空行为抢占了对话框关闭。显式拦截 Escape 的默认动作并关闭对话框；验证取消后查询文字亦不丢失。
+
+## 复验与取舍（固定 4ff684b）
+[47774519690](https://github.com/1959124923wyz-sys/love-British-TV/actions/runs/47774519690) 最终专项成功；基线、候选桌面、窄桌面、键盘、模拟触屏及正式站均完成。附件 [16039938271](https://github.com/1959124923wyz-sys/love-British-TV/actions/runs/47774519690/artifacts/16039938271)。键盘打开搜索→正文→取消→原事件→再次打开搜索的最终版本已通过，原键盘回归 47774520172、原阅读回归 47774520088、原窄屏回归 47774520021、发布预检 47774520233 和公开文案 47774519708 成功。上一版键盘读取第一节时 scroll=466，但通过反向Tab到顶部搜索入口后 scroll=0，故之前的取消滚动断言只证明打开当刻保留，不能宣称保持跳转前的466。新增成对实测相同1929年巴瑟斯特、同一冈比亚正文、1949子档案返回原锚点、退出、重进同节、再进入1860纳塔尔专题；记录每阶段真实按键手势数与 Tab 数。计数定义：一次键/组合键或一次输入文本均计一手势，不代表最短路径，不模拟中文IME按键。附加首访无结果/非法年恢复，基线与候选各15年×3窗口真实逐年控件的LR04显示精确验证。没有生产代码变化。暂建议保留一个「找专题」入口：未知年份能找主题，有确切年份时原事件查找仍保留；不另增快捷键或直接跳过历史档案。具体比较以新增实测报告为准。
+
+## 批13准确兼容交接（仅建议，不改共享检查）
+证据：指定 [47774519866](https://github.com/1959124923wyz-sys/love-British-TV/actions/runs/47774519866)（candidate 4ff684b），实际水域双遮罩、史料、基线及候选四次真实桌面/模拟触屏指针均通过，最后快照断言失败。原始附件 [16040981160](https://github.com/1959124923wyz-sys/love-British-TV/actions/runs/47774519866/artifacts/16040981160)，28个键。基线日历 SHA256 fce147d823b27ce51cce3a4e90d8336c9d02a89e63b28c4f3981779c4d9557b3，候选 f22df6c0a253bb8b1be29e3a9313214587a9dee345bf43dbe76119477890fb89。
+- 原冻结基线 3aa9b1acf558a2f7102bb3b3b454eaf4b6be46ca 没有 data/long-running-routes.json；正式9459586与4ff684b该文件相同 blob 6cdaaa958b6bd25bacaec0a2b869fe9827d7b78a。
+- 只有4键、每键仅 oldRoutes 不同。桌面1780×1020、触屏390×844各在1866：1→2，原 B11-1866-TAEPING-FUZHOU-LONDON 后追加 B19-1866-GREAT-EASTERN-VALENTIA-HEARTS-CONTENT（现有脚本已归一）；各在1860：12→14，原最后 R24-1860-TRURO-MADRAS-DURBAN 后精确追加 LR04-MADRAS、LR04-CALCUTTA（次序相同）。其余24键、全部 rows、eventKeys 完全一致。先按既有B19规则归一，再仅替换这两个1860列表，完整对象相等已用原始附件复算。
+- 这不是连续年份通融。LR04-MADRAS 实证年 [1860,1864,1878,1896,1897,1898]；LR04-CALCUTTA [1860,1864,1874,1878,1884,1896,1897,1898,1899]。1866两条均不出现。批13快照只涉及1860这一纳塔尔实证年；不修改其他年份、事件资格、B19现有规则或航线有效年。
+- 集成者可在 scripts/browser_historical_routes_batch13.py 现有B19检查之后、最终 assert compared==baseline 之前插入下列最小精确断言（已部署LR04的固定版本适用，保留原全对象断言和原始截图、真实指针检查；未来其他新增仍会失败）。不在#853修改该共享脚本：
+
+```python
+    compared=dict(compared)
+    for key in ('desktop1780x1020-1860','touch390x844-1860'):
+        before=baseline[key]['oldRoutes']
+        after=compared[key]['oldRoutes']
+        added=['LR04-MADRAS','LR04-CALCUTTA']
+        assert all(x not in before for x in added), (key,before)
+        assert after==before+added, ('Unexpected LR04 route delta',key,before,after)
+        compared[key]={**compared[key],'oldRoutes':before}
+    # Existing final assert compared==baseline remains unchanged.
+```
