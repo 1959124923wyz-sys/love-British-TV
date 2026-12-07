@@ -8,6 +8,7 @@ e={'story_id':'E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS','section_id':'finance'}
 r=next(x for x in json.loads((ROOT/'data/long-running-routes.json').read_text(encoding='utf-8'))['routes'] if x['id']=='LR01')
 a,b=r['segments'][0][6:8]
 sid=e['story_id']; section=e['section_id']
+has_lr02=any(x['id']=='LR02' for x in json.loads((ROOT/'data/long-running-routes.json').read_text(encoding='utf-8'))['routes'])
 OUT=Path('browser-smoke-results');OUT.mkdir(exist_ok=True)
 PIXEL="""([a,b])=>{const h=document.querySelector('#map [data-route-id="LR01"]'),rect=document.querySelector('#map').getBoundingClientRect(),m=window.__eighteenthSpatialHost.map,z=m.getZoom();if(!h||!h.getScreenCTM())return null;const x=m.project(a,z),y=m.project(b,z);for(const f of [.5,.4,.6,.3,.7,.2,.8]){const pos=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+pos.x),yy=Math.round(rect.top+pos.y);if(xx<=rect.left+8||xx>=rect.right-8||yy<=rect.top+8||yy>=rect.bottom-8||document.elementFromPoint(xx,yy)!==h)continue;const q=h.ownerSVGElement.createSVGPoint();q.x=xx;q.y=yy;if(h.isPointInStroke(q.matrixTransform(h.getScreenCTM().inverse())))return {x:xx,y:yy};}return null;}"""
 def run(browser,base,new):
@@ -28,13 +29,13 @@ def run(browser,base,new):
         assert '加尔各答' in body
         assert ('印度商人掌握相当一部分产区采购' in body)==new
         assert ('1839年林则徐在广东推行禁烟' in body)==new
-        assert not p.locator('[data-long-route-jump="LR02"]').count()
+        assert p.locator('[data-long-route-jump="LR02"]').count()==int(new and has_lr02)
     def absent():
         assert p.locator('#map [data-route-id="LR02"], #map [data-route-visual-id="LR02"], #map [data-long-route-endpoint="LR02"]').count()==0
     try:
         load(1832)
         cat=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-        assert not any(x['route']['id']=='LR02' for x in cat)
+        assert any(x['route']['id']=='LR02' for x in cat)==(new and has_lr02)
         assert any(x['route']['id']=='LR01' for x in cat)
         p.evaluate("""([a,b])=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.fitBounds(L.latLngBounds([a,b]),{maxZoom:9,padding:[120,120],animate:false});}""",[a,b])
         p.wait_for_function("()=>!!document.querySelector('#map [data-route-id=\"LR01\"]')")
@@ -67,5 +68,5 @@ with sync_playwright() as pw:
     try:
         old=run(browser,'http://127.0.0.1:8766/',False)
         new=run(browser,'http://127.0.0.1:8765/',True)
-        assert old==new,'old public route catalog changed'
+        assert old==[x for x in new if x['route']['id']!='LR02'],'old public route catalog changed'
     finally:browser.close()

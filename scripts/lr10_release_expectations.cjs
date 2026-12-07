@@ -28,7 +28,7 @@ function removeBlock(array,block,label){
  assert.equal(indexes.length,1,label+' exact unique contiguous increment');array.splice(indexes[0],block.length);
 }
 function restoreCatalogFor(doc,ids){
- const {all}=registry(),old=structuredClone(doc);
+ const {all}=registry(),old=require('./lr02_release_expectations.cjs').restoreCatalog(doc);
  assert.equal(new Set(ids).size,ids.length);
  for(const id of ids){const e=all.find(x=>x.route.id===id);assert(e,'unknown approved route '+id);
   removeOne(old.routes,'id',id,{...e.route,publication_review:'approved'},'route');
