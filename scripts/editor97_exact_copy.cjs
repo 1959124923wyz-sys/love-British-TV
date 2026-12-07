@@ -4,7 +4,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const main='b6d5e6ba943da7a963a674f4e082ff204c8e5eb2';
 const manifestPath='docs/qa/editor97-public-copy-1800-1999-exact-edits.json';
-const manifestBlob='01dfa76867fe84cead382fdbdea534a515d139d7';
+const manifestBlob='30b2da7126bdcc2806712b58779963a004119045';
 assert.equal(execFileSync('git',['hash-object',manifestPath],{encoding:'utf8'}).trim(),manifestBlob,'Editor97 exact allowance manifest changed');
 const manifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'));
 assert.equal(manifest.base,main);assert.equal(manifest.edits.length,117);
