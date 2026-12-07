@@ -144,7 +144,7 @@ def candidate(browser,name,w,h,touch=False,keyboard=False):
                 p.keyboard.press("Tab")
                 assert p.evaluate("document.activeElement===document.body||!!document.activeElement.closest('#atlasTopicFinder')")
         p.keyboard.press("Escape")
-        p.locator("#atlasTopicFinder[open]").wait_for(state="hidden")
+        p.wait_for_function("!document.getElementById('atlasTopicFinder').open&&document.activeElement?.id==='atlasTopicFinderOpen'")
         assert year(p)==1497 and p.evaluate("atlasReadViewport()")==state
         assert focus_matches(p,"#atlasTopicFinderOpen")
         open_finder(p,touch,keyboard)
@@ -170,6 +170,18 @@ def candidate(browser,name,w,h,touch=False,keyboard=False):
         if keyboard:p.wait_for_function("document.activeElement?.matches('#dossierBody h2')")
         open_story(p,topic,touch,keyboard)
         read_section(p,topic,name,touch,keyboard)
+        # Cancel the finder while reading: article and scroll position must survive.
+        reading_scroll=p.locator("#dossierBody").evaluate("(e)=>e.scrollTop")
+        if keyboard:
+            reach(p,"#atlasTopicFinderOpen",back=True);p.keyboard.press("Enter")
+        else:click(p,"#atlasTopicFinderOpen",touch)
+        p.locator("#atlasTopicFinder[open]").wait_for()
+        if keyboard:p.keyboard.press("Escape")
+        else:click(p,"#atlasTopicFinderClose",touch)
+        p.wait_for_function("!document.getElementById('atlasTopicFinder').open&&document.activeElement?.id==='atlasTopicFinderOpen'")
+        assert year(p)==y and visible(p,f'.major-story-article[data-story-id="{topic}"]')
+        p.wait_for_function("s=>Math.abs(document.getElementById('dossierBody').scrollTop-s)<=4",arg=reading_scroll)
+        report("CANCEL_PRESERVES_READING",case=name,year=y,scroll=reading_scroll)
         if w<=680:
             scroll=p.locator("#dossierBody").evaluate("(e)=>e.scrollTop")
             click(p,"#atlasMobilePeekMap",touch)
@@ -177,7 +189,13 @@ def candidate(browser,name,w,h,touch=False,keyboard=False):
             click(p,"#atlasMobileResumeDossier",touch)
             p.locator(".major-story-article").wait_for(state="visible")
             p.wait_for_function("s=>Math.abs(document.getElementById('dossierBody').scrollTop-s)<=4",arg=scroll)
-        return_archive(p,eid,y,touch,keyboard)
+        if keyboard:
+            # The finder returns to the masthead, so re-enter the article by forward Tab.
+            reach(p,".major-story-header [data-story-return]")
+            p.keyboard.press("Enter")
+            selected(p,eid)
+            assert year(p)==y and not p.locator(".major-story-article").count()
+        else:return_archive(p,eid,y,touch,keyboard)
         # Continue browsing from the existing archive without reconstructing the article.
         if keyboard:reach(p,"#atlasTopicFinderOpen",back=True);p.keyboard.press("Enter")
         else:click(p,"#atlasTopicFinderOpen",touch)
@@ -206,6 +224,8 @@ def candidate(browser,name,w,h,touch=False,keyboard=False):
             report("CONTINUED_EXPLORING",case=name,from_event=eid,to_event=eid2,year=y2)
         else:
             p.keyboard.press("Escape")
+            p.wait_for_function("!document.getElementById('atlasTopicFinder').open&&document.activeElement?.id==='atlasTopicFinderOpen'")
+            assert year(p)==y and p.evaluate("atlasStoryBridge.selectedEventId()")==eid
             assert focus_matches(p,"#atlasTopicFinderOpen")
             report("CONTINUED_EXPLORING",case=name,year=y,focus=focus_state(p),retained_query=True)
         shot(p,name+"-continue")

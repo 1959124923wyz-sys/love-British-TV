@@ -80,7 +80,7 @@ function visit(r){
  if(local?.value){local.value='';local.dispatchEvent(new Event('input',{bubbles:true}));}
  if(archive?.checked){archive.checked=false;archive.dispatchEvent(new Event('change',{bubbles:true}));}
  api.focusEvent(item);
- dialog.close();
+ dialog.close('archive');
  const body=byId('dossierBody'),heading=body?.querySelector('h2');
  if(heading){
   heading.tabIndex=-1;body.scrollTop=0;
@@ -123,9 +123,15 @@ form.addEventListener('submit',async event=>{
 });
 open.addEventListener('click',()=>{
  if(dialog.open)return;
- api.pause();dialog.showModal();query.focus();
+ api.pause();dialog.returnValue='';dialog.showModal();query.focus();
 });
-byId('atlasTopicFinderClose').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('close',()=>{++searchSequence;search.disabled=false;if(!results.children.length&&status.textContent==='正在查找专题…')status.textContent='输入专题、地区或年份。';});
+function cancelFinder(){dialog.close('cancel');open.focus({preventScroll:true});}
+byId('atlasTopicFinderClose').addEventListener('click',cancelFinder);
+dialog.addEventListener('cancel',event=>{event.preventDefault();cancelFinder();});
+dialog.addEventListener('close',()=>{
+ ++searchSequence;search.disabled=false;
+ if(!results.children.length&&status.textContent==='正在查找专题…')status.textContent='输入专题、地区或年份。';
+ if(!dialog.open&&dialog.returnValue!=='archive')open.focus({preventScroll:true});
+});
 dialog.addEventListener('keydown',event=>{if(['Escape','ArrowLeft','ArrowRight'].includes(event.key))event.stopPropagation();});
 })();
