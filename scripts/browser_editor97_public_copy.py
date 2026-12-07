@@ -34,6 +34,13 @@ case_origins={
 'E20-T099-COLONIAL-WITHDRAWAL-AND-MIGRATED-ARCHIVES-1957-1999':'E20-T099-MAL57',
 "E20-T083-BANABA-PHOSPHATE-1900-1997":'E20-T083-ARRIVE45',
 "E20-T084-NAURU-PHOSPHATE-1906-1994":'E20-T084-IND68'}
+# Every additional amended article receives an ordinary event-entry browser visit.
+for t in registry:
+    if t['id'] in articles and t['id'] not in case_origins:
+        ids=[e for e in t.get('event_ids',[]) if e in events]
+        assert ids,t['id']
+        case_origins[t['id']]=ids[0]
+case_origins['E19-T31-EAST-AFRICA-COMPANY-PROTECTORATES-RAILWAY-1884-1899']='E19-T31-1893-C18-E01'
 event_cases=['E19-T07-1806-A41-E04','E19-IR-1861-LETTERKENNY-RELIEF-APPEALS','E19-T36-1882-C09-E03','E20-T017-PEAK04','E20-T047-MERU52','E20-T103-ELEC','E19-T31-1893-C18-E01']
 def hit(selector):
     def ready(_):
@@ -113,6 +120,10 @@ try:
                         assert any('NGA地名档案｜Diego Garcia环礁' in s['label'] and '既有T44' not in s['label'] for s in b['sources'])
                     if topic.startswith('E20-T081-'):
                         assert any('糖厂、移民证件与殖民公报' in h for h in b['headings'])
+                    if topic.startswith('E19-T31-'):
+                        assert '今霍伊马一带' in b['text'] and '仅作为现代地理参照' not in b['text']
+                    if topic.startswith('E19-T45-'):
+                        assert '点位是既有地点参照' not in b['guide']
                     if topic.startswith('E19-T05-'):
                         assert '萨里郡' in b['guide'] and '金斯敦' in b['guide']
                 else:

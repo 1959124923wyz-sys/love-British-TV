@@ -36,3 +36,19 @@ T20原专项浅克隆缺少原发布SHA c22b079…，故仅在T20专项工作流
 ### 交叉回归修补（首轮候选CI实际失败）
 
 47776467770 evidence 在 #815 发布文件字节级比对发现本批 T31 测试发生精确授权修改。新增 expectedHoimaTest：仅将固定旧测试的 const 改为 let，并在原完整对象断言前插入本批两字段旧值/新值精确断言。原发布路径、所有其他测试字节、史料、几何、路线与权限检查全部保留。无跳过或通配符放行。
+
+## 主编100第二轮：全范围候选中可确切改写的残项
+
+依据 #845 实际扫描附件（259 个专题/细档、19 份年表、4620 事件、635+144 候选），新增 22 处，累计 95 处精确白名单。包括霍伊马正文同步、帕拉瓦导读及其他地图/编务话术；保留史料异文、法律区别、旧坐标、源链接及锚点。每份新改正文按去锚语法字数核查 ≥3000。新增浏览器案例由已修改专题的公开注册事件产生，仍须真实 CI 结果确认。
+
+- e19-t45-palawa-war-removal-remains-1803-1878.json：1 处，正文 6003 字
+- e19-t41-matabeleland-conquest-cattle-chimurenga-1888-1899.json：2 处，正文 7730 字
+- e19-t47-australian-incarceration-removal-labour-1838-1899.json：4 处，正文 6047 字
+- e19-t51-pacific-labour-guano-jurisdiction-1843-1899.json：6 处，正文 4489 字
+- e19-t29-malaya-north-borneo-1824-1898.json：2 处，正文 3369 字
+- e19-t22-indian-frontier-expeditions-1861-1898.json：2 处，正文 3569 字
+- e20-t071-british-honduras-forest-land-labour-1900-1981.json：1 处，正文 3322 字
+- e19-t06-belize-guiana-timber-land-rights-1814-1893.json：2 处，正文 4142 字
+- e20-t054-gambia-groundnut-tax-labour-1900-1965.json：2 处，正文 3694 字
+
+暂未修改候选：[["e19-t31-east-africa-company-protectorates-railway-1884-1899.json","body below 3000",2724]]。本次不等同逐篇逐事件真实页面验收；共享渲染残项仍交主编98。
