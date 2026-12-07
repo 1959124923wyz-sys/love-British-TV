@@ -1,0 +1,237 @@
+{
+  "package": "madras",
+  "baseline": "5a93239b35aa27d243d0b6a591cfbc342f3b92e3",
+  "reference_888": "7c89989245a44939ce88ca2771fef2dceb6a92b5",
+  "article_file": "data/stories/serial/e19-t03-indian-indenture-plantation-labour-1834-1899.json",
+  "review_gate": {
+    "status": "not_submitted",
+    "original_image_required": true,
+    "water_masks_required": true,
+    "owner_review_required": true
+  },
+  "exclusions": [
+    "不以马德拉斯辖区、泰米尔籍或朋迪榭里推定马德拉斯港。",
+    "1889 Wardha与1890同名船另次航行分开；59名女性不写成船上全部人口或均为签约劳工。",
+    "不声称两船在1849年建立的移民站登陆。"
+  ],
+  "route": {
+    "id": "LR11-MADRAS-MAURITIUS",
+    "year": 1844,
+    "start_year": 1844,
+    "end_year": 1889,
+    "valid_years": [
+      1844,
+      1889
+    ],
+    "route_scope": "long-running",
+    "publication_review": "not_submitted",
+    "category": "voyage",
+    "travel_mode": "sea",
+    "route_kind": "documented-endpoints-connection",
+    "name": "契约劳工运输走廊｜马德拉斯 → 毛里求斯",
+    "date_label": "登记抵达年份：1844、1889年",
+    "coords": [
+      [
+        13.1,
+        80.65
+      ],
+      [
+        -19.95,
+        57.2
+      ]
+    ],
+    "endpoint_labels": [
+      "马德拉斯港外海（孟加拉湾参照）",
+      "毛里求斯西北外海（路易港区域参照）"
+    ],
+    "endpoint_confidence": "AGTF移民名册图注支持马德拉斯港至毛里求斯的两个抵达年份；岛端仅为外海区域参照，未确定两船具体泊位或登陆站。",
+    "segments": [
+      [
+        [
+          13.1,
+          80.65
+        ],
+        [
+          10,
+          82
+        ],
+        [
+          5,
+          82
+        ],
+        [
+          0,
+          80
+        ],
+        [
+          -8,
+          73
+        ],
+        [
+          -15,
+          65.5
+        ],
+        [
+          -19.3,
+          58.3
+        ],
+        [
+          -19.5,
+          57
+        ],
+        [
+          -19.95,
+          57.2
+        ]
+      ]
+    ],
+    "gap_notes": [],
+    "source_ids": [
+      "LR11-MAD-AGTF-GODERICH",
+      "LR11-MAD-AGTF-WARDHA",
+      "LR11-MAD-AGTF-CONTRACT"
+    ],
+    "exploitation_mechanism": "南印度的港口招募与毛里求斯糖园的劳动力需求相连，殖民当局将抵岛移民登记和分派，劳动合同及居留规则塑造其工作和家庭生活。",
+    "note": "1844年Lord Goderich自马德拉斯运送南印度契约移民抵岛；1889年Wardha同一始发港的移民分派记录涉及59名女性。",
+    "observations": [
+      {
+        "year": 1844,
+        "vessel": "Lord Goderich",
+        "source_id": "LR11-MAD-AGTF-GODERICH",
+        "locator": "印65页图52，1844年2月自Madras抵Mauritius（图注转录，原图待核）。"
+      },
+      {
+        "year": 1889,
+        "vessel": "Wardha",
+        "source_id": "LR11-MAD-AGTF-WARDHA",
+        "locator": "印101页图25，S.S. Wardha No. 1339 from Madras，1889年抵岛（名册标题与图注转录，原图待核）。"
+      }
+    ],
+    "related_event_ids": [],
+    "story_links": [
+      {
+        "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+        "section_id": "T03-17",
+        "year": 1844
+      },
+      {
+        "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+        "section_id": "T03-18",
+        "year": 1889
+      }
+    ],
+    "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+    "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+    "geometry_status": "continuous_inferred_trade_corridor",
+    "no_intermediate_stops_implied": true,
+    "dash_only": true,
+    "fill_authorized": false,
+    "territorial_claim": false,
+    "area_sqkm": null,
+    "exclude_from_area_aggregation": true,
+    "position_is_historical_survey": false,
+    "historical_control_boundary_verified": false,
+    "cartographic_note": "Inferred water-only regional connection between documented embarkation and destination; no historical ship positions, intermediate calls, river or berth reconstruction. Arrival-year observations only."
+  },
+  "sources": [
+    {
+      "id": "LR11-MAD-AGTF-GODERICH",
+      "publisher": "Aapravasi Ghat Trust Fund",
+      "title": "They Came to Mauritian Shores (2017), fig. 52",
+      "url": "https://globalgirmitinstitute.org/wp-content/uploads/2021/06/They-came-to-Mtius-Book-180-pgs-LR.pdf#page=67",
+      "access": "印65页图52索引图注：Lord Goderich自Madras运送Tamil及其他南印度契约移民，1844年2月抵Mauritius；MGIIIA/PE Series。原图截图失败，待核表头、两端及年份。"
+    },
+    {
+      "id": "LR11-MAD-AGTF-WARDHA",
+      "publisher": "Aapravasi Ghat Trust Fund",
+      "title": "They Came to Mauritian Shores (2017), chapter on women, fig. 25",
+      "url": "https://globalgirmitinstitute.org/wp-content/uploads/2021/06/They-came-to-Mtius-Book-180-pgs-LR.pdf#page=103",
+      "access": "印101页图25索引转录：Distribution of Immigrants per Ship S.S. Wardha No. 1339 from Madras；图注1889年59名女性抵毛里求斯，未签劳动契约而分派至各地糖园。原图截图失败，待核名册日期；不使用1890航次。"
+    },
+    {
+      "id": "LR11-MAD-AGTF-CONTRACT",
+      "publisher": "Aapravasi Ghat Trust Fund",
+      "title": "They Came to Mauritian Shores (2017), fig. 53",
+      "url": "https://globalgirmitinstitute.org/wp-content/uploads/2021/06/They-came-to-Mtius-Book-180-pgs-LR.pdf#page=68",
+      "access": "印66页图53合同索引转录，1859年2月3日V. Harel与17名Tamil工人签三年劳动合同，另规定满五年工业居留及未经许可缺工加倍计时。非1844或1889船上乘客个案。"
+    }
+  ],
+  "article_sources": [
+    {
+      "id": "LR11-MAD-AGTF-GODERICH",
+      "publisher": "Aapravasi Ghat Trust Fund",
+      "title": "They Came to Mauritian Shores (2017), fig. 52",
+      "url": "https://globalgirmitinstitute.org/wp-content/uploads/2021/06/They-came-to-Mtius-Book-180-pgs-LR.pdf#page=67",
+      "access": "印65页图52索引图注：Lord Goderich自Madras运送Tamil及其他南印度契约移民，1844年2月抵Mauritius；MGIIIA/PE Series。原图截图失败，待核表头、两端及年份。",
+      "label": "Aapravasi Ghat Trust Fund｜They Came to Mauritian Shores (2017), fig. 52"
+    },
+    {
+      "id": "LR11-MAD-AGTF-WARDHA",
+      "publisher": "Aapravasi Ghat Trust Fund",
+      "title": "They Came to Mauritian Shores (2017), chapter on women, fig. 25",
+      "url": "https://globalgirmitinstitute.org/wp-content/uploads/2021/06/They-came-to-Mtius-Book-180-pgs-LR.pdf#page=103",
+      "access": "印101页图25索引转录：Distribution of Immigrants per Ship S.S. Wardha No. 1339 from Madras；图注1889年59名女性抵毛里求斯，未签劳动契约而分派至各地糖园。原图截图失败，待核名册日期；不使用1890航次。",
+      "label": "Aapravasi Ghat Trust Fund｜They Came to Mauritian Shores (2017), chapter on women, fig. 25"
+    },
+    {
+      "id": "LR11-MAD-AGTF-CONTRACT",
+      "publisher": "Aapravasi Ghat Trust Fund",
+      "title": "They Came to Mauritian Shores (2017), fig. 53",
+      "url": "https://globalgirmitinstitute.org/wp-content/uploads/2021/06/They-came-to-Mtius-Book-180-pgs-LR.pdf#page=68",
+      "access": "印66页图53合同索引转录，1859年2月3日V. Harel与17名Tamil工人签三年劳动合同，另规定满五年工业居留及未经许可缺工加倍计时。非1844或1889船上乘客个案。",
+      "label": "Aapravasi Ghat Trust Fund｜They Came to Mauritian Shores (2017), fig. 53"
+    }
+  ],
+  "deltas": [
+    {
+      "section_id": "T03-17",
+      "source_keys": [
+        "LR11-MAD-AGTF-GODERICH"
+      ],
+      "paragraphs": [
+        "政府监管下的移民运输也覆盖印度东南沿海。1844年2月，戈德里奇勋爵号（Lord Goderich）载泰米尔及其他南印度契约移民，从马德拉斯（今金奈）抵达毛里求斯。马德拉斯港将不同地区招募的劳动者集中送往印度洋岛屿，毛里求斯种植园由此获得来自南印度的劳动力。"
+      ],
+      "event": "E19-MIG-MU-1842-REOPENING",
+      "event_year": 1842,
+      "route_year": 1844,
+      "claim": "Lord Goderich自马德拉斯抵毛里求斯",
+      "verification_depth": "AGTF印65页图52图注转录；原名册影像待核。"
+    },
+    {
+      "section_id": "T03-18",
+      "source_keys": [
+        "LR11-MAD-AGTF-WARDHA",
+        "LR11-MAD-AGTF-CONTRACT"
+      ],
+      "paragraphs": [
+        "此后，移民接收及岛内劳动分派也涉及女性与家庭。1889年，瓦尔达号（Wardha）从马德拉斯抵达毛里求斯；该船分派名册所示的59名女性在未签订劳动契约的情况下被分派至岛内不同地区的糖园。另有1859年一份泰米尔劳工合同记录了17名劳动者与庄园主签订三年服务合同，并规定总计五年的工业居留及擅离工期的延长。不同移民的劳动身份与契约期限各异，殖民管理通过登记、分派及劳动规则维系庄园生产。"
+      ],
+      "event": "E19-T03-1849-PORTLOUIS-DEPOT",
+      "event_year": 1849,
+      "route_year": 1889,
+      "claim": "Wardha女性分派及独立的1859年合同例证",
+      "verification_depth": "AGTF印101页图25与印66页图53索引转录；原件图像待核，非同船合同。"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "EDITOR132-MADRAS-1",
+      "section_id": "T03-17",
+      "claim": "Lord Goderich自马德拉斯抵毛里求斯",
+      "source_keys": [
+        "LR11-MAD-AGTF-GODERICH"
+      ],
+      "verification_depth": "AGTF印65页图52图注转录；原名册影像待核。"
+    },
+    {
+      "claim_id": "EDITOR132-MADRAS-2",
+      "section_id": "T03-18",
+      "claim": "Wardha女性分派及独立的1859年合同例证",
+      "source_keys": [
+        "LR11-MAD-AGTF-WARDHA",
+        "LR11-MAD-AGTF-CONTRACT"
+      ],
+      "verification_depth": "AGTF印101页图25与印66页图53索引转录；原件图像待核，非同船合同。"
+    }
+  ]
+}

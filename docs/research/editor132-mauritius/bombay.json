@@ -1,0 +1,251 @@
+{
+  "package": "bombay",
+  "baseline": "5a93239b35aa27d243d0b6a591cfbc342f3b92e3",
+  "reference_888": "7c89989245a44939ce88ca2771fef2dceb6a92b5",
+  "article_file": "data/stories/serial/e19-t03-indian-indenture-plantation-labour-1834-1899.json",
+  "review_gate": {
+    "status": "not_submitted",
+    "original_image_required": false,
+    "water_masks_required": true,
+    "owner_review_required": true
+  },
+  "exclusions": [
+    "1838 Lavinia：抵达与区域汇总有据，未取得同船逐项始发原件，排除。",
+    "Sarah离港40名自由劳工与抵港29名印度工人为不同报告口径，不推算损失或全年总量。",
+    "不指定1834或1843登陆码头。"
+  ],
+  "route": {
+    "id": "LR11-BOMBAY-MAURITIUS",
+    "year": 1834,
+    "start_year": 1834,
+    "end_year": 1843,
+    "valid_years": [
+      1834,
+      1843
+    ],
+    "route_scope": "long-running",
+    "publication_review": "not_submitted",
+    "category": "voyage",
+    "travel_mode": "sea",
+    "route_kind": "documented-endpoints-connection",
+    "name": "契约劳工运输走廊｜孟买 → 毛里求斯",
+    "date_label": "登记抵达年份：1834、1843年",
+    "coords": [
+      [
+        18.8,
+        72.35
+      ],
+      [
+        -19.96,
+        57.1
+      ]
+    ],
+    "endpoint_labels": [
+      "孟买港外海（阿拉伯海参照）",
+      "路易港外海（毛里求斯西北港口参照）"
+    ],
+    "endpoint_confidence": "同期孟买出港消息、毛里求斯抵港记录及MGI档案研究支持两次船运；外海点是地理参照，非具体历史泊位。",
+    "segments": [
+      [
+        [
+          18.8,
+          72.35
+        ],
+        [
+          15,
+          70.8
+        ],
+        [
+          8,
+          69
+        ],
+        [
+          0,
+          65
+        ],
+        [
+          -8,
+          62
+        ],
+        [
+          -15,
+          59
+        ],
+        [
+          -19.7,
+          57
+        ],
+        [
+          -19.96,
+          57.1
+        ]
+      ]
+    ],
+    "gap_notes": [],
+    "source_ids": [
+      "LR11-BOM-COURIER",
+      "LR11-BOM-TJC",
+      "LR11-BOM-AGTF",
+      "LR11-BOM-MGI"
+    ],
+    "exploitation_mechanism": "早期私人招募和恢复后的行政管理将西印度劳动力送往毛里求斯雇主与糖业庄园。契约服务限制劳动者选择雇主和谋生的空间，部分移民在长期居留后返乡。",
+    "note": "1834年Sarah由孟买抵路易港，抵港报道记29名印度工人；1843年Mertoun载285名男性及男童与4名女性自孟买抵路易港。",
+    "observations": [
+      {
+        "year": 1834,
+        "vessel": "Sarah",
+        "source_id": "LR11-BOM-COURIER",
+        "locator": "1834年7月8日第1页航运栏（7月5日离港），抵达另见委员会印155页（8月1日）。"
+      },
+      {
+        "year": 1843,
+        "vessel": "Mertoun",
+        "source_id": "LR11-BOM-MGI",
+        "locator": "印13页，PE 5/6，1843年6月15日自孟买抵路易港。"
+      }
+    ],
+    "related_event_ids": [],
+    "story_links": [
+      {
+        "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+        "section_id": "T03-1",
+        "year": 1834
+      },
+      {
+        "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+        "section_id": "T03-17",
+        "year": 1843
+      }
+    ],
+    "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+    "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+    "geometry_status": "continuous_inferred_trade_corridor",
+    "no_intermediate_stops_implied": true,
+    "dash_only": true,
+    "fill_authorized": false,
+    "territorial_claim": false,
+    "area_sqkm": null,
+    "exclude_from_area_aggregation": true,
+    "position_is_historical_survey": false,
+    "historical_control_boundary_verified": false,
+    "cartographic_note": "Inferred water-only regional connection between documented embarkation and destination; no historical ship positions, intermediate calls, river or berth reconstruction. Arrival-year observations only."
+  },
+  "sources": [
+    {
+      "id": "LR11-BOM-COURIER",
+      "publisher": "The Bombay Courier",
+      "title": "8 July 1834, Shipping Report",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Bombay_Courier%2C_8_July_1834_%28IA_dli.granth.3005%29.pdf#page=1",
+      "access": "目视核第1页第2栏底及第3栏顶：7月5日离港，Sarah，Mathew Cay，赴Port Louis；报载40名自由劳工、32名囚犯，为离港口径。"
+    },
+    {
+      "id": "LR11-BOM-TJC",
+      "publisher": "毛里求斯真相与正义委员会",
+      "title": "Report of the Truth and Justice Commission, Volume 1 (2011)",
+      "url": "https://atjhub.csvr.org.za/wp-content/uploads/2021/08/TJC-Final-Report-Vol-1_compressed.pdf#page=164",
+      "access": "目视核印155页，援引1834年8月4日La Balance：Sarah于8月1日抵路易港，29名印度工人。"
+    },
+    {
+      "id": "LR11-BOM-AGTF",
+      "publisher": "Aapravasi Ghat Trust Fund",
+      "title": "They Came to Mauritian Shores (2017)",
+      "url": "https://globalgirmitinstitute.org/wp-content/uploads/2021/06/They-came-to-Mtius-Book-180-pgs-LR.pdf#page=70",
+      "access": "印68–70页图57–59及相邻正文的索引转录；图58为1834年8月6日Le Mauricien，称Sarah于7月5日从Bombay出发、8月1日抵港；图59及印70页Mertoun。PDF原图获取失败，Lavinia未获逐船始发原件。"
+    },
+    {
+      "id": "LR11-BOM-MGI",
+      "publisher": "Marathi Cultural Centre Trust / MGI archives",
+      "title": "A Study of Marathi Settlements in Mauritius",
+      "url": "https://mmcct.govmu.org/mmcct/wp-content/uploads/2021/08/Marathi-Settlement-in-Mauritius.pdf#page=13",
+      "access": "目视核印13页图4a及正文；Mertoun从Bombay于1843年6月15日抵Port Louis，285名男性及男童、4名女性，173名Marathi；PE 5、PE 6。"
+    }
+  ],
+  "article_sources": [
+    {
+      "id": "LR11-BOM-COURIER",
+      "publisher": "The Bombay Courier",
+      "title": "8 July 1834, Shipping Report",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Bombay_Courier%2C_8_July_1834_%28IA_dli.granth.3005%29.pdf#page=1",
+      "access": "目视核第1页第2栏底及第3栏顶：7月5日离港，Sarah，Mathew Cay，赴Port Louis；报载40名自由劳工、32名囚犯，为离港口径。",
+      "label": "The Bombay Courier｜8 July 1834, Shipping Report"
+    },
+    {
+      "id": "LR11-BOM-TJC",
+      "publisher": "毛里求斯真相与正义委员会",
+      "title": "Report of the Truth and Justice Commission, Volume 1 (2011)",
+      "url": "https://atjhub.csvr.org.za/wp-content/uploads/2021/08/TJC-Final-Report-Vol-1_compressed.pdf#page=164",
+      "access": "目视核印155页，援引1834年8月4日La Balance：Sarah于8月1日抵路易港，29名印度工人。",
+      "label": "毛里求斯真相与正义委员会｜Report of the Truth and Justice Commission, Volume 1 (2011)"
+    },
+    {
+      "id": "LR11-BOM-AGTF",
+      "publisher": "Aapravasi Ghat Trust Fund",
+      "title": "They Came to Mauritian Shores (2017)",
+      "url": "https://globalgirmitinstitute.org/wp-content/uploads/2021/06/They-came-to-Mtius-Book-180-pgs-LR.pdf#page=70",
+      "access": "印68–70页图57–59及相邻正文的索引转录；图58为1834年8月6日Le Mauricien，称Sarah于7月5日从Bombay出发、8月1日抵港；图59及印70页Mertoun。PDF原图获取失败，Lavinia未获逐船始发原件。",
+      "label": "Aapravasi Ghat Trust Fund｜They Came to Mauritian Shores (2017)"
+    },
+    {
+      "id": "LR11-BOM-MGI",
+      "publisher": "Marathi Cultural Centre Trust / MGI archives",
+      "title": "A Study of Marathi Settlements in Mauritius",
+      "url": "https://mmcct.govmu.org/mmcct/wp-content/uploads/2021/08/Marathi-Settlement-in-Mauritius.pdf#page=13",
+      "access": "目视核印13页图4a及正文；Mertoun从Bombay于1843年6月15日抵Port Louis，285名男性及男童、4名女性，173名Marathi；PE 5、PE 6。",
+      "label": "Marathi Cultural Centre Trust / MGI archives｜A Study of Marathi Settlements in Mauritius"
+    }
+  ],
+  "deltas": [
+    {
+      "section_id": "T03-1",
+      "source_keys": [
+        "LR11-BOM-COURIER",
+        "LR11-BOM-TJC",
+        "LR11-BOM-AGTF"
+      ],
+      "paragraphs": [
+        "在加尔各答的阿特拉斯号到来之前，孟买也已成为毛里求斯输入印度劳工的口岸。1834年7月5日，萨拉号（Sarah）自孟买启航；8月1日抵达路易港。孟买报刊将出港旅客区分为自由劳工与囚犯，毛里求斯方面的抵港报道则记有29名印度工人。移民档案还记录了罗吉（Rowjee）和赫鲁（Herou）为当地印度商人比卡吉（Bickajee）工作，其中赫鲁于1867年返印。废奴前的私人雇佣与海运已将西印度劳动力纳入毛里求斯的殖民经济。"
+      ],
+      "event": "E19-MAU-1834-ATLAS-ARRIVAL",
+      "event_year": 1834,
+      "route_year": 1834,
+      "claim": "Sarah两端及早期私人雇佣、劳工返印经历",
+      "verification_depth": "孟买报纸原页、委员会印155页目视；AGTF档案图注及正文转录。"
+    },
+    {
+      "section_id": "T03-17",
+      "source_keys": [
+        "LR11-BOM-MGI"
+      ],
+      "paragraphs": [
+        "恢复招工后，孟买的移民运输重新接入毛里求斯的糖业用工体系。1843年6月15日，默顿号（Mertoun）从孟买抵达路易港，船上有285名男性及男童和4名女性，其中173名被研究者归为马拉地移民。不同出身的劳动者经港口集中、跨洋运输及岛内分配进入糖园；庄园经营者获得持续的劳动力供给，移民则进入由劳动合同和殖民行政共同约束的生活。"
+      ],
+      "event": "E19-MIG-MU-1842-REOPENING",
+      "event_year": 1842,
+      "route_year": 1843,
+      "claim": "Mertoun两端、抵达日与旅客构成",
+      "verification_depth": "政府网站刊研究印13页目视，原名册PE 5/6待独立复核。"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "EDITOR132-BOMBAY-1",
+      "section_id": "T03-1",
+      "claim": "Sarah两端及早期私人雇佣、劳工返印经历",
+      "source_keys": [
+        "LR11-BOM-COURIER",
+        "LR11-BOM-TJC",
+        "LR11-BOM-AGTF"
+      ],
+      "verification_depth": "孟买报纸原页、委员会印155页目视；AGTF档案图注及正文转录。"
+    },
+    {
+      "claim_id": "EDITOR132-BOMBAY-2",
+      "section_id": "T03-17",
+      "claim": "Mertoun两端、抵达日与旅客构成",
+      "source_keys": [
+        "LR11-BOM-MGI"
+      ],
+      "verification_depth": "政府网站刊研究印13页目视，原名册PE 5/6待独立复核。"
+    }
+  ]
+}
