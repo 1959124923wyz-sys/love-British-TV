@@ -187,6 +187,21 @@ def negative_controls(masks):
     assert not issues and len(notes)==1 and all(v<1 for v in overlap.values()),(issues,notes,overlap)
     print('POSITIVE_CONTROL annotated gap remains separate and water-only',flush=True)
 
+def inspect_static(row,masks,base=None):
+    role=row['role'];g=row['geometry']
+    if role=='relationship-endpoints':
+        if not valid_segment(g,180):return {'invalid_relation_endpoints':True}
+        return {}
+    if role=='sea':
+        parts=segments(g)
+        if not parts or not all(valid_segment(s,180) for s in parts) or wrap_jumps(parts):
+            return {'invalid_static_sea_geometry':True}
+        return {'static_land_overlap:'+name:round(mask.overlap_m(list(split_world_edges(parts))),3)
+                for name,mask in masks.items() if mask.overlap_m(list(split_world_edges(parts)))>=1}
+    if row['route_like'] and (not base or row['fingerprint']!=base['fingerprint']):
+        return {'unreviewed_new_static_route':True}
+    return {}
+
 def main():
     data=json.loads(INVENTORY.read_text(encoding='utf-8'))
     assert data['legacy']=='16e2c144477b36b9ee69f936acde0dc01654f82f'
@@ -195,6 +210,12 @@ def main():
         assert mask.overlap_m([[[48,2],[48,3]]])>100000,name
         assert mask.overlap_m([[[-16.5,-6.5],[-16.5,-5.9]]])<1,name
     negative_controls(masks)
+    # Independent negative controls for the previously unchecked static line layer.
+    qa={'role':'sea','geometry':[[48,2],[48,3]],'route_like':True,'fingerprint':'qa'}
+    assert any(k.startswith('static_land_overlap:') for k in inspect_static(qa,masks))
+    assert inspect_static({**qa,'role':'legacy'},masks)=={'unreviewed_new_static_route':True}
+    assert not inspect_static({**qa,'role':'relationship-endpoints'},masks)
+    print('STATIC_NEGATIVE_CONTROLS_PASS',flush=True)
     baseline={}
     for row in data['before']:
         issues,notes,overlap=inspect(row,masks)
@@ -218,6 +239,15 @@ def main():
             print('ROUTE_EXCEPTION_OR_GAP',row['path'],row['id'],json.dumps({'exceptions':allowed,'gaps':notes},ensure_ascii=False),flush=True)
     (OUT/'public-route-release-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     (OUT/'public-route-legacy-exceptions.json').write_text(json.dumps(exceptions,ensure_ascii=False,indent=2),encoding='utf-8')
+    static_base={(r['path'],r['id']):r for r in data['static_before']}
+    static_report=[]
+    for row in data['static_after']:
+        base=static_base.get((row['path'],row['id']))
+        issues=inspect_static(row,masks,base)
+        static_report.append({**row,'issues':issues})
+        if issues:errors.append(row['path']+' '+row['id']+' STATIC '+json.dumps(issues))
+    (OUT/'public-static-line-report.json').write_text(json.dumps(static_report,ensure_ascii=False,indent=2),encoding='utf-8')
+    print('STATIC_LINE_RECORDS',len(static_report),'REVIEWED',sum(r['role']!='legacy' for r in static_report),'LEGACY_ROUTE_LIKE',sum(r['route_like'] and r['role']=='legacy' for r in static_report),flush=True)
     for error in errors:print(error,flush=True)
     print('RELEASE_ROUTE_RECORDS',len(report),'EXCEPTION_OR_GAP_RECORDS',len(exceptions),'NEW_ANOMALIES',len(errors),flush=True)
     if errors:raise GateError('New/changed route anomalies block release: '+str(len(errors)))
