@@ -1,8 +1,14 @@
 name: Editor104 LR10 isolated dual-baseline pointer QA
 on:
+  push:
+    branches:
+      - 'editor104/lr10-release-ready-isolated-20261207'
   pull_request:
     paths:
-      - '.github/qa/*editor104*'
+      - '.github/qa/editor104-lr10-candidate.json'
+      - '.github/qa/test_editor104_lr10.cjs'
+      - '.github/qa/browser_editor104_lr10.py'
+      - '.github/qa/audit_editor104_lr10_water.py'
       - '.github/workflows/editor104-lr10-isolated.yml'
       - 'docs/research/EDITOR104_LR10_RELEASE_READY_20261207.md'
 permissions:
@@ -23,7 +29,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Scope and exact independent worktree
         shell: bash
         run: |
