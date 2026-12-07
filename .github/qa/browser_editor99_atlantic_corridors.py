@@ -15,7 +15,7 @@ assert all(F['articles'][d['article_file']]['sections'] for d in D['article_delt
 print('PASS browser fixture pipe EOF',len(payload),'UTF-8 bytes',flush=True)
 ROUTES={r['id']:r for r in D['catalog']['routes']}
 DELTAS={x['route_id']:x for x in D['article_deltas']}
-YEARS=sorted({v for r in ROUTES.values() for y in r['valid_years'] for v in (y-1,y,y+1)})
+YEARS=sorted({v for r in ROUTES.values() for y in r['valid_years'] for v in (y-1,y,y+1)}|{1757,1773,1774,1800})
 RESULTS=[]
 FAILURES=[]
 LIVE=json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8'))
@@ -180,6 +180,18 @@ def run(browser,touch):
             load(y,'&route='+rid+'&story='+d['story_id']+'&section=invalid');assert not p.locator('.major-story-article').count()
             load(y);hit_edge(rid,(len(pts)-2)//2,y);p.screenshot(path=str(OUT/f'editor99-atlantic-{name}-{rid}-archive.png'))
             open_story(rid,y);p.screenshot(path=str(OUT/f'editor99-atlantic-{name}-{rid}-section.png'))
+            if rid=='LR06':
+                current='LR06 independent Badger 1776'
+                load(1776);hit_edge(rid,(len(pts)-2)//2,1776)
+                assert 'Badger' in p.locator('#dossierBody').inner_text()
+                open_story(rid,1776);p.reload(wait_until='domcontentloaded');ready(1776);article(d);section(d)
+                click('.major-story-header [data-story-return]');selected(rid,1776)
+                p.screenshot(path=str(OUT/f'editor99-atlantic-{name}-Badger-1776.png'))
+                for excluded in (1757,1773,1774,1777,1800):
+                    load(excluded,'&route='+rid+'&story='+d['story_id']+'&section='+d['section_id'])
+                    assert not p.locator('.major-story-article').count()
+                    assert not p.locator(f'#map [data-route-id="{rid}"]').count()
+                print('PASS Badger 1776 pointer/article refresh and five excluded years',name,flush=True)
             RESULTS.append({'device':name,'id':rid,'status':'PASS','fixture_only':True,'physical_edges':len(pts)-1,'actual_clicks':clicks,'endpoint_clicks':2,'year_modes':len(YEARS)*3,'refresh_return':True,'ordinary_story_jump':True})
             print('PASS ATLANTIC',name,rid,flush=True)
     except Exception:
