@@ -519,7 +519,7 @@ function openTerritoryDossier(feature,kind='historic'){
 function openCollection(items,title){
  if(!items.length)return;
  const choices=items.slice().sort((a,b)=>Number(b.item.significance?.level||1)-Number(a.item.significance?.level||1)||Number(a.item.year||0)-Number(b.item.year||0));
- $('dossierBody').innerHTML='<div class="dossier-kicker">同一地区的历史记录</div><h2>'+escapeHTML(title||'附近事件')+'</h2><div class="cluster-list">'+choices.map((x,i)=>'<button type="button" class="cluster-entry" data-record="'+i+'"><span class="cluster-entry-icon">'+svgIcon(x.item,'atlas-list-icon')+'</span><span><small>'+escapeHTML(x.item.date_label||'持续状态')+'</small><strong>'+escapeHTML(conciseEventTitle(x.item))+'</strong></span><span class="cluster-entry-arrow">›</span></button>').join('')+'</div>';
+ $('dossierBody').innerHTML='<div class="dossier-kicker">同一地区的历史记录</div><h2>'+escapeHTML(title||'附近事件')+'</h2><div class="cluster-list">'+choices.map((x,i)=>'<button type="button" class="cluster-entry" data-record="'+i+'"'+(x.type==='route'?' data-route-choice="'+escapeHTML(x.item.id)+'"':'')+'><span class="cluster-entry-icon">'+svgIcon(x.item,'atlas-list-icon')+'</span><span><small>'+escapeHTML(x.item.date_label||'持续状态')+'</small><strong>'+escapeHTML(conciseEventTitle(x.item))+'</strong></span><span class="cluster-entry-arrow">›</span></button>').join('')+'</div>';
  openPanel('dossier');
  $('dossierBody').querySelectorAll('.cluster-entry').forEach(btn=>btn.addEventListener('click',()=>{const x=choices[Number(btn.dataset.record)];openDossier(x.item,x.type)}));
 }
@@ -914,6 +914,7 @@ function renderPoints(){
  // Preserve all published episode records but avoid drawing their four older,
  // disconnected Pacific/Chile direction links twice when the new itinerary loads.
  const mapRoutes=publicMapRoutesAtYear(year,atlas,eventWindowMode17c);
+ const routeHits=new Map();
  for(const r of mapRoutes){
   if(!$('toggleRoutes').checked)continue;
   const coastal=r.route_kind==='coastal-commercial-reference-schematic';
@@ -942,9 +943,30 @@ function renderPoints(){
    .bindTooltip(hoverCard(year>=1600?(Number(r.start_year??r.year)+'年 · '+r.name):r.name,window.AtlasVoyageGeometry.routeDisplayNote(r)),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]})
    .on('mouseover',()=>line.setStyle({weight:coastal?5.6:schematic?3.2:4}))
    .on('mouseout',()=>line.setStyle({weight:style.weight}))
-   .on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);openDossier(r,'route')});
+   .on('click',e=>{
+     const event=e.originalEvent;
+     if(event)L.DomEvent.stopPropagation(event);
+     // Two independent 1574 archival records share the Tyrone–Lifford segment.
+     // Only offer the existing collection UI when the real pointer hits both
+     // rendered strokes. Keep their source geometries, styles and direct
+     // selection on the non-overlapping portions unchanged.
+     const pair=['ch9-Essex-1574-Tyrone-Lifford','uls1574-essex-tyrone-lifford-scorch-direction'];
+     const otherId=pair.includes(r.id)?pair.find(id=>id!==r.id):null;
+     const other=otherId&&routeHits.get(otherId)?.getElement();
+     const matrix=other?.isConnected&&other.getScreenCTM();
+     if(event&&matrix&&other.isPointInStroke(new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse()))){
+      const alternate=mapRoutes.find(item=>item.id===otherId);
+      if(alternate){
+       stopPlay();cancelMapFocus(true);selected='';selectedItemYear=null;
+       openCollection([r,alternate].map(item=>({item,type:'route'})),'重叠路线 · 选择历史档案');
+       return;
+      }
+     }
+     openDossier(r,'route');
+    });
   hitLine.on('add',()=>hitLine.getElement()?.setAttribute('data-route-id',r.id));
   hitLine.addTo(groups.routes);
+   routeHits.set(r.id,hitLine);
  }
  updateVisibility();
  // Expand a dense group so the exact target glyph, not only the hub, is highlighted.
