@@ -62,7 +62,7 @@ with sync_playwright() as pw:
     after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     extras={rid,other['id']}
     assert [x for x in after if x['route']['id'] not in extras]==before
-    o=[x['route'] for x in after if x['route']['id']==other['id']]
+    o=[x for x in ctx.request.get(new+'data/long-running-routes.json').json()['routes'] if x['id']==other['id']]
     if o:assert o==[dict(other,publication_review='approved')]
     assert [x['route'] for x in after if x['route']['id']==rid]==[r]
     assert ctx.request.get(new+'data/long-running-routes.json').json()==json.loads(Path('data/long-running-routes.json').read_text(encoding='utf8'))
@@ -79,6 +79,40 @@ with sync_playwright() as pw:
         assert p.locator('#map [data-route-id="LR11-CALCUTTA-MAURITIUS"]').count()==int(y in (1834,1843))
         assert p.locator(f'#map [data-route-id="{other["id"]}"]').count()==int(bool(o) and y in other['valid_years'])
         if y==1860:assert all(p.locator(f'#map [data-route-id="{x}"]').count()==1 for x in ('LR04-MADRAS','LR04-CALCUTTA'))
+
+    if key=='bombay':
+      cal=next(x for x in ctx.request.get(new+'data/long-running-routes.json').json()['routes'] if x['id']=='LR11-CALCUTTA-MAURITIUS')
+      for x in d:
+        y=x['route_year'];load(new,y);map_ready()
+        def frame_pair():
+          p.evaluate("pts=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.fitBounds(L.latLngBounds(pts),{padding:[100,100],animate:false,maxZoom:6});}",pts+cal['segments'][0])
+          p.wait_for_function("()=>!window.__eighteenthSpatialHost.map._animatingZoom&&!window.__eighteenthSpatialHost.map._panAnim?._inProgress")
+        def pair_pixels():
+          hits=[]
+          for route in (r,cal):
+            found=None
+            for a,z in zip(route['segments'][0],route['segments'][0][1:]):
+              found=p.evaluate(PIXEL,[route['id'],a,z])
+              if found:break
+            hits.append(found)
+          return hits
+        def physical_pair():
+          frame_pair()
+          for _ in range(60):
+            a=pair_pixels();p.wait_for_timeout(100);b=pair_pixels()
+            if all(a) and a==b and a[0]!=a[1]:return a
+          raise AssertionError((y,'both same-frame distinct topmost pixels absent'))
+        q=physical_pair()
+        for route,idx in ((r,0),(cal,1)):
+          target=route['id'];pos=q[idx]
+          p.touchscreen.tap(pos['x'],pos['y']) if touch else p.mouse.click(pos['x'],pos['y'])
+          selected(target,y)
+          sid=x['section_id'];story=r['story_links'][0]['story_id']
+          click(f'[data-long-route-id="{target}"][data-long-route-story="{story}"][data-long-route-section="{sid}"]')
+          section(x);p.reload(wait_until='domcontentloaded');section(x)
+          click('.major-story-header [data-story-return]');selected(target,y)
+          map_ready();q=physical_pair()
+        print('PASS COEXISTING PHYSICAL PIXELS AND RETURNS',y,flush=True)
     logs=[]
     for x in d:
       y=x['route_year'];load(new,y)
