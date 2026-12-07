@@ -41,7 +41,7 @@ function inventory(ref){
    const approved=fixture[r.id];
    const reviewed=approved&&approved.path===p&&JSON.stringify(r.segments)===JSON.stringify(approved.before)&&JSON.stringify(r.source_ids)===JSON.stringify(approved.source_ids);
    const existingGap=gaps[r.id]||null;
-   rows.push({path:p,id:r.id,route:r,key,fingerprint,geometry,source_refs,source_urls_by_id,route_only:d.scope==='route_dossiers_only',reviewed:!!reviewed,existing_gap:existingGap,display_note:ref?String(r.note||''):geo.routeDisplayNote(r)});
+   rows.push({path:p,id:r.id,route:r,key,fingerprint,geometry,source_refs,source_urls_by_id,route_only:d.scope==='route_dossiers_only',reviewed:!!reviewed,reviewed_geography:!ref&&geo.geographicRepairFor(r)?.path===p,existing_gap:existingGap,display_note:ref?String(r.note||''):geo.routeDisplayNote(r)});
   }
  }
  return rows;

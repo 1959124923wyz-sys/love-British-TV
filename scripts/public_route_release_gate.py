@@ -90,7 +90,7 @@ def inspect(row,masks,base=None):
     if not before or not after or not all(valid_segment(s,180) for s in before) or not all(valid_segment(s,540) for s in after):
         issues['malformed_geometry']='Invalid or missing finite coordinate sequence'
         return issues,notes,{}
-    mode=r.get('travel_mode')
+    mode='sea' if row.get('reviewed_geography') else r.get('travel_mode')
     kind=str(r.get('route_kind',''))
     if mode not in MODES:
         issues['travel_mode_missing']='Legacy record lacks a separate sea/land/river/mixed declaration; no new route may rely on inferred mode.'

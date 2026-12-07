@@ -11,6 +11,8 @@ on:
 permissions:
   contents: read
 jobs:
+  full-route-gate:
+    uses: ./.github/workflows/public-route-release-gate.yml
   reproduce-public:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -26,6 +28,10 @@ jobs:
           python3 -m playwright install --with-deps chromium
       - name: Capture actual live public map
         run: python3 scripts/browser_editor109_route_reproduction.py
+      - name: Capture candidate public map
+        run: |
+          python3 -m http.server 8765 > /tmp/editor109-http.log 2>&1 &
+          ATLAS_URL=http://127.0.0.1:8765/ ATLAS_TAG=candidate python3 scripts/browser_editor109_route_reproduction.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:

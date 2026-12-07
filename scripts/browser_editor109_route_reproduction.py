@@ -40,6 +40,14 @@ def main():
                 page.wait_for_function("z=>window.__eighteenthSpatialHost.map.getZoom()===z",arg=z)
                 page.wait_for_timeout(200)
                 row=page.evaluate(SNAP);reports.append(row)
+                if TAG=='candidate' and y==1610 and z==3:
+                    assert any(x['text'].replace('\\n','').replace(' ','')=='2+1新' for x in row['clusters']),row
+                    relation='17c-eic-surat-bantam-textiles-commercial-market-1610'
+                    assert not any(x['id']==relation and 'geometry' in x for x in row['rows']),row
+                    assert page.locator('[data-static-relation-id="'+relation+'"]').count()==2,row
+                    hits=[x for x in row['rows'] if x['id']=='R15-1608-HECTOR-QALANSIYAH-SURAT' and 'geometry' in x]
+                    assert hits and all(x['geometry']==[[12.9,53.25],[15,58],[18,65],[19.8,70.5],[20.65,71.8]] for x in hits),hits
+                    print('EDITOR109_CANDIDATE_1610_PASS',flush=True)
                 if y==1610 or any(x.get('text','').replace('\\n','').replace(' ','')=='2+1新' for x in row['clusters']):
                     page.screenshot(path=str(OUT/f'{TAG}-{y}-z{z}.png'))
                 print('EDITOR109_VIEW',TAG,y,z,json.dumps({'clusters':row['clusters'],'lines':[{'id':x['id'],'name':x.get('name'),'stroke':x.get('stroke'),'geometry':x.get('geometry')} for x in row['rows'] if 'geometry' in x]},ensure_ascii=False),flush=True)

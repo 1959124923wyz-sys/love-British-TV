@@ -85,7 +85,463 @@
     return entry&&JSON.stringify(route.segments)===JSON.stringify(entry.before)&&
       JSON.stringify(route.source_ids)===JSON.stringify(entry.source_ids)?entry:null;
   }
+  // Reviewed open-water schematic segments. Port references and historic records stay unchanged.
+  // A port approach omitted here is not evidence for an alternative docking place or stop.
+  const geographicRepairs={
+  "E6-R1602-LANCASTER-ACEH-BANTAM": {
+    "path": "data/atlas-1600-1609.json",
+    "before": [
+      [
+        [
+          5.55,
+          95.32
+        ],
+        [
+          -6.03,
+          106.16
+        ]
+      ],
+      null,
+      [
+        "E6-R1-S01",
+        "E6-R1-S02"
+      ],
+      1602,
+      1602,
+      1602
+    ],
+    "after": [
+      [
+        5.95,
+        95
+      ],
+      [
+        3.5,
+        92.5
+      ],
+      [
+        0,
+        93.5
+      ],
+      [
+        -4,
+        97.8
+      ],
+      [
+        -6.9,
+        102
+      ],
+      [
+        -6.65,
+        104.45
+      ]
+    ]
+  },
+  "R15-1608-HECTOR-QALANSIYAH-SURAT": {
+    "path": "data/atlas-1600-1609.json",
+    "before": [
+      [
+        [
+          12.68958,
+          53.48709
+        ],
+        [
+          21.19594,
+          72.83023
+        ]
+      ],
+      null,
+      [
+        "R15-BL-IOR-L-MAR-A-VIII",
+        "R15-GEO-QALANSIYAH",
+        "R15-GEO-SURAT",
+        "1600S-S014"
+      ],
+      1608,
+      1608,
+      1608
+    ],
+    "after": [
+      [
+        12.9,
+        53.25
+      ],
+      [
+        15,
+        58
+      ],
+      [
+        18,
+        65
+      ],
+      [
+        19.8,
+        70.5
+      ],
+      [
+        20.65,
+        71.8
+      ]
+    ]
+  },
+  "R18-BENCOOLEN-BATAVIA-1719": {
+    "path": "data/stories/serial/chronology-preview-statia-bencoolen-1704-1786.json",
+    "before": [
+      [
+        [
+          -3.787206,
+          102.251739
+        ],
+        [
+          -6.1352053,
+          106.8133
+        ]
+      ],
+      null,
+      [
+        "29-LETTER",
+        "29-MARLBOROUGH",
+        "29-BATAVIA"
+      ],
+      1719,
+      1719,
+      1719
+    ],
+    "after": [
+      [
+        -4.1,
+        101.8
+      ],
+      [
+        -5.1,
+        101.2
+      ],
+      [
+        -7.15,
+        102.4
+      ],
+      [
+        -6.65,
+        104.45
+      ]
+    ]
+  },
+  "R24-1860-TRURO-MADRAS-DURBAN": {
+    "path": "data/stories/serial/chronology-1860-1869.json",
+    "before": [
+      [
+        [
+          13.08784,
+          80.27847
+        ],
+        [
+          -29.8511,
+          31.0255
+        ]
+      ],
+      null,
+      [
+        "R24-GOVZA-TRURO",
+        "R24-GEO-CHENNAI",
+        "19C-T03-NAT",
+        "19C-T03-NAT3",
+        "19C-T03-GDU"
+      ],
+      1860,
+      1860,
+      1860
+    ],
+    "after": [
+      [
+        13,
+        81
+      ],
+      [
+        6,
+        83
+      ],
+      [
+        0,
+        81
+      ],
+      [
+        -15,
+        65
+      ],
+      [
+        -30,
+        45
+      ],
+      [
+        -30.2,
+        32
+      ]
+    ]
+  },
+  "R01-1774-AFRICA-BRISTOL-NEW-CALABAR": {
+    "path": "data/historical-routes-batch02.json",
+    "before": [
+      [
+        [
+          51.4545,
+          -2.5879
+        ],
+        [
+          4.57032,
+          6.97427
+        ]
+      ],
+      null,
+      [
+        "R02B-BRISTOL-247",
+        "R02B-NEW-CALABAR-HISTORY",
+        "R02B-GEO-ELEM",
+        "R02B-GEO-BRISTOL"
+      ],
+      1774,
+      1774,
+      1774
+    ],
+    "after": [
+      [
+        51.4,
+        -4.5
+      ],
+      [
+        50.1,
+        -6.6
+      ],
+      [
+        47,
+        -10
+      ],
+      [
+        34,
+        -15
+      ],
+      [
+        19,
+        -21
+      ],
+      [
+        7,
+        -18
+      ],
+      [
+        2.8,
+        -13
+      ],
+      [
+        2.8,
+        -6
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3.6,
+        6.7
+      ]
+    ]
+  },
+  "R02-1774-1775-AFRICA-NEW-CALABAR-ST-KITTS": {
+    "path": "data/historical-routes-batch02.json",
+    "before": [
+      [
+        [
+          4.57032,
+          6.97427
+        ],
+        [
+          17.33653,
+          -62.75769
+        ]
+      ],
+      null,
+      [
+        "R02B-BRISTOL-247",
+        "R02B-NEW-CALABAR-HISTORY",
+        "R02B-GEO-ELEM",
+        "R02B-GEO-KITTS"
+      ],
+      1774,
+      1774,
+      1775
+    ],
+    "after": [
+      [
+        3.6,
+        6.7
+      ],
+      [
+        2.5,
+        1
+      ],
+      [
+        1,
+        -10
+      ],
+      [
+        2,
+        -19
+      ],
+      [
+        10,
+        -40
+      ],
+      [
+        16.9,
+        -61.9
+      ]
+    ]
+  },
+  "R03-1767-1768-ELEANOR-CARLISLE-BAY-BRISTOL": {
+    "path": "data/historical-routes-batch02.json",
+    "before": [
+      [
+        [
+          13.08787,
+          -59.61475
+        ],
+        [
+          51.4545,
+          -2.5879
+        ]
+      ],
+      null,
+      [
+        "R02B-BRISTOL-AC-MU-2-12D",
+        "R02B-GEO-CARLISLE",
+        "R02B-GEO-BRISTOL"
+      ],
+      1767,
+      1767,
+      1768
+    ],
+    "after": [
+      [
+        13,
+        -60.2
+      ],
+      [
+        16,
+        -60.2
+      ],
+      [
+        23,
+        -54
+      ],
+      [
+        35,
+        -42
+      ],
+      [
+        42,
+        -30
+      ],
+      [
+        47,
+        -18
+      ],
+      [
+        49.8,
+        -8
+      ],
+      [
+        51.4,
+        -4.5
+      ]
+    ]
+  }
+};
+  const relationshipEndpoints={
+  "17c-eic-surat-bantam-textiles-commercial-market-1610": {
+    "path": "data/seventeenth-century-regional-studies-1600-1699.geojson",
+    "before": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [
+            72.83,
+            21.17
+          ],
+          [
+            106.16,
+            -6.03
+          ]
+        ]
+      },
+      "trade_market_direction_earliest_sixth_voyage_context_not_measured_navigation",
+      1610,
+      1610,
+      [
+        "https://searcharchives.bl.uk/catalog/032-000173250"
+      ]
+    ]
+  },
+  "17c-ulster-1613-derry-coleraine-corporate-plantation-relation": {
+    "path": "data/seventeenth-century-regional-studies-1600-1699.geojson",
+    "before": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -7.319,
+            54.997
+          ],
+          [
+            -6.671045,
+            55.131445
+          ]
+        ]
+      },
+      "documented_two_corporate_towns_in_same_plantation_not_transport",
+      1613,
+      1613,
+      [
+        "https://www.proni.gov.uk/files/proni/2025-12/Plantations%20in%20Ulster.pdf",
+        "https://www.proni.gov.uk/publications/plantations-ulster-1600-41-collection-documents",
+        "https://www.proni.gov.uk/publications/derrylondonderry-freemen-records"
+      ]
+    ]
+  },
+  "17c-eic-hooghly-kasimbazar-bengal-factory-network-1658": {
+    "path": "data/seventeenth-century-regional-studies-1600-1699.geojson",
+    "before": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [
+            88.4,
+            22.9
+          ],
+          [
+            88.28,
+            24.11
+          ]
+        ]
+      },
+      "two_attested_factories_same_region_undirected_not_ship_track",
+      1658,
+      1658,
+      [
+        "https://searcharchives.bl.uk/catalog/032-000173250"
+      ]
+    ]
+  }
+};
+  function geographicRepairFor(route){
+    const e=geographicRepairs[route?.id];
+    return e&&JSON.stringify([route.coords,route.segments||null,route.source_ids,route.year??null,route.start_year??null,route.end_year??null])===JSON.stringify(e.before)?e:null;
+  }
+  function relationshipEndpointsFor(feature){
+    const e=relationshipEndpoints[feature?.id], p=feature?.properties||{};
+    return e&&JSON.stringify([feature.geometry,p.route_kind,p.start_year,p.end_year,p.source_urls])===JSON.stringify(e.before)?feature.geometry.coordinates:null;
+  }
   function routeGeometryForDisplay(route){
+    const repair=geographicRepairFor(route);
+    if(repair)return repair.after;
     if(route?.voyage_id==='drake-circumnavigation-1577-1580'||(route?.crosses_antimeridian===true&&typeof route.seam_note==='string'&&route.seam_note.trim()))return routeGeometryForWorldWrap(route);
     return approvedFor(route)?.after||route?.segments?.length&&route.segments||route?.coords;
   }
@@ -98,5 +554,5 @@
       (route?.travel_mode==='sea'&&route?.segments?.length>1&&route?.geometry_status?.startsWith('partial_')?'同一航次；各段之间的航经位置不详。':'');
     return (summary?summary+'\n':'')+(entry?note.replace(entry.replace[0],entry.replace[1]):note);
   }
-  return Object.freeze({unwrapCoordinates,densifySchematicCoordinates,routeGeometryForWorldWrap,copiedWorldOffsets,routeGeometryForDisplay,routeDisplayNote,landGeometryForWorldSeam});
+  return Object.freeze({unwrapCoordinates,densifySchematicCoordinates,routeGeometryForWorldWrap,copiedWorldOffsets,routeGeometryForDisplay,routeDisplayNote,landGeometryForWorldSeam,geographicRepairFor,relationshipEndpointsFor});
 });
