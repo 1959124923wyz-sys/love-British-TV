@@ -153,35 +153,37 @@ try:
     driver.save_screenshot(str(OUT / "focus-flodden-1513.png"))
 
     # A visible SVG route must win the pointer hit-test over kingdom and territorial polygons.
-    def route_check(target_year, route_name):
+    def route_check(target_year, route_id, route_name):
         driver.execute_script("""
           const input=document.getElementById('jumpYear');
           input.value=arguments[0];input.dispatchEvent(new Event('change',{bubbles:true}));
         """, target_year)
         wait.until(lambda d: d.execute_script("return document.getElementById('bigYear').textContent===arguments[0]",str(target_year)))
-        wait.until(lambda d: len(d.find_elements(By.CSS_SELECTOR, ".leaflet-voyage-pane .atlas-voyage-hit")) >= 1)
+        wait.until(lambda d: len(d.find_elements(By.CSS_SELECTOR, '.leaflet-voyage-pane .atlas-voyage-hit[data-route-id="'+route_id+'"]')) == 1)
         payload=driver.execute_script("""
-          const line=document.querySelector('.leaflet-voyage-pane .atlas-voyage-hit');
+          const line=[...document.querySelectorAll('.leaflet-voyage-pane .atlas-voyage-hit')].find(e=>e.dataset.routeId===arguments[0]);
           const halfway=line.getPointAtLength(line.getTotalLength()*0.5);
           const mapped=halfway.matrixTransform(line.getScreenCTM());
-          const front=document.elementFromPoint(mapped.x,mapped.y);
-          return {isFront:front===line||line.contains(front),insideViewport:mapped.x>0&&mapped.y>0&&mapped.x<innerWidth&&mapped.y<innerHeight};
-        """)
+          const x=Math.round(mapped.x),y=Math.round(mapped.y),front=document.elementFromPoint(x,y);
+          return {x,y,isFront:front===line||line.contains(front),insideViewport:x>0&&y>0&&x<innerWidth&&y<innerHeight};
+        """, route_id)
         assert payload['insideViewport'], "Route midpoint outside map viewport: " + str(payload)
         assert payload['isFront'], "Another map layer intercepts route pointer at viewport center: " + str(payload)
-        driver.execute_script("""
-          const line=document.querySelector('.leaflet-voyage-pane .atlas-voyage-hit');
-          const halfway=line.getPointAtLength(line.getTotalLength()*0.5);
-          const mapped=halfway.matrixTransform(line.getScreenCTM());
-          line.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:mapped.x,clientY:mapped.y}));
-        """)
+        actions=ActionChains(driver)
+        actions.w3c_actions.pointer_action.move_to_location(payload['x'],payload['y'])
+        actions.w3c_actions.pointer_action.click()
+        actions.perform()
+        wait.until(lambda d: d.execute_script("return atlasStoryBridge.selectedEventId()===arguments[0]",route_id))
         wait.until(lambda d: route_name in d.find_element(By.ID, "dossierBody").text)
         return driver.find_element(By.ID, "dossierBody").text
 
-    first_route=route_check(1497,"1497年航行方向示意")
-    assert "非卡博特实际GPS轨迹" in first_route, "1497 route's uncertainties not visible"
+    first_route=route_check(1497,"route1497","1497年卡博特航行")
+    assert "布里斯托尔" in first_route and "北美海岸" in first_route and "登陆地点至今存在争议" in first_route
+    assert "非卡博特实际GPS轨迹" not in first_route and "方向示意" not in first_route
+    verify("1497 route archive lost both original sources", "document.querySelectorAll('#dossierBody .source-details .source-link').length===2",driver)
     driver.save_screenshot(str(OUT / "interactive-voyage-1497.png"))
-    second_route=route_check(1527,"1527年约翰·拉特远航")
+    second_route=route_check(1527,"route1527-rut-endpoints-schematic","1527年约翰·拉特远航")
+    assert "6月10日" in second_route and "8月3日" in second_route and "圣约翰港" in second_route
     verify("1527 source dossier missing scoped endpoint precision",
            """document.querySelector('#dossierBody .source-details')!==null""",driver)
     verify("1527 front-facing story should not be overloaded with cartographic caveats",

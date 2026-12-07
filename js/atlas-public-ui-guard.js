@@ -23,8 +23,8 @@
   /(?:非|并非|不等于|不代表|不能推定|无法推断|不可推断|不构成).{0,35}(?:实际控制面积|历史边界|实测|河两岸主权|英国河两岸主权|地图占地|全面驻军|全境控制)/,
   /(?:地图|示意|区块|外廓|边线).{0,34}(?:不是|不代表|不等于|不能|不得|不可).{0,36}(?:主权|疆域|领土|占地|面积|驻军|控制|测绘)/,
   /(?:多层|多块|多区|区块|颜色|地图面积|叠合|重叠).{0,40}(?:叠加|累计|相加|计算|统计|面积|领土|占地)/,
-  /(?:非英国|非英方|不属英国|非英格兰|英国非).{0,35}(?:主权|统治|疆域|领土|控制|拥有)/,
-  /(?:海河|河两岸|沿河|河口|水道|贸易通道|商业通道|航运通道).{0,42}(?:主权|示意|参考|实控|测绘|不代表|非英国)/,
+  /(?:地图|图层|虚线|色块|示意).{0,32}(?:非英国|非英方|不属英国|非英格兰|英国非).{0,35}(?:主权|统治|疆域|领土|控制|拥有)/,
+  /(?:海河贸易通道).{0,42}(?:非英国河两岸主权)|(?:地图|示意|图层|虚线).{0,30}(?:海河|河两岸|沿河|河口|水道|贸易通道|商业通道|航运通道).{0,42}(?:主权|示意|参考|实控|测绘|不代表|非英国)/,
   /(?:示意|概略|参考|粗略|近似|现代).{0,22}(?:边界|历史地理|地理范围|位置|外廓|地图轮廓|矩形包络|地图范围)/,
   /(?:非|仅为|仅作|只是|只供|仅供).{0,20}(?:地理参考|位置参考|地图参考|绘制参考|行政外缘|示意图|代表性位置)/,
   /(?:不能|不得|不可|不应|不宜|无法据此).{0,30}(?:计算|推算|叠加|合计|估算|统计|证明).{0,25}(?:面积|疆域|实际|控制|占地|主权)/,
@@ -36,12 +36,13 @@
  ];
  const isWarning=value=>{
   const v=String(value||'');
+  if(reader.rephrase(v)!==v)return true;
   return v.split(/[。；！？\n]+/).some(sentence=>warnings.some(rx=>rx.test(sentence))||reader.editorial(sentence));
  };
  // The reader-copy parser retains documented historical clauses while removing
  // cartographic notes. Fail closed only for the remaining editorial clauses.
  function strip(value){
-  const input=String(value??'');
+  const input=reader.rephrase(value);
   if(!isWarning(input))return input;
   const narrative=reader.narrative(input);
   if(narrative!==input&&!isWarning(narrative))return narrative.replace(/[。；，,\s]+$/g,'');
@@ -61,6 +62,7 @@
   }
   return isWarning(output)?'':output;
  }
+ const readerAttributes=['title','aria-label','placeholder','aria-description','alt','aria-valuetext','data-tooltip'];
  const counters={text:0,attributes:0,removedEmpty:0,scans:0};
  const skipTags='script,style,noscript,template,canvas';
  function ignored(node){
@@ -82,7 +84,7 @@
  }
  function sanitizeAttributes(el){
   if(!el||el.nodeType!==1||ignored(el))return;
-  for(const name of ['title','aria-label','placeholder']){
+  for(const name of readerAttributes){
    if(!el.hasAttribute(name))continue;
    const original=el.getAttribute(name)||'';
    if(!isWarning(original))continue;
@@ -135,7 +137,7 @@
    for(const n of attributes)if(n.isConnected&&!nodes.has(n)&&!covered(n))sanitizeAttributes(n);
   });
   observer.observe(doc.body,{subtree:true,childList:true,characterData:true,
-   attributes:true,attributeFilter:['title','aria-label','placeholder']});
+   attributes:true,attributeFilter:readerAttributes});
  }
  return Object.freeze({strip,isWarning,scan,visibleWarnings,
   getAudit:()=>({...counters,remaining:visibleWarnings().length})});

@@ -38,6 +38,8 @@ jobs:
             browser-smoke-results/public-route-legacy-exceptions.json
             browser-smoke-results/public-route-*-catalog.json
             browser-smoke-results/public-route-pointer-results.json
+            browser-smoke-results/public-route-reader-copy-results.json
+            browser-smoke-results/public-route-evidence-results.json
             browser-smoke-results/public-route-*.png
           if-no-files-found: warn
 
@@ -55,6 +57,7 @@ jobs:
           node .github/qa/test_long_route_contract.cjs
           node scripts/test_chronology.js
           node .github/qa/test_lr01_joint.cjs
+          node .github/qa/test_lr04_joint.cjs
           node scripts/test_19c_t26_topic_map.cjs
       - uses: actions/setup-python@v5
         with:
@@ -69,6 +72,7 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           python3 .github/qa/browser_long_route_reader.py
           python3 .github/qa/browser_lr01_joint.py
+          python3 .github/qa/browser_lr04_joint.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -76,4 +80,5 @@ jobs:
           path: |
             browser-smoke-results/long-route-*
             browser-smoke-results/lr01-real-*
+            browser-smoke-results/lr04-*
           if-no-files-found: warn

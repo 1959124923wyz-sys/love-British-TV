@@ -1,0 +1,5 @@
+# Editor98 integration: public reader copy + Natal corridors
+
+Main baseline: `9459586dab8b274e7c15155bc329fb4346f6a4ec`. Reader-copy source: #848 `08caec7223131ec0cdef2e7d81a146c96fa8c30a`. The integration preserves all main production data, geometry, styles, T03 and T26 text, source records and permission logic. Only four overlapping scripts are changed by applying #848's exact assertion/import edits to main. Python batch18/19 retain the two exact 1860 LR04 calendar additions, CJS batch18/19 retain the fixed T03 blob `44ca70d554ddeec7577a3af16cc65a7223edc447`. All other #848 blobs are reused verbatim except the permanent route gate, which additionally invokes the unchanged LR04 static and browser joint QA. No release, merge or deployment authorized.
+
+Acceptance: new candidate exact head; Atlas47 ordinary-reader years and stories, desktop smoke, all 19 route batches, permanent route gate and Pages preflight, both LR04 and LR01 joint QA; full public catalog including LR04 and independent shoreline/geometry controls. Report actual results separately; queued/running jobs do not count as passes.

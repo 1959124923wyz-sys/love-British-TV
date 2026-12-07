@@ -3,6 +3,7 @@
 import json, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from public_route_reader_expectations import public_facts, assert_public_route_copy
 from route_continuity_expectations import FIXTURE, expected_display_geometry
 from audit_historical_routes_batch03_water import coasts
 MODE=sys.argv[1]; assert MODE in ('baseline','candidate')
@@ -92,8 +93,9 @@ def run(browser,mobile):
         p.wait_for_function("id=>atlasStoryBridge.selectedEventId()===id",arg=rid)
         p.locator('#dossierBody h2').wait_for(state='visible')
         body=p.locator('#dossierBody').inner_text()
-        if MODE=='candidate' and (rid in FIXTURE or rid in DOC['gaps']):
-            assert '同一' in body and '不详' in body,(rid,body)
+        if MODE=='candidate':
+            assert body.strip(),rid
+            assert_public_route_copy(body)
         assert p.locator('#dossierBody .source-details').count()==1,(rid,body)
         click('#dossierBody .source-details summary')
         assert p.locator('#dossierBody .source-details .source-link').count()>0,rid

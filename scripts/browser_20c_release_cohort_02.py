@@ -36,7 +36,8 @@ try:
         if eligible:
             wait.until(lambda _: heading in js(article_text))
             if public_preview:
-                assert js("return !!document.querySelector('[data-public-preview=true]')?.getClientRects().length"), (topic, 'public preview label')
+                assert js("return !document.querySelector('[data-public-preview=true]')?.getClientRects().length"), (topic, 'public editorial status must stay private')
+                assert '公开初稿' not in js(article_text) and '史料独立复核尚未完成' not in js(article_text), topic
         else:
             assert heading not in js(article_text), (topic, 'ordinary article gate')
         driver.get(base + '?review20c=1&year=' + str(year))
