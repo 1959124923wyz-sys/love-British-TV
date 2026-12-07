@@ -1228,7 +1228,7 @@ function renderSeventeenthRegionalStudies(){
  const originalStudies=new Map(selected.map(f=>[f.id,f]));
  const displayStudies=selected.flatMap(f=>{
   const endpoints=window.AtlasVoyageGeometry.relationshipEndpointsFor(f);
-  return endpoints?endpoints.map(coordinates=>({...f,geometry:{type:'Point',coordinates}})):[f];
+  return endpoints?endpoints.map(coordinates=>({...f,geometry:{type:'Point',coordinates}})):[window.AtlasVoyageGeometry.staticGeometryForDisplay(f)];
  });
  const overlay=L.geoJSON({type:'FeatureCollection',features:displayStudies},{
   pane:'seventeenthStudiesPane',renderer:seventeenthStudiesRenderer,
@@ -1242,7 +1242,7 @@ function renderSeventeenthRegionalStudies(){
    const p=f.properties||{},isPolygon=f.geometry?.type==='Polygon';
    const c=mapTint(p.display_kind);
    return {pane:'seventeenthStudiesPane',color:c,weight:isPolygon?2.8:2.5,
-    opacity:.88,dashArray:isPolygon?'7 6':'6 7',lineCap:'round',
+    opacity:.88,dashArray:isPolygon?'7 6':'6 7',lineCap:'round',smoothFactor:window.AtlasVoyageGeometry.staticSeaRepairFor(originalStudies.get(f.id))?0:1,
     fill:isPolygon||f.geometry.type==='Point',fillColor:c,fillOpacity:(isPolygon||f.geometry.type==='Point')?.085:0,
     className:isPolygon?'atlas-17c-regional-area atlas-17c-'+p.display_kind.replaceAll('_','-'):
      'atlas-17c-regional-link atlas-17c-'+p.display_kind.replaceAll('_','-'),
@@ -1593,9 +1593,18 @@ function renderNineteenthSpatial(){
    continue;
   }
   if(['LineString','MultiLineString'].includes(feature.geometry.type)){
-   const {type,coordinates}=feature.geometry;
+   const endpoints=window.AtlasVoyageGeometry.relationshipEndpointsFor(feature);
+   if(endpoints){
+    for(const [lon,lat] of endpoints){
+     const marker=L.circleMarker([lat,lon],{pane:'nineteenthBoundaryPane',renderer:nineteenthBoundaryRenderer,color,weight:2,opacity:.9,radius:6,dashArray:'3 4',fill:true,fillOpacity:.2,bubblingMouseEvents:false,className:'atlas-19c-site'});
+     marker.feature=site;
+     marker.bindTooltip(hoverCard(site.properties.name,site.properties.summary_zh),{pane:'eventTooltipPane',className:'atlas-hover',direction:'auto'}).on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);openTerritoryDossier(site);}).addTo(group);
+    }
+    continue;
+   }
+   const {type,coordinates}=window.AtlasVoyageGeometry.staticGeometryForDisplay(feature).geometry;
    const points=L.GeoJSON.coordsToLatLngs(coordinates,type==='MultiLineString'?1:0);
-   const style={pane:'nineteenthBoundaryPane',renderer:nineteenthBoundaryRenderer,color,bubblingMouseEvents:false};
+   const style={pane:'nineteenthBoundaryPane',renderer:nineteenthBoundaryRenderer,color,bubblingMouseEvents:false,smoothFactor:window.AtlasVoyageGeometry.staticSeaRepairFor(feature)?0:1};
    L.polyline(points,{...style,weight:3,dashArray:'7 6',interactive:false,
     className:'atlas-19c-frontier'}).addTo(group);
    L.polyline(points,{...style,weight:10,opacity:.001,className:'atlas-19c-frontier-hit'})
@@ -2217,8 +2226,8 @@ function renderAtlanticContactSites(){
  // Both sit beneath historical event markers and share the 版图 switch.
  for(const f of selected.filter(x=>x.geometry.type==='LineString')){
   const isMilitary=f.properties.zone_type==='caribbean_english_military_action_sequence';
-  L.geoJSON(f,{pane:'warReachPane',renderer:warReachRenderer,
-   interactive:true,bubblingMouseEvents:false,style:()=>({
+  L.geoJSON(window.AtlasVoyageGeometry.staticGeometryForDisplay(f),{pane:'warReachPane',renderer:warReachRenderer,
+   interactive:true,bubblingMouseEvents:false,style:()=>({smoothFactor:window.AtlasVoyageGeometry.staticSeaRepairFor(f)?0:1,
     color:mapTint(isMilitary?'military_impact':'trade_influence'),weight:isMilitary?3.3:2.2,
     opacity:isMilitary?.93:.75,dashArray:isMilitary?'7 5':'5 7',
     className:isMilitary?'atlas-trinidad-1595-action-sequence':'atlas-maghreb-trade-sequence'}),
@@ -2227,7 +2236,7 @@ function renderAtlanticContactSites(){
       escapeHTML(isMilitary?'军事行动线路':'贸易港口联系')+'</div>',
       {sticky:true,pane:'eventTooltipPane',className:'atlas-hover'});
     layer.on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);
-     openTerritoryDossier(item,'atlantic-contact');});
+     openTerritoryDossier(f,'atlantic-contact');});
    }
   }).addTo(groups.atlanticContact);
  }

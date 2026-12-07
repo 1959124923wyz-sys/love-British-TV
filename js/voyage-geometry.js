@@ -3691,6 +3691,372 @@
         "https://searcharchives.bl.uk/catalog/032-000173250"
       ]
     ]
+  },
+  "17c-safavid-eic-qeshm-hormuz-campaign-1622": {
+    "path": "data/seventeenth-century-regional-studies-1600-1699.geojson",
+    "before": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [
+            56.285,
+            26.92
+          ],
+          [
+            56.458,
+            27.07
+          ]
+        ]
+      },
+      "documented_campaign_sequence_schematic_connection_not_march",
+      1622,
+      1622,
+      [
+        "https://www.iranicaonline.org/articles/qeshm-island/",
+        "https://www.iranicaonline.org/articles/anglo-iranian-relations-i/",
+        "https://www.iranicaonline.org/articles/east-india-company-british-i-the-safavid-period/",
+        "https://www.iranicaonline.org/articles/hormuz-ii/"
+      ]
+    ]
+  },
+  "17c-kinsale-1690-two-forts-surrender-sequence": {
+    "path": "data/seventeenth-century-regional-studies-1600-1699.geojson",
+    "before": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -8.53,
+            51.707
+          ],
+          [
+            -8.498,
+            51.695
+          ]
+        ]
+      },
+      "documented_two_fort_outcomes_not_measured_battle_route",
+      1690,
+      1690,
+      [
+        "https://heritageireland.ie/ga/blag/the-fall-of-charles-fort-october-1690/"
+      ]
+    ]
+  },
+  "t15-calcutta-portblair-convicts-1858": {
+    "path": "data/nineteenth-century-spatial-1850-1859.geojson",
+    "before": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [
+            88.36304,
+            22.56263
+          ],
+          [
+            92.72405313,
+            11.68791093
+          ]
+        ]
+      },
+      null,
+      1858,
+      1858,
+      [
+        "https://upload.wikimedia.org/wikipedia/commons/f/fd/Andaman_Report_%28IA_AndamanReport%29.pdf",
+        "https://upload.wikimedia.org/wikipedia/commons/3/35/The_Andaman_Islands_%28IA_TheAndamanIslands%29.pdf"
+      ]
+    ]
+  },
+  "t26-anping-takao-1868": {
+    "path": "data/nineteenth-century-spatial-1860-1869.geojson",
+    "before": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.16062,
+            23.001509
+          ],
+          [
+            120.28,
+            22.62
+          ]
+        ]
+      },
+      null,
+      1868,
+      1868,
+      [
+        "https://www.th.gov.tw/News_Content/128/3839/"
+      ]
+    ]
+  }
+};
+  const staticSeaRepairs={
+  "17c-eic-surat-jask-documented-cargo-1616": {
+    "path": "data/seventeenth-century-regional-studies-1600-1699.geojson",
+    "before": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [
+            72.83,
+            21.17
+          ],
+          [
+            57.772,
+            25.653
+          ]
+        ]
+      },
+      "documented_named_shipment_schematic_connection_not_sea_track",
+      1616,
+      1616,
+      [
+        "https://www.iranicaonline.org/articles/east-india-company-british-i-the-safavid-period/",
+        "https://searcharchives.bl.uk/catalog/032-000173250",
+        "https://www.iranicaonline.org/articles/anglo-iranian-relations-i/"
+      ]
+    ],
+    "after": [
+      [
+        20.65,
+        71.8
+      ],
+      [
+        19.9,
+        69
+      ],
+      [
+        21,
+        64
+      ],
+      [
+        24.5,
+        59
+      ],
+      [
+        25.3,
+        57.8
+      ]
+    ]
+  },
+  "17c-editor10-darien-leith-caledonia-1698-endpoints": {
+    "path": "data/seventeenth-century-regional-studies-1600-1699.geojson",
+    "before": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -3.177,
+            55.981
+          ],
+          [
+            -77.7,
+            8.916667
+          ]
+        ]
+      },
+      "documented_named_departure_and_arrival_endpoints_not_measured_ship_route",
+      1698,
+      1698,
+      [
+        "https://www.nls.uk/exhibitions/treasures/scotland-and-darien/",
+        "https://www.nms.ac.uk/discover-catalogue/the-darien-scheme",
+        "https://www.cia.gov/readingroom/document/cia-rdp01-00707r000100140015-7"
+      ]
+    ],
+    "after": [
+      [
+        56.1,
+        -2.5
+      ],
+      [
+        58.5,
+        -1
+      ],
+      [
+        59.6,
+        -1
+      ],
+      [
+        59.6,
+        -5
+      ],
+      [
+        59.5,
+        -10
+      ],
+      [
+        57,
+        -12
+      ],
+      [
+        47,
+        -25
+      ],
+      [
+        30,
+        -42
+      ],
+      [
+        17,
+        -65
+      ],
+      [
+        10,
+        -77.1
+      ]
+    ]
+  },
+  "17c-editor12-e6t11-hannibal-1694-whydah-barbados-attested-endpoints": {
+    "path": "data/seventeenth-century-regional-studies-1600-1699.geojson",
+    "before": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [
+            2.086,
+            6.357
+          ],
+          [
+            -59.614,
+            13.096
+          ]
+        ]
+      },
+      "documented_1694_whydah_barbados_named_endpoints_not_measured_atlantic_ship_course",
+      1694,
+      1694,
+      [
+        "https://www.brh.org.uk/site/project/the-hannibal-slave-ship/",
+        "https://legacy.slavevoyages.org/blog/glossary"
+      ]
+    ],
+    "after": [
+      [
+        5.8,
+        2.1
+      ],
+      [
+        3,
+        -4
+      ],
+      [
+        3,
+        -15
+      ],
+      [
+        10,
+        -40
+      ],
+      [
+        13,
+        -59.3
+      ]
+    ]
+  },
+  "t37-bombay-zula-1867": {
+    "path": "data/nineteenth-century-spatial-1860-1869.geojson",
+    "before": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [
+            72.8777,
+            19.076
+          ],
+          [
+            39.66667,
+            15.25
+          ]
+        ]
+      },
+      null,
+      1867,
+      1867,
+      [
+        "https://www.nam.ac.uk/explore/abyssinia"
+      ]
+    ],
+    "after": [
+      [
+        18.75,
+        72.5
+      ],
+      [
+        16,
+        65
+      ],
+      [
+        13,
+        54
+      ],
+      [
+        12.3,
+        46
+      ],
+      [
+        12.55,
+        43.6
+      ],
+      [
+        12.62,
+        43.35
+      ],
+      [
+        13.1,
+        42.9
+      ],
+      [
+        14.7,
+        41.5
+      ],
+      [
+        15.75,
+        40.4
+      ]
+    ]
+  },
+  "morocco-wyndham-1552-safi-santa-cruz-order": {
+    "path": "data/caribbean-maghreb-contact-raids-1551-1598.geojson",
+    "before": [
+      {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -9.238,
+            32.299
+          ],
+          [
+            -9.5981,
+            30.4277
+          ]
+        ]
+      },
+      null,
+      1552,
+      1552,
+      [
+        "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.03.0070%3Anarrative%3D3",
+        "https://hesperis-tamuda.com/Downloads/1921-1929/Hesp%C3%A9ris%20Tamuda%201929.pdf"
+      ]
+    ],
+    "after": [
+      [
+        32.28,
+        -9.5
+      ],
+      [
+        31.6,
+        -10.1
+      ],
+      [
+        30.4,
+        -9.9
+      ]
+    ]
   }
 };
   function geographicRepairFor(route){
@@ -3699,7 +4065,15 @@
   }
   function relationshipEndpointsFor(feature){
     const e=relationshipEndpoints[feature?.id], p=feature?.properties||{};
-    return e&&JSON.stringify([feature.geometry,p.route_kind,p.start_year,p.end_year,p.source_urls])===JSON.stringify(e.before)?feature.geometry.coordinates:null;
+    return e&&JSON.stringify([feature.geometry,p.route_kind??null,p.start_year??null,p.end_year??null,p.source_urls??null])===JSON.stringify(e.before)?feature.geometry.coordinates:null;
+  }
+  function staticSeaRepairFor(feature){
+    const e=staticSeaRepairs[feature?.id],p=feature?.properties||{};
+    return e&&JSON.stringify([feature.geometry,p.route_kind??null,p.start_year??null,p.end_year??null,p.source_urls??null])===JSON.stringify(e.before)?e:null;
+  }
+  function staticGeometryForDisplay(feature){
+    const e=staticSeaRepairFor(feature);
+    return e?{...feature,geometry:{type:'LineString',coordinates:e.after.map(([lat,lon])=>[lon,lat])}}:feature;
   }
   function edgeKeys(geometry){
     const parts=Array.isArray(geometry?.[0]?.[0])?geometry:[geometry];
@@ -3726,5 +4100,5 @@
       (route?.travel_mode==='sea'&&route?.segments?.length>1&&route?.geometry_status?.startsWith('partial_')?'同一航次；各段之间的航经位置不详。':'');
     return (summary?summary+'\n':'')+(entry?note.replace(entry.replace[0],entry.replace[1]):note);
   }
-  return Object.freeze({unwrapCoordinates,densifySchematicCoordinates,routeGeometryForWorldWrap,copiedWorldOffsets,routeGeometryForDisplay,routeDisplayNote,landGeometryForWorldSeam,geographicRepairFor,relationshipEndpointsFor,sharesRouteEdge});
+  return Object.freeze({unwrapCoordinates,densifySchematicCoordinates,routeGeometryForWorldWrap,copiedWorldOffsets,routeGeometryForDisplay,routeDisplayNote,landGeometryForWorldSeam,geographicRepairFor,relationshipEndpointsFor,staticSeaRepairFor,staticGeometryForDisplay,sharesRouteEdge});
 });
