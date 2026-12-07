@@ -156,6 +156,30 @@ def static():
             assert len("".join(p for s in art["sections"] for p in s["paragraphs"]).encode("utf-16-le"))//2>=3000, (t["id"], "3000 narrative characters")
     sur="data/stories/serial/e6-t16-suriname-1650-1667.json"
     assert load(sur)["sources"]==load(sur, True)["sources"], "Suriname original source objects"
+    # Exact reviewed Suriname copy allowlist, not a general field exemption.
+    approved = json.loads("[[[\"sections\",1,\"paragraphs\",2],\"地图的参考点采用今日Fort Zeelandia，即与英属时期Fort Willoughby相关的河口防御遗址。有据的现代堡址能够让读者在地图上找到殖民管理节点，却并不是1650年每座英国糖园的地块中心。 这一地区的最初英殖民据点并不是一条伸向西南方丛林的军事边界；船只只能在具体河口和适合靠岸处活动，实际农业发展依赖长期的地方劳工与补给安排。\",\"今Fort Zeelandia是与英属时期Fort Willoughby相关的河口防御遗址。 这一地区的最初英殖民据点并不是一条伸向西南方丛林的军事边界；船只只能在具体河口和适合靠岸处活动，实际农业发展依赖长期的地方劳工与补给安排。\"],[[\"sections\",2,\"paragraphs\",2],\"外来特许状给殖民领袖一种可转让的英方行政权益，却无法证明沿河上游全部原住民区域被征服。即便在现代地图上显示苏里南国名，也不可以把今日领土当作1657年英属土地面积。\",\"外来特许状给殖民领袖一种可转让的英方行政权益，却无法证明沿河上游全部原住民区域被征服。\"],[[\"sections\",3,\"paragraphs\",2],\"英格兰曾经掌握部分庄园和河口贸易路线，不等于英国拥有苏里南原住民村落以及南美洲全部森林。若未来取得1660年代种植园原始地图，应逐地块定位并在争议地界上使用虚线。 对于“约五十处”这个数字，还必须确定作者是在描述1650年代、1667年前夕还是整个十七世纪英方时期；当前公开档案简介未给出逐庄园成立年份，故只能保留约数与时期。\",\"英格兰曾经掌握部分庄园和河口贸易路线，不等于英国拥有苏里南原住民村落以及南美洲全部森林。 对于“约五十处”这个数字，还必须确定作者是在描述1650年代、1667年前夕还是整个十七世纪英方时期；当前公开档案简介未给出逐庄园成立年份，故只能保留约数与时期。\"],[[\"sections\",7,\"paragraphs\",2],\"殖民权力易手也未终止当地被奴役人口的强迫劳动。地图先标1667年荷方首次占据，再接同年英方反夺与1668年荷方重新取得控制，现代堡址为具名位置，国界以及全部糖园产权和当年居民迁移数仍不能靠欧洲条约文字直接计算。 这种英荷军事换旗与纽约等地的1664年前后政权转换可以比较，但同一份和约涉及多个地点的不同谈判条件，不能把苏里南视作纽约的单笔现金交换。\",\"殖民权力易手也未终止当地被奴役人口的强迫劳动。1667年荷方首次占据据点，同年英方反夺，1668年荷方重新取得控制。欧洲条约未列明全部糖园产权及居民迁移人数。 这种英荷军事换旗与纽约等地的1664年前后政权转换可以比较，但同一份和约涉及多个地点的不同谈判条件，不能把苏里南视作纽约的单笔现金交换。\"],[[\"sections\",9,\"heading\"],\"十、为什么不能把全苏里南涂成英国殖民地\",\"十、苏里南河沿岸的糖业庄园与原住民社会\"],[[\"sections\",9,\"paragraphs\",0],\"本专题的可验证控制对象是17世纪英殖民者沿苏里南河建立的糖业庄园、管理据点及防务设施，以及1667年荷兰对这些据点的夺取。原住民在内陆和其他河流拥有持续的生活和政治空间。\",\"17世纪英格兰殖民者沿苏里南河建立糖业庄园、管理据点及防务设施，1667年荷兰夺取这些据点。原住民在内陆和其他河流拥有持续的生活和政治空间。\"],[[\"sections\",9,\"paragraphs\",1],\"一张后世1737年的种植园地图有参考价值，却不是1650年英方原始田界测量图。不同年份的河岸、庄园产权变迁不能从较晚地图直接逆推，尤其不能从现代边界得出英属面积。\",\"1737年种植园地图记录了后来沿河庄园的分布；1650年英方庄园的逐宗土地范围不详。\"],[[\"sections\",9,\"paragraphs\",2],\"未来可以把逐个已证姓名的庄园、所在支流、转让前后主人和土地位置作为单点或带虚线误差的范围。到那之前，[[1650S-E121|英方移入]]、[[1660S-E125|荷方首次夺取]]、[[1660S-E126|英军反夺]]与[[1660S-E127|荷方重占]]仍应只显示有历史来源支撑的河口堡址。 今后如取得每一份旧庄园产权名单，还要确认旧地主被没收前后的占地方式、同一河流上的改名和各年份产糖能力，才适宜把点位扩展为有误差范围的历史地块。\",\"[[1650S-E121|英方移入]]、[[1660S-E125|荷方首次夺取]]、[[1660S-E126|英军反夺]]与[[1660S-E127|荷方重占]]构成苏里南河口殖民据点多次易手的历史。\"],[[\"geography_guide\",\"summary\"],\"苏里南位于南美洲东北岸。由大西洋进入苏里南河，今帕拉马里博的堡址是英方河道防御与殖民管理的参考点；糖园沿河及支流分布。Lokono、Kari’na等原住民社会生活在沿海与内陆，有自己的土地与社会关系。殖民据点、种植园和原住民生活空间相互交错，不能按现代国境认定实控。以下四个事件共用现代堡址，仅表示不同年代的殖民变化。\",\"苏里南位于南美洲东北岸。苏里南河口的威洛比堡（今帕拉马里博）曾是英方河道防御与殖民管理据点；糖园沿河及支流分布。Lokono、Kari’na等原住民社会生活在沿海与内陆，有自己的土地与社会关系。\"],[[\"geography_guide\",\"places\",0,\"note\"],\"英格兰殖民者自巴巴多斯迁入。1667年手绘地图（JCB C-0028）描绘苏里南河、科默韦讷河、堡垒及种植园。约50处糖园是早期糖业概数；被贩来的非洲人遭强迫劳动，原住民土地也受到殖民扩张压力。旧图不能给出每处庄园或内陆社会的确切边界。\",\"英格兰殖民者自巴巴多斯迁入。1667年手绘地图（JCB C-0028）描绘苏里南河、科默韦讷河、堡垒及种植园。约50处糖园是早期糖业概数；被贩来的非洲人遭强迫劳动，原住民土地也受到殖民扩张压力。\"],[[\"geography_guide\",\"places\",2,\"note\"],\"和约之后，英军一度重新取得殖民据点。泽兰档案2035–007（1668年1月13日，见SU08注61）有相关记载。外交归属与战时驻军控制须分开，各糖园是否随堡垒换旗尚不清楚。\",\"和约之后，英军一度重新取得殖民据点。泽兰档案2035–007（1668年1月13日，见SU08注61）有相关记载。各糖园是否随堡垒换旗尚不清楚。\"],[[\"geography_guide\",\"places\",3,\"note\"],\"至1668年4月荷方恢复主要殖民控制；个别英方驻军最后撤出的日期仍待核。易手没有解除奴役制度，也没有确定内陆原住民社会的政治疆界。\",\"至1668年4月荷方恢复主要殖民控制；个别英方驻军最后撤出的日期不详。易手没有解除奴役制度，内陆原住民社会继续保有自身政治关系。\"]]")
+    def verify_suriname(candidate):
+        import copy
+        expected=copy.deepcopy(load(sur, True))
+        for path,before,after in approved:
+            parent=expected
+            for k in path[:-1]: parent=parent[k]
+            assert parent[path[-1]]==before, ("Suriname baseline drift",path)
+            parent[path[-1]]=after
+        assert candidate==expected, "Suriname changed outside the 12 exact reviewed replacements"
+    verify_suriname(load(sur))
+    for mutation in ("source","approval","unreviewed_copy"):
+        import copy
+        bad=copy.deepcopy(load(sur))
+        if mutation=="source": bad["sources"][0]["url"]+="?unexpected"
+        elif mutation=="approval": bad["publication_approval"]=None
+        else: bad["lead"]+="额外修改"
+        try: verify_suriname(bad)
+        except AssertionError: pass
+        else: raise AssertionError(("Suriname negative control accepted",mutation))
+    for p in ("data/stories/bristol-charles-african-captives-prize-1590.json","data/stories/tudor-egyptians-discriminatory-laws-mobility-1531-1598.json"):
+        art=load(p)
+        assert len("".join(s for section in art["sections"] for s in section["paragraphs"]).encode("utf-16-le"))//2>=3000,p
     assert load("data/stories/serial/index.json")==load("data/stories/serial/index.json", True), "all approvals"
     ev={e["id"]:e for e in load("data/atlas-1560-1569.json")["events"]}
     assert "都柏林郡同名" in ev["MUN1569-GARRYSTOWN-MASSACRE"]["description"]
