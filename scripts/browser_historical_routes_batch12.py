@@ -355,5 +355,17 @@ if MODE=='candidate':
             assert before.count(added)==0 and after.count(added)==1, ('Unexpected B19 route multiplicity',key,before,after)
             compared[key]={**snapshots[key],'oldRoutes':[x for x in after if x!=added]}
             print('CALENDAR EXACT B19 ADDITION',key,added,flush=True)
+    # Exact published LR04 addition: two route IDs in the two 1860 snapshots.
+    # Raw snapshots remain intact; every other year, field and route order is compared.
+    natal_ids=('LR04-MADRAS','LR04-CALCUTTA')
+    compared=dict(compared)
+    for key in ('desktop1780x1020-1860','touch390x844-1860'):
+        assert key in baseline and key in snapshots, ('Missing audited 1860 snapshot',key)
+        before=baseline[key]['oldRoutes']
+        after=snapshots[key]['oldRoutes']
+        for added in natal_ids:
+            assert before.count(added)==0 and after.count(added)==1, ('Unexpected LR04 route multiplicity',key,added,before,after)
+        compared[key]={**snapshots[key],'oldRoutes':[x for x in after if x not in natal_ids]}
+        print('CALENDAR EXACT LR04 ADDITIONS',key,natal_ids,flush=True)
     assert compared==baseline, 'Original calendar lists, pre-existing routes or event eligibility changed'
     print('PASS original calendar/event eligibility and old routes unchanged in both viewports',flush=True)

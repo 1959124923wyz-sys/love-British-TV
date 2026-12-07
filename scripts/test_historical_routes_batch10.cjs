@@ -32,6 +32,20 @@ for(const p of ["scripts/browser_historical_routes_batch02.py","scripts/browser_
  assert.equal(matches.length,1,p+' original public fact assertion');
  expected=expected.replace(/^(\s*)missing\s*=\s*\[f for f in facts if f not in text\]/m,(_,indent)=>
   indent+"expected = public_facts(rid, facts) if MODE == 'candidate' else facts\n"+indent+"missing=[f for f in expected if f not in text]\n"+indent+"if MODE == 'candidate': assert_public_route_copy(text)");
+ // Editor98 LR04: batch02/03 also snapshot 1860; require exactly the
+ // two published additions, with the rest of the original comparison intact.
+ if(p==='scripts/browser_historical_routes_batch02.py'){
+  const a="    assert snapshots==json.loads((OUT/'routes-b02-baseline-calendar.json').read_text(encoding='utf-8')), 'Original calendar lists, pre-existing routes or event eligibility changed'";
+  const b="    baseline=json.loads((OUT/'routes-b02-baseline-calendar.json').read_text(encoding='utf-8'))\n    compared=snapshots\n    # Exact published LR04 addition: two route IDs in the two 1860 snapshots.\n    # Raw snapshots remain intact; every other year, field and route order is compared.\n    natal_ids=('LR04-MADRAS','LR04-CALCUTTA')\n    compared=dict(compared)\n    for key in ('desktop1780x1020-1860','touch390x844-1860'):\n        assert key in baseline and key in snapshots, ('Missing audited 1860 snapshot',key)\n        before=baseline[key]['oldRoutes']\n        after=snapshots[key]['oldRoutes']\n        for added in natal_ids:\n            assert before.count(added)==0 and after.count(added)==1, ('Unexpected LR04 route multiplicity',key,added,before,after)\n        compared[key]={**snapshots[key],'oldRoutes':[x for x in after if x not in natal_ids]}\n        print('CALENDAR EXACT LR04 ADDITIONS',key,natal_ids,flush=True)\n    assert compared==baseline, 'Original calendar lists, pre-existing routes or event eligibility changed'";
+  assert.equal(expected.split(a).length,2,p+' exact old calendar comparison');
+  expected=expected.replace(a,b);
+ }
+ if(p==='scripts/browser_historical_routes_batch03.py'){
+  const a="    assert snapshots==json.loads((OUT/'routes-b03-baseline-calendar.json').read_text(encoding='utf-8')), 'Original calendar lists, pre-existing routes or event eligibility changed'";
+  const b="    baseline=json.loads((OUT/'routes-b03-baseline-calendar.json').read_text(encoding='utf-8'))\n    compared=snapshots\n    # Exact published LR04 addition: two route IDs in the two 1860 snapshots.\n    # Raw snapshots remain intact; every other year, field and route order is compared.\n    natal_ids=('LR04-MADRAS','LR04-CALCUTTA')\n    compared=dict(compared)\n    for key in ('desktop1780x1020-1860','touch390x844-1860'):\n        assert key in baseline and key in snapshots, ('Missing audited 1860 snapshot',key)\n        before=baseline[key]['oldRoutes']\n        after=snapshots[key]['oldRoutes']\n        for added in natal_ids:\n            assert before.count(added)==0 and after.count(added)==1, ('Unexpected LR04 route multiplicity',key,added,before,after)\n        compared[key]={**snapshots[key],'oldRoutes':[x for x in after if x not in natal_ids]}\n        print('CALENDAR EXACT LR04 ADDITIONS',key,natal_ids,flush=True)\n    assert compared==baseline, 'Original calendar lists, pre-existing routes or event eligibility changed'";
+  assert.equal(expected.split(a).length,2,p+' exact old calendar comparison');
+  expected=expected.replace(a,b);
+ }
  assert.equal(after,expected,p);
 }
 async function load(d,ok=true,missing=false){
