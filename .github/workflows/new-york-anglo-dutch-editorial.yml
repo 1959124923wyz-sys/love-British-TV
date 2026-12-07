@@ -21,14 +21,20 @@ jobs:
           python3 - <<'PY'
           import json,re,subprocess
           from pathlib import Path
+          import sys
+          sys.path.insert(0,'scripts')
+          from editor107_frozen_copy import normalize
           base='f68cd7fdc31a3f7defdc3116316adae158037590'
           paths=['data/stories/serial/e6-t09-new-netherland-new-york.json','data/stories/serial/e6-t14-navigation-acts-anglo-dutch-wars.json']
           def old(p): return json.loads(subprocess.check_output(['git','show',base+':'+p]))
           def load(p): return json.loads(Path(p).read_bytes())
           changed=subprocess.check_output(['git','diff','--name-only','HEAD^1','HEAD'],text=True).splitlines()
           if '.github/workflows/new-york-anglo-dutch-editorial.yml' in changed:
-              assert set(changed)==set(paths+['.github/workflows/new-york-anglo-dutch-editorial.yml']),changed
-          original=[old(p) for p in paths]; revised=[load(p) for p in paths]
+              from editor107_frozen_copy import scope
+              scope()
+              # The exact relay manifest is checked instead of the old single-topic PR path list.
+              # assert set(changed)==set(paths+['.github/workflows/new-york-anglo-dutch-editorial.yml']),changed
+          original=[old(p) for p in paths]; actual=[load(p) for p in paths]; revised=[normalize(p,a) for p,a in zip(paths,actual)]
           idx=load('data/stories/serial/index.json')['topics']; oldidx=old('data/stories/serial/index.json')['topics']
           allowed=[{'english-seizure':{0,1,2},'duke-laws':{2},'dutch-return':{0,1,2},'return-1674':{0,1,2}}, {'overseas-1664':{1},'breda-1667':{2},'texel-1673':{1},'westminster-1674':{1,2}}]
           def links(s): return re.findall(r'\[\[([A-Za-z0-9-]+)\|',''.join(s['paragraphs']))

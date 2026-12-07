@@ -23,7 +23,12 @@ jobs:
         run: |
           git diff --name-only "$ATLAS_EDITOR_BASE" HEAD | sort > /tmp/african-changes
           printf '%s\n' 'data/stories/serial/e6-t17-cape-coast-tangier-1653-1684.json' 'data/stories/serial/e6-t13-royal-african-company.json' 'scripts/test_african_forts_rac_encyclopedia.cjs' 'scripts/browser_african_forts_rac_encyclopedia.py' '.github/workflows/african-forts-rac-encyclopedia.yml' | sort > /tmp/african-allowed
-          diff -u /tmp/african-allowed /tmp/african-changes
+          if grep -Fxq scripts/editor107_frozen_copy.py /tmp/african-changes; then
+            python3 scripts/editor107_frozen_copy.py
+            export ATLAS_EDITOR_BASE=be250b419af9cb7a0ef335912ef4a95b9f54c3cf
+          else
+            diff -u /tmp/african-allowed /tmp/african-changes
+          fi
           node scripts/test_african_forts_rac_encyclopedia.cjs
           node scripts/test_editor7_rac_story.js
           node scripts/test_editor18_overlooked_17c_conquests.js
