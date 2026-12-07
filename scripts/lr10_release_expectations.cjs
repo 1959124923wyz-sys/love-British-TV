@@ -16,7 +16,12 @@ function registry(){
  assert.deepEqual(scope.approved_route_ids,scope.approved_route_ids.length===2?['LR08','LR09']:['LR08','LR09','LR05','LR06','LR07']);
  const all=[original,...['LR08','LR09','LR05','LR06','LR07'].map(id=>{const route=b.catalog.routes.find(x=>x.id===id),delta=b.article_deltas.find(x=>x.route_id===id);return {route,delta,sources:b.catalog.sources.filter(s=>route.source_ids.includes(s.id))};})];
  for(const x of all){assert.equal(x.route.publication_review,'not_submitted');assert.equal(x.delta.append_claim.publication_approval,false);}
- return {all,ids:['LR10',...scope.approved_route_ids]};
+ const annual=fixed('.github/qa/editor115-lr40-candidate.json','901a575ef3f6118a5cc4cbd91afeae7cbc180fa3');
+ const d=annual.article_delta,r=annual.catalog.routes[0];
+ assert.equal(annual.research_route,'LR40');assert.equal(r.id,'LR40');assert.equal(r.publication_review,'research_only');
+ const annualClaim={"claim_id":"EDITOR116-LR40-ANNUAL-FOLLOWUP","section_id":"lasting-structure","source_keys":["LR40-MCGUINNESS-2017"],"original_document_page":"McGuinness (2017), pp.216–217, 219, fig.4.3; TNA CO 33/13–14 cited by the author","verification_depth":"university_thesis_graph_and_context_checked_in_editor115_and_independent_reviews; underlying_archive_folios_not_opened","assertion_type":"recurring_directional_shipping_and_plantation_supply_synthesis","claim_summary":"1690年新英格兰地区到巴巴多斯的到港记录57条，1691年78条；食品、木材等跨殖民地供给与奴役糖业相连。","conflicting_evidence_or_limits":"1690年9月25日至12月25日报表缺失；仅记载到港记录，不作全年比较，不归于单港，不作逐船或实际航迹复原。","publication_approval":false};
+ const lr40={route:r,sources:annual.catalog.sources,delta:{...d,route_id:r.id,append_source_keys:[d.source.id],append_sources:[d.source],append_claim:annualClaim,baseline_blob:all.find(x=>x.route.id==='LR08').delta.baseline_blob}};
+ return {all:[...all,lr40],ids:['LR10',...scope.approved_route_ids,'LR40']};
 }
 function removeOne(array,key,value,expected,label){
  const matches=array.map((x,i)=>[x,i]).filter(([x])=>x[key]===value);
@@ -26,6 +31,13 @@ function removeOne(array,key,value,expected,label){
 function removeBlock(array,block,label){
  const indexes=array.map((_,i)=>i).filter(i=>JSON.stringify(array.slice(i,i+block.length))===JSON.stringify(block));
  assert.equal(indexes.length,1,label+' exact unique contiguous increment');array.splice(indexes[0],block.length);
+}
+function removeCatalogDelta(doc,id){
+ const e=registry().all.find(x=>x.route.id===id);assert(e,'unknown approved route '+id);
+ const old=structuredClone(doc);
+ removeOne(old.routes,'id',id,{...e.route,publication_review:'approved'},'route');
+ for(const s of e.sources)removeOne(old.sources,'id',s.id,s,'catalog source');
+ return old;
 }
 function restoreCatalogFor(doc,ids){
  const {all}=registry(),old=structuredClone(doc);
@@ -69,4 +81,4 @@ if(require.main===module){
  }
  console.log('PASS exact LR10 and registered Atlantic compatibility; 9 original mutation negatives');
 }
-module.exports={target,registry,restoreArticle,restoreCatalog,restoreCatalogFor,removeArticleDelta};
+module.exports={target,registry,restoreArticle,restoreCatalog,restoreCatalogFor,removeArticleDelta,removeCatalogDelta};

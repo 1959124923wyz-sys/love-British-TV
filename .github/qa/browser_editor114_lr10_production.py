@@ -12,12 +12,15 @@ S=json.loads(Path('.github/qa/editor114-atlantic-publication-scope.json').read_t
 TARGET=os.environ.get('ATLAS_TARGET','LR10')
 PREFIX='editor114-lr10-production' if TARGET=='LR10' else 'editor114-atlantic-production-'+TARGET
 ALL_IDS={'LR10','LR05','LR06','LR07','LR08','LR09','LR02','LR40'}
-PUBLISHED={'LR10',*S['approved_route_ids']}
+PUBLISHED={'LR10',*S['approved_route_ids'],'LR40'}
+ANNUAL=json.loads(Path('.github/qa/editor115-lr40-candidate.json').read_text(encoding='utf-8'))
 assert TARGET in PUBLISHED
 # LR10's original baseline predates all six; the other five compare to the LR10 release.
-SELECTED=PUBLISHED if TARGET=='LR10' else set(S['approved_route_ids'])
+SELECTED=PUBLISHED if TARGET=='LR10' else {*S['approved_route_ids'],'LR40'}
 ROUTES={r['id']:r for r in E['catalog']['routes'] if r['id'] in SELECTED}
 DELTAS={d['route_id']:d for d in E['article_deltas'] if d['route_id'] in SELECTED}
+ROUTES['LR40']=ANNUAL['catalog']['routes'][0]
+DELTAS['LR40']={**ANNUAL['article_delta'],'route_id':'LR40'}
 YEARS=sorted({v for r in ROUTES.values() for y in r['valid_years'] for v in (y-1,y,y+1)})
 if TARGET=='LR10':assert 1765 in YEARS
 RESULTS=[]

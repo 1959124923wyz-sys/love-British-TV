@@ -686,6 +686,13 @@
       "label": "NOAA NCEI｜海岸资料",
       "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
       "access": "Modern geographic water mask; no historical tracks."
+    },
+    {
+      "id": "E111-07",
+      "publisher": "University of Edinburgh",
+      "title": "McGuinness (2017), ‘They can now digest strong meats’: two decades of expansion, adaptation, innovation, and maturation on Barbados, 1680–1700",
+      "url": "https://era.ed.ac.uk/bitstream/handle/1842/23560/McGuinness2017.pdf?sequence=1#page=218",
+      "access": "University of Edinburgh thesis, graph 4.3 p217 visually checked, p216 n63 and p219 read; underlying TNA CO 33/13–14 cited by author, originals not opened"
     }
   ],
   "routes": [
@@ -2066,6 +2073,156 @@
           "year": 1708
         }
       ]
+    },
+    {
+      "id": "LR40",
+      "year": 1690,
+      "start_year": 1690,
+      "end_year": 1691,
+      "valid_years": [
+        1690,
+        1691
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "新英格兰 → 巴巴多斯种植园供给",
+      "date_label": "1690、1691年",
+      "coords": [
+        [
+          40.5,
+          -70.5
+        ],
+        [
+          13.1,
+          -59.8
+        ]
+      ],
+      "endpoint_labels": [
+        "新英格兰南部外海（区域参照）",
+        "巴巴多斯西侧外海（岛屿参照）"
+      ],
+      "endpoint_confidence": "regional_offshore_reference_not_berth",
+      "endpoint_geography": [
+        {
+          "name": "New England",
+          "scope": "region",
+          "label": "新英格兰南部外海（区域参照）",
+          "coords": [
+            40.5,
+            -70.5
+          ]
+        },
+        {
+          "name": "Barbados",
+          "scope": "island",
+          "label": "巴巴多斯西侧外海（岛屿参照）",
+          "coords": [
+            13.1,
+            -59.8
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            40.5,
+            -70.5
+          ],
+          [
+            37,
+            -68.5
+          ],
+          [
+            31,
+            -66
+          ],
+          [
+            24,
+            -63.5
+          ],
+          [
+            17,
+            -60
+          ],
+          [
+            14.5,
+            -60
+          ],
+          [
+            13.1,
+            -59.8
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "E111-07"
+      ],
+      "exploitation_mechanism": "北美粮食、木材、盐鱼、牲畜支持糖园；换回奴役劳动生产的蔗糖等；跨殖民地商人、代理和运费收益",
+      "note": "17世纪后期，新英格兰商人向巴巴多斯种植园供应食物、木材和牲畜。港务报表记载1690年有57条从新英格兰抵岛的船舶记录（缺9月25日至12月25日报表），1691年有78条。北美货物支持糖园的食品配给、运输和生产，岛上以奴役劳动生产的蔗糖等商品则进入北方市场。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1690,
+          "kind": "port_arrivals",
+          "source_id": "E111-07",
+          "locator": "1690年，McGuinness（2017）第217页图4.3；TNA CO 33/13–14；9月25日至12月25日港务报表缺失（第216页注63）",
+          "endpoints": [
+            {
+              "name": "New England",
+              "scope": "region"
+            },
+            {
+              "name": "Barbados",
+              "scope": "island"
+            }
+          ],
+          "value": 57,
+          "unit": "recorded_arrivals"
+        },
+        {
+          "year": 1691,
+          "kind": "port_arrivals",
+          "source_id": "E111-07",
+          "locator": "1691年，McGuinness（2017）第217页图4.3；TNA CO 33/13–14",
+          "endpoints": [
+            {
+              "name": "New England",
+              "scope": "region"
+            },
+            {
+              "name": "Barbados",
+              "scope": "island"
+            }
+          ],
+          "value": 78,
+          "unit": "recorded_arrivals"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E6-T07-BARBADOS",
+          "section_id": "lasting-structure",
+          "year": 1691
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Offshore reference geometry from #868; no ship positions, port calls or additional stops.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
     }
   ]
 }
