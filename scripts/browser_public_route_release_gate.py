@@ -11,6 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from public_route_release_gate import segments, known_wrap
+from public_reader_dom import SCAN, classify
 
 OUT=Path('browser-smoke-results')
 DOC=json.loads((OUT/'public-route-inventory-input.json').read_text(encoding='utf-8'))
@@ -21,8 +22,8 @@ for row in DOC['after']:BY_KEY[row['key']].append(row)
 LEGACY={(r['path'],r['id']):r for r in DOC['before']}
 AUDIT={(r['path'],r['id']):r for r in REPORT}
 BASE_URL=os.environ.get('ATLAS_URL','http://127.0.0.1:8765/')
-GAP_TEXT='缺段'
 results=[]
+copy_results=[]
 OVERLAP_GROUPS=(
     ('ch9-Essex-1574-Tyrone-Lifford','uls1574-essex-tyrone-lifford-scorch-direction'),
     ('ch9-Essex-1575-Carrick-Rathlin','uls1575-drake-carrickfergus-rathlin-assault'),
@@ -104,6 +105,19 @@ def run(browser,mobile):
                             is_mobile=mobile,has_touch=mobile,device_scale_factor=2 if mobile else 1)
     p=ctx.new_page();p.set_default_timeout(20000)
     current='boot'
+    copy_bad=[]
+    def scan_copy(rid,view):
+        # Reuse the actual current page, not a second route-catalog traversal.
+        rows=p.evaluate(SCAN)
+        expected_surface={'hover':('map-bubble',),'archive':('dossier',),'expanded':('dossier',),'legend':('legend',)}[view]
+        found=[x for x in rows if x['surface'] in expected_surface]
+        failures=[]
+        for x in found:
+            surface='route-hover' if view=='hover' else 'route-dossier' if view in ('archive','expanded') else 'legend'
+            if classify(x['value'],surface):failures.append(x)
+        if failures:copy_bad.extend({'route':rid,'view':view,**x} for x in failures)
+        copy_results.append({'device':device,'route':rid,'view':view,'rows':len(found),'violations':failures})
+        return len(found)
     def click(selector):
         loc=p.locator(selector).first
         loc.tap() if mobile else loc.click()
@@ -169,6 +183,9 @@ def run(browser,mobile):
             p.evaluate("""([id,d])=>{const e=[...document.querySelectorAll('#map .atlas-voyage-hit')].find(e=>e.getAttribute('data-route-id')===id);e.setAttribute('d',d);}""",[rid,old_d])
         assert_pair(rid,g)
     def select_pixel(rid,q):
+        if not mobile:
+            p.mouse.move(q['x'],q['y']);p.wait_for_timeout(230)
+            scan_copy(rid,'hover')
         if mobile:p.touchscreen.tap(q['x'],q['y'])
         else:p.mouse.click(q['x'],q['y'])
         if q.get('shared'):
@@ -181,19 +198,24 @@ def run(browser,mobile):
             click(f'#dossierBody button[data-route-choice="{rid}"]')
         p.wait_for_function("id=>atlasStoryBridge.selectedEventId()===id",arg=rid)
         p.locator('#dossierBody h2').wait_for(state='visible')
+        p.wait_for_timeout(80)
+        assert scan_copy(rid,'archive')>0,(rid,'reader archive empty')
+        for summary in p.locator('#dossierBody details:not([open]) > summary').all():
+            if summary.is_visible():summary.click();scan_copy(rid,'expanded')
         ensure_map()
     try:
         p.goto(BASE_URL+'?year=1603',wait_until='domcontentloaded',timeout=90000);ready(1603)
         assert p.evaluate("matchMedia('(pointer:coarse)').matches")==mobile
-        # The explanation is persistent, also in the existing settings
-        # details. No hover or new panel needed, including touch visitors.
+        # Retain the political legend and existing settings layout, but no route disclaimer.
         ensure_sidebar()
         legend=p.locator('#atlasPersistentLegend .atlas-legend-certainty')
-        assert legend.is_visible() and GAP_TEXT in legend.inner_text() and '方向示意' in legend.inner_text()
+        assert legend.is_visible() and '大致界线、声索或尚无定论的范围' in legend.inner_text()
+        assert scan_copy('legend','legend')>0
         p.locator('#mapModeHelp summary').scroll_into_view_if_needed()
         if p.locator('#mapModeHelp').get_attribute('open') is None:click('#mapModeHelp summary')
         help_text=p.locator('#mapModeHelp .map-mode-help-body')
-        assert help_text.is_visible() and GAP_TEXT in help_text.inner_text() and '非实际航迹' in help_text.inner_text()
+        assert help_text.is_visible() and '大致界线、声索或尚无定论的范围' in help_text.inner_text()
+        assert scan_copy('legend-expanded','legend')>0
         p.screenshot(path=str(OUT/f'public-route-{device}-legend.png'))
         click('#mapModeHelp summary');ensure_map()
         catalog=p.evaluate("""()=>atlasStoryBridge.publicRouteAuditCatalog().map(x=>({...x,key:JSON.stringify([x.route.id,x.route.coords,x.route.segments||null,x.route.source_ids||[]])}))""")
@@ -290,6 +312,8 @@ def run(browser,mobile):
         click('label[for="mapLayerEvents"]')
         p.wait_for_function("id=>document.getElementById('toggleRoutes').checked&&!![...document.querySelectorAll('#map .atlas-voyage-hit')].find(e=>e.getAttribute('data-route-id')===id)",arg=rid)
         assert_pair(rid,g,(a,b));q=p.evaluate(PIXEL_JS,rid);assert q;select_pixel(rid,q)
+        print('PUBLIC_ROUTE_COPY',device,'archives',sum(x['view']=='archive' for x in copy_results if x['device']==device),'hover',sum(x['view']=='hover' and x['rows']>0 for x in copy_results if x['device']==device),'violations',len(copy_bad),flush=True)
+        assert not copy_bad,('Public route reader copy leaked',copy_bad[:15])
         print('PASS PUBLIC ROUTES',device,len(catalog),'negative controls, restored click and legend',flush=True)
     except Exception:
         print('FAILED PUBLIC ROUTE',device,current,flush=True)
@@ -297,6 +321,7 @@ def run(browser,mobile):
     finally:
         ctx.close()
         (OUT/'public-route-pointer-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf-8')
+        (OUT/'public-route-reader-copy-results.json').write_text(json.dumps(copy_results,ensure_ascii=False,indent=2),encoding='utf-8')
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])

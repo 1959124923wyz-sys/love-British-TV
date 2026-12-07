@@ -3,7 +3,7 @@ on:
   push:
     branches:
       - ux/atlas-47-no-reader-cartography-notes-guardrail-20261112
-      - main
+  workflow_call:
   pull_request:
     paths:
       - 'app.js'
@@ -15,6 +15,12 @@ on:
       - 'scripts/test_atlas_47_public_copy_guard.js'
       - 'scripts/test_atlas_map_colors.js'
       - 'scripts/browser_atlas_47_public_copy_guard.py'
+      - 'scripts/browser_atlas_47_all_years.py'
+      - 'scripts/browser_atlas_reader_copy.py'
+      - 'scripts/public_reader_dom.py'
+      - 'scripts/public_route_reader_expectations.py'
+      - 'scripts/lint_atlas_47_frontend_copy.js'
+      - '.github/workflows/atlas-47-public-copy-policy.yml'
       - 'AGENTS.md'
       - 'docs/READER_PUBLIC_COPY_POLICY.md'
       - '.github/pull_request_template.md'
@@ -42,6 +48,9 @@ jobs:
               - 'js/**'
               - 'css/**'
               - 'style.css'
+              - 'scripts/browser_atlas_reader_copy.py'
+              - 'scripts/public_reader_dom.py'
+              - '.github/workflows/atlas-47-public-copy-policy.yml'
       - name: Source syntax and mandatory reader text contract
         run: |
           node --check js/atlas-public-ui-guard.js
@@ -57,25 +66,35 @@ jobs:
           python3 -m py_compile scripts/browser_atlas_47_public_copy_guard.py scripts/browser_atlas_47_all_years.py
           python3 scripts/audit_spatial_semantics.py --strict
   public-copy-policy-real-desktop:
-    # PR-only data/story changes use their topic-specific Chrome smoke.
-    # Full cross-century Chrome stays for UI PRs, main pushes and manual runs.
-    if: github.event_name != 'pull_request' || needs.public-copy-policy-static.outputs.frontend_changed == 'true'
+    # Public shell sweep on every content/UI PR; the same gate is called by Pages.
     needs: public-copy-policy-static
     runs-on: ubuntu-latest
     timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python3 -m pip install --quiet selenium==4.28.1
-      - name: Real 1780x1020 Chrome scans all reader surfaces from 1497 to 1799
+      - run: |
+          python3 -m pip install --quiet selenium==4.28.1 playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Real desktop ordinary-reader year and story gate (reuse one local server)
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/atlas47-http.log 2>&1 &
-          python3 scripts/browser_atlas_47_public_copy_guard.py
-          python3 scripts/browser_atlas_47_all_years.py
-          python3 scripts/browser_atlas_46_real_pointer.py
-          python3 scripts/browser_atlas_44_single_area_click.py
+          failures=0
+          python3 scripts/browser_atlas_reader_copy.py years || failures=$((failures+1))
+          if [ "${{ github.event_name }}" = "pull_request" ] && [ "${{ needs.public-copy-policy-static.outputs.frontend_changed }}" != "true" ]; then
+            python3 scripts/browser_atlas_reader_copy.py stories --changed-against "${{ github.event.pull_request.base.sha }}" || failures=$((failures+1))
+          else
+            python3 scripts/browser_atlas_reader_copy.py stories || failures=$((failures+1))
+            python3 scripts/browser_atlas_47_public_copy_guard.py || failures=$((failures+1))
+            python3 scripts/browser_atlas_46_real_pointer.py || failures=$((failures+1))
+            python3 scripts/browser_atlas_44_single_area_click.py || failures=$((failures+1))
+          fi
+          test "$failures" -eq 0
       - name: Keep screenshots and final user-surface evidence
         if: always()
         uses: actions/upload-artifact@v4

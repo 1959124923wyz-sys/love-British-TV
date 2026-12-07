@@ -19,11 +19,13 @@ on:
       - '.nojekyll'
       - 'docs/research/ROUTE_CONTINUITY_GEOMETRY_20261207.json'
       - '.github/workflows/public-route-release-gate.yml'
+      - '.github/workflows/atlas-47-public-copy-policy.yml'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
+  pull-requests: read
   pages: write
   id-token: write
 concurrency:
@@ -32,8 +34,10 @@ concurrency:
 jobs:
   public-route-release:
     uses: ./.github/workflows/public-route-release-gate.yml
+  public-reader-copy:
+    uses: ./.github/workflows/atlas-47-public-copy-policy.yml
   build:
-    needs: public-route-release
+    needs: [public-route-release, public-reader-copy]
     if: always()
     runs-on: ubuntu-latest
     env:
@@ -132,7 +136,7 @@ jobs:
       - name: Enforce permanent public route release result before upload
         if: always()
         run: |
-          if [ "${{ needs.public-route-release.result }}" != "success" ]; then
+          if [ "${{ needs.public-route-release.result }}" != "success" ] || [ "${{ needs.public-reader-copy.result }}" != "success" ]; then
             echo "PAGES BLOCKED: public route release gate did not pass"; exit 1
           fi
       - name: Configure Pages
