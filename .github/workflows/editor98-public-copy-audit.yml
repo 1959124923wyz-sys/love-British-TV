@@ -11,11 +11,28 @@ on:
       - 'scripts/browser_editor98_public_copy_audit.py'
       - '.github/workflows/editor98-public-copy-audit.yml'
   push:
-    branches: [main, editor98/public-copy-browser-audit-20261207]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  wide-source-audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse Atlas46 broad candidate inventory (not a blind deletion list)
+        run: python3 scripts/audit_atlas46_editorial_copy.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor98-wide-source-candidates
+          path: browser-smoke-results/atlas46-editorial-copy-audit.*
+          if-no-files-found: error
   desktop-copy:
     runs-on: ubuntu-24.04
     timeout-minutes: 55

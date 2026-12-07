@@ -24,8 +24,8 @@ BASE = os.environ.get("ATLAS_TEST_URL", "http://127.0.0.1:8765/")
 # Narrow semantic phrases, not isolated negations, dates or the word 史料.
 # Independent of AtlasReaderCopy and AtlasPublicCopyGuard.
 RULES = {
-    "editorial-status": r"史料独立复核尚未完成|公开初稿|研究(?:试阅|候审|预览)|专题编审中|原档待核|(?:尚未|等待)(?:完整)?审核|本(?:轮|批)(?:编辑|审稿|制图|核查)",
-    "route-drawing": r"航线为方向示意|航(?:线|向|路)示意|(?:非|不是|并非)船舶实际航迹|非实际航迹|缺段表示|断开的航段仍属同一航次|缺段航路不详|仅绘[^。；]{0,40}(?:方向|水段)|只画[^。；]{0,30}(?:水域|方向)",
+    "editorial-status": r"史料独立复核尚未完成|公开初稿|研究(?:试阅|候审|预览)|专题编审中|原档待核|(?:尚未|等待)(?:完整)?审核|本(?:轮|批)(?:编辑|审稿|制图|核查)|含预览章节|原表未读|(?:未读|未调阅)手稿原页|手稿原页未读|原电文未读|未读该期原页|不抄个人名册|不公布个人名册|不硬定人数",
+    "route-drawing": r"航线为方向示意|航(?:线|向|路)示意|中途未证段留空|该段未作图|地峡接驳绝不画成海路|不反向复制1668年去程|(?:非|不是|并非)船舶实际航迹|非实际航迹|缺段表示|断开的航段仍属同一航次|缺段航路不详|仅绘[^。；]{0,40}(?:方向|水段)|只画[^。；]{0,30}(?:水域|方向)",
     "cartography": r"(?:虚线|色块|示意框|地图|图层|几何|参考坐标|边界).{0,30}(?:未经历史地图实测配准|仅供参考|不代表真实主权|不等于实际控制|不能叠加计算|不用于计算面积)|(?:现代参考坐标|非事件现场|矩形包络|未经历史地图实测配准)",
     "technical-defence": r"(?:本图|本专题|本轮|本批|此处地图).{0,35}(?:不虚构|不编造|仅供|不作.*推定|未完成审核)|(?:不能|不得)将多层颜色叠加|不把.*画成.*疆界",
 }
@@ -34,16 +34,20 @@ def classify(value, surface=""):
     # Pure legend explanation about non-boundary markers is not a history fact.
     if surface == "legend" and "（非疆界）" in value:
         result.append("legend-defence")
+    if surface in ("route-dossier", "route-hover") and "方向示意" in value:
+        result.append("route-drawing")
     return result
 
 NEG = ["公开初稿 · 史料独立复核尚未完成",
        "航线为方向示意，缺段表示同一航次该段航路不详。",
        "虚线为概略历史地理参考，边界未经历史地图实测配准。",
-       "断开的航段仍属同一航次，缺段航路不详。"]
+       "断开的航段仍属同一航次，缺段航路不详。",
+       "不是船舶实际航迹", "中途未证段留空", "未读手稿原页"]
 POS = ["卡博特最先看见的究竟是哪片海岸，至今没有统一答案。",
        "两种数字各有出处。", "1498年船队去向不详。",
        "当地并非英国领土。", "1496年3月5日亨利七世授予卡博特的第一份特许状",
-       "争夺范围（虚线）", "1790年尼亚加拉军事测绘原图"]
+       "争夺范围（虚线）", "1790年尼亚加拉军事测绘原图",
+       "礼仪争议", "4/5日异文", "具体时刻有差异", "中国领土", "日本保有主权"]
 assert all(classify(x) for x in NEG)
 assert not any(classify(x) for x in POS)
 
@@ -52,10 +56,10 @@ assert not any(classify(x) for x in POS)
 # Block innerText catches phrases split over inline spans. A closed details
 # is inspected only after the real summary control is opened.
 SCAN = r"""() => {
+ const closedAncestor=e=>{for(let d=e.closest('details:not([open])');d;d=d.parentElement?.closest('details:not([open])')){if(e!==d&&!d.querySelector(':scope > summary')?.contains(e))return true;}return false;};
  const visible=e=>!!e&&!!e.getClientRects().length&&
    !e.closest('[hidden],[inert]')&&
-   getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none'&&
-   !([...document.querySelectorAll('details:not([open])')].some(d=>d.contains(e)&&!d.querySelector('summary')?.contains(e)));
+   getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none'&&!closedAncestor(e);
  const surface=e=>e.closest('#atlasPersistentLegend,#mapModeHelp')?'legend':
    e.closest('.leaflet-tooltip,.leaflet-popup')?'map-bubble':
    e.closest('.major-story-article')?'story':
@@ -121,7 +125,7 @@ with sync_playwright() as pw:
     page = browser.new_page(viewport={"width":1780,"height":1020})
     page.set_default_timeout(15000)
     findings, errors, coverage, positives = [], [], [], []
-    seen = set()
+    seen, photographed = set(), set()
     def snapshot(label):
         page.screenshot(path=str(OUT/f"{TAG}-{label}.png"))
     def inspect(label):
@@ -130,7 +134,10 @@ with sync_playwright() as pw:
         page.wait_for_timeout(150)
         year = page.evaluate("atlasStoryBridge.currentYear()")
         for row in page.evaluate(SCAN):
-            rules = classify(row["value"], row["surface"])
+            surface = row["surface"]
+            if label.startswith("route-") and surface in ("dossier","map-bubble"):
+                surface = "route-hover" if surface=="map-bubble" else "route-dossier"
+            rules = classify(row["value"], surface)
             if not rules:
                 continue
             key = (label, row["surface"], row["kind"], row["value"])
@@ -141,8 +148,9 @@ with sync_playwright() as pw:
             findings.append(row)
             # Keep the first rendered instance of each exact leak and surface.
             unique = (row["surface"],row["value"])
-            if sum((x["surface"],x["value"])==unique for x in findings)==1 and len(findings)<160:
-                name=f"leak-{len(findings)}"
+            if unique not in photographed and len(photographed)<160:
+                photographed.add(unique)
+                name=f"leak-{len(photographed)}"
                 row["screenshot"]=f"{TAG}-{name}.png"
                 snapshot(name)
     def attempt(label, callback):
@@ -185,6 +193,12 @@ with sync_playwright() as pw:
             field.fill("ATLAS98-NO-MATCH-8247")
             inspect(f"search-empty-{y}")
             field.fill("")
+            archive=page.locator("#showFullChapterArchive")
+            archive.check()
+            field.fill("英国")
+            inspect(f"search-full-chapter-{y}")
+            field.fill("")
+            archive.uncheck()
         rows=page.locator("#eventList [data-eid]")
         if rows.count():
             row=rows.first
@@ -216,12 +230,59 @@ with sync_playwright() as pw:
                     open_details(page.locator("#dossierBody"),f"marker-expanded-{y}")
                     reset()
                 break
+    def area_probe(y):
+        # Reuse Atlas44/46 documented geometry and actual physical pointer,
+        # including the single Newfoundland case and overlapping Havana.
+        jump(y)
+        if y==1610:
+            page.wait_for_function("window.historicOverlapDossier?.getAudit?.()?.liveAreas>0")
+            loc=page.evaluate("""()=>{
+              const host=window.__historicOverlapHost,api=window.historicOverlapDossier;
+              const f=host.visibleAreaFeatures().find(x=>x.feature.id==='claim-newfoundland-island-1610');
+              if(!f)return null;
+              const ring=f.feature.geometry.coordinates[0],xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);
+              let best=null;
+              for(let i=1;i<18;i++)for(let j=1;j<18;j++){
+                const lon=Math.min(...xs)+(Math.max(...xs)-Math.min(...xs))*i/19,lat=Math.min(...ys)+(Math.max(...ys)-Math.min(...ys))*j/19;
+                const inside=ring.reduce((v,a,k)=>{const b=ring[(k+ring.length-1)%ring.length];return ((a[1]>lat)!==(b[1]>lat)&&lon<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1])+a[0])?!v:v},false);
+                if(!inside)continue;
+                const hits=api.hitCountAt(lat,lon);
+                if(hits&&(!best||hits<best.hits))best={lat,lon,hits};
+              }return best;
+            }""")
+            assert loc,"Newfoundland documented area unavailable"
+            lat,lon,zoom,api,need=loc["lat"],loc["lon"],6,"historicOverlapDossier",1
+        else:
+            page.wait_for_function("window.eighteenthOverlapDossier?.getAudit?.()?.loaded")
+            lat,lon,zoom,api,need=23.141081,-82.349694,16,"eighteenthOverlapDossier",2
+        page.evaluate("([a,b,z])=>window.__eighteenthSpatialHost.map.setView([a,b],z,{animate:false})",[lat,lon,zoom])
+        page.wait_for_timeout(250)
+        q=page.evaluate("""([lat,lon,name,need])=>{
+          const host=window.__eighteenthSpatialHost,map=host.map,api=window[name];
+          const p=map.latLngToContainerPoint([lat,lon]),r=map.getContainer().getBoundingClientRect();
+          for(const dx of [0,24,-24,40,-40,64,-64])for(const dy of [0,24,-24,40,-40,64,-64]){
+            const local=L.point(p.x+dx,p.y+dy),x=r.left+local.x,y=r.top+local.y;
+            if(x<r.left+20||x>r.right-20||y<r.top+20||y>r.bottom-20)continue;
+            const el=document.elementFromPoint(x,y),ll=map.containerPointToLatLng(local);
+            if(el&&!el.closest('.leaflet-marker-icon,.leaflet-control-container,.leaflet-tooltip,.leaflet-popup')&&api.hitCountAt(ll.lat,ll.lng)>=need)return {x,y};
+          }return null;
+        }""",[lat,lon,api,need])
+        assert q,(y,"no actual region pixel")
+        page.mouse.move(q["x"],q["y"]);page.wait_for_timeout(300)
+        inspect(f"area-hover-{y}")
+        page.mouse.click(q["x"],q["y"])
+        page.wait_for_function("([a,n])=>window[a].getAudit().open&&window[a].getAudit().selectedCount>=n",arg=[api,need])
+        inspect(f"area-dossier-{y}")
+        open_details(page.locator("#dossierBody"),f"area-expanded-{y}")
+        reset()
     def year_case(y):
         jump(y)
         inspect(f"year-{y}")
         if y%10==0 or y in (1497,1599,1699,1799,1899,1999):
             open_details(page.locator("#sidebar"),f"sidebar-expanded-{y}")
             sidebar_probe(y)
+        if y in (1610,1762):
+            area_probe(y)
     def story_case(meta):
         sid=meta["id"]
         article=load(meta.get("article_file") or meta["file"])
@@ -288,9 +349,41 @@ with sync_playwright() as pw:
             page.locator(f'#dossierBody [data-route-choice="{rid}"]').click()
         page.wait_for_function("id=>atlasStoryBridge.selectedEventId()===id",arg=rid)
         inspect(f"route-dossier-{rid}")
-        open_details(page.locator("#dossierBody"),f"route-expanded-{rid}")
+        body=page.locator("#dossierBody")
+        open_details(body,f"route-expanded-{rid}")
+        text=body.inner_text()
+        url_list=body.locator("a.source-link").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")
+        # These positives are independently demonstrated in merged #836's
+        # actual desktop pointer run, not manufactured for this test.
+        route_positive={
+            "B19-1866-GREAT-EASTERN-VALENTIA-HEARTS-CONTENT":(["具体时刻有差异","7月27日","7月28日"],"https://atlantic-cable.co.uk/Article/1866Deane/index.htm"),
+            "B17-1793-HINDOSTAN-CHUSAN-TAKU":(["异文","4/5日","礼仪争议"],"https://searcharchives.bl.uk/catalog/032-002088573"),
+            "B16-1948-EMPIRE-WINDRUSH-TRINIDAD-TILBURY":(["异文","6月21日","6月22日"],"https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/postwar-caribbean-migration/"),
+        }
+        if rid in route_positive:
+            phrases,url=route_positive[rid]
+            for phrase in phrases:
+                assert phrase in text,(rid,"historical variant lost",phrase)
+                positives.append({"route":rid,"phrase":phrase})
+            assert url in url_list,(rid,"archival source URL lost",url)
+            positives.append({"route":rid,"source_url":url})
+            snapshot("positive-"+rid)
+        if route.get("source_ids"):
+            assert url_list,(rid,"route source links lost")
         reset()
     try:
+        # Isolated browser scanner negative/positive controls. These are not
+        # counted as findings from the real site and never touch production DOM.
+        fixture=browser.new_page(viewport={"width":1780,"height":1020})
+        fixture.set_content('<p>航线为<span>方向示意</span>，缺段表示同一航次该段航路不详。</p><button aria-label="史料独立复核尚未完成">历史档案</button><details><summary>来源</summary><p>未读手稿原页</p></details><p>两种数字各有出处。</p>')
+        rows=fixture.evaluate(SCAN)
+        assert any(x["kind"]=="block" and classify(x["value"]) for x in rows),"split visible negative escaped"
+        assert any(x["kind"]=="aria-label" and classify(x["value"]) for x in rows),"a11y negative escaped"
+        assert not any("未读手稿原页" in x["value"] for x in rows),"closed details incorrectly counted"
+        assert any("两种数字各有出处" in x["value"] and not classify(x["value"]) for x in rows),"historical positive lost"
+        fixture.locator("summary").click()
+        assert any("未读手稿原页" in x["value"] and classify(x["value"]) for x in fixture.evaluate(SCAN)),"expanded negative escaped"
+        fixture.close()
         page.goto(BASE+"?year=1497",wait_until="domcontentloaded",timeout=90000)
         ready(1497)
         assert int(page.locator("#jumpYear").get_attribute("max"))>=1999,"ordinary reader cap below 1999"
