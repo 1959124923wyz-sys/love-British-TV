@@ -395,6 +395,66 @@ def natal_calendar(browser,url,name):
         shot(p,name+"-1900")
     finally:ctx.close()
 
+
+def refresh_and_permissions(browser,url,name,finder=False,w=1440,h=900,touch=False):
+    """Original share/refresh contract from a real search-selected article."""
+    from urllib.parse import urlsplit,parse_qs,urlencode
+    ctx,p=new_page(browser,w,h,touch)
+    try:
+        p.goto(url,wait_until="domcontentloaded",timeout=90000);ready(p)
+        eid="E19-T03-1860-TRURO"
+        if finder:
+            open_finder(p,touch)
+            query(p,"纳塔尔",None,touch)
+            result=f'[data-atlas-finder-topic="{NATAL}"]'
+            p.locator(result).wait_for()
+            assert year(p)==1497
+            assert p.locator(result).get_attribute("data-atlas-finder-year")=="1860"
+            eid=p.locator(result).get_attribute("data-atlas-finder-event")
+            assert eid in NATAL_EVENTS
+            click(p,result,touch)
+        else:
+            p.locator("#jumpYear").fill("1860");p.locator("#jumpYear").press("Enter")
+            p.wait_for_function("atlasStoryBridge.currentYear()===1860")
+            if w<=680 and not visible(p,"#seventeenthEventSearch"):click(p,"#mobileEventsToggle",touch)
+            p.locator("#seventeenthEventSearch").fill("纳塔尔")
+            click(p,f'#eventList [data-eid="{eid}"]',touch)
+        selected(p,eid)
+        open_story(p,NATAL,touch)
+        sec=p.locator("#story-section-T03-20");sec.scroll_into_view_if_needed()
+        # Read at a nonzero scroll and preserve the real existing story URL.
+        body=p.locator("#dossierBody")
+        before=body.evaluate("(e)=>e.scrollTop")
+        share=p.url;params=parse_qs(urlsplit(share).query)
+        assert before>0 and params.get("story")==[NATAL] and params.get("event")==[eid] and params.get("year")==["1860"],(name,before,share)
+        shot(p,name+"-before-refresh")
+        p.reload(wait_until="domcontentloaded");ready(p,1860)
+        p.locator(f'.major-story-article[data-story-id="{NATAL}"]').wait_for(state="visible",timeout=60000)
+        p.wait_for_function("s=>Math.abs(document.getElementById('dossierBody').scrollTop-s)<=4",arg=before)
+        shot(p,name+"-after-refresh")
+        report("REFRESH_RESUMES_ARTICLE",case=name,event=eid,year=year(p),before=before,after=body.evaluate("(e)=>e.scrollTop"))
+        return_archive(p,eid,1860,touch)
+        # Actual published index entries must be kept separate from unapproved topics.
+        if finder:
+            open_finder(p,touch)
+            assert p.locator("#atlasTopicQuery").input_value()=="" # query is session-page state, not a new persistence feature
+            denied=[("鸦片","E19-OPIUM-TRADE-CRISIS"),("贝宁","E19-BENIN-PALACE-LOOTING"),("缅甸","E19-BURMA-THIRD-WAR"),("圆明园","E19-PEKING-LOOT-AND-CONVENTION")]
+            for term,tid in denied:
+                query(p,term,None,touch)
+                assert not p.locator(f'[data-atlas-finder-topic="{tid}"]').count(),tid
+                assert year(p)==1860
+            click(p,"#atlasTopicFinderClose",touch)
+            # Existing ordinary share URL must also reject unpublished records.
+        p.goto(url+"?"+urlencode({"year":1839,"story":"E19-OPIUM-TRADE-CRISIS","event":"E19-OP-1839-PATNA-MONOPOLY"}),wait_until="domcontentloaded")
+        ready(p,1839)
+        assert not p.locator('.major-story-article[data-story-id="E19-OPIUM-TRADE-CRISIS"]').count()
+        report("UNAPPROVED_STORY_BLOCKED",case=name,finder_queries=4 if finder else 0,direct_share=True)
+    except Exception:
+        try:shot(p,name+"-failure")
+        except Exception:pass
+        raise
+    finally:ctx.close()
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
     failures=[]
@@ -403,6 +463,10 @@ with sync_playwright() as pw:
         ("paired-keyboard-candidate",lambda:paired_keyboard(browser,CANDIDATE,"paired-keyboard-candidate",True)),
         ("calendar-baseline",lambda:natal_calendar(browser,BASE,"calendar-baseline")),
         ("calendar-candidate",lambda:natal_calendar(browser,CANDIDATE,"calendar-candidate")),
+        ("refresh-baseline",lambda:refresh_and_permissions(browser,BASE,"refresh-baseline")),
+        ("refresh-candidate",lambda:refresh_and_permissions(browser,CANDIDATE,"refresh-candidate",True)),
+        ("refresh-narrow",lambda:refresh_and_permissions(browser,CANDIDATE,"refresh-narrow",True,640,850)),
+        ("refresh-touch",lambda:refresh_and_permissions(browser,CANDIDATE,"refresh-touch",True,390,844,True)),
         ("baseline-desktop",lambda:baseline(browser,BASE,"baseline-desktop",1440,900)),
         ("baseline-narrow",lambda:baseline(browser,BASE,"baseline-narrow",640,850)),
         ("baseline-keyboard",lambda:baseline(browser,BASE,"baseline-keyboard",1440,900,keyboard=True)),
