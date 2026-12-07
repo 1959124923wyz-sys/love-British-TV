@@ -4,10 +4,10 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const main='b6d5e6ba943da7a963a674f4e082ff204c8e5eb2';
 const manifestPath='docs/qa/editor97-public-copy-1800-1999-exact-edits.json';
-const manifestBlob='89752dcac135c38756a9c36633ca066f12f2cedd';
+const manifestBlob='826acd64d070eb95381a7683cff000a72f539c21';
 assert.equal(execFileSync('git',['hash-object',manifestPath],{encoding:'utf8'}).trim(),manifestBlob,'Editor97 exact allowance manifest changed');
 const manifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'));
-assert.equal(manifest.base,main);assert.equal(manifest.edits.length,137);
+assert.equal(manifest.base,main);assert.equal(manifest.edits.length,147);
 const gitText=(sha,p)=>execFileSync('git',['show',sha+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
 const snapshot=(sha,p)=>JSON.parse(gitText(sha,p));
 const mainData=p=>snapshot(main,p);
@@ -37,7 +37,7 @@ function expectedRaw(path,before){
  for(const e of editsFor(path)){
   let old=JSON.stringify(e.old),next=JSON.stringify(e.new);
   // Preserve the evidence claim with the identical old heading.
-  if(path.endsWith('e20-t047-tanganyika-land-sisal-meru-petition-1916-1961.json')&&JSON.stringify(e.locator)===JSON.stringify(['sections','11','heading'])){old='"heading": '+old;next='"heading": '+next;}
+  if((path.endsWith('e20-t047-tanganyika-land-sisal-meru-petition-1916-1961.json')&&JSON.stringify(e.locator)===JSON.stringify(['sections','11','heading']))||(path.endsWith('e20-t098-collections-provenance-and-restitution-1900-1999.json')&&JSON.stringify(e.locator)===JSON.stringify(['sections','10','heading']))){old='"heading": '+old;next='"heading": '+next;}
   assert.equal(raw.split(old).length,2,path+' exact raw token must occur once');
   raw=raw.replace(old,next);
  }
@@ -94,6 +94,6 @@ if(require.main===module){
  assert.throws(()=>expectedData(path,wrong),/old text must match/);
  const candidate=expectedData(path,b);candidate.events[Number(e.locator[1])].lat=999;
  assert.notDeepEqual(candidate,expectedData(path,b),'unauthorized coordinate mutation must fail');
- console.log('PASS Editor97/103 pinned 137 exact allowances, all other JSON conserved; negative old-text and coordinate controls');
+ console.log('PASS Editor97/103 pinned 147 exact allowances, all other JSON conserved; negative old-text and coordinate controls');
 }
 module.exports={main,gitText,snapshot,mainData,expectedData,expectedRaw,expectedFiscalTest,expectedFiscalWorkflow,expectedHoimaTest};

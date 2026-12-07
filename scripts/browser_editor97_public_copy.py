@@ -120,6 +120,12 @@ try:
                         assert any('NGA地名档案｜Diego Garcia环礁' in s['label'] and '既有T44' not in s['label'] for s in b['sources'])
                     if topic.startswith('E20-T081-'):
                         assert any('糖厂、移民证件与殖民公报' in h for h in b['headings'])
+                    if topic.startswith('E19-T22-'):
+                        assert '七千卢比赔款' in b['text'] and '每户两卢比年税' in b['text']
+                    if topic.startswith('E19-T24-'):
+                        assert '2月16日在威廉堡' in b['text'] and '灯塔工程' in b['text']
+                    if topic.startswith('E20-T098-'):
+                        assert '归还请求与源社群的行动' in b['headings'] and '如何读这张地图' not in b['headings']
                     if topic.startswith('E19-T08-'):
                         assert '1897年6月14日' in b['text'] and '五十年' in b['text'] and '不能直接取当今国境线' not in b['text']
                     if topic.startswith('E20-T047-'):
