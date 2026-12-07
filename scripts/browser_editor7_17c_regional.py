@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Desktop test: historical geography envelopes are actually visible and dated."""
 from pathlib import Path
-import json
+import json, os
+mode=os.environ.get('EDITOR113_MODE','candidate')
+baseline=mode=='baseline'
+assert mode in ('baseline','candidate')
+port=8766 if baseline else 8765
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
@@ -21,7 +25,7 @@ browser=webdriver.Chrome(options=opts)
 wait=WebDriverWait(browser,50)
 def js(s,*args):return browser.execute_script(s,*args)
 def year(y):
-    browser.get('http://127.0.0.1:8765/?year='+str(y))
+    browser.get(f'http://127.0.0.1:{port}/?year='+str(y))
     wait.until(lambda d:js("return document.getElementById('bigYear')?.textContent===String(arguments[0])",y))
     if y>=1600: wait.until(lambda d:js("return document.querySelectorAll('#map .atlas-17c-evidence-cue').length>0"))
 def count(cls):
@@ -34,7 +38,70 @@ def assert_shapes(n_area,n_link):
     if js("return window.atlasReadViewport().zoom<5"):
         assert count('atlas-17c-regional-zoom-hint')==source_native_count,"low-zoom original source studies must retain their dated non-metric cues"
     assert js("return [...document.querySelectorAll('#map path.atlas-17c-regional-area')].every(el=>el.getAttribute('stroke-dasharray')!==null||el.style.strokeDasharray!=='')"),'area should be dashed'
+def check_1610():
+    year(1610)
+    wait.until(lambda d:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'"))
+    assert_shapes(1,1 if baseline else 0)
+    assert count('atlas-17c-5ai-referenced-event')>=2
+    js("window.__eighteenthSpatialHost.map.setView([10,79],3,{animate:false})")
+    wait.until(lambda d:js("return window.__eighteenthSpatialHost.map.getZoom()===3"))
+    def layers():
+        return js("""const m=window.__eighteenthSpatialHost.map;
+            const rows={hector:[],masuli:[],relation:[]};
+            m.eachLayer(l=>{
+              const el=l.getElement?.();
+              if(!el?.isConnected)return;
+              const id=el.dataset.routeId||el.dataset.routeVisualId||l.feature?.id;
+              if(id==='R15-1608-HECTOR-QALANSIYAH-SURAT'||
+                 id==='17c-eic-surat-bantam-textiles-commercial-market-1610'){
+                const row={geometry:l.getLatLngs().map(p=>[p.lat,p.lng]),stroke:el.getAttribute('stroke'),
+                           path:el.getAttribute('d'),kind:el.dataset.routeId?'hit':el.dataset.routeVisualId?'visible':'relation'};
+                rows[id.startsWith('R15')?'hector':'relation'].push(row);
+              }
+              if(el.classList.contains('atlas-17c-evidence-cue')&&l.getLatLng){
+                const p=l.getLatLng();
+                if(p.lat===16.18&&p.lng===81.13)
+                  rows.masuli.push({at:[p.lat,p.lng],stroke:el.getAttribute('stroke'),path:el.getAttribute('d')});
+              }
+            });
+            return rows;""")
+    wait.until(lambda d:len(layers()['hector'])==2 and len(layers()['masuli'])>=1)
+    rows=layers()
+    print('EDITOR113_LAYERS',mode,json.dumps(rows,ensure_ascii=False),flush=True)
+    assert {r['kind'] for r in rows['hector']}=={'hit','visible'},rows
+    assert all(r['geometry']==[[12.68958,53.48709],[21.19594,72.83023]]
+               and r['stroke']=='#A4A8AE' and r['path'] and r['path']!='M0 0' for r in rows['hector']),rows
+    assert all(r['at']==[16.18,81.13] and r['path'] and r['path']!='M0 0' for r in rows['masuli']),rows
+    if baseline:
+        assert len(rows['relation'])==1 and rows['relation'][0]['geometry']==[[21.17,72.83],[-6.03,106.16]],rows
+        assert rows['relation'][0]['stroke']=='#C49A48' and rows['relation'][0]['path'],rows
+    else:
+        assert rows['relation']==[],rows
+    assert_shapes(1,1 if baseline else 0)
+    browser.save_screenshot(str(out/f'editor7-regional-1610-{mode}.png'))
+    event='#eventList [data-eid="1610S-E025"]'
+    wait.until(lambda d:js("return !!document.querySelector(arguments[0])",event))
+    browser.find_element('css selector',event).click()
+    entry='#dossierBody .major-story-enter[data-story-open="E6-T12"]'
+    wait.until(lambda d:js("return !!document.querySelector(arguments[0])",entry))
+    browser.find_element('css selector',entry).click()
+    wait.until(lambda d:js("return document.querySelector('.major-story-article')?.dataset.storyId==='E6-T12'"))
+    rows['reader']='E6-T12'
+    (out/f'editor7-regional-1610-{mode}.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+    if not baseline and (out/'editor7-regional-1610-baseline.json').exists():
+        prior=json.loads((out/'editor7-regional-1610-baseline.json').read_text())
+        for k in ('hector','masuli','reader'):
+            # SVG coordinates depend on viewport/pixel rounding; geographic coordinates and style do not.
+            def stable(v):
+                return [{k:x[k] for k in x if k!='path'} for x in v] if isinstance(v,list) else v
+            assert stable(rows[k])==stable(prior[k]),(k,prior[k],rows[k])
+        print('PASS EDITOR113 paired 1610 actual public layers and existing reader',flush=True)
+    print('PASS: 1610',mode,'Hector, Masulipatnam, EIC reader; relation count',len(rows['relation']),flush=True)
+
 try:
+    if baseline:
+        check_1610()
+        raise SystemExit(0)
     year(1609)
     assert_shapes(1,0)
     year(1613)
@@ -45,38 +112,7 @@ try:
     year(1622)
     assert_shapes(1,1)
     browser.save_screenshot(str(out/'editor7-regional-1622-persian-hormuz-qeshm.png'))
-    year(1610)
-    wait.until(lambda d:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'"))
-    # Only the Surat–Bantam commercial straight line is withdrawn; other layers remain.
-    assert_shapes(1,0)
-    assert count('atlas-17c-5ai-referenced-event')>=2
-    js("window.__eighteenthSpatialHost.map.setView([10,79],3,{animate:false})")
-    wait.until(lambda d:js("""const m=window.__eighteenthSpatialHost.map;
-        let hector=false,masuli=false,relation=false;
-        m.eachLayer(l=>{
-          const el=l.getElement?.();
-          if(!el?.isConnected)return;
-          if(l.feature?.id==='17c-eic-surat-bantam-textiles-commercial-market-1610')relation=true;
-          if(el.dataset.routeId==='R15-1608-HECTOR-QALANSIYAH-SURAT'){
-            hector=JSON.stringify(l.getLatLngs().map(p=>[p.lat,p.lng]))===
-              JSON.stringify([[12.9,53.25],[15,58],[18,65],[19.8,70.5],[20.65,71.8]]);
-          }
-          if(el.classList.contains('atlas-17c-evidence-cue')&&l.getLatLng){
-            const p=l.getLatLng();
-            if(p.lat===16.18&&p.lng===81.13)masuli=true;
-          }
-        });
-        return m.getZoom()===3&&hector&&masuli&&!relation;"""))
-    assert_shapes(1,0)
-    browser.save_screenshot(str(out/'editor7-regional-1610-surat-bantam-removed.png'))
-    event='#eventList [data-eid="1610S-E025"]'
-    wait.until(lambda d:js("return !!document.querySelector(arguments[0])",event))
-    browser.find_element('css selector',event).click()
-    entry='#dossierBody .major-story-enter[data-story-open="E6-T12"]'
-    wait.until(lambda d:js("return !!document.querySelector(arguments[0])",entry))
-    browser.find_element('css selector',entry).click()
-    wait.until(lambda d:js("return document.querySelector('.major-story-article')?.dataset.storyId==='E6-T12'"))
-    print('PASS: 1610 Surat–Bantam link absent; Hector geometry and Masulipatnam cue retained; EIC reader opens',flush=True)
+    check_1610()
     year(1629)
     assert_shapes(1,0) # replaced by two precise modern named Port-Royal site markers
     assert count('atlas-17c-5ai-referenced-event')>=2

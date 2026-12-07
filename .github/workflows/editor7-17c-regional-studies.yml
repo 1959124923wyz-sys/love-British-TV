@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - run: node --check app.js
       - run: node scripts/test_editor7_17c_regional_studies.js
       - run: node scripts/test_editor6_17c_spatial_batch01.js
@@ -25,10 +27,19 @@ jobs:
       - run: pip install selenium
       - name: Check actual research envelope and commerce line rendering
         run: |
-          python -m http.server 8765 &
+          base="$(mktemp -d)/site"
+          git worktree add --detach "$base" 034a56e0e5bbf421ff77403a67cfc5e93f5a6fe6
+          python -m http.server 8766 --bind 127.0.0.1 --directory "$base" >/tmp/editor113-base.log 2>&1 &
+          bp=$!
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/editor113-candidate.log 2>&1 &
+          cp=$!
+          trap 'kill "$bp" "$cp" 2>/dev/null || true; git worktree remove --force "$base"' EXIT
+          EDITOR113_MODE=baseline python scripts/browser_editor7_17c_regional.py
           python scripts/browser_editor7_17c_regional.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: editor7-seventeenth-regional-dashed-zones
-          path: browser-smoke-results/editor7-regional-*.png
+          path: |
+            browser-smoke-results/editor7-regional-*.png
+            browser-smoke-results/editor7-regional-1610-*.json
