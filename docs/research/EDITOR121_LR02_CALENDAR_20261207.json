@@ -1,0 +1,269 @@
+{
+  "id": "LR02",
+  "status": "research_only",
+  "baseline": "f21ace17123b9d94864e117f8b7a69fc5d909a45",
+  "story_id": "E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS",
+  "section_id": "finance",
+  "article_file": "data/stories/serial/e19-t26-opium-wars-china-treaty-ports-1839-1899.json",
+  "source": {
+    "id": "E19-LR02-DOC1837",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Documents_relating_to_opium%2C_%26c_%28IA_b28748827%29.pdf#page=87",
+    "printed_page": 79,
+    "pdf_page": 87,
+    "table": "III",
+    "column": "Chests from Bombay",
+    "date_column": "Seasons",
+    "measure": "estimated_trade_exports_chests",
+    "direction": [
+      "Bombay",
+      "China"
+    ],
+    "endpoints": [
+      {
+        "name": "Bombay",
+        "scope": "port"
+      },
+      {
+        "name": "China",
+        "scope": "region"
+      }
+    ]
+  },
+  "season_rows": [
+    {
+      "season_label": "1821",
+      "bombay_chests": 1600,
+      "locator": "p.79 Table III, Seasons 1821, Chests from Bombay"
+    },
+    {
+      "season_label": "1822",
+      "bombay_chests": 1600,
+      "locator": "p.79 Table III, Seasons 1822, Chests from Bombay"
+    },
+    {
+      "season_label": "1823",
+      "bombay_chests": 1500,
+      "locator": "p.79 Table III, Seasons 1823, Chests from Bombay"
+    },
+    {
+      "season_label": "1824",
+      "bombay_chests": 1500,
+      "locator": "p.79 Table III, Seasons 1824, Chests from Bombay"
+    },
+    {
+      "season_label": "1825",
+      "bombay_chests": 2500,
+      "locator": "p.79 Table III, Seasons 1825, Chests from Bombay"
+    },
+    {
+      "season_label": "1826",
+      "bombay_chests": 2500,
+      "locator": "p.79 Table III, Seasons 1826, Chests from Bombay"
+    },
+    {
+      "season_label": "1827",
+      "bombay_chests": 2980,
+      "locator": "p.79 Table III, Seasons 1827, Chests from Bombay"
+    },
+    {
+      "season_label": "1828",
+      "bombay_chests": 2820,
+      "locator": "p.79 Table III, Seasons 1828, Chests from Bombay"
+    },
+    {
+      "season_label": "1829",
+      "bombay_chests": 3502,
+      "locator": "p.79 Table III, Seasons 1829, Chests from Bombay"
+    },
+    {
+      "season_label": "1830",
+      "bombay_chests": 3720,
+      "locator": "p.79 Table III, Seasons 1830, Chests from Bombay"
+    },
+    {
+      "season_label": "1831",
+      "bombay_chests": 4700,
+      "locator": "p.79 Table III, Seasons 1831, Chests from Bombay"
+    },
+    {
+      "season_label": "1832",
+      "bombay_chests": 11000,
+      "locator": "p.79 Table III, Seasons 1832, Chests from Bombay"
+    },
+    {
+      "season_label": "1833",
+      "bombay_chests": null,
+      "locator": "p.79 Table III, Seasons 1833, Chests from Bombay"
+    },
+    {
+      "season_label": "1834",
+      "bombay_chests": 8985,
+      "locator": "p.79 Table III, Seasons 1834, Chests from Bombay"
+    },
+    {
+      "season_label": "1835",
+      "bombay_chests": 7337,
+      "locator": "p.79 Table III, Seasons 1835, Chests from Bombay"
+    },
+    {
+      "season_label": "1836",
+      "bombay_chests": 8224,
+      "locator": "p.79 Table III, Seasons 1836, Chests from Bombay"
+    }
+  ],
+  "valid_years": [],
+  "calendar_mapping": null,
+  "segments": [],
+  "observations": [],
+  "receiving_context": {
+    "source_id": "E19-LR02-MORSE",
+    "locator": "vol. IV pp.272–274, Canton season 1831, online transcription",
+    "start": "1831-04-01",
+    "end": "1832-03-31",
+    "areas": [
+      "Lintin",
+      "Macao"
+    ],
+    "origin_port": "not_identified_per_delivery",
+    "notes": "Malwa deliveries, not Bombay-only matched arrivals. Not linked numerically to Table III."
+  },
+  "exclusions": [
+    "Damaun column and combined total",
+    "1833 Bombay missing, not zero or combined total",
+    "1837 note outside Table III, mixed estimate/passes/export",
+    "season labels not established as calendar departure years",
+    "no berth, ship, arrival count or intermediate call inferred"
+  ],
+  "transcription_notes": [
+    "Original image overrides text extraction; 1834 Bombay 8,985 and 1836 Bombay 8,224 in scan.",
+    "Some printed combined sums do not agree with the separate columns (1823–26, 1828); no correction or subtraction used.",
+    "Table note: through 1832 Bombay Price Current 23 March 1833, via Phipps p.235; subsequent rows from other sources."
+  ],
+  "release_blockers": [
+    "Map contract at requested base requires named-vessel observations; #869/#875 annual format is separate, and must not be simulated as approval.",
+    "Find Bombay-specific season start/end convention and actual departures (not merely Canton delivery season); or separately documented exact dated origin-destination evidence.",
+    "Regional China endpoint only; a Pearl River destination needs evidence pairing Bombay shipments to receiving region for the corresponding records.",
+    "Only after these checks use existing dashed regional schematic, existing T26 finance link, and physical water-only/browser gates; no new UI."
+  ],
+  "editor121_research": {
+    "table_image_rechecked": true,
+    "table_note_1837": {
+      "locator": "p.79 note, not Table III",
+      "as_of": "1837-06-01",
+      "bombay_export_to_china_chests": 16122,
+      "bombay_passes_chests": 19754,
+      "source": "Macaista Imparcial 26 July as quoted",
+      "date_scope": "cumulative by date; starting date not specified in this note"
+    },
+    "weekly_exports": [
+      {
+        "issue": "1837-06-24",
+        "printed_page": 630,
+        "pdf_page": 4,
+        "start": "1837-06-14",
+        "end": "1837-06-20",
+        "chests": 213,
+        "cumulative_start": "1836-11-22",
+        "cumulative_end": "1837-06-20",
+        "cumulative_chests": 16851.5,
+        "destination": null,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Bombay_Courier%2C_24_June_1837_%28IA_dli.granth.3117%29.pdf#page=4",
+        "image_checked": true
+      },
+      {
+        "issue": "1837-10-28",
+        "printed_page": 820,
+        "pdf_page": 2,
+        "start": "1837-10-18",
+        "end": "1837-10-24",
+        "chests": 56,
+        "cumulative_start": "1836-11-22",
+        "cumulative_end": "1837-10-24",
+        "cumulative_chests": 19090.5,
+        "destination": null,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Bombay_Courier%2C_28_October_1837_%28IA_dli.granth.3165%29.pdf#page=2",
+        "image_checked": true
+      },
+      {
+        "issue": "1839-01-12",
+        "printed_page": 24,
+        "pdf_page": 2,
+        "start": "1839-01-02",
+        "end": "1839-01-08",
+        "chests": 434,
+        "cumulative_start_as_printed": "1838-10-16",
+        "cumulative_end": "1839-01-08",
+        "cumulative_chests": 6916.5,
+        "prior_cumulative_through": "1839-01-01",
+        "prior_cumulative_chests": 6482.5,
+        "destination": null,
+        "agent_date_as_printed": "1838-01-09",
+        "note": "Issue 1839, signed 1838 in scan; later issue reports export start 1838-11-08; no correction or cross-year allocation",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Bombay_Courier%2C_12_January_1839_%28IA_dli.granth.3198%29.pdf#page=2",
+        "image_checked": true
+      },
+      {
+        "issue": "1839-02-02",
+        "printed_page": 70,
+        "pdf_page": 2,
+        "start": "1839-01-23",
+        "end": "1839-01-29",
+        "chests": 200,
+        "cumulative_start": "1838-11-08",
+        "cumulative_end": "1839-01-29",
+        "cumulative_chests": 7796,
+        "destination": null,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Bombay_Courier%2C_2_February_1839_%28IA_dli.granth.3207%29.pdf#page=2",
+        "image_checked": true
+      },
+      {
+        "issue": "1839-04-13",
+        "pdf_page": 1,
+        "start": "1839-04-03",
+        "end": "1839-04-09",
+        "chests": 17,
+        "cumulative_start": "1838-11-08",
+        "cumulative_end": "1839-04-09",
+        "cumulative_chests": 8353,
+        "destination": null,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Bombay_Courier%2C_13_April_1839_%28IA_dli.granth.3234%29.pdf#page=1",
+        "image_checked": true
+      }
+    ],
+    "parliament": {
+      "url": "https://digital.soas.ac.uk/content/CB/00/00/01/90/00001/CB00000190_00001.pdf",
+      "verification": "SOAS indexed text; requested original page image redirected to acknowledgement",
+      "thacker": {
+        "printed_pages": [
+          60,
+          65
+        ],
+        "questions": [
+          "780–786",
+          "789–793",
+          "868–869",
+          "881–883"
+        ],
+        "person_arrival": "1839-02",
+        "purchase": "Bombay, Malwa",
+        "surrender": "1839-03-27",
+        "surrender_chests": 86,
+        "marks_counts": [
+          45,
+          41
+        ],
+        "destination_scope": "China, Canton-area commercial context; cargo outside city per Q793",
+        "departure_date": null,
+        "vessel": null,
+        "calendar_year_of_surrender": 1839,
+        "calendar_year_of_departure": null,
+        "source_bias": "merchant claimant; subsequent memorandum is his own statement"
+      },
+      "regional_context": {
+        "questions": "2001–2007",
+        "claim": "Bombay opium trade to Canton, Macao and other China places; occasional Straits shipments; no assignment of weekly quantities or exact dates"
+      }
+    },
+    "decision": "Repeated Bombay–China trade proven. 1839 dated receiving/surrender evidence specific to Bombay Malwa (Thacker); not a dated departure nor multiple matched calendar years. No port or annual route activation without independent evidence and existing contract approval."
+  }
+}
