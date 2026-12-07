@@ -54,7 +54,16 @@ with sync_playwright() as pw:
         assert not p.locator('#map [data-route-id="LR02"]').count()
         load(1837)
         cat=p.evaluate('atlasStoryBridge.publicRouteAuditCatalog()')
-        assert old==[x for x in cat if x['route']['id']!='LR02']
+        lr38=json.loads(Path('.github/qa/editor128-lr38-fixed-evidence.json').read_text(encoding='utf-8'))['registry'][0]
+        extra=[x for x in cat if x['route']['id']=='LR38']
+        added={'LR02'}
+        if extra:
+            assert not any(x['route']['id']=='LR38' for x in old)
+            assert extra==[{'year':1763,'mode':'rolling4','route':lr38['route']}]
+            live=ctx.request.get('http://127.0.0.1:8765/data/long-running-routes.json').json()
+            assert [x for x in live['sources'] if x['id'] in {q['id'] for q in lr38['sources']}]==lr38['sources']
+            added.add('LR38')
+        assert old==[x for x in cat if x['route']['id'] not in added]
         assert sum(x['route']['id']=='LR02' for x in cat)==1
         assert p.evaluate("matchMedia('(pointer:coarse)').matches")==TOUCH
         for y in (1836,1837,1838,1839,1840):

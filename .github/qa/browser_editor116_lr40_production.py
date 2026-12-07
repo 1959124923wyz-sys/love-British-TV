@@ -33,6 +33,13 @@ if lr02_rows:
     assert [s for s in F['catalog']['sources'] if s['id'] in {q['id'] for q in LR02['sources']}]==LR02['sources']
     SELECTED.add('LR02');PUBLISHED.add('LR02');ROUTES['LR02']=LR02['route']
     YEARS=sorted(set(YEARS)|{1836,1837,1838,1839})
+# LR38 is an exact independent candidate increment, never an old baseline route.
+LR38=json.loads(Path('.github/qa/editor128-lr38-fixed-evidence.json').read_text(encoding='utf-8'))['registry'][0]
+if any(r['id']=='LR38' for r in F['catalog']['routes']):
+    assert [r for r in F['catalog']['routes'] if r['id']=='LR38']==[LR38['route']]
+    assert [s for s in F['catalog']['sources'] if s['id'] in {q['id'] for q in LR38['sources']}]==LR38['sources']
+    SELECTED.add('LR38');PUBLISHED.add('LR38');ROUTES['LR38']=LR38['route']
+    YEARS=sorted(set(YEARS)|{1763,1769,1775,1776,1783,1784,1794,1795})
 LIVE={'routes':[r for r in F['catalog']['routes'] if r['id'] not in SELECTED]}
 OLD_IDS={r['id'] for r in LIVE['routes']}
 assert OLD_IDS==PUBLISHED-SELECTED

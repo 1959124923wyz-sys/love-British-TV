@@ -71,4 +71,21 @@ def expected_approved_route_calendar(baseline):
         assert 'LR10' not in expected[key]['oldRoutes'], (key,'unexpected old LR10')
         expected[key]['oldRoutes'].append('LR10')
         print('CALENDAR EXACT #873 LR10 ADDITION',key,flush=True)
+    # LR38 is absent from these historical snapshots. Preserve all other rows,
+    # ordering and eligibility; permit only its fixed observed years.
+    candidate=[r for r in live['routes'] if r['id']=='LR38']
+    if candidate:
+        from pathlib import Path
+        import hashlib
+        raw=Path('.github/qa/editor128-lr38-fixed-evidence.json').read_bytes()
+        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='4a9a881749119708790fbd0cb5170ae68bf42f13'
+        entry=json.loads(raw)['registry'][0]
+        assert candidate==[entry['route']]
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in entry['sources']}]==entry['sources']
+        for key,snapshot in expected.items():
+            year=int(key.rsplit('-',1)[-1])
+            assert 'LR38' not in snapshot['oldRoutes'],(key,'unexpected old LR38')
+            if year in entry['route']['valid_years']:
+                snapshot['oldRoutes'].append('LR38')
+                print('CALENDAR EXACT #886 LR38 ADDITION',key,flush=True)
     return expected
