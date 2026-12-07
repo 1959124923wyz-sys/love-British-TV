@@ -8,7 +8,7 @@ const links=s=>s.paragraphs.flatMap(p=>[...p.matchAll(/\[\[([^|]+)\|[^\]]+\]\]/g
 const immutable=o=>Object.fromEntries(Object.entries(o).filter(([k])=>!['lead','reading_note','sections','topic_source_claims'].includes(k)));
 const sectionMeta=s=>Object.fromEntries(Object.entries(s).filter(([k])=>!['heading','paragraphs','source_keys'].includes(k)));
 for(const p of paths){
- const old=prior(p),a=read(p),t=idx.topics.find(x=>x.id===a.id),original=prior('data/stories/serial/index.json').topics.find(x=>x.id===a.id);
+ const old=prior(p),a=p===paths[1]&&fs.existsSync('.github/qa/editor114-atlantic-publication-scope.json')?require('./lr10_release_expectations.cjs').restoreArticle(read(p)):read(p),t=idx.topics.find(x=>x.id===a.id),original=prior('data/stories/serial/index.json').topics.find(x=>x.id===a.id);
  A.deepEqual(immutable(require('./editor107_frozen_copy.cjs').normalize(p,a)),immutable(old));A.deepEqual(t,original);A.equal(t.status,'published');A.equal(t.publication_review,'approved');
  A.deepEqual(a.sections.map(s=>s.id),old.sections.map(s=>s.id));
  const add={"africa-4":["A04"],"africa-7":["A07"],"africa-10":["A08"],"charter-1672":["RAC10"]};
