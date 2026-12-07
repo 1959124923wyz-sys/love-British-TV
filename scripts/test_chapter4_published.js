@@ -67,7 +67,8 @@ assert.ok(app.includes("Math.min(availableYearCap(),requested)")&&app.includes("
 assert.ok(app.includes("if(year>=availableYearCap()){stopPlay();return;}")&&app.includes("if(year===before||year>=availableYearCap())stopPlay();"),'Autoplay must reach 1529 then stop');
 assert.ok(!app.includes('function renderMilestones()')&&!html.includes('id="milestoneDots"'),'Removed yellow timeline markers returned');
 assert.ok(app.includes("fullArchive||occurredByYear(e,year)"),'Chapter sidebar reveals future events');
-assert.ok(app.includes("if(!occurredByYear(r,year)||!$('toggleRoutes').checked)continue;"),'Routes have no year gate');
+const routeGate=app.split('function publicMapRoutesAtYear(')[1]?.split('function routeAuditCatalog(')[0]||'';
+assert.ok(routeGate.includes('(occurredByYear(r,atYear)&&(!Array.isArray(r.valid_years)||r.valid_years.includes(atYear)))')&&app.includes('const mapRoutes=publicMapRoutesAtYear(year,atlas,eventWindowMode17c);')&&app.includes("if(!$('toggleRoutes').checked)continue;"),'Routes have no year gate');
 assert.ok(app.includes("focusEventFromSidebar(item)"),'Double-click navigation missing');
 assert.ok(!app.includes('第四章（研究预览）'),'Public chapter still labelled research preview');
 console.log('PASS: fourth chapter published source provenance, 1520–1529 reveal and uninterrupted historic controls');
