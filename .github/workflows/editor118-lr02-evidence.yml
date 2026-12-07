@@ -1,0 +1,47 @@
+name: Editor118 LR02 evidence and T26 finance
+on:
+  pull_request:
+    paths:
+      - 'docs/research/EDITOR118_LR02_MALWA_20261207.*'
+      - '.github/qa/*editor118*'
+      - '.github/workflows/editor118-lr02-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  exact-scope:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: node .github/qa/test_editor118_lr02_evidence.cjs
+  real-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git worktree add --detach /tmp/editor118-baseline f21ace17123b9d94864e117f8b7a69fc5d909a45
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/editor118-baseline >/tmp/editor118-base.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/editor118-candidate.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python .github/qa/browser_editor118_lr02_evidence.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor118-desktop-evidence
+          path: browser-smoke-results/editor118-*
