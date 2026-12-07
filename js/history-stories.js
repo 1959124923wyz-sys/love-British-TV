@@ -24,7 +24,7 @@
   if(restoreFocus&&anchor?.isConnected)focusKeyboardReader(anchor);
  }
  // Inline map records without coordinates get a small non-modal summary.
- function showUnlocatedPreview(item,anchor,keyboard=false){
+ function showUnlocatedPreview(item,anchor){
   closePreview();
   const card=document.createElement('section');
   card.className='story-event-preview';
@@ -44,7 +44,6 @@
   const y=Math.max(margin,Math.min(window.innerHeight-h-margin,rect.bottom+12+h<window.innerHeight-margin?rect.bottom+12:rect.top-h-12));
   card.style.left=Math.round(x)+'px';
   card.style.top=Math.round(y)+'px';
-  if(keyboard)focusKeyboardReader(card.querySelector('[data-story-open-event]'));
  }
  function eventHeadline(item){return window.HistoryHeadlines?.eventTitle?.(item)||item?.name||'';}
  function storyHeadline(item){return window.HistoryHeadlines?.storyTitle?.(item)||item?.title||'';}
@@ -692,11 +691,11 @@
   if(anchor?.isConnected){const note=document.createElement('span');note.className='story-inline-action story-navigation-error';note.setAttribute('role','status');note.textContent=message;anchor.insertAdjacentElement('afterend',note);}
   return false;
  }
- function focusStoryEvent(item,anchor,keyboard=false){
+ function focusStoryEvent(item,anchor){
   if(!prepareStoryNavigation(item,anchor))return;
   readingScroll=activeBody().scrollTop;
   if(!Number.isFinite(item.lat)||!Number.isFinite(item.lng)||Math.abs(item.lat)>90||Math.abs(item.lng)>180){
-   showUnlocatedPreview(item,anchor,keyboard);
+   showUnlocatedPreview(item,anchor);
    return;
   }
   closePreview();
@@ -775,7 +774,7 @@
    cancelPendingClick();
    if(e.detail>1)return;
    const id=el.dataset.storyEvent||el.dataset.storyIndexEvent,anchor=el;
-   if(e.detail===0){focusStoryEvent(eventInMemory(id),anchor,keyboard);return;}
+   if(e.detail===0){focusStoryEvent(eventInMemory(id),anchor);if(keyboard&&preview)focusKeyboardReader(preview.querySelector('[data-story-open-event]'));return;}
    clickTimer=setTimeout(function(){clickTimer=null;if(anchor.isConnected&&activeBody().contains(anchor)&&!document.getElementById('workspace').classList.contains('dossier-collapsed'))focusStoryEvent(eventInMemory(id),anchor);},285);
   }
  });
