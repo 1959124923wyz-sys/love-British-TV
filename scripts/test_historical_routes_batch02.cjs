@@ -52,7 +52,7 @@ for(const [id,years,coords,archive,facts] of checks){
  assert(!r.source_ids.includes(id.startsWith('R03')?'R02B-BRISTOL-247':'R02B-BRISTOL-AC-MU-2-12D'));
  assertArchiveAndReaderFacts(r,[...facts,'方向示意','不是船舶实际航迹','经停']);
  assert(r.name.includes('→'));
- console.log('PASS',id,visible);
+ console.log('PASS',id,'historical facts and archive evidence');
 }
 const allowed=['app.js','index.html',file,'docs/research/HISTORICAL_ROUTES_BATCH02_20261206.md','scripts/test_historical_routes_batch02.cjs','scripts/browser_historical_routes_batch02.py','.github/workflows/historical-routes-batch02.yml'].sort();
 if(!descendant)assert.deepEqual(cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n').sort(),allowed,'No unrelated story, chronology, shared index or spatial mutation');

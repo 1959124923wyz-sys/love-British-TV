@@ -50,7 +50,7 @@ for(const [path,id,year,sourceAdd,story,events,coords,facts] of items){
  assert(r.source_ids.every(id=>n.sources.some(s=>s.id===id&&s.url.startsWith('https://'))));
  assert(n.sources.slice(o.sources.length).every(s=>r.source_ids.includes(s.id)));
  assertArchiveAndReaderFacts(r,[...facts,'方向示意','不是船舶实际航迹','经停']);
- console.log('PASS',id,'exact old data and approved event crosswalk; '+sourceAdd+' new sources; visible direction/track distinction');
+ console.log('PASS',id,'exact old data and approved event crosswalk; '+sourceAdd+' new sources; reader historical facts and archive evidence');
 }
 const docPath='docs/research/HISTORICAL_ROUTES_BATCH01_20261206.md',doc=fs.readFileSync(docPath,'utf8');
 assert.equal(doc,gitText(routeRelease,docPath),'first-batch original archive notes changed');

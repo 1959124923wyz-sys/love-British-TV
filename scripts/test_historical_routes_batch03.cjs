@@ -82,7 +82,7 @@ for(const [id,year,coords,purpose,sourceIds,facts] of checks){
  assert.deepEqual(r.source_ids,sourceIds.map(x=>'B03-'+x));assert(r.source_ids.every(id=>refs.get(id)?.url.startsWith('https://')));
  assertArchiveAndReaderFacts(r,[...facts,'方向示意','不是船舶实际航迹','经停','折点为海上方向示意，不是历史船位或停靠地点']);
  assert(r.name.includes('→'));
- console.log('PASS',id,visible);
+ console.log('PASS',id,'historical facts and archive evidence');
 }
 assert.equal(refs.get('B03-ROBSON-1752').url.endsWith('#page=107'),true);
 assert.equal(refs.get('B03-TNA-TEA').url,'https://www.nationalarchives.gov.uk/explore-the-collection/stories/request-for-compensation-for-the-boston-tea-party/');
