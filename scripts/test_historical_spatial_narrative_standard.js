@@ -51,7 +51,7 @@ for(const feature of [san,port,route,region]){
 assert.equal(region.geometry.type,'Polygon');
 assert.equal(region.properties.area_measurement_prohibited,true);
 assert.ok(!notes.records[r.id].geography.includes('坐标空值'));
-assert.ok(notes.records[r.id].geography.includes('现代城市级参考坐标'));
+assert.ok(notes.records[r.id].geography.includes('圣何塞·德奥鲁尼亚即今特立尼达St Joseph')&&r.geo_precision.includes('not_verified_1595_fort_or_capture_location'));
 assert.ok(standard.includes('两处具名地点是绘制**有据关系线**的充分入口，不自动证明'));
 assert.ok(standard.includes('catalogue_only'));
 const selected=app.slice(app.indexOf('function renderAtlanticContactSites(){'),app.indexOf('function renderNineYearsWarImpact(){'));
