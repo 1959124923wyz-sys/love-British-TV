@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),c=require('../../js/long-route-contract.js');
+const e=JSON.parse(fs.readFileSync('.github/qa/editor114-lr10-production-evidence.json','utf8'));
+const get=p=>JSON.parse(fs.readFileSync(p,'utf8')),old=p=>JSON.parse(cp.execFileSync('git',['show',e.base_sha+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}));
+const path='data/long-running-routes.json',a=e.delta.article_file,d=get(path),b=old(path),art=get(a),o=old(a);
+assert.equal(e.upstream,'df815c1ec5973ae7a6a652ff327314cb0a0e1202');assert.equal(e.base_sha,'a54ebe7836158b0f5648410ec7fd6170f917e4ba');
+assert.equal(e.route.publication_review,'not_submitted');assert.equal(e.delta.append_claim.publication_approval,false);
+const route={...e.route,publication_review:'approved'},claim={...e.delta.append_claim,publication_approval:true};
+assert.deepEqual(d,{...b,routes:[...b.routes,route],sources:[...b.sources,...e.sources]});
+const s=o.sections.find(s=>s.id===e.delta.section_id);
+s.paragraphs.push(...e.delta.append_paragraphs);s.source_keys.push(...e.delta.append_source_keys);
+o.sources.push(...e.delta.append_sources);o.topic_source_claims.push(claim);
+assert.deepEqual(art,o);
+assert.deepEqual(get('data/stories/serial/index.json'),old('data/stories/serial/index.json'));
+assert.deepEqual(route.valid_years,[1750,1764,1769]);assert.deepEqual(route.observations.map(x=>[x.year,x.vessel,x.source_id]),[[1750,'Black Prince','LR10-SV-17258'],[1764,'Royal Briton','LR10-SV-17563'],[1769,'Venus','LR10-SV-17713']]);
+assert.equal(e.ledger.voyage_records[1].report_date,'1765-01-22');assert.equal(e.ledger.voyage_records[1].embarkation_place_recorded,'Anomabu; New Calabar');
+assert(route.dash_only&&!route.territorial_claim&&route.no_intermediate_stops_implied&&route.area_sqkm===null);
+assert.deepEqual(route.story_links,[{story_id:'E6-T07-LEEWARD',section_id:'law-and-resistance',year:1764}]);c.validate(d);
+for(let y=1497;y<=1999;y++)assert.equal(c.exactYear(route,y),[1750,1764,1769].includes(y));
+for(const mut of [r=>r.publication_review='not_submitted',r=>r.valid_years.splice(2,0,1765),r=>r.observations.pop(),r=>r.story_links[0].year=1765,r=>r.segments=[r.segments[0].slice(0,2),r.segments[0].slice(2)],r=>r.dash_only=false,r=>r.source_ids.push('UNREVIEWED')]){const bad=structuredClone(d);mut(bad.routes.at(-1));assert.throws(()=>c.validate(bad),/Long route contract/);}
+const changed=cp.execFileSync('git',['diff','--name-only',e.base_sha,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort();assert.deepEqual(changed,[path,a].sort());
+(async()=>{await c.verifySections(d,async p=>({ok:true,json:async()=>get(p)}));console.log('PASS LR10 actual production: exact append only, 503 exact years, seven negatives, all old objects and permissions unchanged');})().catch(e=>{console.error(e);process.exitCode=1;});

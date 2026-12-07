@@ -1,0 +1,65 @@
+name: Editor114 LR10 production candidate
+on:
+  pull_request:
+    paths:
+      - 'data/long-running-routes.json'
+      - '.github/qa/*editor114-lr10*'
+      - '.github/qa/*editor114_lr10*'
+      - '.github/workflows/editor114-lr10-production.yml'
+permissions:
+  contents: read
+jobs:
+  exact-production-and-water:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: node .github/qa/test_editor114_lr10_production.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python .github/qa/audit_editor114_lr10_water.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lr10-production-water
+          path: browser-smoke-results/editor114-lr10-production-*
+  real-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git worktree add --detach /tmp/lr10-baseline a54ebe7836158b0f5648410ec7fd6170f917e4ba
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/lr10-baseline >/tmp/lr10-baseline.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/lr10-http.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python .github/qa/browser_editor114_lr10_production.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lr10-production-${{ matrix.device }}
+          path: browser-smoke-results/editor114-lr10-production-*
