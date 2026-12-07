@@ -12,10 +12,13 @@ TARGET='LR40'
 PREFIX='editor116-lr40-production'
 ROUTES={r['id']:r for r in D['catalog']['routes']}
 DELTAS={'LR40':{**D['article_delta'],'route_id':'LR40'}}
-ALL_IDS={'LR01','LR04-MADRAS','LR04-CALCUTTA','LR10','LR08','LR09','LR05','LR06','LR07','LR40','LR02'}
-PUBLISHED=ALL_IDS-{'LR02'}
-SELECTED={'LR40'}
-YEARS=[1689,1690,1691,1692]
+NORTH=json.loads(Path('.github/qa/editor117-north-atlantic-evidence.json').read_text(encoding='utf-8'))
+for row in NORTH['registry']:
+    ROUTES[row['route']['id']]=row['route'];DELTAS[row['route']['id']]=row['delta']
+ALL_IDS={'LR01','LR04-MADRAS','LR04-CALCUTTA','LR10','LR08','LR09','LR05','LR06','LR07','LR40','LR02','LR39','LR37','LR38'}
+PUBLISHED=ALL_IDS-{'LR02','LR38'}
+SELECTED={'LR40','LR39','LR37'}
+YEARS=sorted({v for r in ROUTES.values() for y in r['valid_years'] for v in (y-1,y,y+1)})
 RESULTS=[]
 FAILURES=[]
 d=DELTAS[TARGET]
@@ -150,7 +153,7 @@ def run(browser,touch):
         assert set(ROUTES)<=cat and OLD_IDS<=cat and not (ALL_IDS-PUBLISHED)&cat
         assert [x for x in actual if x['route']['id'] not in ROUTES]==old_catalog,'old public route catalog changed'
         assert 'catalog' in fulfilled,fulfilled
-        for rid,y in [('LR05',1750),('LR06',1744),('LR07',1708),('LR08',1680),('LR09',1700),('LR02',1839),('LR40',1690)]:
+        for rid,y in [('LR05',1750),('LR06',1744),('LR07',1708),('LR08',1680),('LR09',1700),('LR02',1839),('LR40',1690),('LR38',1676)]:
             if rid in PUBLISHED:continue
             load(y,'&route='+rid)
             assert p.locator(f'#map [data-route-id="{rid}"]').count()==0

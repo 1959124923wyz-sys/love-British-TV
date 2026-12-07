@@ -1,0 +1,78 @@
+name: Editor117 North Atlantic actual production candidate
+on:
+  pull_request:
+    paths:
+      - 'data/long-running-routes.json'
+      - 'data/stories/serial/e6-t07-barbados.json'
+      - 'js/long-route-contract.js'
+      - 'app.js'
+      - '.github/qa/*editor117*'
+      - 'data/stories/serial/e6-t10-newfoundland-beothuk-fisheries.json'
+      - '.github/workflows/editor117-north-atlantic-production.yml'
+permissions:
+  contents: read
+jobs:
+  exact-and-water:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: |
+          node .github/qa/test_editor117_north_atlantic_production.cjs
+          node .github/qa/test_editor116_lr40_production.cjs
+          node .github/qa/test_long_route_contract.cjs
+          node .github/qa/test_editor114_atlantic_production.cjs
+          node .github/qa/test_editor114_lr10_production.cjs
+          node scripts/lr10_release_expectations.cjs
+          node scripts/test_early_atlantic_land.cjs
+          node .github/qa/test_lr04_joint.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python .github/qa/audit_editor117_north_atlantic_water.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor117-north-atlantic-water
+          path: browser-smoke-results/editor117-north-atlantic-*
+  real-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [LR39, LR37]
+        device: [mouse, touch]
+    env:
+      ATLAS_TARGET: ${{ matrix.route }}
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git worktree add --detach /tmp/lr40-baseline 60424302b9cfe0e13958344cdef35780721a9705
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/lr40-baseline >/tmp/lr40-baseline.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/lr40-http.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python .github/qa/browser_editor117_north_atlantic_production.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor117-north-atlantic-production-${{ matrix.route }}-${{ matrix.device }}
+          path: browser-smoke-results/editor117-north-atlantic-*

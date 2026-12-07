@@ -2,15 +2,15 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),c=require('../../js/long-route-contract.js'),h=require('../../scripts/lr10_release_expectations.cjs');
 const s=JSON.parse(fs.readFileSync('.github/qa/editor114-atlantic-publication-scope.json','utf8'));
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),old=p=>JSON.parse(cp.execFileSync('git',['show',s.base_sha+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}));
-const path='data/long-running-routes.json',live=read(path),doc=h.removeCatalogDelta(live,'LR40'),b=old(path),registry=h.registry(),all=registry.all.filter(x=>x.route.id!=='LR40'),chosen=all.filter(x=>s.approved_route_ids.includes(x.route.id));
-const lr40=registry.all.find(x=>x.route.id==='LR40');
+const path='data/long-running-routes.json',live=read(path),doc=['LR39','LR37','LR40'].reduce((v,id)=>h.removeCatalogDelta(v,id),live),b=old(path),registry=h.registry(),all=registry.all.filter(x=>!['LR40','LR39','LR37'].includes(x.route.id)),chosen=all.filter(x=>s.approved_route_ids.includes(x.route.id));
+const lr40=registry.all.find(x=>x.route.id==='LR40'),lr39=registry.all.find(x=>x.route.id==='LR39');
 const files=[...new Set(chosen.map(x=>x.delta.article_file))],expected=structuredClone(b),articles=Object.fromEntries(files.map(p=>[p,old(p)]));
 function add(a,d){const sec=a.sections.find(x=>x.id===d.section_id);sec.paragraphs.push(...d.append_paragraphs);sec.source_keys.push(...d.append_source_keys);a.sources.push(...d.append_sources);a.topic_source_claims.push({...d.append_claim,publication_approval:true});return a;}
 for(const {route,sources,delta} of chosen){expected.routes.push({...route,publication_review:'approved'});expected.sources.push(...sources);add(articles[delta.article_file],delta);}
 assert.deepEqual(doc,expected);c.validate(live);h.restoreCatalog(live);
-for(const p of files){const actual=read(p);assert.deepEqual(p===lr40.delta.article_file?h.removeArticleDelta(actual,lr40.delta):actual,articles[p]);assert.deepEqual(h.restoreArticle(actual),old(p));}
+for(const p of files){const actual=read(p);assert.deepEqual(p===lr40.delta.article_file?h.removeArticleDelta(h.removeArticleDelta(actual,lr39.delta),lr40.delta):actual,articles[p]);assert.deepEqual(h.restoreArticle(actual),old(p));}
 assert.deepEqual(read('data/stories/serial/index.json'),old('data/stories/serial/index.json'));
-const changed=cp.execFileSync('git',['diff','--name-only',s.base_sha,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort();assert.deepEqual(changed,[path,...files,'app.js','js/long-route-contract.js'].sort());
+const changed=cp.execFileSync('git',['diff','--name-only',s.base_sha,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort();assert.deepEqual(changed,[path,...files,registry.all.find(x=>x.route.id==='LR37').delta.article_file,'app.js','js/long-route-contract.js'].sort());
 for(const p of ['app.js','js/long-route-contract.js'])assert.equal(fs.readFileSync(p,'utf8'),cp.execFileSync('git',['show','75fbc3c5bb6cf63b98840a7c16ee8df0ee38d5df:'+p],{encoding:'utf8',maxBuffer:32*1024*1024}),p+' fixed #872 production delta');
 const years={'LR08':[1675,1680,1697,1698,1708,1714],'LR09':[1700,1705,1744,1800],'LR05':[1750,1768],'LR06':[1744,1776,1799],'LR07':[1708,1714]};
 let checks=0,neg=0;
