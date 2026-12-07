@@ -52,7 +52,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Long-running route schema, linked sections, exact observed years and negative controls
         run: |
-          node scripts/test_long_route_contract.cjs
+          node .github/qa/test_long_route_contract.cjs
           node scripts/test_chronology.js
       - uses: actions/setup-python@v5
         with:
@@ -65,7 +65,7 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/long-route-reader-http.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
-          python3 scripts/browser_long_route_reader.py
+          python3 .github/qa/browser_long_route_reader.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:

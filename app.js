@@ -2705,8 +2705,7 @@ function setYear(v){
   $('jumpYear').value=year;$('yearRange').value=year;
   timelineStatus(next+'年的事件暂未加载，地图仍显示'+year+'年。');return false;
  }
- if(next!==year){
-  cancelMapFocus();window.HistoryStories?.onYearChanged?.();
+ if(next!==year){cancelMapFocus();window.HistoryStories?.onYearChanged?.();
   // A new timeline frame invalidates the dated route dossier/share; it can
   // be selected anew only when that year is itself evidenced.
   if(longRouteById(selected))resetDossier();

@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 BASE=os.environ.get('ATLAS_URL','http://127.0.0.1:8765/')
 OUT=Path('browser-smoke-results')
 OUT.mkdir(exist_ok=True)
-FIX=json.loads(subprocess.check_output(['node','scripts/test_long_route_contract.cjs','--fixture'],text=True))
+FIX=json.loads(subprocess.check_output(['node','.github/qa/test_long_route_contract.cjs','--fixture'],text=True))
 BY={r['id']:r for r in FIX['routes']}
 LIVE=json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8'))
 MANIFEST=json.loads(Path('data/stories/serial/index.json').read_text(encoding='utf-8'))

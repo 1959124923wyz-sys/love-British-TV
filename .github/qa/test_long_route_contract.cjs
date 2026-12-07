@@ -2,7 +2,7 @@
 'use strict';
 // Test data is synthesized here, never written to data/ or accessible via a public feature flag.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const c=require('../js/long-route-contract.js'),geo=require('../js/voyage-geometry.js');
+const c=require('../../js/long-route-contract.js'),geo=require('../../js/voyage-geometry.js');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const CRISIS='E19-OPIUM-TRADE-CRISIS',T26='E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS',T03='E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899';
 const source='LRQA-SOURCE',link=(story_id,section_id,year)=>({story_id,section_id,year});
