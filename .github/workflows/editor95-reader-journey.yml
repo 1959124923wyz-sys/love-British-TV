@@ -118,3 +118,45 @@ jobs:
           name: atlas47-init-${{ matrix.name }}
           path: browser-smoke-results/atlas47-init/
           if-no-files-found: error
+
+  batch01-original-gate:
+    # Its original paths filter does not include index.html. Run the unchanged
+    # #856 scripts here, on the identical candidate SHA, without editing its gate.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Original batch01 evidence
+        run: |
+          node scripts/test_historical_routes_batch01.cjs
+          node scripts/test_voyage_routes.js
+          node scripts/test_serial_story_contract.js
+          python3 scripts/audit_spatial_semantics.py --strict
+          node scripts/test_atlas_47_public_copy_guard.js
+      - run: |
+          python3 -m pip install --quiet playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Original batch01 mouse and simulated touch
+        run: |
+          test "$(git hash-object scripts/browser_historical_routes_batch01.py)" = "63a4bbed00a9c03662a478100ed7ff6d87485e38"
+          baseline="$(mktemp -d)/site"
+          git worktree add --detach "$baseline" 92cc950b6d5fdcddef1ca8e5f1852504e2c6e5aa
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$baseline" >/tmp/routes-baseline.log 2>&1 &
+          bp=$!
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/routes-candidate.log 2>&1 &
+          cp=$!
+          trap 'kill "$bp" "$cp" 2>/dev/null || true; git worktree remove --force "$baseline"' EXIT
+          python3 scripts/browser_historical_routes_batch01.py baseline
+          python3 scripts/browser_historical_routes_batch01.py candidate
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor95-integrated-batch01-original
+          path: browser-smoke-results/routes-*
+          if-no-files-found: error
