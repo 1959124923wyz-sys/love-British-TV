@@ -12,6 +12,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from public_route_release_gate import segments, known_wrap
 from public_reader_dom import SCAN, classify
+from public_route_reader_expectations import all_case_expectations, assert_public_route_copy
+FACTS=all_case_expectations()
 
 OUT=Path('browser-smoke-results')
 DOC=json.loads((OUT/'public-route-inventory-input.json').read_text(encoding='utf-8'))
@@ -24,6 +26,7 @@ AUDIT={(r['path'],r['id']):r for r in REPORT}
 BASE_URL=os.environ.get('ATLAS_URL','http://127.0.0.1:8765/')
 results=[]
 copy_results=[]
+evidence_results=[]
 OVERLAP_GROUPS=(
     ('ch9-Essex-1574-Tyrone-Lifford','uls1574-essex-tyrone-lifford-scorch-direction'),
     ('ch9-Essex-1575-Carrick-Rathlin','uls1575-drake-carrickfergus-rathlin-assault'),
@@ -182,10 +185,10 @@ def run(browser,mobile):
         finally:
             p.evaluate("""([id,d])=>{const e=[...document.querySelectorAll('#map .atlas-voyage-hit')].find(e=>e.getAttribute('data-route-id')===id);e.setAttribute('d',d);}""",[rid,old_d])
         assert_pair(rid,g)
-    def select_pixel(rid,q):
+    def select_pixel(rid,q,row):
         if not mobile:
             p.mouse.move(q['x'],q['y']);p.wait_for_timeout(230)
-            scan_copy(rid,'hover')
+            assert scan_copy(rid,'hover')>0,(rid,'reader hover missing')
         if mobile:p.touchscreen.tap(q['x'],q['y'])
         else:p.mouse.click(q['x'],q['y'])
         if q.get('shared'):
@@ -202,6 +205,17 @@ def run(browser,mobile):
         assert scan_copy(rid,'archive')>0,(rid,'reader archive empty')
         for summary in p.locator('#dossierBody details:not([open]) > summary').all():
             if summary.is_visible():summary.click();scan_copy(rid,'expanded')
+        body=p.locator('#dossierBody').inner_text()
+        expected=FACTS.get(rid,{'facts':set(),'urls':set()})
+        assert_public_route_copy(body)
+        for fact in sorted(expected['facts']):assert fact in body,(rid,'historical reader fact lost',fact)
+        actual_urls=p.locator('#dossierBody .source-list a.source-link').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
+        for url in sorted(expected['urls']):assert url in actual_urls,(rid,'historical source link lost',url)
+        unresolved=[]
+        for source_id,urls in row['source_urls_by_id']:
+            if not urls:unresolved.append(source_id);continue
+            assert any(url in actual_urls for url in urls),(rid,'registered source missing from archive',source_id,urls)
+        evidence_results.append({'device':device,'route':rid,'historical_anchors':len(expected['facts']),'registered_sources':len(row['source_urls_by_id']),'visible_links':len(actual_urls),'unresolved_source_ids':unresolved})
         ensure_map()
     try:
         p.goto(BASE_URL+'?year=1603',wait_until='domcontentloaded',timeout=90000);ready(1603)
@@ -287,7 +301,7 @@ def run(browser,mobile):
                     view(aa,bb,qz);assert_pair(rid,g,(aa,bb))
                     q=p.evaluate(SHARED_PIXEL_JS,list(overlap_group(rid))) if rid in OVERLAP_IDS else p.evaluate(PIXEL_JS,rid)
                     if q:
-                        select_pixel(rid,q);clicked={**q,'zoom':p.evaluate('atlasReadViewport().zoom')};break
+                        select_pixel(rid,q,row);clicked={**q,'zoom':p.evaluate('atlasReadViewport().zoom')};break
                 if clicked:break
             assert clicked,(device,rid,'no real direct pointer or verified shared stroke at any reviewed view')
             if rid in OVERLAP_IDS:
@@ -298,7 +312,7 @@ def run(browser,mobile):
                     seam_edges=[(aa,bb) for aa,bb in best_edges(segments(g)) if min(aa[1],bb[1])<=lon<=max(aa[1],bb[1])]
                     assert seam_edges,(rid,'missing world copy',lon)
                     aa,bb=seam_edges[0];view(aa,bb,4);assert_pair(rid,g,(aa,bb))
-                    q=p.evaluate(PIXEL_JS,rid);assert q,(rid,lon,'seam click unavailable');select_pixel(rid,q)
+                    q=p.evaluate(PIXEL_JS,rid);assert q,(rid,lon,'seam click unavailable');select_pixel(rid,q,row)
             results.append({'device':device,'id':rid,'year':entry['year'],'mode':entry['mode'],
                             'parts':len(physical),'checked_edges':len(checked),'clicked':clicked})
             print('PUBLIC_ROUTE_REAL_POINTER',device,rid,entry['year'],'parts',len(physical),'checked',len(checked),flush=True)
@@ -311,7 +325,8 @@ def run(browser,mobile):
         p.wait_for_function("!document.getElementById('toggleRoutes').checked&&document.querySelectorAll('#map .atlas-voyage-hit').length===0")
         click('label[for="mapLayerEvents"]')
         p.wait_for_function("id=>document.getElementById('toggleRoutes').checked&&!![...document.querySelectorAll('#map .atlas-voyage-hit')].find(e=>e.getAttribute('data-route-id')===id)",arg=rid)
-        assert_pair(rid,g,(a,b));q=p.evaluate(PIXEL_JS,rid);assert q;select_pixel(rid,q)
+        assert_pair(rid,g,(a,b));q=p.evaluate(PIXEL_JS,rid);assert q;select_pixel(rid,q,row)
+        print('PUBLIC_ROUTE_EVIDENCE',device,'archives',sum(x['device']==device for x in evidence_results),'historical_anchors',sum(x['historical_anchors'] for x in evidence_results if x['device']==device),'registered_sources',sum(x['registered_sources'] for x in evidence_results if x['device']==device),'unresolved',[(x['route'],x['unresolved_source_ids']) for x in evidence_results if x['device']==device and x['unresolved_source_ids']],flush=True)
         print('PUBLIC_ROUTE_COPY',device,'archives',sum(x['view']=='archive' for x in copy_results if x['device']==device),'hover',sum(x['view']=='hover' and x['rows']>0 for x in copy_results if x['device']==device),'violations',len(copy_bad),flush=True)
         assert not copy_bad,('Public route reader copy leaked',copy_bad[:15])
         print('PASS PUBLIC ROUTES',device,len(catalog),'negative controls, restored click and legend',flush=True)
@@ -321,6 +336,7 @@ def run(browser,mobile):
     finally:
         ctx.close()
         (OUT/'public-route-pointer-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf-8')
+        (OUT/'public-route-evidence-results.json').write_text(json.dumps(evidence_results,ensure_ascii=False,indent=2),encoding='utf-8')
         (OUT/'public-route-reader-copy-results.json').write_text(json.dumps(copy_results,ensure_ascii=False,indent=2),encoding='utf-8')
 
 with sync_playwright() as pw:
