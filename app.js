@@ -4985,6 +4985,56 @@ async function boot(){
     }
    }catch(error){console.warn('Batch17 route dossiers withheld; existing chronology retained',error);}
   }
+  // Twentieth batch: independent Atlas indentured migration dossier
+  // Single source-linked route dossier; no new events, stories or borders.
+  if(preview18cReady&&serialPreviewByDecade.has(1830)){
+   try{
+    const response=await fetch('data/historical-routes-batch20.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Batch20 route dossiers missing');
+    const doc=await response.json();
+    const expected=new Map([["B20-1834-ATLAS-CALCUTTA-PORT-LOUIS",[1834,[[22.56263,88.36304],[-20.16194,57.49889]],[[[20.5,88.3],[19.8,88.1]],[[-19.7,56.8],[-19.95,57.15]]],["B20-AGTF","B20-TJC","B20-TJC-MIRROR","B20-CERNEEN","B20-PEERTHUM-2023","B20-AGTF-HISTORY","B20-UNESCO","B20-GEO-CALCUTTA","B20-GEO-PORTLOUIS","B20-GEO-HOOGHLY","B20-GEO-MPA","B20-GEO-GSHHG"],["加尔各答（现代城市参考，非签约或船泊位）","路易港（现代城市参考，非1834旧海关或船泊位）"],"1834年9月10日签约；15日获批登船；11月2日进港、3日获准登陆、4日实际登岸","1834_indian_indentured_labour_migration_to_mauritius","archival_research_contemporary_press_index_and_truth_commission_page_image"]]]);
+    const {sources,routes}=doc;
+    const sourceIds=new Set((sources||[]).map(s=>s.id));
+    const ids=new Set((routes||[]).map(r=>r.id));
+    const knownRoutes=new Set([...serialPreviewByDecade.values()].flatMap(d=>(d.routes||[]).map(r=>r.id)));
+    const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if(doc.schema!=='atlas-public-route-dossiers-batch20-v1'||doc.scope!=='route_dossiers_only'||
+       Object.keys(doc).some(k=>!['schema','scope','sources','routes'].includes(k))||
+       !Array.isArray(sources)||sources.length!==12||sourceIds.size!==12||
+       !equal(sources.map(s=>[s.id,s.url]),[["B20-AGTF","https://aapravasi.govmu.org/aapravasi/wp-content/uploads/2020/09/AGTF-Newsletter-2009.pdf#page=17"],["B20-TJC","https://transitionaljusticedata.org/public_files/reportTCID158.pdf#page=164"],["B20-TJC-MIRROR","https://reparations.qub.ac.uk/assets/uploads/2009-2011-Mauritius-Truth-Commission.pdf#page=164"],["B20-CERNEEN","https://globalgirmitinstitute.org/wp-content/uploads/2021/06/They-came-to-Mtius-Book-180-pgs-LR.pdf#page=47"],["B20-PEERTHUM-2023","https://www.lemauricien.com/le-mauricien/commemorating-the-making-of-our-history-the-arrival-of-arbuthnots-indentured-labourers-in-mauritius-in-november-1834/609232/"],["B20-AGTF-HISTORY","https://aapravasi.govmu.org/aapravasi/wp-content/uploads/2020/09/Brief-History-of-the-Aapravasi-Ghat-World-Heritage-Site.pdf#page=1"],["B20-UNESCO","https://whc.unesco.org/en/list/1227/"],["B20-GEO-CALCUTTA","https://www.geonames.org/1275004"],["B20-GEO-PORTLOUIS","https://www.geonames.org/934154/port-louis.html"],["B20-GEO-HOOGHLY","https://smportkolkata.shipping.gov.in/smpk/en/brief-history-of-smpk/"],["B20-GEO-MPA","https://www.mauport.com/sites/default/files/public/Executive%20Summary.pdf#page=2"],["B20-GEO-GSHHG","https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html"]])||
+       sources.some(s=>sourcesById.has(s.id)||!s.publisher||!s.title||!s.access)||
+       !Array.isArray(routes)||routes.length!==expected.size||ids.size!==expected.size||
+       routes.some(r=>{
+        const e=expected.get(r.id);
+        return !e||knownRoutes.has(r.id)||r.year!==e[0]||r.start_year!==e[0]||r.end_year!==e[0]||
+         !equal(r.valid_years,[e[0]])||!equal(r.coords,e[1])||!equal(r.segments,e[2])||
+         !equal(r.source_ids,e[3])||!equal(r.endpoint_labels,e[4])||r.date_label!==e[5]||
+         !r.name||!r.note||!r.source_ids.every(id=>sourceIds.has(id))||
+         !equal(r.gap_notes,[{"after_segment":0,"from":[19.8,88.1],"to":[-19.7,56.8],"source_ids":["B20-AGTF","B20-TJC","B20-TJC-MIRROR"],"reason":"孟加拉湾外海至毛里求斯外海的中途航经位置不详"}])||!r.note.includes("孟加拉湾外海至毛里求斯外海的中途航经位置不详")||!equal(r.related_event_ids,[])||r.story_id!==undefined||r.story_entry_event_id!==undefined||r.port_calls!==undefined||
+         r.travel_mode!=="sea"||
+         r.route_kind!=="documented-endpoints-connection"||
+         r.category!=="voyage"||
+         r.certainty!=="documented_endpoint_order_schematic_only"||
+         r.geometry_precision!=="documented_endpoints_separate_water_only_schematic_vertices_not_ship_positions"||
+         r.dash_only!==true||
+         r.position_is_historical_survey!==false||
+         r.historical_control_boundary_verified!==false||
+         r.territorial_claim!==false||
+         r.fill_authorized!==false||
+         r.area_sqkm!==null||
+         r.exclude_from_area_aggregation!==true||
+         r.no_intermediate_stops_implied!==true||
+         r.geometry_status!=="partial_departure_arrival_directions_intermediate_passage_withheld"||
+         r.route_purpose!==e[6]||
+         r.evidence_status!==e[7];
+       }))throw new Error('Batch20 route-only evidence/geometry gate failed');
+    for(const s of sources)sourcesById.set(s.id,s);
+    for(const r of routes){
+     const d=decadeForYear(r.year),base=serialPreviewByDecade.get(d);
+     serialPreviewByDecade.set(d,{...base,routes:[...(base.routes||[]),r]});
+    }
+   }catch(error){console.warn('Batch20 route dossiers withheld; existing chronology retained',error);}
+  }
   // Nineteenth batch: independent Great Eastern telegraph voyage dossier
   // Single source-linked route dossier; no new events, stories or borders.
   if(preview18cReady&&serialPreviewByDecade.has(1860)){
