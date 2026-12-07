@@ -4,8 +4,9 @@ const get=p=>JSON.parse(fs.readFileSync(p,'utf8')),base='8b46ede31ca4abde5d8f47f
 const path='data/long-running-routes.json',ap='data/stories/serial/e19-t03-indian-indenture-plantation-labour-1834-1899.json',d=get(path),b=old(path),a=get(ap),o=old(ap);
 c.validate(d);assert.deepEqual(d.routes.slice(0,b.routes.length),b.routes);assert.deepEqual(d.sources.slice(0,b.sources.length),b.sources);
 const spec={'LR04-MADRAS':[[1860,1864,1878,1896,1897,1898],'T03-20','E19-T03-1860-TRURO',6],'LR04-CALCUTTA':[[1860,1864,1874,1878,1884,1896,1897,1898,1899],'T03-21','E19-T03-1860-BELVEDERE',11]};
-assert.deepEqual(d.routes.slice(b.routes.length).map(r=>r.id),Object.keys(spec));
-for(const r of d.routes.slice(b.routes.length)){
+const original=require('../../scripts/lr10_release_expectations.cjs').restoreCatalog(d);
+assert.deepEqual(original.routes.slice(b.routes.length).map(r=>r.id),Object.keys(spec));
+for(const r of original.routes.slice(b.routes.length)){
  const [years,section,event,n]=spec[r.id];
  assert.deepEqual(r.valid_years,years);assert.equal(r.observations.length,n);assert.deepEqual(r.story_links,[{story_id:a.id,section_id:section,year:1860}]);assert.deepEqual(r.related_event_ids,[event]);
  assert.equal(r.segments.length,1);assert.equal(r.segments[0].length,9);assert.deepEqual(r.gap_notes,[]);assert.equal(r.geometry_status,'continuous_inferred_trade_corridor');

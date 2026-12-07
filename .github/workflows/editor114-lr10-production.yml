@@ -17,7 +17,12 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - run: node .github/qa/test_editor114_lr10_production.cjs
+      - run: |
+          node .github/qa/test_editor114_lr10_production.cjs
+          node scripts/lr10_release_expectations.cjs
+          node scripts/test_editor19_leewards_kalinago.js
+          node scripts/test_early_atlantic_land.cjs
+          node .github/qa/test_lr04_joint.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
