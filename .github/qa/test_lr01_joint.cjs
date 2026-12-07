@@ -5,7 +5,7 @@ const base='b6d5e6ba943da7a963a674f4e082ff204c8e5eb2',articlePath='data/stories/
 const get=p=>JSON.parse(fs.readFileSync(p,'utf8')),old=p=>JSON.parse(cp.execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}));
 const data=get('data/long-running-routes.json');c.validate(data);
 assert.equal(data.routes.length,1);const r=data.routes[0];assert.equal(r.id,'LR01');assert.deepEqual(r.valid_years,[1830,1831,1832]);assert.deepEqual(r.observations.map(o=>[o.year,o.vessel]),[[1830,'Jamesina'],[1831,'Red Rover'],[1832,'Sylph']]);
-assert.deepEqual(r.segments,[[[20.5,88.3],[19.7,88.3]],[[21.9,113.7],[22.3,113.7]]]);assert.deepEqual(r.gap_notes[0].from,r.segments[0].at(-1));assert.deepEqual(r.gap_notes[0].to,r.segments[1][0]);assert(r.note.includes(r.gap_notes[0].reason));
+assert.deepEqual(r.segments,[[[20.5,88.3],[19.7,88.3]],[[21.9,113.7],[22,113.7]]]);assert.deepEqual(r.gap_notes[0].from,r.segments[0].at(-1));assert.deepEqual(r.gap_notes[0].to,r.segments[1][0]);assert(r.note.includes(r.gap_notes[0].reason));assert.equal(r.gap_notes.length,1);assert.equal(r.gap_notes[0].reason,'孟加拉湾外海与珠江口外海之间的远洋中段及共同经停无据，留白；两端短线仅表示已证港区和交易海域的出入方向；珠江口端仅保留南部已证外海范围内的纯水短示意，岛屿附近及更内侧水道均留白');assert.deepEqual(r.coords,[[22.56263,88.36304],[22.25,113.7]],'archival endpoint references unchanged');
 const a=get(articlePath),b=old(articlePath),idx=get('data/stories/serial/index.json');
 const meta=idx.topics.find(t=>t.id===a.id);assert.equal(meta.status,'published');assert.equal(meta.publication_review,'approved');
 assert.deepEqual(idx,old('data/stories/serial/index.json'));assert.deepEqual(get(crisisPath),old(crisisPath));

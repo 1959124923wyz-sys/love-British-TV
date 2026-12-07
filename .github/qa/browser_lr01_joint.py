@@ -17,6 +17,7 @@ def run(browser,touch):
     name='desktop-touch' if touch else 'desktop-mouse'
     ctx=browser.new_context(viewport={'width':1780,'height':1020},has_touch=touch,is_mobile=False)
     p=ctx.new_page();p.set_default_timeout(30000)
+    segment_clicks=[]
     def click(sel):
         loc=p.locator(sel).first
         loc.tap() if touch else loc.click()
@@ -55,7 +56,13 @@ def run(browser,touch):
         ensure_map();view(R['segments'][i])
         p.wait_for_function(PIXEL,arg=ID);q=p.evaluate(PIXEL,ID)
         assert p.evaluate("""id=>{const h=document.querySelector('[data-route-id="'+id+'"]'),v=document.querySelector('[data-route-visual-id="'+id+'"]');return h.getAttribute('d')===v.getAttribute('d')&&!!v.getAttribute('stroke-dasharray');}""",ID)
+        # Confirm the actual hit lies on the requested regional subpath,
+        # not the other subpath or an endpoint cue obscuring the shortened line.
+        ll=p.evaluate("""q=>{const m=window.__eighteenthSpatialHost.map,b=m.getContainer().getBoundingClientRect(),v=m.containerPointToLatLng([q.x-b.left,q.y-b.top]);return [v.lat,v.lng];}""",q)
+        a,b=R['segments'][i]
+        assert min(a[0],b[0])-.01<=ll[0]<=max(a[0],b[0])+.01 and min(a[1],b[1])-.01<=ll[1]<=max(a[1],b[1])+.01,(name,i,ll,a,b)
         point(q);selected(Y)
+        segment_clicks.append({'segment':i,'actual_pointer_latlng':ll,'pixel':q})
     def hit_endpoint(i):
         ensure_map();view(R['segments'][i])
         loc=p.locator(f'[data-long-route-endpoint="{ID}"][data-endpoint-index="{i}"]')
@@ -101,7 +108,7 @@ def run(browser,touch):
         load(Y);hit_segment(1)
         p.screenshot(path=str(OUT/f'lr01-real-{name}-archive.png'))
         open_story(Y);p.screenshot(path=str(OUT/f'lr01-real-{name}-finance.png'))
-        RESULTS.append({'device':name,'result':'PASS','data':'production LR01, no intercept','year_modes':24,'line_segments':2,'endpoint_clicks':2,'archive_refresh':True,'section_refresh_return':True,'ordinary_topic_to_route':True})
+        RESULTS.append({'device':name,'result':'PASS','data':'production LR01, no intercept','year_modes':24,'line_segments':2,'actual_segment_clicks':segment_clicks,'endpoint_clicks':2,'archive_refresh':True,'section_refresh_return':True,'ordinary_topic_to_route':True})
         print('PASS real LR01',name,flush=True)
     finally:ctx.close()
 with sync_playwright() as p:
