@@ -6,6 +6,7 @@ import json, os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from audit_historical_routes_batch03_water import coasts
+from route_continuity_expectations import expected_display_geometry
 MODE=sys.argv[1]
 assert MODE in ('baseline','candidate')
 PORT=8766 if MODE=='baseline' else 8765
@@ -33,7 +34,7 @@ ROUTES={}
 END={}
 for file in ('data/atlas-1497-1500.json','data/atlas-1600-1609.json','data/stories/serial/chronology-1860-1869.json','data/stories/serial/chronology-1970-1979.json','data/historical-routes-batch02.json','data/historical-routes-batch03.json','data/historical-routes-batch04.json','data/stories/serial/chronology-1870-1879.json','data/historical-routes-batch05.json','data/historical-routes-batch06.json','data/historical-routes-batch07.json','data/historical-routes-batch08.json','data/historical-routes-batch09.json','data/historical-routes-batch10.json','data/historical-routes-batch11.json','data/historical-routes-batch12.json','data/historical-routes-batch13.json'):
     for route in json.loads(Path(file).read_text(encoding='utf-8'))['routes']:
-        ROUTES[route['id']]=route.get('segments') or route['coords']
+        ROUTES[route['id']]=expected_display_geometry(route,MODE)
         END[route['id']]=route.get('end_year',route.get('year'))
 batch=json.loads(Path('data/historical-routes-batch13.json').read_text(encoding='utf-8'))
 sources={s['id']:s['url'] for s in batch['sources']}

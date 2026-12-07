@@ -44,7 +44,7 @@ async function activatePhysicalFallback(){
    const topology=await response.json();
    if(topology.type!=='Topology'||!topology.objects?.land||topology.objects?.countries)
     throw new Error('Unverified physical geography fallback');
-   const land=topojson.feature(topology,topology.objects.land);
+   const land=window.AtlasVoyageGeometry.landGeometryForWorldSeam(topojson.feature(topology,topology.objects.land));
    return L.geoJSON(land,{pane:'physicalFallbackPane',renderer:L.canvas({pane:'physicalFallbackPane'}),
     interactive:false,style:()=>({color:'#78988d',weight:.6,opacity:.7,
       fillColor:'#405950',fillOpacity:1})});
@@ -387,7 +387,7 @@ function openDossier(item,typ){
  selectedItemYear=(typ==='event'||typ==='route')&&Number.isFinite(Number(item.year))?Number(item.year):null;
  const date=place?'历史政治关系':candidate?'1497年':route?(item.date_label||item.year+'年'):item.date_label;
  const caption=place?'地理与政治':candidate?'候选登陆地点':route?({land:'陆路',river:'水路'}[item.travel_mode]||'航海'):(item.category==='political'&&Number(item.year)>=1800?'政治与行政':categoryName[item.category]||'历史事件');
- const description=candidate?item.note:route?item.note:item.description;
+ const description=candidate?item.note:route?window.AtlasVoyageGeometry.routeDisplayNote(item):item.description;
  const storyChild=typ==='event'&&Boolean(window.HistoryStories?.isLinkedEvent?.(item,typ)); const representativeNote='';
  const showEventSources=!storyChild||item.year>=1800||item.show_dossier_sources===true;
  const locateAction=typ==='event'?
@@ -519,7 +519,7 @@ function openTerritoryDossier(feature,kind='historic'){
 function openCollection(items,title){
  if(!items.length)return;
  const choices=items.slice().sort((a,b)=>Number(b.item.significance?.level||1)-Number(a.item.significance?.level||1)||Number(a.item.year||0)-Number(b.item.year||0));
- $('dossierBody').innerHTML='<div class="dossier-kicker">同一地区的历史记录</div><h2>'+escapeHTML(title||'附近事件')+'</h2><div class="cluster-list">'+choices.map((x,i)=>'<button type="button" class="cluster-entry" data-record="'+i+'"><span class="cluster-entry-icon">'+svgIcon(x.item,'atlas-list-icon')+'</span><span><small>'+escapeHTML(x.item.date_label||'持续状态')+'</small><strong>'+escapeHTML(conciseEventTitle(x.item))+'</strong></span><span class="cluster-entry-arrow">›</span></button>').join('')+'</div>';
+ $('dossierBody').innerHTML='<div class="dossier-kicker">同一地区的历史记录</div><h2>'+escapeHTML(title||'附近事件')+'</h2><div class="cluster-list">'+choices.map((x,i)=>'<button type="button" class="cluster-entry" data-record="'+i+'"'+(x.type==='route'?' data-route-choice="'+escapeHTML(x.item.id)+'"':'')+'><span class="cluster-entry-icon">'+svgIcon(x.item,'atlas-list-icon')+'</span><span><small>'+escapeHTML(x.item.date_label||'持续状态')+'</small><strong>'+escapeHTML(conciseEventTitle(x.item))+'</strong></span><span class="cluster-entry-arrow">›</span></button>').join('')+'</div>';
  openPanel('dossier');
  $('dossierBody').querySelectorAll('.cluster-entry').forEach(btn=>btn.addEventListener('click',()=>{const x=choices[Number(btn.dataset.record)];openDossier(x.item,x.type)}));
 }
@@ -778,6 +778,30 @@ function eventRecordsForMap(records,focusId,atYear){
  const target=window.atlasStoryBridge?.eventById(focusId);
  return canLocateEvent(target,atYear)?records.concat(target):records;
 }
+// The public renderer and the release auditor share exactly the same eligibility
+// function, including early chapters, suppressed duplicates and year windows.
+function publicMapRoutesAtYear(atYear,dataset,mode){
+ const routes=(atYear>=1600?seventeenthRoutesForWindow(atYear,mode):(dataset?.routes||[])).filter(r=>!(drakeCircumnavigation&&
+  atYear>=1577&&atYear<=1580&&drakeCircumnavigation.duplicate_old_route_ids.includes(r.id)));
+ if(drakeCircumnavigation&&atYear>=1577&&atYear<=1580)routes.push(...drakeCircumnavigation.routes);
+ return routes.filter(r=>Array.isArray(r.coords)&&r.coords.length>=2&&(atYear>=1600||
+  (occurredByYear(r,atYear)&&(!Array.isArray(r.valid_years)||r.valid_years.includes(atYear)))));
+}
+function routeAuditCatalog(){
+ const records=new Map();
+ for(const mode of ['rolling4','year','decade']){
+  for(let y=1497;y<=availableYearCap();y++){
+   const dataset=y>=1600?serialPreviewByDecade.get(decadeForYear(y)):y>=1590?atlasEleventh:y>=1580?atlasTenth:y>=1570?atlasNinth:y>=1560?atlasEighth:y>=1550?atlasSeventh:y>=1540?atlasSixth:y>=1530?atlasFifth:y>=1520?atlasFourth:y>=1510?atlasThird:atlasFirstMerged;
+   if(!dataset)continue;
+   for(const route of publicMapRoutesAtYear(y,dataset,mode)){
+    const key=JSON.stringify([route.id,route.coords,route.segments||null,route.source_ids||[]]);
+    if(!records.has(key))records.set(key,{year:y,mode,route});
+   }
+  }
+ }
+ // Detached copies only: cannot mutate the public registry or map.
+ return JSON.parse(JSON.stringify([...records.values()]));
+}
 function renderPoints(){
  // Screen-space regrouping restores compact anchor markers on year/zoom/layer changes.
  closeCluster();
@@ -889,41 +913,65 @@ function renderPoints(){
  // The circumnavigation is one continuous, separately sourced 1577–1580 voyage.
  // Preserve all published episode records but avoid drawing their four older,
  // disconnected Pacific/Chile direction links twice when the new itinerary loads.
- const mapRoutes=(year>=1600?seventeenthRoutesForWindow(year):(atlas.routes||[])).filter(r=>!(drakeCircumnavigation&&
-  year>=1577&&year<=1580&&drakeCircumnavigation.duplicate_old_route_ids.includes(r.id)));
- if(drakeCircumnavigation&&year>=1577&&year<=1580)mapRoutes.push(...drakeCircumnavigation.routes);
+ const mapRoutes=publicMapRoutesAtYear(year,atlas,eventWindowMode17c);
+ const routeHits=new Map();
  for(const r of mapRoutes){
-  if(year<1600){
-   if(!occurredByYear(r,year)||!$('toggleRoutes').checked)continue;
-   if(Array.isArray(r.valid_years)&&!r.valid_years.includes(year))continue;
-  }else if(!$('toggleRoutes').checked)continue;
-  if(!Array.isArray(r.coords)||r.coords.length<2)continue;
+  if(!$('toggleRoutes').checked)continue;
   const coastal=r.route_kind==='coastal-commercial-reference-schematic';
   const humanTransport=r.route_kind==='schematic-human-transport-sea-corridor'||r.route_kind==='schematic-forced-person-transport';
   const schematic=r.route_kind==='documented-endpoints-connection'||/schematic/.test(String(r.route_kind||''));
   const baseColor=mapTint(humanTransport?'coercive_policy':coastal?'trade_influence':'neutral');
-  const style={renderer:voyageRenderer,pane:'voyagePane',
+  const routeSmooth=(r.travel_mode==='sea'||r.travel_mode==='mixed'||r.crosses_antimeridian===true)?0:1;
+  const style={renderer:voyageRenderer,pane:'voyagePane',smoothFactor:routeSmooth,
    color:baseColor,weight:coastal?4.4:schematic?2.2:2.7,
    dashArray:coastal?'2 11':schematic?'3 10':'8 9',opacity:coastal?.7:.92,
    className:coastal?'atlas-merchant-coastline':'atlas-voyage-schematic'};
   const routeGeometry=r.voyage_id==='drake-circumnavigation-1577-1580'
    ? window.AtlasVoyageGeometry.routeGeometryForWorldWrap(r)
-   : r.segments&&r.segments.length?r.segments:r.coords;
+   : window.AtlasVoyageGeometry.routeGeometryForDisplay(r);
    // A faint unbroken foundation joins historical endpoints without implying GPS.
-   if(schematic&&!r.dash_only)L.polyline(routeGeometry,{renderer:voyageRenderer,pane:'voyagePane',
+   if(schematic&&!r.dash_only)L.polyline(routeGeometry,{renderer:voyageRenderer,pane:'voyagePane',smoothFactor:routeSmooth,
     color:baseColor,weight:2.4,opacity:.48,interactive:false,
     className:'atlas-voyage-continuity'}).addTo(groups.routes);
-  const line=L.polyline(routeGeometry,{...style,interactive:false}).addTo(groups.routes);
+  const line=L.polyline(routeGeometry,{...style,interactive:false});
+  line.on('add',()=>line.getElement()?.setAttribute('data-route-visual-id',r.id));
+  line.addTo(groups.routes);
   // Historical territory polygons cannot intercept this upper SVG hit stroke.
-  const hitLine=L.polyline(routeGeometry,{renderer:voyageRenderer,pane:'voyagePane',
+  const hitLine=L.polyline(routeGeometry,{renderer:voyageRenderer,pane:'voyagePane',smoothFactor:routeSmooth,
    color:baseColor,weight:22,opacity:.025,interactive:true,bubblingMouseEvents:false,
    className:'atlas-voyage-hit'})
-   .bindTooltip(hoverCard(year>=1600?(Number(r.start_year??r.year)+'年 · '+r.name):r.name,r.note),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]})
+   .bindTooltip(hoverCard(year>=1600?(Number(r.start_year??r.year)+'年 · '+r.name):r.name,window.AtlasVoyageGeometry.routeDisplayNote(r)),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]})
    .on('mouseover',()=>line.setStyle({weight:coastal?5.6:schematic?3.2:4}))
    .on('mouseout',()=>line.setStyle({weight:style.weight}))
-   .on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);openDossier(r,'route')})
-   .addTo(groups.routes);
-  hitLine.getElement()?.setAttribute('data-route-id',r.id);
+   .on('click',e=>{
+     const event=e.originalEvent;
+     if(event)L.DomEvent.stopPropagation(event);
+     // Two reviewed pairs of independent archival records share nearly identical segments.
+     // Only offer the existing collection UI when the real pointer hits both
+     // rendered strokes. Keep their source geometries, styles and direct
+     // selection on the non-overlapping portions unchanged.
+     const pair=[
+      ['ch9-Essex-1574-Tyrone-Lifford','uls1574-essex-tyrone-lifford-scorch-direction'],
+      ['ch9-Essex-1575-Carrick-Rathlin','uls1575-drake-carrickfergus-rathlin-assault']
+     ].find(ids=>ids.includes(r.id));
+     const otherId=pair?.find(id=>id!==r.id);
+     const other=otherId&&routeHits.get(otherId)?.getElement();
+     const matrix=other?.isConnected&&other.getScreenCTM();
+     const point=event&&matrix&&other.ownerSVGElement.createSVGPoint();
+     if(point){point.x=event.clientX;point.y=event.clientY;}
+     if(point&&other.isPointInStroke(point.matrixTransform(matrix.inverse()))){
+      const alternate=mapRoutes.find(item=>item.id===otherId);
+      if(alternate){
+       stopPlay();cancelMapFocus(true);selected='';selectedItemYear=null;
+       openCollection([r,alternate].map(item=>({item,type:'route'})),'重叠路线 · 选择历史档案');
+       return;
+      }
+     }
+     openDossier(r,'route');
+    });
+  hitLine.on('add',()=>hitLine.getElement()?.setAttribute('data-route-id',r.id));
+  hitLine.addTo(groups.routes);
+   routeHits.set(r.id,hitLine);
  }
  updateVisibility();
  // Expand a dense group so the exact target glyph, not only the hub, is highlighted.
@@ -5467,6 +5515,7 @@ map.on('click',()=>{if(activeClusterKey)closeCluster()});
 // This bridge does not expose mutable historic GIS or allow changing map coordinates.
 window.atlasStoryBridge={
  currentYear:()=>year,
+ publicRouteAuditCatalog:routeAuditCatalog,
  // Read-only chronology for subject readers and desktop QA; not a claim of
  // historical control. Events only, including adjacent source decades.
  activeEventWindow:()=>year>=1600?{

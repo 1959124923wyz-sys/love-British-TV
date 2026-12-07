@@ -28,8 +28,11 @@ assert.ok(app.includes("map.createPane('voyagePane')"),'route pane missing');
 assert.ok(app.includes("map.getPane('voyagePane').style.zIndex='480'"),'route does not sit above control polygons');
 assert.ok(app.includes("const voyageRenderer=L.svg({pane:'voyagePane'})"),'interactive route renderer not guaranteed');
 assert.ok(app.includes("className:'atlas-voyage-hit'"),'route needs a generous pointer hit area');
-assert.ok(app.includes(".on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);openDossier(r,'route')}"),
+const hitHandler=app.split("className:'atlas-voyage-hit'")[1]?.split("hitLine.on('add'")[0]||'';
+assert.ok(hitHandler.includes(".on('click',e=>{")&&hitHandler.includes('L.DomEvent.stopPropagation(event)')&&hitHandler.includes("openDossier(r,'route')"),
  'clickable voyage link must open source-backed dossier');
+assert.ok(hitHandler.includes("other.isPointInStroke(")&&hitHandler.includes("openCollection([r,alternate].map(item=>({item,type:'route'}))")&&app.includes("openDossier(x.item,x.type)"),
+ 'overlap selection must preserve the original dossier action');
 assert.ok(app.includes("const radius=Math.max(5.2,Math.min(8"),'historical city symbol still appears as an oversized halo');
 assert.ok(!app.includes('radius:radius+10'), 'oversized inner city halo remained');
 assert.ok(!app.includes('fillOpacity:.18,interactive:false'), 'ghost city circle persisted');

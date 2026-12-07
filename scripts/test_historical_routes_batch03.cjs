@@ -53,7 +53,11 @@ const frozen={
  [heldFile]:'92dcbb12f2a6e5f9459823ee64b19d5c7feb25d5',
  'scripts/audit_historical_routes_batch03_water.py':'2871af4f8258c3029999049d6e3e0bb6832159ca'
 };
-for(const [path,sha] of Object.entries(frozen))assert.equal(cp.execFileSync('git',pub&&['app.js','index.html'].includes(path)?['rev-parse',published+':'+path]:['hash-object',path],{encoding:'utf8'}).trim(),sha,'Correction payload changed: '+path);
+for(const [path,sha] of Object.entries(frozen)){
+ const seam92=pub&&path==='scripts/audit_historical_routes_batch03_water.py'&&fs.existsSync('docs/research/ROUTE_CONTINUITY_GEOMETRY_20261207.json');
+ assert.equal(cp.execFileSync('git',pub&&(['app.js','index.html'].includes(path)||seam92)?['rev-parse',published+':'+path]:['hash-object',path],{encoding:'utf8'}).trim(),sha,'Original correction payload changed: '+path);
+ if(seam92)assert.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),'57cc9d0bb6e0c8586c56adb6e2f63fb59dee75f0','Only exact reviewed non-polar antimeridian normalization allowed');
+}
 assert.deepEqual(held.route,previous.routes.find(r=>r.id===held.route.id),'Original R20 dossier preserved exactly');
 for(const source of previous.sources){
  const now=refs.get(source.id)||held.sources.find(s=>s.id===source.id);

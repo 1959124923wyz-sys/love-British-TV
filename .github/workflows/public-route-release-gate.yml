@@ -1,0 +1,42 @@
+name: Permanent public route release gate
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  public-routes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned independent coast and browser QA tools
+        run: |
+          python3 -m pip install --quiet playwright==1.51.0 basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python3 -m playwright install --with-deps chromium
+      - name: Discover every route data record and anchor exact legacy exceptions
+        run: node scripts/public_route_inventory.cjs
+      - name: Reject new or changed undocumented gaps, seam jumps and land crossings
+        run: python3 scripts/public_route_release_gate.py
+      - name: Enumerate actual public catalog; verify all visible and hit geometries and real mouse/touch
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/public-route-release-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          python3 scripts/browser_public_route_release_gate.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-route-release-evidence
+          path: |
+            browser-smoke-results/public-route-release-report.json
+            browser-smoke-results/public-route-legacy-exceptions.json
+            browser-smoke-results/public-route-*-catalog.json
+            browser-smoke-results/public-route-pointer-results.json
+            browser-smoke-results/public-route-*.png
+          if-no-files-found: warn

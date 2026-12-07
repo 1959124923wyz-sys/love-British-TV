@@ -56,7 +56,21 @@ assert.ok(list.includes('const events=(fullArchive?atlas.events.slice():windowEv
  'sidebar must exclude future events in every normal view while keeping a separately selected complete archive');
 assert.ok(list.includes('a.year-b.year'), 'sidebar not chronological');
 assert.ok(points.includes('!occurredByYear(e,year)'), 'map markers bypass year gate');
-assert.ok(points.includes("if(!occurredByYear(r,year)||!$('toggleRoutes').checked)continue;"), 'map routes bypass year gate');
+assert.ok(points.includes('const mapRoutes=publicMapRoutesAtYear(year,atlas,eventWindowMode17c);')&&points.includes("if(!$('toggleRoutes').checked)continue;"), 'map routes bypass shared year gate or toggle');
+// Execute the actual extracted selector, rather than matching its old inline spelling.
+// Independent expected IDs preserve the early year / exact valid_years semantics.
+const routeSelector=js.slice(js.indexOf('function publicMapRoutesAtYear('),js.indexOf('function routeAuditCatalog('));
+assert.ok(routeSelector.startsWith('function publicMapRoutesAtYear('));
+const selectRoutes=vm.runInNewContext(fn[0]+'\n'+routeSelector+'\npublicMapRoutesAtYear',{drakeCircumnavigation:null});
+for(let y=1497;y<=1519;y++){
+ const dataset=y>=1510?third:load('atlas-1497-1509.json');
+ const expected=dataset.routes.filter(r=>Array.isArray(r.coords)&&r.coords.length>=2&&Number(r.year)<=y&&(!Array.isArray(r.valid_years)||r.valid_years.includes(y))).map(r=>r.id);
+ assert.deepEqual(Array.from(selectRoutes(y,dataset,'rolling4'),r=>r.id),expected,y+': public route year gate');
+}
+assert.deepEqual(Array.from(selectRoutes(1511,third,'year'),r=>r.id),[]);
+assert.deepEqual(Array.from(selectRoutes(1512,third,'year'),r=>r.id),['KILDARE1512-ATHLONE-ROSCOMMON-AXIS']);
+assert.deepEqual(Array.from(selectRoutes(1513,third,'year'),r=>r.id),['FR1513-THEROUANNE-TOURNAI-ADVANCE']);
+assert.deepEqual(Array.from(selectRoutes(1514,third,'year'),r=>r.id),[]);
 assert.ok(!js.includes('function renderMilestones()'), 'Removed yellow year markers must stay absent');
 assert.ok(js.includes("$('showFullChapterArchive').checked=false;"), 'archive unexpectedly defaults to future preview');
 console.log('OK: 1497-1519 chronology, voyage routes, clean timeline and sustained cities');

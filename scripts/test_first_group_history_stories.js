@@ -66,6 +66,9 @@ assert(first.events.every(x=>x.actual_English_territory_created!==true),'unexpec
 assert.equal(third.routes.length,3,'Retain two early Irish links plus documented 1513 French advance');
 assert(third.routes.every(r=>r.valid_years?.length===1));
 assert(third.routes.some(x=>x.year===1512)&&third.routes.some(x=>x.year===1516));
-assert(fs.readFileSync(path.join(root,'app.js'),'utf8').includes('if(Array.isArray(r.valid_years)&&!r.valid_years.includes(year))continue;'));
+const routeApp=fs.readFileSync(path.join(root,'app.js'),'utf8');
+const routeGate=routeApp.split('function publicMapRoutesAtYear(')[1]?.split('function routeAuditCatalog(')[0]||'';
+assert(routeGate.includes('(occurredByYear(r,atYear)&&(!Array.isArray(r.valid_years)||r.valid_years.includes(atYear)))'),'Exact early campaign-year gate missing');
+assert(routeApp.includes('const mapRoutes=publicMapRoutesAtYear(year,atlas,eventWindowMode17c);'),'Renderer bypasses public route selector');
 assert(third.routes.every(r=>r.route_kind==='documented-endpoints-connection'&&r.area_sqkm===null));
 console.log('PASS early 1500s: readable narratives, 22 decade events, seven source-backed new places and two non-GPS connections');

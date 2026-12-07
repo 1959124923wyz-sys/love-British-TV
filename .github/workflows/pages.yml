@@ -17,6 +17,8 @@ on:
       - 'data/**'
       - 'scripts/**'
       - '.nojekyll'
+      - 'docs/research/ROUTE_CONTINUITY_GEOMETRY_20261207.json'
+      - '.github/workflows/public-route-release-gate.yml'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
@@ -28,7 +30,11 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  public-route-release:
+    uses: ./.github/workflows/public-route-release-gate.yml
   build:
+    needs: public-route-release
+    if: always()
     runs-on: ubuntu-latest
     env:
       PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
@@ -123,6 +129,12 @@ jobs:
           node scripts/test_atlas_47_public_copy_guard.js || { echo 'FAILED CHECK 82: node scripts/test_atlas_47_public_copy_guard.js'; failures=$((failures+1)); }
           node scripts/lint_atlas_47_frontend_copy.js || { echo 'FAILED CHECK 83: node scripts/lint_atlas_47_frontend_copy.js'; failures=$((failures+1)); }
           if [ "$failures" -gt 0 ]; then echo "PAGES BLOCKED: $failures failed checks"; exit 1; fi
+      - name: Enforce permanent public route release result before upload
+        if: always()
+        run: |
+          if [ "${{ needs.public-route-release.result }}" != "success" ]; then
+            echo "PAGES BLOCKED: public route release gate did not pass"; exit 1
+          fi
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site

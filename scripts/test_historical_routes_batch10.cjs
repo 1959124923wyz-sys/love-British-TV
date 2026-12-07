@@ -16,7 +16,14 @@ const clean=require('../js/atlas-reader-copy.js').clean;
 for(const [r,facts] of doc.routes.map((r,i)=>[r,[["Nonsuch","1669年返程","1669年春季","Charles Hester","主动建议","拉布拉多","166/80","RBO/4/50","1672年","不反向复制1668年去程","留空","方向示意","不是船舶实际航迹"],["Sally","第53号","Gullan","Gallan","1764年8月3日","报道日","330","不推算幸存人数","SlaveVoyages","Providence","种植园","留空","方向示意","不是船舶实际航迹"]][i]])){for(const f of facts)assert(clean(r.note).includes(f),f);assert(!('story_id' in r)&&!('story_entry_event_id' in r));}
 for(const p of ['data/stories/serial/index.json','data/atlas-1660-1669.json','data/stories/serial/chronology-preview-1700-1769.json','data/historical-routes-batch03.json','data/historical-routes-batch07.json'])assert.equal(read(p),old(p),p);
 for(const p of ["scripts/browser_historical_routes_batch02.py","scripts/browser_historical_routes_batch03.py","scripts/browser_historical_routes_batch07.py","scripts/browser_historical_routes_batch08.py","scripts/browser_historical_routes_batch09.py"]){
- const before=old(p),after=read(p);assert.equal(after,before.replace("'oldRoutes':[x for x in ids if x not in NEW","'oldRoutes':[x for x in ids if x not in NEW and x != 'B10-1764-SALLY-ANGOLA-SOUTH-CAROLINA'"),p);
+ const before=old(p),after=read(p);
+ let expected=before.replace("'oldRoutes':[x for x in ids if x not in NEW","'oldRoutes':[x for x in ids if x not in NEW and x != 'B10-1764-SALLY-ANGOLA-SOUTH-CAROLINA'");
+ // Editor92 changes only coordinate expectations for the exact reviewed IDs.
+ // The previously approved calendar and pointer checks remain byte-for-byte.
+ if(fs.existsSync('docs/research/ROUTE_CONTINUITY_GEOMETRY_20261207.json')&&/batch0[789]\.py$/.test(p)){
+  expected=expected.replace("MODE=sys.argv[1]","from route_continuity_expectations import expected_display_geometry\nMODE=sys.argv[1]").replace("ROUTES[route['id']]=route.get('segments') or route['coords']","ROUTES[route['id']]=expected_display_geometry(route,MODE)");
+ }
+ assert.equal(after,expected,p);
 }
 async function load(d,ok=true,missing=false){
  const events=[{id:'old-event'}],route={id:'old-route'},source={id:'old-source'},warnings=[];
