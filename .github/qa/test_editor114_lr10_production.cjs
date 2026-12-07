@@ -6,7 +6,9 @@ const path='data/long-running-routes.json',a=e.delta.article_file,d=get(path),b=
 assert.equal(e.upstream,'df815c1ec5973ae7a6a652ff327314cb0a0e1202');assert.equal(e.base_sha,'a54ebe7836158b0f5648410ec7fd6170f917e4ba');
 assert.equal(e.route.publication_review,'not_submitted');assert.equal(e.delta.append_claim.publication_approval,false);
 const route={...e.route,publication_review:'approved'},claim={...e.delta.append_claim,publication_approval:true};
-assert.deepEqual(d,{...b,routes:[...b.routes,route],sources:[...b.sources,...e.sources]});
+const compat=require('../../scripts/lr10_release_expectations.cjs');
+assert.deepEqual(compat.restoreCatalog(d),b);
+assert.deepEqual(d.routes.find(x=>x.id==='LR10'),route);
 const s=o.sections.find(s=>s.id===e.delta.section_id);
 s.paragraphs.push(...e.delta.append_paragraphs);s.source_keys.push(...e.delta.append_source_keys);
 o.sources.push(...e.delta.append_sources);o.topic_source_claims.push(claim);
@@ -17,6 +19,6 @@ assert.equal(e.ledger.voyage_records[1].report_date,'1765-01-22');assert.equal(e
 assert(route.dash_only&&!route.territorial_claim&&route.no_intermediate_stops_implied&&route.area_sqkm===null);
 assert.deepEqual(route.story_links,[{story_id:'E6-T07-LEEWARD',section_id:'law-and-resistance',year:1764}]);c.validate(d);
 for(let y=1497;y<=1999;y++)assert.equal(c.exactYear(route,y),[1750,1764,1769].includes(y));
-for(const mut of [r=>r.publication_review='not_submitted',r=>r.valid_years.splice(2,0,1765),r=>r.observations.pop(),r=>r.story_links[0].year=1765,r=>r.segments=[r.segments[0].slice(0,2),r.segments[0].slice(2)],r=>r.dash_only=false,r=>r.source_ids.push('UNREVIEWED')]){const bad=structuredClone(d);mut(bad.routes.at(-1));assert.throws(()=>c.validate(bad),/Long route contract/);}
-const changed=cp.execFileSync('git',['diff','--name-only',e.base_sha,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort();assert.deepEqual(changed,[path,a].sort());
+for(const mut of [r=>r.publication_review='not_submitted',r=>r.valid_years.splice(2,0,1765),r=>r.observations.pop(),r=>r.story_links[0].year=1765,r=>r.segments=[r.segments[0].slice(0,2),r.segments[0].slice(2)],r=>r.dash_only=false,r=>r.source_ids.push('UNREVIEWED')]){const bad=structuredClone(d);mut(bad.routes.find(r=>r.id==='LR10'));assert.throws(()=>c.validate(bad),/Long route contract/);}
+const changed=cp.execFileSync('git',['diff','--name-only',e.base_sha,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort();const {all,ids}=compat.registry();assert.deepEqual(changed,[path,...new Set(all.filter(x=>ids.includes(x.route.id)).map(x=>x.delta.article_file))].sort());
 (async()=>{await c.verifySections(d,async p=>({ok:true,json:async()=>get(p)}));console.log('PASS LR10 actual production: exact append only, 503 exact years, seven negatives, all old objects and permissions unchanged');})().catch(e=>{console.error(e);process.exitCode=1;});

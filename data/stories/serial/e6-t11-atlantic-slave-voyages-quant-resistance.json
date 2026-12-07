@@ -404,12 +404,19 @@
       "source_keys": [
         "SV03",
         "SV07",
-        "SV09"
+        "SV09",
+        "LR06-SV-90128",
+        "LR06-SV-80405",
+        "LR06-HUNT",
+        "LR06-DAV-BADGER-1776"
       ],
       "paragraphs": [
         "欧洲商船沿冈比亚河口、黄金海岸和几内亚湾寻找交易地点。它们需要依赖非洲政治领袖、商人、地方法规与岸上运输，有时也以炮台和武装船只参与当地冲突。英国商人取得在某座城堡或海滩贸易的许可，并不能据此宣布取得全部河口、王国或腹地。",
         "对商人来说，交换品包括纺织品、金属品、火器和其他货物。对于遭战争捕获、被人口掠夺者带走或因债务、压迫而被迫出售的人，所谓交易却是被迫离开原本生活、亲人和土地。[[1670S-E007|1672年皇家非洲公司的王室特许]]进一步把伦敦资本与海岸囚禁、船上强制迁移连接起来。",
-        "非洲各地并不存在单一的“奴隶出售者”；地方国家、沿海中间商、内陆人口与遭捕的人处境和利益并不相同。殖民商人的账目能列出装船数量，却常常不记录被迫离家者的姓名，更难复原他们对于被俘与离别的具体经历。"
+        "非洲各地并不存在单一的“奴隶出售者”；地方国家、沿海中间商、内陆人口与遭捕的人处境和利益并不相同。殖民商人的账目能列出装船数量，却常常不记录被迫离家者的姓名，更难复原他们对于被俘与离别的具体经历。",
+        "十八世纪的利物浦商人进一步发展了比夫拉湾的奴隶贸易。Pardoe号于1744年出航，购人地记为Calabar，11月16日抵达牙买加金斯敦；Bacchus号于1799年9月7日出航，次年4月27日抵蒙特哥贝。其购人地同样记为Calabar。",
+        "William Davenport公司1777—1784年的航次账簿保存了利物浦、老卡拉巴尔及其他非洲和加勒比地点的贸易记录。商人的投资、沿海交易与美洲销售构成持续的人口贩运网络；地方政治领袖、中间商和遭俘者在这套网络中处于不同的权力位置。",
+        "1776年，Badger号船长Peter Potter在喀麦隆河地区写给William Davenport公司的书信，回述了自利物浦出航的经历，并报告实际进行的人口买卖。11月的后续书信显示，当地商人曾集体暂停交易并要求提高支付条件；被贩运者则处于这套强制交易的另一端。"
       ]
     },
     {
@@ -836,6 +843,30 @@
       "label": "SlaveVoyages｜People of the Atlantic Slave Trade",
       "url": "https://legacy-aws.slavevoyages.org/past/database",
       "access": "人物数据库字段及记录范围"
+    },
+    {
+      "id": "LR06-SV-90128",
+      "label": "SlaveVoyages｜航次 90128｜Pardoe",
+      "url": "https://www.slavevoyages.org/voyage/90128",
+      "access": "出航 1744；购人地 Calabar；抵达 1744-11-16 Kingston；出航港 IMP，原档卷待对读。"
+    },
+    {
+      "id": "LR06-SV-80405",
+      "label": "SlaveVoyages｜航次 80405｜Bacchus",
+      "url": "https://www.slavevoyages.org/voyage/80405",
+      "access": "出航 1799-09-07；购人地 Calabar；抵达 1800-04-27 Montego Bay；出航港 IMP，原档卷待对读。"
+    },
+    {
+      "id": "LR06-HUNT",
+      "label": "The Huntington｜William Davenport & Co. account book, HM 82854",
+      "url": "https://www.huntington.org/collections/lib-msshm-82854",
+      "access": "1777–1784 multi-voyage account book catalogue; Liverpool, Old Calabar and other ports; individual folios not inspected."
+    },
+    {
+      "id": "LR06-DAV-BADGER-1776",
+      "label": "Davenport档案｜Badger号船长书信转录",
+      "url": "https://discovery.nationalarchives.gov.uk/download/GB%200136%20D-DAV",
+      "access": "馆藏目录内船长书信转录：1776-10-15、1776-11-22在Cameroons；1777-06-11后续书信。原件影像未阅。"
     }
   ],
   "topic_source_claims": [
@@ -1130,6 +1161,22 @@
       "assertion_type": "early_English_forced_migration_trade_coercion_port_granularity_resistance_dates_and_limits",
       "claim_summary": "十八、1699年：从估计数到完整的压迫体系",
       "conflicting_evidence_or_limits": "Quarter-century estimates include 1700 and are NOT voyages/arrivals; RAC cohort different overlapping subsets; no named rebel ship without vessel-level primary documentation; Hannibal 320 vs 328 scholarly variant; no historic ocean/land area. Albion Frigate death number 350 has IMP marker and is not a revolt casualty count; 1699 arrival in Barbados is not an exact longitude of shipboard revolt. | Separate 1681 fort death counts, voyage embarked/landed differences, Albion imputed middle passage deaths and secondary revolt-specific deaths; all non-additive. 2019 coded resistance counts are an edition-specific documented-case sample; never total all rebellions; NATINIMP/YEARAM imputed. 1699 statute effective exact day not known; monthly bounties no actual expenditure proven; 1699 Dragon 14 accounts for owner-side trade after rebellion, NOT precise ship mortality; commander conflicts Christopher Butcher vs Henry Taylor. 2020 SPSS 36 SOURCEA citation strings truncated, retain 2019 original CSV refs."
+    },
+    {
+      "claim_id": "EDITOR99-LR06-FOLLOWUP",
+      "section_id": "coasts",
+      "source_keys": [
+        "LR06-SV-90128",
+        "LR06-SV-80405",
+        "LR06-HUNT",
+        "LR06-DAV-BADGER-1776"
+      ],
+      "original_document_page": "SV 90128, 80405; institutional records in source keys; D/DAV/10/1/1–3 catalogue appendix transcription",
+      "verification_depth": "indexed individual database records; independent catalogue crosscheck; original folios pending; Badger contemporary letter transcription, original images not inspected",
+      "assertion_type": "recurring_outbound_slave_trade_and_institutional_context",
+      "claim_summary": "利物浦 → 比夫拉湾：离散出航年及制度延续。",
+      "conflicting_evidence_or_limits": "SV origin IMP; Pardoe and Bacchus same-vessel original folios not read. Huntington HM 82854 catalogue is multi-voyage corroboration, not attribution to either ship. Fox Cameroon/Dominica distinct; Molly 1759 Bonny account not matched; Badger 1776 added as independent candidate observation, not same-voyage corroboration of the two SV records; exact African arrival day and SV ID unresolved. Other candidates held.",
+      "publication_approval": true
     }
   ],
   "research_revision": "2026-10-25 editor12 E6-T11 slavevoyages national carrier quantitative evidence, primary archival scope NMAAHC stock certificate RAC cohorts; 18 chapters and explicit dual cohort; five new dated Atlas points and no speculative ship route or colonial sovereignty. | 2026-10-25 Editor13: first official 2019 bulk voyage CSV checked SHA256, 14 British-flag coded resistance cases (12 insurrections / 2 shore attacks), 3,371 all-carrier rows, 1,037 British-flag rows; full case research ledger and no inferred battle points | 2026-10-25 Editor14 official 2020 SPSS checksum cohort match and 36 SOURCEA truncated fields; 1699 Jamaica statute 6/3 GBP+50s statutory bounty; 1699 Dragon Bristol museum confirmed vessel revolt without battle map"

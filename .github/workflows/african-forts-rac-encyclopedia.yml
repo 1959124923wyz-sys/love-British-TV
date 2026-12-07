@@ -26,6 +26,12 @@ jobs:
           if grep -Fxq scripts/editor107_frozen_copy.py /tmp/african-changes; then
             python3 scripts/editor107_frozen_copy.py
             export ATLAS_EDITOR_BASE=be250b419af9cb7a0ef335912ef4a95b9f54c3cf
+          elif grep -Fxq .github/qa/editor114-atlantic-publication-scope.json /tmp/african-changes; then
+            # Exact independent Atlantic candidate: verify every changed path and the actual objects.
+            printf '%s\n' '.github/qa/audit_editor114_atlantic_production_water.py' '.github/qa/browser_editor114_lr10_production.py' '.github/qa/editor114-atlantic-fixed-evidence.json' '.github/qa/editor114-atlantic-publication-scope.json' '.github/qa/editor114-lr40-parallel-composition.json' '.github/qa/test_editor114_atlantic_production.cjs' '.github/qa/test_editor114_lr10_production.cjs' '.github/workflows/african-forts-rac-encyclopedia.yml' '.github/workflows/editor114-atlantic-production.yml' 'data/long-running-routes.json' 'data/stories/serial/e6-t07-barbados.json' 'data/stories/serial/e6-t08-jamaica-conquest-maroons.json' 'data/stories/serial/e6-t11-atlantic-slave-voyages-quant-resistance.json' 'data/stories/serial/e6-t13-royal-african-company.json' 'docs/research/EDITOR114_LR05_09_PRODUCTION_20261207.md' 'scripts/lr10_release_expectations.cjs' 'scripts/test_african_forts_rac_encyclopedia.cjs' 'scripts/test_early_atlantic_land.cjs' 'scripts/test_editor12_e6_t11_quant_voyages.js' 'scripts/test_editor7_jamaica_maroon_story.js' 'scripts/test_editor7_rac_story.js' | sort > /tmp/african-atlantic-allowed
+            diff -u /tmp/african-atlantic-allowed /tmp/african-changes
+            node .github/qa/test_editor114_atlantic_production.cjs
+            export ATLAS_EDITOR_BASE=be250b419af9cb7a0ef335912ef4a95b9f54c3cf
           else
             diff -u /tmp/african-allowed /tmp/african-changes
           fi

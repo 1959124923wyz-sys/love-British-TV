@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),load=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
-const index=load('data/stories/serial/index.json'),meta=index.topics.find(x=>x.id==='E6-T08'),story=load('data/stories/serial/e6-t08-jamaica-conquest-maroons.json');
+const index=load('data/stories/serial/index.json'),meta=index.topics.find(x=>x.id==='E6-T08'),story=require('./lr10_release_expectations.cjs').restoreArticle(load('data/stories/serial/e6-t08-jamaica-conquest-maroons.json'));
 assert(meta?.status==='published'&&meta.publication_review==='approved'&&meta.article_file==='data/stories/serial/e6-t08-jamaica-conquest-maroons.json');
 assert.equal(story.id,'E6-T08');assert.equal(story.schema,'atlas-major-story-v1');
 assert.equal(story.start_year,1654);assert.equal(story.end_year,1699);

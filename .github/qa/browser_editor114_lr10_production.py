@@ -7,19 +7,26 @@ from playwright.sync_api import sync_playwright
 BASE=os.environ.get('ATLAS_URL','http://127.0.0.1:8765/')
 BASELINE=os.environ.get('ATLAS_BASELINE_URL','http://127.0.0.1:8766/')
 OUT=Path('browser-smoke-results');OUT.mkdir(exist_ok=True)
-E=json.loads(Path('.github/qa/editor114-lr10-production-evidence.json').read_text(encoding='utf-8'))
-ROUTES={'LR10':E['route']}
-DELTAS={'LR10':E['delta']}
-TARGET='LR10'
-ALL_IDS={'LR10','LR05','LR06','LR07','LR08','LR09'}
-SELECTED={'LR10'}
-YEARS=sorted({v for y in ROUTES[TARGET]['valid_years'] for v in (y-1,y,y+1)}|{1765})
+E=json.loads(Path('.github/qa/editor114-atlantic-fixed-evidence.json').read_text(encoding='utf-8'))
+S=json.loads(Path('.github/qa/editor114-atlantic-publication-scope.json').read_text(encoding='utf-8'))
+TARGET=os.environ.get('ATLAS_TARGET','LR10')
+PREFIX='editor114-lr10-production' if TARGET=='LR10' else 'editor114-atlantic-production-'+TARGET
+ALL_IDS={'LR10','LR05','LR06','LR07','LR08','LR09','LR02','LR40'}
+PUBLISHED={'LR10',*S['approved_route_ids']}
+assert TARGET in PUBLISHED
+# LR10's original baseline predates all six; the other five compare to the LR10 release.
+SELECTED=PUBLISHED if TARGET=='LR10' else set(S['approved_route_ids'])
+ROUTES={r['id']:r for r in E['catalog']['routes'] if r['id'] in SELECTED}
+DELTAS={d['route_id']:d for d in E['article_deltas'] if d['route_id'] in SELECTED}
+YEARS=sorted({v for r in ROUTES.values() for y in r['valid_years'] for v in (y-1,y,y+1)})
+if TARGET=='LR10':assert 1765 in YEARS
 RESULTS=[]
 FAILURES=[]
-F={'catalog':json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8')),'articles':{E['delta']['article_file']:json.loads(Path(E['delta']['article_file']).read_text(encoding='utf-8'))}}
-LIVE={'routes':[r for r in F['catalog']['routes'] if r['id']!='LR10']}
+d=DELTAS[TARGET]
+F={'catalog':json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8')),'articles':{d['article_file']:json.loads(Path(d['article_file']).read_text(encoding='utf-8'))}}
+LIVE={'routes':[r for r in F['catalog']['routes'] if r['id'] not in SELECTED]}
 OLD_IDS={r['id'] for r in LIVE['routes']}
-assert OLD_IDS=={'LR01','LR04-MADRAS','LR04-CALCUTTA'}
+assert OLD_IDS==({'LR01','LR04-MADRAS','LR04-CALCUTTA'} if TARGET=='LR10' else {'LR01','LR04-MADRAS','LR04-CALCUTTA','LR10'})
 PIXEL="""([id,a,b])=>{const h=document.querySelector('#map [data-route-id="'+id+'"]'),rect=document.querySelector('#map').getBoundingClientRect(),m=window.__eighteenthSpatialHost.map,z=m.getZoom();if(!h||!h.getScreenCTM())return null;const x=m.project(a,z),y=m.project(b,z);for(const f of [.5,.4,.6,.3,.7,.2,.8]){const pos=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+pos.x),yy=Math.round(rect.top+pos.y);if(xx<=rect.left+8||xx>=rect.right-8||yy<=rect.top+8||yy>=rect.bottom-8||document.elementFromPoint(xx,yy)!==h)continue;const q=h.ownerSVGElement.createSVGPoint();q.x=xx;q.y=yy;if(h.isPointInStroke(q.matrixTransform(h.getScreenCTM().inverse())))return {x:xx,y:yy};}return null;}"""
 PAIR="""([id,expected,a,b])=>{const m=window.__eighteenthSpatialHost.map,h=document.querySelector('[data-route-id="'+id+'"]'),v=document.querySelector('[data-route-visual-id="'+id+'"]');if(!h||!v)return false;let hg,vg,layer;m.eachLayer(l=>{const e=l.getElement?.();if(e===h)hg=l.getLatLngs();if(e===v){vg=l.getLatLngs();layer=l;}});const arr=x=>x.map(y=>y.map(p=>[p.lat,p.lng]));if(!hg||!vg||!layer||JSON.stringify(arr(hg))!==JSON.stringify(expected)||JSON.stringify(arr(vg))!==JSON.stringify(expected)||h.getAttribute('d')!==v.getAttribute('d')||!v.getAttribute('stroke-dasharray')||layer.options.smoothFactor!==0)return false;const z=m.getZoom(),x=m.project(a,z),y=m.project(b,z),o=m.getPixelOrigin(),p=L.point((x.x+y.x)/2-o.x,(x.y+y.y)/2-o.y);let best=Infinity;for(const s of layer._parts||[])for(let i=1;i<s.length;i++)best=Math.min(best,L.LineUtil.pointToSegmentDistance(p,s[i-1],s[i]));return best<=2;}"""
 FRAME="""()=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter();return {year:atlasStoryBridge.currentYear(),lat:c.lat,lng:c.lng,zoom:m.getZoom()};}"""
@@ -114,11 +121,13 @@ def run(browser,touch):
             assert not p.locator('.major-story-article').count()
         old_catalog=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
         old_ids={x['route']['id'] for x in old_catalog}
-        assert not ALL_IDS&old_ids and OLD_IDS<=old_ids
+        assert not SELECTED&old_ids and OLD_IDS<=old_ids
+        baseline_data=ctx.request.get(BASELINE+'data/long-running-routes.json')
+        assert baseline_data.status==200 and baseline_data.json()['routes']==LIVE['routes']
         def old_snapshot():
             return sorted(p.locator('#map [data-route-id]').evaluate_all("els=>els.map(e=>e.dataset.routeId)"))
         old_frames={}
-        for y in (1774,1775,1832,1860,1898):
+        for y in sorted({1774,1775,1832,1860,1898,*ROUTES[TARGET]['valid_years']}):
             jump(y);click('#showYearEventsOnly');old_frames[y]=old_snapshot()
         assert 'R02-1774-1775-AFRICA-NEW-CALABAR-ST-KITTS' in old_frames[1774]
         assert 'LR01' in old_frames[1832] and {'LR04-MADRAS','LR04-CALCUTTA'}<=set(old_frames[1860])
@@ -131,16 +140,19 @@ def run(browser,touch):
         assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
         actual=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
         cat={x['route']['id'] for x in actual}
-        assert set(ROUTES)<=cat and OLD_IDS<=cat and not (ALL_IDS-SELECTED)&cat
+        assert set(ROUTES)<=cat and OLD_IDS<=cat and not (ALL_IDS-PUBLISHED)&cat
         assert [x for x in actual if x['route']['id'] not in ROUTES]==old_catalog,'old public route catalog changed'
         assert 'catalog' in fulfilled,fulfilled
-        for rid,y in [('LR05',1750),('LR06',1744),('LR07',1708),('LR08',1680),('LR09',1700)]:
+        for rid,y in [('LR05',1750),('LR06',1744),('LR07',1708),('LR08',1680),('LR09',1700),('LR02',1839),('LR40',1690)]:
+            if rid in PUBLISHED:continue
             load(y,'&route='+rid)
             assert p.locator(f'#map [data-route-id="{rid}"]').count()==0
             assert p.evaluate('id=>atlasStoryBridge.selectedEventId()!==id',rid)
         load(1764)
         for y,expected in old_frames.items():
-            jump(y);click('#showYearEventsOnly');assert old_snapshot()==expected,(name,y,expected,old_snapshot())
+            jump(y);click('#showYearEventsOnly');actual=old_snapshot()
+            added=sorted(rid for rid,r in ROUTES.items() if y in r['valid_years'])
+            assert sorted(actual)==sorted(expected+added),(name,y,expected,added,actual)
         for old in LIVE['routes']:
             y=old['valid_years'][0];rid=old['id'];link=old['story_links'][0]
             load(y,'&route='+rid)
@@ -190,21 +202,21 @@ def run(browser,touch):
             bad=next(t for t in range(r['start_year'],r['end_year']+1) if t not in r['valid_years'])
             load(bad,'&route='+rid+'&story='+d['story_id']+'&section='+d['section_id']);assert not p.locator('.major-story-article').count()
             load(y,'&route='+rid+'&story='+d['story_id']+'&section=invalid');assert not p.locator('.major-story-article').count()
-            load(y);hit_edge(rid,(len(pts)-2)//2,y);p.screenshot(path=str(OUT/f'editor114-lr10-production-{name}-{rid}-archive.png'))
-            open_story(rid,y);p.screenshot(path=str(OUT/f'editor114-lr10-production-{name}-{rid}-section.png'))
+            load(y);hit_edge(rid,(len(pts)-2)//2,y);p.screenshot(path=str(OUT/f'{PREFIX}-{name}-{rid}-archive.png'))
+            open_story(rid,y);p.screenshot(path=str(OUT/f'{PREFIX}-{name}-{rid}-section.png'))
             assert fulfilled=={'catalog',*F['articles']},fulfilled
             RESULTS.append({'device':name,'id':rid,'status':'PASS','fixture_only':False,'physical_edges':len(pts)-1,'actual_clicks':clicks,'endpoint_clicks':2,'year_modes':len(YEARS)*3,'refresh_return':True,'ordinary_story_jump':True})
-            print('PASS LR10 PRODUCTION',name,rid,flush=True)
+            print('PASS ATLANTIC PRODUCTION',name,rid,flush=True)
     except Exception:
         print('FAILED ATLANTIC',name,current,flush=True)
         traceback.print_exc()
-        try:p.screenshot(path=str(OUT/f'editor114-lr10-production-{name}-failure.png'),timeout=5000)
+        try:p.screenshot(path=str(OUT/f'{PREFIX}-{name}-failure.png'),timeout=5000)
         except Exception as diagnostic:print('SCREENSHOT DIAGNOSTIC FAILED (original exception preserved)',repr(diagnostic),flush=True)
         raise
     finally:
         try:ctx.close()
         except Exception as diagnostic:print('CONTEXT CLOSE DIAGNOSTIC',repr(diagnostic),flush=True)
-        (OUT/f'editor114-lr10-production-browser-{name}.json').write_text(json.dumps(RESULTS,ensure_ascii=False,indent=2),encoding='utf-8')
+        (OUT/f'{PREFIX}-browser-{name}.json').write_text(json.dumps(RESULTS,ensure_ascii=False,indent=2),encoding='utf-8')
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
     try:
@@ -218,6 +230,6 @@ with sync_playwright() as p:
                 FAILURES.append({'device':'desktop-touch' if touch else 'desktop-mouse','error':repr(exc)})
     finally:
         browser.close()
-        (OUT/f'editor114-lr10-production-failures-{mode}.json').write_text(json.dumps(FAILURES,ensure_ascii=False,indent=2),encoding='utf-8')
+        (OUT/f'{PREFIX}-failures-{mode}.json').write_text(json.dumps(FAILURES,ensure_ascii=False,indent=2),encoding='utf-8')
     assert not FAILURES,FAILURES
     assert len(RESULTS)==len(modes) and all(x['id']==TARGET for x in RESULTS),RESULTS
