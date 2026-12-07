@@ -8,7 +8,7 @@ const liveRaw=fs.readFileSync(p,'utf8'),live=JSON.parse(liveRaw);
 const bases=['4201950a7fd1ad8ff0202b6568462acb5a625b73','d7d9c362fbcc2a5479b465adad804fd9f050b42e','f21ace17123b9d94864e117f8b7a69fc5d909a45'];
 const section=a=>a.sections.find(s=>s.id==='lasting-structure');
 const {all,ids}=h.registry();
-assert.deepEqual(ids,['LR10','LR08','LR09','LR05','LR06','LR07','LR40']);
+assert.deepEqual(ids,['LR10','LR08','LR09','LR05','LR06','LR07','LR40','LR37']);
 for(const base of bases){
  const old=get(base,p);
  assertPublishedCopy(p,old,liveRaw);
@@ -37,6 +37,8 @@ for(const {delta,route} of all.filter(x=>ids.includes(x.route.id))){
  assert.throws(()=>assertPublishedCopy(path,old,JSON.stringify(bad)),route.id);
 }
 for(const path of ['app.js','js/long-route-contract.js','data/long-running-routes.json',p]){
- assert.equal(fs.readFileSync(path,'utf8'),get('60424302b9cfe0e13958344cdef35780721a9705',path),path+' exact inherited production blob');
+ const raw=fs.readFileSync(path,'utf8'),fixed=get('60424302b9cfe0e13958344cdef35780721a9705',path);
+ if(path==='data/long-running-routes.json')assert.deepEqual(h.removeCatalogDelta(JSON.parse(raw),'LR37'),JSON.parse(fixed));
+ else assert.equal(raw,fixed,path+' exact inherited production blob');
 }
 console.log('PASS 3 Barbados baseline positives, 36 mutation negatives, all seven exact registered article increments and approval negatives; four fixed production files unchanged');

@@ -1,0 +1,261 @@
+{
+  "schema": "editor117-north-atlantic-production-evidence-v1",
+  "base_sha": "f21ace17123b9d94864e117f8b7a69fc5d909a45",
+  "dependency_sha": "d5563db25b56cb5cc9e2d43a981323a6c54f4098",
+  "research_sha": "5c7f3a59771b16bf8ae95ba0c18373d37b3fb7c7",
+  "scope": [
+    "LR37"
+  ],
+  "registry": [
+    {
+      "route": {
+        "id": "LR37",
+        "year": 1680,
+        "start_year": 1680,
+        "end_year": 1698,
+        "valid_years": [
+          1680,
+          1698
+        ],
+        "route_scope": "long-running",
+        "publication_review": "research_only",
+        "category": "voyage",
+        "travel_mode": "sea",
+        "route_kind": "documented-endpoints-connection",
+        "name": "英格兰西南部 → 纽芬兰渔业与供给",
+        "date_label": "1680、1698年",
+        "coords": [
+          [
+            49.5,
+            -5.2
+          ],
+          [
+            47.5,
+            -52.1
+          ]
+        ],
+        "endpoint_labels": [
+          "英格兰西南部外海（西部诸港共同参照）",
+          "纽芬兰阿瓦隆东南外海（渔业区参照）"
+        ],
+        "endpoint_confidence": "1680年北德文港务簿明确记载驶向纽芬兰；1698年费里兰清单明确记载自比迪福德、普利茅斯装货。外海区域参照不标为实际港位；不复原逐船航迹。",
+        "segments": [
+          [
+            [
+              49.5,
+              -5.2
+            ],
+            [
+              48.6,
+              -10
+            ],
+            [
+              48,
+              -20
+            ],
+            [
+              47.5,
+              -32
+            ],
+            [
+              47.4,
+              -43
+            ],
+            [
+              47.5,
+              -52.1
+            ]
+          ]
+        ],
+        "gap_notes": [],
+        "source_ids": [
+          "LR37-BRADBEER-2021",
+          "LR37-NORRIS-1698",
+          "LR37-MUN-SETTLEMENT"
+        ],
+        "exploitation_mechanism": "英格兰西南部船主、商人与渔船人员进入跨洋鳕鱼生产及销售网络；鱼台、晾晒场与越冬设施占用海岸，常住定居扩张使贝奥图克人利用沿海资源的空间受到挤压。",
+        "note": "1680年北德文港务簿记载Lamb、Unicorn、Delight驶向纽芬兰；1698年Norris清单记载Bideford Merchant、Saphire自比迪福德装载必需品，Newfoundland号自普利茅斯装载补给品，均见于费里兰。英格兰西南部商人通过渔业物资供应和鳕鱼销售获得收益，沿岸渔场与设施扩张挤压贝奥图克人的资源利用空间。",
+        "observations": [
+          {
+            "year": 1680,
+            "vessel": "Lamb",
+            "source_id": "LR37-BRADBEER-2021",
+            "locator": "1680北德文港务簿，Bradbeer第15段、注2（E958/10）：John Whitfield，3月自Waterford抵北德文约两周后驶向Newfoundland，载牛肉、盐；仅出航。"
+          },
+          {
+            "year": 1680,
+            "vessel": "Unicorn",
+            "source_id": "LR37-BRADBEER-2021",
+            "locator": "1680年2月，Bradbeer第15段：William Wilkey自北德文驶向Newfoundland，载烟草；返北德文未记，实际抵达日未证。"
+          },
+          {
+            "year": 1680,
+            "vessel": "Delight",
+            "source_id": "LR37-BRADBEER-2021",
+            "locator": "1680年4月，Bradbeer第15段：Samuel Cade自北德文驶向Newfoundland，载牛肉、面包及豌豆；仅出航。"
+          },
+          {
+            "year": 1698,
+            "vessel": "Bideford Merchant",
+            "source_id": "LR37-NORRIS-1698",
+            "locator": "1698年11月13日，CO 194/1 (126ii) 273–277，273v–274，Pope转录：Ferryland，Aaron Browning，装货地Bideford，载必需品。"
+          },
+          {
+            "year": 1698,
+            "vessel": "Saphire",
+            "source_id": "LR37-NORRIS-1698",
+            "locator": "1698年11月13日，同一CO 194/1清单：Ferryland，Philip Cade，装货地Bideford，载必需品；保留原转录拼写。"
+          },
+          {
+            "year": 1698,
+            "vessel": "Newfoundland",
+            "source_id": "LR37-NORRIS-1698",
+            "locator": "1698年11月13日，同一CO 194/1清单：Ferryland，Abraham Petters，装货地Plymouth，载补给品。"
+          }
+        ],
+        "related_event_ids": [],
+        "story_links": [
+          {
+            "story_id": "E6-T10-NEWFOUNDLAND",
+            "section_id": "resident-1670s",
+            "year": 1680
+          }
+        ],
+        "geometry_status": "continuous_inferred_trade_corridor",
+        "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+        "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+        "cartographic_note": "Inherited #868 water-only regional geometry; documented outward departures 1680 and loading-place / Newfoundland presence 1698, not observed ship tracks or port calls.",
+        "no_intermediate_stops_implied": true,
+        "dash_only": true,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "position_is_historical_survey": false,
+        "historical_control_boundary_verified": false
+      },
+      "sources": [
+        {
+          "id": "LR37-BRADBEER-2021",
+          "publisher": "Newfoundland and Labrador Studies",
+          "title": "John Bradbeer, Newfoundland and the Trade of North Devon Ports in the Seventeenth Century",
+          "url": "https://journals.lib.unb.ca/index.php/NFLDS/article/download/31848/1882528016?inline=1",
+          "access": "第12、15、17–19段及注2–4；1640 Speedwell及1680 Lamb、Unicorn、Delight为港务出航记述；1698返报方向与Pope转录互证；港务原卷及1640原始转录未打开。"
+        },
+        {
+          "id": "LR37-POPE-1675",
+          "publisher": "Memorial University / Colony of Avalon",
+          "title": "John Berry, A List of ships Fishing in Ferryland and Caplin Bay, 1675, 12 September, P. E. Pope transcription",
+          "url": "https://www.heritage.nf.ca/articles/exploration/fishing-ships-ferryland-caplin-bay-1675.php",
+          "access": "公开转录的检索索引可见 Delight / Bideford、George Darracot；Bradbeer 注3指 CO 1/35 (16i) 112–24；原卷未打开。"
+        },
+        {
+          "id": "LR37-POPE-1676",
+          "publisher": "Memorial University / Colony of Avalon",
+          "title": "John Wyborne, An Account of the Ships Fishing in Ferryland and Caplin Bay, 1676, 7 December, P. E. Pope transcription",
+          "url": "https://www.heritage.nf.ca/articles/exploration/ships-fishing-ferryland-1676.php",
+          "access": "公开转录可见完整表格 Olive Branch / Robert Neale / Bideford / Ferryland；该页标 CO 1/38 (79), 218–220，Bradbeer 注3标 (70)，保留转录与论文的编号差异，不自行更正。"
+        },
+        {
+          "id": "LR37-POPE-1677",
+          "publisher": "Memorial University / Colony of Avalon",
+          "title": "Ferryland names I–L: William Long, Concord of Plymouth at Ferryland in 1677",
+          "url": "https://www.heritage.nf.ca/articles/exploration/ferryland-names-i-l.php",
+          "access": "机构人物索引的检索文本；与 Bradbeer 第17–18段及注3所列 William Poole 1677 年渔船报告相互佐证，未直接读1677年完整表或原卷。"
+        },
+        {
+          "id": "LR37-MUN-SETTLEMENT",
+          "publisher": "Memorial University / Newfoundland and Labrador Heritage",
+          "title": "Migratory Fishery and Settlement Patterns",
+          "url": "https://www.heritage.nf.ca/articles/exploration/settlement-patterns.php",
+          "access": "机构历史文章检索文本；季节渔站、岸上定居、贝奥图克人对沿海资源的利用。"
+        },
+        {
+          "id": "LR37-NORRIS-1698",
+          "publisher": "Memorial University / Colony of Avalon",
+          "title": "John Norris, List of Ships, with their Ladings, trading to Ferryland and Caplin Bay, 1698, 13 November; P. E. Pope transcription",
+          "url": "https://www.heritage.nf.ca/articles/exploration/norris-trading-list-1698.php",
+          "access": "公开转录表：CO 194/1 (126ii), 273–277, esp. 273v–274；逐项核船名、装货地及费里兰在场；原卷未打开。"
+        }
+      ],
+      "delta": {
+        "route_id": "LR37",
+        "article_file": "data/stories/serial/e6-t10-newfoundland-beothuk-fisheries.json",
+        "story_id": "E6-T10-NEWFOUNDLAND",
+        "section_id": "resident-1670s",
+        "ordinary_story_year": 1621,
+        "ordinary_story_event": "1620S-E028",
+        "append_source_keys": [
+          "LR37-BRADBEER-2021",
+          "LR37-POPE-1675",
+          "LR37-POPE-1676",
+          "LR37-POPE-1677",
+          "LR37-MUN-SETTLEMENT",
+          "LR37-NORRIS-1698"
+        ],
+        "append_sources": [
+          {
+            "id": "LR37-BRADBEER-2021",
+            "label": "John Bradbeer, Newfoundland and the Trade of North Devon Ports in the Seventeenth Century",
+            "url": "https://journals.lib.unb.ca/index.php/NFLDS/article/download/31848/1882528016?inline=1",
+            "access": "第12、15、17–19段及注2–4；1640 Speedwell及1680 Lamb、Unicorn、Delight为港务出航记述；1698返报方向与Pope转录互证；港务原卷及1640原始转录未打开。"
+          },
+          {
+            "id": "LR37-POPE-1675",
+            "label": "John Berry, A List of ships Fishing in Ferryland and Caplin Bay, 1675, 12 September, P. E. Pope transcription",
+            "url": "https://www.heritage.nf.ca/articles/exploration/fishing-ships-ferryland-caplin-bay-1675.php",
+            "access": "公开转录的检索索引可见 Delight / Bideford、George Darracot；Bradbeer 注3指 CO 1/35 (16i) 112–24；原卷未打开。"
+          },
+          {
+            "id": "LR37-POPE-1676",
+            "label": "John Wyborne, An Account of the Ships Fishing in Ferryland and Caplin Bay, 1676, 7 December, P. E. Pope transcription",
+            "url": "https://www.heritage.nf.ca/articles/exploration/ships-fishing-ferryland-1676.php",
+            "access": "公开转录可见完整表格 Olive Branch / Robert Neale / Bideford / Ferryland；该页标 CO 1/38 (79), 218–220，Bradbeer 注3标 (70)，保留转录与论文的编号差异，不自行更正。"
+          },
+          {
+            "id": "LR37-POPE-1677",
+            "label": "Ferryland names I–L: William Long, Concord of Plymouth at Ferryland in 1677",
+            "url": "https://www.heritage.nf.ca/articles/exploration/ferryland-names-i-l.php",
+            "access": "机构人物索引的检索文本；与 Bradbeer 第17–18段及注3所列 William Poole 1677 年渔船报告相互佐证，未直接读1677年完整表或原卷。"
+          },
+          {
+            "id": "LR37-MUN-SETTLEMENT",
+            "label": "Migratory Fishery and Settlement Patterns",
+            "url": "https://www.heritage.nf.ca/articles/exploration/settlement-patterns.php",
+            "access": "机构历史文章检索文本；季节渔站、岸上定居、贝奥图克人对沿海资源的利用。"
+          },
+          {
+            "id": "LR37-NORRIS-1698",
+            "label": "John Norris, List of Ships, with their Ladings, trading to Ferryland and Caplin Bay, 1698, 13 November; P. E. Pope transcription",
+            "url": "https://www.heritage.nf.ca/articles/exploration/norris-trading-list-1698.php",
+            "access": "公开转录表：CO 194/1 (126ii), 273–277, esp. 273v–274；逐项核船名、装货地及费里兰在场；原卷未打开。"
+          }
+        ],
+        "append_paragraphs": [
+          "英格兰西南部的船队和商人在17世纪不断向纽芬兰的渔业区运送物资。1680年北德文港务簿记录Lamb号驶向纽芬兰时装载牛肉与盐，Unicorn号载烟草出航，Delight号4月载牛肉、面包和豌豆出航。1698年海军指挥官诺里斯的费里兰清单记录Bideford Merchant号和Saphire号均在比迪福德装载必需品，Newfoundland号在普利茅斯装载补给品。港务簿记录的是出航，费里兰清单则记录实际装货来源及当地船舶。",
+          "来自英格兰西南部的季节船队持续参与纽芬兰的近岸渔业。1675年费里兰的海军报告记录了母港为比迪福德的Delight号，1676年报告中出现同属比迪福德的Olive Branch号；1677年费里兰人物索引还记载了普利茅斯的Concord号在当地捕鱼。这些记录将英格兰西南的船舶与纽芬兰渔业联系起来。",
+          "渔船经营者与商人把鳕鱼加工成便于远销的商品，沿岸的鱼台、晾晒场和仓储设施也成为商业资产。为保护投资和争取捕鱼场地，船队与常住居民围绕海岸展开竞争。季节性渔站曾给贝奥图克人提供获取遗留铁料的机会，欧洲沿岸定居扩大后，他们获得海岸食物资源的空间受到挤压。"
+        ],
+        "append_claim": {
+          "claim_id": "EDITOR120-LR37-DIRECTIONAL-FOLLOWUP",
+          "section_id": "resident-1670s",
+          "source_keys": [
+            "LR37-BRADBEER-2021",
+            "LR37-POPE-1675",
+            "LR37-POPE-1676",
+            "LR37-POPE-1677",
+            "LR37-MUN-SETTLEMENT",
+            "LR37-NORRIS-1698"
+          ],
+          "original_document_page": "Bradbeer 2021 paras 12,15,17–19, nn2–4; Norris 13 November 1698 CO 194/1 (126ii), 273–277, esp. 273v–274, Pope transcription; Berry/Wyborne and Ferryland name index context",
+          "verification_depth": "published_port_book_analysis_and_institutional_Norris_transcription_checked; underlying_folios_and_1640_transcription_not_opened",
+          "assertion_type": "recurring_west_country_fishery_shipping_and_coastal_settlement_synthesis",
+          "claim_summary": "1680年北德文至纽芬兰出航，1698年费里兰实际装货地为比迪福德或普利茅斯的船舶；1675–77母港及渔业地背景；渔业与岸上设施、贝奥图克资源空间变化。",
+          "conflicting_evidence_or_limits": "1680出航不写实际抵达；1698装货地与母港分列；1675–77只在正文；1640 Speedwell正向出航见Bradbeer第12段，未取得原始转录，不激活；市场目的地不作伊比利亚到港；不编停靠。",
+          "publication_approval": false
+        },
+        "baseline_blob": "258dbde7c202a6436dcea303bc449cd970fd12ed"
+      }
+    }
+  ]
+}

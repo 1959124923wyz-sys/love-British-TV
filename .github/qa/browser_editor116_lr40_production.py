@@ -14,7 +14,12 @@ ROUTES={r['id']:r for r in D['catalog']['routes']}
 DELTAS={'LR40':{**D['article_delta'],'route_id':'LR40'}}
 ALL_IDS={'LR01','LR04-MADRAS','LR04-CALCUTTA','LR10','LR08','LR09','LR05','LR06','LR07','LR40','LR02'}
 PUBLISHED=ALL_IDS-{'LR02'}
-SELECTED={'LR40'}
+NORTH=json.loads(Path('.github/qa/editor117-north-atlantic-evidence.json').read_text(encoding='utf-8'))
+for row in NORTH['registry']:
+    ROUTES[row['route']['id']]=row['route'];DELTAS[row['route']['id']]=row['delta']
+ALL_IDS|={'LR39','LR37','LR38'}
+PUBLISHED|={'LR37'}
+SELECTED={'LR40','LR37'}
 YEARS=[1689,1690,1691,1692]
 RESULTS=[]
 FAILURES=[]
@@ -177,11 +182,11 @@ def run(browser,touch):
         current='exact LR40 calendar delta'
         actual_calendar=calendar_frames()
         (OUT/f'{PREFIX}-{name}-candidate-calendar.json').write_text(json.dumps(actual_calendar,ensure_ascii=False,indent=2),encoding='utf-8')
-        assert set(actual_calendar)==set(old_calendar) and len(old_calendar)==12
+        assert set(actual_calendar)==set(old_calendar) and len(old_calendar)==len(YEARS)*3
         for key,old in old_calendar.items():
             year=int(key.split('-')[0])
-            assert 'LR40' not in old['routeIds'],(name,key,old)
-            added=['LR40'] if year in (1690,1691) else []
+            assert not SELECTED.intersection(old['routeIds']),(name,key,old)
+            added=[rid for rid,r in ROUTES.items() if year in r['valid_years']]
             expected={**old,'routeIds':old['routeIds']+added}
             assert actual_calendar[key]==expected,(name,key,expected,actual_calendar[key])
             print('PASS EXACT LR40 CALENDAR',name,key,'added',added,flush=True)

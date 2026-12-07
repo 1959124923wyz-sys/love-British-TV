@@ -21,7 +21,10 @@ function registry(){
  assert.equal(annual.research_route,'LR40');assert.equal(r.id,'LR40');assert.equal(r.publication_review,'research_only');
  const annualClaim={"claim_id":"EDITOR116-LR40-ANNUAL-FOLLOWUP","section_id":"lasting-structure","source_keys":["LR40-MCGUINNESS-2017"],"original_document_page":"McGuinness (2017), pp.216–217, 219, fig.4.3; TNA CO 33/13–14 cited by the author","verification_depth":"university_thesis_graph_and_context_checked_in_editor115_and_independent_reviews; underlying_archive_folios_not_opened","assertion_type":"recurring_directional_shipping_and_plantation_supply_synthesis","claim_summary":"1690年新英格兰地区到巴巴多斯的到港记录57条，1691年78条；食品、木材等跨殖民地供给与奴役糖业相连。","conflicting_evidence_or_limits":"1690年9月25日至12月25日报表缺失；仅记载到港记录，不作全年比较，不归于单港，不作逐船或实际航迹复原。","publication_approval":false};
  const lr40={route:r,sources:annual.catalog.sources,delta:{...d,route_id:r.id,append_source_keys:[d.source.id],append_sources:[d.source],append_claim:annualClaim,baseline_blob:all.find(x=>x.route.id==='LR08').delta.baseline_blob}};
- return {all:[...all,lr40],ids:['LR10',...scope.approved_route_ids,'LR40']};
+ const north=fixed('.github/qa/editor117-north-atlantic-evidence.json','3488419dee502262d745a9d19108cbdda253cec4');
+ assert.deepEqual(north.scope,['LR37']);assert.deepEqual(north.registry.map(x=>x.route.id),north.scope);
+ for(const x of north.registry){assert.equal(x.route.publication_review,'research_only');assert.equal(x.delta.append_claim.publication_approval,false);}
+ return {all:[...all,lr40,...north.registry],ids:['LR10',...scope.approved_route_ids,'LR40',...north.scope]};
 }
 function removeOne(array,key,value,expected,label){
  const matches=array.map((x,i)=>[x,i]).filter(([x])=>x[key]===value);
