@@ -26,17 +26,17 @@ const fetcher=async p=>({ok:true,json:async()=>get(p)});
  const r=live.routes.find(r=>r.id==='LR40');
  assert.deepEqual(r.annual_records.map(o=>[o.year,o.value]),[[1690,57],[1691,78]]);
  const a=read('app.js'),selector=a.slice(a.indexOf('function publicMapRoutesAtYear('),a.indexOf('function routeAuditCatalog('));
- const select=vm.runInNewContext(selector+'\npublicMapRoutesAtYear',{longRoutes:live.routes,window:{AtlasLongRoutes:c},drakeCircumnavigation:null,seventeenthRoutesForWindow:()=>[{id:'legacy',coords:[[0,0],[1,1]]}],occurredByYear:(r,y)=>r.year<=y});
+ const legacy={id:'legacy',year:1497,coords:[[0,0],[1,1]]};
+ const select=vm.runInNewContext(selector+'\npublicMapRoutesAtYear',{longRoutes:live.routes,window:{AtlasLongRoutes:c},drakeCircumnavigation:null,seventeenthRoutesForWindow:()=>[legacy],occurredByYear:(r,y)=>r.year<=y});
  let modes=0;
  for(const mode of ['year','rolling4','decade'])for(let y=1497;y<=1999;y++){
-  assert.deepEqual(Array.from(select(y,{},mode),q=>q.id),['legacy',...live.routes.filter(q=>q.valid_years.includes(y)).map(q=>q.id)],y+' '+mode);modes++;
+  assert.deepEqual(Array.from(select(y,{routes:[legacy]},mode),q=>q.id),['legacy',...live.routes.filter(q=>q.valid_years.includes(y)).map(q=>q.id)],y+' '+mode);modes++;
  }
  for(const mut of [r=>r.annual_records[0].value=58,r=>r.annual_records[0].locator+='UNREVIEWED',r=>r.name+='UNREVIEWED',r=>r.source_ids=[],r=>r.publication_review='research_only',r=>r.segments[0][1][0]+=.1,r=>r.valid_years.push(1692)]){
   const bad=structuredClone(live);mut(bad.routes.find(x=>x.id==='LR40'));assert.throws(()=>h.restoreCatalog(bad));
  }
- for(const mut of [a=>a.sections.find(s=>s.id===d.section_id).paragraphs.at(-1),a=>a.sections.find(s=>s.id===d.section_id).paragraphs[0]+='UNREVIEWED',a=>a.sections.find(s=>s.id===d.section_id).paragraphs[4]+='UNREVIEWED',a=>a.sources.find(s=>s.id===d.source.id).url='https://example.invalid',a=>a.topic_source_claims.find(q=>q.claim_id===approved.delta.append_claim.claim_id).publication_approval=false,a=>a.topic_source_claims.find(q=>q.claim_id==='EDITOR94-LR08-FOLLOWUP').publication_approval=false]){
-  const bad=structuredClone(article);if(mut===undefined)throw Error('bad mutation');mut(bad);
-  if(JSON.stringify(bad)===JSON.stringify(article)){bad.sections.find(s=>s.id===d.section_id).paragraphs.pop();}
+ for(const mut of [a=>a.sections.find(s=>s.id===d.section_id).paragraphs.pop(),a=>a.sections.find(s=>s.id===d.section_id).paragraphs[0]+='UNREVIEWED',a=>a.sections.find(s=>s.id===d.section_id).paragraphs[4]+='UNREVIEWED',a=>a.sources.find(s=>s.id===d.source.id).url='https://example.invalid',a=>a.topic_source_claims.find(q=>q.claim_id===approved.delta.append_claim.claim_id).publication_approval=false,a=>a.topic_source_claims.find(q=>q.claim_id==='EDITOR94-LR08-FOLLOWUP').publication_approval=false]){
+  const bad=structuredClone(article);mut(bad);
   assert.throws(()=>h.restoreArticle(bad));
  }
  for(const n of result.passed)console.log('PASS '+n);
