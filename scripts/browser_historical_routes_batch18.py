@@ -336,7 +336,25 @@ def run(browser,mobile):
                 click('#dossierBody [data-locate-event="E20-T097-ARR48"]')
                 wait_map()
                 p.wait_for_function("atlasStoryBridge.activeFocusId()==='E20-T097-ARR48'")
-                q=p.evaluate("""()=>{for(const e of document.querySelectorAll('#map .atlas-target-marker,#map .atlas-target-aggregate')){const r=e.getBoundingClientRect(),x=Math.round(r.x+r.width/2),y=Math.round(r.y+r.height/2),m=e.closest('.leaflet-marker-icon');if(m&&document.elementFromPoint(x,y)?.closest('.leaflet-marker-icon')===m)return {x,y,aggregate:e.classList.contains('atlas-target-aggregate')};}return null}""")
+                # The focus ID is assigned before the scheduled animated pan.
+                # Require the same actual topmost marker pixel after motion has
+                # settled; no synthetic click, altered map state or ID fallback.
+                q=p.wait_for_function("""async()=>{
+                  const map=window.__eighteenthSpatialHost.map;
+                  const sample=()=>{
+                    if(atlasStoryBridge.activeFocusId()!=='E20-T097-ARR48'||map._animatingZoom||map._panAnim?._inProgress)return null;
+                    const box=map.getContainer().getBoundingClientRect();
+                    for(const e of document.querySelectorAll('#map .atlas-target-marker,#map .atlas-target-aggregate')){
+                      const r=e.getBoundingClientRect(),x=Math.round(r.x+r.width/2),y=Math.round(r.y+r.height/2),m=e.closest('.leaflet-marker-icon');
+                      if(x>box.left&&x<box.right&&y>box.top&&y<box.bottom&&m&&document.elementFromPoint(x,y)?.closest('.leaflet-marker-icon')===m)
+                        return {x,y,aggregate:e.classList.contains('atlas-target-aggregate')};
+                    }return null;
+                  };
+                  const first=sample();if(!first)return null;
+                  await new Promise(resolve=>setTimeout(resolve,250));
+                  const last=sample();
+                  return last&&first.x===last.x&&first.y===last.y&&first.aggregate===last.aggregate?last:null;
+                }""").json_value()
                 assert q,(MODE,device,'existing arrival pointer not exposed')
                 point(q)
                 if q['aggregate']:
