@@ -134,8 +134,33 @@
       [
         -6.65,
         104.45
+      ],
+      [
+        -6.35,
+        105
+      ],
+      [
+        -6.12,
+        105.25
+      ],
+      [
+        -6.1,
+        105.7
+      ],
+      [
+        -5.95,
+        105.82
+      ],
+      [
+        -5.8,
+        106
+      ],
+      [
+        -5.8,
+        106.2
       ]
-    ]
+    ],
+    "mode": "sea"
   },
   "R15-1608-HECTOR-QALANSIYAH-SURAT": {
     "path": "data/atlas-1600-1609.json",
@@ -223,8 +248,37 @@
       [
         -6.65,
         104.45
+      ],
+      [
+        -6.35,
+        105
+      ],
+      [
+        -6.12,
+        105.25
+      ],
+      [
+        -6.1,
+        105.7
+      ],
+      [
+        -5.95,
+        105.82
+      ],
+      [
+        -5.8,
+        106
+      ],
+      [
+        -5.8,
+        106.2
+      ],
+      [
+        -5.8,
+        106.8
       ]
-    ]
+    ],
+    "mode": "sea"
   },
   "R24-1860-TRURO-MADRAS-DURBAN": {
     "path": "data/stories/serial/chronology-1860-1869.json",
@@ -3155,6 +3209,409 @@
       [
         49.9,
         -4.2
+      ]
+    ],
+    "mode": "sea"
+  },
+  "R18-STATIA-KITTS-1781": {
+    "path": "data/stories/serial/chronology-preview-statia-bencoolen-1704-1786.json",
+    "before": [
+      [
+        [
+          17.48303,
+          -62.9864
+        ],
+        [
+          17.3333,
+          -62.75
+        ]
+      ],
+      null,
+      [
+        "29-ABB",
+        "29-ORA",
+        "29-KITTS"
+      ],
+      1781,
+      1781,
+      1781
+    ],
+    "after": [
+      [
+        17.44,
+        -62.93
+      ],
+      [
+        17.4,
+        -62.91
+      ],
+      [
+        17.36,
+        -62.88
+      ]
+    ],
+    "mode": "sea"
+  },
+  "R18-HNV-1720-CALABAR-ANNOBON": {
+    "path": "data/stories/serial/chronology-preview-archive-gaps-1719-1798.json",
+    "before": [
+      [
+        [
+          4.9333,
+          8.3667
+        ],
+        [
+          -1.40139,
+          5.6325
+        ]
+      ],
+      null,
+      [
+        "415-HAN"
+      ],
+      1720,
+      1720,
+      1720
+    ],
+    "after": [
+      [
+        3.6,
+        8.1
+      ],
+      [
+        3,
+        7.5
+      ],
+      [
+        1.1,
+        6.5
+      ],
+      [
+        -0.5,
+        5.2
+      ],
+      [
+        -1.2,
+        5.5
+      ]
+    ],
+    "mode": "sea"
+  },
+  "R18-HNV-1720-ANNOBON-BARBADOS": {
+    "path": "data/stories/serial/chronology-preview-archive-gaps-1719-1798.json",
+    "before": [
+      [
+        [
+          -1.40139,
+          5.6325
+        ],
+        [
+          13.10732,
+          -59.62021
+        ]
+      ],
+      null,
+      [
+        "415-HAN"
+      ],
+      1720,
+      1720,
+      1720
+    ],
+    "after": [
+      [
+        -1.2,
+        5.5
+      ],
+      [
+        0,
+        -6
+      ],
+      [
+        2,
+        -20
+      ],
+      [
+        8,
+        -40
+      ],
+      [
+        13,
+        -60.1
+      ]
+    ],
+    "mode": "sea"
+  },
+  "R18-HNV-1720-BARBADOS-KITTS": {
+    "path": "data/stories/serial/chronology-preview-archive-gaps-1719-1798.json",
+    "before": [
+      [
+        [
+          13.10732,
+          -59.62021
+        ],
+        [
+          17.3333,
+          -62.75
+        ]
+      ],
+      null,
+      [
+        "415-HAN"
+      ],
+      1720,
+      1720,
+      1720
+    ],
+    "after": [
+      [
+        13,
+        -60.1
+      ],
+      [
+        15.5,
+        -61.8
+      ],
+      [
+        16.5,
+        -62.6
+      ],
+      [
+        17.1,
+        -62.95
+      ]
+    ],
+    "mode": "sea"
+  },
+  "R18-REVENGE-NASSAU-1741": {
+    "path": "data/stories/serial/chronology-preview-privateering-malacca-1702-1825.json",
+    "before": [
+      [
+        [
+          31.98333,
+          -73.1
+        ],
+        [
+          25.05823,
+          -77.34306
+        ]
+      ],
+      null,
+      [
+        "413-REVENGE10",
+        "413-REVENGE11",
+        "413-NASSAU"
+      ],
+      1741,
+      1741,
+      1741
+    ],
+    "after": [
+      [
+        31.98333,
+        -73.1
+      ],
+      [
+        28,
+        -75
+      ],
+      [
+        26.1,
+        -76.3
+      ],
+      [
+        25.35,
+        -77.25
+      ]
+    ],
+    "mode": "sea"
+  },
+  "E19-ROUTE-1809-RAK-LINGEH": {
+    "path": "data/stories/serial/chronology-1800-1819.json",
+    "before": [
+      [
+        [
+          25.79457,
+          55.94509
+        ],
+        [
+          26.55,
+          54.883333
+        ]
+      ],
+      null,
+      [
+        "19C-GULF3-MAR",
+        "19C-GULF3-L13",
+        "19C-GULF3-IRA",
+        "19C-GULF3-LPIC"
+      ],
+      1809,
+      1809,
+      1809
+    ],
+    "after": [
+      [
+        25.85,
+        55.77
+      ],
+      [
+        26.1,
+        55.35
+      ],
+      [
+        26.43,
+        54.93
+      ]
+    ],
+    "mode": "sea"
+  },
+  "E19-ROUTE-1858-CALCUTTA-CHATHAM-SEMIRAMIS": {
+    "path": "data/stories/serial/chronology-1850-1859.json",
+    "before": [
+      [
+        [
+          22.56263,
+          88.36304
+        ],
+        [
+          11.68791093,
+          92.72405313
+        ]
+      ],
+      null,
+      [
+        "19C36-AND-REPORT",
+        "19C36-AND-PORTMAN",
+        "19C36-AND-GCAL",
+        "19C36-AND-SOI",
+        "19C36-AND-UNESCO"
+      ],
+      1858,
+      1858,
+      1858
+    ],
+    "after": [
+      [
+        20.5,
+        88.3
+      ],
+      [
+        17,
+        89.7
+      ],
+      [
+        15,
+        93.5
+      ],
+      [
+        11.7,
+        93.2
+      ]
+    ],
+    "mode": "sea"
+  },
+  "E19-ROUTE-1875-SYDNEY-LEVUKA-DIDO": {
+    "path": "data/stories/serial/chronology-1870-1879.json",
+    "before": [
+      [
+        [
+          -33.85482,
+          151.22249
+        ],
+        [
+          -17.68338,
+          178.83453
+        ]
+      ],
+      null,
+      [
+        "19C38-FIJ-SQUIRE",
+        "19C38-FIJ-MEASLES",
+        "19C38-FIJ-EPID",
+        "19C38-FIJ-G-SYD",
+        "19C38-FIJ-UNMAP"
+      ],
+      1875,
+      1875,
+      1875
+    ],
+    "after": [
+      [
+        -33.85,
+        151.65
+      ],
+      [
+        -31,
+        155
+      ],
+      [
+        -25,
+        165
+      ],
+      [
+        -21,
+        175
+      ],
+      [
+        -19.7,
+        179.6
+      ],
+      [
+        -18.8,
+        179.5
+      ],
+      [
+        -17.7,
+        179.05
+      ]
+    ],
+    "mode": "sea"
+  },
+  "R29-1973-NORDVAER-PEROS-BANHOS-PORT-LOUIS": {
+    "path": "data/stories/serial/chronology-1970-1979.json",
+    "before": [
+      [
+        [
+          -5.33333,
+          71.85
+        ],
+        [
+          -20.1619444,
+          57.4988889
+        ]
+      ],
+      null,
+      [
+        "R29-ICJ-UK-WRITTEN-STATEMENT-20180215",
+        "E20-T066-SRC-COURT03",
+        "E20-T066-SRC-PB",
+        "E20-T066-SRC-PL"
+      ],
+      1973,
+      1973,
+      1973
+    ],
+    "after": [
+      [
+        -5.5,
+        71.4
+      ],
+      [
+        -9,
+        68
+      ],
+      [
+        -14,
+        62
+      ],
+      [
+        -19.5,
+        57.2
+      ],
+      [
+        -20.08,
+        57.35
       ]
     ],
     "mode": "sea"
