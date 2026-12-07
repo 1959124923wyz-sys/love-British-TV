@@ -138,6 +138,20 @@ def run(browser,touch):
             jump(y);click('#showYearEventsOnly');old_frames[y]=old_snapshot()
         assert 'R02-1774-1775-AFRICA-NEW-CALABAR-ST-KITTS' in old_frames[1774]
         assert 'LR01' in old_frames[1832] and {'LR04-MADRAS','LR04-CALCUTTA'}<=set(old_frames[1860])
+        def calendar_frames():
+            frames={}
+            for year in YEARS:
+                jump(year)
+                for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
+                    click('#'+mode);map_ready()
+                    audit=p.evaluate("window.atlasDensityAudit?.()||null")
+                    assert audit and audit['eligibleKeys']==audit['groupedKeys'],(year,mode,audit)
+                    ids=p.evaluate("window.atlasStoryBridge.activeEventWindow()?.routeIds||[]")
+                    rows=p.locator('#eventList [data-eid]').evaluate_all("es=>es.map(e=>[e.dataset.eid,e.textContent.trim()])")
+                    frames[f'{year}-{mode}']={'rows':rows,'routeIds':ids,'eventKeys':audit['eligibleKeys']}
+            return frames
+        old_calendar=calendar_frames()
+        (OUT/f'{PREFIX}-{name}-baseline-calendar.json').write_text(json.dumps(old_calendar,ensure_ascii=False,indent=2),encoding='utf-8')
         current='actual candidate HTTP files'
         active_base=BASE
         for path,expected in [('data/long-running-routes.json',F['catalog']),*F['articles'].items()]:
@@ -160,6 +174,17 @@ def run(browser,touch):
             jump(y);click('#showYearEventsOnly');actual=old_snapshot()
             added=sorted(rid for rid,r in ROUTES.items() if y in r['valid_years'])
             assert sorted(actual)==sorted(expected+added),(name,y,expected,added,actual)
+        current='exact LR40 calendar delta'
+        actual_calendar=calendar_frames()
+        (OUT/f'{PREFIX}-{name}-candidate-calendar.json').write_text(json.dumps(actual_calendar,ensure_ascii=False,indent=2),encoding='utf-8')
+        assert set(actual_calendar)==set(old_calendar) and len(old_calendar)==12
+        for key,old in old_calendar.items():
+            year=int(key.split('-')[0])
+            assert 'LR40' not in old['routeIds'],(name,key,old)
+            added=['LR40'] if year in (1690,1691) else []
+            expected={**old,'routeIds':old['routeIds']+added}
+            assert actual_calendar[key]==expected,(name,key,expected,actual_calendar[key])
+            print('PASS EXACT LR40 CALENDAR',name,key,'added',added,flush=True)
         for old in LIVE['routes']:
             y=old['valid_years'][0];rid=old['id'];link=old['story_links'][0]
             load(y,'&route='+rid)
