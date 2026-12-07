@@ -36,12 +36,13 @@
  ];
  const isWarning=value=>{
   const v=String(value||'');
+  if(reader.rephrase(v)!==v)return true;
   return v.split(/[。；！？\n]+/).some(sentence=>warnings.some(rx=>rx.test(sentence))||reader.editorial(sentence));
  };
  // The reader-copy parser retains documented historical clauses while removing
  // cartographic notes. Fail closed only for the remaining editorial clauses.
  function strip(value){
-  const input=String(value??'');
+  const input=reader.rephrase(value);
   if(!isWarning(input))return input;
   const narrative=reader.narrative(input);
   if(narrative!==input&&!isWarning(narrative))return narrative.replace(/[。；，,\s]+$/g,'');

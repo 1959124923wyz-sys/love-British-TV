@@ -20,11 +20,18 @@ REPLACEMENTS = {
     "地峡接驳绝不画成海路": "本船海运段止于苏伊士",
     "证件不是船舶日志": "印度移民站填制",
     "转录纬度疑点": "转录纬度存在疑点",
+    "原日志手稿未逐页核读": "日志节录为后出的印本文献",
+    "不证明已到港": "实际到港日期不详",
+    "不是矿石重量": "船舶净吨位",
     "两端是电缆登陆地": "两端为电缆登陆地",
 }
 ROUTE_REPLACEMENTS = {
     ("B11-1866-TAEPING-FUZHOU-LONDON","画作不是船舶日志"): "馆藏画题",
     ("B14-1824-COLUMBUS-QUEBEC-LONDON","画作不是船舶日志"): "馆方后出著录",
+    ("B03-1773-DARTMOUTH-LONDON-BOSTON","泰晤士河口外水域"): "伦敦装运",
+    ("B03-1773-DARTMOUTH-LONDON-BOSTON","绕行英国的具体通道和入港水道尚未核实，留空"): "波士顿外港",
+    ("B03-1792-HALIFAX-FREETOWN-BLACK-MIGRATION","哈利法克斯港外及弗里敦港外水域"): "赴塞拉利昂建立弗里敦社区",
+    ("B04-1845-FUTTLE-ROZACK-CALCUTTA-TRINIDAD","印度洋"): "南非附近",
 }
 # In these three records the old word 经停 was asserted solely because of
 # the common unverified-intermediate-stop boilerplate. Other routes still
@@ -33,6 +40,12 @@ NO_BOILERPLATE_STOP = {
     "R15-1608-HECTOR-QALANSIYAH-SURAT",
     "R24-1860-TRURO-MADRAS-DURBAN",
     "R29-1973-NORDVAER-PEROS-BANHOS-PORT-LOUIS",
+    "R01-1774-AFRICA-BRISTOL-NEW-CALABAR",
+    "R02-1774-1775-AFRICA-NEW-CALABAR-ST-KITTS",
+    "R03-1767-1768-ELEANOR-CARLISLE-BAY-BRISTOL",
+    "B03-1668-NONSUCH-GRAVESEND-RUPERT",
+    "B03-1773-DARTMOUTH-LONDON-BOSTON",
+    "B03-1792-HALIFAX-FREETOWN-BLACK-MIGRATION",
 }
 def public_facts(rid, facts):
     result=[]

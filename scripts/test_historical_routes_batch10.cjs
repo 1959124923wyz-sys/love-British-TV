@@ -23,6 +23,15 @@ for(const p of ["scripts/browser_historical_routes_batch02.py","scripts/browser_
  if(fs.existsSync('docs/research/ROUTE_CONTINUITY_GEOMETRY_20261207.json')&&/batch0[789]\.py$/.test(p)){
   expected=expected.replace("MODE=sys.argv[1]","from route_continuity_expectations import expected_display_geometry\nMODE=sys.argv[1]").replace("ROUTES[route['id']]=route.get('segments') or route['coords']","ROUTES[route['id']]=expected_display_geometry(route,MODE)");
  }
+ // Editor98: exactly the reader assertion/import migration, no other
+ // byte in the old real-pointer/calendar script may change.
+ const imp='from playwright.sync_api import sync_playwright';
+ assert.equal(expected.split(imp).length,2,p+' original import');
+ expected=expected.replace(imp,imp+'\nfrom public_route_reader_expectations import public_facts, assert_public_route_copy');
+ const matches=[...expected.matchAll(/^(\s*)missing\s*=\s*\[f for f in facts if f not in text\]/gm)];
+ assert.equal(matches.length,1,p+' original public fact assertion');
+ expected=expected.replace(/^(\s*)missing\s*=\s*\[f for f in facts if f not in text\]/m,(_,indent)=>
+  indent+"expected = public_facts(rid, facts) if MODE == 'candidate' else facts\n"+indent+"missing=[f for f in expected if f not in text]\n"+indent+"if MODE == 'candidate': assert_public_route_copy(text)");
  assert.equal(after,expected,p);
 }
 async function load(d,ok=true,missing=false){

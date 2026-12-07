@@ -59,8 +59,15 @@
   if(leading.test(t)&&/(?:概略|大致|不代表|参考|示意|测绘|定位|没有|虚线|历史地图|非历史)/.test(t))return true;
   return false;
  };
+ // Exact mixed historical/production notes from the shared reader corpus.
+ // Keep the documented trade relationship; the old sovereignty suffix was
+ // a cartographic inference warning rather than a dated sovereignty claim.
+ function rephrase(value){
+  return String(value??'').replace(/广泛港口供应与当地商人合作关系[，,]不代表国家主权/g,'广泛港口供应与当地商人合作关系')
+   .replace(/区域海河贸易通道[，,]非英国河两岸主权/g,'海河贸易通道');
+ }
  function clean(value){
-  let original=String(value??'').replace(/[\t\r]+/g,' ').trim();
+  let original=rephrase(value).replace(/[\t\r]+/g,' ').trim();
   if(!original)return'';
   // Early 18C notes are often one generic warning. Omit them instead of
   // inventing facts. Mixed statements retain their cited historical clauses.
@@ -113,7 +120,7 @@
  const editorial=value=>readerOnly.some(rx=>rx.test(String(value??'')));
  function narrative(value){
   const tokens=[];
-  const source=String(value??'').replace(/\[\[[A-Za-z0-9-]+\|[^\]\n]{1,90}\]\]/g,t=>'\uE000'+(tokens.push(t)-1)+'\uE001');
+  const source=rephrase(value).replace(/\[\[[A-Za-z0-9-]+\|[^\]\n]{1,90}\]\]/g,t=>'\uE000'+(tokens.push(t)-1)+'\uE001');
   const restore=s=>s.replace(/\uE000(\d+)\uE001/g,(_,i)=>tokens[Number(i)]||'');
   const chunks=source.match(/[^。！？；\n]+[。！？；\n]*/g)||[];
   return chunks.map(s=>{
@@ -153,7 +160,7 @@
   [/特内里费、里约和桌湾为有据经停；未把沿途望见岛屿写成经停/g,'特内里费、里约和桌湾为经停港'],
   [/圣赫勒拿是有据经停；不推定好望角靠港或具体入港水道/g,'圣赫勒拿是经停地'],
   [/馆方对其他加勒比停靠仅作推测，故不绘；1775年2月22日返抵利物浦也不纳入本航段/g,'馆方对其他加勒比停靠仅作推测；1775年2月22日返抵利物浦'],
-  [/按启航年份1774索引，不指定横渡或抵岛的确切日期/g,'1774年为启航年份'],
+  [/按启航年份1774索引，不指定横渡或抵岛的确切日期/g,'1774年为启航年份，横渡及抵达多米尼克的确切日期尚不详'],
   [/馆方明确指出幸存并抵岛出售的人数未知；300为购买人数，不填登陆人数、死亡人数或实际售卖人数/g,'馆方明确指出幸存并抵岛出售的人数未知；300为购买人数'],
   [/单件日期1764，馆藏批次栏1767—1768不作为航行日期/g,'单件名册日期为1764年，馆藏批次栏为1767—1768年'],
   [/与1762—1763年第七次航行不混用，不沿用前航次港口、人数或日期/g,'第七次航行为1762—1763年'],
@@ -179,15 +186,24 @@
   [/与Deane所记具体时刻有差异，不钉钟点/g,'与Deane所记具体时刻有差异'],
   [/两端是电缆登陆地，非主船船位/g,'两端为电缆登陆地'],
   [/现代海底电缆不在本线范围/g,''],
+  [/官方史还记英方声称以极低代价买下河流，不能据此确认当地民族让渡领土/g,'官方史记英方声称以极低代价买下河流；当地民族是否同意让渡领土仍不确定'],
+  [/报载2376净吨是船舶净吨位，不是矿石重量/g,'报载2376净吨指船舶净吨位'],
+  [/奥克兰在本航次是补给港，不标为卸矿港/g,'奥克兰在本航次承担补煤补给'],
+  [/这是登记范围，不作准确船上总人数/g,'登记号对应档案登记范围'],
+  [/英国图书馆Mss Eur F728为船医Theophilus Richmond日记，馆藏彩色航线图记录驶往毛里求斯和加尔各答的较早航程，不用于1838年印度赴圭亚那航段/g,'英国图书馆Mss Eur F728为船医Theophilus Richmond日记，馆藏彩色航线图记录驶往毛里求斯和加尔各答的较早航程'],
+  [/具体出港日、货物种类和数量均未核定/g,'具体出港日、货物种类和数量尚不详'],
+  [/具体离港日、货重及交货日期均未核定/g,'具体离港日、货重及交货日期尚不详'],
+  [/被贩运人数、伤亡和圣基茨的具体卸船港均未核定/g,'被贩运人数、伤亡和圣基茨的具体卸船港尚不详'],
+  [/布里斯托尔是提单所列目的地；该提单不证明已到港/g,'提单所列目的地为布里斯托尔，实际到港日期不详'],
   [/原路线把1577\/78哈里奇出发日期误套到1576年，已校正/g,''],
   [/1579年德雷克自北加利福尼亚修船停靠地横渡太平洋至Ternate的方向示意/g,'1579年德雷克自北加利福尼亚修船停靠地横渡太平洋至Ternate'],
   [/1579年从Callao沿美洲太平洋岸航至北加利福尼亚海岸的方向示意/g,'1579年从Callao沿美洲太平洋岸航至北加利福尼亚海岸'],
  ];
  const routeProcessSentence=/^(?:本线为(?:起讫地的)?方向示意|这不是船舶实际航迹|非卡博特实际GPS轨迹|折点(?:为|不是)|两段均为方向示意|本线仅绘|本线只绘|此线只绘|此次仅绘|仅绘|只绘|只画|仅展示|现仅展示|海上方向示意|虚线仅|虚线箭头|图上仅|坐标是现代地区参考|现代地名点仅为区域参考|该段未作图|中途未证段留空|未绘具体|具体经停(?:和历史码头)?均未核定|不反向复制|不绘这些航次|现有\d{4}年抵达事件|既有(?:LAST73|E20-T097-ARR48)|已有1610S-E028|专题入口采用|两端为区域参考|跨日期变更线只为地图显示连续性|原表未读|数字卷nla\.obj-2696272541访问被拒|两份PDF可读索引文本但截图均未取得|年鉴PDF表格索引可读而原页截图未取得|图版分辨率不足以精确量取逐日船位|不列未公开身份|保留个人姓名及家庭迁移的历史意义|本线登记月份|该强制贩运海段按|首段按.{0,100}表示西行方向|末段只表示|现仅|以文献明确的城市次序连接现代城镇参考点)/;
- const routeProcessPrefix=/^(?:本线(?:为|只|仅|不绘|不画|登记)|此线(?:只|仅|不代表)|本图(?:按|不)|本次(?:不统一|依据搜索)|未把.{0,40}写成经停|不画|不绘|不补写|不补停靠|不指认未具名岛|不反向复制|不照抄给|不猜绕行路径|不以差异日期推定船位|不推定船队经过|只画|只绘|仅绘|折点(?:为|不是)|坐标是现代|虚线仅|图上仅|已定位目录|不抄个人名册|不公布个人名册|不硬定人数|不据名册编号反算|不把.{0,35}画成|不钉钟点|不据此推算登陆或出售人数|不推算幸存人数)/;
+ const routeProcessPrefix=/^(?:本线(?:为|只|仅|不绘|不画|登记)|此线(?:只|仅|不代表)|本图(?:按|不)|本次(?:不统一|依据搜索)|未把.{0,40}写成经停|不画|不绘|不补写|不补停靠|不指认未具名岛|不反向复制|不照抄给|不猜绕行路径|不以差异日期推定船位|不推定船队经过|只画|只绘|仅绘|折点(?:为|不是)|坐标是现代|虚线仅|图上仅|已定位目录|不抄个人名册|不公布个人名册|不硬定人数|不据名册编号反算|不把.{0,35}画成|不钉钟点|不据此推算登陆或出售人数|不推算幸存人数|只保留有据海上方向|线连接已证两端|此处为方向|路线仅连接|连接线仅|虚线连接|虚线只表|虚线只|既非实际航行路线)/;
  const routeProcessClause=/^(?:本线(?:为|只|仅|不绘|不画|登记)|此线不代表|本图(?:按|不)|本次(?:不统一|依据搜索)|未把.{0,40}写成经停|不画|不绘|不补写|不补停靠|不指认未具名岛|不反向复制|未核.{0,75}留空|[^，；。]{1,100}(?:留空|不在本线范围)|原(?:日志手稿|日记全文|电文|表|字|页)未(?:读|逐页核读|直接取得|核)|未读(?:手稿原页|该期原页)|手稿(?:原页|影像)未读|截图失败|已定位目录|[^，；。]{0,60}(?:截图失败|截图已核|截图均未取得|原件全卷未读)|不抄个人名册|不公布个人名册|不硬定人数|不据名册编号反算|不把.{0,35}画成|不猜绕行路径|该段未作图|不钉钟点|不能据零散报道连接完整航迹|不能据此拼接连续航线|不能假定所有舰艇采取同一真实航迹|[^，；。]{0,40}(?:不是船舶实际航迹|非实际航迹|方向示意|非主船船位)|原研究档|原事件保持不变|保持原样|不将后续行动画入本航次)$/;
  function routeNarrative(route){
-  if(route?.id==='route1497')return '1497年5月，马修号从布里斯托尔驶向大西洋。数周后，船员望见北美海岸。';
+  if(route?.id==='route1497')return '1497年卡博特从布里斯托尔出航，抵达北美海岸。具体登陆地点至今存在争议。';
   if(route?.id==='route1498')return '1498年卡博特从布里斯托尔出航。';
   let raw=String(route?.note??'');
   for(const [pattern,replacement] of routeRewrites)raw=raw.replace(pattern,replacement);
@@ -215,7 +231,7 @@
    let result='';
    for(let i=0;i<clauses.length;i+=2){
     const part=clauses[i].trim();
-    if(!part||/^(?:留空|不是历史船位或停靠地点|原页未读|截图失败)$/.test(part)||routeProcessPrefix.test(part)||routeProcessClause.test(part))continue;
+    if(!part||/^(?:未假定十六世纪实际道路|也不表示风暴后失散船舶的航迹或航行距离|不是实航线、航速或英军侵袭路径|并非具体渡河线路|留空|不是历史船位或停靠地点|原页未读|截图失败)$/.test(part)||routeProcessPrefix.test(part)||routeProcessClause.test(part))continue;
     result+=(result?(clauses[i-1]||'，'):'')+part;
    }
    return result?result+'。':'';
@@ -225,5 +241,5 @@
  function routeLocator(value){
   return String(value??'').split(/[；;]/).map(s=>s.trim()).filter(s=>s&&!/^(?:未见原日志|原手稿未阅|当次货单及卸货未核|本次交割账未核|原页未读|截图失败)$/.test(s)).join('；');
  }
- return Object.freeze({clean,label,caption,academic,editorial,narrative,routeTitle,routeNarrative,routeLocator});
+ return Object.freeze({clean,label,caption,academic,editorial,narrative,routeTitle,routeNarrative,routeLocator,rephrase});
 });
