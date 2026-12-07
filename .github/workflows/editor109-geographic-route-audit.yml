@@ -1,0 +1,33 @@
+name: Editor109 geographic route evidence
+on:
+  pull_request:
+    paths:
+      - 'scripts/browser_editor109_route_reproduction.py'
+      - 'js/voyage-geometry.js'
+      - 'app.js'
+      - '.github/workflows/editor109-geographic-route-audit.yml'
+  push:
+    branches: [editor109/geographic-route-audit-20261207]
+permissions:
+  contents: read
+jobs:
+  reproduce-public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python3 -m pip install --quiet playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Capture actual live public map
+        run: python3 scripts/browser_editor109_route_reproduction.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor109-live-route-evidence
+          path: browser-smoke-results/editor109/
