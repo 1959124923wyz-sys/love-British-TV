@@ -19,9 +19,9 @@ assert.deepEqual(held,{"schema":"atlas-withheld-historical-route-research-v1","s
 assert(!app.includes("docs/research/HISTORICAL_ROUTES_BATCH04_LEONIDAS_WITHHELD.json"));assert(!doc.routes.some(r=>r.id===held.route.id));assert.equal(held.map_eligible,false);
 const chronology='data/stories/serial/chronology-1870-1879.json';
 assert.equal(read(chronology),old(chronology));assert(JSON.parse(read(chronology)).routes.some(r=>r.id==='E19-ROUTE-1879-LEVUKA-YANUCA-QUARANTINE'));
-const clean=require('../js/atlas-reader-copy.js').clean;
+const {assertArchiveAndReaderFacts}=require('./public_route_reader_expectations.cjs');
 for(const [r,facts] of doc.routes.map((r,i)=>[r,[["William Bradley","Sirius","强制","特内里费","里约热内卢","桌湾","Gweagal","Bidjigal","1788年1月18—20日","留空","方向示意","不是船舶实际航迹","折点为海上方向示意，不是历史船位或停靠地点"],["Futtle Rozack","001—225","4月18日","圣赫勒拿","5月30日","契约劳工","种植园","印度洋","留空","方向示意","不是船舶实际航迹","折点为海上方向示意，不是历史船位或停靠地点"]][i]])){
- const visible=clean(r.note);for(const f of facts)assert(visible.includes(f),r.id+' '+f);
+ assertArchiveAndReaderFacts(r,facts);
  assert(r.segments.length>=2&&r.segments.every(s=>s.length>=2));assert.equal(r.story_id,undefined);assert.deepEqual(r.related_event_ids,[]);
 }
 async function load(d,ok=true,partial=false){

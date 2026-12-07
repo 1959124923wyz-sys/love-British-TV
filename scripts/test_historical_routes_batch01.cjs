@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process');
-const clean=require('../js/atlas-reader-copy.js').clean;
+const {assertArchiveAndReaderFacts}=require('./public_route_reader_expectations.cjs');
 const base='92cc950b6d5fdcddef1ca8e5f1852504e2c6e5aa';
 // Preserve the original route-batch base and published snapshot; #815 is a later isolated editorial candidate.
 const routeRelease='e120d9f0d319a7ba8d8e4a3abc98d73e0f0f3dfa',candidateBase='e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e';
@@ -49,8 +49,7 @@ for(const [path,id,year,sourceAdd,story,events,coords,facts] of items){
  for(const eid of events){assert(owner.event_ids.includes(eid),eid);assert(n.events.some(e=>e.id===eid),eid);}
  assert(r.source_ids.every(id=>n.sources.some(s=>s.id===id&&s.url.startsWith('https://'))));
  assert(n.sources.slice(o.sources.length).every(s=>r.source_ids.includes(s.id)));
- const publicText=clean(r.note);
- for(const fact of [...facts,'方向示意','不是船舶实际航迹','经停'])assert(publicText.includes(fact),id+' public text lost '+fact+' : '+publicText);
+ assertArchiveAndReaderFacts(r,[...facts,'方向示意','不是船舶实际航迹','经停']);
  console.log('PASS',id,'exact old data and approved event crosswalk; '+sourceAdd+' new sources; visible direction/track distinction');
 }
 const docPath='docs/research/HISTORICAL_ROUTES_BATCH01_20261206.md',doc=fs.readFileSync(docPath,'utf8');

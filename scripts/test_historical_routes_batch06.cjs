@@ -21,8 +21,8 @@ assert.equal(held.map_eligible,false);assert(!app.includes("docs/research/HISTOR
 const registry=JSON.parse(read('data/stories/serial/index.json'));
 for(const p of ['data/atlas-1590-1599.json','data/atlas-1600-1609.json','data/atlas-1650-1659.json','data/stories/serial/index.json','data/stories/serial/e6-t12-east-india-company.json','data/stories/serial/e6-t04-scotland-conquest-prisoners-1650-1652.json',...Array.from({length:4},(_,i)=>'data/historical-routes-batch0'+(i+2)+'.json')])assert.equal(read(p),old(p),p);
 assert.equal(doc.routes.length,1);assert.equal(doc.sources.length,5);const r=doc.routes[0];
-const clean=require('../js/atlas-reader-copy.js').clean;
-for(const fact of ["James Lancaster","Dragon","Hector","2月20日","万丹","William Starkey","胡椒","关税","1593年","1601年出航","1602年亚齐","巽他海峡","8°40′","马达加斯加","好望角","6月16日","圣赫勒拿","7月5日","阿森松","福戈","Santa Maria","9月11日","Downs","留空","方向示意","不是船舶实际航迹","折点为海上方向示意，不是历史船位或停靠地点"])assert(clean(r.note).includes(fact),fact);
+const {assertArchiveAndReaderFacts}=require('./public_route_reader_expectations.cjs');
+assertArchiveAndReaderFacts(r,["James Lancaster","Dragon","Hector","2月20日","万丹","William Starkey","胡椒","关税","1593年","1601年出航","1602年亚齐","巽他海峡","8°40′","马达加斯加","好望角","6月16日","圣赫勒拿","7月5日","阿森松","福戈","Santa Maria","9月11日","Downs","留空","方向示意","不是船舶实际航迹","折点为海上方向示意，不是历史船位或停靠地点"]);
 assert.equal(r.segments.length,6);
 assert(registry.topics.some(t=>t.id===r.story_id&&t.status==='published'&&t.publication_review==='approved'&&t.event_ids.includes(r.story_entry_event_id)));
 const oldRoutes=JSON.parse(read('data/atlas-1600-1609.json')).routes;

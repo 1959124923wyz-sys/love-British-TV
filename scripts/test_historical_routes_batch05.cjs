@@ -19,9 +19,9 @@ const registry=JSON.parse(read('data/stories/serial/index.json'));
 for(const p of ['data/stories/serial/index.json','data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json','data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json','data/stories/serial/chronology-1920-1929.json'])assert.equal(read(p),old(p),p);
 assert.equal(doc.routes.length,2);assert.equal(new Set(doc.routes.map(r=>r.id)).size,2);
 assert.equal(new Set(doc.sources.map(s=>s.id)).size,doc.sources.length);
-const clean=require('../js/atlas-reader-copy.js').clean;
+const {assertArchiveAndReaderFacts}=require('./public_route_reader_expectations.cjs');
 for(const [r,facts] of doc.routes.map((r,i)=>[r,[["Stroma","巴纳巴","10月2日","奥克兰","2376净吨","不是矿石重量","土地","拉比","593,340","78,560","21,986","9,537","139,535","501,915","124,270","377,645","136,717","留空","方向示意","不是船舶实际航迹","折点为海上方向示意，不是历史船位或停靠地点"],["Strathlorne","瑙鲁","10月15日","6,700","6,600","11月1日","补煤200吨","4,100","计划量","11月16日","查尔默斯港","复垦","1989","1993","593,340","78,560","21,986","9,537","139,535","501,915","124,270","377,645","136,717","留空","方向示意","不是船舶实际航迹","折点为海上方向示意，不是历史船位或停靠地点"]][i]])){
- const visible=clean(r.note);for(const f of facts)assert(visible.includes(f),r.id+' '+f);
+ assertArchiveAndReaderFacts(r,facts);
  const owners=registry.topics.filter(t=>t.status==='published'&&t.publication_review==='approved'&&t.event_ids.includes(r.story_entry_event_id));
  assert.deepEqual(owners.map(t=>t.id),[r.story_id]);
  assert(r.segments.length===2&&r.segments.every(s=>s.length>=2));assert.deepEqual(r.related_event_ids,[]);
