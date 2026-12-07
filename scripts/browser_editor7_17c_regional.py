@@ -46,8 +46,37 @@ try:
     assert_shapes(1,1)
     browser.save_screenshot(str(out/'editor7-regional-1622-persian-hormuz-qeshm.png'))
     year(1610)
-    assert_shapes(1,1)
+    wait.until(lambda d:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'"))
+    # Only the Surat–Bantam commercial straight line is withdrawn; other layers remain.
+    assert_shapes(1,0)
     assert count('atlas-17c-5ai-referenced-event')>=2
+    js("window.__eighteenthSpatialHost.map.setView([10,79],3,{animate:false})")
+    wait.until(lambda d:js("""const m=window.__eighteenthSpatialHost.map;
+        let hector=false,masuli=false,relation=false;
+        m.eachLayer(l=>{
+          const el=l.getElement?.();
+          if(!el?.isConnected)return;
+          if(l.feature?.id==='17c-eic-surat-bantam-textiles-commercial-market-1610')relation=true;
+          if(el.dataset.routeId==='R15-1608-HECTOR-QALANSIYAH-SURAT'){
+            hector=JSON.stringify(l.getLatLngs().map(p=>[p.lat,p.lng]))===
+              JSON.stringify([[12.9,53.25],[15,58],[18,65],[19.8,70.5],[20.65,71.8]]);
+          }
+          if(el.classList.contains('atlas-17c-evidence-cue')&&l.getLatLng){
+            const p=l.getLatLng();
+            if(p.lat===16.18&&p.lng===81.13)masuli=true;
+          }
+        });
+        return m.getZoom()===3&&hector&&masuli&&!relation;"""))
+    assert_shapes(1,0)
+    browser.save_screenshot(str(out/'editor7-regional-1610-surat-bantam-removed.png'))
+    event='#eventList [data-eid="1610S-E025"]'
+    wait.until(lambda d:js("return !!document.querySelector(arguments[0])",event))
+    browser.find_element('css selector',event).click()
+    entry='#dossierBody .major-story-enter[data-story-open="E6-T12"]'
+    wait.until(lambda d:js("return !!document.querySelector(arguments[0])",entry))
+    browser.find_element('css selector',entry).click()
+    wait.until(lambda d:js("return document.querySelector('.major-story-article')?.dataset.storyId==='E6-T12'"))
+    print('PASS: 1610 Surat–Bantam link absent; Hector geometry and Masulipatnam cue retained; EIC reader opens',flush=True)
     year(1629)
     assert_shapes(1,0) # replaced by two precise modern named Port-Royal site markers
     assert count('atlas-17c-5ai-referenced-event')>=2

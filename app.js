@@ -1222,6 +1222,8 @@ function renderSeventeenthRegionalStudies(){
  const selected=seventeenthRegionalStudies.features.filter(f=>{
   const p=f.properties||{};
   if(year<p.start_year||year>p.end_year||locallyMapped.has(f.id))return false;
+  // This commercial relationship has no attested 1610 voyage geometry; retain its source record.
+  if(f.id==='17c-eic-surat-bantam-textiles-commercial-market-1610')return false;
   if(p.display_kind==='economic_network')return $('togglePoliticalRelations').checked;
   return $('toggleControlAreas').checked;
  });
