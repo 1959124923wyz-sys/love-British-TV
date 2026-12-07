@@ -141,7 +141,7 @@
   ],
   "release_blockers": [
     "Map contract at requested base requires named-vessel observations; #869/#875 annual format is separate, and must not be simulated as approval.",
-    "Find Bombay-specific season start/end convention and actual departures (not merely Canton delivery season); or separately documented exact dated origin-destination evidence.",
+    "1838 named-vessel paired evidence now found (p185); independently confirm scan and actual receiving geography, seek additional matched departure years or approved evidence format, not wholesale conversion of season rows.",
     "Regional China endpoint only; a Pearl River destination needs evidence pairing Bombay shipments to receiving region for the corresponding records.",
     "Only after these checks use existing dashed regional schematic, existing T26 finance link, and physical water-only/browser gates; no new UI."
   ],
@@ -262,8 +262,32 @@
       "regional_context": {
         "questions": "2001–2007",
         "claim": "Bombay opium trade to Canton, Macao and other China places; occasional Straits shipments; no assignment of weekly quantities or exact dates"
+      },
+      "vansittart": {
+        "printed_page": 185,
+        "pdf_page": 191,
+        "url": "https://digital.soas.ac.uk/content/CB/00/00/01/90/00001/CB00000190_00001.pdf#page=191",
+        "verification": "SOAS indexed text, image access blocked; independently re-read invoice and claim on same printed page",
+        "vessel": "Vansittart",
+        "captain": "McQueen",
+        "shipper": "Remington & Co.",
+        "consignee": "Jardine, Matheson & Co.",
+        "origin": "Bombay",
+        "invoice_date": "1838-07-07",
+        "departure_date": null,
+        "declared_destination": "Lintin",
+        "receipt_date": "1838-09-04",
+        "receipt_region": "China",
+        "actual_berth": null,
+        "quantity_chests": 71,
+        "commodity": "Malwa Pass Opium",
+        "certificate_date": "1839-06-10",
+        "certificate_place": "Macao",
+        "surrender_requisition_date": "1839-03-27",
+        "calendar_year": 1838,
+        "interpretation": "Same named vessel and 71 chests paired by accompanying invoice and indemnity claim. Invoice date is not exact sailing date. Lintin is declared destination, actual receiving berth not stated. Merchant claim with contemporaneous invoice; candidate only, no activation."
       }
     },
-    "decision": "Repeated Bombay–China trade proven. 1839 dated receiving/surrender evidence specific to Bombay Malwa (Thacker); not a dated departure nor multiple matched calendar years. No port or annual route activation without independent evidence and existing contract approval."
+    "decision": "Repeated Bombay–China direction proven; 1838 named-vessel shipment/receipt pairing is a strong calendar-year candidate (Vansittart, 71 chests); 1839 Thacker dated surrender establishes receipt-side evidence but not departure year. 1837/1839 weekly totals lack destination matching. No continuous annual coverage, no specific actual arrival berth, no release approval; valid_years, segments and observations remain empty."
   }
 }
