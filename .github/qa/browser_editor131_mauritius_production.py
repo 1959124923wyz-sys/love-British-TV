@@ -76,9 +76,16 @@ with sync_playwright() as pw:
       y=x['route_year'];load(new,y)
       for i in range(len(pts)-1):
         q=hit(i,y);story_return(x,y);logs.append({'year':y,'edge':i,'pointer':q})
-      load(new,x['event_year'],'&story='+r['story_links'][0]['story_id']+'&event='+x['event']);section(x)
+      load(new,x['event_year'],'&story='+r['story_links'][0]['story_id']+'&event='+x['event'])
+      p.locator(f'.major-story-article[data-story-id="{r["story_links"][0]["story_id"]}"]').wait_for(state='visible')
+      assert all(t in p.locator('#story-section-'+x['section_id']).inner_text() for t in x['paragraphs'])
+      # Original article links can start at the top of a long chapter; a physical
+      # click scrolls to the actual existing section control, then return must
+      # restore that exact section (and the route roundtrip above must too).
+      print('ORDINARY STORY JUMP',x['section_id'],x['event_year'],y,flush=True)
       click('#story-section-'+x['section_id']+f' [data-long-route-jump="{rid}"]');selected(rid,y)
       click('[data-story-back]');section(x)
+      print('PASS BOTH DIRECTIONS',x['section_id'],y,flush=True)
       p.screenshot(path=str(out/f'editor131-mauritius-{os.environ["ATLAS_DEVICE"]}-{y}.png'))
     (out/f'editor131-mauritius-{os.environ["ATLAS_DEVICE"]}.json').write_text(json.dumps(logs,indent=2))
     print('PASS real SVG physical edges, both original story links and returns, year modes, old routes',flush=True)

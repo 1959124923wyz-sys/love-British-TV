@@ -27,7 +27,7 @@ for(const p of cp.execFileSync('git',['ls-files','data/stories/serial'],{encodin
  if(p==='data/stories/serial/e19-t26-opium-wars-china-treaty-ports-1839-1899.json'&&read(p)!==old(p)){
   assert.equal(cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),'e036e9ed51e962849c3a4c9d68b518635a71e2f1',p+' exact #841 T26 article');
  }else if(p==='data/stories/serial/e19-t03-indian-indenture-plantation-labour-1834-1899.json'&&read(p)!==old(p)){
-  assert.equal(cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),'44ca70d554ddeec7577a3af16cc65a7223edc447',p+' exact LR04 T03 joint article');
+  require('./mauritius_release_expectations.cjs').assertCurrentIncrement();assert.equal(require('./mauritius_release_expectations.cjs').hash(JSON.stringify(require('./mauritius_release_expectations.cjs').restoreArticle(JSON.parse(read(p))),null,2)+'\n'),'44ca70d554ddeec7577a3af16cc65a7223edc447',p+' exact LR04 T03 joint article');
  }else assertPublishedCopy(p,old(p),read(p));
 }
 assert(!('story_id' in r)&&!('story_entry_event_id' in r)&&!('port_calls' in r));

@@ -74,6 +74,16 @@ with sync_playwright() as pw:
             live=ctx.request.get('http://127.0.0.1:8765/data/long-running-routes.json').json()
             assert [x for x in live['sources'] if x['id'] in {q['id'] for q in lisbon['sources']}]==lisbon['sources']
             added.add('LR38-LISBON')
+        raw=Path('.github/qa/editor131-mauritius-evidence.json').read_bytes()
+        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='308bc8951f5677019ec46752695f6be8e7a2bd44'
+        mu=json.loads(raw); mid=mu['route']['id']
+        extra=[x for x in cat if x['route']['id']==mid]
+        if extra:
+            assert not any(x['route']['id']==mid for x in old)
+            assert extra==[{'year':1834,'mode':'rolling4','route':mu['route']}]
+            live=ctx.request.get('http://127.0.0.1:8765/data/long-running-routes.json').json()
+            assert [x for x in live['sources'] if x['id'] in {q['id'] for q in mu['sources']}]==mu['sources']
+            added.add(mid)
         assert old==[x for x in cat if x['route']['id'] not in added]
         assert sum(x['route']['id']=='LR02' for x in cat)==1
         assert p.evaluate("matchMedia('(pointer:coarse)').matches")==TOUCH
