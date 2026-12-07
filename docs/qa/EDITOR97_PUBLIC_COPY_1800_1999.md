@@ -87,3 +87,7 @@ f12cc630 的 run 47776809765：desktop-before-after 成功；exact-and-inventory
 ## 主编103 交叉回归与短稿补足
 
 2de7965 的冈比亚专项 47788088567 evidence/desktop 均通过；独立精确检查 47788088450 的137项字段与非文案数据约束通过。共同test_serial_story_contract.js:139发现T22导语118字，保持原120字门槛及公共脚本不变，以该篇既有图姆隆赔款与那加税役史实补足。另依既有来源19C-T15-NAM-INDIA、19C-T24-PERIM-WATER及19C-T24-KUWAIT（QDL 1857档案说明、1899协议原件转录）、E20-T098-SRC-M/K/L/T/I（Met/NCMM联合声明、Te Papa、UNESCO）补足T15、T24和T098，改写编务和制图句，保留不确定的史实。T098只改公开标题，保留证据claim。累计 147 个精确字段；正文和导语长度：[{"path":"data/stories/serial/e19-t22-indian-frontier-expeditions-1861-1898.json","lead":154,"body":3569,"minParagraph":39},{"path":"data/stories/serial/e19-t15-indian-uprising-reprisals-1857-1859.json","lead":130,"body":3043,"minParagraph":61},{"path":"data/stories/serial/e19-t24-aden-gulf-oman-persian-war-1809-1899.json","lead":200,"body":3146,"minParagraph":44},{"path":"data/stories/serial/e20-t098-collections-provenance-and-restitution-1900-1999.json","lead":153,"body":3388,"minParagraph":77}]。实际新SHA回归另查CI。
+
+### 固定候选与新正式主线的集成交接
+
+2de7965 的独立 workflow 47788088450 两 job 成功：精确137项及真实Chrome前后对照；附件16045563848为259篇/19卷/4620事件全期扫描，16046087928为桌面证据。最终正文878f60a逐字段校验：相对于#854，原117项精确清单完全相同；四篇追加修改的对象经指定字段替换后与当前JSON完整相等。原独立正式基线9459586，当前主线24e140427fb115250cceb2bb9e703cad9b11a258较其推进5提交。Git compare证实主线变动65路径、正文候选58路径仅交集scripts/test_historical_routes_batch01.cjs；此路径是#854继承旧校验修改，本轮未编辑，A线集成必须保留当前主线assertArchiveAndReaderFacts、原公开路线门槛以及正文精确expectedData/expectedRaw、#815历史快照和财政/霍伊马原检查。不得以任何一边整份覆写。#858关闭留档、#859为同一独立枝唯一开放草稿；主线前进及新CI触发异常均不等同候选已集成验收。当前宽扫仍留T27、T042、T075、T095、T037等后续实质史料裁决，历史争议及T03/T26保持。
