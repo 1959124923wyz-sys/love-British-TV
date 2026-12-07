@@ -14,7 +14,7 @@
 |[Royal Briton 17563](https://www.slavevoyages.org/voyage/17563)|第一 Anomabu；第二 New Calabar|1764-11-12 / St. Kitts, port unspecified|A；同船馆藏册141及船讯p12|
 |[Venus 17713](https://www.slavevoyages.org/voyage/17713)|Calabar|1769-10-15 / St. Kitts, port unspecified|B+；George Merrick，1768-10-17起航，册95支持航期及目的岛，非洲具体地依SV|
 
-Royal Briton 的身份链：SV 17563列 Thomas Watkins、Henry Lewis 为船长，T Sims 为投资者；1763-11-10起航，1764-11-12抵达，1765-02-07离开，1765-04-11返抵布里斯托尔。第一/第二购人地是实际字段，主要购人地 New Calabar 为IMP字段，不用后者抹去Anomabu。第一登陆地区为圣基茨，港口未细分。SV总登船230、总抵达197为IMP字段，但首港抵达197是独列非IMP字段；两购人港人数均为空；不能按区域拆分、不能将197说成实际出售数。馆藏册说明的230与SV估计总登船相同，不能相加或归纳为New Calabar购人数。SV页面另有名为Percentage却列33的可疑字段，与IISH派生的14%存在口径差异；不发布死亡率，不从差值推出精确死亡数。Black Prince与Venus的IMP人数相同，不宜加以外推。
+Royal Briton 的身份链：SV 17563列 Thomas Watkins、Henry Lewis 为船长，T Sims 为投资者；1763-11-10起航，1764-11-12抵达，1765-02-07离开，1765-04-11返抵布里斯托尔。第一/第二购人地是实际字段，主要购人地 New Calabar 为IMP字段，不用后者抹去Anomabu。第一登陆地区为圣基茨，港口未细分。SV总登船230、总登陆197为IMP字段，但首港抵达197是独列非IMP字段；两购人港人数均为空；不能按区域拆分、不能将197说成实际出售数。馆藏册说明的230与SV估计总登船相同，不能相加或归纳为New Calabar购人数。SV页面另有名为Percentage却列33的可疑字段，与IISH派生的14%存在口径差异；不发布死亡率，不从差值推出精确死亡数。Black Prince与Venus的IMP人数相同，不宜加以外推。
 
 - [Bristol PortCities / SMV muster roll 141](https://www.discoveringbristol.org.uk/browse/slavery/muster-roll211)：账册覆盖1763-09-29至1764-09-29，单件标1763；目录指Royal Briton从Bristol至Anamaboe购买被奴役者，继而到圣基茨。覆盖期并非抵达日期。权利人为Society of Merchant Venturers。已核目录文字，不声称核读手稿。
 - [Mariners' Museum, Slave Ships, 印页12](https://catalogs.marinersmuseum.org/media/Media/00001/slaveslloyd00635822369288688217.pdf#page=12)：本轮实际查看PDF影像；1765-01-22 Lloyd's List记Royal Briton（late Watkins）从New Calabar抵St Kitts，197名被奴役者。船名、Watkins、端点、197及时间窗对应SV17563。报讯日不是抵达日，1765不入valid_years。原刊仍未核。三渠道并不宣称完全独立，因为SV也列Lloyd's List为来源；另[IISH DHA](https://dha.iisr.nl/stories/24890)重现1764-11-12和出航日，明确它是SV派生转录，不另算独立档案。
@@ -75,7 +75,7 @@ LR10路径 `data/stories/serial/e6-t07-leeward-kalinago-colonial-wars.json`，�
 >
 > 布里斯托尔船员册还记载Kitty号和Africa号经New Calabar前往圣基茨的贩运活动。非洲沿岸的人口买卖与加勒比种植园相连，奴役者通过土地占有、强制劳动与法律管制维持生产。此前17世纪背风群岛的法律已将被奴役者纳入财产和刑罚制度，而逃亡、互助与跨岛移动是被奴役者争取自由的方式。
 
-第二段制度与抵抗为原section L02/L06/L08的历史衔接，不声称某船乘员抵岛后的具体行动；不把Kitty的未定ID/新年份写进正文。若只整合LR10，可直接从#850复制该route及其引用source定义，保已有几何与3条observations，选用上述经独审文本替代原候选append_paragraphs；这会形成新版本，必须按最终精确文本重新验收。源键沿原：LR10-SV-17258、LR10-SV-17563、LR10-SV-17713、LR10-BR95、LR10-BR141、LR10-MM12-RB、LR10-BR180、LR10-BR247；地图档案如保留原Cato/Molly佐证则保LR10-MM11-C、LR10-MM11-M及原方法/地理键。原段落、事件token、source keys、claims及出版审核字段全部原样；新claim独立待审。不得把本报告作为业主授权。若#855/#846等先更新正文，按section ID和精确旧/新值做append-only，不覆整文件。
+第二段制度与抵抗为原section L02/L06/L08的历史衔接，不声称某船乘员抵岛后的具体行动；不把Kitty的未定ID/新年份写进正文。若只整合LR10，可直接从#850复制该route及其引用source定义，保已有几何与3条observations，选用上述经独审文本替代原候选append_paragraphs；这会形成新版本，必须按最终精确文本重新验收。源键沿原：LR10-SV-17258、LR10-SV-17563、LR10-SV-17713、LR10-BR95、LR10-BR141、LR10-MM12-RB、LR10-BR180、LR10-BR247；地图档案如保留原Cato/Molly佐证则保LR10-MM11-C、LR10-MM11-M及原方法/地理键。原段落、事件token、source keys、claims及出版审核字段全部原样；新claim独立待审。不得把本报告作为业主授权。若#846或其他已批准修改先更新正文，按section ID和精确旧/新值做append-only，不覆整文件。
 
 LR08与LR09同样使用上述小节，但跨出专题17世纪末的证据必须写为后续制度延续，而非倒填1692/1696事件；保持原公开入口与审核。正文原blob与#850基线一致，若A/B线先整合需重读。
 
