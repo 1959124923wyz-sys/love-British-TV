@@ -28,6 +28,31 @@ for rid in SELECTED:
 PIXEL="""([id,a,b])=>{const h=document.querySelector('#map [data-route-id="'+id+'"]'),rect=document.querySelector('#map').getBoundingClientRect(),m=window.__eighteenthSpatialHost.map,z=m.getZoom();if(!h||!h.getScreenCTM())return null;const x=m.project(a,z),y=m.project(b,z);for(const f of [.5,.4,.6,.3,.7,.2,.8]){const pos=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+pos.x),yy=Math.round(rect.top+pos.y);if(xx<=rect.left+8||xx>=rect.right-8||yy<=rect.top+8||yy>=rect.bottom-8||document.elementFromPoint(xx,yy)!==h)continue;const q=h.ownerSVGElement.createSVGPoint();q.x=xx;q.y=yy;if(h.isPointInStroke(q.matrixTransform(h.getScreenCTM().inverse())))return {x:xx,y:yy};}return null;}"""
 PAIR="""([id,expected,a,b])=>{const m=window.__eighteenthSpatialHost.map,h=document.querySelector('[data-route-id="'+id+'"]'),v=document.querySelector('[data-route-visual-id="'+id+'"]');if(!h||!v)return false;let hg,vg,layer;m.eachLayer(l=>{const e=l.getElement?.();if(e===h)hg=l.getLatLngs();if(e===v){vg=l.getLatLngs();layer=l;}});const arr=x=>x.map(y=>y.map(p=>[p.lat,p.lng]));if(!hg||!vg||!layer||JSON.stringify(arr(hg))!==JSON.stringify(expected)||JSON.stringify(arr(vg))!==JSON.stringify(expected)||h.getAttribute('d')!==v.getAttribute('d')||!v.getAttribute('stroke-dasharray')||layer.options.smoothFactor!==0)return false;const z=m.getZoom(),x=m.project(a,z),y=m.project(b,z),o=m.getPixelOrigin(),p=L.point((x.x+y.x)/2-o.x,(x.y+y.y)/2-o.y);let best=Infinity;for(const s of layer._parts||[])for(let i=1;i<s.length;i++)best=Math.min(best,L.LineUtil.pointToSegmentDistance(p,s[i-1],s[i]));return best<=2;}"""
 FRAME="""()=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter();return {year:atlasStoryBridge.currentYear(),lat:c.lat,lng:c.lng,zoom:m.getZoom()};}"""
+COEXIST_FRAME="""targets=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter(),z=m.getZoom(),r=m.getContainer().getBoundingClientRect(),s=m.getSize(),o=m.getPixelOrigin(),pan=m._getMapPanePos(),cp=m.project(c,z);const anchors=targets.flatMap(([id,a,b])=>[a,b].map(ll=>{const p=m.latLngToContainerPoint(ll);return [r.left+p.x,r.top+p.y];}));const boxes=targets.map(([id])=>{const b=document.querySelector('#map [data-route-id="'+id+'"]').getBoundingClientRect();return [b.left,b.top,b.right,b.bottom];});return {year:atlasStoryBridge.currentYear(),lat:c.lat,lng:c.lng,zoom:z,viewport:[innerWidth,innerHeight,devicePixelRatio],mapRect:[r.left,r.top,r.width,r.height],mapSize:[s.x,s.y],centerProjected:[cp.x,cp.y],pixelOrigin:[o.x,o.y],panePosition:[pan.x,pan.y],anchors,boxes};}"""
+def camera_delta(before,after):
+    def diff(a,b):
+        assert len(a)==len(b)
+        return [v-u for u,v in zip(a,b)]
+    return {'same_year':before['year']==after['year'],'same_zoom':before['zoom']==after['zoom'],
+            'same_viewport':before['viewport']==after['viewport'] and before['mapSize']==after['mapSize'] and before['mapRect']==after['mapRect'],
+            'center_degrees':diff([before['lat'],before['lng']],[after['lat'],after['lng']]),
+            'center_css_px':diff(before['centerProjected'],after['centerProjected']),
+            'anchor_css_px':[diff(a,b) for a,b in zip(before['anchors'],after['anchors'])],
+            'stroke_box_css_px':[diff(a,b) for a,b in zip(before['boxes'],after['boxes'])],
+            'viewport_css_px':diff(before['mapRect'],after['mapRect']),
+            'pixel_origin':diff(before['pixelOrigin'],after['pixelOrigin']),'pane_position':diff(before['panePosition'],after['panePosition'])}
+def camera_equivalent(delta):
+    # Leaflet rounds container/layer points to CSS pixels. A reset may change
+    # the floating center, but may not move the rendered view by >1 CSS px.
+    return (delta['same_year'] and delta['same_zoom'] and delta['same_viewport']
+            and all(abs(x)<=1 for x in delta['center_css_px'])
+            and all(abs(x)<=1 for row in delta['anchor_css_px']+delta['stroke_box_css_px'] for x in row))
+def camera_negative_checks(delta):
+    # Keep the gate sensitive to a genuine camera shift, changed zoom or layout.
+    assert camera_equivalent({**delta,'center_css_px':[.5,-.5],'anchor_css_px':[[1,0]],'stroke_box_css_px':[[0,1,0,0]]})
+    for bad in ({'same_year':False},{'same_zoom':False},{'same_viewport':False},
+                {'center_css_px':[1.01,0]},{'anchor_css_px':[[0,2]]},{'stroke_box_css_px':[[0,0,2,0]]}):
+        assert not camera_equivalent({**delta,**bad}),bad
 def run(browser,touch):
     name='desktop-touch' if touch else 'desktop-mouse'
     ctx=browser.new_context(viewport={'width':1780,'height':1020},has_touch=touch,is_mobile=False)
@@ -110,6 +135,7 @@ def run(browser,touch):
     # Inspect the actual SVG cue, not just its center; retain physical topmost
     # and rendered path checks. No forced clicks, layer hiding or DOM mutation.
     endpoint_evidence=[]
+    coexist_evidence=[]
     def endpoint_scan(rid,i):
         return p.evaluate("""([rid,i])=>{
           const m=window.__eighteenthSpatialHost.map,e=document.querySelector('#map [data-long-route-endpoint="'+rid+'"][data-endpoint-index="'+i+'"]');
@@ -181,7 +207,6 @@ def run(browser,touch):
         targets=[('LR38',old['segments'][0][4],old['segments'][0][5]),(TARGET,new['segments'][0][4],new['segments'][0][5])]
         p.evaluate("""pts=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.fitBounds(L.latLngBounds(pts),{maxZoom:9,padding:[120,120],animate:false});}""",[q for _,u,v in targets for q in (u,v)])
         p.wait_for_timeout(250)
-        frame=p.evaluate(FRAME)
         def pixels():
             for rid,u,v in targets:
                 r=old if rid=='LR38' else new
@@ -192,11 +217,23 @@ def run(browser,touch):
                 two=[p.evaluate(PIXEL,[rid,u,v]) for rid,u,v in targets]
                 if all(one) and one==two and one[0]!=one[1]:return one
             raise AssertionError('1793 two separate physical strokes not clickable')
-        pixels()
+        initial_pixels=pixels()
+        frame=p.evaluate(COEXIST_FRAME,targets)
         p.screenshot(path=str(OUT/f'{PREFIX}-{name}-1793-both.png'))
         for j,(rid,u,v) in enumerate(targets):
             map_ready();normal_view([frame['lat'],frame['lng']],frame['zoom'])
-            q=pixels()[j];assert p.evaluate(FRAME)==frame
+            p.wait_for_function("()=>!window.__eighteenthSpatialHost.map._animatingZoom&&!window.__eighteenthSpatialHost.map._panAnim?._inProgress")
+            simultaneous=pixels()
+            now=p.evaluate(COEXIST_FRAME,targets)
+            diff=camera_delta(frame,now)
+            record={'route':rid,'before':frame,'after':now,'delta':diff,'initial_pixels':initial_pixels,'current_pixels':simultaneous}
+            coexist_evidence.append(record)
+            print('1793 CAMERA RESET AUDIT',name,json.dumps(record,ensure_ascii=False),flush=True)
+            assert camera_equivalent(diff),(name,rid,'actual camera/view drift exceeds one CSS pixel',record)
+            camera_negative_checks(diff)
+            # Both topmost SVG hit pixels must still coexist in this real view.
+            q=simultaneous[j]
+            assert p.evaluate(PIXEL,[rid,u,v])==q,(name,rid,'physical pointer moved before click')
             point(q)
             p.wait_for_function("([id,y])=>atlasStoryBridge.selectedEventId()===id&&atlasStoryBridge.currentYear()===y",arg=[rid,y])
             assert all(p.locator(f'#map [data-route-id="{i}"]').count()==1 for i,_,_ in targets)
@@ -297,6 +334,7 @@ def run(browser,touch):
             clicks=[]
             for observed in r['valid_years']:
                 jump(observed);hit_edge(rid,(len(pts)-2)//2,observed);open_story(rid,observed);click('.major-story-header [data-story-return]');selected(rid,observed)
+                print('PASS EDITOR129 OBSERVED YEAR PHYSICAL STORY RETURN',name,rid,observed,flush=True)
             jump(y)
             for i in sorted({0,(len(pts)-2)//2,len(pts)-2}):
                 clicks.append(hit_edge(rid,i,y));open_story(rid,y);click('.major-story-header [data-story-return]');selected(rid,y)
@@ -325,7 +363,7 @@ def run(browser,touch):
             load(y);hit_edge(rid,(len(pts)-2)//2,y);p.screenshot(path=str(OUT/f'{PREFIX}-{name}-{rid}-archive.png'))
             open_story(rid,y);p.screenshot(path=str(OUT/f'{PREFIX}-{name}-{rid}-section.png'))
             assert fulfilled=={'catalog',*F['articles']},fulfilled
-            RESULTS.append({'device':name,'id':rid,'status':'PASS','fixture_only':False,'physical_edges':len(pts)-1,'actual_clicks':clicks,'endpoint_clicks':2,'endpoint_pointers':endpoint_clicks,'coexist_1691':coexist,'coexist_1698':joint_1698,'year_modes':len(YEARS)*3,'refresh_return':True,'ordinary_story_jump':True})
+            RESULTS.append({'device':name,'id':rid,'status':'PASS','fixture_only':False,'physical_edges':len(pts)-1,'actual_clicks':clicks,'endpoint_clicks':2,'endpoint_pointers':endpoint_clicks,'coexist_1691':coexist,'coexist_1698':joint_1698,'coexist_1793':coexist_evidence,'year_modes':len(YEARS)*3,'refresh_return':True,'ordinary_story_jump':True})
             print('PASS EDITOR129 PRODUCTION',name,rid,flush=True)
     except Exception:
         print('FAILED EDITOR129',name,current,flush=True)
@@ -336,6 +374,7 @@ def run(browser,touch):
     finally:
         try:ctx.close()
         except Exception as diagnostic:print('CONTEXT CLOSE DIAGNOSTIC',repr(diagnostic),flush=True)
+        (OUT/f'{PREFIX}-1793-camera-audit-{name}.json').write_text(json.dumps(coexist_evidence,ensure_ascii=False,indent=2),encoding='utf-8')
         (OUT/f'{PREFIX}-endpoint-audit-{name}.json').write_text(json.dumps(endpoint_evidence,ensure_ascii=False,indent=2),encoding='utf-8')
         (OUT/f'{PREFIX}-browser-{name}.json').write_text(json.dumps(RESULTS,ensure_ascii=False,indent=2),encoding='utf-8')
 with sync_playwright() as p:

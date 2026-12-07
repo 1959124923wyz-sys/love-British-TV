@@ -65,7 +65,7 @@ with sync_playwright() as pw:
             added.add('LR38')
         import hashlib
         raw=Path('.github/qa/editor129-lisbon-evidence.json').read_bytes()
-        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='d2e7300a77dc8bb11cb81e72825ebdd234b0a4ca'
+        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='089d144f9ac7ad59b3cd34e2493936cc56e767e7'
         lisbon=json.loads(raw)['registry'][0]
         extra=[x for x in cat if x['route']['id']=='LR38-LISBON']
         if extra:

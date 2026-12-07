@@ -91,7 +91,7 @@ def expected_approved_route_calendar(baseline):
     from pathlib import Path
     import hashlib
     raw=Path('.github/qa/editor129-lisbon-evidence.json').read_bytes()
-    assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='d2e7300a77dc8bb11cb81e72825ebdd234b0a4ca'
+    assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='089d144f9ac7ad59b3cd34e2493936cc56e767e7'
     entry=json.loads(raw)['registry'][0]
     candidate=[r for r in live['routes'] if r['id']=='LR38-LISBON']
     if candidate:

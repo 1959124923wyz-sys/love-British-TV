@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const raw=fs.readFileSync(path.resolve(__dirname,'../.github/qa/editor129-lisbon-evidence.json'),'utf8');
-assert.equal(crypto.createHash('sha1').update('blob '+Buffer.byteLength(raw)+'\0').update(raw).digest('hex'),'d2e7300a77dc8bb11cb81e72825ebdd234b0a4ca','fixed Lisbon evidence');
+assert.equal(crypto.createHash('sha1').update('blob '+Buffer.byteLength(raw)+'\0').update(raw).digest('hex'),'089d144f9ac7ad59b3cd34e2493936cc56e767e7','fixed Lisbon evidence');
 const f=JSON.parse(raw),{route,sources,delta}=f.registry[0];
 function one(a,k,v,obj){const m=a.map((x,i)=>[x,i]).filter(([x])=>x[k]===v);assert.equal(m.length,1);assert.deepEqual(m[0][0],obj);a.splice(m[0][1],1);}
 function block(a,b){const m=a.map((_,i)=>i).filter(i=>JSON.stringify(a.slice(i,i+b.length))===JSON.stringify(b));assert.equal(m.length,1);a.splice(m[0],b.length);}
