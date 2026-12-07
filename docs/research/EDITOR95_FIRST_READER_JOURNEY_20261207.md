@@ -15,3 +15,5 @@
 ## 首轮浏览器记录与修复
 [实跑 47773047623](https://github.com/1959124923wyz-sys/love-British-TV/actions/runs/47773047623) 确实打开正式 Pages 并完成1860纳塔尔阅读返回；固定基线桌面、窄桌面、键盘三路径通过。候选桌面、640px窄窗、390px模拟触屏完整通过；键盘在读完返回后再次 Escape 的焦点断言失败。修复：取消显式归还 masthead 入口焦点，选择目的地则仍归还档案标题；浏览器等待实际关闭和焦点状态，增加阅读时取消保留滚动的断言。首轮原始附件 16039159743。
 [旧 batch02 47773047210](https://github.com/1959124923wyz-sys/love-British-TV/actions/runs/47773047210) 史料与真实指针通过、旧日历快照失败。原始附件 16038938361 的14个键逐字段比较：仅1860桌面和触屏 oldRoutes 从12增至14，分别添加 LR04-MADRAS、LR04-CALCUTTA，原顺序不变，其余字段完全相同。新增是已发布基线中的航线；本PR不改数据、旧脚本及发布门槛，交总控处理旧预期。
+
+首轮失败截图 `reader-journey-candidate-keyboard-failure.png` 显示搜索框仍开着、查询文字被浏览器清空：Chromium 的 search input 默认 Escape 清空行为抢占了对话框关闭。显式拦截 Escape 的默认动作并关闭对话框；验证取消后查询文字亦不丢失。

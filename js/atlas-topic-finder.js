@@ -133,5 +133,10 @@ dialog.addEventListener('close',()=>{
  if(!results.children.length&&status.textContent==='正在查找专题…')status.textContent='输入专题、地区或年份。';
  if(!dialog.open&&dialog.returnValue!=='archive')open.focus({preventScroll:true});
 });
-dialog.addEventListener('keydown',event=>{if(['Escape','ArrowLeft','ArrowRight'].includes(event.key))event.stopPropagation();});
+dialog.addEventListener('keydown',event=>{
+ // Search inputs consume Escape to clear text in Chromium. Our dialog's Escape
+ // always means cancel; preserve the query and prevent atlas hotkeys.
+ if(event.key==='Escape'){event.preventDefault();event.stopPropagation();cancelFinder();}
+ else if(['ArrowLeft','ArrowRight'].includes(event.key))event.stopPropagation();
+});
 })();

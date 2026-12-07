@@ -171,10 +171,14 @@ def candidate(browser,name,w,h,touch=False,keyboard=False):
         open_story(p,topic,touch,keyboard)
         read_section(p,topic,name,touch,keyboard)
         # Cancel the finder while reading: article and scroll position must survive.
-        reading_scroll=p.locator("#dossierBody").evaluate("(e)=>e.scrollTop")
         if keyboard:
-            reach(p,"#atlasTopicFinderOpen",back=True);p.keyboard.press("Enter")
-        else:click(p,"#atlasTopicFinderOpen",touch)
+            reach(p,"#atlasTopicFinderOpen",back=True)
+            # Tab navigation itself may scroll; measure the actual opening state.
+            reading_scroll=p.locator("#dossierBody").evaluate("(e)=>e.scrollTop")
+            p.keyboard.press("Enter")
+        else:
+            reading_scroll=p.locator("#dossierBody").evaluate("(e)=>e.scrollTop")
+            click(p,"#atlasTopicFinderOpen",touch)
         p.locator("#atlasTopicFinder[open]").wait_for()
         if keyboard:p.keyboard.press("Escape")
         else:click(p,"#atlasTopicFinderClose",touch)
@@ -226,6 +230,8 @@ def candidate(browser,name,w,h,touch=False,keyboard=False):
             p.keyboard.press("Escape")
             p.wait_for_function("!document.getElementById('atlasTopicFinder').open&&document.activeElement?.id==='atlasTopicFinderOpen'")
             assert year(p)==y and p.evaluate("atlasStoryBridge.selectedEventId()")==eid
+            assert p.locator("#atlasTopicQuery").input_value()==term
+            assert p.locator("#atlasTopicYear").input_value()==str(y)
             assert focus_matches(p,"#atlasTopicFinderOpen")
             report("CONTINUED_EXPLORING",case=name,year=y,focus=focus_state(p),retained_query=True)
         shot(p,name+"-continue")
