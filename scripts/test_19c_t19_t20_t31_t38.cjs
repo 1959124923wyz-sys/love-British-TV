@@ -19,7 +19,14 @@ for(const t of targets){
  assert.equal(r.events.length,t.added);assert.equal(r.links.filter(l=>l.reuse_existing).length,t.reuse);assert.equal(all.filter(e=>e.id.startsWith('E19-'+t.topic+'-')).length,t.added);
  for(const e of r.events){
   // #815: one authorized public-copy correction; the original research register stays immutable.
-  const expected=e.id==='E19-T20-1869-B69-E03'?{...e,description:"Bogart与Chaudhary整理的1869年3月31日铁路公司资料显示，样本公司多数股东登记在英格兰。研究正文与表1所列比例不一致，1868—1869年铁路报告Statement No.1原页尚未确核，暂不确定具体比例。各公司简单平均并非全体股东或股本加权比例，登记地也不等于国籍。印度财政承担保息差额风险。",short_description:"1869年样本铁路公司多数股东登记在英格兰；研究正文与表1所列比例不一致，原报告Statement No.1待核，暂不定具体比例。"}:e;
+  let expected=e.id==='E19-T20-1869-B69-E03'?{...e,description:"Bogart与Chaudhary整理的1869年3月31日铁路公司资料显示，样本公司多数股东登记在英格兰。研究正文与表1所列比例不一致，1868—1869年铁路报告Statement No.1原页尚未确核，暂不确定具体比例。各公司简单平均并非全体股东或股本加权比例，登记地也不等于国籍。印度财政承担保息差额风险。",short_description:"1869年样本铁路公司多数股东登记在英格兰；研究正文与表1所列比例不一致，原报告Statement No.1待核，暂不定具体比例。"}:e;
+  if(e.id==='E19-T31-1893-C18-E01'){
+   expected={...e};
+   assert.equal(e.description,"1893—1894年英方行政及地方盟军对布尼奥罗王国发动军事行动。史料涉及布尼奥罗王国的Mparo和霍伊马一带；霍伊马仅作为现代地理参照。 地方政治权力及居民生活发生变化，土地、人口迁移与资源征用成为后续争议的重要基础。");
+   expected.description="1893—1894年英方行政及地方盟军对布尼奥罗王国发动军事行动。史料涉及布尼奥罗王国的Mparo，约在今霍伊马一带。地方政治权力及居民生活发生变化，土地、人口迁移与资源征用成为后续争议的重要基础。";
+   assert.equal(e.short_description,"1893—1894年英方行政及地方盟军对布尼奥罗王国发动军事行动。史料涉及布尼奥罗王国的Mparo和霍伊马一带；霍伊马仅作为现代地理参照。");
+   expected.short_description="1893—1894年英方行政及地方盟军对布尼奥罗王国发动军事行动。史料涉及布尼奥罗王国的Mparo，约在今霍伊马一带。";
+  }
   assert.deepEqual(events.get(e.id),expected);assert(e.source_ids.every(k=>sources.has(k)&&sk.has(k)),e.id);assert.equal(e.visible_from,e.year);assert.equal(e.territorial_claim,false);assert.equal(e.fill_authorized,false);assert.equal(e.historical_control_boundary_verified,false);assert.equal(e.area_sqkm,null);assert((e.lat===null&&e.lng===null)||(Number.isFinite(e.lat)&&Number.isFinite(e.lng)&&e.geo_precision.includes('not_historic')));}
  const p=pts.filter(f=>f.properties.stable_id?.startsWith('GIS-19C-'+t.topic+'-'));assert.equal(p.length,t.points);assert.equal(r.features.length,t.points);for(const f of p){assert.deepEqual(r.features.find(x=>x.id===f.id),f);assert.equal(f.geometry.type,'Point');assert(f.geometry.coordinates.every(Number.isFinite));assert(f.properties.related_event_ids.every(id=>events.has(id)));assert(f.properties.source_ids.every(k=>sources.has(k)));assert.equal(f.properties.territorial_claim,false);assert.equal(f.properties.fill_authorized,false);assert.equal(f.properties.area_sqkm,null);assert.equal(f.properties.exclude_from_area_aggregation,true);}
  console.log('PASS',t.topic,t.sections,'interactive events',t.added,'new',t.points,'GIS points');

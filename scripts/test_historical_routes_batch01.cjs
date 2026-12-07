@@ -2,6 +2,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process');
 const clean=require('../js/atlas-reader-copy.js').clean;
+const editor97=require('./editor97_exact_copy.cjs');
 const base='92cc950b6d5fdcddef1ca8e5f1852504e2c6e5aa';
 // Preserve the original route-batch base and published snapshot; #815 is a later isolated editorial candidate.
 const routeRelease='e120d9f0d319a7ba8d8e4a3abc98d73e0f0f3dfa',candidateBase='e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e';
@@ -28,7 +29,7 @@ for(const [path,id,year,sourceAdd,story,events,coords,facts] of items){
   for(const [key,value] of Object.entries(oldCopy))assert.equal(matches[0][key],value,'original archived wording '+key);
   Object.assign(matches[0],correctedCopy);
  }
- assert.deepEqual({...n,routes:o.routes,sources:o.sources},expected,'non-route/source fields changed: '+path);
+ assert.deepEqual({...n,routes:o.routes,sources:o.sources},editor97.expectedData(path,expected),'non-route/source fields changed: '+path);
  // Lock all route/source payloads, including new entries, to the first batch's released snapshot.
  const published=JSON.parse(gitText(routeRelease,path));
  assert.deepEqual(n.routes,published.routes,'released route payload changed: '+path);
@@ -71,7 +72,12 @@ const descendant=cp.spawnSync('git',['merge-base','--is-ancestor',fiscalRelease,
 if(descendant){
  assert.deepEqual(changed(candidateBase,fiscalRelease),candidateAllowed,'#815 exact published independent path contract');
  for(const path of candidateAllowed.filter(p=>p!=='scripts/test_historical_routes_batch01.cjs')){
-  assert.equal(fs.readFileSync(path,'utf8'),gitText(fiscalRelease,path),'Published #815 file changed: '+path);
+  const published=gitText(fiscalRelease,path);
+  const expected=path==='data/stories/serial/chronology-1860-1869.json'?editor97.expectedRaw(path,published):
+   path==='scripts/test_t20_fiscal_reader_edit.cjs'?editor97.expectedFiscalTest(published):
+   path==='scripts/test_19c_t19_t20_t31_t38.cjs'?editor97.expectedHoimaTest(published):
+   path==='.github/workflows/t20-fiscal-reader-edit.yml'?editor97.expectedFiscalWorkflow(published):published;
+  assert.equal(fs.readFileSync(path,'utf8'),expected,'Published #815 file changed outside exact Editor97 allowances: '+path);
  }
 }else{
  assert.deepEqual(changed(candidateBase,'HEAD'),candidateAllowed,'#815 exact independent editorial and QA path contract');
