@@ -55,7 +55,7 @@ assert.deepEqual(raleigh.linked_geography_ids,[
  'caribbean-trinidad-raiders-1595',
  'trinidad-1595-puerto-espana-san-jose-operation-sequence',
  'trinidad-1595-puerto-espana-san-jose-operation-schematic']);
-assert.ok(notes.records['1590S-E014'].geography.includes('现代城市级参考坐标'));
+assert.ok(notes.records['1590S-E014'].geography.includes('圣何塞·德奥鲁尼亚即今特立尼达St Joseph'));
 assert.ok(!notes.records['1590S-E014'].geography.includes('坐标空值'));
 for(const id of ['calais-crown','guines-crown-1520s','dublin-pale','channel-jersey','channel-guernsey','isle-of-man','orkney-scotland','shetland-scotland','kingdom-of-scotland']){
  const old=last.places.find(p=>p.id===id),x=now.places.find(p=>p.id===id);

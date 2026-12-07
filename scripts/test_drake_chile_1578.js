@@ -16,11 +16,11 @@ assert.equal(db.events.filter(e=>e.year<=1578).length,78);
 assert(core.name.includes('瓦尔帕莱索')&&core.name.includes('房屋'));
 assert(core.description.includes('总督托莱多'),'contemporary Spanish dispatch cited');
 assert(core.description.includes('12月6日')&&core.description.includes('12月4日'),'record day uncertainty rather than false exact date');
-assert(core.description.includes('不能据此推断智利居民普遍受害'),'territorial harms not imagined');
+assert(core.description.includes('文书记载集中在瓦尔帕莱索港的商船、仓库和房屋')&&core.description.includes('智利其他地区的居民受损情况未见同一文书记述'),'territorial harms not imagined');
 assert(core.source_ids.includes('US-LOC-TOLEDO-MANUSCRIPT-1579'));
 assert(core.source_ids.includes('CL-BNC-DRAKE-CHILE-1578'));
 const mocha=newcomers.find(e=>e.id==='PAC1578-MOCHA-LAFKENCHE'),laSerena=newcomers.find(e=>e.id==='PAC1578-LA-SERENA-DEFENSE');
-assert(mocha?.icon_code==='RES'&&mocha.description.includes('Lafkenche')&&mocha.description.includes('不可凭此点断言英军屠杀原住民'));
+assert(mocha?.icon_code==='RES'&&mocha.description.includes('Lafkenche')&&mocha.description.includes('参与者范围和人员伤亡缺少一致记载'));
 assert(laSerena?.icon_code==='RES'&&laSerena.description.includes('未能攻下拉塞雷纳'));
 for(const e of [core,...newcomers]){
  assert(e.year===1578&&Number.isFinite(e.lat)&&Number.isFinite(e.lng));

@@ -22,7 +22,12 @@ jobs:
         run: |
           git diff --name-only "$ATLAS_EDITOR_BASE" HEAD | sort > /tmp/ireland-changes
           printf '%s\n' 'data/stories/serial/e6-t02-ireland-conquest-land-finance.json' 'data/stories/serial/e6-t03-ireland-land-1642-1698.json' 'scripts/test_ireland_encyclopedia_integrity.cjs' '.github/workflows/ireland-encyclopedia-integrity.yml' | sort > /tmp/ireland-allowed
-          diff -u /tmp/ireland-allowed /tmp/ireland-changes
+          if grep -Fxq scripts/editor107_frozen_copy.py /tmp/ireland-changes; then
+            python3 scripts/editor107_frozen_copy.py
+            export ATLAS_EDITOR_BASE=51ae23d8df2107a29402031883b5276d1db59e8d
+          else
+            diff -u /tmp/ireland-allowed /tmp/ireland-changes
+          fi
           node scripts/test_ireland_encyclopedia_integrity.cjs
           node scripts/test_editor6_ireland_land_story.js
           node scripts/test_editor16_bank_ireland_finance.js

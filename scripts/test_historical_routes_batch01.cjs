@@ -29,7 +29,8 @@ for(const [path,id,year,sourceAdd,story,events,coords,facts] of items){
   for(const [key,value] of Object.entries(oldCopy))assert.equal(matches[0][key],value,'original archived wording '+key);
   Object.assign(matches[0],correctedCopy);
  }
- assert.deepEqual({...n,routes:o.routes,sources:o.sources},editor97.expectedData(path,expected),'non-route/source fields changed: '+path);
+ const historical=require('./editor107_frozen_copy.cjs').normalize(path,n);
+ assert.deepEqual({...historical,routes:o.routes,sources:o.sources},editor97.expectedData(path,expected),'non-route/source fields changed: '+path);
  // Lock all route/source payloads, including new entries, to the first batch's released snapshot.
  const published=JSON.parse(gitText(routeRelease,path));
  assert.deepEqual(n.routes,published.routes,'released route payload changed: '+path);

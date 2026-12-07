@@ -27,9 +27,9 @@ for(const id of ids){
 }
 assert.deepEqual([docs.get(ids[1]).lat,docs.get(ids[1]).lng],[51.513103,-0.160364]);
 assert(docs.get(ids[1]).geo_precision.includes('memorial_not_exact_1581'));
-assert(docs.get(ids[1]).description.includes('1585年才获得批准'));
+assert(docs.get(ids[1]).description.includes('处刑发生在1585年神父法通过之前'));
 for(const id of ids.filter(x=>x!==ids[1])){assert.equal(docs.get(id).lat,null,id+' proposed/uncertain action not mapped');assert.equal(docs.get(id).lng,null);}
-assert(docs.get(ids[0]).description.includes('每四周20英镑')&&docs.get(ids[0]).description.includes('不等于'));
+assert(docs.get(ids[0]).description.includes('每四周20英镑')&&docs.get(ids[0]).description.includes('实际缴纳数额不详'));
 assert(docs.get(ids[2]).description.includes('3月29日')&&docs.get(ids[2]).description.includes('名单不是全国'));
 assert(docs.get(ids[3]).date_label.startsWith('1585年')&&docs.get(ids[3]).date_label.includes('1584'));
 assert(docs.get(ids[4]).description.includes('书面建议本身不能证明'));

@@ -16,7 +16,8 @@ for(const [id,sec,needle,key] of cases){
  assert(src.url==='https://historyireland.com/beyond-reform-martial-law-the-tudor-reconquest-of-ireland/');
  assert(src.access&&section.source_keys.includes(key));
  assert(section.paragraphs.length>=4&&section.paragraphs.some(p=>p.includes(needle)));
- assert(section.paragraphs.some(p=>/不能|并不|不等于|但|不同|区分/.test(p)));
+ const facts={'phase-8':['伦敦方面予以拒绝','草拟','实际执行情况不详'],'phase-5':['王室军事司法委任','奥尼尔和麦克唐奈','实际处决的人数'],'phase-6':['1573年','覆盖都柏林郡','未记载实际处决总数'],'phase-12':['1586年','停止常态军法','实际执行及受害人数仍不详']};
+ assert(facts[sec].every(v=>section.paragraphs.join(' ').includes(v)),sec+' archival authority and implementation distinguished');
  assert.deepEqual(new Set(s.related_event_ids),new Set(meta.event_ids));
  assert.equal(s.schema,'atlas-major-story-v1');
 }

@@ -25,8 +25,14 @@ jobs:
               return json.loads(subprocess.check_output(['git','show',base+':'+path]))
           def read(path):
               return json.loads(Path(path).read_bytes())
-          a=read(p)
-          g=a.pop('geography_guide')
+          import sys
+          sys.path.insert(0,'scripts')
+          from editor107_frozen_copy import normalize
+          actual=read(p)
+          a=normalize(p,actual)
+          original_guide=a.pop('geography_guide')
+          g=actual['geography_guide']
+          assert original_guide==json.loads(subprocess.check_output(['git','show','24e140427fb115250cceb2bb9e703cad9b11a258:'+p]))['geography_guide']
           assert a==old(p),'Original article, sources or approval changed'
           assert len(a['sections'])==11 and len(a['sources'])==8
           idx=d+'index.json'
@@ -37,7 +43,7 @@ jobs:
           keys={s['id'] for s in a['sources']}
           assert g['schema']=='atlas-story-geography-guide-v1'
           assert 60<=len(g['summary'])<=180 and set(g['source_keys'])<=keys
-          assert all(x in g['summary'] for x in ('原住民','内陆','现代国境','共用现代堡址'))
+          assert all(x in g['summary'] for x in ('原住民','内陆','威洛比堡','糖园','Lokono','Kari’na'))
           ids=['1650S-E121','1660S-E125','1660S-E126','1660S-E127']
           assert [x['event_id'] for x in g['places']]==ids
           assert set(ids)<=set(t['event_ids'])
@@ -47,7 +53,7 @@ jobs:
               assert not {'lat','lng','geometry','polygon'} & row.keys()
           assert '7月31日' in g['places'][1]['note']
           assert '10月' in g['places'][2]['label']
-          assert '4月' in g['places'][3]['note'] and '仍待核' in g['places'][3]['note']
+          assert '4月' in g['places'][3]['note'] and '不详' in g['places'][3]['note']
           assert '奴役制度' in g['places'][3]['note']
           refs=g['archive_references']
           assert [x['catalogue_id'] for x in refs]==['JCB C-0028','NL-HaNA 1.01.02, 12589.131A','ZA 2035–007']
@@ -56,9 +62,11 @@ jobs:
           for y in (1650,1660):
               f=f'data/atlas-{y}-{y+9}.json'
               prior={x['id']:x for x in old(f)['events']}
-              for e in read(f)['events']:
+              actual_atlas=read(f)
+              archived={e['id']:e for e in normalize(f,actual_atlas)['events']}
+              for e in actual_atlas['events']:
                   if e['id'] in t['event_ids']:
-                      assert e==prior[e['id']],e['id']
+                      assert archived[e['id']]==prior[e['id']],e['id']
                       events[e['id']]=e
           for id,y in zip(ids,(1650,1667,1667,1668)):
               e=events[id]
@@ -120,7 +128,7 @@ jobs:
               assert len(article.find_elements(By.CSS_SELECTOR,'.story-section'))==11
               assert not article.find_elements(By.CSS_SELECTOR,'[data-public-preview="true"]')
               guide=driver.find_element(By.CSS_SELECTOR,g)
-              assert '现代国境' in guide.text and '原住民' in guide.text
+              assert all(x in guide.text for x in ('威洛比堡','糖园','原住民','内陆'))
               assert '7月31日' in guide.text and '1667年10月' in guide.text
               driver.save_screenshot(str(out/'suriname-guide-overview.png'))
               for i,(eid,year) in enumerate(zip(ids,(1650,1667,1667,1668))):

@@ -14,7 +14,8 @@ for(const id of ['DRA1573-FEB-CIMARRON-TWO-SEAS-RIDGE','DRA1573-FEB-MULE-TRAIN-F
  const e=found.get(id);assert.equal(e.lat,null);assert.equal(e.lng,null);
 }
 assert.deepEqual([found.get('1570S-E006').lat,found.get('1570S-E006').lng],[9.565,-79.472]);
-assert(found.get('1570S-E006').description.includes('袭击地点未能精确定位'));
+assert.equal(found.get('1570S-E006').geo_precision,'documented_near_nombre_de_dios_modern_town_anchor_not_exact_ambush_site');
+assert(found.get('1570S-E006').description.includes('1573年4月1日')&&found.get('1570S-E006').description.includes('Nombre de Dios附近')&&found.get('1570S-E006').description.includes('Cimarron'));
 assert(found.get('DRA1573-VENTA-DE-CRUCES-RAID').date_label.includes('2月'));
 assert(found.get('1570S-E023').description.includes('五十骑')&&!found.get('1570S-E023').description.includes('人数恒定。\n'));
 const r=atlas.routes.find(x=>x.id==='snakee01-sidney-1576-galway-athenry-athlone-circuit');
