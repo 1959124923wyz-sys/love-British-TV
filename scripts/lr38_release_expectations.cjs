@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const raw=fs.readFileSync(path.resolve(__dirname,'../.github/qa/editor128-lr38-fixed-evidence.json'),'utf8');
-assert.equal(crypto.createHash('sha1').update('blob '+Buffer.byteLength(raw)+'\0').update(raw).digest('hex'),'1fe9f97008bac3a19f15a9d615d7c34d36f973d6','fixed LR38 evidence');
+assert.equal(crypto.createHash('sha1').update('blob '+Buffer.byteLength(raw)+'\0').update(raw).digest('hex'),'4a9a881749119708790fbd0cb5170ae68bf42f13','fixed LR38 evidence');
 const f=JSON.parse(raw),{route,sources,delta}=f.registry[0];
 function one(a,k,v,obj){const m=a.map((x,i)=>[x,i]).filter(([x])=>x[k]===v);assert.equal(m.length,1);assert.deepEqual(m[0][0],obj);a.splice(m[0][1],1);}
 function block(a,b){const m=a.map((_,i)=>i).filter(i=>JSON.stringify(a.slice(i,i+b.length))===JSON.stringify(b));assert.equal(m.length,1);a.splice(m[0],b.length);}

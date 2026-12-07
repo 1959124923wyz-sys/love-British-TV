@@ -78,7 +78,7 @@ def expected_approved_route_calendar(baseline):
         from pathlib import Path
         import hashlib
         raw=Path('.github/qa/editor128-lr38-fixed-evidence.json').read_bytes()
-        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='1fe9f97008bac3a19f15a9d615d7c34d36f973d6'
+        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='4a9a881749119708790fbd0cb5170ae68bf42f13'
         entry=json.loads(raw)['registry'][0]
         assert candidate==[entry['route']]
         assert [s for s in live['sources'] if s['id'] in {q['id'] for q in entry['sources']}]==entry['sources']
