@@ -1,0 +1,56 @@
+name: LR04 isolated candidate QA
+on:
+  pull_request:
+    paths:
+      - '.github/qa/browser_lr04_joint.py'
+      - '.github/qa/test_lr04_joint.cjs'
+      - '.github/workflows/editor95-lr04-joint-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lr04:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install independent QA dependencies
+        run: |
+          pip install basemap-data==2.0.0 shapely==2.1.2 pyproj==3.7.2 numpy==2.3.5 playwright
+          python -m playwright install --with-deps chromium
+      - name: Exact-year and original content regression
+        run: node .github/qa/test_lr04_joint.cjs
+      - name: Both actual shorelines, every projected edge
+        run: |
+          mkdir -p browser-smoke-results
+          set -o pipefail
+          PYTHONPATH=scripts python - <<'PY' | tee browser-smoke-results/lr04-water.txt
+          import json
+          from pathlib import Path
+          from audit_historical_routes_batch03_water import coasts
+          masks=coasts()
+          for r in json.loads(Path('data/long-running-routes.json').read_text())['routes']:
+              if not r['id'].startswith('LR04-'): continue
+              for i,(a,b) in enumerate(zip(r['segments'][0],r['segments'][0][1:])):
+                  for name,mask in masks.items():
+                      m=mask.overlap_m([[a,b]])
+                      print(r['id'],i,name,round(m,6),flush=True)
+                      assert m < 1,(r['id'],i,name,m)
+          PY
+      - name: Real desktop mouse and simulated desktop touch
+        run: |
+          python -m http.server 8765 > /tmp/lr04-http.log 2>&1 &
+          python .github/qa/browser_lr04_joint.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lr04-isolated-evidence
+          path: browser-smoke-results/lr04-*

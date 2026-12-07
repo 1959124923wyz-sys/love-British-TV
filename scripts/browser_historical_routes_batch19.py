@@ -382,5 +382,19 @@ with sync_playwright() as pw:
 file=OUT/f'routes-b19-{MODE}-calendar.json'
 file.write_text(json.dumps(snapshots,ensure_ascii=False,indent=2),encoding='utf-8')
 if MODE=='candidate':
-    assert snapshots==json.loads((OUT/'routes-b19-baseline-calendar.json').read_text(encoding='utf-8')), 'Original calendar lists, pre-existing routes or event eligibility changed'
+    baseline=json.loads((OUT/'routes-b19-baseline-calendar.json').read_text(encoding='utf-8'))
+    compared=snapshots
+    # Raw e007391 artifacts: only these two IDs occur once each in 1860 oldRoutes.
+    # Preserve the raw snapshots and every other field, year and route ordering.
+    natal_ids=('LR04-MADRAS','LR04-CALCUTTA')
+    compared=dict(compared)
+    for key in ('desktop1780x1020-1860','touch390x844-1860'):
+        assert key in baseline and key in snapshots, ('Missing audited 1860 snapshot',key)
+        before=baseline[key]['oldRoutes']
+        after=snapshots[key]['oldRoutes']
+        for added in natal_ids:
+            assert before.count(added)==0 and after.count(added)==1, ('Unexpected LR04 route multiplicity',key,added,before,after)
+        compared[key]={**snapshots[key],'oldRoutes':[x for x in after if x not in natal_ids]}
+        print('CALENDAR EXACT LR04 ADDITIONS',key,natal_ids,flush=True)
+    assert compared==baseline, 'Original calendar lists, pre-existing routes or event eligibility changed'
     print('PASS original calendar/event eligibility and old routes unchanged in both viewports',flush=True)
