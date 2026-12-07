@@ -14,6 +14,27 @@
  const uniq=a=>Array.isArray(a)&&new Set(a).size===a.length;
  const check=(ok,message)=>{if(!ok)throw new Error('Long route contract: '+message);};
  const exactYear=(r,y)=>yr(y)&&r?.valid_years?.includes(y)===true;
+ // Alternative evidence for recurring directional shipping without individual hull names.
+ // Exact observation years remain the only calendar keys; ranges are never expanded.
+ const annualEvidenceKind='annual_directional_records';
+ const keys=(o,allowed)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===allowed.length&&Object.keys(o).every(k=>allowed.includes(k));
+ const geographicScope=g=>keys(g,['name','scope'])&&text(g.name)&&['port','island','region'].includes(g.scope);
+ function validateAnnualEvidence(r,name){
+  check(Array.isArray(r.observations)&&r.observations.length===0,'annual evidence must not contain vessel observations '+name);
+  check(Array.isArray(r.endpoint_geography)&&r.endpoint_geography.length===2&&r.endpoint_geography.every((g,i)=>keys(g,['name','scope','label','coords'])&&geographicScope({name:g.name,scope:g.scope})&&g.label===r.endpoint_labels[i]&&eq(g.coords,r.coords[i]))&&r.endpoint_geography[0].name!==r.endpoint_geography[1].name,'annual route endpoint geography '+name);
+  const endpoints=r.endpoint_geography.map(g=>({name:g.name,scope:g.scope}));
+  const seen=new Set();
+  check(Array.isArray(r.annual_records)&&r.annual_records.length>=2,'annual records '+name);
+  for(const o of r.annual_records){
+   check(keys(o,['year','kind','source_id','locator','endpoints','value','unit'])&&exactYear(r,o.year)&&r.source_ids.includes(o.source_id)&&text(o.locator)&&new RegExp('(^|[^0-9])'+o.year+'([^0-9]|$)').test(o.locator),'annual record year and source '+name);
+   check(Array.isArray(o.endpoints)&&o.endpoints.length===2&&o.endpoints.every((g,i)=>geographicScope(g)&&g.name===endpoints[i].name&&g.scope===endpoints[i].scope),'annual record directional geography '+name);
+   check(Number.isFinite(o.value)&&o.value>0&&text(o.unit)&&((o.kind==='port_arrivals'&&Number.isSafeInteger(o.value)&&o.unit==='recorded_arrivals')||(o.kind==='trade_exports')),'positive directional annual measure '+name);
+   const key=JSON.stringify([o.source_id,o.locator.trim()]);
+   check(!seen.has(key),'duplicate annual citation '+name);
+   seen.add(key);
+  }
+  check(r.valid_years.every(y=>r.annual_records.some(o=>o.year===y)),'annual record for each exact year '+name);
+ }
  function validate(doc,{routeIds=new Set(),sourceIds=new Set(),hasYear=()=>true,hasEvent=()=>true}={}){
   check(doc?.schema===schema&&doc.scope==='route_dossiers_only'&&Array.isArray(doc.sources)&&Array.isArray(doc.routes),'schema');
   check(Object.keys(doc).every(k=>['schema','scope','sources','routes'].includes(k)),'unexpected catalog fields');
@@ -33,7 +54,11 @@
    check(Array.isArray(r.coords)&&r.coords.length===2&&r.coords.every(point)&&!eq(r.coords[0],r.coords[1]),'named endpoint references '+name);
    check(!r.crosses_antimeridian&&!r.voyage_id&&Array.isArray(r.segments)&&r.segments.length>0&&r.segments.every(seg=>Array.isArray(seg)&&seg.length>=2&&seg.every(point)&&seg.slice(1).every((p,i)=>!eq(p,seg[i])&&Math.abs(p[1]-seg[i][1])<=180)),'explicit segment geometry '+name);
    check(uniq(r.source_ids)&&r.source_ids.length>0&&r.source_ids.every(s=>sources.has(s)),'local source references '+name);
+   if(r.evidence_kind===annualEvidenceKind)validateAnnualEvidence(r,name);
+   else{
+    check(r.evidence_kind===undefined&&r.annual_records===undefined&&r.endpoint_geography===undefined,'unknown or mixed evidence format '+name);
    check(Array.isArray(r.observations)&&r.observations.every(o=>exactYear(r,o.year)&&text(o.vessel)&&text(o.locator)&&r.source_ids.includes(o.source_id))&&new Set(r.observations.map(o=>o.vessel.trim().toLowerCase())).size>=2&&r.valid_years.every(y=>r.observations.some(o=>o.year===y)),'multi-vessel cross-year evidence '+name);
+   }
    const gaps=r.gap_notes||[];
    check(Array.isArray(gaps),'gap notes '+name);
    const expected=[];
