@@ -5,6 +5,7 @@ and timeline interactions use real Playwright pointer or touchscreen input.
 import json, os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from public_route_reader_expectations import public_facts, assert_public_route_copy
 from audit_historical_routes_batch03_water import coasts
 from route_continuity_expectations import expected_display_geometry
 MODE=sys.argv[1]
@@ -180,7 +181,9 @@ def run(browser,mobile):
         p.wait_for_function("(id)=>atlasStoryBridge.selectedEventId()===id",arg=rid)
         p.locator('#dossierBody h2').wait_for(state='visible')
         text=p.locator('#dossierBody').inner_text()
-        missing=[f for f in facts if f not in text]
+        expected = public_facts(rid, facts) if MODE == 'candidate' else facts
+        missing=[f for f in expected if f not in text]
+        if MODE == 'candidate': assert_public_route_copy(text)
         assert not missing,(MODE,device,rid,missing,text)
         if rid in NEW:
             assert p.locator('#dossierBody [data-story-open]').count()==0
@@ -356,5 +359,17 @@ if MODE=='candidate':
             assert before.count(added)==0 and after.count(added)==1, ('Unexpected B19 route multiplicity',key,before,after)
             compared[key]={**snapshots[key],'oldRoutes':[x for x in after if x!=added]}
             print('CALENDAR EXACT B19 ADDITION',key,added,flush=True)
+    # Exact published LR04 addition: two route IDs in the two 1860 snapshots.
+    # Raw snapshots remain intact; every other year, field and route order is compared.
+    natal_ids=('LR04-MADRAS','LR04-CALCUTTA')
+    compared=dict(compared)
+    for key in ('desktop1780x1020-1860','touch390x844-1860'):
+        assert key in baseline and key in snapshots, ('Missing audited 1860 snapshot',key)
+        before=baseline[key]['oldRoutes']
+        after=snapshots[key]['oldRoutes']
+        for added in natal_ids:
+            assert before.count(added)==0 and after.count(added)==1, ('Unexpected LR04 route multiplicity',key,added,before,after)
+        compared[key]={**snapshots[key],'oldRoutes':[x for x in after if x not in natal_ids]}
+        print('CALENDAR EXACT LR04 ADDITIONS',key,natal_ids,flush=True)
     assert compared==baseline, 'Original calendar lists, pre-existing routes or event eligibility changed'
     print('PASS original calendar/event eligibility and old routes unchanged in both viewports',flush=True)

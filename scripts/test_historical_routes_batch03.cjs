@@ -19,7 +19,7 @@ assert.equal(historicalApp.slice(0,ha)+historicalApp.slice(hb),prior,'Original b
 assert.equal((pub?show(published,'index.html'):read('index.html')).replace('-historical-route-dossiers-batch03-20261206-water-only-r20-withheld',''),old('index.html'));
 assert(read('index.html').includes('-historical-route-dossiers-batch03-20261206-water-only-r20-withheld'));
 new vm.Script(app,{filename:'app.js'});
-const clean=require('../js/atlas-reader-copy.js').clean;
+const {assertArchiveAndReaderFacts}=require('./public_route_reader_expectations.cjs');
 const checks=[
  ['B03-1668-NONSUCH-GRAVESEND-RUPERT',1668,[[51.44206,0.37106],[51.49,-78.76]],'pre_charter_fur_trade_exploration',['ROBSON-1752','MANITOBA-NONSUCH','MANITOBA-CREE','GEO-GRAVESEND','GEO-RUPERT','ROBSON-1752-FULLTEXT','GEO-GSHHG'],['1752','6月3日','9月29日','皮毛贸易探索','1670','Louis Bird','克里人','原日志手稿未逐页核读','8月4日','Resolution岛','8月19日','Diggs群岛','57°49′N','55°30′N','51°20′N','未具名岛','岛间通道留空']],
  ['B03-1773-DARTMOUTH-LONDON-BOSTON',1773,[[51.50853,-0.12574],[42.35843,-71.05977]],'east_india_company_tea_cargo',['TNA-TEA','ROTCH-1774','CSM-ARRIVAL','GEO-LONDON','GEO-BOSTON','GEO-GSHHG'],['James Hall','Francis Rotch','伦敦装运','11月28日','波士顿外港','正式清关有别','公司立场','泰晤士河口外水域','绕行英国的具体通道和入港水道尚未核实，留空']],
@@ -80,9 +80,9 @@ for(const [id,year,coords,purpose,sourceIds,facts] of checks){
  for(const k of ['position_is_historical_survey','historical_control_boundary_verified','territorial_claim','fill_authorized'])assert.equal(r[k],false);
  assert.deepEqual(r.related_event_ids,[]);assert.equal(r.story_id,undefined);assert.deepEqual(r.segments,waterGeometry[id]);assert.equal(r.no_intermediate_stops_implied,true);assert(r.segments.every(s=>s.length>=2));
  assert.deepEqual(r.source_ids,sourceIds.map(x=>'B03-'+x));assert(r.source_ids.every(id=>refs.get(id)?.url.startsWith('https://')));
- const visible=clean(r.note);for(const fact of [...facts,'方向示意','不是船舶实际航迹','经停','折点为海上方向示意，不是历史船位或停靠地点'])assert(visible.includes(fact),id+' public text missing '+fact+': '+visible);
+ assertArchiveAndReaderFacts(r,[...facts,'方向示意','不是船舶实际航迹','经停','折点为海上方向示意，不是历史船位或停靠地点']);
  assert(r.name.includes('→'));
- console.log('PASS',id,visible);
+ console.log('PASS',id,'historical facts and archive evidence');
 }
 assert.equal(refs.get('B03-ROBSON-1752').url.endsWith('#page=107'),true);
 assert.equal(refs.get('B03-TNA-TEA').url,'https://www.nationalarchives.gov.uk/explore-the-collection/stories/request-for-compensation-for-the-boston-tea-party/');

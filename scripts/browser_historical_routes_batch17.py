@@ -5,6 +5,7 @@ and timeline interactions use real Playwright pointer or touchscreen input.
 import json, os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from public_route_reader_expectations import public_facts, assert_public_route_copy
 from audit_historical_routes_batch03_water import coasts
 from route_continuity_expectations import expected_display_geometry
 MODE=sys.argv[1]
@@ -68,6 +69,37 @@ COAST_VIEWS={
 }
 MASKS=coasts() if MODE=='candidate' else {}
 snapshots={}
+# Test-only synchronous predicate: Playwright 1.51 accepts a Promise as truthy
+# before resolving it, so an async predicate returning null does not retry.
+ARRIVAL_STABLE = """()=>{
+  const state=window.__routeQaArrivalWait;
+  const now=performance.now();
+  const map=window.__eighteenthSpatialHost?.map;
+  if(!map||atlasStoryBridge.activeFocusId()!=='E20-T097-ARR48'||map._animatingZoom||map._panAnim?._inProgress){
+    state.last=null;return null;
+  }
+  const box=map.getContainer().getBoundingClientRect();
+  for(const e of document.querySelectorAll('#map .atlas-target-marker,#map .atlas-target-aggregate')){
+    const r=e.getBoundingClientRect(),x=Math.round(r.x+r.width/2),y=Math.round(r.y+r.height/2),m=e.closest('.leaflet-marker-icon');
+    if(!m||r.width<=0||r.height<=0||x<=box.left||x>=box.right||y<=box.top||y>=box.bottom)continue;
+    const style=getComputedStyle(m),childStyle=getComputedStyle(e);
+    if(style.visibility!=='visible'||childStyle.visibility!=='visible'||Number(style.opacity)===0||Number(childStyle.opacity)===0)continue;
+    if(document.elementFromPoint(x,y)?.closest('.leaflet-marker-icon')!==m)continue;
+    const aggregate=e.classList.contains('atlas-target-aggregate');
+    const prev=state.last;
+    if(!prev||prev.marker!==m||prev.x!==x||prev.y!==y||prev.aggregate!==aggregate){
+      state.last={marker:m,x,y,aggregate,since:now};return null;
+    }
+    // Allow the deferred focus pan to start; then require continuous stable
+    // samples for at least 250 ms with no pan, zoom, occlusion or replacement.
+    return now-state.started>=400&&now-prev.since>=250?{x,y,aggregate}:null;
+  }
+  state.last=null;return null;
+}"""
+def wait_arrival_pointer(p):
+    p.evaluate("window.__routeQaArrivalWait={started:performance.now(),last:null}")
+    return p.wait_for_function(ARRIVAL_STABLE,polling=50,timeout=18000).json_value()
+
 def run(browser,mobile):
     device='touch390x844' if mobile else 'desktop1780x1020'
     ctx=browser.new_context(viewport={'width':390,'height':844} if mobile else {'width':1780,'height':1020},is_mobile=mobile,has_touch=mobile,device_scale_factor=2 if mobile else 1)
@@ -186,7 +218,9 @@ def run(browser,mobile):
         p.wait_for_function("(id)=>atlasStoryBridge.selectedEventId()===id",arg=rid)
         p.locator('#dossierBody h2').wait_for(state='visible')
         text=p.locator('#dossierBody').inner_text()
-        missing=[f for f in facts if f not in text]
+        expected = public_facts(rid, facts) if MODE == 'candidate' else facts
+        missing=[f for f in expected if f not in text]
+        if MODE == 'candidate': assert_public_route_copy(text)
         assert not missing,(MODE,device,rid,missing,text)
         if rid in NEW:
             assert p.locator('#dossierBody [data-story-open]').count()==0
@@ -328,7 +362,9 @@ def run(browser,mobile):
                 click('#dossierBody [data-locate-event="E20-T097-ARR48"]')
                 wait_map()
                 p.wait_for_function("atlasStoryBridge.activeFocusId()==='E20-T097-ARR48'")
-                q=p.evaluate("""()=>{for(const e of document.querySelectorAll('#map .atlas-target-marker,#map .atlas-target-aggregate')){const r=e.getBoundingClientRect(),x=Math.round(r.x+r.width/2),y=Math.round(r.y+r.height/2),m=e.closest('.leaflet-marker-icon');if(m&&document.elementFromPoint(x,y)?.closest('.leaflet-marker-icon')===m)return {x,y,aggregate:e.classList.contains('atlas-target-aggregate')};}return null}""")
+                # The focus ID precedes the deferred animated pan. Wait for the
+                # stable, visible, topmost physical marker before clicking.
+                q=wait_arrival_pointer(p)
                 assert q,(MODE,device,'existing arrival pointer not exposed')
                 point(q)
                 if q['aggregate']:
@@ -390,5 +426,17 @@ if MODE=='candidate':
             assert before.count(added)==0 and after.count(added)==1, ('Unexpected B19 route multiplicity',key,before,after)
             compared[key]={**snapshots[key],'oldRoutes':[x for x in after if x!=added]}
             print('CALENDAR EXACT B19 ADDITION',key,added,flush=True)
+    # Exact published LR04 addition: two route IDs in the two 1860 snapshots.
+    # Raw snapshots remain intact; every other year, field and route order is compared.
+    natal_ids=('LR04-MADRAS','LR04-CALCUTTA')
+    compared=dict(compared)
+    for key in ('desktop1780x1020-1860','touch390x844-1860'):
+        assert key in baseline and key in snapshots, ('Missing audited 1860 snapshot',key)
+        before=baseline[key]['oldRoutes']
+        after=snapshots[key]['oldRoutes']
+        for added in natal_ids:
+            assert before.count(added)==0 and after.count(added)==1, ('Unexpected LR04 route multiplicity',key,added,before,after)
+        compared[key]={**snapshots[key],'oldRoutes':[x for x in after if x not in natal_ids]}
+        print('CALENDAR EXACT LR04 ADDITIONS',key,natal_ids,flush=True)
     assert compared==baseline, 'Original calendar lists, pre-existing routes or event eligibility changed'
     print('PASS original calendar/event eligibility and old routes unchanged in both viewports',flush=True)

@@ -20,8 +20,8 @@ def point(x,y):
  d.execute_cdp_cmd('Input.dispatchMouseEvent',{'type':'mousePressed','x':round(x),'y':round(y),'button':'left','clickCount':1})
  d.execute_cdp_cmd('Input.dispatchMouseEvent',{'type':'mouseReleased','x':round(x),'y':round(y),'button':'left','clickCount':1})
 def sample(year,selector,need):
- d.get('http://127.0.0.1:8765/?review18c=1&year='+str(year))
- wait.until(lambda _:js("return window.eighteenthOverlapDossier?.getAudit?.()?.loaded && document.querySelector('#jumpYear')?.max==='1799'"))
+ d.get('http://127.0.0.1:8765/?year='+str(year))
+ wait.until(lambda _:js("return window.eighteenthOverlapDossier?.getAudit?.()?.loaded && document.querySelector('#workspace')?.dataset.atlasReady==='true' && Number(document.querySelector('#jumpYear')?.max)>=1999"))
  if selector=='havana':
   # The Real Fuerza survives within the surveyed city enclosure.
   lat,lon=23.141081,-82.349694

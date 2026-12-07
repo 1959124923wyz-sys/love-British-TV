@@ -28,7 +28,7 @@ if(descendant){
  assert.equal(read('index.html').replace('-atlantic-route-dossiers-batch02-20261206',''),old('index.html'));
 }
 new vm.Script(app,{filename:'app.js'});
-const clean=require('../js/atlas-reader-copy.js').clean;
+const {assertArchiveAndReaderFacts}=require('./public_route_reader_expectations.cjs');
 const B=[51.4545,-2.5879],N=[4.57032,6.97427],K=[17.33653,-62.75769],C=[13.08787,-59.61475];
 const checks=[
  ['R01-1774-AFRICA-BRISTOL-NEW-CALABAR',[1774],[B,N],'R02B-BRISTOL-247',['No.247','1774','奴隶贸易出程','不同船次']],
@@ -50,9 +50,9 @@ for(const [id,years,coords,archive,facts] of checks){
  assert.deepEqual(r.related_event_ids,[]);assert.equal(r.story_id,undefined);assert.equal(r.segments,undefined);
  assert(r.source_ids.includes(archive));assert(r.source_ids.every(id=>refs.get(id)?.url.startsWith('https://')));
  assert(!r.source_ids.includes(id.startsWith('R03')?'R02B-BRISTOL-247':'R02B-BRISTOL-AC-MU-2-12D'));
- const visible=clean(r.note);for(const fact of [...facts,'方向示意','不是船舶实际航迹','经停'])assert(visible.includes(fact),id+' public text missing '+fact+': '+visible);
+ assertArchiveAndReaderFacts(r,[...facts,'方向示意','不是船舶实际航迹','经停']);
  assert(r.name.includes('→'));
- console.log('PASS',id,visible);
+ console.log('PASS',id,'historical facts and archive evidence');
 }
 const allowed=['app.js','index.html',file,'docs/research/HISTORICAL_ROUTES_BATCH02_20261206.md','scripts/test_historical_routes_batch02.cjs','scripts/browser_historical_routes_batch02.py','.github/workflows/historical-routes-batch02.yml'].sort();
 if(!descendant)assert.deepEqual(cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n').sort(),allowed,'No unrelated story, chronology, shared index or spatial mutation');
