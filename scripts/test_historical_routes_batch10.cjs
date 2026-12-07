@@ -54,6 +54,15 @@ for(const p of ["scripts/browser_historical_routes_batch02.py","scripts/browser_
   assert.equal(expected.split(a).length,2,p+' exact calendar comparison');
   expected=expected.replace(a,b);
  }
+ // Editor119: exact #873 LR10 addition in the two audited 1764 snapshots.
+ // Batch07/08/09 alone are covered by this old byte-for-byte freeze.
+ const lr10Batch=p.match(/^scripts\/browser_historical_routes_batch(0[789])\.py$/);
+ if(lr10Batch){
+  const a="    assert snapshots==json.loads((OUT/'routes-b"+lr10Batch[1]+"-baseline-calendar.json').read_text(encoding='utf-8')), 'Original calendar lists, pre-existing routes or event eligibility changed'";
+  const b="    from editor113_calendar import expected_approved_route_calendar\n    assert snapshots==expected_approved_route_calendar(json.loads((OUT/'routes-b"+lr10Batch[1]+"-baseline-calendar.json').read_text(encoding='utf-8'))), 'Original calendar lists, pre-existing routes or event eligibility changed'";
+  assert.equal(expected.split(a).length,2,p+' exact old LR10 calendar comparison');
+  expected=expected.replace(a,b);
+ }
  assert.equal(after,expected,p);
 }
 async function load(d,ok=true,missing=false){

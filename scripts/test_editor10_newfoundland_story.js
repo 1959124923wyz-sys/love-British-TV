@@ -6,7 +6,40 @@ const reg=load('data/stories/serial/index.json');
 const meta=reg.topics.find(t=>t.id==='E6-T10-NEWFOUNDLAND');
 assert(meta?.parent_topic_id==='E6-T10'&&meta.status==='published'&&meta.publication_review==='approved');
 assert(reg.topics.find(t=>t.id==='E6-T10')?.status==='research_only','mother arc not all covered');
-const story=load(meta.article_file);
+const live=load(meta.article_file);
+const compat=require('./lr10_release_expectations.cjs');
+const row=compat.registry().all.find(x=>x.route.id==='LR37');
+assert(row&&compat.registry().ids.includes('LR37'),'exact LR37 registry entry required');
+const delta=row.delta;
+assert.equal(delta.article_file,meta.article_file);
+assert.equal(delta.section_id,'resident-1670s');
+assert.deepEqual(delta.append_source_keys,['LR37-BRADBEER-2021','LR37-POPE-1675','LR37-POPE-1676','LR37-POPE-1677','LR37-MUN-SETTLEMENT','LR37-NORRIS-1698']);
+assert.deepEqual(delta.append_sources.map(s=>s.id),delta.append_source_keys);
+assert.equal(delta.append_paragraphs.length,3);
+assert.equal(delta.append_claim.claim_id,'EDITOR120-LR37-DIRECTIONAL-FOLLOWUP');
+assert.equal(live.sources.length,29);assert.equal(live.topic_source_claims.length,17);
+assert.equal(new Set(live.sources.map(s=>s.id)).size,29);
+// Verify the ENTIRE approved catalog and exact article objects against the
+// fixed evidence and original blob before applying every old Editor10 check.
+const story=compat.restoreArticle(live);
+const expected=structuredClone(story),sec=expected.sections.find(s=>s.id===delta.section_id);
+sec.paragraphs.push(...delta.append_paragraphs);sec.source_keys.push(...delta.append_source_keys);
+expected.sources.push(...delta.append_sources);expected.topic_source_claims.push({...delta.append_claim,publication_approval:true});
+assert.deepEqual(live,expected,'only exact six sources, three paragraphs, section keys and one approved claim added');
+const idx=live.sections.findIndex(s=>s.id===delta.section_id);
+for(const mutate of [
+ a=>a.sources[0].url+='UNREVIEWED',
+ a=>a.sources.find(s=>s.id==='LR37-NORRIS-1698').url+='UNREVIEWED',
+ a=>a.sources.push({id:'UNREVIEWED'}),
+ a=>a.sections[idx].paragraphs[0]+='UNREVIEWED',
+ a=>a.sections[idx].paragraphs[a.sections[idx].paragraphs.length-1]+='UNREVIEWED',
+ a=>a.sections[idx].source_keys.pop(),
+ a=>a.topic_source_claims.find(c=>c.claim_id===delta.append_claim.claim_id).publication_approval=false,
+ a=>a.topic_source_claims.find(c=>c.claim_id===delta.append_claim.claim_id).claim_summary+='UNREVIEWED',
+ a=>a.sections[0].period_start_year-=1,
+ a=>a.topic_source_claims[0].claim_summary+='UNREVIEWED'
+]){const bad=structuredClone(live);mutate(bad);assert.throws(()=>compat.restoreArticle(bad));}
+console.log('PASS LR37 exact six-source / three-paragraph / one-claim increment, 10 mutation negatives; original Editor10 story restored');
 assert.equal(story.id,meta.id);assert.equal(story.schema,'atlas-major-story-v1');
 assert.equal(story.sections.length,16);assert.equal(story.sources.length,23);assert.equal(story.topic_source_claims.length,16);
 assert(story.sections.flatMap(s=>s.paragraphs).join('').length>5500,'substantive popular history needed');
