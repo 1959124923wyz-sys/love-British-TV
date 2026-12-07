@@ -1,6 +1,6 @@
 {
   "base": "b6d5e6ba943da7a963a674f4e082ff204c8e5eb2",
-  "phase": "story copy",
+  "phase": "story and event copy",
   "edits": [
     {
       "path": "data/stories/serial/e19-t05-morant-bay-martial-law-crown-colony-1865-1879.json",
@@ -345,6 +345,306 @@
       ],
       "old": "一份装箱记录也不能代替内容目录。同一种统计中箱数与卷数分别回答运输包装和档案件量，不能加总。只把核对过的卷数作为个案规模，便能避免把这一批材料错说成英国对全部肯尼亚历史记录进行过的完整清查。",
       "new": "装箱记录登记运输包装，内容目录则登记档案所涉事项。官方调查所列箱数和卷数对应这批移运材料。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1800-1819.json",
+      "locator": [
+        "events",
+        "33",
+        "description"
+      ],
+      "event_id": "E19-T07-1806-A41-E04",
+      "old": "[[E19-T07-1806-A41-E04|1806年8月：地方武装收复布宜诺斯艾利斯]]。1806年8月12日，圣地亚哥·德·利尼尔斯所部及地方民兵迫使英国驻城部队投降。 首次占领的终止日应在地图中得到明确呈现；不能把后续1807年的另一次进攻绘成1806年驻军的连续占据。",
+      "new": "[[E19-T07-1806-A41-E04|1806年8月：地方武装收复布宜诺斯艾利斯]]。1806年8月12日，圣地亚哥·德·利尼尔斯所部及地方民兵迫使英国驻城部队投降。 英国第一次占领至此结束。1807年英国再次发动进攻。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1800-1819.json",
+      "locator": [
+        "events",
+        "33",
+        "short_description"
+      ],
+      "event_id": "E19-T07-1806-A41-E04",
+      "old": "首次占领的终止日应在地图中得到明确呈现；不能把后续1807年的另一次进攻绘成1806年驻军的连续占据。",
+      "new": "1806年8月12日，圣地亚哥·德·利尼尔斯所部及地方民兵迫使英国驻城部队投降，结束第一次占领。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1860-1869.json",
+      "locator": [
+        "events",
+        "64",
+        "description"
+      ],
+      "event_id": "E19-IR-1861-LETTERKENNY-RELIEF-APPEALS",
+      "old": "议员Vincent Scully在4月19日下议院引述：驱逐后有43名户主请求收容，并讨论救济费用将由邻近居民承担。此处标记莱特肯尼镇参考位置，不作各户申请日、获准人数或被逐房屋定位。",
+      "new": "议员Vincent Scully在4月19日下议院引述：驱逐后有43名户主请求收容，并讨论救济费用将由邻近居民承担。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1880-1889.json",
+      "locator": [
+        "events",
+        "57",
+        "name"
+      ],
+      "event_id": "E19-T36-1882-C09-E03",
+      "old": "城市燃烧及地面进入 英舰队、埃及守军；各火点责任待核",
+      "new": "亚历山大市区失火与地面行动"
+    },
+    {
+      "path": "data/stories/serial/chronology-1880-1889.json",
+      "locator": [
+        "events",
+        "57",
+        "short_description"
+      ],
+      "event_id": "E19-T36-1882-C09-E03",
+      "old": "城市燃烧及地面进入 英舰队、埃及守军；各火点责任待核",
+      "new": "亚历山大市区失火与地面行动，火灾责任归属尚不明确。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1880-1889.json",
+      "locator": [
+        "events",
+        "57",
+        "description"
+      ],
+      "event_id": "E19-T36-1882-C09-E03",
+      "old": "城市燃烧及地面进入 英舰队、埃及守军；各火点责任待核。亚历山大城市居民 出现撤离、失火与抢掠报告 军报与议会初讯分别记",
+      "new": "军报与议会初讯分别记载亚历山大市区失火、居民撤离与抢掠，涉及英国舰队和埃及守军。各处火灾的责任归属尚不明确。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1880-1889.json",
+      "locator": [
+        "events",
+        "193",
+        "description"
+      ],
+      "event_id": "E19-T40-1888-C87-E04",
+      "old": "达成追加协议并建立或确认公司场内囚犯站 De Beers Consolidated Mines；开普当局。研究列1888进一步协议，1905答复明确列1889，保留待核签署和驻入区分",
+      "new": "德比尔斯联合矿业与开普当局达成追加协议，并建立或确认公司场内囚犯站。研究记载追加协议为1888年，1905年议会答复则列1889年；签署与实际驻入日期尚未厘清。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1890-1899.json",
+      "locator": [
+        "events",
+        "81",
+        "description"
+      ],
+      "event_id": "E19-T31-1893-C18-E01",
+      "old": "1893—1894年英方行政及地方盟军对布尼奥罗王国发动军事行动。史料涉及布尼奥罗王国的Mparo和霍伊马一带；霍伊马仅作为现代地理参照。 地方政治权力及居民生活发生变化，土地、人口迁移与资源征用成为后续争议的重要基础。",
+      "new": "1893—1894年英方行政及地方盟军对布尼奥罗王国发动军事行动。史料涉及布尼奥罗王国的Mparo和霍伊马一带。地方政治权力及居民生活发生变化，土地、人口迁移与资源征用成为后续争议的重要基础。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1890-1899.json",
+      "locator": [
+        "events",
+        "81",
+        "short_description"
+      ],
+      "event_id": "E19-T31-1893-C18-E01",
+      "old": "1893—1894年英方行政及地方盟军对布尼奥罗王国发动军事行动。史料涉及布尼奥罗王国的Mparo和霍伊马一带；霍伊马仅作为现代地理参照。",
+      "new": "1893—1894年英方行政及地方盟军对布尼奥罗王国发动军事行动。史料涉及布尼奥罗王国的Mparo和霍伊马一带。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1890-1899.json",
+      "locator": [
+        "events",
+        "91",
+        "description"
+      ],
+      "event_id": "E19-T33-1894-EBROHIMI-BLOCKADE",
+      "old": "英方保护国部队封锁Nana Olomu的Ebrohimi贸易据点，迫使当地商业和河道交通受军舰干预；旧寨址及水上炮位尚待原海图确认。",
+      "new": "英方保护国部队封锁Nana Olomu的Ebrohimi贸易据点，迫使当地商业和河道交通受军舰干预。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1890-1899.json",
+      "locator": [
+        "events",
+        "91",
+        "short_description"
+      ],
+      "event_id": "E19-T33-1894-EBROHIMI-BLOCKADE",
+      "old": "尼日尔海岸保护国海陆部队封锁Nana Olomu的Ebrohimi贸易据点。历史水道及旧城址尚未可靠配准，不绘假坐标。",
+      "new": "尼日尔海岸保护国海陆部队封锁Nana Olomu的Ebrohimi贸易据点。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1890-1899.json",
+      "locator": [
+        "events",
+        "64",
+        "description"
+      ],
+      "event_id": "E19-T41-1893-C08-E35",
+      "old": "报告仓房爆炸／失火和 Lobengula 北撤 公司侦察人员、留驻商人、向 Goold-Adams 转讯的地方议事者。amaNdebele 王廷及商站居民 不同报告对到达日与见烟位置有出入 报告不统一指认纵火者，火点、撤退路径仍待核",
+      "new": "公司侦察人员、留驻商人及向Goold-Adams转讯的地方议事者报告仓房爆炸或失火、Lobengula北撤；事件涉及amaNdebele王廷及商站居民。不同报告对到达日期、见烟位置及纵火者的记载存在差异。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1890-1899.json",
+      "locator": [
+        "events",
+        "65",
+        "description"
+      ],
+      "event_id": "E19-T41-1893-C08-E36",
+      "old": "公司主队进入 White Man’s Camp 并升旗 British South Africa Company 的 Salisbury、Victoria 两纵队。Lobengula 王廷，amaNdebele 和当地商站 王已向北撤，具体跟随者待核 旧王廷在溪对岸，营地勿套用现代市中心",
+      "new": "英属南非公司Salisbury与Victoria两纵队进入White Man’s Camp并升旗。Lobengula已向北撤，旧王廷位于溪对岸。事件涉及amaNdebele王廷及当地商站；随王北撤者的身份尚不清楚。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1900-1909.json",
+      "locator": [
+        "events",
+        "170",
+        "description"
+      ],
+      "event_id": "E20-T017-PEAK04",
+      "old": "山顶历史条例把华人居住与许可、职业等例外分开规定；仅标地名不划边界。",
+      "new": "山顶历史条例对华人居住设置限制，并规定许可及职业等例外。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1900-1909.json",
+      "locator": [
+        "events",
+        "170",
+        "short_description"
+      ],
+      "event_id": "E20-T017-PEAK04",
+      "old": "山顶历史条例把华人居住与许可、职业等例外分开规定；仅标地名不划边界。",
+      "new": "山顶历史条例对华人居住设置限制，并规定许可及职业等例外。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1900-1909.json",
+      "locator": [
+        "events",
+        "218",
+        "description"
+      ],
+      "event_id": "E20-T049-KANO",
+      "old": "卡诺的政治地位被改变，殖民行政开始介入埃米尔机构及法院。地图标城市名，不定位冲突或设施。",
+      "new": "卡诺的政治地位被改变，殖民行政开始介入埃米尔机构及法院。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1900-1909.json",
+      "locator": [
+        "events",
+        "218",
+        "short_description"
+      ],
+      "event_id": "E20-T049-KANO",
+      "old": "卡诺的政治地位被改变，殖民行政开始介入埃米尔机构及法院。地图标城市名，不定位冲突或设施。",
+      "new": "卡诺的政治地位被改变，殖民行政开始介入埃米尔机构及法院。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1910-1919.json",
+      "locator": [
+        "events",
+        "182",
+        "description"
+      ],
+      "event_id": "E20-T035-ABA12",
+      "old": "企业厂史记载1912年向阿巴丹输送首批原油。地图采用现代城市参照而非厂界。",
+      "new": "企业厂史记载1912年向阿巴丹输送首批原油。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1910-1919.json",
+      "locator": [
+        "events",
+        "182",
+        "short_description"
+      ],
+      "event_id": "E20-T035-ABA12",
+      "old": "企业厂史记载1912年向阿巴丹输送首批原油。地图采用现代城市参照而非厂界。",
+      "new": "企业厂史记载1912年向阿巴丹输送首批原油。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1950-1959.json",
+      "locator": [
+        "events",
+        "279",
+        "description"
+      ],
+      "event_id": "E20-T047-MERU52",
+      "old": "梅鲁居民联盟代表向联合国第四委员会陈述土地被强制重新划拨并要求救济。阿鲁沙仅作附近地区现代参照。",
+      "new": "梅鲁居民联盟代表向联合国第四委员会陈述土地被强制重新划拨并要求救济。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1950-1959.json",
+      "locator": [
+        "events",
+        "279",
+        "short_description"
+      ],
+      "event_id": "E20-T047-MERU52",
+      "old": "梅鲁居民联盟代表向联合国第四委员会陈述土地被强制重新划拨并要求救济。阿鲁沙仅作附近地区现代参照。",
+      "new": "梅鲁居民联盟代表向联合国第四委员会陈述土地被强制重新划拨并要求救济。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1990-1999.json",
+      "locator": [
+        "events",
+        "27",
+        "description"
+      ],
+      "event_id": "E20-T103-ELEC",
+      "old": "选举由当时的临时选举机构负责；本展不从选举数据倒推地方情况。",
+      "new": "南非首次全国民主选举由当时的临时选举机构负责。"
+    },
+    {
+      "path": "data/stories/serial/chronology-1990-1999.json",
+      "locator": [
+        "events",
+        "27",
+        "short_description"
+      ],
+      "event_id": "E20-T103-ELEC",
+      "old": "选举由当时的临时选举机构负责；本展不从选举数据倒推地方情况。",
+      "new": "南非首次全国民主选举由当时的临时选举机构负责。"
     }
-  ]
+  ],
+  "deferred_topics": [
+    {
+      "id": "E19-FIJI-CESSION-INDENTURE",
+      "path": "data/stories/serial/e19-fiji-cession-indentured-labour-1870-1879.json"
+    },
+    {
+      "id": "E19-PEKING-LOOT-AND-CONVENTION",
+      "path": "data/stories/serial/e19-peking-loot-and-convention-1860-1865.json"
+    },
+    {
+      "id": "E19-SECOND-OPIUM-WAR-CANTON",
+      "path": "data/stories/serial/e19-second-opium-war-canton-1856-1859.json"
+    },
+    {
+      "id": "E19-OPIUM-TRADE-CRISIS",
+      "path": "data/stories/serial/e19-opium-trade-crisis-1839.json"
+    },
+    {
+      "id": "E19-GUIANA-INDIAN-INDENTURE",
+      "path": "data/stories/serial/e19-guiana-indian-indenture-1837-1839.json"
+    },
+    {
+      "id": "E19-OPIUM-WAR-TREATY-PORTS",
+      "path": "data/stories/serial/e19-opium-war-treaty-ports-1840-1846.json"
+    },
+    {
+      "id": "E19-TRINIDAD-INDENTURE",
+      "path": "data/stories/serial/e19-trinidad-indenture-1845-1848.json"
+    },
+    {
+      "id": "E19-GUIANA-INDENTURE-FINANCE",
+      "path": "data/stories/serial/e19-guiana-indenture-finance-1840-1848.json"
+    },
+    {
+      "id": "E19-INDIAN-INDENTURE-1850S",
+      "path": "data/stories/serial/e19-indian-indenture-1850-1859.json"
+    },
+    {
+      "id": "E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS",
+      "path": "data/stories/serial/e19-t26-opium-wars-china-treaty-ports-1839-1899.json"
+    },
+    {
+      "id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+      "path": "data/stories/serial/e19-t03-indian-indenture-plantation-labour-1834-1899.json"
+    }
+  ],
+  "event_skips": []
 }
