@@ -618,7 +618,7 @@
   try{
    let story=storyCache.get(id);
    if(!story){const res=await fetch(meta.file,{cache:'no-store'});if(!res.ok)throw new Error('article not available');story=await res.json();if(story.id!==id)throw new Error('article identifier mismatch');storyCache.set(id,story);}
-   if(resume){
+   if(resume||fromRoute){
     // The existing desktop grid changes width during dossier opening. Wait for
     // its finite transition before measuring the restored section.
     container.getBoundingClientRect();
@@ -637,7 +637,7 @@
     if(scroll)scroll.scrollTop=chronologyScroll;
    }
    container.scrollTop=restore||resume?readingScroll:0;
-   if(resume||restore)restoreReadingSection(container);
+   if(resume||(restore&&readingAnchor?.kind==='data-long-route-jump'))restoreReadingSection(container);
    if(!restore&&!resume&&routeOrigin){
     const section=document.getElementById('story-section-'+routeOrigin.section);
     if(section&&container.contains(section)){
@@ -651,7 +651,7 @@
     const matches=Array.from(container.querySelectorAll('['+saved.kind+']')).filter(n=>n.getAttribute(saved.kind)===saved.id);
     matches[saved.index]?.focus({preventScroll:true});
     if(ownsKeyboardFocus&&document.activeElement===container)focusKeyboardReader(container.querySelector('.major-story-header h2'));
-   }else if(ownsKeyboardFocus)focusKeyboardReader(container.querySelector('.major-story-header h2'));
+   }else if(ownsKeyboardFocus&&(!routeOrigin||resume||restore))focusKeyboardReader(container.querySelector('.major-story-header h2'));
   }catch(err){
    if(!stillCurrent())return;
    container.innerHTML='<p>历史专题暂时无法读取，请稍后再试。</p><button class="story-back" type="button" data-story-return="1">← 返回原事件</button>';

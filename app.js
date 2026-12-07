@@ -2707,8 +2707,9 @@ function setYear(v){
  }
  if(next!==year){
   cancelMapFocus();window.HistoryStories?.onYearChanged?.();
-  // A recurring dossier must never remain selected outside its evidenced year.
-  if(longRouteById(selected)&&!longRouteAt(selected,next))resetDossier();
+  // A new timeline frame invalidates the dated route dossier/share; it can
+  // be selected anew only when that year is itself evidenced.
+  if(longRouteById(selected))resetDossier();
  }
  const zoomCap=next>=1700?streetZoom:regionalZoom;
  if(map.getMaxZoom()!==zoomCap)map.setMaxZoom(zoomCap);

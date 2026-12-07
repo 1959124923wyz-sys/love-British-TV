@@ -62,7 +62,9 @@
   check(manifest.schema==='atlas-serial-stories-v1','serial schema');
   const topics=new Map((manifest.topics||[]).map(t=>[t.id,t]));
   const articles=new Map();
-  for(const r of doc.routes)for(const l of r.story_links){
+  for(const r of doc.routes){
+   check(r.story_links.some(l=>{const t=topics.get(l.story_id);return t?.status==='published'&&t.publication_review==='approved'&&t.public_preview!==true;}),'no published approved story '+r.id);
+   for(const l of r.story_links){
    const topic=topics.get(l.story_id);
    check(topic&&/^data\/stories\/serial\/[a-z0-9-]+\.json$/.test(topic.article_file),'unknown story '+l.story_id);
    if(!articles.has(topic.id)){
@@ -73,6 +75,7 @@
     articles.set(topic.id,new Set(a.sections.map(s=>s.id)));
    }
    check(articles.get(topic.id).has(l.section_id),'unknown section '+l.story_id+'/'+l.section_id);
+   }
   }
   return doc;
  }

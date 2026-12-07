@@ -61,7 +61,7 @@ assert.ok(points.includes('const mapRoutes=publicMapRoutesAtYear(year,atlas,even
 // Independent expected IDs preserve the early year / exact valid_years semantics.
 const routeSelector=js.slice(js.indexOf('function publicMapRoutesAtYear('),js.indexOf('function routeAuditCatalog('));
 assert.ok(routeSelector.startsWith('function publicMapRoutesAtYear('));
-const selectRoutes=vm.runInNewContext(fn[0]+'\n'+routeSelector+'\npublicMapRoutesAtYear',{drakeCircumnavigation:null});
+const selectRoutes=vm.runInNewContext(fn[0]+'\n'+routeSelector+'\npublicMapRoutesAtYear',{drakeCircumnavigation:null,longRoutes:[],window:{AtlasLongRoutes:require('../js/long-route-contract.js')}});
 for(let y=1497;y<=1519;y++){
  const dataset=y>=1510?third:load('atlas-1497-1509.json');
  const expected=dataset.routes.filter(r=>Array.isArray(r.coords)&&r.coords.length>=2&&Number(r.year)<=y&&(!Array.isArray(r.valid_years)||r.valid_years.includes(y))).map(r=>r.id);
