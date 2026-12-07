@@ -154,6 +154,12 @@ def static():
             assert t["publication_review"] == "approved"
             assert len(art["lead"])>=120, (t["id"], "lead")
             assert len("".join(p for s in art["sections"] for p in s["paragraphs"]).encode("utf-16-le"))//2>=3000, (t["id"], "3000 narrative characters")
+    for p,minimum in (("data/stories/serial/e6-t14-navigation-acts-anglo-dutch-wars.json",5001),("data/stories/serial/e6-t09-new-netherland-new-york.json",4500)):
+        assert len("".join(v for s in load(p)["sections"] for v in s["paragraphs"]).encode("utf-16-le"))//2>=minimum,p
+    for s in load("data/stories/serial/e6-t15-bank-war-colonial-capital.json")["sections"]:
+        assert len("".join(s["paragraphs"]).encode("utf-16-le"))//2>250,s["id"]
+    for id in ["1590S-E001","1590S-E002","1590S-E004","1590S-E008","1590S-E009","1590S-E010","1590S-E013","1590S-E018","1590S-E020","1590S-E023","1590S-E024","1590S-E026","1590S-E029","1590S-E033","1590S-E035","1590S-E036"]:
+        assert "现代地理参考坐标" in load("data/chapter11-detail-notes.json")["records"][id]["geography"]
     sur="data/stories/serial/e6-t16-suriname-1650-1667.json"
     assert load(sur)["sources"]==load(sur, True)["sources"], "Suriname original source objects"
     # Exact reviewed Suriname copy allowlist, not a general field exemption.
