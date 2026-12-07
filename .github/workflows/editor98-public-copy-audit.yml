@@ -1,0 +1,90 @@
+name: Editor98 independent full-period reader-copy browser gate
+on:
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'index.html'
+      - 'js/**'
+      - 'css/**'
+      - 'style.css'
+      - 'data/**'
+      - 'scripts/browser_editor98_public_copy_audit.py'
+      - '.github/workflows/editor98-public-copy-audit.yml'
+  push:
+    branches: [main, editor98/public-copy-browser-audit-20261207]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop-copy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: years
+            shard: 0
+            shards: 5
+          - group: years
+            shard: 1
+            shards: 5
+          - group: years
+            shard: 2
+            shards: 5
+          - group: years
+            shard: 3
+            shards: 5
+          - group: years
+            shard: 4
+            shards: 5
+          - group: stories
+            shard: 0
+            shards: 6
+          - group: stories
+            shard: 1
+            shards: 6
+          - group: stories
+            shard: 2
+            shards: 6
+          - group: stories
+            shard: 3
+            shards: 6
+          - group: stories
+            shard: 4
+            shards: 6
+          - group: stories
+            shard: 5
+            shards: 6
+          - group: routes
+            shard: 0
+            shards: 3
+          - group: routes
+            shard: 1
+            shards: 3
+          - group: routes
+            shard: 2
+            shards: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python3 -m pip install --quiet playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+          python3 -m py_compile scripts/browser_editor98_public_copy_audit.py
+      - name: Real desktop reader-visible scan (no production classifier oracle)
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/editor98-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          python3 scripts/browser_editor98_public_copy_audit.py ${{ matrix.group }} --shard ${{ matrix.shard }} --shards ${{ matrix.shards }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor98-${{ matrix.group }}-${{ matrix.shard }}
+          path: browser-smoke-results/editor98-*
+          if-no-files-found: error
