@@ -1,0 +1,162 @@
+name: Editor95 first reader journey QA
+on:
+  pull_request:
+    paths:
+      - 'js/atlas-topic-finder.js'
+      - 'css/atlas-topic-finder.css'
+      - '.github/qa/browser_editor95_reader_journey.py'
+      - '.github/qa/editor95_atlas47_init_probe.py'
+      - '.github/workflows/editor95-reader-journey.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reader-journey:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify independent scope and unchanged evidence
+        run: |
+          node --check js/atlas-topic-finder.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          base='24e140427fb115250cceb2bb9e703cad9b11a258'
+          original=subprocess.check_output(['git','show',base+':index.html']).decode()
+          current=Path('index.html').read_text(encoding='utf-8')
+          assert current.replace('<link rel="stylesheet" href="css/atlas-topic-finder.css?v=20261207-1">\n','').replace('<script src="js/atlas-topic-finder.js?v=20261207-1"></script>\n','')==original
+          expected={'index.html','js/atlas-topic-finder.js','css/atlas-topic-finder.css','.github/qa/browser_editor95_reader_journey.py','.github/workflows/editor95-reader-journey.yml','docs/research/EDITOR95_FIRST_READER_JOURNEY_20261207.md','.github/qa/editor95_atlas47_init_probe.py'}
+          actual=set(subprocess.check_output(['git','diff','--name-only',base,'HEAD']).decode().splitlines())
+          assert actual==expected,(actual,expected)
+          for p in ['app.js','js/atlas-reader-copy.js','js/atlas-public-ui-guard.js','js/history-stories.js','.github/workflows/atlas-47-public-copy-policy.yml','.github/workflows/atlas-48-pages-preflight.yml','.github/workflows/public-route-release-gate.yml']+[f'scripts/browser_historical_routes_batch{n:02}.py' for n in [1,2,3,*range(11,20)]]:
+              assert subprocess.check_output(['git','show',base+':'+p])==Path(p).read_bytes(),p
+          print('PASS independent entry point: #856 renderer, old calendar and pointer tests, all release gates preserved')
+          PY
+          python3 scripts/validate_approved_ui.py
+          node scripts/test_atlas_47_public_copy_guard.js
+      - name: Install real browser
+        run: |
+          python3 -m pip install --quiet playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Baseline and candidate actual first-visit journeys
+        run: |
+          baseline="$(mktemp -d)/site"
+          git worktree add --detach "$baseline" 24e140427fb115250cceb2bb9e703cad9b11a258
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$baseline" >/tmp/editor95-base.log 2>&1 &
+          bp=$!
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/editor95-candidate.log 2>&1 &
+          cp=$!
+          trap 'kill "$bp" "$cp" 2>/dev/null || true; git worktree remove --force "$baseline"' EXIT
+          python3 .github/qa/browser_editor95_reader_journey.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor95-reader-journey-before-after
+          path: browser-smoke-results/reader-journey-*
+          if-no-files-found: warn
+
+  atlas47-fixed-init:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: formal-24e1404
+            ref: '24e140427fb115250cceb2bb9e703cad9b11a258'
+          - name: integrated-head
+            ref: 'HEAD'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Unchanged original Atlas47 nine maps and all 303 years
+        run: |
+          repo="$PWD"
+          site="$(mktemp -d)/site"
+          evidence="$repo/browser-smoke-results/atlas47-init"
+          mkdir -p "$evidence"
+          target="$(git rev-parse "${{ matrix.ref }}")"
+          git worktree add --detach "$site" "$target"
+          test "$(git -C "$site" rev-parse HEAD)" = "$target"
+          echo "ATLAS47_FIXED_SHA $target"
+          test "$(git -C "$site" hash-object scripts/browser_atlas_47_all_years.py)" = "4c8816dcb93a1ec11346735b8cfcd5ee52c8919d"
+          test "$(git -C "$site" hash-object scripts/browser_atlas_47_public_copy_guard.py)" = "8634931d118d19b8e60023ada482f139b4ea5afd"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$site" >/tmp/editor95-atlas47-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; git worktree remove --force "$site"' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8765/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8765/index.html >/dev/null
+          set +e
+          python3 "$repo/.github/qa/editor95_atlas47_init_probe.py" "$site" "$evidence" browser_atlas_47_public_copy_guard.py
+          nine=$?
+          python3 "$repo/.github/qa/editor95_atlas47_init_probe.py" "$site" "$evidence" browser_atlas_47_all_years.py
+          all=$?
+          set -e
+          cp "$site"/browser-smoke-results/atlas47-*.png "$evidence/" || true
+          cp /tmp/editor95-atlas47-http.log "$evidence/server.log"
+          echo "ATLAS47_FIXED_RESULT nine=$nine all=$all"
+          test "$nine" = 0 && test "$all" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas47-init-${{ matrix.name }}
+          path: browser-smoke-results/atlas47-init/
+          if-no-files-found: error
+
+  batch01-original-gate:
+    # Its original paths filter does not include index.html. Run the unchanged
+    # #856 scripts here, on the identical candidate SHA, without editing its gate.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Original batch01 evidence
+        run: |
+          node scripts/test_historical_routes_batch01.cjs
+          node scripts/test_voyage_routes.js
+          node scripts/test_serial_story_contract.js
+          python3 scripts/audit_spatial_semantics.py --strict
+          node scripts/test_atlas_47_public_copy_guard.js
+      - run: |
+          python3 -m pip install --quiet playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Original batch01 mouse and simulated touch
+        run: |
+          test "$(git hash-object scripts/browser_historical_routes_batch01.py)" = "63a4bbed00a9c03662a478100ed7ff6d87485e38"
+          baseline="$(mktemp -d)/site"
+          git worktree add --detach "$baseline" 92cc950b6d5fdcddef1ca8e5f1852504e2c6e5aa
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$baseline" >/tmp/routes-baseline.log 2>&1 &
+          bp=$!
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/routes-candidate.log 2>&1 &
+          cp=$!
+          trap 'kill "$bp" "$cp" 2>/dev/null || true; git worktree remove --force "$baseline"' EXIT
+          python3 scripts/browser_historical_routes_batch01.py baseline
+          python3 scripts/browser_historical_routes_batch01.py candidate
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor95-integrated-batch01-original
+          path: browser-smoke-results/routes-*
+          if-no-files-found: error
