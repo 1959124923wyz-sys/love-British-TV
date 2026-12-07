@@ -143,6 +143,14 @@
         "label": "NOAA NCEI｜海岸资料",
         "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
         "access": "Modern geographic water mask; no historical tracks."
+      },
+      {
+        "id": "LR06-DAV-BADGER-1776",
+        "publisher": "Maritime Archives & Library / The National Archives Discovery",
+        "title": "D/DAV/10/1/1–3｜Badger, Peter Potter, 1776–1777",
+        "url": "https://discovery.nationalarchives.gov.uk/download/GB%200136%20D-DAV",
+        "access": "馆藏目录内船长书信转录：1776-10-15、1776-11-22在Cameroons；1777-06-11后续书信。原件影像未阅。",
+        "label": "Davenport档案｜Badger号船长书信转录"
       }
     ],
     "routes": [
@@ -295,10 +303,10 @@
         "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
         "cartographic_note": "Continuous inferred water-only geometry using offshore regional cues; no observed ship position, intermediate call or historically surveyed channel. Independent local GSHHS and Natural Earth country lowres precheck: zero overlap. Repository masks separately required.",
         "name": "跨大西洋奴隶贩运走廊｜利物浦 → 比夫拉湾",
-        "date_label": "有据出航年份：1744、1799年",
-        "note": "Pardoe号于1744年自利物浦出航，在卡拉巴尔贸易后于11月16日抵达金斯敦。Bacchus号于1799年9月7日出航，在卡拉巴尔购人，1800年4月27日抵达蒙特哥贝。Huntington馆藏的William Davenport公司1777—1784年账簿还记录利物浦、老卡拉巴尔等地之间的贸易。",
+        "date_label": "有据出航年份：1744、1776、1799年",
+        "note": "Pardoe号于1744年自利物浦出航，在卡拉巴尔贸易后于11月16日抵达金斯敦。Bacchus号于1799年9月7日出航，在卡拉巴尔购人，1800年4月27日抵达蒙特哥贝。Huntington馆藏的William Davenport公司1777—1784年账簿还记录利物浦、老卡拉巴尔等地之间的贸易。 1776年Badger号船长Peter Potter的书信记载自利物浦出航及同年在Cameroons的实际交易。",
         "exploitation_mechanism": "利物浦商人组织航船、资本、货物和销售网络，依靠比夫拉湾沿岸的贸易伙伴取得被奴役者并运往美洲。沿岸商人与被迫出售的人利益各异，强制离乡与种植园劳动将贸易成本转嫁给被贩运者。",
-        "endpoint_confidence": "出航港及非洲购人区域见多船记录；出航港为数据库IMP字段，具体海域锚点为现代外海参考。",
+        "endpoint_confidence": "出航港及非洲购人区域见多船记录；Pardoe、Bacchus出航港为数据库IMP字段，Badger出航港和实际非洲在场见船长书信转录；具体海域锚点为现代外海参考。",
         "endpoint_labels": [
           "利物浦湾",
           "比夫拉湾"
@@ -308,6 +316,7 @@
         "end_year": 1799,
         "valid_years": [
           1744,
+          1776,
           1799
         ],
         "coords": [
@@ -383,7 +392,8 @@
           "LR06-NMAAHC-FOX",
           "LR06-RMG-MOLLY",
           "LR06-HUNT",
-          "LR06-GEO-COAST"
+          "LR06-GEO-COAST",
+          "LR06-DAV-BADGER-1776"
         ],
         "observations": [
           {
@@ -391,6 +401,12 @@
             "vessel": "Pardoe",
             "source_id": "LR06-SV-90128",
             "locator": "SV 90128｜出航 1744；购人地 Calabar；抵达 1744-11-16 Kingston"
+          },
+          {
+            "year": 1776,
+            "vessel": "Badger",
+            "source_id": "LR06-DAV-BADGER-1776",
+            "locator": "D/DAV/10/1/1–3｜1776自利物浦出航；1776-10-15在Cameroons报告实际交易；非洲首次抵达日未定；1777美洲航段"
           },
           {
             "year": 1799,
@@ -616,7 +632,8 @@
       "section_id": "coasts",
       "append_paragraphs": [
         "十八世纪的利物浦商人进一步发展了比夫拉湾的奴隶贸易。Pardoe号于1744年出航，购人地记为Calabar，11月16日抵达牙买加金斯敦；Bacchus号于1799年9月7日出航，次年4月27日抵蒙特哥贝。其购人地同样记为Calabar。",
-        "William Davenport公司1777—1784年的航次账簿保存了利物浦、老卡拉巴尔及其他非洲和加勒比地点的贸易记录。商人的投资、沿海交易与美洲销售构成持续的人口贩运网络；地方政治领袖、中间商和遭俘者在这套网络中处于不同的权力位置。"
+        "William Davenport公司1777—1784年的航次账簿保存了利物浦、老卡拉巴尔及其他非洲和加勒比地点的贸易记录。商人的投资、沿海交易与美洲销售构成持续的人口贩运网络；地方政治领袖、中间商和遭俘者在这套网络中处于不同的权力位置。",
+        "1776年，Badger号船长Peter Potter在喀麦隆河地区写给William Davenport公司的书信，回述了自利物浦出航的经历，并报告实际进行的人口买卖。11月的后续书信显示，当地商人曾集体暂停交易并要求提高支付条件；被贩运者则处于这套强制交易的另一端。"
       ],
       "append_sources": [
         {
@@ -636,12 +653,19 @@
           "label": "The Huntington｜William Davenport & Co. account book, HM 82854",
           "url": "https://www.huntington.org/collections/lib-msshm-82854",
           "access": "1777–1784 multi-voyage account book catalogue; Liverpool, Old Calabar and other ports; individual folios not inspected."
+        },
+        {
+          "id": "LR06-DAV-BADGER-1776",
+          "label": "Davenport档案｜Badger号船长书信转录",
+          "url": "https://discovery.nationalarchives.gov.uk/download/GB%200136%20D-DAV",
+          "access": "馆藏目录内船长书信转录：1776-10-15、1776-11-22在Cameroons；1777-06-11后续书信。原件影像未阅。"
         }
       ],
       "append_source_keys": [
         "LR06-SV-90128",
         "LR06-SV-80405",
-        "LR06-HUNT"
+        "LR06-HUNT",
+        "LR06-DAV-BADGER-1776"
       ],
       "append_claim": {
         "claim_id": "EDITOR99-LR06-FOLLOWUP",
@@ -649,13 +673,14 @@
         "source_keys": [
           "LR06-SV-90128",
           "LR06-SV-80405",
-          "LR06-HUNT"
+          "LR06-HUNT",
+          "LR06-DAV-BADGER-1776"
         ],
-        "original_document_page": "SV 90128, 80405; institutional records in source keys",
-        "verification_depth": "indexed individual database records; independent catalogue crosscheck; original folios pending",
+        "original_document_page": "SV 90128, 80405; institutional records in source keys; D/DAV/10/1/1–3 catalogue appendix transcription",
+        "verification_depth": "indexed individual database records; independent catalogue crosscheck; original folios pending; Badger contemporary letter transcription, original images not inspected",
         "assertion_type": "recurring_outbound_slave_trade_and_institutional_context",
         "claim_summary": "利物浦 → 比夫拉湾：离散出航年及制度延续。",
-        "conflicting_evidence_or_limits": "SV origin IMP; Pardoe and Bacchus same-vessel original folios not read. Huntington HM 82854 catalogue is multi-voyage corroboration, not attribution to either ship. Fox Cameroon/Dominica distinct; Molly 1759 Bonny account not matched; no added years.",
+        "conflicting_evidence_or_limits": "SV origin IMP; Pardoe and Bacchus same-vessel original folios not read. Huntington HM 82854 catalogue is multi-voyage corroboration, not attribution to either ship. Fox Cameroon/Dominica distinct; Molly 1759 Bonny account not matched; Badger 1776 added as independent candidate observation, not same-voyage corroboration of the two SV records; exact African arrival day and SV ID unresolved. Other candidates held.",
         "publication_approval": false
       },
       "ordinary_story_year": 1672,
@@ -973,5 +998,248 @@
       ],
       "limits": "SV origin IMP; original CO/T70/Chancery folios pending. RMG AML/A/5 1708 is institutional context, not a ship log. Restore/Prosper 1696 departed, 1697 Barbados arrival; African activity year unknown, excluded from displayed years."
     }
-  ]
+  ],
+  "followup": {
+    "schema": "editor99-archive-evidence-followup-v1",
+    "base_candidate_sha": "d461cb38df5bec0a28d67910b3fc97be0fd990ca",
+    "approval": false,
+    "year_semantics": "exact departure year, never inferred from wage-book coverage or American landing; African presence by date separate from arrival day",
+    "core_recheck": [
+      {
+        "route_id": "LR05",
+        "ship": "Black Prince",
+        "voyage_id": 17258,
+        "source": "https://www.slavevoyages.org/voyage/17258",
+        "access": "indexed voyage record; prior candidate fields retained",
+        "original_image_read": false,
+        "departure_year": 1750,
+        "african_arrival_year": null,
+        "matching": "SV only; 1762 Black Prince is a separate voyage"
+      },
+      {
+        "route_id": "LR05",
+        "ship": "Venus",
+        "voyage_id": 17713,
+        "source": "https://www.slavevoyages.org/voyage/17713",
+        "access": "indexed voyage record plus Bristol museum catalogue",
+        "original_image_read": false,
+        "departure_year": 1768,
+        "african_arrival_year": null,
+        "matching": "George Merrick; departure 1768-10-17; actual purchase Calabar; St Kitts 1769-10-15; Bristol catalogue roll 118 / BR95 confirms 1768 Bristol-Africa-St Kitts-Bristol, not named African port",
+        "catalogue_url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll118"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "Pardoe",
+        "voyage_id": 90128,
+        "source": "https://www.slavevoyages.org/voyage/90128",
+        "access": "indexed voyage record",
+        "original_image_read": false,
+        "departure_year": 1744,
+        "african_arrival_year": null,
+        "matching": "Thomas Fryer; Liverpool IMP; actual Calabar purchase; Kingston 1744-11-16; no independent same-voyage folio"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "Bacchus",
+        "voyage_id": 80405,
+        "source": "https://www.slavevoyages.org/voyage/80405",
+        "access": "indexed voyage record",
+        "original_image_read": false,
+        "departure_year": 1799,
+        "african_arrival_year": null,
+        "matching": "Liverpool IMP; departure 1799-09-07; actual Calabar purchase; Montego Bay 1800-04-27; no independent same-voyage folio"
+      },
+      {
+        "route_id": "LR07",
+        "ship": "Marseille Merchant",
+        "voyage_id": 20356,
+        "source": "https://www.slavevoyages.org/voyage/20356",
+        "access": "indexed voyage record",
+        "original_image_read": false,
+        "departure_year": 1708,
+        "african_arrival_year": 1708,
+        "african_arrival_day": null,
+        "matching": "John Foster; London IMP; 1708-01-15 departure; actual Gold Coast purchase; Africa departure 1708-09-07; Barbados 1708-11-15; year bounded within 1708, arrival day unavailable; CO/T70 folios not read"
+      },
+      {
+        "route_id": "LR07",
+        "ship": "Good Hope Gally",
+        "voyage_id": 78901,
+        "source": "https://www.slavevoyages.org/voyage/78901",
+        "access": "indexed voyage record",
+        "original_image_read": false,
+        "departure_year": 1714,
+        "african_arrival_year": 1714,
+        "african_arrival_day": null,
+        "matching": "Walter Cronker; London IMP; 1714-02-14 departure; first embarkation 1714-04-22, not arrival; Africa departure 1714-09-02; Barbados 1714-10-26; year bounded within 1714; original folios not read"
+      }
+    ],
+    "additional_observation": {
+      "route_id": "LR06",
+      "ship": "Badger",
+      "captain": "Peter Potter",
+      "expedition_key": "Badger|Peter Potter|1776",
+      "voyage_id": null,
+      "source_id": "LR06-DAV-BADGER-1776",
+      "source": "https://discovery.nationalarchives.gov.uk/download/GB%200136%20D-DAV",
+      "archive_refs": [
+        "D/DAV/10/1/1",
+        "D/DAV/10/1/2",
+        "D/DAV/10/1/3"
+      ],
+      "access": "archive catalogue appendix transcription of contemporary letters; manuscript image not inspected",
+      "original_image_read": false,
+      "departure_port": "Liverpool",
+      "departure_year": 1776,
+      "departure_day": null,
+      "departure_evidence": "15 Oct 1776 letter retrospectively records being 33 days out of Liverpool on 10 June",
+      "african_region": "Cameroons",
+      "african_arrival_year": 1776,
+      "african_arrival_day": null,
+      "african_presence_by": "1776-10-15",
+      "african_presence_evidence": "same letter dated Cameroons, reports actual trade; 22 Nov letter confirms continuing transactions and local bargaining",
+      "cape_arrival_reported": "1776-07-09",
+      "cape_limit": "letter says the Cape; do not assign this day to Cameroon river entrance",
+      "africa_departure": "1777-03-15",
+      "american_landing_year": 1777,
+      "american_first_landing_date": null,
+      "american_landing_evidence": "11 Jun 1777 letter reports St Thomas stop, later Barbados and Dominica; first disembarkation not coded",
+      "status": "isolated_overlay_candidate_not_approved",
+      "publication_approval": false,
+      "does_not_match": [
+        90128,
+        80405
+      ]
+    },
+    "held_candidates": [
+      {
+        "route_id": "LR06",
+        "ship": "Dreadnought",
+        "captain": "John Cooper",
+        "source": "https://discovery.nationalarchives.gov.uk/download/GB%200136%20D-DAV#page=9",
+        "archive_ref": "D/DAV/3/2",
+        "access": "catalogue description",
+        "original_image_read": false,
+        "coverage": "1776-02-15 to 1776-12-05",
+        "departure_year": null,
+        "african_arrival_year": null,
+        "claim": "Liverpool–Old Calabar–St Croix; first pages of wage book missing; coverage is not departure or arrival date",
+        "status": "hold_catalogue_only"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "Chesterfield",
+        "source": "https://discovery.nationalarchives.gov.uk/download/GB%200136%20D-DAV",
+        "archive_ref": "D/DAV early investment entry / DX/169 reference",
+        "access": "catalogue description",
+        "original_image_read": false,
+        "coverage": "July 1757",
+        "departure_year": null,
+        "african_arrival_year": null,
+        "claim": "investment in intended voyage only; no proof of execution from this entry; separate 1751 Chesterfield scholarly account not interchangeable",
+        "status": "hold_planned"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "Fox",
+        "source": "https://nmaahc.si.edu/object/nmaahc_2012.5.1",
+        "archive_ref": "2012.5.1; Smithsonian transcription project 27039",
+        "access": "museum description and public transcription pages",
+        "original_image_read": false,
+        "departure_year": 1774,
+        "african_arrival_year": null,
+        "claim": "museum identifies Liverpool departure 8 March 1774, Cameroons embarkation, Dominica, Liverpool return 22 Feb 1775; no exact African arrival date; do not merge earlier 1772–73 ledger entry or assign Jamaica",
+        "status": "hold_independent_text_candidate"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "King George",
+        "source": "https://discovery.nationalarchives.gov.uk/download/GB%200136%20D-DAV",
+        "archive_ref": "D/DAV/2/5",
+        "database_url": "https://www.slavevoyages.org/voyage/92017",
+        "voyage_id": 92017,
+        "access": "catalogue description plus indexed voyage record",
+        "original_image_read": false,
+        "departure_year": 1773,
+        "african_arrival_year": null,
+        "claim": "1773 outfitting for Old Calabar and sale account for 81; SV records Liverpool IMP 1773-08-23, actual Calabar purchase, Barbados 1774-11-10, 81 landed; same-voyage identification supported by matching ship/year/count; source dependence possible, not original-folio verification",
+        "status": "hold_correlated_candidate"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "Swift",
+        "source": "https://discovery.nationalarchives.gov.uk/download/GB%200136%20D-DAV",
+        "archive_ref": "D/DAV/11/2/5",
+        "access": "catalogue description",
+        "original_image_read": false,
+        "coverage": "1776-12-23 to 1777-06-21",
+        "departure_year": null,
+        "african_arrival_year": null,
+        "claim": "letters include Old Calabar; no exact Liverpool departure; cargo transfer to Hector not proof of own departure",
+        "status": "hold"
+      },
+      {
+        "route_id": "LR05",
+        "ship": "Africa",
+        "source": "https://www.discoveringbristol.org.uk/",
+        "archive_ref": "Bristol museum Africa 1774 voyage catalogue",
+        "access": "catalogue description",
+        "original_image_read": false,
+        "departure_year": 1774,
+        "african_arrival_year": null,
+        "claim": "Bristol–New Calabar–St Kitts; existing single voyage R02-1774-1775-AFRICA-NEW-CALABAR-ST-KITTS preserved; not a new long-route observation this round",
+        "status": "hold_existing_route"
+      },
+      {
+        "route_id": "LR05",
+        "ship": "Kitty",
+        "source": "https://www.discoveringbristol.org.uk/",
+        "archive_ref": "Bristol museum Kitty 1766 voyage catalogue",
+        "access": "catalogue description",
+        "original_image_read": false,
+        "departure_year": null,
+        "african_arrival_year": null,
+        "claim": "Bristol–New Calabar–St Kitts; catalogue year not precise departure or arrival",
+        "status": "hold"
+      },
+      {
+        "route_id": "LR05",
+        "ship": "Indian Queen",
+        "source": "https://www.discoveringbristol.org.uk/",
+        "archive_ref": "Bristol museum Indian Queen muster roll 182 (1769–71)",
+        "access": "catalogue description",
+        "original_image_read": false,
+        "departure_year": null,
+        "african_arrival_year": null,
+        "claim": "Old Calabar actual crew death/runaway; separate 1767 roll 140; do not collapse identities",
+        "status": "hold"
+      },
+      {
+        "route_id": "LR07",
+        "ship": "Francis/Frances & Harriot",
+        "source": "https://www.cambridge.org/core/journals/history-in-africa/article/abs/journal-of-an-african-slaver-17891792-and-the-gold-coast-slave-trade-of-william-collow/53CBB79EE9E593C78F5C1CAC8D7B1217",
+        "archive_refs": [
+          "T70/1560",
+          "T70/1564 pt 1",
+          "Lloyd's List 1791-03-08"
+        ],
+        "access": "Behrendt scholarly article footnotes 8, 11; cited original documents not inspected",
+        "original_image_read": false,
+        "departure_year": 1791,
+        "african_arrival_year": 1791,
+        "claim": "London 7 March, Cape Coast Castle 15 June, letter at Anomabu 9 Dec; John Clark then John Gordon; SV identity not established",
+        "status": "hold_scholarly_same_voyage_candidate"
+      }
+    ],
+    "negative_rules": [
+      "same ship name alone is not identity",
+      "planned investment and wage-book coverage are not executed departure",
+      "American landing does not determine African arrival",
+      "archive catalogue and transcription are not inspected original image",
+      "one ship cannot validate another",
+      "unverified SV ID remains null",
+      "no geometry or production mutation"
+    ]
+  }
 }
