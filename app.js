@@ -44,7 +44,7 @@ async function activatePhysicalFallback(){
    const topology=await response.json();
    if(topology.type!=='Topology'||!topology.objects?.land||topology.objects?.countries)
     throw new Error('Unverified physical geography fallback');
-   const land=topojson.feature(topology,topology.objects.land);
+   const land=window.AtlasVoyageGeometry.landGeometryForWorldSeam(topojson.feature(topology,topology.objects.land));
    return L.geoJSON(land,{pane:'physicalFallbackPane',renderer:L.canvas({pane:'physicalFallbackPane'}),
     interactive:false,style:()=>({color:'#78988d',weight:.6,opacity:.7,
       fillColor:'#405950',fillOpacity:1})});
