@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('fs'),path=require('path')
 const root=path.resolve(__dirname,'..'),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const list=read('data/stories/serial/index.json');
 const topic=list.topics.find(x=>x.id==='E6-T13');
-const story=read('data/stories/serial/e6-t13-royal-african-company.json');
+const story=require('./lr10_release_expectations.cjs').restoreArticle(read('data/stories/serial/e6-t13-royal-african-company.json'));
 assert(topic&&topic.status==='published'&&topic.publication_review==='approved');
 assert(topic.article_file==='data/stories/serial/e6-t13-royal-african-company.json');
 assert.deepEqual(topic.event_ids,story.related_event_ids);

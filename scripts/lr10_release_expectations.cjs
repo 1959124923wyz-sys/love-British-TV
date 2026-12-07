@@ -1,55 +1,72 @@
 'use strict';
-// Exact owner-authorized LR10 append, not a general exemption from legacy assertions.
+// Identity-based exact compatibility: each explicitly published increment is validated, then
+// removed from a clone. Original LR01/LR04, sources and original article assertions stay exact.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const root=path.resolve(__dirname,'..');
-const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=x=>JSON.stringify(x,null,2)+'\n';
 const hash=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
-const json=x=>JSON.stringify(x,null,2)+'\n';
-const target='data/stories/serial/e6-t07-leeward-kalinago-colonial-wars.json';
-const catalogPath='data/long-running-routes.json';
-function evidence(){
- const raw=read('.github/qa/editor114-lr10-production-evidence.json');
- assert.equal(hash(raw),'482d75b123b387998919c4fc4c82a767cb6ca214','fixed LR10 evidence and authorization record');
- return JSON.parse(raw);
+const target='data/stories/serial/e6-t07-leeward-kalinago-colonial-wars.json',catalogPath='data/long-running-routes.json';
+const p10='.github/qa/editor114-lr10-production-evidence.json',p5='.github/qa/editor114-atlantic-fixed-evidence.json',ps='.github/qa/editor114-atlantic-publication-scope.json';
+function fixed(p,h){const raw=read(p);assert.equal(hash(raw),h,'fixed evidence '+p);return JSON.parse(raw);}
+function registry(){
+ const e=fixed(p10,'482d75b123b387998919c4fc4c82a767cb6ca214');
+ const original={route:e.route,sources:e.sources,delta:e.delta};
+ const b=fixed(p5,'ebb31adc57aaf792102f2267834cb0a77db57287');
+ const scope=JSON.parse(read(ps));
+ assert.equal(scope.base_sha,'e58b0a4dcefdf5c7817c88403f5aaebfa09bc157');assert.equal(scope.upstream_sha,'df815c1ec5973ae7a6a652ff327314cb0a0e1202');
+ assert.deepEqual(scope.approved_route_ids,scope.approved_route_ids.length===2?['LR08','LR09']:['LR08','LR09','LR05','LR06','LR07']);
+ const all=[original,...['LR08','LR09','LR05','LR06','LR07'].map(id=>{const route=b.catalog.routes.find(x=>x.id===id),delta=b.article_deltas.find(x=>x.route_id===id);return {route,delta,sources:b.catalog.sources.filter(s=>route.source_ids.includes(s.id))};})];
+ for(const x of all){assert.equal(x.route.publication_review,'not_submitted');assert.equal(x.delta.append_claim.publication_approval,false);}
+ return {all,ids:['LR10',...scope.approved_route_ids]};
 }
-function restoreCatalog(doc){
- if(!doc.routes.some(r=>r.id==='LR10'))return doc;
- const e=evidence(),old=structuredClone(doc);
- assert.deepEqual(old.routes.pop(),{...e.route,publication_review:'approved'},'only exact LR10 route append');
- assert.deepEqual(old.sources.splice(-e.sources.length),e.sources,'only exact LR10 source append');
- assert.equal(hash(json(old)),'6cdaaa958b6bd25bacaec0a2b869fe9827d7b78a','all pre-LR10 catalog objects unchanged');
+function removeOne(array,key,value,expected,label){
+ const matches=array.map((x,i)=>[x,i]).filter(([x])=>x[key]===value);
+ assert.equal(matches.length,1,label+' exactly one '+value);assert.deepEqual(matches[0][0],expected,label+' exact '+value);
+ array.splice(matches[0][1],1);
+}
+function removeBlock(array,block,label){
+ const indexes=array.map((_,i)=>i).filter(i=>JSON.stringify(array.slice(i,i+block.length))===JSON.stringify(block));
+ assert.equal(indexes.length,1,label+' exact unique contiguous increment');array.splice(indexes[0],block.length);
+}
+function restoreCatalogFor(doc,ids){
+ const {all}=registry(),old=structuredClone(doc);
+ assert.equal(new Set(ids).size,ids.length);
+ for(const id of ids){const e=all.find(x=>x.route.id===id);assert(e,'unknown approved route '+id);
+  removeOne(old.routes,'id',id,{...e.route,publication_review:'approved'},'route');
+  for(const s of e.sources)removeOne(old.sources,'id',s.id,s,'catalog source');
+ }
+ assert.equal(hash(json(old)),'6cdaaa958b6bd25bacaec0a2b869fe9827d7b78a','all original LR01/LR04 catalog fields and order preserved; unregistered additions rejected');
+ return old;
+}
+function restoreCatalog(doc){return restoreCatalogFor(doc,registry().ids);}
+function removeArticleDelta(article,d){
+ const old=structuredClone(article),s=old.sections.find(x=>x.id===d.section_id);assert(s,'original section');
+ removeBlock(s.paragraphs,d.append_paragraphs,'paragraphs '+d.route_id);
+ removeBlock(s.source_keys,d.append_source_keys,'section sources '+d.route_id);
+ for(const src of d.append_sources)removeOne(old.sources,'id',src.id,src,'article source');
+ removeOne(old.topic_source_claims,'claim_id',d.append_claim.claim_id,{...d.append_claim,publication_approval:true},'article claim');
  return old;
 }
 function restoreArticle(article){
- const live=JSON.parse(read(catalogPath));
- const present=live.routes.some(r=>r.id==='LR10');
- const hasClaim=article.topic_source_claims.some(c=>c.claim_id==='EDITOR104-LR10-FOLLOWUP');
- assert.equal(hasClaim,present,'LR10 route and article claim must be published together');
- if(!present)return article;
- restoreCatalog(live);
- const d=evidence().delta,old=structuredClone(article),s=old.sections.find(s=>s.id===d.section_id);
- assert(s,'original section');
- assert.deepEqual(s.paragraphs.splice(-d.append_paragraphs.length),d.append_paragraphs,'exact LR10 paragraphs');
- assert.deepEqual(s.source_keys.splice(-d.append_source_keys.length),d.append_source_keys,'exact LR10 section sources');
- assert.deepEqual(old.sources.splice(-d.append_sources.length),d.append_sources,'exact LR10 article sources');
- assert.deepEqual(old.topic_source_claims.pop(),{...d.append_claim,publication_approval:true},'exact LR10 authorized claim');
- assert.equal(hash(json(old)),'62e62bda0ddd5614c6e346bb6ae9a6f62dbcfcce','all original story fields unchanged');
+ const {all,ids}=registry(),live=JSON.parse(read(catalogPath));restoreCatalog(live);
+ const rows=all.filter(x=>x.delta.story_id===article.id);
+ if(!rows.length)return article;
+ let old=structuredClone(article);
+ for(const {route,delta} of rows){const has=article.topic_source_claims.some(c=>c.claim_id===delta.append_claim.claim_id);assert.equal(has,ids.includes(route.id),'route and article claim together '+route.id);if(has)old=removeArticleDelta(old,delta);}
+ assert.equal(hash(json(old)),rows[0].delta.baseline_blob,'all original article fields unchanged '+article.id+'; future unrelated increments require their own exact approval record');
  return old;
 }
 if(require.main===module){
  const a=JSON.parse(read(target)),d=JSON.parse(read(catalogPath));restoreArticle(a);restoreCatalog(d);
- const cases=[
+ for(const mutate of [
   x=>{const s=x.sections.find(s=>s.id==='law-and-resistance');s.paragraphs[s.paragraphs.length-1]+='UNREVIEWED';},
   x=>{x.sections[0].paragraphs[0]+='UNREVIEWED';},
-  x=>{x.topic_source_claims.at(-1).publication_approval=false;},
-  x=>{x.sources.at(-1).url='https://example.invalid';},
+  x=>{x.topic_source_claims.find(c=>c.claim_id==='EDITOR104-LR10-FOLLOWUP').publication_approval=false;},
+  x=>{x.sources.find(s=>s.id==='LR10-SV-17258').url='https://example.invalid';},
   x=>{x.sections.find(s=>s.id==='law-and-resistance').source_keys.pop();}
- ];
- // Explicit negative controls, no old data bypass.
- for(const mutate of cases){const bad=JSON.parse(read(target));mutate(bad);assert.throws(()=>restoreArticle(bad));}
- for(const mutate of [x=>x.routes.at(-1).valid_years.push(1765),x=>x.routes[0].note+='UNREVIEWED',x=>x.sources.pop(),x=>x.routes.push({...x.routes.at(-1),id:'LR11'})]){
+ ]){const bad=JSON.parse(read(target));mutate(bad);assert.throws(()=>restoreArticle(bad));}
+ for(const mutate of [x=>x.routes.find(r=>r.id==='LR10').valid_years.push(1765),x=>x.routes[0].note+='UNREVIEWED',x=>{x.sources=x.sources.filter(s=>s.id!=='LR10-SV-17258');},x=>x.routes.push({...x.routes.find(r=>r.id==='LR10'),id:'LR11'})]){
   const bad=JSON.parse(read(catalogPath));mutate(bad);assert.throws(()=>restoreCatalog(bad));
  }
- console.log('PASS exact LR10 compatibility; 9 mutation negatives');
+ console.log('PASS exact LR10 and registered Atlantic compatibility; 9 original mutation negatives');
 }
-module.exports={target,restoreArticle,restoreCatalog};
+module.exports={target,registry,restoreArticle,restoreCatalog,restoreCatalogFor,removeArticleDelta};

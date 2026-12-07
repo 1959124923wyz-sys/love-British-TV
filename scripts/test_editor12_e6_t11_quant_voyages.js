@@ -5,7 +5,7 @@ const quantitative=read('data/research/e6-t11-transatlantic-slavery-1601-1700-es
 const registry=read('data/stories/serial/index.json'),topic=registry.topics.find(t=>t.id==='E6-T11-VOYAGES');
 assert(topic?.parent_topic_id==='E6-T11'&&topic.status==='published'&&topic.publication_review==='approved');
 assert(registry.topics.find(t=>t.id==='E6-T11').status==='research_only','individual undocumented shipboard revolt cases not automatically published');
-const article=read(topic.article_file);
+const article=require('./lr10_release_expectations.cjs').restoreArticle(read(topic.article_file));
 assert(article.id===topic.id&&article.schema==='atlas-major-story-v1'&&article.sections.length===18);
 assert(article.sources.length===35&&article.topic_source_claims.length===18);
 assert(article.sections.flatMap(s=>s.paragraphs).join('').length>5800,'historical narrative must be substantive');
