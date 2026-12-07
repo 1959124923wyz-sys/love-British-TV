@@ -23,7 +23,13 @@ AUDIT={(r['path'],r['id']):r for r in REPORT}
 BASE_URL=os.environ.get('ATLAS_URL','http://127.0.0.1:8765/')
 GAP_TEXT='缺段'
 results=[]
-OVERLAP_IDS=('ch9-Essex-1574-Tyrone-Lifford','uls1574-essex-tyrone-lifford-scorch-direction')
+OVERLAP_GROUPS=(
+    ('ch9-Essex-1574-Tyrone-Lifford','uls1574-essex-tyrone-lifford-scorch-direction'),
+    ('ch9-Essex-1575-Carrick-Rathlin','uls1575-drake-carrickfergus-rathlin-assault'),
+)
+OVERLAP_IDS={rid for group in OVERLAP_GROUPS for rid in group}
+def overlap_group(rid):
+    return next(group for group in OVERLAP_GROUPS if rid in group)
 
 # Check actual Leaflet layer objects and their actual clipped SVG d. The
 # expectation comes from the separately enumerated on-disk route inventory.
@@ -72,7 +78,10 @@ SHARED_PIXEL_JS="""ids=>{
     const pt=hit.getPointAtLength(len*f).matrixTransform(m),x=Math.round(pt.x),y=Math.round(pt.y);
     if(x<=rect.left+10||x>=rect.right-10||y<=rect.top+10||y>=rect.bottom-10)continue;
     const top=document.elementFromPoint(x,y);
-    if(paths.includes(top)&&paths.every(e=>e.isPointInStroke(new DOMPoint(x,y).matrixTransform(e.getScreenCTM().inverse()))))
+    if(paths.includes(top)&&paths.every(e=>{
+      const q=e.ownerSVGElement.createSVGPoint();q.x=x;q.y=y;
+      return e.isPointInStroke(q.matrixTransform(e.getScreenCTM().inverse()));
+    }))
       return {x,y,shared:true,top:top.getAttribute('data-route-id')};
   }
   return null;
@@ -167,7 +176,7 @@ def run(browser,mobile):
             # Both options must be reachable by actual mouse/touch selection.
             choices=p.locator('#dossierBody button.cluster-entry[data-route-choice]')
             choices.first.wait_for(state='visible')
-            assert sorted(choices.evaluate_all("els=>els.map(e=>e.dataset.routeChoice)"))==sorted(OVERLAP_IDS),(device,rid,'shared menu does not expose both original routes')
+            assert sorted(choices.evaluate_all("els=>els.map(e=>e.dataset.routeChoice)"))==sorted(overlap_group(rid)),(device,rid,'shared menu does not expose both original routes')
             assert all(choices.nth(i).is_visible() for i in range(2))
             click(f'#dossierBody button[data-route-choice="{rid}"]')
         p.wait_for_function("id=>atlasStoryBridge.selectedEventId()===id",arg=rid)
@@ -211,7 +220,7 @@ def run(browser,mobile):
             print('PUBLIC_ROUTE_YEAR_BOUNDARY',device,y,sorted(expected),flush=True)
         # The overlapping legacy routes remain absent before 1574 and retain
         # the original cumulative eligibility after their recorded year.
-        for y,expected in [(1573,set()),(1574,set(OVERLAP_IDS)),(1575,set(OVERLAP_IDS))]:
+        for y,expected in [(1573,set()),(1574,set(OVERLAP_GROUPS[0])),(1575,OVERLAP_IDS),(1576,OVERLAP_IDS)]:
             jump(y,'rolling4')
             for attr in ('data-route-id','data-route-visual-id'):
                 actual=p.locator(f'#map [{attr}]').evaluate_all("(els,attr)=>els.map(e=>e.getAttribute(attr))",attr)
@@ -251,13 +260,13 @@ def run(browser,mobile):
                 zz=zoom_for(aa,bb)
                 for qz in sorted({zz,min(15,zz+2),min(17,zz+4)}):
                     view(aa,bb,qz);assert_pair(rid,g,(aa,bb))
-                    q=p.evaluate(SHARED_PIXEL_JS,list(OVERLAP_IDS)) if rid in OVERLAP_IDS else p.evaluate(PIXEL_JS,rid)
+                    q=p.evaluate(SHARED_PIXEL_JS,list(overlap_group(rid))) if rid in OVERLAP_IDS else p.evaluate(PIXEL_JS,rid)
                     if q:
                         select_pixel(rid,q);clicked={**q,'zoom':p.evaluate('atlasReadViewport().zoom')};break
                 if clicked:break
             assert clicked,(device,rid,'no real direct pointer or verified shared stroke at any reviewed view')
             if rid in OVERLAP_IDS:
-                assert clicked.get('shared') and clicked.get('top') in OVERLAP_IDS,(device,rid,'overlap menu was not exercised')
+                assert clicked.get('shared') and clicked.get('top') in overlap_group(rid),(device,rid,'overlap menu was not exercised')
                 print('PUBLIC_ROUTE_SHARED_POINTER',device,rid,clicked,flush=True)
             if known_wrap(row,segments(g)):
                 for lon in (-179,179):
