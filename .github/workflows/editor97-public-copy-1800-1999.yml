@@ -51,7 +51,7 @@ jobs:
           python-version: '3.11'
       - run: python3 -m pip install --quiet selenium==4.28.1
       - run: |
-          git worktree add --detach /tmp/editor97-baseline 24e140427fb115250cceb2bb9e703cad9b11a258
+          git worktree add --detach /tmp/editor97-baseline 5065adfae4cfe08de6d76b982b7a588786cd335d
           python3 -m http.server 8764 --bind 127.0.0.1 --directory /tmp/editor97-baseline >/tmp/editor97-base-http.log 2>&1 &
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/editor97-head-http.log 2>&1 &
           python3 scripts/browser_editor97_public_copy.py
@@ -77,7 +77,7 @@ jobs:
         run: |
           root="$PWD"
           baseline="$(mktemp -d)/site"
-          git worktree add --detach "$baseline" 24e140427fb115250cceb2bb9e703cad9b11a258
+          git worktree add --detach "$baseline" 5065adfae4cfe08de6d76b982b7a588786cd335d
           python3 -m http.server 8764 --bind 127.0.0.1 --directory "$baseline" >/tmp/editor106-base-http.log 2>&1 &
           bp=$!
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/editor106-head-http.log 2>&1 &
@@ -98,3 +98,55 @@ jobs:
         with:
           name: editor106-paired-specialty-permissions
           path: browser-smoke-results/editor106-pair-*
+
+  topic-finder-desktop-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python3 -m pip install --quiet playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Preserve the released single finder and desktop keyboard and calendar paths
+        run: |
+          baseline="$(mktemp -d)/site"
+          git worktree add --detach "$baseline" 24e140427fb115250cceb2bb9e703cad9b11a258
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$baseline" >/tmp/editor106-finder-base.log 2>&1 &
+          bp=$!
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/editor106-finder-head.log 2>&1 &
+          hp=$!
+          trap 'kill "$bp" "$hp" 2>/dev/null || true; git worktree remove --force "$baseline"' EXIT
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          # Reuse the released desktop journey functions. The original live comparator
+          # deliberately predates the finder and is not applicable after #860 went live.
+          source=Path('.github/qa/browser_editor95_reader_journey.py').read_text()
+          prefix,separator,_=source.partition('\nwith sync_playwright() as pw:')
+          assert separator
+          ns={}
+          exec(compile(prefix,'released-editor95-journey','exec'),ns)
+          with ns['sync_playwright']() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+              try:
+                  ns['paired_keyboard'](browser,ns['CANDIDATE'],'editor106-paired-keyboard',True)
+                  ns['natal_calendar'](browser,ns['CANDIDATE'],'editor106-calendar')
+                  ns['early_cross_century'](browser)
+                  ns['refresh_and_permissions'](browser,ns['CANDIDATE'],'editor106-refresh',True)
+                  ns['candidate'](browser,'editor106-desktop',1440,900)
+                  ns['candidate'](browser,'editor106-keyboard',1440,900,keyboard=True)
+              finally:
+                  browser.close()
+                  Path('browser-smoke-results/reader-journey-editor106.json').write_text(json.dumps(ns['records'],ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor106-topic-finder-desktop
+          path: browser-smoke-results/reader-journey-*

@@ -15,11 +15,16 @@
  const pendingTabReading=takeTabReadingPosition();
  let sourceMapOrigin=null;
  let routeOrigin=null,returnRouteId=null;
- let clickTimer=null, requestSerial=0, preview=null;
+ let clickTimer=null, requestSerial=0, preview=null, previewAnchor=null, previewScroll=0;
  function cancelPendingClick(){if(clickTimer!==null){clearTimeout(clickTimer);clickTimer=null;}}
- function closePreview(){if(preview){preview.remove();preview=null;}}
+ function closePreview(restoreFocus=false){
+  const anchor=previewAnchor;
+  if(preview){preview.remove();preview=null;}
+  previewAnchor=null;
+  if(restoreFocus&&anchor?.isConnected)focusKeyboardReader(anchor);
+ }
  // Inline map records without coordinates get a small non-modal summary.
- function showUnlocatedPreview(item,anchor){
+ function showUnlocatedPreview(item,anchor,keyboard=false){
   closePreview();
   const card=document.createElement('section');
   card.className='story-event-preview';
@@ -32,13 +37,14 @@
    '<p>'+esc(readerFriendly(item.description||item.short_description||'事件发生于这一时期。'))+'</p>'+
    '<button type="button" class="story-preview-open" data-story-open-event="'+esc(item.id)+'">查看事件档案</button>';
   document.body.appendChild(card);
-  preview=card;
+  preview=card;previewAnchor=anchor;previewScroll=activeBody().scrollTop;
   const rect=anchor?.getBoundingClientRect?.()||activeBody().getBoundingClientRect();
   const w=card.offsetWidth,h=card.offsetHeight,margin=12;
   const x=Math.max(margin,Math.min(window.innerWidth-w-margin,rect.right+12+w<window.innerWidth-margin?rect.right+12:rect.left-w-12));
   const y=Math.max(margin,Math.min(window.innerHeight-h-margin,rect.bottom+12+h<window.innerHeight-margin?rect.bottom+12:rect.top-h-12));
   card.style.left=Math.round(x)+'px';
   card.style.top=Math.round(y)+'px';
+  if(keyboard)focusKeyboardReader(card.querySelector('[data-story-open-event]'));
  }
  function eventHeadline(item){return window.HistoryHeadlines?.eventTitle?.(item)||item?.name||'';}
  function storyHeadline(item){return window.HistoryHeadlines?.storyTitle?.(item)||item?.title||'';}
@@ -686,11 +692,11 @@
   if(anchor?.isConnected){const note=document.createElement('span');note.className='story-inline-action story-navigation-error';note.setAttribute('role','status');note.textContent=message;anchor.insertAdjacentElement('afterend',note);}
   return false;
  }
- function focusStoryEvent(item,anchor){
+ function focusStoryEvent(item,anchor,keyboard=false){
   if(!prepareStoryNavigation(item,anchor))return;
   readingScroll=activeBody().scrollTop;
   if(!Number.isFinite(item.lat)||!Number.isFinite(item.lng)||Math.abs(item.lat)>90||Math.abs(item.lng)>180){
-   showUnlocatedPreview(item,anchor);
+   showUnlocatedPreview(item,anchor,keyboard);
    return;
   }
   closePreview();
@@ -699,7 +705,8 @@
  }
  function doubleOpen(item){
   const anchor=arguments[1],keyboard=arguments[2]===true;
-  const originalLink=anchor?.matches?.('[data-story-open-event]')?anchor.previousElementSibling:anchor;
+  const originalLink=preview?.contains(anchor)?previewAnchor:
+   anchor?.matches?.('[data-story-open-event]')?anchor.previousElementSibling:anchor;
   if(!prepareStoryNavigation(item,originalLink))return;
   captureReadingPosition(activeBody());
   // Distinguish repeated appearances of the same event in the guide and prose.
@@ -752,7 +759,7 @@
    if(preview&&!e.target.closest('.story-event-preview'))closePreview();
    return;
   }
-  if(el.hasAttribute('data-story-preview-close')){closePreview();return;}
+  if(el.hasAttribute('data-story-preview-close')){closePreview(true);return;}
   const keyboard=desktopKeyboardActivation(e);
   if(el.hasAttribute('data-long-route-jump')){jumpLongRoute(el,keyboard);return;}
   if(el.hasAttribute('data-long-route-story')){
@@ -768,12 +775,13 @@
    cancelPendingClick();
    if(e.detail>1)return;
    const id=el.dataset.storyEvent||el.dataset.storyIndexEvent,anchor=el;
-   if(e.detail===0){focusStoryEvent(eventInMemory(id),anchor);return;}
+   if(e.detail===0){focusStoryEvent(eventInMemory(id),anchor,keyboard);return;}
    clickTimer=setTimeout(function(){clickTimer=null;if(anchor.isConnected&&activeBody().contains(anchor)&&!document.getElementById('workspace').classList.contains('dossier-collapsed'))focusStoryEvent(eventInMemory(id),anchor);},285);
   }
  });
- document.addEventListener('keydown',function(e){if(e.key==='Escape'){cancelPendingClick();closePreview();}});
- activeBody().addEventListener('scroll',closePreview,{passive:true});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){cancelPendingClick();closePreview(Boolean(preview?.contains(document.activeElement)));}});
+ // A queued scroll notification from positioning the anchor is not a new reader scroll.
+ activeBody().addEventListener('scroll',()=>{if(preview&&activeBody().scrollTop!==previewScroll)closePreview();},{passive:true});
  window.addEventListener('pagehide',saveTabReadingPosition);
  window.addEventListener('pageshow',event=>{
   if(event.persisted)try{window.sessionStorage.removeItem(READING_RESUME_KEY);}catch(_error){}

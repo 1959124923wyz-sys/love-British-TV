@@ -1,4 +1,4 @@
-"""Candidate only: actual ordinary desktop entries, exact original rendered anchors,
+"""Paired desktop entries: exact original rendered anchors,
 source links, guide cross-year map focus and archive return. JS observes only."""
 import os,sys,json,time
 from pathlib import Path
@@ -11,6 +11,8 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.action_chains import ActionChains
 import re
 topic_num=sys.argv[1]
+mode=os.environ.get('ATLAS_PHOSPHATE_MODE','candidate')
+assert mode in ('baseline','candidate')
 files={'083':'e20-t083-banaba-phosphate-1900-1997','084':'e20-t084-nauru-phosphate-1906-1994'}
 data=json.loads(Path('data/stories/serial/'+files[topic_num]+'.json').read_text())
 topic=data['id'];g='.story-geography-guide'
@@ -23,7 +25,7 @@ opts=Options()
 for arg in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'):opts.add_argument(arg)
 driver=webdriver.Chrome(options=opts);wait=WebDriverWait(driver,120);js=driver.execute_script
 base=os.environ.get('ATLAS_TEST_URL','http://127.0.0.1:8765/')
-def shot(n):driver.save_screenshot(str(out/('phosphate-'+topic_num+'-'+n+'.png')))
+def shot(n):driver.save_screenshot(str(out/('phosphate-'+topic_num+'-'+mode+'-'+n+'.png')))
 def hit(selector):
  def ready(_):
   try:
@@ -74,17 +76,71 @@ try:
   wait.until(lambda _:js("return document.activeElement?.dataset.storyIndexEvent===arguments[0]&&!!document.activeElement.closest('.story-geography-guide')",eid))
   print('PASS archive back to guide anchor',eid,flush=True)
  # A non-geocoded event remains a valid body entry, with a textual preview and archive.
+ # Observe native scroll/preview mutations to distinguish an absent card from a card
+ # dismissed by a late scroll notification. No injected click/focus or data.
+ js("""window.phosphateTrace=[];
+ const root=document.getElementById('dossierBody');
+ root.addEventListener('scroll',()=>window.phosphateTrace.push({type:'scroll',top:root.scrollTop,year:atlasStoryBridge.currentYear(),card:!!document.querySelector('.story-event-preview')}));
+ new MutationObserver(records=>{for(const m of records)for(const [kind,nodes] of [['add',m.addedNodes],['remove',m.removedNodes]])for(const n of nodes)if(n.nodeType===1&&n.matches('.story-event-preview'))window.phosphateTrace.push({type:kind,top:root.scrollTop,year:atlasStoryBridge.currentYear()});}).observe(document.body,{childList:true});""")
+ def stable_anchor(selector):
+  point=hit(selector)
+  # Settle the real scroll induced by the previous archive return and scrollIntoView.
+  last=None;count=0
+  def settled(_):
+   nonlocal last,count
+   state=js("const r=arguments[0].getBoundingClientRect(),d=document.getElementById('dossierBody');return [d.scrollTop,r.x,r.y,r.width,r.height]",point)
+   count=count+1 if state==last else 0;last=state
+   return count>=3
+  wait.until(settled)
+  return point
+ def focus_state():
+  return js("const e=document.activeElement;return {tag:e?.tagName,id:e?.id,event:e?.dataset.storyEvent,open:e?.dataset.storyOpenEvent,back:e?.hasAttribute('data-story-back'),header:!!e?.closest('.major-story-header')}")
  sel='.story-body [data-story-event="'+text_event+'"]'
- point=hit(sel);point.send_keys(Keys.ENTER)
- wait.until(lambda _:js("const e=window.atlasStoryBridge.eventById(arguments[0]);return window.atlasStoryBridge.currentYear()===e.year&&e.lat==null&&e.lng==null",text_event))
- wait.until(lambda _:driver.find_element(By.CSS_SELECTOR,'.story-event-preview').is_displayed())
- shot('unlocated-preview')
- hit('.story-event-preview [data-story-open-event="'+text_event+'"]').click();selected(text_event)
- hit('[data-story-back]').click();article_ready()
+ # Keyboard and mouse independently open the actual preview and archive, then return.
+ for interaction in ('keyboard','mouse'):
+  point=stable_anchor(sel)
+  if interaction=='keyboard':point.send_keys(Keys.ENTER)
+  else:point.click()
+  wait.until(lambda _:js("const e=window.atlasStoryBridge.eventById(arguments[0]);return window.atlasStoryBridge.currentYear()===e.year&&e.lat==null&&e.lng==null&&window.atlasStoryBridge.activeHasEvent(arguments[0])",text_event))
+  popup=hit('.story-event-preview [data-story-open-event="'+text_event+'"]')
+  card=driver.find_element(By.CSS_SELECTOR,'.story-event-preview')
+  assert card.is_displayed() and card.get_attribute('role')=='dialog'
+  assert card.find_element(By.CSS_SELECTOR,'h3').text.strip()
+  assert card.find_element(By.CSS_SELECTOR,'p').text.strip()
+  assert js("return document.querySelector('.major-story-article')?.dataset.storyId===arguments[0]",topic)
+  print('PREVIEW',mode,interaction,text_event,focus_state(),js('return window.phosphateTrace'),flush=True)
+  shot('unlocated-preview-'+interaction)
+  if interaction=='keyboard':
+   if mode=='candidate':
+    assert js("return document.activeElement===arguments[0]",popup),'keyboard focus must enter preview'
+    ActionChains(driver).send_keys(Keys.ENTER).perform()
+   else:popup.send_keys(Keys.ENTER)
+  else:popup.click()
+  selected(text_event)
+  assert not driver.find_elements(By.CSS_SELECTOR,'.story-event-preview')
+  assert not driver.find_elements(By.CSS_SELECTOR,'.major-story-article')
+  dossier=driver.find_element(By.ID,'dossierBody')
+  assert dossier.find_element(By.CSS_SELECTOR,'h2').text.strip()
+  assert dossier.find_elements(By.CSS_SELECTOR,'.source-details')
+  back=hit('[data-story-back]')
+  if interaction=='keyboard':
+   assert js("return document.activeElement===arguments[0]",back),'archive return focus'
+   ActionChains(driver).send_keys(Keys.ENTER).perform()
+  else:back.click()
+  article_ready()
+  if mode=='candidate':
+   wait.until(lambda _:js("return document.activeElement?.dataset.storyEvent===arguments[0]&&!!document.activeElement.closest('.story-body')",text_event))
+  else:
+   print('BASELINE RETURN FOCUS',interaction,focus_state(),flush=True)
+  assert driver.find_element(By.CSS_SELECTOR,sel).is_displayed()
+  print('PASS',mode,interaction,'text preview, source archive and article return',text_event,focus_state(),flush=True)
+  shot('unlocated-return-'+interaction)
  hit('.major-story-article [data-story-return]').click();selected(origin)
  wait.until(lambda _:js("return window.atlasStoryBridge.currentYear()===arguments[0]",year))
  print('PASS text-only event archive and origin return',text_event,origin,year,flush=True)
  shot('origin-return')
 except Exception:
+ try:print('FAIL TRACE',mode,topic_num,js('return window.phosphateTrace||[]'),flush=True)
+ except Exception:pass
  shot('failure');raise
 finally:driver.quit()
