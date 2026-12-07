@@ -133,7 +133,7 @@ jobs:
           node scripts/test_atlas_47_public_copy_guard.js || { echo 'FAILED CHECK 82: node scripts/test_atlas_47_public_copy_guard.js'; failures=$((failures+1)); }
           node scripts/lint_atlas_47_frontend_copy.js || { echo 'FAILED CHECK 83: node scripts/lint_atlas_47_frontend_copy.js'; failures=$((failures+1)); }
           if [ "$failures" -gt 0 ]; then echo "PAGES BLOCKED: $failures failed checks"; exit 1; fi
-      - name: Enforce permanent public route release result before upload
+      - name: Enforce permanent public route and reader-copy results before upload
         if: always()
         run: |
           if [ "${{ needs.public-route-release.result }}" != "success" ] || [ "${{ needs.public-reader-copy.result }}" != "success" ]; then

@@ -63,7 +63,7 @@ jobs:
           node scripts/test_atlas_46_copy_click.js
           node scripts/test_atlas_44_single_area_clean_ui.js
           node scripts/test_reader_clean_copy_1497_1799.js
-          python3 -m py_compile scripts/browser_atlas_47_public_copy_guard.py scripts/browser_atlas_47_all_years.py
+          python3 -m py_compile scripts/browser_atlas_47_public_copy_guard.py scripts/browser_atlas_47_all_years.py scripts/browser_atlas_reader_copy.py scripts/public_reader_dom.py scripts/public_route_reader_expectations.py
           python3 scripts/audit_spatial_semantics.py --strict
   public-copy-policy-real-desktop:
     # Public shell sweep on every content/UI PR; the same gate is called by Pages.
@@ -91,6 +91,7 @@ jobs:
           else
             python3 scripts/browser_atlas_reader_copy.py stories || failures=$((failures+1))
             python3 scripts/browser_atlas_47_public_copy_guard.py || failures=$((failures+1))
+            python3 scripts/browser_atlas_47_all_years.py || failures=$((failures+1))
             python3 scripts/browser_atlas_46_real_pointer.py || failures=$((failures+1))
             python3 scripts/browser_atlas_44_single_area_click.py || failures=$((failures+1))
           fi
