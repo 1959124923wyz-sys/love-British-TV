@@ -16,12 +16,16 @@
       "period_end_year": 1839,
       "paragraphs": [
         "东印度公司在恒河流域组织鸦片专卖，[[E19-OP-1839-PATNA-MONOPOLY|巴特那种植和收购体系]]与[[E19-OP-1839-GHAZIPUR-FACTORY|加济布尔加工厂]]相互配合。种植户受到专卖采购、契约和预付制度约束，也有人试图逃避限制。",
-        "[[E19-OP-1839-CALCUTTA-AUCTIONS|加尔各答的鸦片拍卖]]将公司掌握的货物转卖给私人商人，后者参与将鸦片走私到中国沿海。公司的印度财政收入、商人利润和清政府损失属于不同会计口径；同时孟买—马尔瓦体系仍有另一套税与私商关系。",
-        "英国在印度的统治与中国的非法鸦片市场相连。清廷的禁烟行动直接冲击由国家财政、私人贸易和领事交涉组成的网络。"
+        "[[E19-OP-1839-CALCUTTA-AUCTIONS|加尔各答的鸦片拍卖]]将公司掌握的货物转卖给私人商人，后者参与将鸦片走私到中国沿海。公司的印度财政收入、商人利润和清政府损失属于不同会计口径；同时孟买—马尔瓦体系仍有另一套税与私商关系。 战前1830—1838年的跨年船只与供应记录表明，加尔各答至珠江口伶仃洋、澳门附近交易水域已经形成反复经营的鸦片输华关系。印度产区、出口港、外海接货区各有作用；这段时序早于1839年的禁烟危机，也早于香港岛割让和五口开埠。孟买出口的马尔瓦鸦片另有通行税与私商经营体系，其逐船跨年到港证据仍待补齐。",
+        "英国在印度的统治与中国的非法鸦片市场相连。清廷的禁烟行动直接冲击由国家财政、私人贸易和领事交涉组成的网络。 印度种植户面对采购与价格限制，中国沿海居民面对违禁鸦片流通和社会治理问题；外海收货船、商人和经纪构成分销网络，地方官则试图查禁。1830年代的福建外海收货船资料证明沿海分销的存在，具体同向跨年装卸配对尚待核实。这个网络把殖民财政收益与私人贸易利益连接起来，也解释了为何清廷执法会引发英方商人的索赔与政府交涉。"
       ],
       "source_keys": [
         "19C34-OP-CAM",
-        "19C34-OP-HAN"
+        "19C34-OP-HAN",
+        "E19-LR-RISD-RED-ROVER",
+        "E19-LR-JM-CALCUTTA",
+        "E19-LR-PARL-1840",
+        "E19-LR-JM-RECEIVING"
       ]
     },
     {
@@ -30,13 +34,14 @@
       "period_start_year": 1839,
       "period_end_year": 1839,
       "paragraphs": [
-        "林则徐赴广州查禁鸦片，[[E19-OP-1839-CANTON-SURRENDER|要求外国商人缴出烟土]]；义律表示将向英国政府请求赔偿。清廷将禁烟视为自身的法律与社会治理事务。",
+        "林则徐赴广州查禁鸦片，[[E19-OP-1839-CANTON-SURRENDER|要求外国商人缴出烟土]]；义律表示将向英国政府请求赔偿。清廷将禁烟视为自身的法律与社会治理事务。 此前反复发生的海上输华贸易与1839年珠江口收缴属于相连但不同的史事：此前的外海接货记录不能当作虎门销毁清单，1839年危机也不能直接当作长期航线的停止日。",
         "[[E19-OP-1839-HUMEN-DESTRUCTION|1839年6月清方在虎门组织销毁鸦片]]。中国奏折按箱、袋和斤列数，外国商账按箱另计，后人的转述也有异文。具体数量按原奏折分别追溯，不将不同计量直接相加。",
         "[[E19-OP-1839-KOWLOON-CLASH|9月九龙外海发生英清交火]]，[[E19-OP-1839-CHUENPI-CLASH|11月穿鼻附近再次交战]]。英国决定采取全面海上远征。"
       ],
       "source_keys": [
         "19C34-OP-CN",
-        "19C34-OP-HAN"
+        "19C34-OP-HAN",
+        "E19-LR-JM-RECEIVING"
       ]
     },
     {
@@ -366,6 +371,25 @@
         "19C-T26-FOUR"
       ],
       "verification_depth": "复用已有19C34/35/36/37正式地图档案及原始条约法条；日期、主体和空间分开核对。"
+    },
+    {
+      "section_id": "finance",
+      "claim": "战前长期鸦片输华关系、财政与私商的利益链及沿海分销的证据边界。",
+      "source_keys": [
+        "E19-LR-RISD-RED-ROVER",
+        "E19-LR-JM-CALCUTTA",
+        "E19-LR-PARL-1840",
+        "E19-LR-JM-RECEIVING"
+      ],
+      "verification_depth": "新增战前背景：RISD 馆方说明重复走私航行；怡和1837年通信摘录说明供应关系；1840委员会报告索引及收货船研究区分财政机制和海域。原审查记录保留；不发布航迹、未核候选或正式路线年份。"
+    },
+    {
+      "section_id": "humen",
+      "claim": "外海接货、1839年收缴与销毁的史料口径分开。",
+      "source_keys": [
+        "E19-LR-JM-RECEIVING"
+      ],
+      "verification_depth": "收货船研究提供战前网络背景；1839年执法仍据原节清方材料及议会辩论；不将战前贸易量或交货记录与销毁数量混算。"
     }
   ],
   "sources": [
@@ -600,6 +624,38 @@
       "label": "美国国务院历史学家办公室｜FRUS1887 d150：1885鸦片专条及1887公使争议",
       "url": "https://history.state.gov/historicaldocuments/frus1887/d150",
       "access": "1885年7月18日鸦片税率30+不超过80两每100斤；1887年2月18日美国公使报告追溯征收争执。"
+    },
+    {
+      "id": "E19-LR-RISD-RED-ROVER",
+      "publisher": "RISD Museum",
+      "title": "The Flower, the Labor, and the Sea",
+      "label": "RISD Museum｜The Flower, the Labor, and the Sea",
+      "url": "https://risdmuseum.org/art-design/projects-publications/articles/flower-labor-and-sea",
+      "access": "馆方说明 Red Rover 重复进行加尔各答至中国的走私航行及伶仃洋外海转运；现代馆藏解说，非逐船航海日志或交货清单。"
+    },
+    {
+      "id": "E19-LR-JM-CALCUTTA",
+      "publisher": "Bodies and Structures 2.0／Peter Thilly",
+      "title": "Calcutta (Kolkata)：1837年怡和通信",
+      "label": "Bodies and Structures 2.0／Peter Thilly｜Calcutta (Kolkata)：1837年怡和通信",
+      "url": "https://scalar.chass.ncsu.edu/bodies-and-structures-2/calcutta-the-coastal-opium-trade.23",
+      "access": "1837年8月19日 Jardine 致 John Rees，MS.JM:C4–6, private letters 1837–38, p.81；研究者摘录，说明 Red Rover 未返及供应延迟，非当日到港；原手稿未阅。"
+    },
+    {
+      "id": "E19-LR-PARL-1840",
+      "publisher": "英国下院对华贸易委员会",
+      "title": "Report from the Select Committee on the Trade with China (1840)",
+      "label": "英国下院对华贸易委员会｜Report from the Select Committee on the Trade with China (1840)",
+      "url": "https://books.google.com/books?id=F8FLAAAAYAAJ",
+      "access": "印刷页99–100 Q1489–1498、附件页166–168（1832年财政报告）、页186（购买表）、页192（账户与装运）；主编91核 SOAS 扫描索引文本，原页影像受限；区分孟加拉专卖、马尔瓦通行税、采购账和到港记录。商人证词有利益立场。"
+    },
+    {
+      "id": "E19-LR-JM-RECEIVING",
+      "publisher": "Bodies and Structures 2.0／Peter Thilly",
+      "title": "The Receiving Ship System",
+      "label": "Bodies and Structures 2.0／Peter Thilly｜The Receiving Ship System",
+      "url": "https://scalar.chass.ncsu.edu/bodies-and-structures-2/receiving-ship-system.31",
+      "access": "据 JM A7.346 (1832–33)、Le Pichon 编 China Trade and Empire (2006) p.312；伶仃洋浮仓、1832年北上业务及1837年多商号收货船网络；研究者据档说明，原手稿未阅。"
     }
   ],
   "related_story_ids": [
