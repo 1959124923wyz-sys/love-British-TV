@@ -10,6 +10,15 @@ from route_continuity_expectations import FIXTURE, expected_display_geometry
 OUT=Path('browser-smoke-results');OUT.mkdir(exist_ok=True)
 gaps=json.loads(Path('docs/research/ROUTE_CONTINUITY_GEOMETRY_20261207.json').read_text(encoding='utf-8'))['gaps']
 masks=coasts()
+# The old raw TopoJSON Fiji ring falsely crosses the entire Atlantic at 16°S.
+# Keep actual land positive controls on BOTH independent masks, plus the
+# repository Natural Earth Fiji positive and Atlantic negative controls.
+for name,mask in masks.items():
+    assert mask.overlap_m([[[48,2],[48,3]]])>100000,name
+    assert mask.overlap_m([[[-16.5,-6.5],[-16.5,-5.9]]])<1,name
+    print('COAST_CONTROLS',name,'France real land, Atlantic open water',flush=True)
+assert masks['Natural-Earth-110m'].overlap_m([[[-16.6,179],[-16.6,179.3]]])>10000
+
 def segments(geom):
     if not isinstance(geom,list) or not geom:return []
     return [geom] if isinstance(geom[0],list) and geom[0] and isinstance(geom[0][0],(int,float)) else geom
