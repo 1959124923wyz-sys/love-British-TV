@@ -71,7 +71,8 @@ jobs:
     # Public shell sweep on every content/UI PR; the same gate is called by Pages.
     needs: public-copy-policy-static
     if: always()
-    runs-on: ubuntu-latest
+    # Playwright 1.51 does not support ubuntu-latest after its 26.04 migration.
+    runs-on: ubuntu-24.04
     timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
