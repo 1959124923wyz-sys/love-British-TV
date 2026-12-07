@@ -1,0 +1,217 @@
+{
+  "schema": "research-long-route-proposal-v1",
+  "status": "research_only_not_map_eligible",
+  "baseline": "b6d5e6ba943da7a963a674f4e082ff204c8e5eb2",
+  "source_document": "LONG_ROUTES_LR01_LR03_OPIUM_EVIDENCE_20261207.md",
+  "note": "全部为历史关系研究建议，不是发布数据或逐年实航。端点区域置信与船位置信分开；不含坐标或线段。",
+  "proposals": [
+    {
+      "id": "LR01",
+      "proposed_title": "孟加拉鸦片输华：加尔各答 → 珠江口外海",
+      "relationship_type": "recurring_historical_trade_network",
+      "proposed_display_window": {
+        "start": 1830,
+        "end": 1838,
+        "status": "editorial_window_for_independent_review",
+        "earlier_evidence": 1824,
+        "transition": 1839
+      },
+      "origin": {
+        "name": "加尔各答出口港／胡格利河港区",
+        "confidence": "high",
+        "role": "拍卖、集货、出口；不是巴特那、贝纳勒斯产地"
+      },
+      "destination": {
+        "name": "珠江口伶仃洋及澳门外海交易区",
+        "confidence": "high_region_low_exact_berth",
+        "role": "区域接收；不是广州城内或现代香港码头"
+      },
+      "evidence_examples": [
+        {
+          "year": 1830,
+          "vessel": "Jamesina",
+          "sources": [
+            "S05",
+            "S06",
+            "S07"
+          ],
+          "status": "loaded_opium_and_arrival_supported_by_historical_studies_exact_day_disputed"
+        },
+        {
+          "year": 1831,
+          "vessel": "Red Rover",
+          "sources": [
+            "S04",
+            "S08"
+          ],
+          "status": "Calcutta_to_Macao_arrival_and_recurring_opium_role_specific_cargo_not_verified"
+        },
+        {
+          "year": 1832,
+          "vessel": "Sylph",
+          "sources": [
+            "S07",
+            "S11"
+          ],
+          "status": "Calcutta_to_Lintin_arrival_and_opium_role_specific_delivery_not_verified"
+        },
+        {
+          "year": 1837,
+          "vessel": "Red Rover",
+          "sources": [
+            "S10",
+            "S13"
+          ],
+          "status": "supply_letter_and_separate_arrival_notice_no_voyage_pairing"
+        }
+      ],
+      "decision": "first_priority_evidence_supported_network_for_review",
+      "remaining_gaps": [
+        "未读原始船日志及逐船交货账",
+        "中间航路及共同经停未知",
+        "1839之后网络变动需另审"
+      ]
+    },
+    {
+      "id": "LR02",
+      "proposed_title": "马尔瓦鸦片输华：孟买 → 珠江口外海",
+      "relationship_type": "recurring_historical_trade_network",
+      "proposed_display_window": {
+        "start": 1831,
+        "end": 1838,
+        "status": "candidate_only"
+      },
+      "origin": {
+        "name": "孟买出口港",
+        "confidence": "high"
+      },
+      "destination": {
+        "name": "珠江口交易海域",
+        "confidence": "medium_high_network_low_vessel_delivery"
+      },
+      "evidence_examples": [
+        {
+          "year": 1831,
+          "vessel": "Jamesina",
+          "sources": [
+            "S14"
+          ],
+          "status": "advertised_not_proven_arrival"
+        },
+        {
+          "year": 1835,
+          "sources": [
+            "S09"
+          ],
+          "status": "actual_Lintin_delivery_mixed_Bombay_Damaun_origin_no_ship"
+        },
+        {
+          "year": 1837,
+          "vessel": "George IV",
+          "sources": [
+            "S13"
+          ],
+          "status": "arrival_from_multiple_ports_cargo_unverified"
+        },
+        {
+          "year": 1838,
+          "sources": [
+            "S12"
+          ],
+          "status": "merchant_network_actual_regional_market_not_ship_manifest"
+        }
+      ],
+      "decision": "candidate_missing_named_cross_year_origin_cargo_destination_pairs",
+      "remaining_gaps": [
+        "补两艘跨年装运与实际到港交叉证据",
+        "孟买、达曼与货主籍贯分别记录"
+      ]
+    },
+    {
+      "id": "LR03",
+      "proposed_title": "鸦片沿海分销：珠江口 → 闽南外海",
+      "relationship_type": "recurring_historical_distribution_network",
+      "proposed_display_window": {
+        "start": 1832,
+        "end": 1838,
+        "status": "candidate_only"
+      },
+      "origin": {
+        "name": "珠江口伶仃洋交易海域",
+        "confidence": "high_region"
+      },
+      "destination": {
+        "name": "闽南厦门、泉州及深沪湾外海区域",
+        "confidence": "high_region_low_exact_berth"
+      },
+      "evidence_examples": [
+        {
+          "year": 1832,
+          "vessel": "Dansbourg",
+          "sources": [
+            "S11"
+          ],
+          "status": "outbound_and_coastal_sales_supported"
+        },
+        {
+          "year": 1835,
+          "vessel": "Fairy",
+          "sources": [
+            "S17"
+          ],
+          "status": "return_leg_not_forward_manifest"
+        },
+        {
+          "year": 1835,
+          "vessel": "Austen",
+          "sources": [
+            "S18"
+          ],
+          "status": "actual_Fujian_sales_origin_unknown"
+        },
+        {
+          "year": 1837,
+          "sources": [
+            "S11"
+          ],
+          "status": "multi_ship_receiving_network"
+        },
+        {
+          "year": 1839,
+          "sources": [
+            "S01"
+          ],
+          "status": "coastal_fleet_not_exclusively_Fujian"
+        }
+      ],
+      "decision": "network_confirmed_candidate_pending_second_dated_outbound_delivery_pair",
+      "remaining_gaps": [
+        "补第二年份珠江口装货至闽南实际交付具名船证据",
+        "沿海具体水段及位置未核"
+      ]
+    }
+  ],
+  "suggested_topic_links": [
+    {
+      "id": "E19-OPIUM-TRADE-CRISIS",
+      "status": "user_requested_target_not_registry_verified",
+      "role": "贸易危机与1839转折"
+    },
+    {
+      "id": "E19-T26",
+      "status": "existing_related_event_ids_verified_topic_registry_not_modified",
+      "role": "战后条约与开埠对照",
+      "verified_related_events": [
+        "E19-T26-1843-CANTON-OPEN",
+        "E19-T26-1843-AMOY-OPEN"
+      ]
+    }
+  ],
+  "publication": {
+    "map_eligible": false,
+    "geometry": "withheld",
+    "require_independent_review": true,
+    "require_public_route_release_gate": true,
+    "require_existing_year_event_pointer_regression": true
+  }
+}

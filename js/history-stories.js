@@ -14,6 +14,7 @@
  const READING_RESUME_KEY='atlas.reader.reload.v1';
  const pendingTabReading=takeTabReadingPosition();
  let sourceMapOrigin=null;
+ let routeOrigin=null,returnRouteId=null;
  let clickTimer=null, requestSerial=0, preview=null;
  function cancelPendingClick(){if(clickTimer!==null){clearTimeout(clickTimer);clickTimer=null;}}
  function closePreview(){if(preview){preview.remove();preview=null;}}
@@ -53,7 +54,13 @@
  // Public reader links reuse the atlas's existing ?year= entry point.
  function parseStoryShare(href){
   const params=new URL(href).searchParams;
-  if(['year','story','event'].some(key=>params.getAll(key).length!==1))return null;
+  if(params.has('route')){
+   if(['year','story','route','section'].some(k=>params.getAll(k).length!==1)||params.has('event'))return null;
+   const year=params.get('year'),story=params.get('story'),route=params.get('route'),section=params.get('section');
+   if(!/^\d{4}$/.test(year)||Number(year)<1497||Number(year)>1999||![story,route,section].every(s=>/^[A-Za-z0-9-]{1,180}$/.test(s)))return null;
+   return {year:Number(year),story,route,section};
+  }
+  if(params.has('section')||['year','story','event'].some(key=>params.getAll(key).length!==1))return null;
   const year=params.get('year'),story=params.get('story'),event=params.get('event');
   if(!/^\d{4}$/.test(year)||Number(year)<1497||Number(year)>1999||
      !/^[A-Za-z0-9-]{1,180}$/.test(story)||!/^[A-Za-z0-9-]{1,180}$/.test(event))return null;
@@ -64,12 +71,15 @@
   if(clean){url.search='';url.hash='';}
   url.searchParams.set('year',String(state.year));
   url.searchParams.set('story',state.story);
-  url.searchParams.set('event',state.event);
+  if(state.route){url.searchParams.delete('event');url.searchParams.set('route',state.route);url.searchParams.set('section',state.section);}
+  else{url.searchParams.delete('route');url.searchParams.delete('section');url.searchParams.set('event',state.event);}
   return url;
  }
  function validStoryShare(state){
   if(!state||!Number.isInteger(state.year)||state.year<1497||state.year>1999||
-     !publicShareStories.has(state.story)||!storyMeta.has(state.story)||!storyByEvent.get(state.event)?.includes(state.story))return false;
+     !publicShareStories.has(state.story)||!storyMeta.has(state.story))return false;
+  if(state.route)return Boolean(publicRouteLink(state.route,state.year,state.story,state.section));
+  if(!storyByEvent.get(state.event)?.includes(state.story))return false;
   // Retain the shipped Tudor pilot's existing links, without expanding pilot eligibility.
   if(state.year>=1700&&storyMeta.get(state.story).status==='pilot')return false;
   const source=eventInMemory(state.event);
@@ -79,7 +89,7 @@
  // One transient snapshot, consumed on load. A copied URL, normal navigation,
  // or a new tab (including opener-cloned sessionStorage) must start at the top.
  function sameReadingShare(a,b){
-  return Boolean(a&&b&&a.year===b.year&&a.story===b.story&&a.event===b.event);
+  return Boolean(a&&b&&a.year===b.year&&a.story===b.story&&a.event===b.event&&a.route===b.route&&a.section===b.section);
  }
  function takeTabReadingPosition(){
   try{
@@ -118,7 +128,7 @@
    }
    if(article?.dataset.storyId===state.story)captureReadingPosition(container);
    window.sessionStorage.setItem(READING_RESUME_KEY,JSON.stringify({
-    share:state,scroll:readingScroll,section:readingSection,chronologyExpanded,chronologyScroll
+    share:state,scroll:readingScroll,section:readingSection,chronologyExpanded,chronologyScroll,routeOrigin
    }));
   }catch(_error){/* Storage denial must not affect reading or sharing. */}
  }
@@ -139,14 +149,14 @@
   activeStoryShare=null;
   const url=new URL(window.location.href);
   if(url.searchParams.get('story')!==previous.story)return;
-  url.searchParams.delete('story');url.searchParams.delete('event');
+  url.searchParams.delete('story');url.searchParams.delete('event');url.searchParams.delete('route');url.searchParams.delete('section');
   const year=window.atlasStoryBridge?.currentYear?.();
   if(Number.isInteger(year))url.searchParams.set('year',String(year));
   replaceStoryAddress(url);
  }
  function installStoryShare(container,id,restore){
   const state=restore&&activeStoryShare?.story===id?activeStoryShare:
-   {year:window.atlasStoryBridge?.currentYear?.(),story:id,event:sourceEventId};
+   routeOrigin?{year:routeOrigin.year,story:id,route:routeOrigin.id,section:routeOrigin.section}:{year:window.atlasStoryBridge?.currentYear?.(),story:id,event:sourceEventId};
   if(!validStoryShare(state)){
    clearStoryShare();return;
   }
@@ -196,15 +206,74 @@
    }
    const now=parseStoryShare(window.location.href);
    if(abandoned||serial!==requestSerial||workspace.dataset.atlasReady!=='true'||
-      !now||now.story!==requested.story||now.event!==requested.event||now.year!==requested.year||
+      !sameReadingShare(now,requested)||
       window.atlasStoryBridge?.currentYear?.()!==requested.year||!validStoryShare(requested))return;
-   await openStory(requested.story,false,requested.event,false,matchingTabReading(requested,pendingTabReading));
+   const saved=matchingTabReading(requested,pendingTabReading);
+   const origin=requested.route?{...(saved?.routeOrigin?.id===requested.route&&saved.routeOrigin.year===requested.year?saved.routeOrigin:{}),id:requested.route,year:requested.year,section:requested.section}:null;
+   await openStory(requested.story,false,requested.event,false,saved,origin);
   }finally{
    document.removeEventListener('pointerdown',abandon,true);
    document.removeEventListener('keydown',abandon,true);
   }
  }
  function eventInMemory(id){return window.atlasStoryBridge?.eventById?.(id)||null;}
+ function publicRouteLink(id,year,story,section){
+  if(!publicShareStories.has(story)||storyMeta.get(story)?.public_preview)return null;
+  const r=window.atlasStoryBridge?.longRoute?.(id,year);
+  return r?.story_links.find(l=>l.story_id===story&&l.section_id===section)||null;
+ }
+ function routeChoice(r,year){
+  return '<button type="button" class="major-story-enter" data-long-route-jump="'+esc(r.id)+'" data-long-route-year="'+esc(year)+'"><span>'+esc(r.name)+' · '+year+'年</span><span aria-hidden="true">›</span></button>';
+ }
+ function longRouteDossierMarkup(item,typ){
+  const bridge=window.atlasStoryBridge;
+  if(typ==='route'){
+   const r=bridge?.longRoute?.(item.id,bridge.currentYear());
+   if(!r)return '';
+   const choices=r.story_links.filter(l=>publicRouteLink(r.id,bridge.currentYear(),l.story_id,l.section_id)).map(l=>
+    '<button type="button" class="major-story-enter" data-long-route-story="'+esc(l.story_id)+'" data-long-route-id="'+esc(r.id)+'" data-long-route-section="'+esc(l.section_id)+'"><span>'+esc(storyHeadline(storyMeta.get(l.story_id)))+' · 对应章节</span><span aria-hidden="true">›</span></button>').join('');
+   return choices?'<section class="major-story-entry" data-long-route-links="1" aria-label="相关重大历史专题"><span class="major-story-eyebrow">相关重大历史专题</span>'+choices+'</section>':'';
+  }
+  if(typ!=='event')return '';
+  const choices=(bridge?.longRoutesForEvent?.(item.id)||[]).map(r=>routeChoice(r,r.valid_years.includes(bridge.currentYear())?bridge.currentYear():r.story_links[0].year)).join('');
+  return choices?'<section class="major-story-entry" data-long-route-links="1" aria-label="相关长期殖民航线"><span class="major-story-eyebrow">相关长期殖民航线</span>'+choices+'</section>':'';
+ }
+ function sectionRouteMarkup(article,section){
+  if(!publicShareStories.has(article.id)||storyMeta.get(article.id)?.public_preview)return '';
+  const choices=(window.atlasStoryBridge?.longRoutesForStory?.(article.id)||[]).flatMap(r=>r.story_links.filter(l=>l.story_id===article.id&&l.section_id===section.id).map(l=>routeChoice(r,l.year))).join('');
+  return choices?'<div class="major-story-entry" aria-label="相关长期殖民航线"><span class="major-story-eyebrow">相关长期殖民航线 · 实证年份</span>'+choices+'</div>':'';
+ }
+ function clearRouteAddress(){
+  const url=new URL(window.location.href);
+  if(!url.searchParams.has('route')||url.searchParams.has('story'))return;
+  url.searchParams.delete('route');url.searchParams.delete('section');
+  replaceStoryAddress(url);
+ }
+ function installRouteAddress(item,typ){
+  if(returnStoryId)return;
+  clearRouteAddress();
+  const year=window.atlasStoryBridge?.currentYear?.();
+  if(typ!=='route'||!window.atlasStoryBridge?.longRoute?.(item.id,year))return;
+  const url=new URL(window.location.href);
+  url.searchParams.set('year',String(year));url.searchParams.set('route',item.id);
+  replaceStoryAddress(url);
+ }
+ function jumpLongRoute(el,keyboard){
+  const bridge=window.atlasStoryBridge,id=el.dataset.longRouteJump,year=Number(el.dataset.longRouteYear);
+  if(!bridge?.longRoute?.(id,year))return;
+  const inStory=Boolean(activeBody()?.querySelector('.major-story-article'));
+  if(inStory){
+   captureReadingPosition(activeBody());
+   const matches=Array.from(activeBody().querySelectorAll('[data-long-route-jump]')).filter(n=>n.dataset.longRouteJump===id);
+   readingAnchor={kind:'data-long-route-jump',id,index:matches.indexOf(el)};
+   returnStoryId=lastStoryId;returnRouteId=id;returnEventId=null;
+  }
+  if(!bridge.focusLongRoute(id,year)){
+   returnStoryId=null;returnRouteId=null;
+   showNavigationStatus('该航线的实证年份尚未加载。');return;
+  }
+  if(keyboard)focusKeyboardReader(activeBody().querySelector('[data-story-back]')||activeBody().querySelector('h2'));
+ }
  function isLinkedEvent(item,typ){return typ==='event'&&Boolean(item&&storyByEvent.has(item.id));}
  function linkMarkupForEvent(item,typ){
   if(typ!=='event')return '';
@@ -223,7 +292,7 @@
   ++requestSerial;
   closePreview();
   document.getElementById('workspace').classList.remove('story-reading');
-  if(typ!=='event'||item?.id!==returnEventId){returnStoryId=null;returnEventId=null;sourceMapOrigin=null;}
+  if(!((typ==='event'&&item?.id===returnEventId)||(typ==='route'&&item?.id===returnRouteId))){returnStoryId=null;returnEventId=null;returnRouteId=null;sourceMapOrigin=null;routeOrigin=null;}
   if(!returnStoryId||!storyMeta.has(returnStoryId))return;
   const body=activeBody();
   if(!body)return;
@@ -235,7 +304,7 @@
   ++requestSerial;
   closePreview();
   document.getElementById('workspace').classList.remove('story-reading');
-  returnStoryId=null;returnEventId=null;
+  returnStoryId=null;returnEventId=null;returnRouteId=null;routeOrigin=null;
   sourceEventId=null;
   sourceMapOrigin=null;
   lastStoryId=null;
@@ -500,7 +569,7 @@
     storyGeographyHtml(article)+relatedMarkup+storyChronologyHtml(article)+quantitativeHistoryHtml(article)+
     '<div class="story-body">'+article.sections.map(sec=>
      '<section class="story-section" id="story-section-'+esc(sec.id)+'"><h3 title="'+esc(window.AtlasReaderCopy.label(sec.heading))+'">'+esc(sectionHeadline(sec.heading))+'</h3>'+
-      sec.paragraphs.map(p=>readerFriendly(p)).filter(Boolean).map(p=>'<p>'+renderInline(p)+'</p>').join('')+
+      sec.paragraphs.map(p=>readerFriendly(p)).filter(Boolean).map(p=>'<p>'+renderInline(p)+'</p>').join('')+sectionRouteMarkup(article,sec)+
      '</section>').join('')+'</div>'+
     '<details class="story-sources"><summary>参考资料 · '+article.sources.length+'项 <span aria-hidden="true">▾</span></summary>'+
 
@@ -511,12 +580,14 @@
     '<footer class="story-footer"><button type="button" class="story-back" data-story-return="1">← 返回原事件</button></footer>'+ 
    '</article>';
  }
- async function openStory(id,restore,originId,keyboard=false,resume=null){
+ async function openStory(id,restore,originId,keyboard=false,resume=null,fromRoute=null){
   cancelPendingClick();
   const meta=storyMeta.get(id);if(!meta)return;
+  if(fromRoute&&!publicRouteLink(fromRoute.id,fromRoute.year,id,fromRoute.section))return;
   window.atlasStoryBridge?.pause?.();
   if(!restore){
    if(activeStoryShare?.story!==id)clearStoryShare();
+   routeOrigin=fromRoute;clearRouteAddress();
    // Anchor the return path to the exact child from which this article opened.
    // The selected map event can change as the reader explores links and years.
    const current=originId||window.atlasStoryBridge?.selectedEventId?.()||null;
@@ -534,7 +605,7 @@
    }
   }
   closePreview();
-  returnStoryId=null;returnEventId=null;lastStoryId=id;
+  returnStoryId=null;returnEventId=null;returnRouteId=null;lastStoryId=id;
   document.getElementById('workspace').classList.add('story-reading');
   window.atlasStoryBridge?.clearSelection?.();
   const container=activeBody();
@@ -547,7 +618,7 @@
   try{
    let story=storyCache.get(id);
    if(!story){const res=await fetch(meta.file,{cache:'no-store'});if(!res.ok)throw new Error('article not available');story=await res.json();if(story.id!==id)throw new Error('article identifier mismatch');storyCache.set(id,story);}
-   if(resume){
+   if(resume||fromRoute){
     // The existing desktop grid changes width during dossier opening. Wait for
     // its finite transition before measuring the restored section.
     container.getBoundingClientRect();
@@ -557,6 +628,7 @@
    if(!stillCurrent())return;
    const ownsKeyboardFocus=keyboard&&document.activeElement===container;
    container.innerHTML=storyHtml(story);
+   if(routeOrigin)container.querySelectorAll('[data-story-return]').forEach(n=>n.textContent='← 返回原航线档案');
    installStoryShare(container,id,restore);
    if(restore||resume){
     const chronology=container.querySelector('.major-story-article .story-chronology');
@@ -565,13 +637,21 @@
     if(scroll)scroll.scrollTop=chronologyScroll;
    }
    container.scrollTop=restore||resume?readingScroll:0;
-   if(resume)restoreReadingSection(container);
+   if(resume||(restore&&readingAnchor?.kind==='data-long-route-jump'))restoreReadingSection(container);
+   if(!restore&&!resume&&routeOrigin){
+    const section=document.getElementById('story-section-'+routeOrigin.section);
+    if(section&&container.contains(section)){
+     const rect=section.getBoundingClientRect(),top=container.getBoundingClientRect().top+container.clientTop;
+     container.scrollTop+=rect.top-top;
+     if(keyboard)focusKeyboardReader(section.querySelector('h3'));
+    }
+   }
    if(restore&&readingAnchor){
     const saved=readingAnchor;
     const matches=Array.from(container.querySelectorAll('['+saved.kind+']')).filter(n=>n.getAttribute(saved.kind)===saved.id);
     matches[saved.index]?.focus({preventScroll:true});
     if(ownsKeyboardFocus&&document.activeElement===container)focusKeyboardReader(container.querySelector('.major-story-header h2'));
-   }else if(ownsKeyboardFocus)focusKeyboardReader(container.querySelector('.major-story-header h2'));
+   }else if(ownsKeyboardFocus&&(!routeOrigin||resume||restore))focusKeyboardReader(container.querySelector('.major-story-header h2'));
   }catch(err){
    if(!stillCurrent())return;
    container.innerHTML='<p>历史专题暂时无法读取，请稍后再试。</p><button class="story-back" type="button" data-story-return="1">← 返回原事件</button>';
@@ -638,6 +718,12 @@
  async function returnToOrigin(){
   const keyboard=arguments[0]===true;
   const returningStoryId=lastStoryId;
+  if(routeOrigin){
+   const origin=routeOrigin;
+   if(!window.atlasStoryBridge?.focusLongRoute?.(origin.id,origin.year,origin)){showNavigationStatus('原航线的实证年份尚未加载。');return;}
+   if(keyboard)focusKeyboardReader(activeBody().querySelector('h2'));
+   return;
+  }
   const meta=storyMeta.get(returningStoryId);
   const fallbackId=(meta?.event_ids||[]).find(id=>eventInMemory(id));
   const item=eventInMemory(sourceEventId)||eventInMemory(fallbackId);
@@ -661,7 +747,7 @@
   }
  }
  document.addEventListener('click',function(e){
-  const el=e.target.closest('[data-story-open],[data-story-event],[data-story-index-event],[data-story-back],[data-story-return],[data-story-preview-close],[data-story-open-event]');
+  const el=e.target.closest('[data-story-open],[data-story-event],[data-story-index-event],[data-story-back],[data-story-return],[data-story-preview-close],[data-story-open-event],[data-long-route-story],[data-long-route-jump]');
   if(!el){
    cancelPendingClick();
    if(preview&&!e.target.closest('.story-event-preview'))closePreview();
@@ -669,6 +755,12 @@
   }
   if(el.hasAttribute('data-story-preview-close')){closePreview();return;}
   const keyboard=desktopKeyboardActivation(e);
+  if(el.hasAttribute('data-long-route-jump')){jumpLongRoute(el,keyboard);return;}
+  if(el.hasAttribute('data-long-route-story')){
+   const bridge=window.atlasStoryBridge,route=el.dataset.longRouteId,story=el.dataset.longRouteStory,section=el.dataset.longRouteSection,year=bridge?.currentYear?.();
+   if(publicRouteLink(route,year,story,section))openStory(story,false,null,keyboard,null,{...bridge.captureLongRouteOrigin(route),id:route,year,section});
+   return;
+  }
   if(el.hasAttribute('data-story-open-event')){doubleOpen(eventInMemory(el.dataset.storyOpenEvent),el,keyboard);return;}
   if(el.hasAttribute('data-story-open')){openStory(el.dataset.storyOpen,false,el.dataset.storySource,keyboard);return;}
   if(el.hasAttribute('data-story-back')){openStory(returnStoryId||lastStoryId,true,undefined,keyboard);return;}
@@ -764,6 +856,12 @@
    const currentEvent=eventInMemory(current);
    if(current&&activeBody()?.querySelector('[data-locate-event]')?.dataset.locateEvent===current&&storyByEvent.has(current)&&Number(currentEvent?.year)<1800&&currentEvent?.show_dossier_sources!==true)
     activeBody()?.querySelector('.source-details')?.remove();
+   // A route dossier can be restored before the asynchronous story registry is ready.
+   const route=window.atlasStoryBridge?.longRoute?.(window.atlasStoryBridge?.selectedEventId?.(),window.atlasStoryBridge?.currentYear?.());
+   if(route&&!activeBody()?.querySelector('[data-long-route-links]')){
+    const markup=longRouteDossierMarkup(route,'route');
+    if(markup)activeBody()?.querySelector('h2')?.insertAdjacentHTML('afterend',markup);
+   }
    // An archive may already be open while the optional manifest is loading.
    if(window.atlasStoryBridge?.selectedEventId?.()){
     const record=eventInMemory(window.atlasStoryBridge.selectedEventId()),body=activeBody();
@@ -775,6 +873,6 @@
    }
   }catch(err){ /* Reading library is optional; the entire original atlas keeps working. */ }
  }
- window.HistoryStories={eventLinkMarkup:linkMarkupForEvent,isLinkedEvent:isLinkedEvent,onEventOpened:(item,typ)=>{onEventOpened(item,typ);if(!returnStoryId)clearStoryShare();},onReset:()=>{onReset();clearStoryShare();},onPanelHidden:onPanelHidden,onYearChanged:onYearChanged,openStory:openStory};
+ window.HistoryStories={eventLinkMarkup:linkMarkupForEvent,longRouteDossierMarkup,isLinkedEvent:isLinkedEvent,onEventOpened:(item,typ)=>{onEventOpened(item,typ);if(!returnStoryId){clearStoryShare();installRouteAddress(item,typ);}},onReset:()=>{onReset();clearStoryShare();clearRouteAddress();},onPanelHidden:onPanelHidden,onYearChanged:onYearChanged,openStory:openStory};
  init().then(restoreSharedStory).catch(()=>{});
 })();

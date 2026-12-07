@@ -216,7 +216,10 @@ def run(browser,mobile):
             jump(y,'rolling4')
             for attr in ('data-route-id','data-route-visual-id'):
                 actual=p.locator(f'#map [{attr}]').evaluate_all("(els,attr)=>els.map(e=>e.getAttribute(attr))",attr)
-                assert len(actual)==len(expected) and set(actual)==expected,(device,y,attr,actual,expected)
+                # New recurring routes may use the same early frames; retain exact old
+                # expectations and independently add only explicit observed-year records.
+                recurring={row['id'] for row in DOC['after'] if row['route'].get('route_scope')=='long-running' and y in row['route'].get('valid_years',[])}
+                assert len(actual)==len(expected|recurring) and set(actual)==expected|recurring,(device,y,attr,actual,expected|recurring)
             print('PUBLIC_ROUTE_YEAR_BOUNDARY',device,y,sorted(expected),flush=True)
         # The overlapping legacy routes remain absent before 1574 and retain
         # the original cumulative eligibility after their recorded year.

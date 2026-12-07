@@ -312,6 +312,10 @@ const findPlaceAcrossChapters=id=>[atlas,atlasFirstMerged,atlasEleventh,atlasTen
 let activeClusterKey=null,expandedPinned=false,clusterCloseTimer=null;
 // Transient focus target; historical event coordinates remain immutable.
 let focusedEventId=null,focusRequestToken=0;
+// Independent approved recurring corridors; no test switch or fallback geometry.
+let longRoutes=[];
+const longRouteAt=(id,y)=>longRoutes.find(r=>r.id===id&&window.AtlasLongRoutes?.exactYear(r,y))||null;
+const longRouteById=id=>longRoutes.find(r=>r.id===id)||null;
 // Invalidate deferred pan and its settling callback before another user action.
 function cancelMapFocus(redraw=false,stopMotion=true){
  const hadFocus=focusedEventId!==null;
@@ -386,17 +390,19 @@ function openDossier(item,typ){
  selected=item.id;
  selectedItemYear=(typ==='event'||typ==='route')&&Number.isFinite(Number(item.year))?Number(item.year):null;
  const date=place?'历史政治关系':candidate?'1497年':route?(item.date_label||item.year+'年'):item.date_label;
- const caption=place?'地理与政治':candidate?'候选登陆地点':route?({land:'陆路',river:'水路'}[item.travel_mode]||'航海'):(item.category==='political'&&Number(item.year)>=1800?'政治与行政':categoryName[item.category]||'历史事件');
+ const caption=place?'地理与政治':candidate?'候选登陆地点':route?(item.route_scope==='long-running'?'长期殖民航线':({land:'陆路',river:'水路'}[item.travel_mode]||'航海')):(item.category==='political'&&Number(item.year)>=1800?'政治与行政':categoryName[item.category]||'历史事件');
  const description=candidate?item.note:route?window.AtlasVoyageGeometry.routeDisplayNote(item):item.description;
  const storyChild=typ==='event'&&Boolean(window.HistoryStories?.isLinkedEvent?.(item,typ)); const representativeNote='';
  const showEventSources=!storyChild||item.year>=1800||item.show_dossier_sources===true;
+ const recurring=item.route_scope==='long-running'&&longRouteById(item.id);
+ const recurringDetails=recurring?'<p>实证年份：'+escapeHTML(item.valid_years.join('、'))+'</p><p>'+escapeHTML(item.endpoint_labels.join(' → '))+'</p><p>'+escapeHTML(item.endpoint_confidence)+'</p><p>'+escapeHTML(item.exploitation_mechanism)+'</p><details class="source-details"><summary>跨年多船记录</summary><div class="research-body"><ul>'+item.observations.map(o=>'<li>'+escapeHTML(o.year+'年 · '+o.vessel+' · '+o.locator+' · '+o.source_id)+'</li>').join('')+'</ul></div></details>':'';
  const locateAction=typ==='event'?
    '<div class="dossier-map-action"><button type="button" data-locate-event="'+escapeHTML(item.id)+'">在地图上定位</button>'+
    '<small data-locate-note hidden></small></div>':'';
  $('dossierBody').innerHTML='<div class="dossier-kicker">'+escapeHTML(caption)+' · '+escapeHTML(date)+'</div><h2>'+escapeHTML(conciseEventTitle(item))+'</h2>'+
   (conciseEventTitle(item)!==item.name?'<details class="atlas-complete-title"><summary>完整事件名称</summary><p>'+escapeHTML(item.name)+'</p></details>':'')+
   (readerCopy.clean(description)?'<p>'+escapeHTML(readerCopy.clean(description))+'</p>':'')+representativeNote+
-  ((route&&item.story_entry_event_id&&window.atlasStoryBridge?.eventById(item.story_entry_event_id))?window.HistoryStories?.eventLinkMarkup?.(window.atlasStoryBridge.eventById(item.story_entry_event_id),'event')||'':window.HistoryStories?.eventLinkMarkup?.(item,typ)||'')+locateAction+
+  recurringDetails+((route&&item.story_entry_event_id&&window.atlasStoryBridge?.eventById(item.story_entry_event_id))?window.HistoryStories?.eventLinkMarkup?.(window.atlasStoryBridge.eventById(item.story_entry_event_id),'event')||'':window.HistoryStories?.eventLinkMarkup?.(item,typ)||'')+(window.HistoryStories?.longRouteDossierMarkup?.(item,typ)||'')+locateAction+
   (showEventSources?listSources(item.source_ids,item):'');
  openPanel('dossier',true);
  window.HistoryStories?.onEventOpened?.(item,typ);
@@ -784,6 +790,8 @@ function publicMapRoutesAtYear(atYear,dataset,mode){
  const routes=(atYear>=1600?seventeenthRoutesForWindow(atYear,mode):(dataset?.routes||[])).filter(r=>!(drakeCircumnavigation&&
   atYear>=1577&&atYear<=1580&&drakeCircumnavigation.duplicate_old_route_ids.includes(r.id)));
  if(drakeCircumnavigation&&atYear>=1577&&atYear<=1580)routes.push(...drakeCircumnavigation.routes);
+ // Recurring routes are explicitly observed years, never the rolling event window.
+ routes.push(...longRoutes.filter(r=>window.AtlasLongRoutes.exactYear(r,atYear)));
  return routes.filter(r=>Array.isArray(r.coords)&&r.coords.length>=2&&(atYear>=1600||
   (occurredByYear(r,atYear)&&(!Array.isArray(r.valid_years)||r.valid_years.includes(atYear)))));
 }
@@ -940,7 +948,7 @@ function renderPoints(){
   const hitLine=L.polyline(routeGeometry,{renderer:voyageRenderer,pane:'voyagePane',smoothFactor:routeSmooth,
    color:baseColor,weight:22,opacity:.025,interactive:true,bubblingMouseEvents:false,
    className:'atlas-voyage-hit'})
-   .bindTooltip(hoverCard(year>=1600?(Number(r.start_year??r.year)+'年 · '+r.name):r.name,window.AtlasVoyageGeometry.routeDisplayNote(r)),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]})
+   .bindTooltip(hoverCard(r.route_scope==='long-running'?(year+'年 · '+r.name):year>=1600?(Number(r.start_year??r.year)+'年 · '+r.name):r.name,window.AtlasVoyageGeometry.routeDisplayNote(r)),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]})
    .on('mouseover',()=>line.setStyle({weight:coastal?5.6:schematic?3.2:4}))
    .on('mouseout',()=>line.setStyle({weight:style.weight}))
    .on('click',e=>{
@@ -972,6 +980,16 @@ function renderPoints(){
   hitLine.on('add',()=>hitLine.getElement()?.setAttribute('data-route-id',r.id));
   hitLine.addTo(groups.routes);
    routeHits.set(r.id,hitLine);
+  if(r.route_scope==='long-running'){
+   const ends=[r.segments[0][0],r.segments.at(-1).at(-1)];
+   ends.forEach((position,i)=>{
+    const cue=L.circleMarker(position,{renderer:voyageRenderer,pane:'voyagePane',radius:5,color:baseColor,weight:1.5,opacity:.92,fill:true,fillColor:baseColor,fillOpacity:.16,bubblingMouseEvents:false,interactive:true});
+    cue.on('add',()=>{const el=cue.getElement();el?.setAttribute('data-long-route-endpoint',r.id);el?.setAttribute('data-endpoint-index',String(i));});
+    cue.bindTooltip(hoverCard(r.endpoint_labels[i]+' · '+r.name,'海域方向示意端点，非船位或泊位。'),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]});
+    cue.on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);openDossier(r,'route');});
+    cue.addTo(groups.routes);
+   });
+  }
  }
  updateVisibility();
  // Expand a dense group so the exact target glyph, not only the hub, is highlighted.
@@ -2697,7 +2715,11 @@ function setYear(v){
   $('jumpYear').value=year;$('yearRange').value=year;
   timelineStatus(next+'年的事件暂未加载，地图仍显示'+year+'年。');return false;
  }
- if(next!==year){cancelMapFocus();window.HistoryStories?.onYearChanged?.();}
+ if(next!==year){cancelMapFocus();window.HistoryStories?.onYearChanged?.();
+  // A new timeline frame invalidates the dated route dossier/share; it can
+  // be selected anew only when that year is itself evidenced.
+  if(longRouteById(selected))resetDossier();
+ }
  const zoomCap=next>=1700?streetZoom:regionalZoom;
  if(map.getMaxZoom()!==zoomCap)map.setMaxZoom(zoomCap);
  $('jumpYear').value=next;
@@ -5403,8 +5425,19 @@ async function boot(){
      !(p.related_event_ids||[]).every(id=>atlasEleventh.events.some(e=>e.id===id));
   }))throw new Error('加勒比及北非地理来源或非殖民性质校验失败');
   atlanticContactData=atlanticData;
-
-
+  try{
+   const response=await fetch('data/long-running-routes.json',{cache:'no-store'});
+   if(!response.ok)throw new Error('long-route catalog unavailable');
+   const doc=window.AtlasLongRoutes.validate(await response.json(),{
+    routeIds:new Set([atlasFirstMerged,atlasThird,atlasFourth,atlasFifth,atlasSixth,atlasSeventh,atlasEighth,atlasNinth,atlasTenth,atlasEleventh,...serialPreviewByDecade.values()].flatMap(a=>(a?.routes||[]).map(r=>r.id))),
+    sourceIds:new Set(sourcesById.keys()),
+    hasYear:y=>y<=availableYearCap()&&(y<1600||serialPreviewByDecade.has(decadeForYear(y))),
+    hasEvent:id=>Boolean(window.atlasStoryBridge.eventById(id))
+   });
+   await window.AtlasLongRoutes.verifySections(doc,fetch);
+   for(const s of doc.sources)sourcesById.set(s.id,s);
+   longRoutes=doc.routes;
+  }catch(error){console.warn('Long-running routes withheld; existing map retained',error);}
   if(!atlas)setYear(initialYear);
   renderTimelineNavigation();
   if(atlas){
@@ -5413,6 +5446,8 @@ async function boot(){
   }
   await loadKingdomBoundaries();
   workspace.dataset.atlasReady='true';
+  // Route-only refresh is subject to the same exact-year catalog as the map.
+  if(!reviewParams.has('story')&&reviewParams.getAll('route').length===1&&reviewParams.getAll('year').length===1&&year===initialYear&&longRouteAt(reviewParams.get('route'),year))focusLongRoute(reviewParams.get('route'),year);
  }catch(e){
   $('eventList').innerHTML='<div class="loading">无法读取历史资料，请刷新页面或查看 GitHub 原始数据。</div>';
   setWarning('历史数据未能加载：'+String(e.message||e));
@@ -5561,17 +5596,40 @@ map.getContainer().addEventListener('click',event=>{
 },true);
 map.on('click',()=>{if(activeClusterKey)closeCluster()});
 
+// The same public catalog and drawn segments govern route navigation.
+function focusLongRoute(id,targetYear,origin=null){
+ const r=longRouteAt(id,targetYear);
+ if(!r||targetYear>availableYearCap())return false;
+ stopPlay();
+ if(year!==targetYear){selectedItemYear=null;setYear(targetYear);}
+ if(year!==targetYear||!publicMapRoutesAtYear(year,atlas,eventWindowMode17c).some(v=>v.id===id))return false;
+ $('toggleRoutes').checked=true;
+ renderPoints();
+ openDossier(r,'route');
+ map.stop();map.invalidateSize({pan:false});
+ if(origin?.id===id&&origin.year===targetYear&&Number.isFinite(origin.zoom)&&Number.isFinite(origin.center?.lat)&&Number.isFinite(origin.center?.lng)&&Math.abs(origin.center.lat)<=85&&origin.zoom>=map.getMinZoom()&&origin.zoom<=map.getMaxZoom()){
+  map.setView([origin.center.lat,origin.center.lng],origin.zoom,{animate:false});
+ }else{
+  map.fitBounds(L.latLngBounds(r.segments.flat()),{padding:[35,35],maxZoom:7,animate:false});
+ }
+ return true;
+}
 // Read-only event access and deliberately narrow actions for optional longform stories.
 // This bridge does not expose mutable historic GIS or allow changing map coordinates.
 window.atlasStoryBridge={
  currentYear:()=>year,
  publicRouteAuditCatalog:routeAuditCatalog,
+ longRoute:(id,y)=>{const r=longRouteAt(id,y);return r?JSON.parse(JSON.stringify(r)):null;},
+ longRoutesForStory:id=>JSON.parse(JSON.stringify(longRoutes.filter(r=>r.story_links.some(l=>l.story_id===id)))),
+ longRoutesForEvent:id=>JSON.parse(JSON.stringify(longRoutes.filter(r=>r.related_event_ids.includes(id)))),
+ captureLongRouteOrigin:id=>longRouteAt(id,year)?{id,year,zoom:map.getZoom(),center:{lat:map.getCenter().lat,lng:map.getCenter().lng}}:null,
+ focusLongRoute,
  // Read-only chronology for subject readers and desktop QA; not a claim of
  // historical control. Events only, including adjacent source decades.
  activeEventWindow:()=>year>=1600?{
   from:seventeenthEventWindowStart(year),to:year,mode:eventWindowMode17c,
   ids:seventeenthEventsForWindow(year).map(e=>e.id),
-  routeIds:seventeenthRoutesForWindow(year).map(r=>r.id)
+  routeIds:seventeenthRoutesForWindow(year).map(r=>r.id).concat(longRoutes.filter(r=>window.AtlasLongRoutes.exactYear(r,year)).map(r=>r.id))
  }:null,
  activeFocusId:()=>focusedEventId,
  selectedEventId:()=>selected,

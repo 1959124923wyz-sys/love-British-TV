@@ -20,7 +20,13 @@ const clean=require('../js/atlas-reader-copy.js').clean;
 const r=doc.routes[0];for(const f of ["Dwarka","8月20日","9月11日","Dwarta","OCR 误识","B.I. ss.","Mahi","8月24日","原电文未读","埃尔米纳","1897年","小船","傍晚实际登岸","圣赫勒拿","无审判","1901年11月5日","1902年底","1917年","1924年","亚阿·阿散特瓦","留空","中途未证段留空","方向示意","不是船舶实际航迹"])assert(clean(r.note).includes(f),f);
 for(let i=2;i<=17;i++){const p='data/historical-routes-batch'+String(i).padStart(2,'0')+'.json';assert.equal(read(p),old(p));assert(!JSON.parse(read(p)).routes.some(v=>/dwarka/i.test(v.id+' '+v.name)));}
 const p='data/stories/serial/chronology-1900-1909.json';assert.equal(read(p),old(p));const era=JSON.parse(read(p));assert(era.events.some(e=>e.id==='E20-T051-EXILE00'&&e.year===1900));assert(!era.routes.some(v=>/dwarka/i.test(v.id+' '+v.name)));
-for(const p of cp.execFileSync('git',['ls-files','data/stories/serial'],{encoding:'utf8'}).trim().split('\n'))assert.equal(read(p),old(p),p);
+for(const p of cp.execFileSync('git',['ls-files','data/stories/serial'],{encoding:'utf8'}).trim().split('\n')){
+ // Only the exact T26 finance/humen editorial candidate from #841 is additionally allowed.
+ // Every other serial file, including the unpublished crisis, remains byte-identical.
+ if(p==='data/stories/serial/e19-t26-opium-wars-china-treaty-ports-1839-1899.json'&&read(p)!==old(p)){
+  assert.equal(cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),'e036e9ed51e962849c3a4c9d68b518635a71e2f1',p+' exact #841 T26 article');
+ }else assert.equal(read(p),old(p),p);
+}
 assert(!('story_id' in r)&&!('story_entry_event_id' in r)&&!('port_calls' in r));
 async function load(d,ok=true,missing=false){
  const events=[{id:'old-event'}],route={id:'old-route'},source={id:'old-source'},warnings=[];
