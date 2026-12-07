@@ -60,3 +60,41 @@ jobs:
         with:
           name: editor97-desktop-before-after
           path: browser-smoke-results/editor97-*
+
+  cross-specialty-paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Fixed main and candidate, same browser tests and permissions
+        run: |
+          root="$PWD"
+          baseline="$(mktemp -d)/site"
+          git worktree add --detach "$baseline" 24e140427fb115250cceb2bb9e703cad9b11a258
+          python3 -m http.server 8764 --bind 127.0.0.1 --directory "$baseline" >/tmp/editor106-base-http.log 2>&1 &
+          bp=$!
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/editor106-head-http.log 2>&1 &
+          hp=$!
+          trap 'kill "$bp" "$hp" 2>/dev/null || true; git worktree remove --force "$baseline"' EXIT
+          for mode in baseline candidate; do
+            if test "$mode" = baseline; then cd "$baseline"; export ATLAS_TEST_URL=http://127.0.0.1:8764/; else cd "$root"; export ATLAS_TEST_URL=http://127.0.0.1:8765/; fi
+            echo "PAIR $mode $(git rev-parse HEAD)"
+            node "$root/scripts/test_gulf_encyclopedia_integrity.cjs"
+            python3 scripts/browser_19c_t24.py
+            python3 "$root/scripts/browser_indian_ocean_primary_767.py"
+            python3 "$root/scripts/browser_20c_t065.py"
+            mkdir -p "$root/browser-smoke-results/editor106-pair-$mode"
+            cp browser-smoke-results/io767-*.png browser-smoke-results/T065-reader.png browser-smoke-results/19c-release-*.png "$root/browser-smoke-results/editor106-pair-$mode/"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor106-paired-specialty-permissions
+          path: browser-smoke-results/editor106-pair-*
