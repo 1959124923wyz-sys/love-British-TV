@@ -74,7 +74,11 @@ def run(browser,touch,R):
         load(Y)
         assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
         catalog=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog().map(x=>x.route.id)")
-        assert ID in catalog and not any(x.startswith(('LR02','LR03')) for x in catalog)
+        lr02=json.loads(Path('.github/qa/editor123-lr02-fixed-evidence.json').read_text(encoding='utf-8'))['route']
+        published=[r for r in json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8'))['routes'] if r['id']=='LR02']
+        assert published in ([],[lr02])
+        assert ID in catalog and not any(x.startswith('LR03') or (x.startswith('LR02') and x!='LR02') for x in catalog)
+        assert catalog.count('LR02')==len(published)
         for y in [1859,1860,1864,1866,1867,1871,1872,1873,1874,1877,1878,1884,1896,1897,1898,1899,1900,1911]:
             jump(y)
             for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):

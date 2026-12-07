@@ -6,10 +6,11 @@ const path='data/long-running-routes.json',doc=read(path),b=old(path),{all,ids}=
 const files=[...new Set(chosen.map(x=>x.delta.article_file))],expected=structuredClone(b),articles=Object.fromEntries(files.map(p=>[p,old(p)]));
 function add(a,d){const sec=a.sections.find(x=>x.id===d.section_id);sec.paragraphs.push(...d.append_paragraphs);sec.source_keys.push(...d.append_source_keys);a.sources.push(...d.append_sources);a.topic_source_claims.push({...d.append_claim,publication_approval:true});return a;}
 for(const {route,sources,delta} of chosen){expected.routes.push({...route,publication_review:'approved'});expected.sources.push(...sources);add(articles[delta.article_file],delta);}
-assert.deepEqual(doc,expected);c.validate(doc);h.restoreCatalog(doc);
+const lr02=require('../../scripts/lr02_release_expectations.cjs');
+assert.deepEqual(lr02.restoreCatalog(doc),expected);c.validate(doc);h.restoreCatalog(doc);
 for(const p of files){assert.deepEqual(read(p),articles[p]);assert.deepEqual(h.restoreArticle(read(p)),old(p));}
 assert.deepEqual(read('data/stories/serial/index.json'),old('data/stories/serial/index.json'));
-const changed=cp.execFileSync('git',['diff','--name-only',s.base_sha,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort();assert.deepEqual(changed,[path,...files].sort());
+const changed=cp.execFileSync('git',['diff','--name-only',s.base_sha,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort();assert.deepEqual(changed,[path,...files,...lr02.t26Changed(old(lr02.e.article_file))].sort());
 const years={'LR08':[1675,1680,1697,1698,1708,1714],'LR09':[1700,1705,1744,1800],'LR05':[1750,1768],'LR06':[1744,1776,1799],'LR07':[1708,1714]};
 let checks=0,neg=0;
 for(const {route} of chosen){const live=doc.routes.find(x=>x.id===route.id);assert.deepEqual(live.valid_years,years[route.id]);assert(live.dash_only&&!live.territorial_claim&&!live.fill_authorized&&live.area_sqkm===null);

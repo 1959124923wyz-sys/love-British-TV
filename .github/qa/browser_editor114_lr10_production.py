@@ -15,8 +15,17 @@ ALL_IDS={'LR10','LR05','LR06','LR07','LR08','LR09','LR02','LR40'}
 PUBLISHED={'LR10',*S['approved_route_ids']}
 assert TARGET in PUBLISHED
 # LR10's original baseline predates all six; the other five compare to the LR10 release.
-SELECTED=PUBLISHED if TARGET=='LR10' else set(S['approved_route_ids'])
+SELECTED=set(PUBLISHED) if TARGET=='LR10' else set(S['approved_route_ids'])
+# The historical HTTP baseline predates LR02 too; only the fixed increment is separated.
+LR02=json.loads(Path('.github/qa/editor123-lr02-fixed-evidence.json').read_text(encoding='utf-8'))
+live_doc=json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8'))
+lr02_rows=[r for r in live_doc['routes'] if r['id']=='LR02']
+if lr02_rows:
+    assert lr02_rows==[LR02['route']]
+    assert [s for s in live_doc['sources'] if s['id'] in {q['id'] for q in LR02['sources']}]==LR02['sources']
+    SELECTED.add('LR02');PUBLISHED.add('LR02')
 ROUTES={r['id']:r for r in E['catalog']['routes'] if r['id'] in SELECTED}
+if lr02_rows:ROUTES['LR02']=LR02['route']
 DELTAS={d['route_id']:d for d in E['article_deltas'] if d['route_id'] in SELECTED}
 YEARS=sorted({v for r in ROUTES.values() for y in r['valid_years'] for v in (y-1,y,y+1)})
 if TARGET=='LR10':assert 1765 in YEARS
@@ -144,7 +153,7 @@ def run(browser,touch):
         assert [x for x in actual if x['route']['id'] not in ROUTES]==old_catalog,'old public route catalog changed'
         assert 'catalog' in fulfilled,fulfilled
         for rid,y in [('LR05',1750),('LR06',1744),('LR07',1708),('LR08',1680),('LR09',1700),('LR02',1839),('LR40',1690)]:
-            if rid in PUBLISHED:continue
+            if rid in PUBLISHED and not (rid=='LR02' and y==1839):continue
             load(y,'&route='+rid)
             assert p.locator(f'#map [data-route-id="{rid}"]').count()==0
             assert p.evaluate('id=>atlasStoryBridge.selectedEventId()!==id',rid)
