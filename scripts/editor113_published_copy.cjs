@@ -51,6 +51,28 @@ function expectedData(path,oldRaw){
 }
 function assertPublishedCopy(path,oldRaw,actualRaw){
  const rows=edits(path);
+ // #873/#874 are already on the fixed production base; #875 is the inherited
+ // LR40 candidate. Validate the entire registered catalog and article first,
+ // then reverse ONLY complete registered increments absent from this old snapshot.
+ // Original copy leaf assertions and all other fields remain exact.
+ if(/^data\/stories\/serial\//.test(path)&&cp.spawnSync('git',['merge-base','--is-ancestor','60424302b9cfe0e13958344cdef35780721a9705','HEAD']).status===0){
+  const h=require('./lr10_release_expectations.cjs');
+  const {all,ids}=h.registry();
+  const increments=all.filter(x=>x.delta.article_file===path&&ids.includes(x.route.id));
+  if(increments.length){
+   const expected=expectedData(path,oldRaw),actual=JSON.parse(actualRaw);
+   h.restoreArticle(actual);
+   let restored=actual;
+   for(const {route,delta} of increments){
+    if(!expected.topic_source_claims.some(c=>c.claim_id===delta.append_claim.claim_id)){
+     restored=h.removeArticleDelta(restored,delta);
+     console.log('EXACT APPROVED ARTICLE ADDITION',path,route.id);
+    }
+   }
+   assert.deepEqual(restored,expected,path+' exact published/candidate route increments; every other field preserved');
+   return;
+  }
+ }
  if(!rows.length){assert.equal(actualRaw,oldRaw,path);return;}
  assert.deepEqual(JSON.parse(actualRaw),expectedData(path,oldRaw),path+' only #865/#862 exact reader leaf edits allowed');
  console.log('APPROVED COPY',path,rows.length,'exact fields; all remaining fields preserved');

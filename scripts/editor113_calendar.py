@@ -52,3 +52,23 @@ def expected_calendar(baseline):
                     assert i==8,(key,eid,i)
                 break
     return expected
+
+def expected_approved_route_calendar(baseline):
+    """#873 LR10: exact 1764-only delta against these historical batch snapshots.
+    Artifact 16074964557, job 146757560331, shows [] -> [LR10] in each viewport.
+    No LR40 exception is applied here: these batches do not sample 1690/1691.
+    """
+    expected=copy.deepcopy(baseline)
+    keys=('desktop1780x1020-1764','touch390x844-1764')
+    assert all(k in expected for k in keys), 'Missing audited 1764 snapshots'
+    fixed=json.loads(subprocess.check_output(['git','show','f21ace17123b9d94864e117f8b7a69fc5d909a45:data/long-running-routes.json']))
+    live=json.loads(open('data/long-running-routes.json',encoding='utf-8').read())
+    original=[r for r in fixed['routes'] if r['id']=='LR10']
+    actual=[r for r in live['routes'] if r['id']=='LR10']
+    assert len(original)==1 and actual==original
+    assert original[0]['valid_years']==[1750,1764,1769] and original[0]['publication_review']=='approved'
+    for key in keys:
+        assert 'LR10' not in expected[key]['oldRoutes'], (key,'unexpected old LR10')
+        expected[key]['oldRoutes'].append('LR10')
+        print('CALENDAR EXACT #873 LR10 ADDITION',key,flush=True)
+    return expected

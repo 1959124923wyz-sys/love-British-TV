@@ -21,6 +21,7 @@ jobs:
           persist-credentials: false
       - run: |
           node .github/qa/test_editor116_lr40_production.cjs
+          node .github/qa/test_editor119_lr40_regression.cjs
           node .github/qa/test_long_route_contract.cjs
           node .github/qa/test_editor114_atlantic_production.cjs
           node .github/qa/test_editor114_lr10_production.cjs
