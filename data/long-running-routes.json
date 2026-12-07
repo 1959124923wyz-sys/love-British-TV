@@ -1,0 +1,305 @@
+{
+  "schema": "atlas-long-running-routes-v1",
+  "scope": "route_dossiers_only",
+  "sources": [
+    {
+      "id": "LR01-S01",
+      "publisher": "英国议会下院／SOAS",
+      "title": "Report from the Select Committee on the Trade with China (1840)",
+      "url": "https://digital.soas.ac.uk/content/CB/00/00/01/90/00001/CB00000190_00001.pdf#page=125",
+      "access": "主编91核扫描索引文本，未读原图；印刷页99–100 Q1489–1498、119 Q1817–1829、166–168、186、192；财政、采购与交货不同，商人证言有利益立场。"
+    },
+    {
+      "id": "LR01-S04",
+      "publisher": "H. B. Morse／澳门虚拟图书馆",
+      "title": "The Chronicles of the East India Company Trading to China, vol. IV (1926)",
+      "url": "https://macaudata.mo/showbook?bno=b001705",
+      "access": "印刷页93–94、254、259–260索引可读；原页直开失败。p.254记1831年Red Rover自加尔各答抵澳门；未核当次货单。"
+    },
+    {
+      "id": "LR01-S05",
+      "publisher": "Journal of the Royal Asiatic Society Hong Kong Branch",
+      "title": "Early Steamships in China (1973), p.47",
+      "url": "https://hkintexts.histsyn.com/series/histsyn-rashkb-journal-engine/items/RAS-1973?p=53",
+      "access": "索引可读，直页失败；1830 Jamesina载鸦片从加尔各答驶向珠江口，Forbes拖带辅助；不能把1832年后公司法人名称倒推。"
+    },
+    {
+      "id": "LR01-S06",
+      "publisher": "香港大学出版社",
+      "title": "p.199 n.73: Forbes Journal and related voyage references",
+      "url": "https://hkupress.hku.hk/image/catalog/pdf-preview/9789622098282.pdf#page=40",
+      "access": "主编91实读PDF第40页影像，印刷p.199注73；Mss Eur Ph 377、Morse IV p.223、Janin pp.169–170；原日志未读。"
+    },
+    {
+      "id": "LR01-S07",
+      "publisher": "University of Strathclyde／Archibald Duncan Blue",
+      "title": "The China Coast: A Study of British Shipping in Chinese Waters 1842–1914 (1982)",
+      "url": "https://stax.strath.ac.uk/downloads/cr56n1185?locale=es#page=164",
+      "access": "印刷pp.11–12、15全文可检索，截图失败；1830抵达日异文，只认月份；1832 Sylph自加尔各答到伶仃洋，不认该航次具体交货。"
+    },
+    {
+      "id": "LR01-S08",
+      "publisher": "RISD Museum",
+      "title": "The Flower, the Labor, and the Sea",
+      "url": "https://risdmuseum.org/art-design/projects-publications/articles/flower-labor-and-sea",
+      "access": "馆方现代解说第10–11段，Red Rover重复加尔各答—中国鸦片走私、伶仃洋转运；非当次货单或航海日志。"
+    },
+    {
+      "id": "LR01-S09",
+      "publisher": "A Peoples’ History",
+      "title": "Opium part 2: Canton Register vol.7 no.25 (1834-06-24)",
+      "url": "https://houghton.hk/opium-part-2/",
+      "access": "同期报讯后出整理记录六艘船鸦片交付；未阅原图，不确定全部船的启运港，不当逐年起讫证据。"
+    },
+    {
+      "id": "LR01-S10",
+      "publisher": "Peter Thilly／Bodies and Structures 2.0",
+      "title": "Calcutta (Kolkata): Jardine to Rees, 19 August 1837",
+      "url": "https://scalar.chass.ncsu.edu/bodies-and-structures-2/calcutta-the-coastal-opium-trade.18",
+      "access": "研究者摘录 MS.JM:C4–6, private letters 1837–38, p.81；Red Rover未返、供应延迟；原手稿未阅，不能当已到港。"
+    },
+    {
+      "id": "LR01-S11",
+      "publisher": "Peter Thilly／Bodies and Structures 2.0",
+      "title": "The Receiving Ship System",
+      "url": "https://scalar.chass.ncsu.edu/bodies-and-structures-2/receiving-ship-system.31",
+      "access": "JM A7.346 (1832–33)；Le Pichon (2006) p.312；研究者据档说明Sylph与沿海收货船的经营角色；非逐船账或原件影像。"
+    },
+    {
+      "id": "LR01-S13",
+      "publisher": "A Peoples’ History",
+      "title": "Opium part 3: Canton Register vol.10 no.42 (1837-10-17)",
+      "url": "https://houghton.hk/opium-part-3/",
+      "access": "报讯整理记Alexander Matheson乘Red Rover自加尔各答抵达，具体交货海域和货单未见，不能与8月信件拼成一次航行。"
+    },
+    {
+      "id": "LR01-GEO-CALCUTTA",
+      "publisher": "GeoNames／既有地图 calcutta-opium-auctions",
+      "title": "Kolkata (1275004)",
+      "url": "https://www.geonames.org/1275004",
+      "access": "加尔各答城市地理参考。"
+    },
+    {
+      "id": "LR01-GEO-HOOGLY",
+      "publisher": "印度灯塔和灯船总局",
+      "title": "False Point Lighthouse: entrance of Calcutta Port",
+      "url": "https://www.dgll.nic.in/DGLL-light-house-location/about-kolkata/false-point-lighthouse",
+      "access": "加尔各答港入口及胡格利河口地理资料。"
+    },
+    {
+      "id": "LR01-GEO-PEARL",
+      "publisher": "Journal of Marine Science and Engineering",
+      "title": "Estimating Total Suspended Matter and Analyzing Influencing Factors in the Pearl River Estuary (China), 2024, 12(1),167",
+      "url": "https://www.mdpi.com/2077-1312/12/1/167",
+      "access": "珠江口地理范围21°48′–22°27′N、113°03′–114°19′E。"
+    },
+    {
+      "id": "LR01-GEO-COAST",
+      "publisher": "NOAA NCEI",
+      "title": "Global Self-consistent, Hierarchical, High-resolution Geography Database",
+      "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
+      "access": "现代岸线地理资料。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "LR01",
+      "year": 1830,
+      "start_year": 1830,
+      "end_year": 1832,
+      "valid_years": [
+        1830,
+        1831,
+        1832
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "孟加拉鸦片输华贸易走廊｜加尔各答 → 珠江口外海",
+      "date_label": "1830、1831、1832年有据起讫｜战前经营观察1830—1838年",
+      "coords": [
+        [
+          22.56263,
+          88.36304
+        ],
+        [
+          22.25,
+          113.7
+        ]
+      ],
+      "endpoint_labels": [
+        "加尔各答及胡格利河港区",
+        "珠江口伶仃洋、澳门附近外海"
+      ],
+      "endpoint_confidence": "起点港区与终点交易海域置信高，具体泊位低；连续走廊的几何为推定，折点不表示历史船位、航向、经停或港内水道。",
+      "segments": [
+        [
+          [
+            20.5,
+            88.3
+          ],
+          [
+            19.7,
+            88.3
+          ],
+          [
+            9,
+            92.5
+          ],
+          [
+            6,
+            93.5
+          ],
+          [
+            6.2,
+            96
+          ],
+          [
+            5.8,
+            98
+          ],
+          [
+            4.5,
+            99
+          ],
+          [
+            3.4,
+            100.4
+          ],
+          [
+            2.675,
+            101
+          ],
+          [
+            2.375,
+            101.5
+          ],
+          [
+            2.05,
+            102
+          ],
+          [
+            1.475,
+            102.8
+          ],
+          [
+            1.3,
+            103.2
+          ],
+          [
+            1.175,
+            103.5
+          ],
+          [
+            1.14,
+            103.65
+          ],
+          [
+            1.175,
+            103.8
+          ],
+          [
+            1.25,
+            104
+          ],
+          [
+            1.25,
+            104.2
+          ],
+          [
+            1.3,
+            104.4
+          ],
+          [
+            1.6,
+            104.7
+          ],
+          [
+            3,
+            105.6
+          ],
+          [
+            6,
+            106.5
+          ],
+          [
+            13,
+            113
+          ],
+          [
+            21.9,
+            113.7
+          ],
+          [
+            22,
+            113.7
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR01-S01",
+        "LR01-S04",
+        "LR01-S05",
+        "LR01-S06",
+        "LR01-S07",
+        "LR01-S08",
+        "LR01-S09",
+        "LR01-S10",
+        "LR01-S11",
+        "LR01-S13",
+        "LR01-GEO-CALCUTTA",
+        "LR01-GEO-HOOGLY",
+        "LR01-GEO-PEARL",
+        "LR01-GEO-COAST"
+      ],
+      "exploitation_mechanism": "东印度公司在孟加拉产区掌握种植采购和专卖收入；加尔各答拍卖与集货出口后，主要由英国、印度及其他私商承担对华走私销售，外海收货船与经纪构成分销网络。种植者面对采购、价格和预付约束，中国沿海居民与清廷面对非法流通和治理压力；清廷查禁与商人索赔、英方交涉相互关联。",
+      "note": "19世纪30年代，加尔各答与珠江口伶仃洋、澳门附近外海之间形成反复经营的鸦片输华贸易走廊。1830年Jamesina载鸦片自加尔各答赴珠江口，Forbes为辅助拖带船；1831年Red Rover自加尔各答抵澳门，1832年Sylph抵伶仃洋。1824年的港口记录、1834年的多船交付报讯、1837年的供应通信及1838年的采购账，进一步呈现这一战前贸易网络。1839年清廷禁烟冲击了既有贸易。",
+      "observations": [
+        {
+          "year": 1830,
+          "vessel": "Jamesina",
+          "source_id": "LR01-S05",
+          "locator": "印刷p.47；S06 p.199注73，S07 pp.11–12、15；4月抵达海域，具体日期异文；未见原日志"
+        },
+        {
+          "year": 1831,
+          "vessel": "Red Rover",
+          "source_id": "LR01-S04",
+          "locator": "卷IV印刷p.254，1831-02-06抵澳门；S08馆方重复走私说明；当次货单及卸货未核"
+        },
+        {
+          "year": 1832,
+          "vessel": "Sylph",
+          "source_id": "LR01-S07",
+          "locator": "印刷pp.11–12，1832年8–9月自加尔各答抵伶仃洋；S11研究交叉印证经营角色；本次交割账未核"
+        }
+      ],
+      "related_event_ids": [
+        "E19-OP-1839-CALCUTTA-AUCTIONS",
+        "E19-OP-1839-CANTON-SURRENDER"
+      ],
+      "story_links": [
+        {
+          "story_id": "E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS",
+          "section_id": "finance",
+          "year": 1832
+        }
+      ],
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "cartographic_note": "Only the endpoint regions and recurring trade relationship are historical evidence. Continuous geometry uses modern water masks as geographic construction; vertices, course, strait choice and intervening waters are not evidence of a particular passage, port call or historical navigability. No port/ship markers or stops at bends. Original archival reference coords and the previous two outer water cue endpoints retained."
+    }
+  ]
+}

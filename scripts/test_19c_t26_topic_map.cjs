@@ -12,7 +12,9 @@ assert(meta&&story.id===topicID&&meta.article_file.endsWith('e19-t26-opium-wars-
 assert.equal(meta.status,'published');assert.equal(meta.publication_review,'approved');
 assert.equal(story.sections.length,14);
 assert.equal(story.sections.reduce((n,s)=>n+s.paragraphs.length,0),44);
-assert.equal(story.sources.length,29);
+assert.equal(story.sources.length,33);
+assert.deepEqual(story.sources.slice(-4).map(s=>s.id),['E19-LR-RISD-RED-ROVER','E19-LR-JM-CALCUTTA','E19-LR-PARL-1840','E19-LR-JM-RECEIVING']);
+assert.equal(story.start_year,1839);assert.equal(story.end_year,1899);
 assert.deepEqual(new Set(story.related_story_ids),new Set(['E19-OPIUM-TRADE-CRISIS','E19-OPIUM-WAR-TREATY-PORTS','E19-SECOND-OPIUM-WAR-CANTON','E19-PEKING-LOOT-AND-CONVENTION']));
 const refs=new Map(story.sources.map(s=>[s.id,s]));
 assert.equal(refs.size,story.sources.length);

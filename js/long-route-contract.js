@@ -1,0 +1,86 @@
+/* Long-running colonial routes: no historical records are synthesized here. */
+(function(root,factory){
+ const api=factory();
+ if(typeof module==='object'&&module.exports)module.exports=api;
+ else root.AtlasLongRoutes=api;
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+ 'use strict';
+ const schema='atlas-long-running-routes-v1';
+ const text=v=>typeof v==='string'&&v.trim().length>0;
+ const id=v=>typeof v==='string'&&/^[A-Za-z0-9-]{1,180}$/.test(v);
+ const yr=y=>Number.isInteger(y)&&y>=1497&&y<=1999;
+ const point=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<85.05112878&&Math.abs(p[1])<=180;
+ const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const uniq=a=>Array.isArray(a)&&new Set(a).size===a.length;
+ const check=(ok,message)=>{if(!ok)throw new Error('Long route contract: '+message);};
+ const exactYear=(r,y)=>yr(y)&&r?.valid_years?.includes(y)===true;
+ function validate(doc,{routeIds=new Set(),sourceIds=new Set(),hasYear=()=>true,hasEvent=()=>true}={}){
+  check(doc?.schema===schema&&doc.scope==='route_dossiers_only'&&Array.isArray(doc.sources)&&Array.isArray(doc.routes),'schema');
+  check(Object.keys(doc).every(k=>['schema','scope','sources','routes'].includes(k)),'unexpected catalog fields');
+  const sources=new Set();
+  for(const s of doc.sources){
+   check(id(s.id)&&!sources.has(s.id)&&!sourceIds.has(s.id)&&text(s.publisher)&&text(s.title)&&text(s.access)&&typeof s.url==='string'&&/^https:\/\/[^/\s]+/.test(s.url),'source '+s?.id);
+   sources.add(s.id);
+  }
+  const ids=new Set();
+  for(const r of doc.routes){
+   check(r&&typeof r==='object'&&/^LR[0-9]{2,}(?:-[A-Za-z0-9-]+)?$/.test(r.id)&&!ids.has(r.id)&&!routeIds.has(r.id),'route ID '+r?.id);
+   ids.add(r.id);
+   const name=r.id+' ';
+   check(r.route_scope==='long-running'&&r.publication_review==='approved'&&r.category==='voyage'&&r.travel_mode==='sea'&&r.route_kind==='documented-endpoints-connection'&&r.dash_only===true&&r.fill_authorized===false&&r.territorial_claim===false&&r.area_sqkm===null&&r.exclude_from_area_aggregation===true&&r.position_is_historical_survey===false&&r.historical_control_boundary_verified===false&&r.no_intermediate_stops_implied===true,'approved schematic sea scope '+name);
+   check(text(r.name)&&text(r.date_label)&&text(r.note)&&text(r.exploitation_mechanism)&&text(r.endpoint_confidence)&&Array.isArray(r.endpoint_labels)&&r.endpoint_labels.length===2&&r.endpoint_labels.every(text),'reader provenance '+name);
+   check(uniq(r.valid_years)&&r.valid_years.length>=2&&r.valid_years.every((y,i,a)=>yr(y)&&hasYear(y)&&(!i||y>a[i-1]))&&r.year===r.start_year&&r.start_year===r.valid_years[0]&&r.end_year===r.valid_years.at(-1),'exact observed years '+name);
+   check(Array.isArray(r.coords)&&r.coords.length===2&&r.coords.every(point)&&!eq(r.coords[0],r.coords[1]),'named endpoint references '+name);
+   check(!r.crosses_antimeridian&&!r.voyage_id&&Array.isArray(r.segments)&&r.segments.length>0&&r.segments.every(seg=>Array.isArray(seg)&&seg.length>=2&&seg.every(point)&&seg.slice(1).every((p,i)=>!eq(p,seg[i])&&Math.abs(p[1]-seg[i][1])<=180)),'explicit segment geometry '+name);
+   check(uniq(r.source_ids)&&r.source_ids.length>0&&r.source_ids.every(s=>sources.has(s)),'local source references '+name);
+   check(Array.isArray(r.observations)&&r.observations.every(o=>exactYear(r,o.year)&&text(o.vessel)&&text(o.locator)&&r.source_ids.includes(o.source_id))&&new Set(r.observations.map(o=>o.vessel.trim().toLowerCase())).size>=2&&r.valid_years.every(y=>r.observations.some(o=>o.year===y)),'multi-vessel cross-year evidence '+name);
+   const gaps=r.gap_notes||[];
+   check(Array.isArray(gaps),'gap notes '+name);
+   const expected=[];
+   for(let i=0;i<r.segments.length-1;i++){
+    const a=r.segments[i].at(-1),b=r.segments[i+1][0];
+    if(eq(a,b))continue;
+    check(Math.abs(a[1]-b[1])<=180,'dateline needs separate reviewed geometry '+name);
+    expected.push(i);
+    const found=gaps.filter(g=>g.after_segment===i);
+    check(found.length===1&&eq(found[0].from,a)&&eq(found[0].to,b)&&text(found[0].reason)&&r.note.includes(found[0].reason)&&Array.isArray(found[0].source_ids)&&found[0].source_ids.length>0&&found[0].source_ids.every(s=>r.source_ids.includes(s)),'explicit gap '+name+i);
+   }
+   check(gaps.length===expected.length,'extraneous gaps '+name);
+   if(r.geometry_status==='continuous_inferred_trade_corridor'){
+    check(r.segments.length===1&&gaps.length===0&&text(r.cartographic_note)&&r.geometry_precision==='inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions'&&r.certainty==='documented_recurring_endpoint_relationship_inferred_corridor_geometry','continuous inferred corridor: one uninterrupted geometry, audit metadata, no gaps '+name);
+   }
+   check(uniq(r.related_event_ids)&&r.related_event_ids.every(v=>id(v)&&hasEvent(v)),'related events '+name);
+   check(Array.isArray(r.story_links)&&r.story_links.length>0&&r.story_links.every(l=>id(l.story_id)&&id(l.section_id)&&exactYear(r,l.year))&&uniq(r.story_links.map(l=>l.story_id+'|'+l.section_id)),'section links and observed years '+name);
+   check(r.story_entry_event_id===undefined&&r.story_id===undefined,'legacy single-voyage entry fields '+name);
+  }
+  return doc;
+ }
+ // A reference may be recorded before a story is approved; it is never exposed
+ // by the reader until the independently registered published story permits it.
+ async function verifySections(doc,fetcher){
+  if(!doc.routes.length)return doc;
+  const response=await fetcher('data/stories/serial/index.json',{cache:'no-store'});
+  check(response.ok,'serial manifest');
+  const manifest=await response.json();
+  check(manifest.schema==='atlas-serial-stories-v1','serial schema');
+  const topics=new Map((manifest.topics||[]).map(t=>[t.id,t]));
+  const articles=new Map();
+  for(const r of doc.routes){
+   check(r.story_links.some(l=>{const t=topics.get(l.story_id);return t?.status==='published'&&t.publication_review==='approved'&&t.public_preview!==true;}),'no published approved story '+r.id);
+   for(const l of r.story_links){
+   const topic=topics.get(l.story_id);
+   check(topic&&/^data\/stories\/serial\/[a-z0-9-]+\.json$/.test(topic.article_file),'unknown story '+l.story_id);
+   if(!articles.has(topic.id)){
+    const res=await fetcher(topic.article_file,{cache:'no-store'});
+    check(res.ok,'article unavailable '+topic.id);
+    const a=await res.json();
+    check(a.id===topic.id&&Array.isArray(a.sections),'article ID '+topic.id);
+    articles.set(topic.id,new Set(a.sections.map(s=>s.id)));
+   }
+   check(articles.get(topic.id).has(l.section_id),'unknown section '+l.story_id+'/'+l.section_id);
+   }
+  }
+  return doc;
+ }
+ return Object.freeze({schema,validate,verifySections,exactYear});
+});
