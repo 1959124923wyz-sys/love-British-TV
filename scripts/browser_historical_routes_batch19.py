@@ -5,6 +5,7 @@ and timeline interactions use real Playwright pointer or touchscreen input.
 import json, os, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from public_route_reader_expectations import public_facts, assert_public_route_copy
 from audit_historical_routes_batch03_water import coasts
 from route_continuity_expectations import expected_display_geometry
 MODE=sys.argv[1]
@@ -190,7 +191,9 @@ def run(browser,mobile):
         p.wait_for_function("(id)=>atlasStoryBridge.selectedEventId()===id",arg=rid)
         p.locator('#dossierBody h2').wait_for(state='visible')
         text=p.locator('#dossierBody').inner_text()
-        missing=[f for f in facts if f not in text]
+        expected = public_facts(rid, facts) if MODE == 'candidate' else facts
+        missing=[f for f in expected if f not in text]
+        if MODE == 'candidate': assert_public_route_copy(text)
         assert not missing,(MODE,device,rid,missing,text)
         if rid in NEW:
             assert p.locator('#dossierBody [data-story-open]').count()==0

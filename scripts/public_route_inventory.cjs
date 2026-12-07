@@ -15,12 +15,13 @@ const digest=o=>crypto.createHash('sha256').update(JSON.stringify(stable(o))).di
 const routeKey=r=>JSON.stringify([r.id,r.coords,r.segments||null,r.source_ids||[]]);
 const paths=ref=>(ref?cmd('ls-tree','-r','--name-only',ref,'data'):cmd('ls-files','--cached','--others','--exclude-standard','data')).trim().split('\n').filter(p=>p.endsWith('.json'));
 function inventory(ref){
- const files=[],sources=new Map(),rows=[];
+ const files=[],sources=new Map(),sourceURLs=new Map(),rows=[];
  for(const p of [...new Set(paths(ref))].sort()){
   const d=JSON.parse(ref?old(p):fs.readFileSync(p,'utf8'));
   if(!d||typeof d!=='object'||Array.isArray(d))continue;
   if(Array.isArray(d.sources))for(const s of d.sources)if(s&&typeof s.id==='string'){
    if(!sources.has(s.id))sources.set(s.id,new Set());sources.get(s.id).add(digest(s));
+   if(typeof s.url==='string'&&s.url){if(!sourceURLs.has(s.id))sourceURLs.set(s.id,new Set());sourceURLs.get(s.id).add(s.url);}
   }
   if(!Array.isArray(d.routes))continue;
   files.push({p,d});
@@ -33,13 +34,14 @@ function inventory(ref){
    const local=new Map((Array.isArray(d.sources)?d.sources:[]).filter(s=>s&&typeof s.id==='string').map(s=>[s.id,s]));
    const source_refs=(Array.isArray(r.source_ids)?r.source_ids:[]).map(id=>[id,local.has(id)?[digest(local.get(id))]:[...(sources.get(id)||[])].sort()]);
    const key=routeKey(r);
+   const source_urls_by_id=(r.source_ids||[]).map(id=>[id,local.get(id)?.url?[local.get(id).url]:[...(sourceURLs.get(id)||[])].sort()]);
    const fingerprint=digest({r,source_refs});
    const oldGeometry=r.voyage_id==='drake-circumnavigation-1577-1580'?geo.routeGeometryForWorldWrap(r):r.segments?.length?r.segments:r.coords;
    const geometry=ref?oldGeometry:geo.routeGeometryForDisplay(r);
    const approved=fixture[r.id];
    const reviewed=approved&&approved.path===p&&JSON.stringify(r.segments)===JSON.stringify(approved.before)&&JSON.stringify(r.source_ids)===JSON.stringify(approved.source_ids);
    const existingGap=gaps[r.id]||null;
-   rows.push({path:p,id:r.id,route:r,key,fingerprint,geometry,source_refs,route_only:d.scope==='route_dossiers_only',reviewed:!!reviewed,existing_gap:existingGap,display_note:ref?String(r.note||''):geo.routeDisplayNote(r)});
+   rows.push({path:p,id:r.id,route:r,key,fingerprint,geometry,source_refs,source_urls_by_id,route_only:d.scope==='route_dossiers_only',reviewed:!!reviewed,existing_gap:existingGap,display_note:ref?String(r.note||''):geo.routeDisplayNote(r)});
   }
  }
  return rows;
