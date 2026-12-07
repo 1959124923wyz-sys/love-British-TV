@@ -63,6 +63,8 @@ function assertPublishedCopy(path,oldRaw,actualRaw){
    const expected=expectedData(path,oldRaw),actual=JSON.parse(actualRaw);
    h.restoreArticle(actual);
    let restored=actual;
+   const lisbon=require('./lisbon_release_expectations.cjs');
+   if(path===lisbon.delta.article_file&&!expected.topic_source_claims.some(c=>c.claim_id===lisbon.delta.append_claim.claim_id)) restored=lisbon.restoreArticle(restored);
    const lr38=require('./lr38_release_expectations.cjs');
    if(path===lr38.delta.article_file&&!expected.topic_source_claims.some(c=>c.claim_id===lr38.delta.append_claim.claim_id)){
     restored=lr38.restoreArticle(restored);

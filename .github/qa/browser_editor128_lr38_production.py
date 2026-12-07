@@ -20,6 +20,18 @@ RESULTS=[]
 FAILURES=[]
 d=DELTAS[TARGET]
 F={'catalog':json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8')),'articles':{d['article_file']:json.loads(Path(d['article_file']).read_text(encoding='utf-8'))}}
+# Exact separately fixed Lisbon increment; original baselines never contained it.
+import hashlib
+_lisbon_raw=Path('.github/qa/editor129-lisbon-evidence.json').read_bytes()
+assert hashlib.sha1(b'blob '+str(len(_lisbon_raw)).encode()+b'\0'+_lisbon_raw).hexdigest()=='089d144f9ac7ad59b3cd34e2493936cc56e767e7'
+LISBON=json.loads(_lisbon_raw)['registry'][0]
+_lisbon_rows=[r for r in F['catalog']['routes'] if r['id']=='LR38-LISBON']
+if _lisbon_rows:
+    assert _lisbon_rows==[LISBON['route']]
+    assert [s for s in F['catalog']['sources'] if s['id'] in {q['id'] for q in LISBON['sources']}]==LISBON['sources']
+    ALL_IDS.add('LR38-LISBON')
+    SELECTED.add('LR38-LISBON');PUBLISHED.add('LR38-LISBON');ROUTES['LR38-LISBON']=LISBON['route']
+    YEARS=sorted(set(YEARS)|{1792,1793,1794,1819,1820,1821,1833,1834,1835})
 LIVE={'routes':[r for r in F['catalog']['routes'] if r['id'] not in SELECTED]}
 OLD_IDS={r['id'] for r in LIVE['routes']}
 assert OLD_IDS==PUBLISHED-SELECTED
