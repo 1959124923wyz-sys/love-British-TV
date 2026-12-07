@@ -22,9 +22,11 @@ for(let i=2;i<=18;i++){const p='data/historical-routes-batch'+String(i).padStart
 const p='data/stories/serial/chronology-1860-1869.json';assert.equal(read(p),old(p));const era=JSON.parse(read(p));assert(!era.routes.some(v=>/great.eastern|transatlantic.*cable/i.test(v.id+' '+v.name)));
 for(const p of cp.execFileSync('git',['ls-files','data/stories/serial'],{encoding:'utf8'}).trim().split('\n')){
  // Only the exact T26 finance/humen editorial candidate from #841 is additionally allowed.
- // Every other serial file, including the unpublished crisis, remains byte-identical.
+ // Add only the exact LR04 T03 joint article; every other serial file remains byte-identical.
  if(p==='data/stories/serial/e19-t26-opium-wars-china-treaty-ports-1839-1899.json'&&read(p)!==old(p)){
   assert.equal(cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),'e036e9ed51e962849c3a4c9d68b518635a71e2f1',p+' exact #841 T26 article');
+ }else if(p==='data/stories/serial/e19-t03-indian-indenture-plantation-labour-1834-1899.json'&&read(p)!==old(p)){
+  assert.equal(cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),'44ca70d554ddeec7577a3af16cc65a7223edc447',p+' exact LR04 T03 joint article');
  }else assert.equal(read(p),old(p),p);
 }
 assert.deepEqual(r.gap_notes[0].from,r.segments[0].at(-1));assert.deepEqual(r.gap_notes[0].to,r.segments[1][0]);assert(require('../js/voyage-geometry.js').routeDisplayNote(r).includes(r.gap_notes[0].reason));assert(!r.note.includes('7月28日对公众营业')&&!r.date_label.includes('28日公众营业'));assert(!r.note.includes('42度29分40秒'));assert(!('story_id' in r)&&!('story_entry_event_id' in r)&&!('port_calls' in r));
