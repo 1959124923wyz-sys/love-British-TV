@@ -3,10 +3,12 @@ const base='92cc950b6d5fdcddef1ca8e5f1852504e2c6e5aa';
 const load=p=>JSON.parse(fs.readFileSync(p,'utf8')),old=p=>JSON.parse(execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}));
 const paths=['data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json','data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json'];
 const own=new Set([...paths,'scripts/test_phosphate_reader_edit.cjs','scripts/browser_phosphate_reader_edit.py','.github/workflows/phosphate-reader-edit.yml']);
-const editor97=require('./editor97_exact_copy.cjs'),release='622c76b7a562f7ef13a332515e6e98ace94c413f',takeover='9459586dab8b274e7c15155bc329fb4346f6a4ec';
+const editor97=require('./editor97_exact_copy.cjs'),release='622c76b7a562f7ef13a332515e6e98ace94c413f',isolated='a3e4e55e9c66ddd2e491cb2d3ae05b9b68218908',takeover='9459586dab8b274e7c15155bc329fb4346f6a4ec';
 execFileSync('git',['merge-base','--is-ancestor',release,takeover]);
+execFileSync('git',['merge-base','--is-ancestor',isolated,release]);
 const published=p=>editor97.snapshot(release,p);
-const changed=execFileSync('git',['diff','--name-only',base,release],{encoding:'utf8'}).trim().split('\n');assert(changed.every(p=>own.has(p)),changed.join(', '));assert(paths.every(p=>changed.includes(p)));
+for(const path of paths)assert.deepEqual(published(path),editor97.snapshot(isolated,path),'#813 merged article equals exact isolated candidate');
+const changed=execFileSync('git',['diff','--name-only',base,isolated],{encoding:'utf8'}).trim().split('\n');assert.deepEqual(new Set(changed),own,'exact isolated #813 changed-path set');
 const idxPath='data/stories/serial/index.json',idx=load(idxPath);assert.deepEqual(published(idxPath),old(idxPath));assert.deepEqual(idx,editor97.snapshot(takeover,idxPath));
 const events=new Map();for(let y=1900;y<2000;y+=10){const p='data/stories/serial/chronology-'+y+'-'+(y+9)+'.json';for(const e of load(p).events)events.set(e.id,e);}
 const union=new Set(),results=[];

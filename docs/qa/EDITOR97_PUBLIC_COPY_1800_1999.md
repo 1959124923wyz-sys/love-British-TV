@@ -68,3 +68,7 @@ T31原正文去锚语法不足3000字，第二轮暂缓；此轮仅依据该篇�
 - e20-t097-britain-colonial-migration-nationality-entry-1948-1999.json：2 处，正文 3010 字
 
 暂未改：[["e19-t15-indian-uprising-reprisals-1857-1859.json","body below 3000",2826],["e20-t047-tanganyika-land-sisal-meru-petition-1916-1961.json","sections.11.heading","nonunique or anchor"],["e20-t098-collections-provenance-and-restitution-1900-1999.json","body below 3000",2988]]。公开初稿权限原样保留。
+
+## 真实 CI 前一轮及磷矿历史路径修正
+
+f12cc630 的 run 47776809765：desktop-before-after 成功；exact-and-inventory 中73处精确数据和 T19/T20/T31/T38 全部通过；随后磷矿保护失败，因为 #813 的合并提交 622c76b 含并行航线变更。通过 GitHub compare 核实原始独立候选 a3e4e55e9c66ddd2e491cb2d3ae05b9b68218908 相对 92cc950 恰好变更原有五个文件。现仅将历史隔离路径检查固定在此 SHA，另验证合并版本两篇文章与原候选全对象一致；当前全文仍对正式9459586逐字段核对。未放松门槛。
