@@ -40,3 +40,35 @@ jobs:
             browser-smoke-results/public-route-pointer-results.json
             browser-smoke-results/public-route-*.png
           if-no-files-found: warn
+
+  long-route-reader:
+    # Separate job: the existing coast and actual-public-catalog gate remains mandatory.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Long-running route schema, linked sections, exact observed years and negative controls
+        run: |
+          node .github/qa/test_long_route_contract.cjs
+          node scripts/test_chronology.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python3 -m pip install --quiet playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Isolated fixture with real desktop mouse and simulated desktop touchscreen
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/long-route-reader-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          python3 .github/qa/browser_long_route_reader.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: long-route-reader-isolated-qa
+          path: browser-smoke-results/long-route-*
+          if-no-files-found: warn
