@@ -15,14 +15,33 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          persist-credentials: false
-      - name: Verify only the two articles and independent QA changed
+          persist-credentials: true
+      - name: Verify immutable original Gulf release and exact current article conservation
         env:
-          ATLAS_EDITOR_BASE: ${{ github.event.pull_request.base.sha }}
+          ATLAS_EDITOR_BASE: '9f913d01e4278a5c1b5e51be93d965d51d09f653'
+          GULF_ORIGINAL_HEAD: '6a30a37fd60f46fbb8402747c3dc879211544a4f'
+          GULF_RELEASE: '34f60a3b911d19239e52cbaa66cef68a5d7d92cf'
         run: |
-          git diff --name-only "$ATLAS_EDITOR_BASE" HEAD | sort > /tmp/gulf-changes
+          # The four-file scope belongs to the original #803 candidate, not every later PR.
+          for sha in "$ATLAS_EDITOR_BASE" "$GULF_ORIGINAL_HEAD" "$GULF_RELEASE"; do
+            git cat-file -e "$sha^{commit}" 2>/dev/null || git fetch --no-tags origin "$sha"
+          done
+          git merge-base --is-ancestor "$GULF_RELEASE" HEAD
+          git diff --name-only "$ATLAS_EDITOR_BASE" "$GULF_ORIGINAL_HEAD" | sort > /tmp/gulf-changes
           printf '%s\n' 'data/stories/serial/e19-gulf-maritime-treaty-1820-1823.json' 'data/stories/serial/e19-t24-aden-gulf-oman-persian-war-1809-1899.json' 'scripts/test_gulf_encyclopedia_integrity.cjs' '.github/workflows/gulf-encyclopedia-integrity.yml' | sort > /tmp/gulf-allowed
           diff -u /tmp/gulf-allowed /tmp/gulf-changes
+          node - <<'JS'
+          const fs=require('node:fs'),cp=require('node:child_process'),A=require('node:assert/strict');
+          const editor97=require('./scripts/editor97_exact_copy.cjs');
+          const from=(sha,p)=>cp.execFileSync('git',['show',sha+':'+p],{encoding:'utf8',maxBuffer:20*1024*1024});
+          const p='data/stories/serial/e19-gulf-maritime-treaty-1820-1823.json',q='data/stories/serial/e19-t24-aden-gulf-oman-persian-war-1809-1899.json',test='scripts/test_gulf_encyclopedia_integrity.cjs';
+          for(const path of [p,q,test])A.equal(from(process.env.GULF_ORIGINAL_HEAD,path),from(process.env.GULF_RELEASE,path),'original publication exact content: '+path);
+          for(const path of [p,test])A.equal(fs.readFileSync(path,'utf8'),from(process.env.GULF_RELEASE,path),'untouched Gulf payload/test: '+path);
+          const published=from(process.env.GULF_RELEASE,q);
+          A.equal(fs.readFileSync(q,'utf8'),editor97.expectedRaw(q,published),'only pinned T24 reader text may change');
+          A.deepEqual(JSON.parse(fs.readFileSync(q,'utf8')),editor97.expectedData(q,JSON.parse(published)));
+          console.log('PASS #803 original four paths and exact two T24 reader fields; original Gulf article and test intact');
+          JS
           node scripts/test_gulf_encyclopedia_integrity.cjs
           node scripts/test_19c_t24.cjs
           node scripts/test_serial_story_contract.js
