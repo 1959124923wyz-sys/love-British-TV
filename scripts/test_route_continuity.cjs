@@ -10,7 +10,7 @@ assert.equal(Object.keys(gaps).length,14);
 const old=p=>cp.execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
 const changed=cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n');
 assert(!changed.some(p=>p.startsWith('data/')),'No historical dataset, map border, event or approval changes');
-const allowed=new Set(['app.js','index.html','js/voyage-geometry.js','docs/research/ROUTE_CONTINUITY_GEOMETRY_20261207.json','docs/research/ROUTE_CONTINUITY_REVIEW_20261207.md','scripts/route_continuity_expectations.py','scripts/test_route_continuity.cjs','scripts/audit_route_continuity_water.py','scripts/browser_route_continuity.py','.github/workflows/route-continuity-92.yml','scripts/test_historical_routes_batch18.cjs',...Array.from({length:15},(_,i)=>'scripts/browser_historical_routes_batch'+String(i+4).padStart(2,'0')+'.py')]);
+const allowed=new Set(['app.js','index.html','js/voyage-geometry.js','docs/research/ROUTE_CONTINUITY_GEOMETRY_20261207.json','docs/research/ROUTE_CONTINUITY_REVIEW_20261207.md','scripts/route_continuity_expectations.py','scripts/test_route_continuity.cjs','scripts/audit_route_continuity_water.py','scripts/browser_route_continuity.py','.github/workflows/route-continuity-92.yml','scripts/test_historical_routes_batch18.cjs','scripts/test_historical_routes_batch10.cjs','scripts/audit_historical_routes_batch03_water.py',...Array.from({length:15},(_,i)=>'scripts/browser_historical_routes_batch'+String(i+4).padStart(2,'0')+'.py')]);
 assert(changed.every(p=>allowed.has(p)),changed.join(','));
 for(const [id,e] of Object.entries(fixture)){
  const d=JSON.parse(old(e.path)),route=d.routes.find(r=>r.id===id);
@@ -38,6 +38,18 @@ for(const r of all){
  if(gaps[r.id])assert(geo.routeDisplayNote(r).startsWith(gaps[r.id]),r.id);
  console.log('ROUTE-28',r.id,fixture[r.id]?'JOIN':gaps[r.id]?'RETAIN-EVIDENCE-GAP':'RETAIN-EXISTING');
 }
+// Real repository topology: date-line-crossing non-polar rings must not
+// span the globe. Keep non-crossing polygons and polar closure unchanged.
+const top=JSON.parse(fs.readFileSync('data/natural-earth-land-110m.topojson','utf8'));
+const arcs=top.arcs.map(arc=>{let x=0,y=0;return arc.map(([dx,dy])=>{x+=dx;y+=dy;return [x*top.transform.scale[0]+top.transform.translate[0],y*top.transform.scale[1]+top.transform.translate[1]];});});
+const ring=refs=>refs.flatMap((r,i)=>{const a=r>=0?arcs[r]:arcs[~r].slice().reverse();return i?a.slice(1):a;});
+const raw=top.objects.land.arcs.map(p=>p.map(ring));
+const feature={type:'Feature',geometry:{type:'MultiPolygon',coordinates:raw}};
+const fixed=geo.landGeometryForWorldSeam(feature).geometry.coordinates;
+assert.equal(raw.length,125);assert.equal(fixed.length,128);
+const wrapJumps=polys=>polys.flatMap(p=>p.filter(r=>r.some((a,i)=>i&&Math.abs(a[0]-r[i-1][0])>180)));
+assert.equal(wrapJumps(raw).length,4);assert.equal(wrapJumps(fixed).length,1);
+assert.deepEqual(wrapJumps(fixed)[0],raw[7][0],'polar cap closure unchanged');
 const app=fs.readFileSync('app.js','utf8');new vm.Script(app);
 assert(app.includes('routeGeometryForDisplay(r)'));
 assert.equal((app.match(/smoothFactor:routeSmooth/g)||[]).length,3);
