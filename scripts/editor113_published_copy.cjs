@@ -1,0 +1,72 @@
+'use strict';
+// Only reviewed, already published leaf edits from #865 and #862.
+// The original per-batch baseline is never replaced by a later tree.
+const assert=require('node:assert/strict'),cp=require('node:child_process'),fs=require('node:fs');
+const git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024});
+const merges=[
+ ['c875028a1b2447b3b9c614d28c36cb129874a095','9820f5e91b79411517f3a84370f293d1d09073cf'],
+ ['9820f5e91b79411517f3a84370f293d1d09073cf','034a56e0e5bbf421ff77403a67cfc5e93f5a6fe6']
+];
+const isData=p=>/^data\/(?:atlas-\d{4}-\d{4}|stories\/serial\/[^/]+)\.json$/.test(p);
+const releases=merges.filter(([,to])=>cp.spawnSync('git',['merge-base','--is-ancestor',to,'HEAD']).status===0)
+ .map(([from,to])=>({from,to,paths:new Set(git('diff','--name-only',from,to,'--','data').trim().split('\n'))}));
+const allowed=loc=>/^(?:events\.\d+\.(?:name|description|short_description|date_label)|sources\.\d+\.(?:label|title|publisher)|title|subtitle|lead|sections\.\d+\.(?:heading|paragraphs\.\d+)|geography_guide\.(?:summary|places\.\d+\.(?:label|note)))$/.test(loc.join('.'));
+const anchors=s=>s.match(/\[\[[^|\]]+(?=\||\]\])/g)||[];
+function changes(a,b,loc=[],out=[]){
+ if(Object.is(a,b))return out;
+ if(a&&b&&typeof a==='object'&&typeof b==='object'){
+  assert.equal(Array.isArray(a),Array.isArray(b),loc.join('.'));
+  assert.deepEqual(Object.keys(a),Object.keys(b),'Published structure changed '+loc.join('.'));
+  for(const k of Object.keys(a))changes(a[k],b[k],[...loc,k],out);
+ }else{
+  assert.equal(typeof a,'string',loc.join('.'));assert.equal(typeof b,'string',loc.join('.'));
+  assert(allowed(loc),'Non-reader field in approved diff: '+loc.join('.'));
+  assert.deepEqual(anchors(a),anchors(b),'Event links changed: '+loc.join('.'));
+  out.push({loc,before:a,after:b});
+ }
+ return out;
+}
+const cache=new Map();
+function edits(path){
+ if(!isData(path))return [];
+ if(!cache.has(path)){
+  const rows=[];
+  for(const {from,to,paths} of releases){
+   if(!paths.has(path))continue;
+   const before=JSON.parse(git('show',from+':'+path)),after=JSON.parse(git('show',to+':'+path));
+   for(const row of changes(before,after))rows.push({...row,from,to});
+  }
+  cache.set(path,rows);
+ }
+ return cache.get(path);
+}
+function expectedData(path,oldRaw){
+ const expected=JSON.parse(oldRaw);
+ for(const {loc,before,after} of edits(path)){
+  const obj=loc.slice(0,-1).reduce((v,k)=>v[k],expected),key=loc.at(-1);
+  assert(obj[key]===before||obj[key]===after,path+' unexpected original value '+loc.join('.'));
+  obj[key]=after;
+ }
+ return expected;
+}
+function assertPublishedCopy(path,oldRaw,actualRaw){
+ const rows=edits(path);
+ if(!rows.length){assert.equal(actualRaw,oldRaw,path);return;}
+ assert.deepEqual(JSON.parse(actualRaw),expectedData(path,oldRaw),path+' only #865/#862 exact reader leaf edits allowed');
+ console.log('APPROVED COPY',path,rows.length,'exact fields; all remaining fields preserved');
+}
+if(require.main===module){
+ const path='data/atlas-1610-1619.json';
+ const oldRaw=git('show',merges[1][0]+':'+path);
+ const candidate=fs.readFileSync(path,'utf8');
+ assert(edits(path).length>0);
+ assertPublishedCopy(path,oldRaw,candidate);
+ const row=edits(path)[0];
+ const bad=JSON.parse(candidate);const parent=row.loc.slice(0,-1).reduce((v,k)=>v[k],bad);parent[row.loc.at(-1)]+='UNREVIEWED';
+ assert.throws(()=>assertPublishedCopy(path,oldRaw,JSON.stringify(bad)));
+ for(const mutate of [d=>d.events[0].lat=999,d=>d.events[0].source_ids.push('UNREVIEWED'),d=>d.events[0].id='UNREVIEWED',d=>d.publication={approved:false},d=>d.routes.push({id:'UNREVIEWED'})]){
+  const wrong=JSON.parse(candidate);mutate(wrong);assert.throws(()=>assertPublishedCopy(path,oldRaw,JSON.stringify(wrong)));
+ }
+ console.log('PASS exact copy, unreviewed text, geography, source, event, publication and route negative controls');
+}
+module.exports={assertPublishedCopy,edits,expectedData};

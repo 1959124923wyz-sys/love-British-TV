@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const {assertPublishedCopy}=require('./editor113_published_copy.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),vm=require('node:vm');
 const base="4820cc824682f811f6444d2a63d0ecc6942a6958",read=p=>fs.readFileSync(p,'utf8'),old=p=>cp.execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
 assert.equal(cp.spawnSync('git',['merge-base','--is-ancestor',base,'HEAD']).status,0);
@@ -18,8 +19,8 @@ assert.equal(held.map_eligible,false);assert(!('segments' in held.route));assert
 const {assertArchiveAndReaderFacts}=require('./public_route_reader_expectations.cjs');
 assertArchiveAndReaderFacts(doc.routes[0],["Hesperus","1月29日","Sand-heads","第430页","德梅拉拉","Mss Eur F728","毛里求斯","5月5日","霍乱","人数","John Gladstone","留空","方向示意","不是船舶实际航迹"]);
 const r=doc.routes[0];
-assert.equal(read('data/stories/serial/index.json'),old('data/stories/serial/index.json'));
-assert.equal(read('data/stories/serial/chronology-1830-1839.json'),old('data/stories/serial/chronology-1830-1839.json'));
+assertPublishedCopy('data/stories/serial/index.json',old('data/stories/serial/index.json'),read('data/stories/serial/index.json'));
+assertPublishedCopy('data/stories/serial/chronology-1830-1839.json',old('data/stories/serial/chronology-1830-1839.json'),read('data/stories/serial/chronology-1830-1839.json'));
 assert(!('story_id' in r)&&!('story_entry_event_id' in r));
 async function load(d,ok=true,missing=false){
  const events=[{id:'old-event'},{id:"E19-GUI-1838-INDENTURE-ARRIVAL"}],route={id:'old-route'},source={id:'old-source'},warnings=[];

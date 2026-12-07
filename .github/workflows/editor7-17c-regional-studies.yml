@@ -21,6 +21,7 @@ jobs:
         with:
           fetch-depth: 0
       - run: node --check app.js
+      - run: node scripts/editor113_published_copy.cjs
       - run: node scripts/test_editor7_17c_regional_studies.js
       - run: node scripts/test_editor6_17c_spatial_batch01.js
       - run: node scripts/test_editor6_17c_batch01.js
