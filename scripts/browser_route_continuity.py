@@ -82,6 +82,11 @@ def run(browser,mobile):
             if q:break
         assert q,(rid,tag,device,'no actual unobstructed hit pixel')
         state=assert_svg(rid,g,water)
+        if tag.startswith('join'):
+            # Independently check the actual post-clipping path passes through
+            # the midpoint of the new edge, not just a nearby old line.
+            distance=p.evaluate("""([id,g,a,b])=>{const map=window.__eighteenthSpatialHost.map,l=window.__qaRoute(id,g,'atlas-voyage-schematic'),z=map.getZoom(),x=map.project(a,z),y=map.project(b,z),origin=map.getPixelOrigin(),q=L.point((x.x+y.x)/2-origin.x,(x.y+y.y)/2-origin.y);let best=Infinity;for(const s of l._parts||[])for(let i=1;i<s.length;i++)best=Math.min(best,L.LineUtil.pointToSegmentDistance(q,s[i-1],s[i]));return best;}""",[rid,g,a,b])
+            assert distance<=2,(rid,tag,'new edge missing after clipping',distance)
         if mobile:p.touchscreen.tap(q['x'],q['y'])
         else:p.mouse.click(q['x'],q['y'])
         p.wait_for_function("id=>atlasStoryBridge.selectedEventId()===id",arg=rid)
@@ -112,6 +117,10 @@ def run(browser,mobile):
             rid=r['id'];y=r['year'];jump(y)
             g=expected_display_geometry(r,MODE)
             p.wait_for_function("([id,g])=>!!window.__qaRoute(id,g)",arg=[rid,g])
+            # Compare snapshots from the same baseline geographic view, not
+            # the differing viewport left by the previous joined route.
+            a0,b0=centers(r.get('segments') or r['coords'])[0]
+            view(a0,b0,3)
             snapshot(y)
             # Actual world/region-scale click for every reviewed route in both viewports.
             open_at(r,g,centers(g),3,'overview',rid in FIXTURE)
@@ -135,6 +144,7 @@ def run(browser,mobile):
             near=[(a,b) for a,b in centers(g) if min(a[1],b[1])<=lon<=max(a[1],b[1])]
             assert near,lon
             open_at(DR,g,near,4,'seam'+str(lon))
+        view(DR['coords'][0],DR['coords'][0],3)
         snapshot(DR['year'])
         print('PASS',MODE,device,'28 routes, old controls and both seam sides',flush=True)
     except Exception:
