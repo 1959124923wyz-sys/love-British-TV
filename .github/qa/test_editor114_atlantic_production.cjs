@@ -14,8 +14,8 @@ const changed=cp.execFileSync('git',['diff','--name-only',s.base_sha,'HEAD','--'
 for(const p of ['app.js','js/long-route-contract.js'])assert.equal(fs.readFileSync(p,'utf8'),cp.execFileSync('git',['show','75fbc3c5bb6cf63b98840a7c16ee8df0ee38d5df:'+p],{encoding:'utf8',maxBuffer:32*1024*1024}),p+' fixed #872 production delta');
 const years={'LR08':[1675,1680,1697,1698,1708,1714],'LR09':[1700,1705,1744,1800],'LR05':[1750,1768],'LR06':[1744,1776,1799],'LR07':[1708,1714]};
 let checks=0,neg=0;
-for(const {route} of chosen){const live=doc.routes.find(x=>x.id===route.id);assert.deepEqual(live.valid_years,years[route.id]);assert(live.dash_only&&!live.territorial_claim&&!live.fill_authorized&&live.area_sqkm===null);
- for(let y=1497;y<=1999;y++){assert.equal(c.exactYear(live,y),years[route.id].includes(y));checks++;}
+for(const {route} of chosen){const selectedRoute=doc.routes.find(x=>x.id===route.id);assert.deepEqual(selectedRoute.valid_years,years[route.id]);assert(selectedRoute.dash_only&&!selectedRoute.territorial_claim&&!selectedRoute.fill_authorized&&selectedRoute.area_sqkm===null);
+ for(let y=1497;y<=1999;y++){assert.equal(c.exactYear(selectedRoute,y),years[route.id].includes(y));checks++;}
  for(const mut of [r=>r.publication_review='not_submitted',r=>r.observations.pop(),r=>r.coords[0][0]+=.1,r=>r.source_ids.pop(),r=>r.note+='UNREVIEWED']){const bad=structuredClone(live);mut(bad.routes.find(r=>r.id===route.id));assert.throws(()=>h.restoreCatalog(bad));neg++;}
 }
 const original=h.restoreCatalog(live);
