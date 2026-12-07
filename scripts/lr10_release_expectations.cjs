@@ -43,7 +43,7 @@ function removeCatalogDelta(doc,id){
  return old;
 }
 function restoreCatalogFor(doc,ids){
- const {all}=registry(),old=structuredClone(doc);
+ const {all}=registry(),old=require('./lr02_release_expectations.cjs').restoreCatalog(doc);
  assert.equal(new Set(ids).size,ids.length);
  for(const id of ids){const e=all.find(x=>x.route.id===id);assert(e,'unknown approved route '+id);
   removeOne(old.routes,'id',id,{...e.route,publication_review:'approved'},'route');

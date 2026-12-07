@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..');
 const load=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const topicID='E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS';
-const story=load('data/stories/serial/e19-t26-opium-wars-china-treaty-ports-1839-1899.json');
+const story=require('./lr02_release_expectations.cjs').restoreArticle(load('data/stories/serial/e19-t26-opium-wars-china-treaty-ports-1839-1899.json'));
 const index=load('data/stories/serial/index.json');
 const meta=index.topics.find(x=>x.id===topicID);
 assert(meta&&story.id===topicID&&meta.article_file.endsWith('e19-t26-opium-wars-china-treaty-ports-1839-1899.json'));

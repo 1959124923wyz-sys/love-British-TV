@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Real HTTP desktop mouse / desktop touch; no response interception."""
+import json,os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+E=json.loads(Path('.github/qa/editor123-lr02-fixed-evidence.json').read_text(encoding='utf-8'))
+R=E['route']; S=R['story_links'][0]['story_id']; P=R['segments'][0]
+OUT=Path('browser-smoke-results');OUT.mkdir(exist_ok=True)
+TOUCH=os.environ.get('ATLAS_DEVICE')=='touch'
+PIXEL="""([a,b])=>{const h=document.querySelector('#map [data-route-id="LR02"]'),rect=document.querySelector('#map').getBoundingClientRect(),m=window.__eighteenthSpatialHost.map,z=m.getZoom();if(!h||!h.getScreenCTM())return null;const x=m.project(a,z),y=m.project(b,z);for(const f of [.5,.4,.6,.3,.7,.2,.8]){const pos=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+pos.x),yy=Math.round(rect.top+pos.y);if(xx<=rect.left+8||xx>=rect.right-8||yy<=rect.top+8||yy>=rect.bottom-8||document.elementFromPoint(xx,yy)!==h)continue;const q=h.ownerSVGElement.createSVGPoint();q.x=xx;q.y=yy;if(h.isPointInStroke(q.matrixTransform(h.getScreenCTM().inverse())))return {x:xx,y:yy};}return null;}"""
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+    ctx=browser.new_context(viewport={'width':1780,'height':1020},has_touch=TOUCH,is_mobile=False)
+    p=ctx.new_page();p.set_default_timeout(30000)
+    def load(y,q='',base='http://127.0.0.1:8765/'):
+        p.goto(base+'?year='+str(y)+q,wait_until='domcontentloaded',timeout=90000)
+        p.wait_for_function("y=>document.getElementById('workspace').dataset.atlasReady==='true'&&atlasStoryBridge.currentYear()===y",arg=y,timeout=90000)
+    def click(s):
+        l=p.locator(s).first
+        l.tap() if TOUCH else l.click()
+    def point(q):
+        p.touchscreen.tap(q['x'],q['y']) if TOUCH else p.mouse.click(q['x'],q['y'])
+    def selected(y,r='LR02'):
+        p.wait_for_function("([y,r])=>atlasStoryBridge.currentYear()===y&&atlasStoryBridge.selectedEventId()===r",arg=[y,r])
+    def story():
+        p.locator(f'.major-story-article[data-story-id="{S}"]').wait_for(state='visible')
+        p.wait_for_function("""()=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-finance')?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}""")
+        t=p.locator('#story-section-finance').inner_text()
+        assert all(x in t for x in E['paragraphs'])
+        assert '11,000箱' in t
+        assert p.locator('#story-section-finance [data-long-route-jump="LR01"]').count()==1
+        assert p.locator('#story-section-finance [data-long-route-jump="LR02"]').count()==1
+    def roundtrip(y):
+        click(f'[data-long-route-id="LR02"][data-long-route-story="{S}"][data-long-route-section="finance"]')
+        story();click('.major-story-header [data-story-return]');selected(y)
+    def view(a,b):
+        if p.locator('#resetDossier').is_visible():click('#resetDossier')
+        p.evaluate("""([a,b])=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.fitBounds(L.latLngBounds([a,b]),{maxZoom:9,padding:[120,120],animate:false});}""",[a,b])
+        p.wait_for_timeout(250)
+    def hit(i,y):
+        a,b=P[i:i+2];view(a,b)
+        p.wait_for_function("()=>!!document.querySelector('#map [data-route-id=\"LR02\"]')")
+        q=None
+        for _ in range(60):
+            p.wait_for_function("()=>!window.__eighteenthSpatialHost.map._animatingZoom&&!window.__eighteenthSpatialHost.map._panAnim?._inProgress")
+            one=p.evaluate(PIXEL,[a,b]);p.wait_for_timeout(100);two=p.evaluate(PIXEL,[a,b])
+            if one and one==two:q=two;break
+        assert q,('no topmost physical pixel',i,y)
+        point(q);selected(y);roundtrip(y)
+    try:
+        load(1837,'&route=LR02',base='http://127.0.0.1:8766/')
+        old=p.evaluate('atlasStoryBridge.publicRouteAuditCatalog()')
+        assert not any(x['route']['id']=='LR02' for x in old)
+        assert not p.locator('#map [data-route-id="LR02"]').count()
+        load(1837)
+        cat=p.evaluate('atlasStoryBridge.publicRouteAuditCatalog()')
+        assert old==[x for x in cat if x['route']['id']!='LR02']
+        assert sum(x['route']['id']=='LR02' for x in cat)==1
+        assert p.evaluate("matchMedia('(pointer:coarse)').matches")==TOUCH
+        for y in (1836,1837,1838,1839,1840):
+            load(y)
+            for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
+                click('#'+mode)
+                for attr,n in [('data-route-id',1),('data-route-visual-id',1),('data-long-route-endpoint',2)]:
+                    assert p.locator(f'#map [{attr}="LR02"]').count()==n*int(y in (1837,1838)),(y,mode,attr)
+        for y in (1837,1838):
+            load(y)
+            for i in sorted({0,(len(P)-2)//2,len(P)-2}):hit(i,y)
+            for i in (0,1):
+                a,b=P[:2] if i==0 else P[-2:];view(a,b)
+                l=p.locator(f'#map [data-long-route-endpoint="LR02"][data-endpoint-index="{i}"]')
+                l.wait_for(state='visible')
+                q=l.evaluate("""e=>{const b=e.getBoundingClientRect();for(const f of [.5,.3,.7])for(const g of [.5,.3,.7]){const x=b.x+b.width*f,y=b.y+b.height*g;if(document.elementFromPoint(x,y)===e)return {x,y};}return null;}""")
+                assert q,(y,i,'endpoint occluded');point(q);selected(y);roundtrip(y)
+            load(y,'&route=LR02');selected(y)
+            p.reload(wait_until='domcontentloaded');selected(y)
+            p.screenshot(path=str(OUT/f'editor123-{y}-{TOUCH}-map.png'))
+        load(1839,'&story='+S+'&event=E19-OP-1839-CALCUTTA-AUCTIONS')
+        story();click('#story-section-finance [data-long-route-jump="LR02"]');selected(1838)
+        click('[data-story-back]');story()
+        click('#story-section-finance [data-long-route-jump="LR01"]');selected(1832,'LR01')
+        click('[data-story-back]');story()
+        p.screenshot(path=str(OUT/f'editor123-{TOUCH}-finance.png'))
+        load(1839,'&route=LR02');assert p.evaluate("atlasStoryBridge.selectedEventId()!=='LR02'")
+        print('PASS LR02 real desktop',TOUCH,flush=True)
+    except Exception:
+        p.screenshot(path=str(OUT/f'editor123-{TOUCH}-failure.png'))
+        raise
+    finally:
+        ctx.close();browser.close()
