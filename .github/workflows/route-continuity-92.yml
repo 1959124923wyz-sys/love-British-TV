@@ -1,0 +1,60 @@
+name: Route continuity 92 source and full browser review
+on:
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'index.html'
+      - 'js/voyage-geometry.js'
+      - 'docs/research/ROUTE_CONTINUITY_*'
+      - 'scripts/*route_continuity*'
+      - '.github/workflows/route-continuity-92.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: |
+          node scripts/test_route_continuity.cjs
+          for n in $(seq -w 1 18); do node scripts/test_historical_routes_batch$n.cjs; done
+          node scripts/test_voyage_routes.js
+          node scripts/test_serial_story_contract.js
+          node scripts/test_atlas_47_public_copy_guard.js
+  water-and-pointer:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python3 -m pip install --quiet playwright==1.51.0 basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python3 -m playwright install --with-deps chromium
+      - name: Full dataset audit and dual coast intersection
+        run: python3 scripts/audit_route_continuity_water.py
+      - name: Actual latest-main and candidate SVG, pointer, year, zoom and seam
+        run: |
+          baseline="$(mktemp -d)/site"
+          git worktree add --detach "$baseline" 16e2c144477b36b9ee69f936acde0dc01654f82f
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$baseline" >/tmp/route92-baseline.log 2>&1 &
+          bp=$!
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/route92-candidate.log 2>&1 &
+          cp=$!
+          trap 'kill "$bp" "$cp" 2>/dev/null || true; git worktree remove --force "$baseline"' EXIT
+          python3 scripts/browser_route_continuity.py baseline
+          python3 scripts/browser_route_continuity.py candidate
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: route92-exact-main-water-and-pointer
+          path: browser-smoke-results/route92-*
+          if-no-files-found: warn
