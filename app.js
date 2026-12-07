@@ -907,7 +907,9 @@ function renderPoints(){
    color:baseColor,weight:coastal?4.4:schematic?2.2:2.7,
    dashArray:coastal?'2 11':schematic?'3 10':'8 9',opacity:coastal?.7:.92,
    className:coastal?'atlas-merchant-coastline':'atlas-voyage-schematic'};
-  const routeGeometry=window.AtlasVoyageGeometry.routeGeometryForDisplay(r);
+  const routeGeometry=r.voyage_id==='drake-circumnavigation-1577-1580'
+   ? window.AtlasVoyageGeometry.routeGeometryForWorldWrap(r)
+   : window.AtlasVoyageGeometry.routeGeometryForDisplay(r);
    // A faint unbroken foundation joins historical endpoints without implying GPS.
    if(schematic&&!r.dash_only)L.polyline(routeGeometry,{renderer:voyageRenderer,pane:'voyagePane',smoothFactor:routeSmooth,
     color:baseColor,weight:2.4,opacity:.48,interactive:false,
