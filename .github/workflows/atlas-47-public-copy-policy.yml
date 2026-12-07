@@ -19,6 +19,8 @@ on:
       - 'scripts/browser_atlas_reader_copy.py'
       - 'scripts/public_reader_dom.py'
       - 'scripts/public_route_reader_expectations.py'
+      - 'scripts/public_route_reader_expectations.json'
+      - 'scripts/public_route_reader_expectations.cjs'
       - 'scripts/lint_atlas_47_frontend_copy.js'
       - '.github/workflows/atlas-47-public-copy-policy.yml'
       - 'AGENTS.md'
@@ -68,6 +70,7 @@ jobs:
   public-copy-policy-real-desktop:
     # Public shell sweep on every content/UI PR; the same gate is called by Pages.
     needs: public-copy-policy-static
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 65
     steps:
@@ -85,7 +88,8 @@ jobs:
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/atlas47-http.log 2>&1 &
           failures=0
-          python3 scripts/browser_atlas_reader_copy.py years || failures=$((failures+1))
+          python3 scripts/browser_atlas_reader_copy.py years &
+          year_pid=$!
           if [ "${{ github.event_name }}" = "pull_request" ] && [ "${{ needs.public-copy-policy-static.outputs.frontend_changed }}" != "true" ]; then
             python3 scripts/browser_atlas_reader_copy.py stories --changed-against "${{ github.event.pull_request.base.sha }}" || failures=$((failures+1))
           else
@@ -95,6 +99,7 @@ jobs:
             python3 scripts/browser_atlas_46_real_pointer.py || failures=$((failures+1))
             python3 scripts/browser_atlas_44_single_area_click.py || failures=$((failures+1))
           fi
+          wait "$year_pid" || failures=$((failures+1))
           test "$failures" -eq 0
       - name: Keep screenshots and final user-surface evidence
         if: always()
