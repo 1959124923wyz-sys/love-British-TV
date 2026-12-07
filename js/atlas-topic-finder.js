@@ -82,7 +82,14 @@ function visit(r){
  api.focusEvent(item);
  dialog.close();
  const body=byId('dossierBody'),heading=body?.querySelector('h2');
- if(heading){heading.tabIndex=-1;body.scrollTop=0;heading.focus({preventScroll:true});}
+ if(heading){
+  heading.tabIndex=-1;body.scrollTop=0;
+  // The existing narrow adapter clears inert on its next animation frame.
+  // Keep the newly opened archive as the focus destination, without stealing focus
+  // from a visitor who has already moved elsewhere.
+  const focus=()=>{if(heading.isConnected&&!workspace.classList.contains('dossier-collapsed')&&!heading.closest('[inert]')&&[document.body,open,heading].includes(document.activeElement))heading.focus({preventScroll:true});};
+  focus();requestAnimationFrame(()=>requestAnimationFrame(focus));
+ }
 }
 function draw(found){
  const nodes=found.map(r=>{

@@ -1,0 +1,60 @@
+name: Editor95 first reader journey QA
+on:
+  pull_request:
+    paths:
+      - 'js/atlas-topic-finder.js'
+      - 'css/atlas-topic-finder.css'
+      - '.github/qa/browser_editor95_reader_journey.py'
+      - '.github/workflows/editor95-reader-journey.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reader-journey:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify independent scope and unchanged evidence
+        run: |
+          node --check js/atlas-topic-finder.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          base='9459586dab8b274e7c15155bc329fb4346f6a4ec'
+          original=subprocess.check_output(['git','show',base+':index.html']).decode()
+          current=Path('index.html').read_text(encoding='utf-8')
+          assert current.replace('<link rel="stylesheet" href="css/atlas-topic-finder.css?v=20261207-1">\n','').replace('<script src="js/atlas-topic-finder.js?v=20261207-1"></script>\n','')==original
+          expected={'index.html','js/atlas-topic-finder.js','css/atlas-topic-finder.css','.github/qa/browser_editor95_reader_journey.py','.github/workflows/editor95-reader-journey.yml','docs/research/EDITOR95_FIRST_READER_JOURNEY_20261207.md'}
+          actual=set(subprocess.check_output(['git','diff','--name-only',base,'HEAD']).decode().splitlines())
+          assert actual==expected,(actual,expected)
+          print('PASS independent entry point: no historical, shared renderer, reader or release gate change')
+          PY
+          python3 scripts/validate_approved_ui.py
+          node scripts/test_atlas_47_public_copy_guard.js
+      - name: Install real browser
+        run: |
+          python3 -m pip install --quiet playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Baseline and candidate actual first-visit journeys
+        run: |
+          baseline="$(mktemp -d)/site"
+          git worktree add --detach "$baseline" 9459586dab8b274e7c15155bc329fb4346f6a4ec
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$baseline" >/tmp/editor95-base.log 2>&1 &
+          bp=$!
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/editor95-candidate.log 2>&1 &
+          cp=$!
+          trap 'kill "$bp" "$cp" 2>/dev/null || true; git worktree remove --force "$baseline"' EXIT
+          python3 .github/qa/browser_editor95_reader_journey.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor95-reader-journey-before-after
+          path: browser-smoke-results/reader-journey-*
+          if-no-files-found: warn
