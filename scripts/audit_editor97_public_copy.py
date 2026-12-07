@@ -21,7 +21,7 @@ blocked_events={eid for t in idx if t['id'] in deferred for eid in t.get('event_
 byfile=collections.defaultdict(list)
 for e in m['edits']:
     byfile[e['path']].append(e)
-qa={MAN,'docs/qa/EDITOR97_PUBLIC_COPY_1800_1999.md','scripts/audit_editor97_public_copy.py','scripts/browser_editor97_public_copy.py','.github/workflows/editor97-public-copy-1800-1999.yml','scripts/editor97_exact_copy.cjs','scripts/test_palawa_guide.cjs','scripts/test_indian_ocean_primary_767.cjs','scripts/test_historical_routes_batch01.cjs','scripts/test_t20_fiscal_reader_edit.cjs','.github/workflows/t074-child-migration-editorial.yml','.github/workflows/t20-fiscal-reader-edit.yml','scripts/test_19c_t19_t20_t31_t38.cjs','scripts/test_phosphate_reader_edit.cjs','.github/workflows/phosphate-reader-edit.yml'}
+qa={MAN,'docs/qa/EDITOR97_PUBLIC_COPY_1800_1999.md','scripts/audit_editor97_public_copy.py','scripts/browser_editor97_public_copy.py','.github/workflows/editor97-public-copy-1800-1999.yml','scripts/editor97_exact_copy.cjs','scripts/test_palawa_guide.cjs','scripts/test_indian_ocean_primary_767.cjs','scripts/test_historical_routes_batch01.cjs','scripts/test_t20_fiscal_reader_edit.cjs','.github/workflows/t074-child-migration-editorial.yml','.github/workflows/t20-fiscal-reader-edit.yml','scripts/test_19c_t19_t20_t31_t38.cjs','scripts/test_phosphate_reader_edit.cjs','.github/workflows/phosphate-reader-edit.yml','scripts/test_gambia_political_guide.cjs'}
 # Independent candidate based on formal release.
 release_base='9459586dab8b274e7c15155bc329fb4346f6a4ec'
 changed=set(git('diff','--name-only',release_base,'HEAD').splitlines())
@@ -41,7 +41,7 @@ for path,edits in byfile.items():
             assert expected['events'][int(loc[1])]['id']==e['event_id'] and e['event_id'] not in blocked_events
         else:
             assert re.fullmatch(r'data/stories/serial/e(?:19|20)-.*\.json',path)
-            assert (loc==['geography_guide','summary'] or
+            assert (loc==['lead'] or loc==['geography_guide','summary'] or
                     len(loc)==4 and loc[:2]==['geography_guide','places'] and key in {'label','note'} or
                     len(loc)==3 and loc[0]=='sections' and key=='heading' or
                     len(loc)==4 and loc[0]=='sections' and loc[2]=='paragraphs' or

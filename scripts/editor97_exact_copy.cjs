@@ -4,10 +4,10 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const main='b6d5e6ba943da7a963a674f4e082ff204c8e5eb2';
 const manifestPath='docs/qa/editor97-public-copy-1800-1999-exact-edits.json';
-const manifestBlob='30b2da7126bdcc2806712b58779963a004119045';
+const manifestBlob='89752dcac135c38756a9c36633ca066f12f2cedd';
 assert.equal(execFileSync('git',['hash-object',manifestPath],{encoding:'utf8'}).trim(),manifestBlob,'Editor97 exact allowance manifest changed');
 const manifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'));
-assert.equal(manifest.base,main);assert.equal(manifest.edits.length,117);
+assert.equal(manifest.base,main);assert.equal(manifest.edits.length,137);
 const gitText=(sha,p)=>execFileSync('git',['show',sha+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
 const snapshot=(sha,p)=>JSON.parse(gitText(sha,p));
 const mainData=p=>snapshot(main,p);
@@ -21,7 +21,7 @@ function expectedData(path,before){
    assert(loc.length===3&&loc[0]==='events'&&['name','description','short_description'].includes(key));
    assert.equal(out.events[Number(loc[1])].id,e.event_id);
   }else{
-   assert((loc[0]==='sections'&&(key==='heading'||loc[2]==='paragraphs'))||
+   assert((loc.length===1&&key==='lead')||(loc[0]==='sections'&&(key==='heading'||loc[2]==='paragraphs'))||
     (loc[0]==='geography_guide'&&['summary','label','note'].includes(key))||
     (loc[0]==='sources'&&key==='label'));
   }
@@ -35,9 +35,11 @@ function expectedData(path,before){
 function expectedRaw(path,before){
  let raw=before;
  for(const e of editsFor(path)){
-  const old=JSON.stringify(e.old);
+  let old=JSON.stringify(e.old),next=JSON.stringify(e.new);
+  // Preserve the evidence claim with the identical old heading.
+  if(path.endsWith('e20-t047-tanganyika-land-sisal-meru-petition-1916-1961.json')&&JSON.stringify(e.locator)===JSON.stringify(['sections','11','heading'])){old='"heading": '+old;next='"heading": '+next;}
   assert.equal(raw.split(old).length,2,path+' exact raw token must occur once');
-  raw=raw.replace(old,JSON.stringify(e.new));
+  raw=raw.replace(old,next);
  }
  assert.deepEqual(JSON.parse(raw),expectedData(path,JSON.parse(before)));
  return raw;
@@ -92,6 +94,6 @@ if(require.main===module){
  assert.throws(()=>expectedData(path,wrong),/old text must match/);
  const candidate=expectedData(path,b);candidate.events[Number(e.locator[1])].lat=999;
  assert.notDeepEqual(candidate,expectedData(path,b),'unauthorized coordinate mutation must fail');
- console.log('PASS Editor97 pinned 117 exact allowances, all other JSON conserved; negative old-text and coordinate controls');
+ console.log('PASS Editor97/103 pinned 137 exact allowances, all other JSON conserved; negative old-text and coordinate controls');
 }
 module.exports={main,gitText,snapshot,mainData,expectedData,expectedRaw,expectedFiscalTest,expectedFiscalWorkflow,expectedHoimaTest};

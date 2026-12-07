@@ -76,3 +76,10 @@ f12cc630 的 run 47776809765：desktop-before-after 成功；exact-and-inventory
 ## T51 旧段落最低长度回归
 
 运行 47778963821 的 primary-source-and-gis 在原测试第14行发现两段19及17字低于20字门槛。保持原测试不变，按该节已有Moore返乡研究及1864年FRUS外交回函的已记录史实展开为两段完整历史叙述。仅改同两处精确新值，仍共117处，无新增字段；所有T51段落本地数据检查≥20字。
+
+
+## 主编103 独立接力 #854
+
+固定继承 `1409545ef6682e42de419ca69634e003c2c212de`。原117条清单原样保留；新增 20 条，累计 137。只改五篇公开导语、T06交接、T08正文及三事件长短描述、T047标题和正文。T08依据已有19C-T08-A20-S02（FRUS 1894 d243，1894-07-13格雷沙姆致贝亚德）和19C-T08-A20-S03（联合国RIAA XXVIII pp.333–337，1897仲裁条约第I–V条及换约时间），保留真实历史争议。T047只改section heading，不改同值证据claim。新改正文去锚语法长度：{"e19-t36-egypt-sudan-conquest-1875-1899.json":5519,"e19-t41-matabeleland-conquest-cattle-chimurenga-1888-1899.json":7730,"e19-t40-southern-africa-mines-labour-war-1866-1899.json":5732,"e19-t34-gold-coast-asante-conquest-1844-1899.json":7095,"e19-t22-indian-frontier-expeditions-1861-1898.json":3569,"e19-t06-belize-guiana-timber-land-rights-1814-1893.json":4166,"e19-t08-falklands-guiana-boundary-1832-1899.json":3185,"e20-t047-tanganyika-land-sisal-meru-petition-1916-1961.json":3089}。所有来源、审批、锚点及非文案字段由固定精确清单回归核验。
+
+冈比亚旧专项47779787161第11行「待核」改为正向史实、七个来源URL、四事件年份、地理与填色许可检查，原段落、源对象及公开状态断言保留。首批航线47779787544 artifact 16042927927逐字段比较：24组22组相同，仅两设备1860 oldRoutes尾部新增LR04-MADRAS、LR04-CALCUTTA（11→13），368 rows、295 eventKeys均相同。已交A线#856 comment 7477152290，不改公共测试。#854固定版独立正文47779789636、T51 47779787682、preflight 47779787459均成功；新SHA以新CI为准。

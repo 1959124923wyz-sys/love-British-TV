@@ -41,7 +41,7 @@ for t in registry:
         assert ids,t['id']
         case_origins[t['id']]=ids[0]
 case_origins['E19-T31-EAST-AFRICA-COMPANY-PROTECTORATES-RAILWAY-1884-1899']='E19-T31-1893-C18-E01'
-event_cases=['E19-T07-1806-A41-E04','E19-IR-1861-LETTERKENNY-RELIEF-APPEALS','E19-T36-1882-C09-E03','E20-T017-PEAK04','E20-T047-MERU52','E20-T103-ELEC','E19-T31-1893-C18-E01']
+event_cases=['E19-T07-1806-A41-E04','E19-IR-1861-LETTERKENNY-RELIEF-APPEALS','E19-T36-1882-C09-E03','E20-T017-PEAK04','E20-T047-MERU52','E20-T103-ELEC','E19-T31-1893-C18-E01','E19-T08-1832-A11-E01','E19-T08-1840-A20-E01','E19-T08-1897-A20-E04']
 def hit(selector):
     def ready(_):
         el=d.find_element(By.CSS_SELECTOR,selector)
@@ -120,6 +120,12 @@ try:
                         assert any('NGA地名档案｜Diego Garcia环礁' in s['label'] and '既有T44' not in s['label'] for s in b['sources'])
                     if topic.startswith('E20-T081-'):
                         assert any('糖厂、移民证件与殖民公报' in h for h in b['headings'])
+                    if topic.startswith('E19-T08-'):
+                        assert '1897年6月14日' in b['text'] and '五十年' in b['text'] and '不能直接取当今国境线' not in b['text']
+                    if topic.startswith('E20-T047-'):
+                        assert '梅鲁土地争议与托管责任' in b['headings'] and '阿鲁沙地图点与史料边界' not in b['headings']
+                    if topic.startswith('E19-T06-'):
+                        assert '1861年6月1日英方发布交接文告' in b['text']
                     if topic.startswith('E19-T31-'):
                         assert '今霍伊马一带' in b['text'] and '仅作为现代地理参照' not in b['text']
                     if topic.startswith('E19-T45-'):
