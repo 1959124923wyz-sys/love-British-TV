@@ -30,10 +30,10 @@ jobs:
           node scripts/test_t20_fiscal_reader_edit.cjs
           node scripts/test_palawa_guide.cjs
           node scripts/test_indian_ocean_primary_767.cjs
-        env:
-          EDITOR97_INTEGRATED: ${{ github.event.pull_request.head.ref != 'editor97/public-copy-1800-1999-20261207' }}
           node scripts/test_atlas_47_public_copy_guard.js
           node scripts/lint_atlas_47_frontend_copy.js
+        env:
+          EDITOR97_INTEGRATED: ${{ github.event.pull_request.head.ref != 'editor97/public-copy-1800-1999-20261207' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
