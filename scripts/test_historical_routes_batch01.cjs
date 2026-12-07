@@ -75,6 +75,7 @@ if(descendant){
   const published=gitText(fiscalRelease,path);
   const expected=path==='data/stories/serial/chronology-1860-1869.json'?editor97.expectedRaw(path,published):
    path==='scripts/test_t20_fiscal_reader_edit.cjs'?editor97.expectedFiscalTest(published):
+   path==='scripts/test_19c_t19_t20_t31_t38.cjs'?editor97.expectedHoimaTest(published):
    path==='.github/workflows/t20-fiscal-reader-edit.yml'?editor97.expectedFiscalWorkflow(published):published;
   assert.equal(fs.readFileSync(path,'utf8'),expected,'Published #815 file changed outside exact Editor97 allowances: '+path);
  }

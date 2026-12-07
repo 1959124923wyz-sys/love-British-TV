@@ -67,6 +67,22 @@ const fiscalWorkflowPatch=["      - uses: actions/checkout@v4\n        with:\n  
 function expectedFiscalWorkflow(before){
  const [a,b]=fiscalWorkflowPatch;assert.equal(before.split(a).length,2);return before.replace(a,b);
 }
+// Exact byte transformation of the #815-published T19/T20/T31/T38 test.
+// Only the two manifest-pinned Hoima strings are added to the full-object comparator.
+const hoimaPatches=[
+  [
+    "  const expected=e.id===",
+    "  let expected=e.id==="
+  ],
+  [
+    "  assert.deepEqual(events.get(e.id),expected);",
+    "  if(e.id==='E19-T31-1893-C18-E01'){\n   expected={...e};\n   assert.equal(e.description,\"1893—1894年英方行政及地方盟军对布尼奥罗王国发动军事行动。史料涉及布尼奥罗王国的Mparo和霍伊马一带；霍伊马仅作为现代地理参照。 地方政治权力及居民生活发生变化，土地、人口迁移与资源征用成为后续争议的重要基础。\");\n   expected.description=\"1893—1894年英方行政及地方盟军对布尼奥罗王国发动军事行动。史料涉及布尼奥罗王国的Mparo，约在今霍伊马一带。地方政治权力及居民生活发生变化，土地、人口迁移与资源征用成为后续争议的重要基础。\";\n   assert.equal(e.short_description,\"1893—1894年英方行政及地方盟军对布尼奥罗王国发动军事行动。史料涉及布尼奥罗王国的Mparo和霍伊马一带；霍伊马仅作为现代地理参照。\");\n   expected.short_description=\"1893—1894年英方行政及地方盟军对布尼奥罗王国发动军事行动。史料涉及布尼奥罗王国的Mparo，约在今霍伊马一带。\";\n  }\n  assert.deepEqual(events.get(e.id),expected);"
+  ]
+];
+function expectedHoimaTest(before){
+ for(const [a,b] of hoimaPatches){assert.equal(before.split(a).length,2);before=before.replace(a,b);}
+ return before;
+}
 if(require.main===module){
  for(const path of new Set(manifest.edits.map(e=>e.path))){
   assert.deepEqual(JSON.parse(fs.readFileSync(path,'utf8')),expectedData(path,mainData(path)),path);
@@ -78,4 +94,4 @@ if(require.main===module){
  assert.notDeepEqual(candidate,expectedData(path,b),'unauthorized coordinate mutation must fail');
  console.log('PASS Editor97 pinned 73 exact allowances, all other JSON conserved; negative old-text and coordinate controls');
 }
-module.exports={main,gitText,snapshot,mainData,expectedData,expectedRaw,expectedFiscalTest,expectedFiscalWorkflow};
+module.exports={main,gitText,snapshot,mainData,expectedData,expectedRaw,expectedFiscalTest,expectedFiscalWorkflow,expectedHoimaTest};
