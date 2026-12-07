@@ -20,6 +20,13 @@ RESULTS=[]
 FAILURES=[]
 d=DELTAS[TARGET]
 F={'catalog':json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8')),'articles':{d['article_file']:json.loads(Path(d['article_file']).read_text(encoding='utf-8'))}}
+# LR02 is a separately fixed, approved increment absent from this historical baseline.
+LR02=json.loads(Path('.github/qa/editor123-lr02-fixed-evidence.json').read_text(encoding='utf-8'))
+lr02_rows=[r for r in F['catalog']['routes'] if r['id']=='LR02']
+if lr02_rows:
+    assert lr02_rows==[LR02['route']]
+    assert [s for s in F['catalog']['sources'] if s['id'] in {q['id'] for q in LR02['sources']}]==LR02['sources']
+    SELECTED.add('LR02');PUBLISHED.add('LR02');ROUTES['LR02']=LR02['route']
 LIVE={'routes':[r for r in F['catalog']['routes'] if r['id'] not in SELECTED]}
 OLD_IDS={r['id'] for r in LIVE['routes']}
 assert OLD_IDS==PUBLISHED-SELECTED
@@ -267,7 +274,7 @@ def run(browser,touch):
         assert [x for x in actual if x['route']['id'] not in ROUTES]==old_catalog,'old public route catalog changed'
         assert 'catalog' in fulfilled,fulfilled
         for rid,y in [('LR05',1750),('LR06',1744),('LR07',1708),('LR08',1680),('LR09',1700),('LR02',1839),('LR40',1690),('LR38',1676),('LR37',1676)]:
-            if rid in PUBLISHED:continue
+            if rid in PUBLISHED and not (rid=='LR02' and y==1839):continue
             load(y,'&route='+rid)
             assert p.locator(f'#map [data-route-id="{rid}"]').count()==0
             assert p.evaluate('id=>atlasStoryBridge.selectedEventId()!==id',rid)

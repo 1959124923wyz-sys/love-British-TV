@@ -74,13 +74,19 @@ def run(browser,touch):
         load(Y)
         assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
         catalog=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog().map(x=>x.route.id)")
-        assert ID in catalog and not any(x.startswith(('LR02','LR03')) for x in catalog)
+        lr02=json.loads(Path('.github/qa/editor123-lr02-fixed-evidence.json').read_text(encoding='utf-8'))['route']
+        published=[r for r in json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8'))['routes'] if r['id']=='LR02']
+        assert published in ([],[lr02])
+        assert ID in catalog and not any(x.startswith('LR03') or (x.startswith('LR02') and x!='LR02') for x in catalog)
+        assert catalog.count('LR02')==len(published)
         for y in [1829,1830,1831,1832,1833,1837,1838,1839]:
             jump(y)
             for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
                 click('#'+mode)
                 assert p.locator(f'#map [data-route-id="{ID}"]').count()==int(y in R['valid_years']),(name,y,mode)
                 assert p.locator(f'#map [data-long-route-endpoint="{ID}"]').count()==2*int(y in R['valid_years'])
+                assert p.locator('#map [data-route-id="LR02"]').count()==int(bool(published) and y in (1837,1838))
+                assert p.locator('#map [data-long-route-endpoint="LR02"]').count()==2*int(bool(published) and y in (1837,1838))
         jump(Y)
         # Actual physical pointer at both original cues, and four new mid-ocean/strait edges.
         for i in (0,1,10,15,21,len(EDGES)-1):

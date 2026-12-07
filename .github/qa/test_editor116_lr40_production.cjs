@@ -10,7 +10,8 @@ const fetcher=async p=>({ok:true,json:async()=>get(p)});
   assert.equal(read(p),cp.execFileSync('git',['show',up+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}),p+' exact upstream');
  }
  const result=await prepare({baselineContract:baseline.exports,contract:c,production,fixture:f,fetcher,oldApp:old('app.js'),app:read('app.js'),readerCopy:require('../../js/atlas-reader-copy.js'),baselineArticle:JSON.parse(old(d.article_file)),manifest:get('data/stories/serial/index.json')});
- const priorLive=h.removeCatalogDelta(live,'LR39');
+ const lr02=require('../../scripts/lr02_release_expectations.cjs');
+ const priorLive=h.removeCatalogDelta(lr02.restoreCatalog(live),'LR39');
  const priorArticle=h.removeArticleDelta(article,h.registry().all.find(x=>x.route.id==='LR39').delta);
  assert.deepEqual(priorLive,result.catalog);
  const approved=h.registry().all.find(x=>x.route.id==='LR40');
@@ -23,7 +24,7 @@ const fetcher=async p=>({ok:true,json:async()=>get(p)});
  for(const r of production.routes)assert.deepEqual(live.routes.find(x=>x.id===r.id),r);
  for(const p of ['data/stories/serial/index.json','js/history-stories.js','js/voyage-geometry.js','index.html'])assert.equal(read(p),old(p),p);
  const changed=cp.execFileSync('git',['diff','--name-only',base,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort();
- assert.deepEqual(changed,[cpth,d.article_file,'app.js','js/long-route-contract.js'].sort());
+ assert.deepEqual(changed,[cpth,d.article_file,'app.js','js/long-route-contract.js',...lr02.t26Changed(JSON.parse(old('data/stories/serial/e19-t26-opium-wars-china-treaty-ports-1839-1899.json')))].sort());
  c.validate(live);await c.verifySections(live,fetcher);
  const r=live.routes.find(r=>r.id==='LR40');
  assert.deepEqual(r.annual_records.map(o=>[o.year,o.value]),[[1690,57],[1691,78]]);
