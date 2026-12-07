@@ -19,6 +19,9 @@ jobs:
           fetch-depth: 0
       - run: |
           python3 scripts/audit_atlas46_editorial_copy.py
+          if [ "$EDITOR97_INTEGRATED" = true ]; then
+            git cat-file -e b64e5128fa234bce98191522c19208ca79fca21c^{commit} 2>/dev/null || git fetch --no-tags origin b64e5128fa234bce98191522c19208ca79fca21c
+          fi
           python3 scripts/audit_editor97_public_copy.py
           node scripts/editor97_exact_copy.cjs
           node scripts/test_20c_release_cohort_01.cjs
@@ -27,6 +30,8 @@ jobs:
           node scripts/test_t20_fiscal_reader_edit.cjs
           node scripts/test_palawa_guide.cjs
           node scripts/test_indian_ocean_primary_767.cjs
+        env:
+          EDITOR97_INTEGRATED: ${{ github.event.pull_request.head.ref != 'editor97/public-copy-1800-1999-20261207' }}
           node scripts/test_atlas_47_public_copy_guard.js
           node scripts/lint_atlas_47_frontend_copy.js
       - uses: actions/upload-artifact@v4

@@ -16,8 +16,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
-      - run: git fetch --no-tags --depth=1 origin e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e 8e6bbc537eb2f60d0f5730db38e2bcb807ac0b3f
+      - run: |
+          for sha in e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e 8e6bbc537eb2f60d0f5730db38e2bcb807ac0b3f c22b079b160f47df2de7d3746bd901b7c44bee5d; do
+            git cat-file -e "$sha^{commit}" 2>/dev/null || git fetch --no-tags origin "$sha"
+          done
       - run: |
           node scripts/test_t20_fiscal_reader_edit.cjs
           node scripts/test_19c_t19_t20_t31_t38.cjs

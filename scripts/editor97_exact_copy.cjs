@@ -62,6 +62,11 @@ function expectedFiscalTest(before){
  for(const [a,b] of fiscalPatches){assert.equal(before.split(a).length,2);before=before.replace(a,b);}
  return before;
 }
+// Specific #815 workflow checkout must contain the published ancestor; all other bytes remain fixed.
+const fiscalWorkflowPatch=["      - uses: actions/checkout@v4\n        with:\n          ref: ${{ github.event.pull_request.head.sha }}\n      - run: git fetch --no-tags --depth=1 origin e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e 8e6bbc537eb2f60d0f5730db38e2bcb807ac0b3f","      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n          ref: ${{ github.event.pull_request.head.sha }}\n      - run: |\n          for sha in e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e 8e6bbc537eb2f60d0f5730db38e2bcb807ac0b3f c22b079b160f47df2de7d3746bd901b7c44bee5d; do\n            git cat-file -e \"$sha^{commit}\" 2>/dev/null || git fetch --no-tags origin \"$sha\"\n          done"];
+function expectedFiscalWorkflow(before){
+ const [a,b]=fiscalWorkflowPatch;assert.equal(before.split(a).length,2);return before.replace(a,b);
+}
 if(require.main===module){
  for(const path of new Set(manifest.edits.map(e=>e.path))){
   assert.deepEqual(JSON.parse(fs.readFileSync(path,'utf8')),expectedData(path,mainData(path)),path);
@@ -73,4 +78,4 @@ if(require.main===module){
  assert.notDeepEqual(candidate,expectedData(path,b),'unauthorized coordinate mutation must fail');
  console.log('PASS Editor97 pinned 58 exact allowances, all other JSON conserved; negative old-text and coordinate controls');
 }
-module.exports={main,gitText,snapshot,mainData,expectedData,expectedRaw,expectedFiscalTest};
+module.exports={main,gitText,snapshot,mainData,expectedData,expectedRaw,expectedFiscalTest,expectedFiscalWorkflow};

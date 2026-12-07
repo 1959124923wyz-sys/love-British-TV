@@ -21,9 +21,20 @@ blocked_events={eid for t in idx if t['id'] in deferred for eid in t.get('event_
 byfile=collections.defaultdict(list)
 for e in m['edits']:
     byfile[e['path']].append(e)
-qa={MAN,'docs/qa/EDITOR97_PUBLIC_COPY_1800_1999.md','scripts/audit_editor97_public_copy.py','scripts/browser_editor97_public_copy.py','.github/workflows/editor97-public-copy-1800-1999.yml','scripts/editor97_exact_copy.cjs','scripts/test_palawa_guide.cjs','scripts/test_indian_ocean_primary_767.cjs','scripts/test_historical_routes_batch01.cjs','scripts/test_t20_fiscal_reader_edit.cjs','.github/workflows/t074-child-migration-editorial.yml'}
+qa={MAN,'docs/qa/EDITOR97_PUBLIC_COPY_1800_1999.md','scripts/audit_editor97_public_copy.py','scripts/browser_editor97_public_copy.py','.github/workflows/editor97-public-copy-1800-1999.yml','scripts/editor97_exact_copy.cjs','scripts/test_palawa_guide.cjs','scripts/test_indian_ocean_primary_767.cjs','scripts/test_historical_routes_batch01.cjs','scripts/test_t20_fiscal_reader_edit.cjs','.github/workflows/t074-child-migration-editorial.yml','.github/workflows/t20-fiscal-reader-edit.yml'}
 changed=set(git('diff','--name-only',base,'HEAD').splitlines())
-assert changed==set(byfile)|qa, (changed-set(byfile)-qa, (set(byfile)|qa)-changed)
+expected_paths=set(byfile)|qa
+# Keep the isolated path proof strict on #845. On a deliberately separate combined
+# PR the original isolated proof remains fixed; this specialist check owns only
+# its exact paths, and does not authorize the other editors' changes.
+if __import__('os').environ.get('EDITOR97_INTEGRATED')=='true':
+    isolated='b64e5128fa234bce98191522c19208ca79fca21c'
+    historical=set(git('diff','--name-only',base,isolated).splitlines())
+    assert historical==expected_paths-{'.github/workflows/t20-fiscal-reader-edit.yml'}, historical
+    assert expected_paths<=changed, expected_paths-changed
+    print('EDITOR97_INTEGRATION_OTHER_PATHS_NOT_CERTIFIED='+json.dumps(sorted(changed-expected_paths),ensure_ascii=False))
+else:
+    assert changed==expected_paths, (changed-expected_paths,expected_paths-changed)
 anchor=re.compile(r'\[\[[^\]]+\]\]')
 def val(obj,key):
     return obj[int(key)] if isinstance(obj,list) else obj[key]
