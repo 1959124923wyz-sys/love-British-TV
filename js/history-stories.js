@@ -223,7 +223,7 @@
   return r?.story_links.find(l=>l.story_id===story&&l.section_id===section)||null;
  }
  function routeChoice(r,year){
-  return '<button type="button" class="major-story-enter" data-long-route-jump="'+esc(r.id)+'" data-long-route-year="'+esc(year)+'"><span>'+esc(r.name)+' · '+year+'年</span><span aria-hidden="true">›</span></button>';
+  return '<button type="button" class="major-story-enter" data-long-route-jump="'+esc(r.id)+'" data-long-route-year="'+esc(year)+'"><span>'+esc(window.AtlasReaderCopy.routeTitle(r.name,r.id))+' · '+year+'年</span><span aria-hidden="true">›</span></button>';
  }
  function longRouteDossierMarkup(item,typ){
   const bridge=window.atlasStoryBridge;
@@ -281,7 +281,7 @@
   if(!metas.length)return '';
   const choices=metas.map(meta=>
    '<button type="button" class="major-story-enter" data-story-open="'+esc(meta.id)+'" data-story-source="'+esc(item.id)+'">'+
-   '<span>'+esc(storyHeadline(meta))+(meta.public_preview?' · 公开初稿':'')+'</span><span aria-hidden="true">›</span></button>').join('');
+   '<span>'+esc(storyHeadline(meta))+'</span><span aria-hidden="true">›</span></button>').join('');
   return '<section class="major-story-entry" aria-label="相关重大历史专题">'+
    '<span class="major-story-eyebrow">相关重大历史专题</span>'+choices+
    (metas.length===1?'<small>'+esc(metas[0].period)+'</small>':'')+'</section>';
@@ -451,7 +451,7 @@
     '<li><button type="button" class="story-geography-place" data-story-index-event="'+esc(p.event_id)+'" title="定位到'+esc(Number(e.year)===1496&&Number(e.visible_from)===1497?1497:e.year)+'年地图">'+content+'</button></li>':
     '<li class="story-geography-text">'+content+'</li>';
   }).join('');
-  return '<section class="story-geography-guide" aria-label="地理导读"><h3>地理导读</h3><p>'+esc(readerFriendly(g.summary))+'</p><ul>'+rows+'</ul><p class="story-geography-hint">点击可定位地点可切换至事件对应地图年份；没有可靠坐标的地点仅提供文字导读。</p></section>';
+  return '<section class="story-geography-guide" aria-label="地理导读"><h3>地理导读</h3><p>'+esc(readerFriendly(g.summary))+'</p><ul>'+rows+'</ul><p class="story-geography-hint">点击可定位地点查看对应年份的地图。</p></section>';
  }
  function storyHtml(article){
   // 17C predecessor links forward to the 18C successor ONLY in an explicit research preview.
@@ -562,7 +562,6 @@
     '<header class="major-story-header"><button type="button" class="story-back" data-story-return="1">← 返回原事件</button>'+ 
     '<div class="dossier-kicker">重大历史专题 · '+esc(article.region)+'</div>'+
     '<h2>'+esc(storyHeadline(article))+'</h2>'+
-    (storyMeta.get(article.id)?.public_preview?'<p class="story-subtitle" data-public-preview="true">公开初稿 · 史料独立复核尚未完成</p>':'')+
     (storyHeadline(article)!==article.title?'<details class="atlas-complete-title"><summary>完整专题题名</summary><p>'+esc(article.title)+'</p></details>':'')+
     '<p class="story-subtitle">'+esc(readerFriendly(article.subtitle))+'</p>'+
     '<p class="story-lead">'+esc(readerFriendly(article.lead))+'</p><p class="story-navigation-status" role="status" hidden></p></header>'+
