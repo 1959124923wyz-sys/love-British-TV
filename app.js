@@ -387,7 +387,7 @@ function openDossier(item,typ){
  selectedItemYear=(typ==='event'||typ==='route')&&Number.isFinite(Number(item.year))?Number(item.year):null;
  const date=place?'历史政治关系':candidate?'1497年':route?(item.date_label||item.year+'年'):item.date_label;
  const caption=place?'地理与政治':candidate?'候选登陆地点':route?({land:'陆路',river:'水路'}[item.travel_mode]||'航海'):(item.category==='political'&&Number(item.year)>=1800?'政治与行政':categoryName[item.category]||'历史事件');
- const description=candidate?item.note:route?item.note:item.description;
+ const description=candidate?item.note:route?window.AtlasVoyageGeometry.routeDisplayNote(item):item.description;
  const storyChild=typ==='event'&&Boolean(window.HistoryStories?.isLinkedEvent?.(item,typ)); const representativeNote='';
  const showEventSources=!storyChild||item.year>=1800||item.show_dossier_sources===true;
  const locateAction=typ==='event'?
@@ -902,28 +902,27 @@ function renderPoints(){
   const humanTransport=r.route_kind==='schematic-human-transport-sea-corridor'||r.route_kind==='schematic-forced-person-transport';
   const schematic=r.route_kind==='documented-endpoints-connection'||/schematic/.test(String(r.route_kind||''));
   const baseColor=mapTint(humanTransport?'coercive_policy':coastal?'trade_influence':'neutral');
-  const style={renderer:voyageRenderer,pane:'voyagePane',
+  const routeSmooth=r.travel_mode==='sea'&&r.segments?.length?0:1;
+  const style={renderer:voyageRenderer,pane:'voyagePane',smoothFactor:routeSmooth,
    color:baseColor,weight:coastal?4.4:schematic?2.2:2.7,
    dashArray:coastal?'2 11':schematic?'3 10':'8 9',opacity:coastal?.7:.92,
    className:coastal?'atlas-merchant-coastline':'atlas-voyage-schematic'};
-  const routeGeometry=r.voyage_id==='drake-circumnavigation-1577-1580'
-   ? window.AtlasVoyageGeometry.routeGeometryForWorldWrap(r)
-   : r.segments&&r.segments.length?r.segments:r.coords;
+  const routeGeometry=window.AtlasVoyageGeometry.routeGeometryForDisplay(r);
    // A faint unbroken foundation joins historical endpoints without implying GPS.
-   if(schematic&&!r.dash_only)L.polyline(routeGeometry,{renderer:voyageRenderer,pane:'voyagePane',
+   if(schematic&&!r.dash_only)L.polyline(routeGeometry,{renderer:voyageRenderer,pane:'voyagePane',smoothFactor:routeSmooth,
     color:baseColor,weight:2.4,opacity:.48,interactive:false,
     className:'atlas-voyage-continuity'}).addTo(groups.routes);
   const line=L.polyline(routeGeometry,{...style,interactive:false}).addTo(groups.routes);
   // Historical territory polygons cannot intercept this upper SVG hit stroke.
-  const hitLine=L.polyline(routeGeometry,{renderer:voyageRenderer,pane:'voyagePane',
+  const hitLine=L.polyline(routeGeometry,{renderer:voyageRenderer,pane:'voyagePane',smoothFactor:routeSmooth,
    color:baseColor,weight:22,opacity:.025,interactive:true,bubblingMouseEvents:false,
    className:'atlas-voyage-hit'})
-   .bindTooltip(hoverCard(year>=1600?(Number(r.start_year??r.year)+'年 · '+r.name):r.name,r.note),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]})
+   .bindTooltip(hoverCard(year>=1600?(Number(r.start_year??r.year)+'年 · '+r.name):r.name,window.AtlasVoyageGeometry.routeDisplayNote(r)),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]})
    .on('mouseover',()=>line.setStyle({weight:coastal?5.6:schematic?3.2:4}))
    .on('mouseout',()=>line.setStyle({weight:style.weight}))
-   .on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);openDossier(r,'route')})
-   .addTo(groups.routes);
-  hitLine.getElement()?.setAttribute('data-route-id',r.id);
+   .on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);openDossier(r,'route')});
+  hitLine.on('add',()=>hitLine.getElement()?.setAttribute('data-route-id',r.id));
+  hitLine.addTo(groups.routes);
  }
  updateVisibility();
  // Expand a dense group so the exact target glyph, not only the hub, is highlighted.
