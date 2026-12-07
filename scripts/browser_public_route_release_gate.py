@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Actual public-map catalog, visible SVG and hit stroke, all current routes.
+
+Coordinates may prepare the viewport; selection uses real mouse/touch input.
+The only test-side geometry mutations are isolated negative controls, restored
+before normal navigation. Production geometry, source records and IDs are never
+manufactured or modified to make a normal test pass.
+"""
+import json, math, os
+from collections import defaultdict
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from public_route_release_gate import segments, known_wrap
+
+OUT=Path('browser-smoke-results')
+DOC=json.loads((OUT/'public-route-inventory-input.json').read_text(encoding='utf-8'))
+REVIEWED=json.loads(Path('docs/research/ROUTE_CONTINUITY_GEOMETRY_20261207.json').read_text(encoding='utf-8'))['fixture']
+REPORT=json.loads((OUT/'public-route-release-report.json').read_text(encoding='utf-8'))
+BY_KEY=defaultdict(list)
+for row in DOC['after']:BY_KEY[row['key']].append(row)
+LEGACY={(r['path'],r['id']):r for r in DOC['before']}
+AUDIT={(r['path'],r['id']):r for r in REPORT}
+BASE_URL=os.environ.get('ATLAS_URL','http://127.0.0.1:8765/')
+GAP_TEXT='缺段'
+results=[]
+
+# Check actual Leaflet layer objects and their actual clipped SVG d. The
+# expectation comes from the separately enumerated on-disk route inventory.
+PAIR_JS="""([id,g])=>{
+  const m=window.__eighteenthSpatialHost.map;
+  const find=attr=>{const a=[];m.eachLayer(l=>{if(l.getElement?.()?.isConnected&&l.getElement().getAttribute(attr)===id)a.push(l)});return a;};
+  const hits=find('data-route-id'),visuals=find('data-route-visual-id');
+  if(hits.length!==1||visuals.length!==1)return {ok:false,reason:'missing or duplicate visible/hit layer',hits:hits.length,visuals:visuals.length};
+  const h=hits[0],v=visuals[0],he=h.getElement(),ve=v.getElement();
+  const equal=(a,b)=>Array.isArray(b)&&b.length===2&&b.every(Number.isFinite)?
+    Number.isFinite(a?.lat)&&Math.abs(a.lat-b[0])<1e-7&&Math.abs(a.lng-b[1])<1e-7:
+    Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((x,i)=>equal(x,b[i]));
+  if(!equal(h.getLatLngs(),g)||!equal(v.getLatLngs(),g))return {ok:false,reason:'visible/hit geographic geometry mismatch'};
+  if(he.getAttribute('d')!==ve.getAttribute('d'))return {ok:false,reason:'visible/hit clipped SVG geometry mismatch'};
+  if(!ve.getAttribute('stroke-dasharray')||getComputedStyle(he).pointerEvents==='none'||v.options.smoothFactor!==h.options.smoothFactor)
+    return {ok:false,reason:'style or hit interaction contract changed'};
+  return {ok:true,length:ve.getTotalLength(),zoom:m.getZoom(),smooth:v.options.smoothFactor,
+    parts:(v._parts||[]).filter(p=>p.length>=2).map(s=>s.map(q=>{const a=m.layerPointToLatLng(q);return [a.lat,a.lng]}))};
+}"""
+MIDPOINT_JS="""([id,a,b])=>{
+  const m=window.__eighteenthSpatialHost.map,z=m.getZoom(),x=m.project(a,z),y=m.project(b,z),origin=m.getPixelOrigin();
+  const q=L.point((x.x+y.x)/2-origin.x,(x.y+y.y)/2-origin.y);let best=Infinity;
+  m.eachLayer(l=>{if(l.getElement?.()?.getAttribute('data-route-visual-id')!==id)return;
+    for(const s of l._parts||[])for(let i=1;i<s.length;i++)best=Math.min(best,L.LineUtil.pointToSegmentDistance(q,s[i-1],s[i]));});
+  return Number.isFinite(best)?best:null;
+}"""
+PIXEL_JS="""id=>{
+  const hit=[...document.querySelectorAll('#map .atlas-voyage-hit')].find(e=>e.getAttribute('data-route-id')===id);
+  if(!hit)return null;
+  const rect=document.getElementById('map').getBoundingClientRect(),m=hit.getScreenCTM(),len=hit.getTotalLength();
+  if(!m||!len)return null;
+  for(const f of [.5,.45,.55,.4,.6,.35,.65,.3,.7,.25,.75,.2,.8,.15,.85,.1,.9,.05,.95]){
+    const pt=hit.getPointAtLength(len*f).matrixTransform(m),x=Math.round(pt.x),y=Math.round(pt.y);
+    if(x>rect.left+10&&x<rect.right-10&&y>rect.top+10&&y<rect.bottom-10&&document.elementFromPoint(x,y)===hit)return {x,y};
+  }return null;
+}"""
+
+def parts_for(row):
+    parts=segments(row['geometry'])
+    # Keep all three world copies for the actual browser pair check; for normal
+    # representative views use the physical middle copy. The seam sides get
+    # their own actual viewport checks separately.
+    return [parts[1]] if known_wrap(row,parts) else parts
+
+def best_edges(parts):
+    return sorted([(a,b) for s in parts for a,b in zip(s,s[1:]) if a!=b],
+                  key=lambda ab:math.hypot(ab[0][0]-ab[1][0],ab[0][1]-ab[1][1]),reverse=True)
+
+def run(browser,mobile):
+    device='touch390x844' if mobile else 'desktop1780x1020'
+    ctx=browser.new_context(viewport={'width':390,'height':844} if mobile else {'width':1780,'height':1020},
+                            is_mobile=mobile,has_touch=mobile,device_scale_factor=2 if mobile else 1)
+    p=ctx.new_page();p.set_default_timeout(20000)
+    current='boot'
+    def click(selector):
+        loc=p.locator(selector).first
+        loc.tap() if mobile else loc.click()
+    def ensure_map():
+        if p.locator('#resetDossier').is_visible():click('#resetDossier')
+        if mobile and p.locator('#mobileEventsToggle').get_attribute('aria-expanded')=='true':click('#mobileEventsToggle')
+        p.wait_for_function("!document.querySelector('.map-stage').inert&&document.querySelector('#map').getBoundingClientRect().height>160")
+    def ensure_sidebar():
+        if p.locator('#resetDossier').is_visible():click('#resetDossier')
+        if mobile and p.locator('#mobileEventsToggle').get_attribute('aria-expanded')=='false':click('#mobileEventsToggle')
+        p.wait_for_function("!document.getElementById('sidebar').inert&&!document.getElementById('workspace').classList.contains('sidebar-collapsed')")
+    def ready(y):
+        p.wait_for_function("(y)=>document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.atlasStoryBridge?.currentYear()===y",arg=y,timeout=240000)
+    def jump(y,mode):
+        ensure_map()
+        if p.evaluate('atlasStoryBridge.currentYear()')!=y:
+            f=p.locator('#jumpYear');f.fill(str(y));f.press('Enter');ready(y)
+        if y>=1600 and p.evaluate("atlasStoryBridge.activeEventWindow()?.mode")!=mode:
+            ensure_sidebar()
+            click({'rolling4':'#showRollingFourYears','year':'#showYearEventsOnly','decade':'#showDecadeEventsToYear'}[mode])
+            p.wait_for_function("mode=>atlasStoryBridge.activeEventWindow()?.mode===mode",arg=mode)
+            ensure_map()
+    def view(a,b,z):
+        ensure_map()
+        p.evaluate("""([a,b,z])=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});
+          z=Math.min(z,m.getMaxZoom());const x=m.project(a,z),y=m.project(b,z);
+          m.setView(m.unproject([(x.x+y.x)/2,(x.y+y.y)/2],z),z,{animate:false});}""",[a,b,z])
+        p.wait_for_timeout(180)
+    def assert_pair(rid,g,edge=None):
+        state=p.evaluate(PAIR_JS,[rid,g])
+        assert state.get('ok'),(device,rid,state.get('reason'),state)
+        assert state['length']>0 and state['parts'],(device,rid,'empty clipped route',state)
+        if edge:
+            delta=p.evaluate(MIDPOINT_JS,[rid,*edge])
+            assert delta is not None and delta<=2,(device,rid,'clipped edge midpoint missing',edge,delta)
+        return state
+    def zoom_for(a,b):
+        span=max(abs(b[0]-a[0]),abs(b[1]-a[1]),1e-7)
+        return max(3,min(15,math.ceil(math.log2(360*65/(256*span)))))
+    def negative_pointer(rid,g):
+        # One actual visible/hit layer pair, deliberate mismatch, same
+        # assertion as the release gate, then full restoration.
+        old=p.evaluate("""id=>{let hit;window.__eighteenthSpatialHost.map.eachLayer(l=>{if(l.getElement?.()?.getAttribute('data-route-id')===id)hit=l});
+           const a=hit.getLatLngs();const convert=v=>Array.isArray(v)?v.map(convert):[v.lat,v.lng];
+           const original=convert(a);hit.setLatLngs([[48,2],[48,3]]);return original;}""",rid)
+        try:
+            try:assert_pair(rid,g)
+            except AssertionError as e:
+                assert 'geographic geometry mismatch' in str(e),str(e)
+                print('NEGATIVE_BLOCKED actual hit geographic mismatch',device,rid,flush=True)
+            else:raise AssertionError('Detached click coordinates passed')
+        finally:
+            p.evaluate("""([id,g])=>{window.__eighteenthSpatialHost.map.eachLayer(l=>{if(l.getElement?.()?.getAttribute('data-route-id')===id)l.setLatLngs(g)})}""",[rid,old])
+        assert_pair(rid,g)
+        old_d=p.evaluate("""id=>{const e=[...document.querySelectorAll('#map .atlas-voyage-hit')].find(e=>e.getAttribute('data-route-id')===id);const d=e.getAttribute('d');e.setAttribute('d','M1 1L2 2');return d;}""",rid)
+        try:
+            try:assert_pair(rid,g)
+            except AssertionError as e:
+                assert 'clipped SVG geometry mismatch' in str(e),str(e)
+                print('NEGATIVE_BLOCKED actual clipped SVG mismatch',device,rid,flush=True)
+            else:raise AssertionError('Detached click SVG passed')
+        finally:
+            p.evaluate("""([id,d])=>{const e=[...document.querySelectorAll('#map .atlas-voyage-hit')].find(e=>e.getAttribute('data-route-id')===id);e.setAttribute('d',d);}""",[rid,old_d])
+        assert_pair(rid,g)
+    def select_pixel(rid,q):
+        if mobile:p.touchscreen.tap(q['x'],q['y'])
+        else:p.mouse.click(q['x'],q['y'])
+        p.wait_for_function("id=>atlasStoryBridge.selectedEventId()===id",arg=rid)
+        p.locator('#dossierBody h2').wait_for(state='visible')
+        ensure_map()
+    try:
+        p.goto(BASE_URL+'?year=1603',wait_until='domcontentloaded',timeout=90000);ready(1603)
+        assert p.evaluate("matchMedia('(pointer:coarse)').matches")==mobile
+        # The explanation is persistent, also in the existing settings
+        # details. No hover or new panel needed, including touch visitors.
+        ensure_sidebar()
+        legend=p.locator('#atlasPersistentLegend .atlas-legend-certainty')
+        assert legend.is_visible() and GAP_TEXT in legend.inner_text() and '方向示意' in legend.inner_text()
+        p.locator('#mapModeHelp summary').scroll_into_view_if_needed()
+        if not p.locator('#mapModeHelp').get_attribute('open') is not None:click('#mapModeHelp summary')
+        help_text=p.locator('#mapModeHelp .map-mode-help-body')
+        assert help_text.is_visible() and GAP_TEXT in help_text.inner_text() and '非实际航迹' in help_text.inner_text()
+        p.screenshot(path=str(OUT/f'public-route-{device}-legend.png'))
+        click('#mapModeHelp summary');ensure_map()
+        catalog=p.evaluate("""()=>atlasStoryBridge.publicRouteAuditCatalog().map(x=>({...x,key:JSON.stringify([x.route.id,x.route.coords,x.route.segments||null,x.route.source_ids||[]])}))""")
+        assert catalog and len({x['key'] for x in catalog})==len(catalog)
+        public_keys={x['key'] for x in catalog}
+        intended={x['key'] for x in DOC['after'] if x['route_only']}
+        assert intended<=public_keys,('Public route-only dossier absent from real loaded public catalog',sorted(intended-public_keys))
+        missing=public_keys-BY_KEY.keys()
+        assert not missing,('Runtime public route has no discovered audited data record',list(missing))
+        print('PUBLIC_CATALOG',device,len(catalog),'all data records',len(DOC['after']),flush=True)
+        # Store actual public catalog separately from conservative all-data audit.
+        (OUT/f'public-route-{device}-catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding='utf-8')
+        ordered=sorted(catalog,key=lambda x:(x['route']['id']!='B06-1603-LANCASTER-BANTAM-DOWNS',x['year'],x['mode'],x['route']['id']))
+        for i,entry in enumerate(ordered):
+            current=rid=entry['route']['id']
+            candidates=BY_KEY[entry['key']]
+            row=candidates[0];g=row['geometry']
+            assert all(x['geometry']==g for x in candidates),(rid,'ambiguous display geometry')
+            assert all((x['path'],x['id']) in AUDIT for x in candidates),rid
+            jump(entry['year'],entry['mode'])
+            physical=parts_for(row);edges=best_edges(physical)
+            assert edges,(rid,'empty physical path')
+            # For a seam route the middle copy may straddle -180. Test two
+            # separate actual views around the date line as well as the ordinary edge.
+            a,b=edges[0];z=zoom_for(a,b)
+            view(a,b,z);state=assert_pair(rid,g,(a,b))
+            explicit_sea=row['route'].get('travel_mode') in ('sea','mixed')
+            if explicit_sea and any(len(s)>2 for s in physical):
+                assert state['smooth']==0,(rid,'water geometry simplification enabled')
+            if i==0:negative_pointer(rid,g)
+            # Every physical part must remain present at a suitable zoom, even
+            # if another part is clipped off screen. New/changed and reviewed
+            # geometries get every edge checked, not just one convenient point.
+            changed=any((x['path'],x['id']) not in LEGACY or x['fingerprint']!=LEGACY[(x['path'],x['id'])]['fingerprint']
+                        or x['geometry']!=LEGACY[(x['path'],x['id'])]['geometry'] for x in candidates)
+            checked=edges if changed else [best_edges([s])[0] for s in physical if best_edges([s])]
+            for aa,bb in checked:
+                zz=min(15,max(5,zoom_for(aa,bb)+1))
+                view(aa,bb,zz);assert_pair(rid,g,(aa,bb))
+            # Real pointer selection; vary view and zoom to avoid unrelated
+            # marker overlap rather than bypassing the actual hit target.
+            clicked=None
+            for aa,bb in edges[:10]:
+                zz=zoom_for(aa,bb)
+                for qz in sorted({zz,min(15,zz+2),min(17,zz+4)}):
+                    view(aa,bb,qz);assert_pair(rid,g,(aa,bb))
+                    q=p.evaluate(PIXEL_JS,rid)
+                    if q:
+                        select_pixel(rid,q);clicked={'x':q['x'],'y':q['y'],'zoom':p.evaluate('atlasReadViewport().zoom')};break
+                if clicked:break
+            assert clicked,(device,rid,'no unobstructed real pointer at any reviewed view')
+            if known_wrap(row,segments(g)):
+                for lon in (-179,179):
+                    seam_edges=[(aa,bb) for aa,bb in best_edges(segments(g)) if min(aa[1],bb[1])<=lon<=max(aa[1],bb[1])]
+                    assert seam_edges,(rid,'missing world copy',lon)
+                    aa,bb=seam_edges[0];view(aa,bb,4);assert_pair(rid,g,(aa,bb))
+                    q=p.evaluate(PIXEL_JS,rid);assert q,(rid,lon,'seam click unavailable');select_pixel(rid,q)
+            results.append({'device':device,'id':rid,'year':entry['year'],'mode':entry['mode'],
+                            'parts':len(physical),'checked_edges':len(checked),'clicked':clicked})
+            print('PUBLIC_ROUTE_REAL_POINTER',device,rid,entry['year'],'parts',len(physical),'checked',len(checked),flush=True)
+        assert len([x for x in results if x['device']==device])==len(catalog)
+        # Real layer hide/restore, not injected DOM data: first reviewed route.
+        target=next(x for x in catalog if x['route']['id']=='B06-1603-LANCASTER-BANTAM-DOWNS')
+        jump(target['year'],target['mode']);row=BY_KEY[target['key']][0];rid=row['id'];g=row['geometry'];a,b=best_edges(parts_for(row))[0]
+        view(a,b,4);assert_pair(rid,g,(a,b))
+        click('label[for="mapLayerEvents"]')
+        p.wait_for_function("!document.getElementById('toggleRoutes').checked&&document.querySelectorAll('#map .atlas-voyage-hit').length===0")
+        click('label[for="mapLayerEvents"]')
+        p.wait_for_function("id=>document.getElementById('toggleRoutes').checked&&!![...document.querySelectorAll('#map .atlas-voyage-hit')].find(e=>e.getAttribute('data-route-id')===id)",arg=rid)
+        assert_pair(rid,g,(a,b));q=p.evaluate(PIXEL_JS,rid);assert q;select_pixel(rid,q)
+        print('PASS PUBLIC ROUTES',device,len(catalog),'negative controls, restored click and legend',flush=True)
+    except Exception:
+        print('FAILED PUBLIC ROUTE',device,current,flush=True)
+        p.screenshot(path=str(OUT/f'public-route-{device}-failure.png'));raise
+    finally:
+        ctx.close()
+        (OUT/'public-route-pointer-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf-8')
+
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+    try:run(browser,False);run(browser,True)
+    finally:browser.close()

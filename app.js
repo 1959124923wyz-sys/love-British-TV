@@ -778,6 +778,30 @@ function eventRecordsForMap(records,focusId,atYear){
  const target=window.atlasStoryBridge?.eventById(focusId);
  return canLocateEvent(target,atYear)?records.concat(target):records;
 }
+// The public renderer and the release auditor share exactly the same eligibility
+// function, including early chapters, suppressed duplicates and year windows.
+function publicMapRoutesAtYear(atYear,dataset,mode){
+ const routes=(atYear>=1600?seventeenthRoutesForWindow(atYear,mode):(dataset?.routes||[])).filter(r=>!(drakeCircumnavigation&&
+  atYear>=1577&&atYear<=1580&&drakeCircumnavigation.duplicate_old_route_ids.includes(r.id)));
+ if(drakeCircumnavigation&&atYear>=1577&&atYear<=1580)routes.push(...drakeCircumnavigation.routes);
+ return routes.filter(r=>Array.isArray(r.coords)&&r.coords.length>=2&&(atYear>=1600||
+  (occurredByYear(r,atYear)&&(!Array.isArray(r.valid_years)||r.valid_years.includes(atYear)))));
+}
+function routeAuditCatalog(){
+ const records=new Map();
+ for(const mode of ['rolling4','year','decade']){
+  for(let y=1497;y<=availableYearCap();y++){
+   const dataset=y>=1600?serialPreviewByDecade.get(decadeForYear(y)):y>=1590?atlasEleventh:y>=1580?atlasTenth:y>=1570?atlasNinth:y>=1560?atlasEighth:y>=1550?atlasSeventh:y>=1540?atlasSixth:y>=1530?atlasFifth:y>=1520?atlasFourth:y>=1510?atlasThird:atlasFirstMerged;
+   if(!dataset)continue;
+   for(const route of publicMapRoutesAtYear(y,dataset,mode)){
+    const key=JSON.stringify([route.id,route.coords,route.segments||null,route.source_ids||[]]);
+    if(!records.has(key))records.set(key,{year:y,mode,route});
+   }
+  }
+ }
+ // Detached copies only: cannot mutate the public registry or map.
+ return JSON.parse(JSON.stringify([...records.values()]));
+}
 function renderPoints(){
  // Screen-space regrouping restores compact anchor markers on year/zoom/layer changes.
  closeCluster();
@@ -889,15 +913,9 @@ function renderPoints(){
  // The circumnavigation is one continuous, separately sourced 1577–1580 voyage.
  // Preserve all published episode records but avoid drawing their four older,
  // disconnected Pacific/Chile direction links twice when the new itinerary loads.
- const mapRoutes=(year>=1600?seventeenthRoutesForWindow(year):(atlas.routes||[])).filter(r=>!(drakeCircumnavigation&&
-  year>=1577&&year<=1580&&drakeCircumnavigation.duplicate_old_route_ids.includes(r.id)));
- if(drakeCircumnavigation&&year>=1577&&year<=1580)mapRoutes.push(...drakeCircumnavigation.routes);
+ const mapRoutes=publicMapRoutesAtYear(year,atlas,eventWindowMode17c);
  for(const r of mapRoutes){
-  if(year<1600){
-   if(!occurredByYear(r,year)||!$('toggleRoutes').checked)continue;
-   if(Array.isArray(r.valid_years)&&!r.valid_years.includes(year))continue;
-  }else if(!$('toggleRoutes').checked)continue;
-  if(!Array.isArray(r.coords)||r.coords.length<2)continue;
+  if(!$('toggleRoutes').checked)continue;
   const coastal=r.route_kind==='coastal-commercial-reference-schematic';
   const humanTransport=r.route_kind==='schematic-human-transport-sea-corridor'||r.route_kind==='schematic-forced-person-transport';
   const schematic=r.route_kind==='documented-endpoints-connection'||/schematic/.test(String(r.route_kind||''));
@@ -914,7 +932,9 @@ function renderPoints(){
    if(schematic&&!r.dash_only)L.polyline(routeGeometry,{renderer:voyageRenderer,pane:'voyagePane',smoothFactor:routeSmooth,
     color:baseColor,weight:2.4,opacity:.48,interactive:false,
     className:'atlas-voyage-continuity'}).addTo(groups.routes);
-  const line=L.polyline(routeGeometry,{...style,interactive:false}).addTo(groups.routes);
+  const line=L.polyline(routeGeometry,{...style,interactive:false});
+  line.on('add',()=>line.getElement()?.setAttribute('data-route-visual-id',r.id));
+  line.addTo(groups.routes);
   // Historical territory polygons cannot intercept this upper SVG hit stroke.
   const hitLine=L.polyline(routeGeometry,{renderer:voyageRenderer,pane:'voyagePane',smoothFactor:routeSmooth,
    color:baseColor,weight:22,opacity:.025,interactive:true,bubblingMouseEvents:false,
@@ -5468,6 +5488,7 @@ map.on('click',()=>{if(activeClusterKey)closeCluster()});
 // This bridge does not expose mutable historic GIS or allow changing map coordinates.
 window.atlasStoryBridge={
  currentYear:()=>year,
+ publicRouteAuditCatalog:routeAuditCatalog,
  // Read-only chronology for subject readers and desktop QA; not a claim of
  // historical control. Events only, including adjacent source decades.
  activeEventWindow:()=>year>=1600?{

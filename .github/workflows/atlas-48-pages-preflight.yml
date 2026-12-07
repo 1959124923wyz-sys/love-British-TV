@@ -9,6 +9,8 @@ on:
       - 'css/**'
       - 'data/**'
       - 'scripts/**'
+      - 'docs/research/ROUTE_CONTINUITY_GEOMETRY_20261207.json'
+      - '.github/workflows/public-route-release-gate.yml'
       - '.github/workflows/pages.yml'
       - '.github/workflows/atlas-48-pages-preflight.yml'
   push:
@@ -17,7 +19,11 @@ on:
 permissions:
   contents: read
 jobs:
+  public-route-release:
+    uses: ./.github/workflows/public-route-release-gate.yml
   preflight:
+    needs: public-route-release
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -110,3 +116,9 @@ jobs:
           node scripts/test_atlas_47_public_copy_guard.js || { echo 'FAILED CHECK 82: node scripts/test_atlas_47_public_copy_guard.js'; failures=$((failures+1)); }
           node scripts/lint_atlas_47_frontend_copy.js || { echo 'FAILED CHECK 83: node scripts/lint_atlas_47_frontend_copy.js'; failures=$((failures+1)); }
           if [ "$failures" -gt 0 ]; then echo "PAGES BLOCKED: $failures failed checks"; exit 1; fi
+      - name: Enforce permanent public route release result
+        if: always()
+        run: |
+          if [ "${{ needs.public-route-release.result }}" != "success" ]; then
+            echo "PAGES BLOCKED: public route release gate did not pass"; exit 1
+          fi

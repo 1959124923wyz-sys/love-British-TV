@@ -86,13 +86,14 @@
       JSON.stringify(route.source_ids)===JSON.stringify(entry.source_ids)?entry:null;
   }
   function routeGeometryForDisplay(route){
-    if(route?.voyage_id==='drake-circumnavigation-1577-1580')return routeGeometryForWorldWrap(route);
+    if(route?.voyage_id==='drake-circumnavigation-1577-1580'||(route?.crosses_antimeridian===true&&typeof route.seam_note==='string'&&route.seam_note.trim()))return routeGeometryForWorldWrap(route);
     return approvedFor(route)?.after||route?.segments?.length&&route.segments||route?.coords;
   }
   function routeDisplayNote(route){
     const entry=approvedFor(route);
     const note=String(route?.note||'');
-    const summary=entry?.summary||retainedGaps[route?.id]||
+    const explicitGaps=Array.isArray(route?.gap_notes)?route.gap_notes.map(g=>String(g?.reason||'').trim()).filter(Boolean):[];
+    const summary=entry?.summary||retainedGaps[route?.id]||(explicitGaps.length?'同一航次；航路不详：'+explicitGaps.join('；')+'。':'')||
       (route?.travel_mode==='sea'&&route?.segments?.length>1&&route?.geometry_status?.startsWith('partial_')?'同一航次；各段之间的航经位置不详。':'');
     return (summary?summary+'\n':'')+(entry?note.replace(entry.replace[0],entry.replace[1]):note);
   }
