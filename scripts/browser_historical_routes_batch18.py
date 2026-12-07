@@ -379,5 +379,20 @@ with sync_playwright() as pw:
 file=OUT/f'routes-b18-{MODE}-calendar.json'
 file.write_text(json.dumps(snapshots,ensure_ascii=False,indent=2),encoding='utf-8')
 if MODE=='candidate':
-    assert snapshots==json.loads((OUT/'routes-b18-baseline-calendar.json').read_text(encoding='utf-8')), 'Original calendar lists, pre-existing routes or event eligibility changed'
+    baseline=json.loads((OUT/'routes-b18-baseline-calendar.json').read_text(encoding='utf-8'))
+    # PR #833, 84c26bf: downloaded raw baseline/candidate calendars for batches 11–18
+    # differ ONLY by one exact B19 route in oldRoutes for these two 1866 snapshots.
+    # Keep the raw artifact above; normalize only this proven candidate addition.
+    compared=snapshots
+    if Path('data/historical-routes-batch19.json').is_file():
+        added='B19-1866-GREAT-EASTERN-VALENTIA-HEARTS-CONTENT'
+        compared=dict(snapshots)
+        for key in ('desktop1780x1020-1866','touch390x844-1866'):
+            assert key in baseline and key in snapshots, ('Missing audited 1866 snapshot',key)
+            before=baseline[key]['oldRoutes']
+            after=snapshots[key]['oldRoutes']
+            assert before.count(added)==0 and after.count(added)==1, ('Unexpected B19 route multiplicity',key,before,after)
+            compared[key]={**snapshots[key],'oldRoutes':[x for x in after if x!=added]}
+            print('CALENDAR EXACT B19 ADDITION',key,added,flush=True)
+    assert compared==baseline, 'Original calendar lists, pre-existing routes or event eligibility changed'
     print('PASS original calendar/event eligibility and old routes unchanged in both viewports',flush=True)
