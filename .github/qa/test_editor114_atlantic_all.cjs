@@ -5,7 +5,7 @@ const c=require('../../js/long-route-contract.js'),geo=require('../../js/voyage-
 const get=p=>JSON.parse(fs.readFileSync(p,'utf8')),clone=x=>JSON.parse(JSON.stringify(x));
 const bundle=get('.github/qa/editor114-atlantic-evidence.json'),live=get('data/long-running-routes.json'),manifest=get('data/stories/serial/index.json');
 const years={"LR10":[1750,1764,1769],"LR08":[1675,1680,1697,1698,1708,1714],"LR09":[1700,1705,1744,1800],"LR05":[1750,1768],"LR06":[1744,1776,1799],"LR07":[1708,1714]};
-const paths=[".github/qa/editor114-atlantic-evidence.json",".github/qa/browser_editor114_atlantic.py",".github/qa/audit_editor114_atlantic_water.py",".github/qa/test_editor114_atlantic_all.cjs",".github/qa/prepare_editor114_atlantic.cjs",".github/workflows/editor114-atlantic-release.yml","docs/research/EDITOR114_ATLANTIC_RELEASE_20261207.md"];
+const paths=[".github/qa/audit_editor114_atlantic_water.py",".github/qa/browser_editor114_atlantic.py",".github/qa/editor114-atlantic-evidence.json",".github/qa/prepare_editor114_atlantic.cjs",".github/qa/test_editor114_atlantic_all.cjs",".github/workflows/editor114-atlantic-release.yml","docs/research/EDITOR114_ATLANTIC_RELEASE_20261207.md"];
 function project(){
  const add=clone(bundle.catalog);
  // The only approved flags are in-memory in the isolated Playwright fixture.
