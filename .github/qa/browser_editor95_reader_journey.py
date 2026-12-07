@@ -471,14 +471,33 @@ def early_cross_century(browser):
         assert p.locator(sel).count()==1
         eid=p.locator(sel).get_attribute("data-atlas-finder-event")
         y=int(p.locator(sel).get_attribute("data-atlas-finder-year"))
-        assert eid in {"patent-1496","bristol-sail-1497","landfall-1497","return-1497"} and y==1497
+        # Exact event-title match ranks ahead of topic-title-only matches.
+        # The unknown-year result is the registered second departure, 1498.
+        assert (eid,y)==("departure-1498",1498),(eid,y)
+        assert year(p)==1497
         assert not p.evaluate("AtlasPublicCopyGuard.visibleWarnings().length")
         shot(p,"integrated-cabot-search")
         click(p,sel);selected(p,eid)
+        assert year(p)==1498
         open_story(p,topic)
         assert p.locator(".major-story-article").inner_text().strip()
         assert not p.evaluate("AtlasPublicCopyGuard.visibleWarnings().length")
         shot(p,"integrated-cabot-reading")
+        return_archive(p,eid,y)
+        # Explicit 1497 refinement must still find an actual registered entry.
+        open_finder(p)
+        query(p,"卡博特",1497)
+        p.locator(sel).wait_for()
+        eid=p.locator(sel).get_attribute("data-atlas-finder-event")
+        y=int(p.locator(sel).get_attribute("data-atlas-finder-year"))
+        assert eid in {"patent-1496","bristol-sail-1497","landfall-1497","return-1497"} and y==1497,(eid,y)
+        assert year(p)==1498
+        shot(p,"integrated-cabot-1497-refine")
+        click(p,sel);selected(p,eid)
+        assert year(p)==1497
+        open_story(p,topic)
+        assert p.locator(".major-story-article").inner_text().strip()
+        assert not p.evaluate("AtlasPublicCopyGuard.visibleWarnings().length")
         return_archive(p,eid,y)
         open_finder(p)
         query(p,"冈比亚",1929)
@@ -492,7 +511,7 @@ def early_cross_century(browser):
         assert year(p)==1929
         assert not p.evaluate("AtlasPublicCopyGuard.visibleWarnings().length")
         return_archive(p,eid,1929)
-        report("INTEGRATED_EARLY_TO_MODERN_PASS",years=[1497,1929],single_entry=True,reader_warnings=0)
+        report("INTEGRATED_EARLY_TO_MODERN_PASS",years=[1498,1497,1929],single_entry=True,reader_warnings=0)
     except Exception:
         try:shot(p,"integrated-cabot-failure")
         except Exception:pass
