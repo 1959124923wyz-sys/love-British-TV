@@ -63,6 +63,17 @@ with sync_playwright() as pw:
             live=ctx.request.get('http://127.0.0.1:8765/data/long-running-routes.json').json()
             assert [x for x in live['sources'] if x['id'] in {q['id'] for q in lr38['sources']}]==lr38['sources']
             added.add('LR38')
+        import hashlib
+        raw=Path('.github/qa/editor129-lisbon-evidence.json').read_bytes()
+        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='d2e7300a77dc8bb11cb81e72825ebdd234b0a4ca'
+        lisbon=json.loads(raw)['registry'][0]
+        extra=[x for x in cat if x['route']['id']=='LR38-LISBON']
+        if extra:
+            assert not any(x['route']['id']=='LR38-LISBON' for x in old)
+            assert extra==[{'year':1793,'mode':'rolling4','route':lisbon['route']}]
+            live=ctx.request.get('http://127.0.0.1:8765/data/long-running-routes.json').json()
+            assert [x for x in live['sources'] if x['id'] in {q['id'] for q in lisbon['sources']}]==lisbon['sources']
+            added.add('LR38-LISBON')
         assert old==[x for x in cat if x['route']['id'] not in added]
         assert sum(x['route']['id']=='LR02' for x in cat)==1
         assert p.evaluate("matchMedia('(pointer:coarse)').matches")==TOUCH
