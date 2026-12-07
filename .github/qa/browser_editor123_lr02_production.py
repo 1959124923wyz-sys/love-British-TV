@@ -9,8 +9,8 @@ OUT=Path('browser-smoke-results');OUT.mkdir(exist_ok=True)
 TOUCH=os.environ.get('ATLAS_DEVICE')=='touch'
 PIXEL="""([a,b])=>{const h=document.querySelector('#map [data-route-id="LR02"]'),rect=document.querySelector('#map').getBoundingClientRect(),m=window.__eighteenthSpatialHost.map,z=m.getZoom();if(!h||!h.getScreenCTM())return null;const x=m.project(a,z),y=m.project(b,z);for(const f of [.5,.4,.6,.3,.7,.2,.8]){const pos=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+pos.x),yy=Math.round(rect.top+pos.y);if(xx<=rect.left+8||xx>=rect.right-8||yy<=rect.top+8||yy>=rect.bottom-8||document.elementFromPoint(xx,yy)!==h)continue;const q=h.ownerSVGElement.createSVGPoint();q.x=xx;q.y=yy;if(h.isPointInStroke(q.matrixTransform(h.getScreenCTM().inverse())))return {x:xx,y:yy};}return null;}"""
 with sync_playwright() as pw:
-    b=pw.chromium.launch(headless=True,args=['--no-sandbox'])
-    ctx=b.new_context(viewport={'width':1780,'height':1020},has_touch=TOUCH,is_mobile=False)
+    browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+    ctx=browser.new_context(viewport={'width':1780,'height':1020},has_touch=TOUCH,is_mobile=False)
     p=ctx.new_page();p.set_default_timeout(30000)
     def load(y,q='',base='http://127.0.0.1:8765/'):
         p.goto(base+'?year='+str(y)+q,wait_until='domcontentloaded',timeout=90000)
@@ -78,7 +78,7 @@ with sync_playwright() as pw:
         load(1839,'&story='+S+'&event=E19-OP-1839-CALCUTTA-AUCTIONS')
         story();click('#story-section-finance [data-long-route-jump="LR02"]');selected(1838)
         click('[data-story-back]');story()
-        click('#story-section-finance [data-long-route-jump="LR01"]');selected(1832)
+        click('#story-section-finance [data-long-route-jump="LR01"]');selected(1832,'LR01')
         click('[data-story-back]');story()
         p.screenshot(path=str(OUT/f'editor123-{TOUCH}-finance.png'))
         load(1839,'&route=LR02');assert p.evaluate("atlasStoryBridge.selectedEventId()!=='LR02'")
@@ -87,4 +87,4 @@ with sync_playwright() as pw:
         p.screenshot(path=str(OUT/f'editor123-{TOUCH}-failure.png'))
         raise
     finally:
-        ctx.close();b.close()
+        ctx.close();browser.close()
