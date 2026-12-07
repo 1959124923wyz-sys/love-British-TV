@@ -1,0 +1,792 @@
+{
+  "baseline": "2917a2d9ea7bb4652467e71d1337239286bf8557",
+  "scope": [
+    "LR38"
+  ],
+  "registry": [
+    {
+      "route": {
+        "id": "LR38",
+        "year": 1763,
+        "start_year": 1763,
+        "end_year": 1794,
+        "valid_years": [
+          1763,
+          1764,
+          1765,
+          1766,
+          1767,
+          1768,
+          1770,
+          1771,
+          1772,
+          1773,
+          1774,
+          1775,
+          1784,
+          1785,
+          1786,
+          1787,
+          1788,
+          1789,
+          1790,
+          1791,
+          1792,
+          1793,
+          1794
+        ],
+        "route_scope": "long-running",
+        "publication_review": "approved",
+        "category": "voyage",
+        "travel_mode": "sea",
+        "route_kind": "documented-endpoints-connection",
+        "name": "纽芬兰 → 毕尔巴鄂鳕鱼贸易",
+        "date_label": "1763–1768、1770–1775、1784–1794年（港账实证年份）",
+        "coords": [
+          [
+            47.5,
+            -52.1
+          ],
+          [
+            43.55,
+            -3.1
+          ]
+        ],
+        "endpoint_labels": [
+          "纽芬兰东部外海（岛屿渔业区参照）",
+          "毕尔巴鄂外海（港口参照）"
+        ],
+        "endpoint_confidence": "毕尔巴鄂港账汇编按纽芬兰地区来源记录到港鱼货；起点是岛屿范围，终点是毕尔巴鄂港，图上两端均为外海地理参照。未给出个别船名、岛上具体装货港或途中停靠。",
+        "segments": [
+          [
+            [
+              47.5,
+              -52.1
+            ],
+            [
+              47,
+              -42
+            ],
+            [
+              46,
+              -32
+            ],
+            [
+              45,
+              -22
+            ],
+            [
+              44.8,
+              -12
+            ],
+            [
+              44.5,
+              -7
+            ],
+            [
+              43.55,
+              -3.1
+            ]
+          ]
+        ],
+        "gap_notes": [],
+        "source_ids": [
+          "LR38-LYDON-7-3",
+          "LR38-LYDON-15-3",
+          "LR38-MUN-FISHERY",
+          "LR38-MUN-MARKETS"
+        ],
+        "exploitation_mechanism": "纽芬兰鳕鱼捕捞、岸上加工和远洋运输为商人创造商品收益；南欧市场的销售与加勒比糖园对廉价耐储盐鱼的需求共同维持渔业网络及沿岸设施扩张。",
+        "note": "毕尔巴鄂Avería港账汇编记录23个自然年纽芬兰鱼货到港；1763年13艘次、21,269 quintals，1764年29艘次、43,156 quintals。1769对应行原印1969，1776–1783未列可采用年度，均不激活；后表括号系部分货载，已包含于主船次。货量保留原表quintals，不换算；不合并里斯本、波尔图或新英格兰数据。",
+        "observations": [],
+        "related_event_ids": [],
+        "story_links": [
+          {
+            "story_id": "E6-T10-NEWFOUNDLAND",
+            "section_id": "act-1699",
+            "year": 1763
+          }
+        ],
+        "geometry_status": "continuous_inferred_trade_corridor",
+        "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+        "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+        "cartographic_note": "Inferred water-only regional connection, not a reconstructed voyage or historical port coordinates; no intermediate calls.",
+        "no_intermediate_stops_implied": true,
+        "dash_only": true,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "position_is_historical_survey": false,
+        "historical_control_boundary_verified": false,
+        "evidence_kind": "annual_directional_records",
+        "endpoint_geography": [
+          {
+            "name": "Newfoundland",
+            "scope": "island",
+            "label": "纽芬兰东部外海（岛屿渔业区参照）",
+            "coords": [
+              47.5,
+              -52.1
+            ]
+          },
+          {
+            "name": "Bilbao",
+            "scope": "port",
+            "label": "毕尔巴鄂外海（港口参照）",
+            "coords": [
+              43.55,
+              -3.1
+            ]
+          }
+        ],
+        "annual_records": [
+          {
+            "year": 1763,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-7-3",
+            "locator": "1763年，Lydon（2008）印107页 Table 7-3；Bilbao Avería港账，纽芬兰栏；21,269 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 13,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1764,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-7-3",
+            "locator": "1764年，Lydon（2008）印107页 Table 7-3；Bilbao Avería港账，纽芬兰栏；43,156 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 29,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1765,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-7-3",
+            "locator": "1765年，Lydon（2008）印107页 Table 7-3；Bilbao Avería港账，纽芬兰栏；18,654 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 12,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1766,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-7-3",
+            "locator": "1766年，Lydon（2008）印107页 Table 7-3；Bilbao Avería港账，纽芬兰栏；40,712 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 28,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1767,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-7-3",
+            "locator": "1767年，Lydon（2008）印107页 Table 7-3；Bilbao Avería港账，纽芬兰栏；37,280 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 22,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1768,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-7-3",
+            "locator": "1768年，Lydon（2008）印107页 Table 7-3；Bilbao Avería港账，纽芬兰栏；35,878 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 24,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1770,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-7-3",
+            "locator": "1770年，Lydon（2008）印107页 Table 7-3；Bilbao Avería港账，纽芬兰栏；31,068 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 14,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1771,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-7-3",
+            "locator": "1771年，Lydon（2008）印107页 Table 7-3；Bilbao Avería港账，纽芬兰栏；22,601 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 16,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1772,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-7-3",
+            "locator": "1772年，Lydon（2008）印107页 Table 7-3；Bilbao Avería港账，纽芬兰栏；35,787 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 23,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1773,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-7-3",
+            "locator": "1773年，Lydon（2008）印107页 Table 7-3；Bilbao Avería港账，纽芬兰栏；24,948 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 16,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1774,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-7-3",
+            "locator": "1774年，Lydon（2008）印107页 Table 7-3；Bilbao Avería港账，纽芬兰栏；32,614 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 26,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1775,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-7-3",
+            "locator": "1775年，Lydon（2008）印107页 Table 7-3；Bilbao Avería港账，纽芬兰栏；46,990 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 23,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1784,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-15-3",
+            "locator": "1784年，Lydon（2008）印249页 Table 15-3；Bilbao Avería港账，纽芬兰栏；81,362 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 19,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1785,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-15-3",
+            "locator": "1785年，Lydon（2008）印249页 Table 15-3；Bilbao Avería港账，纽芬兰栏；84,054 quintals；主船次内含8条部分货载记录（原表括号）",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 29,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1786,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-15-3",
+            "locator": "1786年，Lydon（2008）印249页 Table 15-3；Bilbao Avería港账，纽芬兰栏；38,329 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 9,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1787,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-15-3",
+            "locator": "1787年，Lydon（2008）印249页 Table 15-3；Bilbao Avería港账，纽芬兰栏；46,916 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 20,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1788,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-15-3",
+            "locator": "1788年，Lydon（2008）印249页 Table 15-3；Bilbao Avería港账，纽芬兰栏；49,614 quintals；主船次内含2条部分货载记录（原表括号）",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 28,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1789,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-15-3",
+            "locator": "1789年，Lydon（2008）印249页 Table 15-3；Bilbao Avería港账，纽芬兰栏；59,345 quintals；主船次内含8条部分货载记录（原表括号）",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 32,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1790,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-15-3",
+            "locator": "1790年，Lydon（2008）印249页 Table 15-3；Bilbao Avería港账，纽芬兰栏；39,896 quintals；主船次内含4条部分货载记录（原表括号）",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 20,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1791,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-15-3",
+            "locator": "1791年，Lydon（2008）印249页 Table 15-3；Bilbao Avería港账，纽芬兰栏；48,602 quintals；主船次内含4条部分货载记录（原表括号）",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 18,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1792,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-15-3",
+            "locator": "1792年，Lydon（2008）印249页 Table 15-3；Bilbao Avería港账，纽芬兰栏；23,379 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 8,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1793,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-15-3",
+            "locator": "1793年，Lydon（2008）印249页 Table 15-3；Bilbao Avería港账，纽芬兰栏；28,663 quintals",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 15,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1794,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LYDON-15-3",
+            "locator": "1794年，Lydon（2008）印249页 Table 15-3；Bilbao Avería港账，纽芬兰栏；27,422 quintals；主船次内含1条部分货载记录（原表括号）",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Bilbao",
+                "scope": "port"
+              }
+            ],
+            "value": 9,
+            "unit": "recorded_arrivals"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "id": "LR38-LYDON-7-3",
+          "publisher": "Library Company of Philadelphia",
+          "title": "James G. Lydon, Fish and Flour for Gold, 1600–1800: Southern Europe in the Colonial Balance of Payments (2008) — Table 7-3",
+          "url": "https://librarycompany.lcpimages.org/Economics/PDF%20Files/lydon_web.pdf#page=119",
+          "access": "印107页（PDF第119页），Bilbao Avería港账汇编，纽芬兰栏逐行目视；1769位置印成1969，排除；未打开原账簿。"
+        },
+        {
+          "id": "LR38-LYDON-15-3",
+          "publisher": "Library Company of Philadelphia",
+          "title": "James G. Lydon, Fish and Flour for Gold, 1600–1800: Southern Europe in the Colonial Balance of Payments (2008) — Table 15-3",
+          "url": "https://librarycompany.lcpimages.org/Economics/PDF%20Files/lydon_web.pdf#page=261",
+          "access": "印249页（PDF第261页），仅Bilbao之Nfld.栏；括号是部分货载，包含于主船次，不重复加；1770–74与表7-3重叠不重复；1783无纽芬兰行。未打开原账簿。"
+        },
+        {
+          "id": "LR38-MUN-FISHERY",
+          "publisher": "Memorial University / Newfoundland and Labrador Heritage",
+          "title": "The English Fishery and Trade in the 18th Century",
+          "url": "https://www.heritage.nf.ca/articles/exploration/18th-century-fishery.php",
+          "access": "机构历史文章：南欧市场、英格兰西南部商人、较低等级鱼货和西印度群岛需求。仅机制背景。"
+        },
+        {
+          "id": "LR38-MUN-MARKETS",
+          "publisher": "Memorial University / Newfoundland and Labrador Heritage",
+          "title": "19th Century Salt Fish Markets, 1793–1850s",
+          "url": "https://www.heritage.nf.ca/articles/economy/salt-fish-markets-1793.php",
+          "access": "机构历史文章：欧洲与加勒比不同需求、种植园粮食供给；仅机制背景，不计入毕尔巴鄂港账。"
+        }
+      ],
+      "delta": {
+        "route_id": "LR38",
+        "story_id": "E6-T10-NEWFOUNDLAND",
+        "article_file": "data/stories/serial/e6-t10-newfoundland-beothuk-fisheries.json",
+        "section_id": "act-1699",
+        "ordinary_story_year": 1699,
+        "ordinary_story_event": "1690S-E103",
+        "append_paragraphs": [
+          "从1699年渔业法所处理的鱼台、船位与岸上设施问题向后看，十八世纪纽芬兰渔业已经形成稳定的跨大西洋商品网络。毕尔巴鄂商人通过进口干鳕鱼参与西班牙市场的食品贸易，英格兰西南部商人则通过供应、收购和运输鱼货获得收益。港务账簿提供了这一网络的具体证据：1763年从纽芬兰来的鱼货记为13艘次、21,269 quintals，1764年为29艘次、43,156 quintals。1784年又记19艘次、81,362 quintals。这里的计量单位保留原表，记载的是毕尔巴鄂到港而非纽芬兰所有出口。",
+          "欧洲消费者对盐干鳕鱼的需求和加勒比殖民地糖园对廉价耐储鱼货的需求不同。纽芬兰渔业的生产者和商人通过不同市场销售不同等级的鱼，低价鱼货也成为种植园为被奴役者提供食物的一种来源。跨洋销路使海岸鱼台、晾晒场、仓储和定居更具商业价值，延续了此前沿岸资源竞争；贝奥图克人利用沿海资源的空间受到定居扩张的挤压。毕尔巴鄂的账簿记录的是欧洲销售方向，不能将这批鱼货当成运往加勒比糖园的配给，也不能由港账计算原住民损失。"
+        ],
+        "append_source_keys": [
+          "LR38-LYDON-7-3",
+          "LR38-LYDON-15-3",
+          "LR38-MUN-FISHERY",
+          "LR38-MUN-MARKETS"
+        ],
+        "append_sources": [
+          {
+            "id": "LR38-LYDON-7-3",
+            "label": "James G. Lydon, Fish and Flour for Gold, 1600–1800: Southern Europe in the Colonial Balance of Payments (2008) — Table 7-3",
+            "url": "https://librarycompany.lcpimages.org/Economics/PDF%20Files/lydon_web.pdf#page=119",
+            "access": "印107页（PDF第119页），Bilbao Avería港账汇编，纽芬兰栏逐行目视；1769位置印成1969，排除；未打开原账簿。"
+          },
+          {
+            "id": "LR38-LYDON-15-3",
+            "label": "James G. Lydon, Fish and Flour for Gold, 1600–1800: Southern Europe in the Colonial Balance of Payments (2008) — Table 15-3",
+            "url": "https://librarycompany.lcpimages.org/Economics/PDF%20Files/lydon_web.pdf#page=261",
+            "access": "印249页（PDF第261页），仅Bilbao之Nfld.栏；括号是部分货载，包含于主船次，不重复加；1770–74与表7-3重叠不重复；1783无纽芬兰行。未打开原账簿。"
+          },
+          {
+            "id": "LR38-MUN-FISHERY",
+            "label": "The English Fishery and Trade in the 18th Century",
+            "url": "https://www.heritage.nf.ca/articles/exploration/18th-century-fishery.php",
+            "access": "机构历史文章：南欧市场、英格兰西南部商人、较低等级鱼货和西印度群岛需求。仅机制背景。"
+          },
+          {
+            "id": "LR38-MUN-MARKETS",
+            "label": "19th Century Salt Fish Markets, 1793–1850s",
+            "url": "https://www.heritage.nf.ca/articles/economy/salt-fish-markets-1793.php",
+            "access": "机构历史文章：欧洲与加勒比不同需求、种植园粮食供给；仅机制背景，不计入毕尔巴鄂港账。"
+          }
+        ],
+        "append_claim": {
+          "claim_id": "EDITOR128-LR38-BILBAO-FOLLOWUP",
+          "section_id": "act-1699",
+          "source_keys": [
+            "LR38-LYDON-7-3",
+            "LR38-LYDON-15-3",
+            "LR38-MUN-FISHERY",
+            "LR38-MUN-MARKETS"
+          ],
+          "original_document_page": "Lydon 2008, pp.107 (Table 7-3), 249 (Table 15-3), Bilbao Avería accounts; MUN institutional history",
+          "verification_depth": "published_archival_tabulation_visually_checked_not_original_ledger_folios",
+          "assertion_type": "recurring_directional_cod_trade_and_colonial_fishery_synthesis",
+          "claim_summary": "23个明确年度纽芬兰至毕尔巴鄂到港鱼货；欧洲消费与加勒比殖民地糖园供给机制对照。",
+          "conflicting_evidence_or_limits": "1769位置原印1969，不激活；1776–1783不填；部分货载含于船次；不拼合里斯本或波尔图，不编船名或具体港位、实际航迹。",
+          "publication_approval": true
+        }
+      }
+    }
+  ],
+  "rows": [
+    [
+      1763,
+      13,
+      21269
+    ],
+    [
+      1764,
+      29,
+      43156
+    ],
+    [
+      1765,
+      12,
+      18654
+    ],
+    [
+      1766,
+      28,
+      40712
+    ],
+    [
+      1767,
+      22,
+      37280
+    ],
+    [
+      1768,
+      24,
+      35878
+    ],
+    [
+      1770,
+      14,
+      31068
+    ],
+    [
+      1771,
+      16,
+      22601
+    ],
+    [
+      1772,
+      23,
+      35787
+    ],
+    [
+      1773,
+      16,
+      24948
+    ],
+    [
+      1774,
+      26,
+      32614
+    ],
+    [
+      1775,
+      23,
+      46990
+    ],
+    [
+      1784,
+      19,
+      81362
+    ],
+    [
+      1785,
+      29,
+      84054,
+      8
+    ],
+    [
+      1786,
+      9,
+      38329
+    ],
+    [
+      1787,
+      20,
+      46916
+    ],
+    [
+      1788,
+      28,
+      49614,
+      2
+    ],
+    [
+      1789,
+      32,
+      59345,
+      8
+    ],
+    [
+      1790,
+      20,
+      39896,
+      4
+    ],
+    [
+      1791,
+      18,
+      48602,
+      4
+    ],
+    [
+      1792,
+      8,
+      23379
+    ],
+    [
+      1793,
+      15,
+      28663
+    ],
+    [
+      1794,
+      9,
+      27422,
+      1
+    ]
+  ],
+  "columns": [
+    "year",
+    "recorded_arrivals",
+    "quintals",
+    "partial_cargoes_if_marked"
+  ],
+  "excluded": [
+    1769,
+    1776,
+    1777,
+    1778,
+    1779,
+    1780,
+    1781,
+    1782,
+    1783
+  ]
+}

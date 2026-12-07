@@ -6,7 +6,7 @@ const reg=load('data/stories/serial/index.json');
 const meta=reg.topics.find(t=>t.id==='E6-T10-NEWFOUNDLAND');
 assert(meta?.parent_topic_id==='E6-T10'&&meta.status==='published'&&meta.publication_review==='approved');
 assert(reg.topics.find(t=>t.id==='E6-T10')?.status==='research_only','mother arc not all covered');
-const live=load(meta.article_file);
+const live=require('./lr38_release_expectations.cjs').restoreArticle(load(meta.article_file));
 const compat=require('./lr10_release_expectations.cjs');
 const row=compat.registry().all.find(x=>x.route.id==='LR37');
 assert(row&&compat.registry().ids.includes('LR37'),'exact LR37 registry entry required');
