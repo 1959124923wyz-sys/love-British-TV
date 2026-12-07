@@ -107,13 +107,120 @@ def run(browser,touch):
         ll=p.evaluate("""q=>{const m=window.__eighteenthSpatialHost.map,b=m.getContainer().getBoundingClientRect(),v=m.containerPointToLatLng([q.x-b.left,q.y-b.top]);return [v.lat,v.lng];}""",q)
         point(q);selected(rid,y)
         return {'edge':i,'pointer':q,'actual_latlng':ll}
+    # Inspect the actual SVG cue, not just its center; retain physical topmost
+    # and rendered path checks. No forced clicks, layer hiding or DOM mutation.
+    endpoint_evidence=[]
+    def endpoint_scan(rid,i):
+        return p.evaluate("""([rid,i])=>{
+          const m=window.__eighteenthSpatialHost.map,e=document.querySelector('#map [data-long-route-endpoint="'+rid+'"][data-endpoint-index="'+i+'"]');
+          if(!e||!e.getScreenCTM())return {zoom:m.getZoom(),missing:true,pointer:null};
+          const b=e.getBoundingClientRect(),rect=m.getContainer().getBoundingClientRect(),cx=b.x+b.width/2,cy=b.y+b.height/2;
+          const describe=t=>({tag:t.tagName,id:t.id||null,cls:t.getAttribute('class'),route:t.getAttribute('data-route-id'),endpoint:t.getAttribute('data-long-route-endpoint'),index:t.getAttribute('data-endpoint-index')});
+          const inv=e.getScreenCTM().inverse();
+          function inside(x,y){
+            if(x<=rect.left+1||x>=rect.right-1||y<=rect.top+1||y>=rect.bottom-1||document.elementFromPoint(x,y)!==e)return false;
+            const q=e.ownerSVGElement.createSVGPoint();q.x=x;q.y=y;
+            const pt=q.matrixTransform(inv);
+            return e.isPointInFill(pt)||e.isPointInStroke(pt);
+          }
+          const candidates=[];
+          for(let y=Math.ceil(b.top);y<=Math.floor(b.bottom);y++)for(let x=Math.ceil(b.left);x<=Math.floor(b.right);x++){
+            if(!inside(x,y))continue;
+            let score=0;
+            for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(inside(x+dx,y+dy))score++;
+            candidates.push({x,y,score,distance:(x-cx)**2+(y-cy)**2});
+          }
+          candidates.sort((a,b)=>b.score-a.score||a.distance-b.distance||a.y-b.y||a.x-b.x);
+          const best=candidates[0],c=m.getCenter();
+          return {zoom:m.getZoom(),center:[c.lat,c.lng],bbox:[b.x,b.y,b.width,b.height],centerTopmost:document.elementFromPoint(cx,cy)===e,
+            centerStack:document.elementsFromPoint(cx,cy).slice(0,8).map(describe),available:candidates.length,
+            pointer:best?{x:best.x,y:best.y}:null,neighborPixels:best?.score||0};
+        }""",[rid,i])
+    def stable_endpoints(targets):
+        last=[]
+        for _ in range(4):
+            p.wait_for_function("()=>!window.__eighteenthSpatialHost.map._animatingZoom&&!window.__eighteenthSpatialHost.map._panAnim?._inProgress")
+            first=[endpoint_scan(rid,i) for rid,i in targets]
+            p.wait_for_timeout(120)
+            last=[endpoint_scan(rid,i) for rid,i in targets]
+            if all(a.get('pointer') and a['pointer']==b.get('pointer') and a['bbox']==b.get('bbox') and a['zoom']==b.get('zoom') for a,b in zip(first,last)):
+                return last,True
+        return last,False
+    def normal_view(center,zoom):
+        p.evaluate("""([center,zoom])=>{const m=window.__eighteenthSpatialHost.map;m.setView(center,zoom,{animate:false});}""",[center,zoom])
+        p.wait_for_timeout(250)
+    def endpoint_attempt(targets,stage):
+        scans,ok=stable_endpoints(targets)
+        row={'stage':stage,'targets':targets,'stable':ok,'scans':scans}
+        endpoint_evidence.append(row)
+        print('ENDPOINT PHYSICAL HIT AUDIT',name,json.dumps(row,ensure_ascii=False),flush=True)
+        return scans,ok
     def hit_endpoint(rid,i,y):
         r=ROUTES[rid];pts=r['segments'][0];a,b=pts[:2] if i==0 else pts[-2:]
         map_ready();view(a,b)
         loc=p.locator(f'[data-long-route-endpoint="{rid}"][data-endpoint-index="{i}"]')
         loc.wait_for(state='visible')
-        q=loc.evaluate("""e=>{const b=e.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;return document.elementFromPoint(x,y)===e?{x,y}:null;}""")
-        assert q,(name,rid,i,'endpoint not physically clickable');point(q);selected(rid,y)
+        targets=[(rid,i)]
+        scans,ok=endpoint_attempt(targets,'original-edge-fit')
+        if not ok:
+            # Use the ordinary map camera to separate the offshore cue from nearby
+            # historical markers; the full rendered map and both routes stay on.
+            initial=p.evaluate("()=>window.__eighteenthSpatialHost.map.getZoom()")
+            maximum=p.evaluate("()=>window.__eighteenthSpatialHost.map.getMaxZoom()")
+            for z in range(initial+1,maximum+1):
+                normal_view(pts[0] if i==0 else pts[-1],z)
+                scans,ok=endpoint_attempt(targets,'normal-zoom-'+str(z))
+                if ok:break
+        assert ok,(name,rid,i,'endpoint has no stable topmost rendered pixel',scans)
+        q=scans[0]['pointer'];point(q);selected(rid,y)
+        return {'endpoint':i,'pointer':q,'zoom':scans[0]['zoom']}
+    def coexist_1691():
+        # Both separately identified Barbados cues must be visible and clickable
+        # in ONE common viewport, with no visibility or z-order changes.
+        y=1691;jump(y);click('#showYearEventsOnly');map_ready()
+        targets=[('LR39',1),('LR40',1)]
+        r39=ROUTES['LR39'];r40=next(r for r in LIVE['routes'] if r['id']=='LR40')
+        ends=[r39['coords'][1],r40['coords'][1]]
+        center=[sum(v[k] for v in ends)/2 for k in (0,1)]
+        view(*ends)
+        start=p.evaluate("()=>window.__eighteenthSpatialHost.map.getZoom()")
+        maximum=p.evaluate("()=>window.__eighteenthSpatialHost.map.getMaxZoom()")
+        scans,ok=endpoint_attempt(targets,'coexist-original')
+        if not ok:
+            for z in range(start+1,maximum+1):
+                normal_view(center,z);scans,ok=endpoint_attempt(targets,'coexist-zoom-'+str(z))
+                if ok:break
+        assert ok,(name,'1691 no shared viewport with both physically selectable cues',scans)
+        frame=p.evaluate(FRAME)
+        assert frame['year']==1691
+        assert all(p.locator(f'#map [data-route-id="{rid}"]').count()==1 for rid,_ in targets)
+        assert scans[0]['pointer']!=scans[1]['pointer']
+        p.screenshot(path=str(OUT/f'{PREFIX}-{name}-1691-both-endpoints.png'))
+        selections=[]
+        for rid,i in targets:
+            map_ready();normal_view([frame['lat'],frame['lng']],frame['zoom'])
+            both,ok=endpoint_attempt(targets,'coexist-before-'+rid)
+            assert ok and p.evaluate(FRAME)==frame,(name,rid,'shared camera changed',both)
+            q=both[0 if rid=='LR39' else 1]['pointer']
+            point(q)
+            p.wait_for_function("([id,y])=>atlasStoryBridge.selectedEventId()===id&&atlasStoryBridge.currentYear()===y",arg=[rid,y])
+            assert p.locator(f'#map [data-route-id="{rid}"]').count()==1
+            assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==2
+            if rid=='LR39':
+                selected(rid,y);open_story(rid,y);click('.major-story-header [data-story-return]');selected(rid,y)
+            else:
+                assert named_markup(rid)==old_markup[rid]
+                link=r40['story_links'][0]
+                click(f'[data-long-route-id="{rid}"][data-long-route-story="{link["story_id"]}"][data-long-route-section="{link["section_id"]}"]')
+                p.locator(f'.major-story-article[data-story-id="{link["story_id"]}"]').wait_for(state='visible')
+                p.wait_for_function("s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}",arg=link['section_id'])
+                assert parse_qs(urlparse(p.url).query).get('route')==[rid]
+                click('.major-story-header [data-story-return]')
+                p.wait_for_function("([id,y])=>atlasStoryBridge.selectedEventId()===id&&atlasStoryBridge.currentYear()===y",arg=[rid,y])
+                assert named_markup(rid)==old_markup[rid]
+            selections.append({'id':rid,'pointer':q,'year':y,'story_return':True})
+        print('PASS 1691 SAME VIEW LR39 LR40 PHYSICAL ENDPOINTS AND STORY RETURNS',name,json.dumps(selections),flush=True)
+        return {'frame':frame,'selections':selections}
     try:
         # Unapproved candidates must have no entry in the actual, un-intercepted baseline.
         current='production negative shares'
@@ -203,8 +310,10 @@ def run(browser,touch):
             jump(y)
             for i in sorted({0,(len(pts)-2)//2,len(pts)-2}):
                 clicks.append(hit_edge(rid,i,y));open_story(rid,y);click('.major-story-header [data-story-return]');selected(rid,y)
+            endpoint_clicks=[]
             for i in (0,1):
-                hit_endpoint(rid,i,y);open_story(rid,y);click('.major-story-header [data-story-return]');selected(rid,y)
+                endpoint_clicks.append(hit_endpoint(rid,i,y));open_story(rid,y);click('.major-story-header [data-story-return]');selected(rid,y)
+            coexist=coexist_1691()
             hit_edge(rid,(len(pts)-2)//2,y)
             assert parse_qs(urlparse(p.url).query).get('route')==[rid]
             p.reload(wait_until='domcontentloaded');ready(y);selected(rid,y);frame=p.evaluate(FRAME)
@@ -223,7 +332,7 @@ def run(browser,touch):
             load(y);hit_edge(rid,(len(pts)-2)//2,y);p.screenshot(path=str(OUT/f'{PREFIX}-{name}-{rid}-archive.png'))
             open_story(rid,y);p.screenshot(path=str(OUT/f'{PREFIX}-{name}-{rid}-section.png'))
             assert fulfilled=={'catalog',*F['articles']},fulfilled
-            RESULTS.append({'device':name,'id':rid,'status':'PASS','fixture_only':False,'physical_edges':len(pts)-1,'actual_clicks':clicks,'endpoint_clicks':2,'year_modes':len(YEARS)*3,'refresh_return':True,'ordinary_story_jump':True})
+            RESULTS.append({'device':name,'id':rid,'status':'PASS','fixture_only':False,'physical_edges':len(pts)-1,'actual_clicks':clicks,'endpoint_clicks':2,'endpoint_pointers':endpoint_clicks,'coexist_1691':coexist,'year_modes':len(YEARS)*3,'refresh_return':True,'ordinary_story_jump':True})
             print('PASS EDITOR117 PRODUCTION',name,rid,flush=True)
     except Exception:
         print('FAILED EDITOR117',name,current,flush=True)
@@ -234,6 +343,7 @@ def run(browser,touch):
     finally:
         try:ctx.close()
         except Exception as diagnostic:print('CONTEXT CLOSE DIAGNOSTIC',repr(diagnostic),flush=True)
+        (OUT/f'{PREFIX}-endpoint-audit-{name}.json').write_text(json.dumps(endpoint_evidence,ensure_ascii=False,indent=2),encoding='utf-8')
         (OUT/f'{PREFIX}-browser-{name}.json').write_text(json.dumps(RESULTS,ensure_ascii=False,indent=2),encoding='utf-8')
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
