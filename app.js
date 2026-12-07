@@ -946,15 +946,20 @@ function renderPoints(){
    .on('click',e=>{
      const event=e.originalEvent;
      if(event)L.DomEvent.stopPropagation(event);
-     // Two independent 1574 archival records share the Tyrone–Lifford segment.
+     // Two reviewed pairs of independent archival records share nearly identical segments.
      // Only offer the existing collection UI when the real pointer hits both
      // rendered strokes. Keep their source geometries, styles and direct
      // selection on the non-overlapping portions unchanged.
-     const pair=['ch9-Essex-1574-Tyrone-Lifford','uls1574-essex-tyrone-lifford-scorch-direction'];
-     const otherId=pair.includes(r.id)?pair.find(id=>id!==r.id):null;
+     const pair=[
+      ['ch9-Essex-1574-Tyrone-Lifford','uls1574-essex-tyrone-lifford-scorch-direction'],
+      ['ch9-Essex-1575-Carrick-Rathlin','uls1575-drake-carrickfergus-rathlin-assault']
+     ].find(ids=>ids.includes(r.id));
+     const otherId=pair?.find(id=>id!==r.id);
      const other=otherId&&routeHits.get(otherId)?.getElement();
      const matrix=other?.isConnected&&other.getScreenCTM();
-     if(event&&matrix&&other.isPointInStroke(new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse()))){
+     const point=event&&matrix&&other.ownerSVGElement.createSVGPoint();
+     if(point){point.x=event.clientX;point.y=event.clientY;}
+     if(point&&other.isPointInStroke(point.matrixTransform(matrix.inverse()))){
       const alternate=mapRoutes.find(item=>item.id===otherId);
       if(alternate){
        stopPlay();cancelMapFocus(true);selected='';selectedItemYear=null;
