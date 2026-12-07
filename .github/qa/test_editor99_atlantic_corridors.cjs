@@ -27,8 +27,49 @@ async function main(){
  const pipe=cp.execFileSync(process.execPath,[__filename,'--fixture'],{maxBuffer:16*1024*1024});
  assert(pipe.equals(Buffer.from(JSON.stringify(fixture),'utf8')));assert.deepEqual(JSON.parse(pipe.toString('utf8')),fixture);
  await c.verifySections(fixture.catalog,async p=>({ok:fs.existsSync(p),json:async()=>fixture.articles[p]||get(p)}));
- const years={LR05:[1750,1768],LR06:[1744,1799],LR07:[1708,1714]},ids={LR05:[17258,17713],LR06:[90128,80405],LR07:[20356,78901]};
+ const years={LR05:[1750,1768],LR06:[1744,1776,1799],LR07:[1708,1714]},ids={LR05:[17258,17713],LR06:[90128,80405],LR07:[20356,78901]};
  assert.deepEqual(bundle.catalog.routes.map(r=>r.id),Object.keys(years));
+ // Check the additional archive-backed observation independently of the six SV identities.
+ const follow=bundle.followup,original=JSON.parse(cp.execFileSync('git',['show',follow.base_candidate_sha+':.github/qa/editor99-atlantic-corridors-candidate.json'],{encoding:'utf8'}));
+ assert.equal(follow.approval,false);assert.equal(follow.core_recheck.length,6);
+ assert.deepEqual(bundle.evidence_ledger,original.evidence_ledger);
+ assert.deepEqual(follow.core_recheck.map(x=>x.voyage_id),[17258,17713,90128,80405,20356,78901]);
+ assert(follow.core_recheck.every(x=>x.original_image_read===false));
+ function validateArchive(x){
+  assert.equal(x.route_id,'LR06');assert.equal(x.ship,'Badger');assert.equal(x.captain,'Peter Potter');
+  assert.equal(x.expedition_key,'Badger|Peter Potter|1776');assert.equal(x.voyage_id,null);
+  assert.equal(x.departure_port,'Liverpool');assert.equal(x.departure_year,1776);assert.equal(x.departure_day,null);
+  assert.equal(x.african_region,'Cameroons');assert.equal(x.african_arrival_year,1776);assert.equal(x.african_arrival_day,null);
+  assert.equal(x.african_presence_by,'1776-10-15');assert.equal(x.american_landing_year,1777);assert.equal(x.american_first_landing_date,null);
+  assert.deepEqual(x.archive_refs,['D/DAV/10/1/1','D/DAV/10/1/2','D/DAV/10/1/3']);
+  assert.equal(x.original_image_read,false);assert.equal(x.publication_approval,false);
+  assert.equal(x.status,'isolated_overlay_candidate_not_approved');assert.deepEqual(x.does_not_match,[90128,80405]);
+ }
+ const b=follow.additional_observation;validateArchive(b);
+ for(const patch of [{ship:'Pardoe'},{captain:'John Cooper'},{voyage_id:90128},{departure_year:1777},{african_arrival_day:'1776-07-09'},{original_image_read:true},{publication_approval:true},{archive_refs:['D/DAV/3/2']},{departure_port:'Bristol'}]){
+  assert.throws(()=>validateArchive({...b,...patch}));
+ }
+ for(const h of follow.held_candidates){
+  assert(h.status.startsWith('hold'));assert.equal(h.original_image_read,false);
+  const route=bundle.catalog.routes.find(r=>r.id===h.route_id);
+  assert(!route.observations.some(o=>o.vessel===h.ship),'held voyage promoted '+h.ship);
+ }
+ for(const r of bundle.catalog.routes){
+  const old=original.catalog.routes.find(x=>x.id===r.id);
+  assert.deepEqual(r.segments,old.segments);assert.deepEqual(r.coords,old.coords);
+  if(r.id!=='LR06')assert.deepEqual(r,old);
+  else {
+   assert.deepEqual(r.observations.filter(o=>o.source_id!==b.source_id),old.observations);
+   assert.equal(r.observations.filter(o=>o.source_id===b.source_id).length,1);
+   assert(r.observations.some(o=>o.source_id===b.source_id&&o.year===b.departure_year&&o.vessel===b.ship));
+   assert.deepEqual(r.source_ids.slice(0,-1),old.source_ids);
+   for(const year of [1757,1773,1774,1775,1777,1800])assert(!c.exactYear(r,year));
+  }
+ }
+ assert.deepEqual(bundle.catalog.sources.slice(0,-1),original.catalog.sources);
+ assert.equal(bundle.catalog.sources.at(-1).id,b.source_id);
+ assert.equal(bundle.article_deltas.find(d=>d.route_id==='LR06').append_claim.publication_approval,false);
+ console.log('PASS archive identity: one additional 1776 observation, six unchanged SV records, '+follow.held_candidates.length+' held leads, nine identity/depth negatives and six excluded years');
  let edges=0;
  for(const r of bundle.catalog.routes){
   const d=bundle.article_deltas.find(x=>x.route_id===r.id),e=bundle.evidence_ledger.find(x=>x.id===r.id),meta=manifest.topics.find(t=>t.id===d.story_id);
@@ -36,7 +77,7 @@ async function main(){
   assert.equal(cp.execFileSync('git',['hash-object',d.article_file],{encoding:'utf8'}).trim(),d.baseline_blob);
   assert.equal(r.publication_review,'not_submitted');assert.equal(d.append_claim.publication_approval,false);
   assert.deepEqual(r.valid_years,years[r.id]);assert.deepEqual(e.voyage_records.map(v=>v.voyage_id),ids[r.id]);
-  assert.deepEqual(r.observations.map(o=>[o.year,o.vessel,o.source_id]),e.voyage_records.map(v=>[Number(v.departure_date_or_year.slice(0,4)),v.ship,r.id+'-SV-'+v.voyage_id]));
+  assert.deepEqual(r.observations.filter(o=>o.source_id.startsWith(r.id+'-SV-')).map(o=>[o.year,o.vessel,o.source_id]),e.voyage_records.map(v=>[Number(v.departure_date_or_year.slice(0,4)),v.ship,r.id+'-SV-'+v.voyage_id]));
   assert(e.voyage_records.every(v=>v.origin_imp&&v.embarkation_place_recorded&&v.first_landing_date));assert.equal(r.segments.length,1);
   assert.deepEqual(r.gap_notes,[]);assert.deepEqual(r.coords,[r.segments[0][0],r.segments[0].at(-1)]);assert.deepEqual(geo.routeGeometryForDisplay(r),r.segments);
   assert.equal(geo.routeDisplayNote(r),r.note);assert.deepEqual(r.related_event_ids,[]);
@@ -70,7 +111,7 @@ async function main(){
   r=>{delete r.cartographic_note;},
   r=>{r.publication_review='not_submitted';}
  ]){const bad=clone(fixture.catalog);mutate(bad.routes.find(r=>r.id==='LR05'));assert.throws(()=>c.validate(bad),/Long route contract/);}
- console.log('PASS LR05–07: 6 voyage records, 6 departure years, 36 edges, 3 deltas / 2 complete articles; 1200 mode/year checks and 5 negatives; production unchanged');
+ console.log('PASS LR05–07: 6 SV records + 1 archival observation, 7 departure years, 36 edges, 3 deltas / 2 complete articles; 1200 mode/year checks and 5 negatives; production unchanged');
 }
 if(process.argv.includes('--fixture'))process.stdout.write(JSON.stringify(project()),'utf8',err=>{if(err){console.error(err);process.exitCode=1;}});
 else main().catch(e=>{console.error(e);process.exitCode=1;});
