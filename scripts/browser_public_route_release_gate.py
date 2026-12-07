@@ -23,6 +23,7 @@ AUDIT={(r['path'],r['id']):r for r in REPORT}
 BASE_URL=os.environ.get('ATLAS_URL','http://127.0.0.1:8765/')
 GAP_TEXT='缺段'
 results=[]
+OVERLAP_IDS=('ch9-Essex-1574-Tyrone-Lifford','uls1574-essex-tyrone-lifford-scorch-direction')
 
 # Check actual Leaflet layer objects and their actual clipped SVG d. The
 # expectation comes from the separately enumerated on-disk route inventory.
@@ -58,6 +59,23 @@ PIXEL_JS="""id=>{
     const pt=hit.getPointAtLength(len*f).matrixTransform(m),x=Math.round(pt.x),y=Math.round(pt.y);
     if(x>rect.left+10&&x<rect.right-10&&y>rect.top+10&&y<rect.bottom-10&&document.elementFromPoint(x,y)===hit)return {x,y};
   }return null;
+}"""
+
+# A real topmost SVG stroke must cover the same pixel as BOTH original
+# strokes. No arbitrary dossier button or invisible target qualifies.
+SHARED_PIXEL_JS="""ids=>{
+  const paths=ids.map(id=>[...document.querySelectorAll('#map .atlas-voyage-hit')].find(e=>e.getAttribute('data-route-id')===id));
+  if(paths.some(e=>!e||!e.getScreenCTM()))return null;
+  const hit=paths[0],len=hit.getTotalLength(),m=hit.getScreenCTM(),rect=document.getElementById('map').getBoundingClientRect();
+  if(!len)return null;
+  for(const f of [.5,.45,.55,.4,.6,.35,.65,.3,.7,.25,.75,.2,.8,.15,.85,.1,.9,.05,.95]){
+    const pt=hit.getPointAtLength(len*f).matrixTransform(m),x=Math.round(pt.x),y=Math.round(pt.y);
+    if(x<=rect.left+10||x>=rect.right-10||y<=rect.top+10||y>=rect.bottom-10)continue;
+    const top=document.elementFromPoint(x,y);
+    if(paths.includes(top)&&paths.every(e=>e.isPointInStroke(new DOMPoint(x,y).matrixTransform(e.getScreenCTM().inverse()))))
+      return {x,y,shared:true,top:top.getAttribute('data-route-id')};
+  }
+  return null;
 }"""
 
 def parts_for(row):
@@ -144,6 +162,14 @@ def run(browser,mobile):
     def select_pixel(rid,q):
         if mobile:p.touchscreen.tap(q['x'],q['y'])
         else:p.mouse.click(q['x'],q['y'])
+        if q.get('shared'):
+            # The actual map click must open the existing archive collection.
+            # Both options must be reachable by actual mouse/touch selection.
+            choices=p.locator('#dossierBody button.cluster-entry[data-route-choice]')
+            choices.first.wait_for(state='visible')
+            assert sorted(choices.evaluate_all("els=>els.map(e=>e.dataset.routeChoice)"))==sorted(OVERLAP_IDS),(device,rid,'shared menu does not expose both original routes')
+            assert all(choices.nth(i).is_visible() for i in range(2))
+            click(f'#dossierBody button[data-route-choice="{rid}"]')
         p.wait_for_function("id=>atlasStoryBridge.selectedEventId()===id",arg=rid)
         p.locator('#dossierBody h2').wait_for(state='visible')
         ensure_map()
@@ -171,6 +197,26 @@ def run(browser,mobile):
         print('PUBLIC_CATALOG',device,len(catalog),'all data records',len(DOC['after']),flush=True)
         # Store actual public catalog separately from conservative all-data audit.
         (OUT/f'public-route-{device}-catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding='utf-8')
+        # Before/during/after the original exact-year and cumulative gates.
+        # Check actual renderer hit AND visible SVG IDs (not just the catalog).
+        for y,expected in [
+            (1497,{'route1497'}),(1498,{'route1497','route1498'}),(1499,{'route1497','route1498'}),
+            (1511,set()),(1512,{'KILDARE1512-ATHLONE-ROSCOMMON-AXIS'}),
+            (1513,{'FR1513-THEROUANNE-TOURNAI-ADVANCE'}),(1514,set()),
+            (1515,set()),(1516,{'KILDARE1516-KILLYBEGS-SLIGO-SHIP'}),(1517,set())]:
+            jump(y,'rolling4')
+            for attr in ('data-route-id','data-route-visual-id'):
+                actual=p.locator(f'#map [{attr}]').evaluate_all("(els,attr)=>els.map(e=>e.getAttribute(attr))",attr)
+                assert len(actual)==len(expected) and set(actual)==expected,(device,y,attr,actual,expected)
+            print('PUBLIC_ROUTE_YEAR_BOUNDARY',device,y,sorted(expected),flush=True)
+        # The overlapping legacy routes remain absent before 1574 and retain
+        # the original cumulative eligibility after their recorded year.
+        for y,expected in [(1573,set()),(1574,set(OVERLAP_IDS)),(1575,set(OVERLAP_IDS))]:
+            jump(y,'rolling4')
+            for attr in ('data-route-id','data-route-visual-id'):
+                actual=p.locator(f'#map [{attr}]').evaluate_all("(els,attr)=>els.map(e=>e.getAttribute(attr))",attr)
+                assert set(actual).intersection(OVERLAP_IDS)==expected,(device,y,attr,actual)
+            print('PUBLIC_ROUTE_OVERLAP_YEAR',device,y,sorted(expected),flush=True)
         ordered=sorted(catalog,key=lambda x:(x['route']['id']!='B06-1603-LANCASTER-BANTAM-DOWNS',x['year'],x['mode'],x['route']['id']))
         for i,entry in enumerate(ordered):
             current=rid=entry['route']['id']
@@ -205,11 +251,14 @@ def run(browser,mobile):
                 zz=zoom_for(aa,bb)
                 for qz in sorted({zz,min(15,zz+2),min(17,zz+4)}):
                     view(aa,bb,qz);assert_pair(rid,g,(aa,bb))
-                    q=p.evaluate(PIXEL_JS,rid)
+                    q=p.evaluate(SHARED_PIXEL_JS,list(OVERLAP_IDS)) if rid in OVERLAP_IDS else p.evaluate(PIXEL_JS,rid)
                     if q:
-                        select_pixel(rid,q);clicked={'x':q['x'],'y':q['y'],'zoom':p.evaluate('atlasReadViewport().zoom')};break
+                        select_pixel(rid,q);clicked={**q,'zoom':p.evaluate('atlasReadViewport().zoom')};break
                 if clicked:break
-            assert clicked,(device,rid,'no unobstructed real pointer at any reviewed view')
+            assert clicked,(device,rid,'no real direct pointer or verified shared stroke at any reviewed view')
+            if rid in OVERLAP_IDS:
+                assert clicked.get('shared') and clicked.get('top') in OVERLAP_IDS,(device,rid,'overlap menu was not exercised')
+                print('PUBLIC_ROUTE_SHARED_POINTER',device,rid,clicked,flush=True)
             if known_wrap(row,segments(g)):
                 for lon in (-179,179):
                     seam_edges=[(aa,bb) for aa,bb in best_edges(segments(g)) if min(aa[1],bb[1])<=lon<=max(aa[1],bb[1])]
