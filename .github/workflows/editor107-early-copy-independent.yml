@@ -1,0 +1,45 @@
+name: Editor107 1497-1799 independent reader scope and desktop
+on:
+  pull_request:
+    paths:
+      - 'scripts/editor107_*'
+      - 'scripts/test_editor101_public_copy_1497_1799.py'
+      - '.github/workflows/editor107-early-copy-independent.yml'
+permissions:
+  contents: read
+jobs:
+  exact-scope:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 scripts/editor107_frozen_copy.py
+      - run: python3 scripts/test_editor101_public_copy_1497_1799.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor107-exact-scope
+          path: browser-smoke-results/editor101-public-copy-static.json
+  desktop:
+    needs: exact-scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install selenium==4.28.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/editor107-site.log 2>&1 &
+          python3 scripts/test_editor101_public_copy_1497_1799.py --browser
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor107-real-desktop
+          path: browser-smoke-results/

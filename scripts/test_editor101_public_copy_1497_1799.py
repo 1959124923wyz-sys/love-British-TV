@@ -130,7 +130,9 @@ def static():
     kinds.update({p:"event" for p in events})
     kinds.update({p:"notes" for p in NOTE_PATHS})
     changed=set(git("diff","--name-only",BASE,"HEAD").splitlines())
-    assert changed <= set(kinds)|{SELF,REPORT},sorted(changed-set(kinds)-{SELF,REPORT})
+    from editor107_frozen_copy import scope as exact_scope
+    exact_scope()
+    assert all(p in kinds for p in changed if p.startswith('data/')), sorted(p for p in changed if p.startswith('data/') and p not in kinds)
     r=rules()
     rows=[]; field_total=0
     for path,kind in sorted(kinds.items()):
