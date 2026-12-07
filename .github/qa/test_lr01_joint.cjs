@@ -127,7 +127,20 @@ function restoreFinanceArticle(live){
  assert.equal(blobHash(articleBytes(frozen)),originalHash,'exact #841 T26 article after inverse #879');
  return frozen;
 }
-const live=get(articlePath),a=restoreFinanceArticle(live),b=old(articlePath),idx=get('data/stories/serial/index.json');
+const lr02=require('../../scripts/lr02_release_expectations.cjs');
+const live=get(articlePath),financeLive=lr02.restoreArticle(live),a=restoreFinanceArticle(financeLive),b=old(articlePath),idx=get('data/stories/serial/index.json');
+assert.equal(data.routes.some(r=>r.id==='LR02'),live.topic_source_claims.some(c=>c.claim_id===lr02.e.claim.claim_id),'LR02 route/claim together');
+lr02.restoreCatalog(data);
+assert.equal(blobHash(articleBytes(financeLive)),'aa605546ea146388f1a2fb9092603ad4b8fa08d2','exact fixed #879 article before LR02 inverse');
+if(data.routes.some(r=>r.id==='LR02')){
+ for(const mutate of [
+  x=>{x.sections.find(s=>s.id==='finance').paragraphs.pop();},
+  x=>{x.sources.at(-1).url='https://example.invalid/changed';},
+  x=>{x.topic_source_claims.at(-1).publication_approval=false;},
+  x=>{x.sections.find(s=>s.id==='finance').source_keys.pop();},
+  x=>{x.sections[0].paragraphs[0]+=' QA';}
+ ]){const bad=structuredClone(live);mutate(bad);assert.throws(()=>restoreFinanceArticle(lr02.restoreArticle(bad)),{name:'AssertionError'});}
+}
 assert.equal(fs.readFileSync(articlePath,'utf8'),articleBytes(live),'article bytes retain exact canonical encoding');
 assert.equal(blobHash(articleBytes(a)),originalHash);
 const finance=x=>x.sections.find(s=>s.id==='finance');
@@ -147,7 +160,7 @@ for(const [label,mutate] of [
  ['source order',x=>{const n=x.sources.length;[x.sources[n-2],x.sources[n-1]]=[x.sources[n-1],x.sources[n-2]];}],
  ['unapproved publication field',x=>{x.publication_review='QA';}]
 ]){
- const bad=structuredClone(live);mutate(bad);
+ const bad=structuredClone(financeLive);mutate(bad);
  assert.throws(()=>restoreFinanceArticle(bad),{name:'AssertionError'},label);
  console.log('NEGATIVE_BLOCKED #879 finance freeze:',label);
 }

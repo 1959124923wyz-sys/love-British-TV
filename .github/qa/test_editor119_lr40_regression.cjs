@@ -38,7 +38,7 @@ for(const {delta,route} of all.filter(x=>ids.includes(x.route.id))){
 }
 for(const path of ['app.js','js/long-route-contract.js','data/long-running-routes.json',p]){
  const raw=fs.readFileSync(path,'utf8'),fixed=get('60424302b9cfe0e13958344cdef35780721a9705',path);
- if(path==='data/long-running-routes.json')assert.deepEqual(['LR39','LR37'].reduce((v,id)=>h.removeCatalogDelta(v,id),JSON.parse(raw)),JSON.parse(fixed));
+ if(path==='data/long-running-routes.json')assert.deepEqual(['LR39','LR37'].reduce((v,id)=>h.removeCatalogDelta(v,id),require('../../scripts/lr02_release_expectations.cjs').restoreCatalog(JSON.parse(raw))),JSON.parse(fixed));
  else if(path===p)assert.deepEqual(h.removeArticleDelta(JSON.parse(raw),all.find(x=>x.route.id==='LR39').delta),JSON.parse(fixed));
  else assert.equal(raw,fixed,path+' exact inherited production blob');
 }

@@ -1,0 +1,10 @@
+# Editor123 LR02 production candidate — 2026-12-07
+2026-12-07 17:28 UTC 主编123任务指令转述总控6独审范围并明确授权制作真实生产候选；无人工签字；原总控6对话未直接读取。夜间发布授权见项目业主对Dot的2026-12-07 14:18 UTC指示；本候选不得合并或部署。
+Review reference: https://chatgpt.com/c/6b16eb30-64cc-83e9-b3b5-722c358281a0. Research: 9e8efb0044487a8e8d2c1095d9ee8e95fd62c3e7. Parent: b33e46902df49341c7b1512e824cd842b674d79e (#879 finance-only, not merged when checked). Stacked draft against the #879 branch, not a release; retarget only after #879 lands and rerun on the real main including any parallel route integrations.
+Only 1837 Good Success and 1838 Vansittart; 1800 reported loading vs 71 received Malwa, no sum, no 1839. Macau 15/21 variant retained. See exact fixture and source notes; OCR/indexed original text limitations retained. Regional offshore cues and inferred geometry, not ship positions or intermediate calls. No production JS, events, index, territory or other route changed. Actual CI results required; old shared checks may require exact composition after parallel merges. No merge or deployment.
+
+## Editor125 integration
+Fixed prior candidate: `4a69f2a82d8494b8f0cfa9b5d8921e364ed82de1`. Independent candidate parent: `5003a0fbb8347e3cd73ee2d90fd5095e6640ac4d`. #883 finance article has blob `aa605546ea146388f1a2fb9092603ad4b8fa08d2`; exact LR02 inverse returns it. All 11 parent routes and sources remain in order; LR02 is appended. Existing Atlantic compatibility checks retain their original baselines and exact approvals, with the separately frozen LR02 increment reversed. Real desktop baseline uses the fixed main above. No merge or deployment. Fresh CI is required.
+
+## Editor126 integration
+Parent: `9ba4173364ab8da1f32337423406270523e02f2f`; previous candidate `ec3ae5c` (#884). Preserve all main routes and sources (including LR37), reverse only LR02 to restore main catalogue and fixed #883 finance. In mirrored finance paragraphs and route note, consolidate both ships' berth uncertainty in one sentence; dates, volumes, source objects, observations, and geometry remain unchanged. Original Pages workflow unchanged. Actual fresh CI required; no merge or deployment of this candidate.
