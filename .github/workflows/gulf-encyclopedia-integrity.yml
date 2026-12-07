@@ -15,15 +15,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - name: Verify only the two articles and independent QA changed
+      - name: Verify exact original four paths, live article bytes and independent batch scope
         env:
           ATLAS_EDITOR_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          git diff --name-only "$ATLAS_EDITOR_BASE" HEAD | sort > /tmp/gulf-changes
-          printf '%s\n' 'data/stories/serial/e19-gulf-maritime-treaty-1820-1823.json' 'data/stories/serial/e19-t24-aden-gulf-oman-persian-war-1809-1899.json' 'scripts/test_gulf_encyclopedia_integrity.cjs' '.github/workflows/gulf-encyclopedia-integrity.yml' | sort > /tmp/gulf-allowed
-          diff -u /tmp/gulf-allowed /tmp/gulf-changes
           node scripts/test_gulf_encyclopedia_integrity.cjs
+          if test -f docs/qa/editor97-public-copy-1800-1999-exact-edits.json; then
+            python3 scripts/audit_atlas46_editorial_copy.py
+            python3 scripts/audit_editor97_public_copy.py
+          fi
           node scripts/test_19c_t24.cjs
           node scripts/test_serial_story_contract.js
           node scripts/test_atlas_47_public_copy_guard.js
@@ -35,6 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:

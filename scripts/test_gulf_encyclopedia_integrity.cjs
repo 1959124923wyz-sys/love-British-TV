@@ -1,8 +1,26 @@
 'use strict';
 const fs=require('node:fs'),cp=require('node:child_process'),A=require('node:assert/strict');
 const paths=["data/stories/serial/e19-gulf-maritime-treaty-1820-1823.json","data/stories/serial/e19-t24-aden-gulf-oman-persian-war-1809-1899.json"];
-const base=process.env.ATLAS_EDITOR_BASE||'9f913d01e4278a5c1b5e51be93d965d51d09f653';
-const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),prior=p=>JSON.parse(cp.execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:20*1024*1024}));
+const originalBase='9f913d01e4278a5c1b5e51be93d965d51d09f653',originalHead='6a30a37fd60f46fbb8402747c3dc879211544a4f',release='34f60a3b911d19239e52cbaa66cef68a5d7d92cf';
+const descendant=cp.spawnSync('git',['merge-base','--is-ancestor',release,'HEAD']).status===0;
+const base=descendant?originalBase:(process.env.ATLAS_EDITOR_BASE||originalBase);
+const gitText=(sha,p)=>cp.execFileSync('git',['show',sha+':'+p],{encoding:'utf8',maxBuffer:20*1024*1024});
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),prior=p=>JSON.parse(gitText(base,p));
+const changed=(from,to)=>cp.execFileSync('git',['diff','--name-only',from,to],{encoding:'utf8'}).trim().split('\n').sort();
+const allowed=[...paths,'scripts/test_gulf_encyclopedia_integrity.cjs','.github/workflows/gulf-encyclopedia-integrity.yml'].sort();
+if(descendant){
+ A.deepEqual(changed(originalBase,originalHead),allowed,'#803 original four-file isolated path proof');
+ const manifest='docs/qa/editor97-public-copy-1800-1999-exact-edits.json';
+ const editor97=fs.existsSync(manifest)?require(require('node:path').resolve('scripts/editor97_exact_copy.cjs')):null;
+ for(const path of paths){
+  A.equal(gitText(originalHead,path),gitText(release,path),'#803 published article matches reviewed head');
+  const raw=gitText(release,path);
+  A.equal(fs.readFileSync(path,'utf8'),editor97?editor97.expectedRaw(path,raw):raw,'live article only exact pinned editorial allowances: '+path);
+ }
+ console.log('PASS immutable #803 four-file path proof and exact live Gulf article bytes');
+}else{
+ A.deepEqual(changed(base,'HEAD'),allowed,'original standalone four-file scope');
+}
 const idx=read('data/stories/serial/index.json');
 const links=s=>s.paragraphs.flatMap(p=>[...p.matchAll(/\[\[([^|]+)\|[^\]]+\]\]/g)].map(m=>m[1]));
 const plain=o=>Object.fromEntries(Object.entries(o).filter(([k])=>!['lead','sections','sources','topic_source_claims'].includes(k)));
