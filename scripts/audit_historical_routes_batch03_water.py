@@ -13,6 +13,8 @@ from pathlib import Path
 import numpy as np
 from pyproj import Transformer
 from shapely import make_valid
+from shapely.affinity import translate
+import math
 from shapely.geometry import LineString, Polygon, box
 from shapely.ops import transform, unary_union
 from shapely.strtree import STRtree
@@ -54,10 +56,37 @@ def natural_earth_polygons():
             out.extend(arc if not out else arc[1:])
         return out
     assert top['objects']['land']['type'] == 'MultiPolygon'
+    # Topology is the actual map fallback. Its Fiji and Eurasia rings have
+    # ±180 seam jumps: treating those as straight world-spanning edges creates
+    # fictitious land (e.g. a 16°S band through the Atlantic and Indian oceans).
+    # Normalize only closed, non-winding rings; preserve the polar cap closure.
+    def unwrap(points):
+        out=[]
+        for x,y in points:
+            if out:
+                while x-out[-1][0]>180:x-=360
+                while x-out[-1][0]<-180:x+=360
+            out.append((x,y))
+        return out
+    def center(points):
+        return (min(p[0] for p in points)+max(p[0] for p in points))/2
     for poly in top['objects']['land']['arcs']:
-        geom = make_valid(Polygon(ring(poly[0]), [ring(h) for h in poly[1:]]))
-        if not geom.is_empty:
-            yield geom
+        outer=ring(poly[0])
+        holes=[ring(h) for h in poly[1:]]
+        if any(abs(a[0]-b[0])>180 for a,b in zip(outer,outer[1:])):
+            candidate=unwrap(outer)
+            if abs(candidate[0][0]-candidate[-1][0])<1e-7:
+                outer=candidate
+                middle=center(outer)
+                holes=[[(x+360*round((middle-center(h))/360),y) for x,y in h] for h in map(unwrap,holes)]
+                geom=make_valid(Polygon(outer,holes))
+                if geom.is_empty:continue
+                lo,_,hi,_=geom.bounds
+                for k in range(math.ceil((-180-hi)/360),math.floor((180-lo)/360)+1):
+                    yield translate(geom,xoff=k*360)
+                continue
+        geom=make_valid(Polygon(outer,holes))
+        if not geom.is_empty:yield geom
 
 class Coast:
     def __init__(self, polygons):
