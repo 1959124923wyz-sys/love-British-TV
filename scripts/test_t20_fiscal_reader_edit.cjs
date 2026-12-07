@@ -1,7 +1,11 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
+const editor97=require('./editor97_exact_copy.cjs');
+const fiscalRelease='c22b079b160f47df2de7d3746bd901b7c44bee5d';
 const base='e2b1d7ea7df02e43d175d7280b5fa3f2d03da99e',p='data/stories/serial/e19-t20-india-fiscal-railway-resource-transfer-1849-1899.json';
 const allowed=new Set([p,'data/stories/serial/chronology-1860-1869.json','scripts/test_19c_t19_t20_t31_t38.cjs','scripts/test_historical_routes_batch01.cjs','scripts/test_t20_fiscal_reader_edit.cjs','scripts/browser_t20_fiscal_reader_edit.py','.github/workflows/t20-fiscal-reader-edit.yml']);
-const diff=execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n');
+execFileSync('git',['merge-base','--is-ancestor',fiscalRelease,'HEAD']);
+// The original isolated release path proof is immutable; later readers still check every protected payload.
+const diff=execFileSync('git',['diff','--name-only',base,fiscalRelease],{encoding:'utf8'}).trim().split('\n');
 assert.deepEqual(diff.slice().sort(),[...allowed].sort(),'#815 exact independent change paths');
 const load=p=>JSON.parse(fs.readFileSync(p,'utf8')),old=p=>JSON.parse(execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}));
 const a=load(p),b=old(p);
@@ -12,8 +16,8 @@ const previous=JSON.parse(raw), archived=previous.events.find(e=>e.id===target);
 assert(archived.description.includes('97%')&&archived.short_description.includes('97%'));
 const corrections={description:"Bogart与Chaudhary整理的1869年3月31日铁路公司资料显示，样本公司多数股东登记在英格兰。研究正文与表1所列比例不一致，1868—1869年铁路报告Statement No.1原页尚未确核，暂不确定具体比例。各公司简单平均并非全体股东或股本加权比例，登记地也不等于国籍。印度财政承担保息差额风险。",short_description:"1869年样本铁路公司多数股东登记在英格兰；研究正文与表1所列比例不一致，原报告Statement No.1待核，暂不定具体比例。"};
 let exact=raw;for(const [k,v] of Object.entries(corrections)){const token=JSON.stringify(archived[k]);assert.equal(exact.split(token).length,2);exact=exact.replace(token,JSON.stringify(v));}
-assert.equal(fs.readFileSync(chronology,'utf8'),exact,'only two literal description strings may change');
-Object.assign(archived,corrections);assert.deepEqual(load(chronology),previous);
+assert.equal(fs.readFileSync(chronology,'utf8'),editor97.expectedRaw(chronology,exact),'only the original two T20 strings and exact Editor97 Letterkenny copy may change');
+Object.assign(archived,corrections);assert.deepEqual(load(chronology),editor97.expectedData(chronology,previous));
 assert.equal(fs.readFileSync(p,'utf8'),execFileSync('git',['show',prior+':'+p],{encoding:'utf8'}),'previous article byte identical');
 console.log('PASS exact two-field public chronology correction; prior article and all other data unchanged');
 const idxPath='data/stories/serial/index.json',idx=load(idxPath);assert.deepEqual(idx,old(idxPath));

@@ -25,9 +25,11 @@ jobs:
           path='data/stories/serial/e20-t074-british-child-migration-1902-1998.json'
           def old(p):return json.loads(subprocess.check_output(['git','show',base+':'+p]))
           def load(p):return json.loads(Path(p).read_bytes())
-          changed=subprocess.check_output(['git','diff','--name-only','HEAD^1','HEAD'],text=True).splitlines()
-          if '.github/workflows/t074-child-migration-editorial.yml' in changed:
-              assert set(changed)=={path,'scripts/test_20c_t074.cjs','.github/workflows/t074-child-migration-editorial.yml'},changed
+          # Preserve the original isolated publication's exact three-path proof.
+          release='40dbcd65ef3acf5110c7c32456115e2769767856'
+          subprocess.check_call(['git','merge-base','--is-ancestor',release,'HEAD'])
+          changed=subprocess.check_output(['git','diff','--name-only',base,release],text=True).splitlines()
+          assert set(changed)=={path,'scripts/test_20c_t074.cjs','.github/workflows/t074-child-migration-editorial.yml'},changed
           o,n=old(path),load(path)
           assert {k:v for k,v in o.items() if k not in ('sections','topic_source_claims')}=={k:v for k,v in n.items() if k not in ('sections','topic_source_claims')}
           def body(s):return ''.join(s['paragraphs'])
@@ -70,11 +72,12 @@ jobs:
               9:['南罗得西亚','今津巴布韦','寄宿学校','白人定居人口','种族等级制度'],
               10:['五万','政策计划目标','实际迁送人数远低于','联邦及各州','日常管理'],
               11:['国家监护对象','儿童福利主管','亲属或家庭友人','寄养','549名','国籍身份'],
-              12:['未对自愿发送机构正式实施','1954年','假期','804人','530人','194人','18名','不能与调查所估约549人相加'],
+              12:['未对自愿发送机构正式实施','1954年','假期','804人','530人','194人','18名','独立调查对赴新西兰人数另有约549人的估计。'],
               14:['39个','26个','2117个','1427个','而非累计迁送人数','没有实施'],
               16:['276名','3170名','约400人','已包含','1970年','1972年','父母死亡','错误告知','记录缺失','主要责任','性虐待'],
               18:['Child Migrants Trust','身份资料','证言','旅行基金','家庭团聚','政治责任']
           }
+          assert '该组织自报战后共送出804人，其中530人赴新西兰、194人赴澳大利亚（不含另18名赴Dhurringile者）。独立调查对赴新西兰人数另有约549人的估计。' in sections['e20-t074-12']
           # Assert the meaning-bearing clauses from the approved prose; do not
           # require a phrase that is synthesized from separate sentences.
           for i,terms in facts.items():

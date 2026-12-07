@@ -37,11 +37,25 @@ try:
     wait.until(lambda _: driver.find_elements(By.CSS_SELECTOR, '[data-story-open="'+topic+'"]'))
     dossier=driver.find_element(By.ID, 'dossierBody').get_attribute('textContent')
     assert '马埃岛' in dossier and '缺逐地契约' not in dossier
-    js('window.HistoryStories.openStory(arguments[0],false,arguments[1])', topic, first)
+    button=wait.until(lambda _:driver.find_element(By.CSS_SELECTOR,'[data-story-open="'+topic+'"]'))
+    js("arguments[0].scrollIntoView({block:'center'})",button)
+    button.click()
     article = wait.until(lambda _: driver.find_element(By.CSS_SELECTOR, '.major-story-article'))
     assert '男女、工作时数与住房改变法定工资' in article.get_attribute('textContent')
+    assert article.get_attribute('data-story-id')==topic
+    assert not article.find_elements(By.CSS_SELECTOR,'[data-public-preview="true"]')
+    assert '史料独立复核尚未完成' not in article.text and '公开初稿' not in article.text
     if entry.get('public_preview') is True:
-        assert article.find_element(By.CSS_SELECTOR, '[data-public-preview="true"]').is_displayed()
+        assert (entry['status'],entry['publication_review'])==('editorial_review','not_submitted')
+        assert 'review20c=1' not in driver.current_url
+        assert not article.find_elements(By.CSS_SELECTOR,'[data-story-share]')
+        assert 'story=' not in driver.current_url
+    elif entry['status']=='published' and entry['publication_review']=='approved':
+        assert article.find_element(By.CSS_SELECTOR,'[data-story-share]').is_displayed()
+    else:
+        assert 'review20c=1' in driver.current_url
+        assert not article.find_elements(By.CSS_SELECTOR,'[data-story-share]')
+    print('PASS T065 registry permission, real entry and share restriction; legacy badge absent',flush=True)
     assert article.find_elements(By.CSS_SELECTOR, '.story-body [data-story-event="E20-T065-WAGETABLE56"]')
     for eid,year in [('E20-T051-YAA01',1901),('E20-T027-EXILE2',1922),('E20-T032-EXILE',1937),('E20-T065-WAGE47',1947),('E20-T065-WAGETABLE56',1956),('E20-T040-REL57',1957),('E20-T065-PARTY64',1964),('E20-EXIT-SEYCHELLES',1976),('E20-T065-CIN08',1908)]:
         el=wait.until(lambda _:driver.find_element(By.CSS_SELECTOR,'.major-story-article [data-story-event="'+eid+'"]'))
