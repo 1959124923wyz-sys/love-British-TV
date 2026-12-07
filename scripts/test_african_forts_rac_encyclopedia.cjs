@@ -9,7 +9,7 @@ const immutable=o=>Object.fromEntries(Object.entries(o).filter(([k])=>!['lead','
 const sectionMeta=s=>Object.fromEntries(Object.entries(s).filter(([k])=>!['heading','paragraphs','source_keys'].includes(k)));
 for(const p of paths){
  const old=prior(p),a=read(p),t=idx.topics.find(x=>x.id===a.id),original=prior('data/stories/serial/index.json').topics.find(x=>x.id===a.id);
- A.deepEqual(immutable(a),immutable(old));A.deepEqual(t,original);A.equal(t.status,'published');A.equal(t.publication_review,'approved');
+ A.deepEqual(immutable(require('./editor107_frozen_copy.cjs').normalize(p,a)),immutable(old));A.deepEqual(t,original);A.equal(t.status,'published');A.equal(t.publication_review,'approved');
  A.deepEqual(a.sections.map(s=>s.id),old.sections.map(s=>s.id));
  const add={"africa-4":["A04"],"africa-7":["A07"],"africa-10":["A08"],"charter-1672":["RAC10"]};
  const expected=(s)=>[...s.source_keys,...(add[s.section_id||s.id]||[])];

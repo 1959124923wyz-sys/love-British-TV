@@ -1,0 +1,99 @@
+name: Editor107 1497-1799 independent reader scope and desktop
+on:
+  pull_request:
+    paths:
+      - 'scripts/editor107_*'
+      - 'scripts/test_editor101_public_copy_1497_1799.py'
+      - '.github/workflows/editor107-early-copy-independent.yml'
+permissions:
+  contents: read
+jobs:
+  exact-scope:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 scripts/editor107_frozen_copy.py
+      - run: python3 scripts/test_editor101_public_copy_1497_1799.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor107-exact-scope
+          path: browser-smoke-results/editor101-public-copy-static.json
+  seychelles-permissions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install selenium==4.28.1
+      - name: Exact inherited permission test against public preview and isolated review-only fixture
+        run: |
+          root="$PWD"
+          main=9820f5e91b79411517f3a84370f293d1d09073cf
+          git diff --exit-code "$main" HEAD -- scripts/browser_20c_t065.py scripts/test_20c_t065.cjs data/stories/serial/index.json app.js index.html css js
+          test ! -e css/atlas-topic-finder.css
+          test ! -e js/atlas-topic-finder.js
+          ! grep -E 'atlas-topic-finder|atlasTopicFinder|找专题' index.html
+          node scripts/test_20c_t065.cjs
+          fixture="$(mktemp -d)/site"
+          git worktree add --detach "$fixture" HEAD
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/editor107-t065-public.log 2>&1 &
+          pp=$!
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$fixture" > /tmp/editor107-t065-review.log 2>&1 &
+          rp=$!
+          trap 'kill "$pp" "$rp" 2>/dev/null || true; git worktree remove --force "$fixture"' EXIT
+          echo "T065 PUBLIC_PREVIEW $(git rev-parse HEAD)"
+          ATLAS_TEST_URL=http://127.0.0.1:8765/ python3 scripts/browser_20c_t065.py
+          mv browser-smoke-results/T065-reader.png browser-smoke-results/T065-public-preview.png
+          python3 - "$fixture" <<'PY'
+          import json,sys
+          from pathlib import Path
+          path=Path(sys.argv[1])/'data/stories/serial/index.json'
+          index=json.loads(path.read_text())
+          entry=next(t for t in index['topics'] if t['id']=='E20-T065-SEYCHELLES-PLANTATIONS-LABOUR-EXILE-1900-1976')
+          assert (entry['status'],entry['publication_review'],entry['public_preview'])==('editorial_review','not_submitted',True)
+          entry['public_preview']=False
+          path.write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n')
+          PY
+          cd "$fixture"
+          test "$(git diff --name-only)" = data/stories/serial/index.json
+          echo "T065 REVIEW_ONLY fixture $(git rev-parse HEAD)"
+          node "$root/scripts/test_20c_t065.cjs"
+          ATLAS_TEST_URL=http://127.0.0.1:8766/ python3 "$root/scripts/browser_20c_t065.py"
+          cp browser-smoke-results/T065-reader.png "$root/browser-smoke-results/T065-review-only.png"
+          cd "$root"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor107-t065-permission-pair
+          path: browser-smoke-results/T065-*.png
+  desktop:
+    needs: [exact-scope, seychelles-permissions]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install selenium==4.28.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/editor107-site.log 2>&1 &
+          python3 scripts/test_editor101_public_copy_1497_1799.py --browser
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor107-real-desktop
+          path: browser-smoke-results/

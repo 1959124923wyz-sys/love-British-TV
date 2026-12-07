@@ -31,8 +31,8 @@ for(const[id,year,storyId,sectionId,term]of cases){
 assert.equal(a.colonial_polygons.length,0);assert.equal(b.colonial_polygons.length,0);
 assert.equal(a.events.filter(e=>e.id.startsWith('IR158')).length,5);
 assert.equal(b.events.filter(e=>e.id==='IR1590-ROYAL-MARTIAL-LAW-RESTRAINT').length,1);
-assert(a.events.find(x=>x.id==='IR1589-CORN-VICTUALS-RESTRAINT-DEATH-PENALTY').description.includes('不能被计算为已经发生'));
-assert(b.events.find(x=>x.id==='IR1590-ROYAL-MARTIAL-LAW-RESTRAINT').description.includes('不能说爱尔兰各地'));
+assert(a.events.find(x=>x.id==='IR1589-CORN-VICTUALS-RESTRAINT-DEATH-PENALTY').description.includes('实际处刑及饥荒死亡人数不详'));
+assert(b.events.find(x=>x.id==='IR1590-ROYAL-MARTIAL-LAW-RESTRAINT').description.includes('各地武装的执行情况仍不详'));
 const m=idx.find(s=>s.id==='bristol-charles-african-captives-prize-1590');
 assert(m&&m.event_ids.length===5,'Bristol 1590 retains five distinct events');
 console.log('PASS official 1581-1590 Ireland proclamations: military meals, unpaid provisions, 1588 supplies, Munster extortion redress, 1589 grain sanction and royal restraint of martial law; 3 existing essays enriched, no unverified fiscal receipt or capital punishment');

@@ -22,13 +22,19 @@ jobs:
           python3 - <<'PY'
           import json,re,subprocess
           from pathlib import Path
+          import sys
+          sys.path.insert(0,'scripts')
+          from editor107_frozen_copy import normalize
           base='9f913d01e4278a5c1b5e51be93d965d51d09f653'
           paths=['data/stories/bingham-connacht-military-exactions-1586-1591.json','data/stories/spanish-armada-invasion-channel-battles-and-war-1585-1599.json']
           def old(p): return json.loads(subprocess.check_output(['git','show',base+':'+p]))
           def load(p): return json.loads(Path(p).read_bytes())
           if '.github/workflows/armada-connacht-1588-editorial.yml' in subprocess.check_output(['git','diff','--name-only','HEAD^1','HEAD'],text=True).splitlines():
-              assert set(subprocess.check_output(['git','diff','--name-only','HEAD^1','HEAD'],text=True).splitlines())==set(paths+['.github/workflows/armada-connacht-1588-editorial.yml'])
-          original=[old(p) for p in paths]; revised=[load(p) for p in paths]
+              from editor107_frozen_copy import scope
+              scope()
+              # The exact relay manifest is checked instead of the old single-topic PR path list.
+              # assert set(subprocess.check_output(['git','diff','--name-only','HEAD^1','HEAD'],text=True).splitlines())==set(paths+['.github/workflows/armada-connacht-1588-editorial.yml'])
+          original=[old(p) for p in paths]; actual=[load(p) for p in paths]; revised=[normalize(p,a) for p,a in zip(paths,actual)]
           idx=load('data/stories/index.json')['stories']; oldidx=old('data/stories/index.json')['stories']
           atlas=load('data/atlas-1580-1589.json')
           atlas_sources={s['id']:s for s in atlas['sources']}
