@@ -92,7 +92,7 @@
   function routeDisplayNote(route){
     const entry=approvedFor(route);
     const note=String(route?.note||'');
-    if(route?.route_scope==='long-running')return '跨年多船的长期航线；方向示意，非单次船舶实际航迹。\n'+note;
+    if(route?.route_scope==='long-running')return route.geometry_status==='continuous_inferred_trade_corridor'?note:'跨年多船的长期航线；方向示意，非单次船舶实际航迹。\n'+note;
     const explicitGaps=Array.isArray(route?.gap_notes)?route.gap_notes.map(g=>String(g?.reason||'').trim()).filter(Boolean):[];
     const summary=entry?.summary||retainedGaps[route?.id]||(explicitGaps.length?'同一航次；航路不详：'+explicitGaps.join('；')+'。':'')||
       (route?.travel_mode==='sea'&&route?.segments?.length>1&&route?.geometry_status?.startsWith('partial_')?'同一航次；各段之间的航经位置不详。':'');

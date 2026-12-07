@@ -46,6 +46,9 @@
     check(found.length===1&&eq(found[0].from,a)&&eq(found[0].to,b)&&text(found[0].reason)&&r.note.includes(found[0].reason)&&Array.isArray(found[0].source_ids)&&found[0].source_ids.length>0&&found[0].source_ids.every(s=>r.source_ids.includes(s)),'explicit gap '+name+i);
    }
    check(gaps.length===expected.length,'extraneous gaps '+name);
+   if(r.geometry_status==='continuous_inferred_trade_corridor'){
+    check(r.segments.length===1&&gaps.length===0&&text(r.cartographic_note)&&r.geometry_precision==='inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions'&&r.certainty==='documented_recurring_endpoint_relationship_inferred_corridor_geometry','continuous inferred corridor: one uninterrupted geometry, audit metadata, no gaps '+name);
+   }
    check(uniq(r.related_event_ids)&&r.related_event_ids.every(v=>id(v)&&hasEvent(v)),'related events '+name);
    check(Array.isArray(r.story_links)&&r.story_links.length>0&&r.story_links.every(l=>id(l.story_id)&&id(l.section_id)&&exactYear(r,l.year))&&uniq(r.story_links.map(l=>l.story_id+'|'+l.section_id)),'section links and observed years '+name);
    check(r.story_entry_event_id===undefined&&r.story_id===undefined,'legacy single-voyage entry fields '+name);

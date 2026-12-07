@@ -11,7 +11,9 @@ R=json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8'))[
 ID=R['id'];STORY=R['story_links'][0]['story_id'];SECTION='finance';Y=1832
 EVENT='E19-OP-1839-CALCUTTA-AUCTIONS'
 RESULTS=[]
-PIXEL="""id=>{const h=document.querySelector('#map [data-route-id="'+id+'"]'),r=document.querySelector('#map').getBoundingClientRect();if(!h||!h.getScreenCTM())return null;const n=h.getTotalLength();for(const f of [.5,.4,.6,.3,.7,.2,.8]){const q=h.getPointAtLength(n*f).matrixTransform(h.getScreenCTM()),x=Math.round(q.x),y=Math.round(q.y);if(x>r.left+8&&x<r.right-8&&y>r.top+8&&y<r.bottom-8&&document.elementFromPoint(x,y)===h)return {x,y};}return null;}"""
+POINTS=R['segments'][0];EDGES=list(zip(POINTS,POINTS[1:]))
+assert len(R['segments'])==1 and len(EDGES)==24 and not R['gap_notes']
+PIXEL="""([id,a,b])=>{const h=document.querySelector('#map [data-route-id="'+id+'"]'),rect=document.querySelector('#map').getBoundingClientRect(),m=window.__eighteenthSpatialHost.map,z=m.getZoom();if(!h||!h.getScreenCTM())return null;const x=m.project(a,z),y=m.project(b,z);for(const f of [.5,.4,.6,.3,.7,.2,.8]){const pos=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+pos.x),yy=Math.round(rect.top+pos.y);if(xx<=rect.left+8||xx>=rect.right-8||yy<=rect.top+8||yy>=rect.bottom-8||document.elementFromPoint(xx,yy)!==h)continue;const q=h.ownerSVGElement.createSVGPoint();q.x=xx;q.y=yy;if(h.isPointInStroke(q.matrixTransform(h.getScreenCTM().inverse())))return {x:xx,y:yy};}return null;}"""
 FRAME="""()=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter();return {year:atlasStoryBridge.currentYear(),lat:c.lat,lng:c.lng,zoom:m.getZoom()};}"""
 def run(browser,touch):
     name='desktop-touch' if touch else 'desktop-mouse'
@@ -38,7 +40,8 @@ def run(browser,touch):
         assert p.locator(f'#map [data-route-id="{ID}"]').count()==1
         assert p.locator(f'#map [data-long-route-endpoint="{ID}"]').count()==2
         assert '跨年多船' in p.locator('#dossierBody').inner_text()
-        assert '远洋中段' in p.locator('#dossierBody').inner_text()
+        copy=p.locator('#dossierBody').inner_text()
+        assert '贸易走廊' in copy and '远洋中段' not in copy and '缺段' not in copy and '留白' not in copy
         assert not p.locator('[data-long-route-story="E19-OPIUM-TRADE-CRISIS"]').count()
     def article():
         p.locator(f'.major-story-article[data-story-id="{STORY}"]').wait_for(state='visible')
@@ -52,19 +55,16 @@ def run(browser,touch):
     def view(seg):
         p.evaluate("""seg=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.fitBounds(L.latLngBounds(seg),{maxZoom:9,padding:[120,120],animate:false});}""",seg)
         p.wait_for_timeout(350)
-    def hit_segment(i):
-        ensure_map();view(R['segments'][i])
-        p.wait_for_function(PIXEL,arg=ID);q=p.evaluate(PIXEL,ID)
-        assert p.evaluate("""id=>{const h=document.querySelector('[data-route-id="'+id+'"]'),v=document.querySelector('[data-route-visual-id="'+id+'"]');return h.getAttribute('d')===v.getAttribute('d')&&!!v.getAttribute('stroke-dasharray');}""",ID)
-        # Confirm the actual hit lies on the requested regional subpath,
-        # not the other subpath or an endpoint cue obscuring the shortened line.
+    def hit_edge(i):
+        ensure_map();a,b=EDGES[i];view([a,b])
+        p.wait_for_function(PIXEL,arg=[ID,a,b]);q=p.evaluate(PIXEL,[ID,a,b])
+        state=p.evaluate("""([id,expected])=>{const m=window.__eighteenthSpatialHost.map,h=document.querySelector('[data-route-id="'+id+'"]'),v=document.querySelector('[data-route-visual-id="'+id+'"]');let hg,vg;m.eachLayer(l=>{const e=l.getElement?.();if(e===h)hg=l.getLatLngs();if(e===v)vg=l.getLatLngs();});const arr=x=>x.map(y=>y.map(p=>[p.lat,p.lng]));return !!h&&!!v&&h.getAttribute('d')===v.getAttribute('d')&&!!v.getAttribute('stroke-dasharray')&&JSON.stringify(arr(hg))===JSON.stringify(expected)&&JSON.stringify(arr(vg))===JSON.stringify(expected);}""",[ID,R['segments']])
+        assert state,(name,i,'actual continuous geometry mismatch')
         ll=p.evaluate("""q=>{const m=window.__eighteenthSpatialHost.map,b=m.getContainer().getBoundingClientRect(),v=m.containerPointToLatLng([q.x-b.left,q.y-b.top]);return [v.lat,v.lng];}""",q)
-        a,b=R['segments'][i]
-        assert min(a[0],b[0])-.01<=ll[0]<=max(a[0],b[0])+.01 and min(a[1],b[1])-.01<=ll[1]<=max(a[1],b[1])+.01,(name,i,ll,a,b)
         point(q);selected(Y)
-        segment_clicks.append({'segment':i,'actual_pointer_latlng':ll,'pixel':q})
+        segment_clicks.append({'edge':i,'actual_pointer_latlng':ll,'pixel':q})
     def hit_endpoint(i):
-        ensure_map();view(R['segments'][i])
+        ensure_map();view(EDGES[0 if i==0 else -1])
         loc=p.locator(f'[data-long-route-endpoint="{ID}"][data-endpoint-index="{i}"]')
         loc.wait_for(state='visible')
         q=loc.evaluate("""e=>{const b=e.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;return document.elementFromPoint(x,y)===e?{x,y}:null;}""")
@@ -82,11 +82,13 @@ def run(browser,touch):
                 assert p.locator(f'#map [data-route-id="{ID}"]').count()==int(y in R['valid_years']),(name,y,mode)
                 assert p.locator(f'#map [data-long-route-endpoint="{ID}"]').count()==2*int(y in R['valid_years'])
         jump(Y)
+        # Actual physical pointer at both original cues, and four new mid-ocean/strait edges.
+        for i in (0,1,10,15,21,len(EDGES)-1):
+            hit_edge(i);open_story(Y);click('.major-story-header [data-story-return]');selected(Y)
         for i in (0,1):
-            hit_segment(i);open_story(Y);click('.major-story-header [data-story-return]');selected(Y)
             hit_endpoint(i);open_story(Y);click('.major-story-header [data-story-return]');selected(Y)
         # Actual route archive refresh, then exact-section share refresh and return.
-        hit_segment(0)
+        hit_edge(1)
         assert parse_qs(urlparse(p.url).query).get('route')==[ID]
         p.reload(wait_until='domcontentloaded');ready(Y);selected(Y)
         frame=p.evaluate(FRAME);open_story(Y)
@@ -105,10 +107,10 @@ def run(browser,touch):
         assert not p.locator('.major-story-article').count()
         load(Y,'&route=LR01&story='+STORY+'&section=unknown')
         assert not p.locator('.major-story-article').count()
-        load(Y);hit_segment(1)
+        load(Y);hit_edge(21)
         p.screenshot(path=str(OUT/f'lr01-real-{name}-archive.png'))
         open_story(Y);p.screenshot(path=str(OUT/f'lr01-real-{name}-finance.png'))
-        RESULTS.append({'device':name,'result':'PASS','data':'production LR01, no intercept','year_modes':24,'line_segments':2,'actual_segment_clicks':segment_clicks,'endpoint_clicks':2,'archive_refresh':True,'section_refresh_return':True,'ordinary_topic_to_route':True})
+        RESULTS.append({'device':name,'result':'PASS','data':'production LR01, no intercept','year_modes':24,'line_segments':1,'physical_edges':len(EDGES),'middle_edges_tested':[1,10,15,21],'actual_segment_clicks':segment_clicks,'endpoint_clicks':2,'archive_refresh':True,'section_refresh_return':True,'ordinary_topic_to_route':True})
         print('PASS real LR01',name,flush=True)
     finally:ctx.close()
 with sync_playwright() as p:

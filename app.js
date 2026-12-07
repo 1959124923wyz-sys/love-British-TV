@@ -395,7 +395,8 @@ function openDossier(item,typ){
  const storyChild=typ==='event'&&Boolean(window.HistoryStories?.isLinkedEvent?.(item,typ)); const representativeNote='';
  const showEventSources=!storyChild||item.year>=1800||item.show_dossier_sources===true;
  const recurring=item.route_scope==='long-running'&&longRouteById(item.id);
- const recurringDetails=recurring?'<p>实证年份：'+escapeHTML(item.valid_years.join('、'))+'</p><p>'+escapeHTML(item.endpoint_labels.join(' → '))+'</p><p>'+escapeHTML(item.endpoint_confidence)+'</p><p>'+escapeHTML(item.exploitation_mechanism)+'</p><details class="source-details"><summary>跨年多船记录</summary><div class="research-body"><ul>'+item.observations.map(o=>'<li>'+escapeHTML(o.year+'年 · '+o.vessel+' · '+o.locator+' · '+o.source_id)+'</li>').join('')+'</ul></div></details>':'';
+ const corridor=recurring&&item.geometry_status==='continuous_inferred_trade_corridor';
+ const recurringDetails=recurring?(corridor?'':'<p>实证年份：'+escapeHTML(item.valid_years.join('、'))+'</p><p>'+escapeHTML(item.endpoint_labels.join(' → '))+'</p><p>'+escapeHTML(item.endpoint_confidence)+'</p>')+'<p>'+escapeHTML(item.exploitation_mechanism)+'</p><details class="source-details"><summary>跨年多船记录</summary><div class="research-body"><ul>'+item.observations.map(o=>'<li>'+escapeHTML(o.year+'年 · '+o.vessel+' · '+o.locator+' · '+o.source_id)+'</li>').join('')+'</ul></div></details>':'';
  const locateAction=typ==='event'?
    '<div class="dossier-map-action"><button type="button" data-locate-event="'+escapeHTML(item.id)+'">在地图上定位</button>'+
    '<small data-locate-note hidden></small></div>':'';
@@ -985,7 +986,7 @@ function renderPoints(){
    ends.forEach((position,i)=>{
     const cue=L.circleMarker(position,{renderer:voyageRenderer,pane:'voyagePane',radius:5,color:baseColor,weight:1.5,opacity:.92,fill:true,fillColor:baseColor,fillOpacity:.16,bubblingMouseEvents:false,interactive:true});
     cue.on('add',()=>{const el=cue.getElement();el?.setAttribute('data-long-route-endpoint',r.id);el?.setAttribute('data-endpoint-index',String(i));});
-    cue.bindTooltip(hoverCard(r.endpoint_labels[i]+' · '+r.name,'海域方向示意端点，非船位或泊位。'),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]});
+    cue.bindTooltip(hoverCard(r.endpoint_labels[i]+' · '+r.name,r.geometry_status==='continuous_inferred_trade_corridor'?'贸易走廊':'海域方向示意端点，非船位或泊位。'),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]});
     cue.on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);openDossier(r,'route');});
     cue.addTo(groups.routes);
    });

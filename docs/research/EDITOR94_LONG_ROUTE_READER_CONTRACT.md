@@ -22,3 +22,6 @@
 
 ## QA
 `node .github/qa/test_long_route_contract.cjs`；`python3 .github/qa/browser_long_route_reader.py`（本地 HTTP 8765）。测试生成器及浏览器脚本位于 Pages 默认排除的隐藏 `.github/qa/` 目录；测试注入是隔离的 QA 数据，并非历史数据；普通无注入页面只显示经审核的真实 LR 记录。测试脚本使用真实鼠标、桌面触屏模拟，并通过现有永久发布工作流的独立必过 job 执行。旧公开目录测试不跳过：仅在早期年份固定期望中独立叠加实证年份新线路。没有真机测试。Batch19 旧专项延续既有后继批次冻结方式：其原始精确范围断言对已发布 SHA 继续执行，候选仍要求 batch19 loader 和数据、考据档逐字不变。
+
+### 12:47 更新：连续贸易走廊
+LR01 现按明确用户指令改为 `continuous_inferred_trade_corridor`，一条segments序列、gap_notes空；推定几何记录在 geometry_precision、certainty、cartographic_note 中，历史端点/年份及来源独立。原有分段路线仍按原契约校验精确缺口；连续走廊不允许分段或隐藏接缝。公开文案不重复几何免责声明，不新增图例。详见 EDITOR94_LR01_JOINT_RELEASE_20261207.md；旧 d115907 不发布。
