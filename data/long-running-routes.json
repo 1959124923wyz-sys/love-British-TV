@@ -693,6 +693,55 @@
       "title": "McGuinness (2017), ‘They can now digest strong meats’: two decades of expansion, adaptation, innovation, and maturation on Barbados, 1680–1700",
       "url": "https://era.ed.ac.uk/bitstream/handle/1842/23560/McGuinness2017.pdf?sequence=1#page=218",
       "access": "University of Edinburgh thesis, graph 4.3 p217 visually checked, p216 n63 and p219 read; underlying TNA CO 33/13–14 cited by author, originals not opened"
+    },
+    {
+      "id": "LR39-MCGUINNESS-2017",
+      "publisher": "University of Edinburgh",
+      "title": "Ryan Dennis McGuinness, They can now digest strong meats: Two Decades of Expansion, Adaptation, Innovation, and Maturation on Barbados, 1680–1700 (PhD, 2017)",
+      "url": "https://era.ed.ac.uk/bitstream/handle/1842/23560/McGuinness2017.pdf?sequence=1#page=252",
+      "access": "印刷页251、252、253、254、255地图4.1–4.5及221、282页逐页目视；TNA CO 33/13系论文图注，档案原卷未打开。"
+    },
+    {
+      "id": "LR39-MUN-SALTFISH",
+      "publisher": "Memorial University / Newfoundland and Labrador Heritage",
+      "title": "19th Century Salt Fish Markets, 1793–1850s",
+      "url": "https://www.heritage.nf.ca/articles/economy/salt-fish-markets-1793.php",
+      "access": "机构历史资料，英属西印度市场、廉价耐储盐鱼与种植园劳动供给；后期区域范围仅用于机制背景，不作为早期巴巴多斯到港证据。"
+    },
+    {
+      "id": "LR37-BRADBEER-2021",
+      "publisher": "Newfoundland and Labrador Studies",
+      "title": "John Bradbeer, Newfoundland and the Trade of North Devon Ports in the Seventeenth Century",
+      "url": "https://journals.lib.unb.ca/index.php/NFLDS/article/download/31848/1882528016?inline=1",
+      "access": "第17–19、29段及注3；1675–77海军报告、母港与渔业地，未打开原卷。"
+    },
+    {
+      "id": "LR37-POPE-1675",
+      "publisher": "Memorial University / Colony of Avalon",
+      "title": "John Berry, A List of ships Fishing in Ferryland and Caplin Bay, 1675, 12 September, P. E. Pope transcription",
+      "url": "https://www.heritage.nf.ca/articles/exploration/fishing-ships-ferryland-caplin-bay-1675.php",
+      "access": "公开转录的检索索引可见 Delight / Bideford、George Darracot；Bradbeer 注3指 CO 1/35 (16i) 112–24；原卷未打开。"
+    },
+    {
+      "id": "LR37-POPE-1676",
+      "publisher": "Memorial University / Colony of Avalon",
+      "title": "John Wyborne, An Account of the Ships Fishing in Ferryland and Caplin Bay, 1676, 7 December, P. E. Pope transcription",
+      "url": "https://www.heritage.nf.ca/articles/exploration/ships-fishing-ferryland-1676.php",
+      "access": "公开转录可见完整表格 Olive Branch / Robert Neale / Bideford / Ferryland；该页标 CO 1/38 (79), 218–220，Bradbeer 注3标 (70)，保留转录与论文的编号差异，不自行更正。"
+    },
+    {
+      "id": "LR37-POPE-1677",
+      "publisher": "Memorial University / Colony of Avalon",
+      "title": "Ferryland names I–L: William Long, Concord of Plymouth at Ferryland in 1677",
+      "url": "https://www.heritage.nf.ca/articles/exploration/ferryland-names-i-l.php",
+      "access": "机构人物索引的检索文本；与 Bradbeer 第17–18段及注3所列 William Poole 1677 年渔船报告相互佐证，未直接读1677年完整表或原卷。"
+    },
+    {
+      "id": "LR37-MUN-SETTLEMENT",
+      "publisher": "Memorial University / Newfoundland and Labrador Heritage",
+      "title": "Migratory Fishery and Settlement Patterns",
+      "url": "https://www.heritage.nf.ca/articles/exploration/settlement-patterns.php",
+      "access": "机构历史文章检索文本；季节渔站、岸上定居、贝奥图克人对沿海资源的利用。"
     }
   ],
   "routes": [
@@ -2215,6 +2264,302 @@
       "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
       "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
       "cartographic_note": "Offshore reference geometry from #868; no ship positions, port calls or additional stops.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR39",
+      "year": 1684,
+      "start_year": 1684,
+      "end_year": 1698,
+      "valid_years": [
+        1684,
+        1691,
+        1697,
+        1698
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "纽芬兰 → 巴巴多斯殖民地供给",
+      "date_label": "1684、1691、1697、1698年",
+      "coords": [
+        [
+          47.5,
+          -52.1
+        ],
+        [
+          13.2,
+          -58.9
+        ]
+      ],
+      "endpoint_labels": [
+        "纽芬兰东部外海（岛屿渔业参照）",
+        "巴巴多斯东侧外海（岛屿参照）"
+      ],
+      "endpoint_confidence": "岛屿之间的到港关系见四年港务记录；外海点仅作地理参照。1690报表缺一季，不推定全年无船；不将后期区域出口当作单岛到港量。",
+      "segments": [
+        [
+          [
+            47.5,
+            -52.1
+          ],
+          [
+            43,
+            -53
+          ],
+          [
+            35,
+            -54
+          ],
+          [
+            26,
+            -55.5
+          ],
+          [
+            17,
+            -57
+          ],
+          [
+            13.2,
+            -58.9
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR39-MCGUINNESS-2017",
+        "LR39-MUN-SALTFISH"
+      ],
+      "exploitation_mechanism": "纽芬兰渔业、商人和运费收益与巴巴多斯奴役糖业相连；庄园购买可储藏的鱼货，用作劳动者食品配给，配给有限，不能消除长期营养不足。",
+      "note": "巴巴多斯港务记录显示，1684、1691、1697、1698年分别有3、10、2、6艘次从纽芬兰抵岛；1691年的十船鱼货另有正文记录。耐储盐鱼进入加勒比种植园的食物市场，渔商获得销路，糖园主借助外部供给维持被奴役者的强制劳动。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E6-T07-BARBADOS",
+          "section_id": "lasting-structure",
+          "year": 1691
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "From #868 fixed research geometry; offshore endpoint references, no observed ship positions or intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Newfoundland",
+          "scope": "island",
+          "label": "纽芬兰东部外海（岛屿渔业参照）",
+          "coords": [
+            47.5,
+            -52.1
+          ]
+        },
+        {
+          "name": "Barbados",
+          "scope": "island",
+          "label": "巴巴多斯东侧外海（岛屿参照）",
+          "coords": [
+            13.2,
+            -58.9
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1684,
+          "kind": "port_arrivals",
+          "source_id": "LR39-MCGUINNESS-2017",
+          "locator": "1684年，McGuinness（2017）第251页地图4.1；TNA CO 33/13",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "Barbados",
+              "scope": "island"
+            }
+          ],
+          "value": 3,
+          "unit": "recorded_arrivals"
+        },
+        {
+          "year": 1691,
+          "kind": "port_arrivals",
+          "source_id": "LR39-MCGUINNESS-2017",
+          "locator": "1691年，McGuinness（2017）第253页地图4.3；TNA CO 33/13；第221页另载鱼货",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "Barbados",
+              "scope": "island"
+            }
+          ],
+          "value": 10,
+          "unit": "recorded_arrivals"
+        },
+        {
+          "year": 1697,
+          "kind": "port_arrivals",
+          "source_id": "LR39-MCGUINNESS-2017",
+          "locator": "1697年，McGuinness（2017）第254页地图4.4；TNA CO 33/13",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "Barbados",
+              "scope": "island"
+            }
+          ],
+          "value": 2,
+          "unit": "recorded_arrivals"
+        },
+        {
+          "year": 1698,
+          "kind": "port_arrivals",
+          "source_id": "LR39-MCGUINNESS-2017",
+          "locator": "1698年，McGuinness（2017）第255页地图4.5；TNA CO 33/13",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "Barbados",
+              "scope": "island"
+            }
+          ],
+          "value": 6,
+          "unit": "recorded_arrivals"
+        }
+      ]
+    },
+    {
+      "id": "LR37",
+      "year": 1675,
+      "start_year": 1675,
+      "end_year": 1677,
+      "valid_years": [
+        1675,
+        1676,
+        1677
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "英格兰西南部船队 → 纽芬兰渔业",
+      "date_label": "1675、1676、1677年",
+      "coords": [
+        [
+          49.5,
+          -5.2
+        ],
+        [
+          47.5,
+          -52.1
+        ]
+      ],
+      "endpoint_labels": [
+        "英格兰西南部外海（西部诸港共同参照）",
+        "纽芬兰阿瓦隆东南外海（渔业区参照）"
+      ],
+      "endpoint_confidence": "季节渔业方向与母港及在地渔业记录相符；母港不等于此次实际出发港，未证明逐船停靠路线。",
+      "segments": [
+        [
+          [
+            49.5,
+            -5.2
+          ],
+          [
+            48.6,
+            -10
+          ],
+          [
+            48,
+            -20
+          ],
+          [
+            47.5,
+            -32
+          ],
+          [
+            47.4,
+            -43
+          ],
+          [
+            47.5,
+            -52.1
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR37-BRADBEER-2021",
+        "LR37-POPE-1675",
+        "LR37-POPE-1676",
+        "LR37-POPE-1677",
+        "LR37-MUN-SETTLEMENT"
+      ],
+      "exploitation_mechanism": "英格兰西南部船主、商人与渔船人员进入跨洋鳕鱼生产及销售网络；鱼台、晾晒场与越冬设施占用海岸，常住定居扩张使贝奥图克人利用沿海资源的空间受到挤压。",
+      "note": "17世纪英格兰西南商人组织季节性渔业船队，在纽芬兰海岸捕捞、盐腌和晾晒鳕鱼。1675年费里兰有比迪福德的 Delight，1676年有同属该港的 Olive Branch，1677年有普利茅斯的 Concord；当地报告和转录索引记录船名与母港。",
+      "observations": [
+        {
+          "year": 1675,
+          "vessel": "Delight",
+          "source_id": "LR37-POPE-1675",
+          "locator": "1675年9月12日 John Berry 海军报告，Pope 转录检索；Ferryland，George Darracot，母港 Bideford；Bradbeer 第17–18段及注3。"
+        },
+        {
+          "year": 1676,
+          "vessel": "Olive Branch",
+          "source_id": "LR37-POPE-1676",
+          "locator": "1676年12月7日 John Wyborne 报告，Pope 转录表；Ferryland，Robert Neale，母港 Bideford。"
+        },
+        {
+          "year": 1677,
+          "vessel": "Concord",
+          "source_id": "LR37-POPE-1677",
+          "locator": "1677年，Ferryland 人物索引 William Long 条：Concord of Plymouth fishing at Ferryland；Bradbeer 第17–18段及注3核当年报告系列。"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E6-T10-NEWFOUNDLAND",
+          "section_id": "resident-1670s",
+          "year": 1676
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "From #868 fixed research geometry; offshore endpoint references, no observed ship positions or intermediate calls.",
       "no_intermediate_stops_implied": true,
       "dash_only": true,
       "fill_authorized": false,
