@@ -1,0 +1,972 @@
+{
+  "baseline": "2312b4145971b73c77d5e920e9cef95484a2401d",
+  "catalog_path": "data/long-running-routes.json",
+  "article_file": "data/stories/serial/e19-t03-indian-indenture-plantation-labour-1834-1899.json",
+  "original_catalog_blob": "236fc45a26e3784bf1e8f00b7f7135198ac77219",
+  "original_article_blob": "04283dc6ee59b2155780ef2c9de4d05ef5254bb4",
+  "routes": [
+    {
+      "id": "LR139-CALCUTTA-TRINIDAD",
+      "year": 1845,
+      "start_year": 1845,
+      "end_year": 1858,
+      "valid_years": [
+        1845,
+        1858
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "契约劳工运输走廊｜加尔各答 → 特立尼达",
+      "date_label": "1845、1858年抵达",
+      "coords": [
+        [
+          20.5,
+          88.3
+        ],
+        [
+          11.6,
+          -60
+        ]
+      ],
+      "endpoint_labels": [
+        "加尔各答港外海",
+        "特立尼达外海"
+      ],
+      "endpoint_confidence": "具名船档记载印度启运港及加勒比殖民地抵达。",
+      "segments": [
+        [
+          [
+            20.5,
+            88.3
+          ],
+          [
+            15,
+            88.5
+          ],
+          [
+            7,
+            86
+          ],
+          [
+            -5,
+            82
+          ],
+          [
+            -17,
+            70
+          ],
+          [
+            -29,
+            49
+          ],
+          [
+            -36.5,
+            32
+          ],
+          [
+            -37,
+            20
+          ],
+          [
+            -35.8,
+            10
+          ],
+          [
+            -28,
+            -6
+          ],
+          [
+            -16,
+            -22
+          ],
+          [
+            -2,
+            -33
+          ],
+          [
+            7,
+            -47
+          ],
+          [
+            11.6,
+            -60
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR139-TT-A",
+        "LR139-TT-B",
+        "LR139-TT-TRUST",
+        "LR139-BG164",
+        "LR139-BG176"
+      ],
+      "exploitation_mechanism": "废奴后特立尼达庄园通过殖民移民部门从印度招募劳工，抵岸登记并分派至糖园等庄园；合同、主仆法律和劳动纪律限制离职与更换雇主。",
+      "note": "1845年Futtle Rozack自加尔各答启航，5月30日抵特立尼达。1858年Wellesley、Ellenborough、Saladin和Salsette先后抵达；殖民移民委员报告Saladin航程中51人死亡。",
+      "observations": [
+        {
+          "year": 1845,
+          "vessel": "Futtle Rozack",
+          "source_id": "LR139-TT-A",
+          "locator": "1845年5月30日抵达，国家信托记2月16日自加尔各答启航。"
+        },
+        {
+          "year": 1858,
+          "vessel": "Wellesley",
+          "source_id": "LR139-TT-B",
+          "locator": "1858年1月28日抵达；议会印164页记1857年11月12日自加尔各答出航。"
+        },
+        {
+          "year": 1858,
+          "vessel": "Ellenborough",
+          "source_id": "LR139-TT-B",
+          "locator": "1858年4月10日抵达；议会印164页记1月9日出航。"
+        },
+        {
+          "year": 1858,
+          "vessel": "Saladin",
+          "source_id": "LR139-TT-B",
+          "locator": "1858年6月2日抵达；议会印164页记2月20日出航。"
+        },
+        {
+          "year": 1858,
+          "vessel": "Salsette",
+          "source_id": "LR139-TT-B",
+          "locator": "1858年7月2日抵达；Caird于3月16日报告从加尔各答启运。"
+        }
+      ],
+      "related_event_ids": [
+        "E19-MIG-TT-1845-ARRIVAL"
+      ],
+      "story_links": [
+        {
+          "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+          "section_id": "T03-9",
+          "year": 1845
+        },
+        {
+          "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+          "section_id": "T03-10",
+          "year": 1858
+        }
+      ],
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "cartographic_note": "Continuous inferred offshore water corridor between documented regions; no historical positions or intermediate calls. Arrival years only."
+    },
+    {
+      "id": "LR139-MADRAS-TRINIDAD",
+      "year": 1858,
+      "start_year": 1858,
+      "end_year": 1873,
+      "valid_years": [
+        1858,
+        1859,
+        1860,
+        1861,
+        1873
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "契约劳工运输走廊｜马德拉斯 → 特立尼达",
+      "date_label": "1858、1859、1860、1861、1873年抵达",
+      "coords": [
+        [
+          13.1,
+          80.65
+        ],
+        [
+          11.3,
+          -60.3
+        ]
+      ],
+      "endpoint_labels": [
+        "马德拉斯港外海",
+        "特立尼达外海"
+      ],
+      "endpoint_confidence": "具名船档记载印度启运港及加勒比殖民地抵达。",
+      "segments": [
+        [
+          [
+            13.1,
+            80.65
+          ],
+          [
+            9,
+            83
+          ],
+          [
+            0,
+            82
+          ],
+          [
+            -10,
+            75
+          ],
+          [
+            -22,
+            65
+          ],
+          [
+            -31,
+            48
+          ],
+          [
+            -37.5,
+            33
+          ],
+          [
+            -38,
+            19
+          ],
+          [
+            -36.6,
+            6
+          ],
+          [
+            -29,
+            -10
+          ],
+          [
+            -17,
+            -25
+          ],
+          [
+            -3,
+            -36
+          ],
+          [
+            6,
+            -49
+          ],
+          [
+            11.3,
+            -60.3
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR139-TT-C"
+      ],
+      "exploitation_mechanism": "废奴后特立尼达庄园通过殖民移民部门从印度招募劳工，抵岸登记并分派至糖园等庄园；合同、主仆法律和劳动纪律限制离职与更换雇主。",
+      "note": "特立尼达国家档案馆马德拉斯专册记1858年1艘、1859年4艘、1860年3艘、1861年及1873年各1艘抵达。船册登记个人姓名、年龄及分派庄园，记录南印度劳工进入当地种植园制度的过程。",
+      "observations": [
+        {
+          "year": 1858,
+          "vessel": "Roman Emperor",
+          "source_id": "LR139-TT-C",
+          "locator": "1858年12月3日抵达。"
+        },
+        {
+          "year": 1859,
+          "vessel": "Palmerton",
+          "source_id": "LR139-TT-C",
+          "locator": "1859年1月22日抵达。"
+        },
+        {
+          "year": 1859,
+          "vessel": "Hope",
+          "source_id": "LR139-TT-C",
+          "locator": "1859年1月22日抵达。"
+        },
+        {
+          "year": 1859,
+          "vessel": "Cleaveland",
+          "source_id": "LR139-TT-C",
+          "locator": "1859年3月19日抵达。"
+        },
+        {
+          "year": 1859,
+          "vessel": "Clara",
+          "source_id": "LR139-TT-C",
+          "locator": "1859年12月5日抵达。"
+        },
+        {
+          "year": 1860,
+          "vessel": "Bruce",
+          "source_id": "LR139-TT-C",
+          "locator": "1860年1月6日抵达。"
+        },
+        {
+          "year": 1860,
+          "vessel": "Chatham",
+          "source_id": "LR139-TT-C",
+          "locator": "1860年4月15日抵达。"
+        },
+        {
+          "year": 1860,
+          "vessel": "Hunter",
+          "source_id": "LR139-TT-C",
+          "locator": "1860年6月15日抵达。"
+        },
+        {
+          "year": 1861,
+          "vessel": "David Malcolm",
+          "source_id": "LR139-TT-C",
+          "locator": "1861年1月20日抵达。"
+        },
+        {
+          "year": 1873,
+          "vessel": "John Allan",
+          "source_id": "LR139-TT-C",
+          "locator": "1873年1月8日抵达。"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+          "section_id": "T03-9",
+          "year": 1858
+        },
+        {
+          "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+          "section_id": "T03-10",
+          "year": 1859
+        }
+      ],
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "cartographic_note": "Continuous inferred offshore water corridor between documented regions; no historical positions or intermediate calls. Arrival years only."
+    },
+    {
+      "id": "LR139-CALCUTTA-GUIANA",
+      "year": 1838,
+      "start_year": 1838,
+      "end_year": 1858,
+      "valid_years": [
+        1838,
+        1845,
+        1846,
+        1858
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "契约劳工运输走廊｜加尔各答 → 英属圭亚那",
+      "date_label": "1838、1845、1846、1858年抵达",
+      "coords": [
+        [
+          20.35,
+          88.65
+        ],
+        [
+          7.8,
+          -56.4
+        ]
+      ],
+      "endpoint_labels": [
+        "加尔各答港外海",
+        "英属圭亚那外海"
+      ],
+      "endpoint_confidence": "具名船档记载印度启运港及加勒比殖民地抵达。",
+      "segments": [
+        [
+          [
+            20.35,
+            88.65
+          ],
+          [
+            15,
+            89.5
+          ],
+          [
+            5,
+            88
+          ],
+          [
+            -6,
+            84
+          ],
+          [
+            -18,
+            72
+          ],
+          [
+            -29.5,
+            52
+          ],
+          [
+            -38.5,
+            33
+          ],
+          [
+            -39,
+            20
+          ],
+          [
+            -36.8,
+            12
+          ],
+          [
+            -26,
+            -5
+          ],
+          [
+            -14,
+            -19
+          ],
+          [
+            -1,
+            -30
+          ],
+          [
+            6,
+            -43
+          ],
+          [
+            8,
+            -51
+          ],
+          [
+            7.8,
+            -56.4
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR139-GY-TRUST",
+        "LR139-GY-PERSAUD",
+        "LR139-BARK-DE",
+        "LR139-GY-MANCHESTER",
+        "LR139-BG164",
+        "LR139-BG176",
+        "LR139-BG54"
+      ],
+      "exploitation_mechanism": "废奴后英属圭亚那糖园通过殖民财政和招募代理组织印度劳工运输，抵岸后分派至庄园；劳动合同、工资及殖民司法共同约束工人的工作与迁移。",
+      "note": "1838年5月5日Whitby与Hesperus抵英属圭亚那；1845年Lord Hungerford、1846年Manchester继续输入劳工。1858年Bucephalus、Cambodia、Clarendon再从加尔各答抵达；6月17日殖民移民总监报告Clarendon载334名抵达者。",
+      "observations": [
+        {
+          "year": 1838,
+          "vessel": "Whitby",
+          "source_id": "LR139-GY-PERSAUD",
+          "locator": "1838年5月5日与Hesperus同抵，国家信托纪念资料确认。"
+        },
+        {
+          "year": 1838,
+          "vessel": "Hesperus",
+          "source_id": "LR139-GY-PERSAUD",
+          "locator": "1838年5月5日自加尔各答抵英属圭亚那。"
+        },
+        {
+          "year": 1845,
+          "vessel": "Lord Hungerford",
+          "source_id": "LR139-GY-PERSAUD",
+          "locator": "1845年5月4日抵达；Barkly表E列加尔各答为来源。"
+        },
+        {
+          "year": 1846,
+          "vessel": "Manchester",
+          "source_id": "LR139-BARK-DE",
+          "locator": "1846年2月2日抵达（Guyana Times）；表E列加尔各答及274名抵达者。"
+        },
+        {
+          "year": 1858,
+          "vessel": "Bucephalus",
+          "source_id": "LR139-BG176",
+          "locator": "1858年移民委员报告已抵圭亚那；印164页列加尔各答启运。"
+        },
+        {
+          "year": 1858,
+          "vessel": "Cambodia",
+          "source_id": "LR139-BG176",
+          "locator": "1858年移民委员报告已抵圭亚那；印164页列加尔各答启运。"
+        },
+        {
+          "year": 1858,
+          "vessel": "Clarendon",
+          "source_id": "LR139-BG54",
+          "locator": "1858年6月6日抵达；6月17日报告列334名抵达者。"
+        }
+      ],
+      "related_event_ids": [
+        "E19-GUI-1838-INDENTURE-ARRIVAL"
+      ],
+      "story_links": [
+        {
+          "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+          "section_id": "T03-6",
+          "year": 1838
+        },
+        {
+          "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+          "section_id": "T03-8",
+          "year": 1845
+        }
+      ],
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "cartographic_note": "Continuous inferred offshore water corridor between documented regions; no historical positions or intermediate calls. Arrival years only."
+    },
+    {
+      "id": "LR139-MADRAS-GUIANA",
+      "year": 1845,
+      "start_year": 1845,
+      "end_year": 1846,
+      "valid_years": [
+        1845,
+        1846
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "契约劳工运输走廊｜马德拉斯 → 英属圭亚那",
+      "date_label": "1845、1846年抵达",
+      "coords": [
+        [
+          13.3,
+          80.9
+        ],
+        [
+          7.4,
+          -57.1
+        ]
+      ],
+      "endpoint_labels": [
+        "马德拉斯港外海",
+        "英属圭亚那外海"
+      ],
+      "endpoint_confidence": "具名船档记载印度启运港及加勒比殖民地抵达。",
+      "segments": [
+        [
+          [
+            13.3,
+            80.9
+          ],
+          [
+            8,
+            84
+          ],
+          [
+            0,
+            85
+          ],
+          [
+            -12,
+            78
+          ],
+          [
+            -23,
+            66
+          ],
+          [
+            -32,
+            52
+          ],
+          [
+            -39.5,
+            34
+          ],
+          [
+            -40,
+            20
+          ],
+          [
+            -37.9,
+            8
+          ],
+          [
+            -27,
+            -8
+          ],
+          [
+            -15,
+            -23
+          ],
+          [
+            -1,
+            -35
+          ],
+          [
+            5,
+            -45
+          ],
+          [
+            8.3,
+            -53
+          ],
+          [
+            7.4,
+            -57.1
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR139-BARK-B",
+        "LR139-BARK-DE",
+        "LR139-GY-PERSAUD"
+      ],
+      "exploitation_mechanism": "废奴后英属圭亚那糖园通过殖民财政和招募代理组织印度劳工运输，抵岸后分派至庄园；劳动合同、工资及殖民司法共同约束工人的工作与迁移。",
+      "note": "1845年Nestor和1846年Martin Luther分别自马德拉斯抵英属圭亚那。总督报告表D记录225人和235人抵达；首航季马德拉斯表D共列8艘船。表B还记1847年、1848年继续从马德拉斯输入劳工。",
+      "observations": [
+        {
+          "year": 1845,
+          "vessel": "Nestor",
+          "source_id": "LR139-BARK-DE",
+          "locator": "1845年12月26日抵达（Persaud）；表D列马德拉斯及225名抵达者。"
+        },
+        {
+          "year": 1846,
+          "vessel": "Martin Luther",
+          "source_id": "LR139-BARK-DE",
+          "locator": "1846年抵达（Persaud）；表D列马德拉斯及235名抵达者。"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+          "section_id": "T03-6",
+          "year": 1845
+        },
+        {
+          "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+          "section_id": "T03-8",
+          "year": 1846
+        }
+      ],
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "cartographic_note": "Continuous inferred offshore water corridor between documented regions; no historical positions or intermediate calls. Arrival years only."
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR139-TT-A",
+      "publisher": "特立尼达和多巴哥国家档案馆",
+      "title": "General Register A (1845–1856)",
+      "url": "https://www.natt.gov.tt/sites/default/files/images/General-Registers-of-Indian-Indentured-Labourers.pdf#page=5",
+      "access": "1845年5月30日Futtle Rozack抵达，登记号001–225。"
+    },
+    {
+      "id": "LR139-TT-B",
+      "publisher": "特立尼达和多巴哥国家档案馆",
+      "title": "General Register B (1857–1861)",
+      "url": "https://www.natt.gov.tt/sites/default/files/images/General-Registers-of-Indian-Indentured-Labourers.pdf#page=7",
+      "access": "1858年Wellesley、Ellenborough、Saladin、Salsette依次于1月28日、4月10日、6月2日、7月2日抵达。"
+    },
+    {
+      "id": "LR139-TT-C",
+      "publisher": "特立尼达和多巴哥国家档案馆",
+      "title": "General Register C (From Madras, 1858–1906)",
+      "url": "https://www.natt.gov.tt/sites/default/files/images/General-Registers-of-Indian-Indentured-Labourers.pdf#page=9",
+      "access": "马德拉斯船册列1858年Roman Emperor、1859年四船、1860年三船、1861年David Malcolm、1873年John Allan，以及1906年两船。"
+    },
+    {
+      "id": "LR139-TT-TRUST",
+      "publisher": "特立尼达和多巴哥国家信托",
+      "title": "Conditions of the Voyage for the Indentured Indians",
+      "url": "https://nationaltrust.tt/conditions-of-the-voyage-for-indentured-indians/",
+      "access": "Fath al Razack于1845年2月16日自加尔各答启航。"
+    },
+    {
+      "id": "LR139-BG164",
+      "publisher": "英国议会／West India Committee",
+      "title": "Papers relating to the British Guiana, West India Colonies and Mauritius, p.164",
+      "url": "https://westindiacommittee.org/historyheritageculture/wp-content/uploads/2025/08/BG-Immigration-Correspondence-b.pdf#page=164",
+      "access": "1857年11月至1858年3月加尔各答出航表，分特立尼达、德梅拉拉、格林纳达；1858年3月16日Caird报告Salsette启运。"
+    },
+    {
+      "id": "LR139-BG176",
+      "publisher": "英国议会／West India Committee",
+      "title": "Papers relating to the British Guiana, West India Colonies and Mauritius, p.176",
+      "url": "https://westindiacommittee.org/historyheritageculture/wp-content/uploads/2025/08/BG-Immigration-Correspondence-b.pdf#page=176",
+      "access": "1858年8月11日移民委员报告7船已抵各殖民地；Clarendon于6月6日抵英属圭亚那，航行中89人死亡。"
+    },
+    {
+      "id": "LR139-BG54",
+      "publisher": "英国议会／West India Committee",
+      "title": "Papers relating to the British Guiana, West India Colonies and Mauritius, p.54",
+      "url": "https://westindiacommittee.org/historyheritageculture/wp-content/uploads/2025/08/BG-Immigration-Correspondence-b.pdf#page=54",
+      "access": "1858年6月17日移民总监报告Clarendon于6月6日从加尔各答抵达，载334名抵达者。"
+    },
+    {
+      "id": "LR139-BARK-B",
+      "publisher": "Journal of the Statistical Society of London",
+      "title": "Barkly, On the Population of the Colony of British Guiana (1852), Table B, p.244",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/On_the_Population_of_the_Colony_of_British_Guiana%2C_as_Enumerated_on_the_31st_of_March%2C_1851._Being_the_Substance_of_a_Despatch_from_Governor_Barkly_%28IA_jstor-2338128%29.pdf#page=17",
+      "access": "1845–1848年逐年按来源登记获殖民补助、公共财政负担的移民人数。"
+    },
+    {
+      "id": "LR139-BARK-DE",
+      "publisher": "Journal of the Statistical Society of London",
+      "title": "Barkly, On the Population of the Colony of British Guiana (1852), Tables D–E, p.245",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/On_the_Population_of_the_Colony_of_British_Guiana%2C_as_Enumerated_on_the_31st_of_March%2C_1851._Being_the_Substance_of_a_Despatch_from_Governor_Barkly_%28IA_jstor-2338128%29.pdf#page=18",
+      "access": "首航季1845年5月4日至1846年5月16日，马德拉斯表D、加尔各答表E按船列抵达人数及截至1851年11月30日去向。"
+    },
+    {
+      "id": "LR139-GY-TRUST",
+      "publisher": "圭亚那国家信托",
+      "title": "Indian Arrival Monument",
+      "url": "https://ntg.gov.gy/monument/indian-arrival-monument/",
+      "access": "1838年5月5日Whitby及Hesperus抵英属圭亚那。"
+    },
+    {
+      "id": "LR139-GY-PERSAUD",
+      "publisher": "Evan Radhay Persaud / Guyana Chronicle",
+      "title": "The Coolie Ships (2009)",
+      "url": "https://guyanachronicle.com/2009/05/05/the-coolie-ships/",
+      "access": "两船自加尔各答出航，1845年Lord Hungerford、Nestor及1846年Martin Luther抵达；糖园劳动力需求及运输合同史。"
+    },
+    {
+      "id": "LR139-GY-MANCHESTER",
+      "publisher": "Guyana Times",
+      "title": "Celebrating 183 years of East Indian Arrival",
+      "url": "https://guyanatimesgy.com/celebrating-183-years-of-east-indian-arrival/",
+      "access": "1846年2月2日Manchester抵达，随后其他船舶陆续抵达。"
+    }
+  ],
+  "article_sources": [
+    {
+      "id": "LR139-TT-A",
+      "publisher": "特立尼达和多巴哥国家档案馆",
+      "title": "General Register A (1845–1856)",
+      "url": "https://www.natt.gov.tt/sites/default/files/images/General-Registers-of-Indian-Indentured-Labourers.pdf#page=5",
+      "access": "1845年5月30日Futtle Rozack抵达，登记号001–225。",
+      "label": "特立尼达和多巴哥国家档案馆｜General Register A (1845–1856)"
+    },
+    {
+      "id": "LR139-TT-B",
+      "publisher": "特立尼达和多巴哥国家档案馆",
+      "title": "General Register B (1857–1861)",
+      "url": "https://www.natt.gov.tt/sites/default/files/images/General-Registers-of-Indian-Indentured-Labourers.pdf#page=7",
+      "access": "1858年Wellesley、Ellenborough、Saladin、Salsette依次于1月28日、4月10日、6月2日、7月2日抵达。",
+      "label": "特立尼达和多巴哥国家档案馆｜General Register B (1857–1861)"
+    },
+    {
+      "id": "LR139-TT-C",
+      "publisher": "特立尼达和多巴哥国家档案馆",
+      "title": "General Register C (From Madras, 1858–1906)",
+      "url": "https://www.natt.gov.tt/sites/default/files/images/General-Registers-of-Indian-Indentured-Labourers.pdf#page=9",
+      "access": "马德拉斯船册列1858年Roman Emperor、1859年四船、1860年三船、1861年David Malcolm、1873年John Allan，以及1906年两船。",
+      "label": "特立尼达和多巴哥国家档案馆｜General Register C (From Madras, 1858–1906)"
+    },
+    {
+      "id": "LR139-TT-TRUST",
+      "publisher": "特立尼达和多巴哥国家信托",
+      "title": "Conditions of the Voyage for the Indentured Indians",
+      "url": "https://nationaltrust.tt/conditions-of-the-voyage-for-indentured-indians/",
+      "access": "Fath al Razack于1845年2月16日自加尔各答启航。",
+      "label": "特立尼达和多巴哥国家信托｜Conditions of the Voyage for the Indentured Indians"
+    },
+    {
+      "id": "LR139-BG164",
+      "publisher": "英国议会／West India Committee",
+      "title": "Papers relating to the British Guiana, West India Colonies and Mauritius, p.164",
+      "url": "https://westindiacommittee.org/historyheritageculture/wp-content/uploads/2025/08/BG-Immigration-Correspondence-b.pdf#page=164",
+      "access": "1857年11月至1858年3月加尔各答出航表，分特立尼达、德梅拉拉、格林纳达；1858年3月16日Caird报告Salsette启运。",
+      "label": "英国议会／West India Committee｜Papers relating to the British Guiana, West India Colonies and Mauritius, p.164"
+    },
+    {
+      "id": "LR139-BG176",
+      "publisher": "英国议会／West India Committee",
+      "title": "Papers relating to the British Guiana, West India Colonies and Mauritius, p.176",
+      "url": "https://westindiacommittee.org/historyheritageculture/wp-content/uploads/2025/08/BG-Immigration-Correspondence-b.pdf#page=176",
+      "access": "1858年8月11日移民委员报告7船已抵各殖民地；Clarendon于6月6日抵英属圭亚那，航行中89人死亡。",
+      "label": "英国议会／West India Committee｜Papers relating to the British Guiana, West India Colonies and Mauritius, p.176"
+    },
+    {
+      "id": "LR139-BG54",
+      "publisher": "英国议会／West India Committee",
+      "title": "Papers relating to the British Guiana, West India Colonies and Mauritius, p.54",
+      "url": "https://westindiacommittee.org/historyheritageculture/wp-content/uploads/2025/08/BG-Immigration-Correspondence-b.pdf#page=54",
+      "access": "1858年6月17日移民总监报告Clarendon于6月6日从加尔各答抵达，载334名抵达者。",
+      "label": "英国议会／West India Committee｜Papers relating to the British Guiana, West India Colonies and Mauritius, p.54"
+    },
+    {
+      "id": "LR139-BARK-B",
+      "publisher": "Journal of the Statistical Society of London",
+      "title": "Barkly, On the Population of the Colony of British Guiana (1852), Table B, p.244",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/On_the_Population_of_the_Colony_of_British_Guiana%2C_as_Enumerated_on_the_31st_of_March%2C_1851._Being_the_Substance_of_a_Despatch_from_Governor_Barkly_%28IA_jstor-2338128%29.pdf#page=17",
+      "access": "1845–1848年逐年按来源登记获殖民补助、公共财政负担的移民人数。",
+      "label": "Journal of the Statistical Society of London｜Barkly, On the Population of the Colony of British Guiana (1852), Table B, p.244"
+    },
+    {
+      "id": "LR139-BARK-DE",
+      "publisher": "Journal of the Statistical Society of London",
+      "title": "Barkly, On the Population of the Colony of British Guiana (1852), Tables D–E, p.245",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/On_the_Population_of_the_Colony_of_British_Guiana%2C_as_Enumerated_on_the_31st_of_March%2C_1851._Being_the_Substance_of_a_Despatch_from_Governor_Barkly_%28IA_jstor-2338128%29.pdf#page=18",
+      "access": "首航季1845年5月4日至1846年5月16日，马德拉斯表D、加尔各答表E按船列抵达人数及截至1851年11月30日去向。",
+      "label": "Journal of the Statistical Society of London｜Barkly, On the Population of the Colony of British Guiana (1852), Tables D–E, p.245"
+    },
+    {
+      "id": "LR139-GY-TRUST",
+      "publisher": "圭亚那国家信托",
+      "title": "Indian Arrival Monument",
+      "url": "https://ntg.gov.gy/monument/indian-arrival-monument/",
+      "access": "1838年5月5日Whitby及Hesperus抵英属圭亚那。",
+      "label": "圭亚那国家信托｜Indian Arrival Monument"
+    },
+    {
+      "id": "LR139-GY-PERSAUD",
+      "publisher": "Evan Radhay Persaud / Guyana Chronicle",
+      "title": "The Coolie Ships (2009)",
+      "url": "https://guyanachronicle.com/2009/05/05/the-coolie-ships/",
+      "access": "两船自加尔各答出航，1845年Lord Hungerford、Nestor及1846年Martin Luther抵达；糖园劳动力需求及运输合同史。",
+      "label": "Evan Radhay Persaud / Guyana Chronicle｜The Coolie Ships (2009)"
+    },
+    {
+      "id": "LR139-GY-MANCHESTER",
+      "publisher": "Guyana Times",
+      "title": "Celebrating 183 years of East Indian Arrival",
+      "url": "https://guyanatimesgy.com/celebrating-183-years-of-east-indian-arrival/",
+      "access": "1846年2月2日Manchester抵达，随后其他船舶陆续抵达。",
+      "label": "Guyana Times｜Celebrating 183 years of East Indian Arrival"
+    }
+  ],
+  "deltas": [
+    {
+      "section_id": "T03-6",
+      "source_keys": [
+        "LR139-GY-TRUST",
+        "LR139-GY-PERSAUD",
+        "LR139-BARK-DE"
+      ],
+      "paragraphs": [
+        "1838年5月5日，惠特比号（Whitby）与赫斯珀勒斯号（Hesperus）从加尔各答运来的劳工抵达英属圭亚那。1845年招工恢复后，马德拉斯也成为启运港：12月26日Nestor抵达，随后1846年Martin Luther抵达。总督巴克利的移民表分别登记这两艘马德拉斯船225人、235人抵岸。两条跨洋走廊持续为糖园输入契约劳工，移民登记与庄园分派把远洋运输接入殖民劳动制度。"
+      ]
+    },
+    {
+      "section_id": "T03-8",
+      "source_keys": [
+        "LR139-BARK-B",
+        "LR139-BARK-DE",
+        "LR139-GY-PERSAUD",
+        "LR139-GY-MANCHESTER",
+        "LR139-BG164",
+        "LR139-BG176",
+        "LR139-BG54"
+      ],
+      "paragraphs": [
+        "招工恢复后，1845年5月4日Lord Hungerford从加尔各答抵达，1846年2月2日Manchester抵达；巴克利报告的首航季加尔各答表列Manchester抵岸274人，马德拉斯表列8艘船。殖民财政补助的移民表继续记载1847、1848年两港输入人数。1858年Bucephalus、Cambodia及Clarendon从加尔各答抵英属圭亚那；8月11日移民委员报告Clarendon航程中89人死亡，6月17日殖民移民总监报告334人抵岸。运输风险、糖园派工和合同执行构成劳工跨洋生活的连续经历。"
+      ]
+    },
+    {
+      "section_id": "T03-9",
+      "source_keys": [
+        "LR139-TT-A",
+        "LR139-TT-B",
+        "LR139-TT-C",
+        "LR139-TT-TRUST",
+        "LR139-BG164"
+      ],
+      "paragraphs": [
+        "1845年2月16日，法特·拉扎克号从加尔各答启航，5月30日抵达特立尼达。1858年从加尔各答出发的Wellesley、Ellenborough、Saladin、Salsette先后抵岸。同年12月3日，马德拉斯的Roman Emperor也抵达；国家档案馆另册专门记录马德拉斯船舶及随船移民。抵岸登记将姓名、年龄、家庭关系及庄园分派纳入殖民行政管理。"
+      ]
+    },
+    {
+      "section_id": "T03-10",
+      "source_keys": [
+        "LR139-TT-B",
+        "LR139-TT-C",
+        "LR139-BG164",
+        "LR139-BG176"
+      ],
+      "paragraphs": [
+        "1858年移民委员报告，加尔各答至特立尼达的Saladin航程中51人死亡。马德拉斯船册记1859年Palmerton、Hope、Cleaveland和Clara抵达，1860年Bruce、Chatham和Hunter抵达，1861年David Malcolm、1873年John Allan继续抵达。两港招募使糖园业主持续取得新劳动力，抵岸后的契约及主仆法规限制工人离职、拒工和更换雇主。"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "EDITOR139-CARIBBEAN-1",
+      "section_id": "T03-6",
+      "claim": "两启运港早期抵达及首航季船只",
+      "source_keys": [
+        "LR139-GY-TRUST",
+        "LR139-GY-PERSAUD",
+        "LR139-BARK-DE"
+      ],
+      "verification_depth": "特多档案馆A/B/C及Barkly印244–245页原图目视；1858议会印164/176/54页全文可读，截图失败；国家信托和Persaud叙述互校。"
+    },
+    {
+      "claim_id": "EDITOR139-CARIBBEAN-2",
+      "section_id": "T03-8",
+      "claim": "复航、殖民财政与1858年运输死亡",
+      "source_keys": [
+        "LR139-BARK-B",
+        "LR139-BARK-DE",
+        "LR139-GY-PERSAUD",
+        "LR139-GY-MANCHESTER",
+        "LR139-BG164",
+        "LR139-BG176",
+        "LR139-BG54"
+      ],
+      "verification_depth": "特多档案馆A/B/C及Barkly印244–245页原图目视；1858议会印164/176/54页全文可读，截图失败；国家信托和Persaud叙述互校。"
+    },
+    {
+      "claim_id": "EDITOR139-CARIBBEAN-3",
+      "section_id": "T03-9",
+      "claim": "特立尼达两启运港的确证抵达",
+      "source_keys": [
+        "LR139-TT-A",
+        "LR139-TT-B",
+        "LR139-TT-C",
+        "LR139-TT-TRUST",
+        "LR139-BG164"
+      ],
+      "verification_depth": "特多档案馆A/B/C及Barkly印244–245页原图目视；1858议会印164/176/54页全文可读，截图失败；国家信托和Persaud叙述互校。"
+    },
+    {
+      "claim_id": "EDITOR139-CARIBBEAN-4",
+      "section_id": "T03-10",
+      "claim": "特立尼达运输与种植园劳动纪律",
+      "source_keys": [
+        "LR139-TT-B",
+        "LR139-TT-C",
+        "LR139-BG164",
+        "LR139-BG176"
+      ],
+      "verification_depth": "特多档案馆A/B/C及Barkly印244–245页原图目视；1858议会印164/176/54页全文可读，截图失败；国家信托和Persaud叙述互校。"
+    }
+  ]
+}
