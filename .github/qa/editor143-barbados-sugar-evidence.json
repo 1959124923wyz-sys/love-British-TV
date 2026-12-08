@@ -1,0 +1,234 @@
+{
+  "baseline": "8c0d056f98eaaec7cbb7e603a584de5f397d71fa",
+  "catalog_path": "data/long-running-routes.json",
+  "article_file": "data/stories/serial/e6-t07-barbados.json",
+  "original_catalog_blob": "988c211116f2c9c8017c42b4852781b6f52346c4",
+  "original_article_blob": "93849c4ec75afa236eedf43b505605aa70a95631",
+  "route": {
+    "id": "LR143-BARBADOS-BRISTOL",
+    "year": 1768,
+    "start_year": 1768,
+    "end_year": 1785,
+    "valid_years": [
+      1768,
+      1785
+    ],
+    "route_scope": "long-running",
+    "publication_review": "approved",
+    "category": "voyage",
+    "travel_mode": "sea",
+    "route_kind": "documented-endpoints-connection",
+    "name": "糖货外运｜巴巴多斯卡莱尔湾 → 布里斯托尔",
+    "date_label": "1768、1785年（糖货提单）",
+    "coords": [
+      [
+        13.07,
+        -59.8
+      ],
+      [
+        51.2,
+        -4.9
+      ]
+    ],
+    "endpoint_labels": [
+      "巴巴多斯卡莱尔湾外海",
+      "布里斯托尔湾外海"
+    ],
+    "endpoint_confidence": "两份具名糖货提单记录卡莱尔湾装货、布里斯托尔为目的港。",
+    "segments": [
+      [
+        [
+          13.07,
+          -59.8
+        ],
+        [
+          13.65,
+          -59.9
+        ],
+        [
+          14.3,
+          -58.6
+        ],
+        [
+          21,
+          -54
+        ],
+        [
+          29,
+          -46
+        ],
+        [
+          37,
+          -34
+        ],
+        [
+          44,
+          -20
+        ],
+        [
+          48.4,
+          -12
+        ],
+        [
+          50,
+          -7.5
+        ],
+        [
+          51.2,
+          -4.9
+        ]
+      ]
+    ],
+    "gap_notes": [],
+    "source_ids": [
+      "LR143-BB-1768",
+      "LR143-BB-1785",
+      "LR143-BB-REFINING",
+      "LR143-BB-SUGARHOUSE"
+    ],
+    "exploitation_mechanism": "巴巴多斯糖园通过被奴役者的甘蔗种植、收割、压榨和煮糖生产出口糖货，英国船主与商人经营跨洋运输和销售，布里斯托尔炼糖工场将原糖进一步加工为白糖。",
+    "note": "1768年5月20日，Joseph Fisher的Brittannia号糖货提单登记自巴巴多斯卡莱尔湾装运糖货，目的港为布里斯托尔。1785年5月20日，Robert Gilbert的Pomona号提单也记录同向糖货。跨洋糖货运输连接了依靠奴役劳动的种植园和布里斯托尔炼糖业。",
+    "observations": [
+      {
+        "year": 1768,
+        "vessel": "Brittannia",
+        "source_id": "LR143-BB-1768",
+        "locator": "1768-05-20，AC MU 2 13，Joseph Fisher；Carlisle Bay装糖，目的港Bristol；提单日期。"
+      },
+      {
+        "year": 1785,
+        "vessel": "Pomona",
+        "source_id": "LR143-BB-1785",
+        "locator": "1785-05-20，AC MU 2 20，Robert Gilbert；Carlisle Bay装糖，目的港Bristol；提单日期。"
+      }
+    ],
+    "related_event_ids": [],
+    "story_links": [
+      {
+        "story_id": "E6-T07-BARBADOS",
+        "section_id": "lasting-structure",
+        "year": 1768
+      }
+    ],
+    "geometry_status": "continuous_inferred_trade_corridor",
+    "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+    "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+    "cartographic_note": "Offshore regional cues for documented Carlisle Bay and Bristol destinations; schematic northern turn around Barbados and Bristol Channel entrance; not actual itinerary, port call or berth. Bill dates are shipment evidence, not proved arrival dates. No receipt or consignment quantity inferred.",
+    "no_intermediate_stops_implied": true,
+    "dash_only": true,
+    "fill_authorized": false,
+    "territorial_claim": false,
+    "area_sqkm": null,
+    "exclude_from_area_aggregation": true,
+    "position_is_historical_survey": false,
+    "historical_control_boundary_verified": false
+  },
+  "sources": [
+    {
+      "id": "LR143-BB-1768",
+      "publisher": "Bristol Archives / PortCities Bristol",
+      "title": "Bill of lading for sugar, Brittannia, 20 May 1768, AC MU 2 13",
+      "label": "布里斯托尔档案馆｜Brittannia号糖货提单（1768）",
+      "url": "https://www.discoveringbristol.org.uk/browse/slavery/bill-of-lading-for-sugar5",
+      "access": "已核机构目录及提单影像（400×207）；1768年5月20日，Joseph Fisher，Carlisle Bay至Bristol，糖货装运。图像小字不作精确重量、收货人或签收转录。"
+    },
+    {
+      "id": "LR143-BB-1785",
+      "publisher": "Bristol Archives / PortCities Bristol",
+      "title": "Bill of lading for sugar, Pomona, 20 May 1785, AC MU 2 20",
+      "label": "布里斯托尔档案馆｜Pomona号糖货提单（1785）",
+      "url": "https://www.discoveringbristol.org.uk/browse/slavery/bill-of-lading-for-sugar2",
+      "access": "已核机构目录及提单影像（400×234）；1785年5月20日，Robert Gilbert，Carlisle Bay至Bristol，糖货装运。图像小字不作精确重量、收货人或签收转录。"
+    },
+    {
+      "id": "LR143-BB-REFINING",
+      "publisher": "PortCities Bristol / Bristol Museums",
+      "title": "Sugar Plantations",
+      "label": "布里斯托尔博物馆｜糖园劳动与炼糖业",
+      "url": "https://www.discoveringbristol.org.uk/slavery/learning-journeys/how-slavery-developed/sugar-plantations/",
+      "access": "博物馆专题正文：种植、收割、昼夜压榨及煮糖、木桶运输、布里斯托尔白糖加工。1785年港口22,811桶为全部来源进口，不采用为巴巴多斯数量。"
+    },
+    {
+      "id": "LR143-BB-SUGARHOUSE",
+      "publisher": "PortCities Bristol / Bristol Museums",
+      "title": "Historic site: Colston Hall",
+      "label": "布里斯托尔博物馆｜加勒比糖货炼糖工场",
+      "url": "https://www.discoveringbristol.org.uk/browse/slavery/historic-site-colston-hall/",
+      "access": "博物馆历史地点目录：John Knight junior于1653年改建炼糖工场，由尼维斯、蒙特塞拉特与巴巴多斯奴役糖园供给。未将两艘具名船的货物归给具体工场。"
+    }
+  ],
+  "article_sources": [
+    {
+      "id": "LR143-BB-1768",
+      "label": "布里斯托尔档案馆｜Brittannia号糖货提单（1768）",
+      "url": "https://www.discoveringbristol.org.uk/browse/slavery/bill-of-lading-for-sugar5",
+      "access": "已核机构目录及提单影像（400×207）；1768年5月20日，Joseph Fisher，Carlisle Bay至Bristol，糖货装运。图像小字不作精确重量、收货人或签收转录。"
+    },
+    {
+      "id": "LR143-BB-1785",
+      "label": "布里斯托尔档案馆｜Pomona号糖货提单（1785）",
+      "url": "https://www.discoveringbristol.org.uk/browse/slavery/bill-of-lading-for-sugar2",
+      "access": "已核机构目录及提单影像（400×234）；1785年5月20日，Robert Gilbert，Carlisle Bay至Bristol，糖货装运。图像小字不作精确重量、收货人或签收转录。"
+    },
+    {
+      "id": "LR143-BB-REFINING",
+      "label": "布里斯托尔博物馆｜糖园劳动与炼糖业",
+      "url": "https://www.discoveringbristol.org.uk/slavery/learning-journeys/how-slavery-developed/sugar-plantations/",
+      "access": "博物馆专题正文：种植、收割、昼夜压榨及煮糖、木桶运输、布里斯托尔白糖加工。1785年港口22,811桶为全部来源进口，不采用为巴巴多斯数量。"
+    },
+    {
+      "id": "LR143-BB-SUGARHOUSE",
+      "label": "布里斯托尔博物馆｜加勒比糖货炼糖工场",
+      "url": "https://www.discoveringbristol.org.uk/browse/slavery/historic-site-colston-hall/",
+      "access": "博物馆历史地点目录：John Knight junior于1653年改建炼糖工场，由尼维斯、蒙特塞拉特与巴巴多斯奴役糖园供给。未将两艘具名船的货物归给具体工场。"
+    }
+  ],
+  "section_id": "lasting-structure",
+  "paragraphs": [
+    "18世纪，巴巴多斯糖园依靠被奴役者种植、砍收甘蔗，并在收获季昼夜压榨和煮糖。原糖装入木桶，通过卡莱尔湾等港湾运往英国。1768年5月20日，Joseph Fisher的Brittannia号提单登记自卡莱尔湾装运糖货、驶往布里斯托尔；1785年5月20日，Robert Gilbert的Pomona号提单再次记录这一装货地与目的港。",
+    "布里斯托尔的炼糖工场将加勒比原糖重新熬煮、去除杂质，在锥形模具中结晶成白糖。早在1653年，John Knight junior改建的炼糖工场就由包括巴巴多斯在内的加勒比奴役糖园供货。种植园主、船主、糖商与炼糖经营者借助跨洋运输、加工和销售取得收入，而甘蔗生产和初步制糖依赖岛上被奴役者的强制劳动。"
+  ],
+  "source_keys": [
+    "LR143-BB-1768",
+    "LR143-BB-1785",
+    "LR143-BB-REFINING",
+    "LR143-BB-SUGARHOUSE"
+  ],
+  "claim": {
+    "claim_id": "EDITOR143-BARBADOS-BRISTOL-SUGAR",
+    "section_id": "lasting-structure",
+    "source_keys": [
+      "LR143-BB-1768",
+      "LR143-BB-1785",
+      "LR143-BB-REFINING",
+      "LR143-BB-SUGARHOUSE"
+    ],
+    "original_document_page": "Bristol Archives AC MU 2 13 (1768-05-20), AC MU 2 20 (1785-05-20); PortCities Bristol Sugar Plantations and Historic site: Colston Hall",
+    "verification_depth": "institutional_catalogues_and_digitised_bill_images_read; names dates direction from institutional descriptions; fine manuscript details not transcribed",
+    "assertion_type": "recurring_documented_sugar_shipments_and_plantation_refining",
+    "claim_summary": "1768及1785年卡莱尔湾至布里斯托尔的糖货提单；糖园奴役劳动、跨洋运输及炼糖经营。",
+    "conflicting_evidence_or_limits": "两份装运提单，目的港为Bristol；未证实际抵港及签收时间或收货人，不计全岛糖货总量，不以销售日期替代航期，不把两批货分配给具名炼糖厂。档案目录拼写Brittannia照录。",
+    "publication_approval": true
+  },
+  "baseline_counts": {
+    "routes": 50,
+    "route_sources": 213,
+    "article_sources": 24,
+    "sections": 9,
+    "claims": 14
+  },
+  "verified_image_urls": [
+    "https://www.discoveringbristol.org.uk/images/sized/images/uploads/slavery/Bill_of_lading_for_sugar4-400x207.jpg",
+    "https://www.discoveringbristol.org.uk/images/sized/images/uploads/slavery/Bill_of_lading_for_sugar_2-400x234.jpg"
+  ],
+  "old_active": {
+    "1768": [
+      "LR05",
+      "LR38"
+    ],
+    "1785": [
+      "LR38"
+    ]
+  },
+  "scope": "Two specific bills of lading; no arrival or receipt claim. Jamaica #905 excluded. GSHHS local 9 edges zero overlap; repository dual-coast CI required."
+}

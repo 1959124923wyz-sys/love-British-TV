@@ -12,7 +12,7 @@ const fetcher=async p=>({ok:true,json:async()=>get(p)});
  const result=await prepare({baselineContract:baseline.exports,contract:c,production,fixture:f,fetcher,oldApp:old('app.js'),app:read('app.js'),readerCopy:require('../../js/atlas-reader-copy.js'),baselineArticle:JSON.parse(old(d.article_file)),manifest:get('data/stories/serial/index.json')});
  const lr02=require('../../scripts/lr02_release_expectations.cjs');
  const priorLive=['LR39','LR37'].reduce((v,id)=>h.removeCatalogDelta(v,id),lr02.restoreCatalog(live));
- const priorArticle=h.removeArticleDelta(article,h.registry().all.find(x=>x.route.id==='LR39').delta);
+ const priorArticle=h.removeArticleDelta(require('../../scripts/barbados_sugar_release_expectations.cjs').restoreArticle(article),h.registry().all.find(x=>x.route.id==='LR39').delta);
  assert.deepEqual(priorLive,result.catalog);
  const approved=h.registry().all.find(x=>x.route.id==='LR40');
  const expected=result.articles[d.article_file];expected.topic_source_claims.push({...approved.delta.append_claim,publication_approval:true});
@@ -24,7 +24,7 @@ const fetcher=async p=>({ok:true,json:async()=>get(p)});
  for(const r of production.routes)assert.deepEqual(live.routes.find(x=>x.id===r.id),r);
  for(const p of ['data/stories/serial/index.json','js/history-stories.js','js/voyage-geometry.js','index.html'])assert.equal(read(p),old(p),p);
  const changed=cp.execFileSync('git',['diff','--name-only',base,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort();
- require('../../scripts/surada_release_expectations.cjs').checkScope(changed,base);assert.deepEqual(changed,[...require('../../scripts/rio_release_expectations.cjs').articlePaths(),...require('../../scripts/mauritius_release_expectations.cjs').assertCurrentIncrement(),cpth,d.article_file,h.registry().all.find(x=>x.route.id==='LR37').delta.article_file,'app.js','js/long-route-contract.js',...lr02.t26Changed(JSON.parse(old('data/stories/serial/e19-t26-opium-wars-china-treaty-ports-1839-1899.json')))].sort());
+ require('../../scripts/surada_release_expectations.cjs').checkScope(changed,base);assert.deepEqual(changed,[...new Set([...require('../../scripts/rio_release_expectations.cjs').articlePaths(),...require('../../scripts/mauritius_release_expectations.cjs').assertCurrentIncrement(),cpth,d.article_file,h.registry().all.find(x=>x.route.id==='LR37').delta.article_file,'app.js','js/long-route-contract.js',...lr02.t26Changed(JSON.parse(old('data/stories/serial/e19-t26-opium-wars-china-treaty-ports-1839-1899.json')))])].sort());
  c.validate(live);await c.verifySections(live,fetcher);
  const r=live.routes.find(r=>r.id==='LR40');
  assert.deepEqual(r.annual_records.map(o=>[o.year,o.value]),[[1690,57],[1691,78]]);
@@ -38,7 +38,7 @@ const fetcher=async p=>({ok:true,json:async()=>get(p)});
  for(const mut of [r=>r.annual_records[0].value=58,r=>r.annual_records[0].locator+='UNREVIEWED',r=>r.name+='UNREVIEWED',r=>r.source_ids=[],r=>r.publication_review='research_only',r=>r.segments[0][1][0]+=.1,r=>r.valid_years.push(1692)]){
   const bad=structuredClone(live);mut(bad.routes.find(x=>x.id==='LR40'));assert.throws(()=>h.restoreCatalog(bad));
  }
- for(const mut of [a=>a.sections.find(s=>s.id===d.section_id).paragraphs.pop(),a=>a.sections.find(s=>s.id===d.section_id).paragraphs[0]+='UNREVIEWED',a=>a.sections.find(s=>s.id===d.section_id).paragraphs[4]+='UNREVIEWED',a=>a.sources.find(s=>s.id===d.source.id).url='https://example.invalid',a=>a.topic_source_claims.find(q=>q.claim_id===approved.delta.append_claim.claim_id).publication_approval=false,a=>a.topic_source_claims.find(q=>q.claim_id==='EDITOR94-LR08-FOLLOWUP').publication_approval=false]){
+ for(const mut of [a=>{const ps=a.sections.find(s=>s.id===d.section_id).paragraphs,oldLast=priorArticle.sections.find(s=>s.id===d.section_id).paragraphs.at(-1);assert(ps.includes(oldLast));ps.splice(ps.indexOf(oldLast),1);},a=>a.sections.find(s=>s.id===d.section_id).paragraphs[0]+='UNREVIEWED',a=>a.sections.find(s=>s.id===d.section_id).paragraphs[4]+='UNREVIEWED',a=>a.sources.find(s=>s.id===d.source.id).url='https://example.invalid',a=>a.topic_source_claims.find(q=>q.claim_id===approved.delta.append_claim.claim_id).publication_approval=false,a=>a.topic_source_claims.find(q=>q.claim_id==='EDITOR94-LR08-FOLLOWUP').publication_approval=false]){
   const bad=structuredClone(article);mut(bad);
   assert.throws(()=>h.restoreArticle(bad));
  }

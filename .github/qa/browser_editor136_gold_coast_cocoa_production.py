@@ -60,7 +60,9 @@ with sync_playwright() as pw:
     gambia_ids=gambia_rows(after,live)
     from ceylon_tea_browser_expectations import checked_public_rows as ceylon_rows
     ceylon_ids=ceylon_rows(after,live)
-    assert len(all_new-gambia_ids-ceylon_ids)==10 and (gambia_ids|ceylon_ids)<=all_new and set(ids)<=all_new-gambia_ids-ceylon_ids
+    from barbados_sugar_browser_expectations import checked_public_rows as bb_rows
+    bb_ids=bb_rows(after,live)
+    assert len(all_new-gambia_ids-ceylon_ids-bb_ids)==10 and (gambia_ids|ceylon_ids|bb_ids)<=all_new and set(ids)<=all_new-gambia_ids-ceylon_ids-bb_ids
     assert [x for x in after if x['route']['id'] not in all_new]==before
     from south_phosphate_browser_expectations import checked_public_rows as south_rows, f as south
     old_catalog=ctx.request.get(base+'data/long-running-routes.json').json()

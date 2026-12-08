@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),vm=require('node:vm');
+const h=require('../../scripts/barbados_sugar_release_expectations.cjs'),c=require('../../js/long-route-contract.js'),f=h.f,get=p=>JSON.parse(fs.readFileSync(p,'utf8')),d=get(f.catalog_path),a=get(f.article_file),r=d.routes.find(q=>q.id===f.route.id);
+assert(h.assertCurrentIncrement());assert.deepEqual(r,f.route);assert.deepEqual(r.valid_years,[1768,1785]);assert.deepEqual(r.observations.map(o=>[o.year,o.vessel,o.source_id]),[[1768,'Brittannia','LR143-BB-1768'],[1785,'Pomona','LR143-BB-1785']]);
+assert.deepEqual(r.coords,[r.segments[0][0],r.segments[0].at(-1)]);assert.equal(r.segments[0].length,10);
+assert.deepEqual(r.story_links,[{story_id:'E6-T07-BARBADOS',section_id:'lasting-structure',year:1768}]);
+for(const [y,ids] of Object.entries(f.old_active))assert.deepEqual(d.routes.filter(q=>q.id!==r.id&&q.valid_years.includes(+y)).map(q=>q.id),ids);
+for(const mut of [x=>x.routes.pop(),x=>x.routes.at(-1).valid_years.push(1770),x=>x.routes.at(-1).observations[0].vessel='UNREVIEWED',x=>x.routes.at(-1).observations[1].locator+='UNREVIEWED',x=>x.routes.at(-1).segments[0][1][0]+=.1,x=>x.routes.at(-1).coords[1][0]+=.1,x=>x.routes.at(-1).publication_review='research_only',x=>x.sources.pop(),x=>x.routes.at(-1).story_links.pop(),x=>x.routes.push(x.routes.at(-1))]){const bad=structuredClone(d);mut(bad);assert.throws(()=>h.restoreCatalog(bad));}
+for(const mut of [x=>x.sections.find(s=>s.id===f.section_id).paragraphs.pop(),x=>x.sections.find(s=>s.id===f.section_id).source_keys.pop(),x=>x.sources.pop(),x=>x.topic_source_claims.pop(),x=>x.topic_source_claims.at(-1).publication_approval=false]){const bad=structuredClone(a);mut(bad);assert.throws(()=>h.restoreArticle(bad));}
+const t=fs.readFileSync('app.js','utf8'),selector=t.slice(t.indexOf('function publicMapRoutesAtYear('),t.indexOf('function routeAuditCatalog(')),legacy={id:'legacy',year:1497,coords:[[0,0],[1,1]]};
+const select=vm.runInNewContext(selector+'\npublicMapRoutesAtYear',{longRoutes:d.routes,window:{AtlasLongRoutes:c},drakeCircumnavigation:null,seventeenthRoutesForWindow:()=>[legacy],occurredByYear:(r,y)=>r.year<=y});
+for(const mode of ['year','rolling4','decade'])for(let y=1497;y<=1999;y++)assert.deepEqual(Array.from(select(y,{routes:[legacy]},mode),q=>q.id),['legacy',...d.routes.filter(q=>q.valid_years.includes(y)).map(q=>q.id)]);
+assert.deepEqual(cp.execFileSync('git',['diff','--name-only',f.baseline,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort(),[f.catalog_path,f.article_file].sort());
+c.validate(d);c.verifySections(d,async p=>({ok:true,json:async()=>get(p)})).then(()=>console.log('PASS Barbados exact 50 old routes + 213 old sources, 2 shipment observations, original article, 1509 calendar checks and 15 mutation negatives')).catch(e=>{console.error(e);process.exitCode=1;});
