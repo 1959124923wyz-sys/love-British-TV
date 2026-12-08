@@ -2,7 +2,7 @@
 import json,hashlib
 from pathlib import Path
 raw=Path('.github/qa/editor140-ceylon-tea-evidence.json').read_bytes()
-assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='513ea461b66d9da89618536d6acdb883c8e2b4be'
+assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='4be6ff9f6b62655dd78bad0b6466cf7ed16ee01e'
 f=json.loads(raw)
 def checked_routes(catalog):
     routes=[r for r in catalog['routes'] if r['id'] in f['route_ids']]

@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto'),path=require('node:path');
 const raw=fs.readFileSync(path.resolve(__dirname,'../.github/qa/editor140-ceylon-tea-evidence.json'),'utf8');
 const hash=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
-assert.equal(hash(raw),'513ea461b66d9da89618536d6acdb883c8e2b4be','fixed Ceylon tea evidence');
+assert.equal(hash(raw),'4be6ff9f6b62655dd78bad0b6466cf7ed16ee01e','fixed Ceylon tea evidence');
 const f=JSON.parse(raw),json=x=>JSON.stringify(x,null,2)+'\n';
 function one(a,key,v){assert(Object.hasOwn(v,key));const m=a.map((x,i)=>[x,i]).filter(([x])=>Object.hasOwn(x,key)&&x[key]===v[key]);assert.equal(m.length,1);assert.deepEqual(m[0][0],v);a.splice(m[0][1],1);}
 function block(a,b){const m=a.map((_,i)=>i).filter(i=>JSON.stringify(a.slice(i,i+b.length))===JSON.stringify(b));assert.equal(m.length,1);a.splice(m[0],b.length);}

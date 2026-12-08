@@ -61,7 +61,7 @@
       "values": [
         123077,
         352252,
-        316959
+        346959
       ],
       "unit": "磅"
     },
@@ -97,14 +97,14 @@
       "publisher": "Ceylon Chamber of Commerce／锡兰政府印刷局",
       "title": "Official Handbook & Catalogue of the Ceylon Courts (1893)",
       "url": "https://noolaham.net/project/970/96905/96905.pdf#page=95",
-      "access": "印41页，Table Showing the Distribution of Ceylon Tea for 1891 and 1892；自然年出口，lb.。"
+      "access": "印41页，Table Showing the Distribution of Ceylon Tea for 1891 and 1892；自然年出口，lb.。 PDF第95页，Dot目视核1892年英国、英属印度、德国三项；1891年合计异410磅。"
     },
     {
       "id": "LR140-CEYLON-RUTHERFORD1902",
       "publisher": "H. K. Rutherford、John Hill／芝加哥大学图书馆",
       "title": "Rutherford’s Ceylon Tea Planters’ Note-Book (1902)",
       "url": "https://storage.lib.uchicago.edu/pres/2014/pres2014-1196.pdf#page=187",
-      "access": "印165页，Distribution of Tea Exports from Ceylon from 1st January to End of December；1898、1899栏，磅。"
+      "access": "印165页，Distribution of Tea Exports from Ceylon from 1st January to End of December；1898、1899栏，磅。 PDF第187页，Dot目视核1898、1899年英国、英属印度、德国三项；1899年德国346,959磅。"
     },
     {
       "id": "LR140-CEYLON-HARCOURT",
@@ -133,6 +133,13 @@
       "title": "About CTTA",
       "url": "https://ctta.lk/about-us/",
       "access": "1894年8月9日成立协会，锡兰商会与科伦坡茶叶拍卖制度。"
+    },
+    {
+      "id": "LR140-CEYLON-TROPENPFLANZER1900",
+      "publisher": "Der Tropenpflanzer／柏林",
+      "title": "Ceylons Ausfuhr im Jahre 1899 (Der Tropenpflanzer, 4. Jahrgang, Nr. 11, November 1900)",
+      "url": "https://pbc.gda.pl/Content/86485/Nr_11.pdf#page=41",
+      "access": "印567页（PDF第41页）原图目视：1899年茶叶出口129,894,156磅，其中德国346,959磅；1898年合计119,769,071磅。德国数与Rutherford印165页Dot原图核验一致。"
     }
   ],
   "routes": [
@@ -630,10 +637,11 @@
         "LR140-CEYLON-RUTHERFORD1902",
         "LR140-CEYLON-LABOUR",
         "LR140-CEYLON-TEABOARD",
-        "LR140-CEYLON-CTTA"
+        "LR140-CEYLON-CTTA",
+        "LR140-CEYLON-TROPENPFLANZER1900"
       ],
       "exploitation_mechanism": "王室土地制度、咖啡园向茶园转换与南印度移民劳动支撑出口经济；庄园业主、茶商、经纪与航运商组织生产、交易和运输，康加尼招募及债务、工资和口粮控制加重工人依附。",
-      "note": "锡兰茶叶输往德国的出口登记：1892年123,077磅，1898年352,252磅，1899年316,959磅。茶园的加工和销售连接种植园、茶商与海外市场。",
+      "note": "锡兰茶叶输往德国的出口登记：1892年123,077磅，1898年352,252磅，1899年346,959磅。茶园的加工和销售连接种植园、茶商与海外市场。",
       "observations": [],
       "evidence_kind": "annual_directional_records",
       "annual_records": [
@@ -677,7 +685,7 @@
           "year": 1899,
           "kind": "trade_exports",
           "source_id": "LR140-CEYLON-RUTHERFORD1902",
-          "locator": "印165页，1899年 Germany栏，茶叶出口磅数",
+          "locator": "印165页，1899年 Germany栏，茶叶出口磅数；《Der Tropenpflanzer》1900年11月第567页同载346,959磅",
           "endpoints": [
             {
               "name": "Ceylon",
@@ -688,7 +696,7 @@
               "scope": "region"
             }
           ],
-          "value": 316959,
+          "value": 346959,
           "unit": "磅"
         }
       ],
@@ -974,7 +982,7 @@
       "publisher": "Ceylon Chamber of Commerce／锡兰政府印刷局",
       "title": "Official Handbook & Catalogue of the Ceylon Courts (1893)",
       "url": "https://noolaham.net/project/970/96905/96905.pdf#page=95",
-      "access": "印41页，Table Showing the Distribution of Ceylon Tea for 1891 and 1892；自然年出口，lb.。",
+      "access": "印41页，Table Showing the Distribution of Ceylon Tea for 1891 and 1892；自然年出口，lb.。 PDF第95页，Dot目视核1892年英国、英属印度、德国三项；1891年合计异410磅。",
       "label": "Ceylon Chamber of Commerce／锡兰政府印刷局：Official Handbook & Catalogue of the Ceylon Courts (1893)"
     },
     {
@@ -982,7 +990,7 @@
       "publisher": "H. K. Rutherford、John Hill／芝加哥大学图书馆",
       "title": "Rutherford’s Ceylon Tea Planters’ Note-Book (1902)",
       "url": "https://storage.lib.uchicago.edu/pres/2014/pres2014-1196.pdf#page=187",
-      "access": "印165页，Distribution of Tea Exports from Ceylon from 1st January to End of December；1898、1899栏，磅。",
+      "access": "印165页，Distribution of Tea Exports from Ceylon from 1st January to End of December；1898、1899栏，磅。 PDF第187页，Dot目视核1898、1899年英国、英属印度、德国三项；1899年德国346,959磅。",
       "label": "H. K. Rutherford、John Hill／芝加哥大学图书馆：Rutherford’s Ceylon Tea Planters’ Note-Book (1902)"
     },
     {
@@ -1016,6 +1024,14 @@
       "url": "https://ctta.lk/about-us/",
       "access": "1894年8月9日成立协会，锡兰商会与科伦坡茶叶拍卖制度。",
       "label": "Colombo Tea Traders’ Association：About CTTA"
+    },
+    {
+      "id": "LR140-CEYLON-TROPENPFLANZER1900",
+      "publisher": "Der Tropenpflanzer／柏林",
+      "title": "Ceylons Ausfuhr im Jahre 1899 (Der Tropenpflanzer, 4. Jahrgang, Nr. 11, November 1900)",
+      "url": "https://pbc.gda.pl/Content/86485/Nr_11.pdf#page=41",
+      "access": "印567页（PDF第41页）原图目视：1899年茶叶出口129,894,156磅，其中德国346,959磅；1898年合计119,769,071磅。德国数与Rutherford印165页Dot原图核验一致。",
+      "label": "Der Tropenpflanzer／柏林：Ceylons Ausfuhr im Jahre 1899 (Der Tropenpflanzer, 4. Jahrgang, Nr. 11, November 1900)"
     }
   ],
   "claims": [
@@ -1029,9 +1045,10 @@
         "LR140-CEYLON-TEABOARD",
         "LR140-CEYLON-LABOUR",
         "LR140-CEYLON-CTTA",
-        "19C-T18-B08-S03"
+        "19C-T18-B08-S03",
+        "LR140-CEYLON-TROPENPFLANZER1900"
       ],
-      "verification_depth": "商会印41及Rutherford印165数字化原表、总控独审交叉核；扫描页图访问失败；茶叶局与科伦坡茶商协会历史。"
+      "verification_depth": "商会印41（PDF95）及Rutherford印165（PDF187）由Dot原图逐项目视；主编141目视《Der Tropenpflanzer》1900年11月印567（PDF41），交叉确认1899年德国346,959磅；茶叶局与科伦坡茶商协会历史。"
     },
     {
       "claim_id": "EDITOR140-CEYLON-LABOUR-AUSTRALIA",
@@ -1054,11 +1071,12 @@
         "LR140-CEYLON-RUTHERFORD1902",
         "LR140-CEYLON-TEABOARD",
         "LR140-CEYLON-LABOUR",
-        "LR140-CEYLON-CTTA"
+        "LR140-CEYLON-CTTA",
+        "LR140-CEYLON-TROPENPFLANZER1900"
       ],
       "paragraphs": [
         "王室土地制度为高地种植园的扩大提供了制度条件。19世纪后期咖啡叶锈病重创咖啡园，原有庄园的土地、资本和经营网络逐步转向茶树种植与加工。种植园业主与茶商通过经纪、拍卖和外运取得销售收入；1894年成立的科伦坡茶商协会参与组织茶叶交易。",
-        "锡兰商会登记1892年茶叶出口：输往英国64,815,075磅、英属印度528,037磅、德国123,077磅。到1898年，这三个方向分别登记96,133,833磅、1,091,559磅、352,252磅；1899年为103,948,124磅、567,616磅、316,959磅。英国是主要出口市场，茶叶也进入印度与欧洲大陆的商业网络。"
+        "锡兰商会登记1892年茶叶出口：输往英国64,815,075磅、英属印度528,037磅、德国123,077磅。到1898年，这三个方向分别登记96,133,833磅、1,091,559磅、352,252磅；1899年为103,948,124磅、567,616磅、346,959磅。英国是主要出口市场，茶叶也进入印度与欧洲大陆的商业网络。"
       ]
     },
     {
