@@ -12,11 +12,11 @@ const tail='该船具体登陆地点尚未确定。';
 function routeCopyOnly(q){assert.equal(q.note,newNote);q.note=oldNote;assert.deepEqual(q.annual_records.map(o=>o.locator),newLoc);q.annual_records.forEach((o,i)=>o.locator=oldLoc[i]);}
 const oldFixture=prior('.github/qa/editor134-madras-evidence.json'),oldPara=oldFixture.deltas.find(x=>x.section_id==='T03-18').paragraphs[0];assert(oldPara.endsWith(tail));const newPara=oldPara.slice(0,-tail.length);
 const fc=structuredClone(f);routeCopyOnly(fc.route);const fp=fc.deltas.find(x=>x.section_id==='T03-18').paragraphs;assert.deepEqual(fp,[newPara]);fp[0]=oldPara;assert.deepEqual(fc,oldFixture);
-const dc=structuredClone(d);routeCopyOnly(dc.routes.find(x=>x.id===r.id));assert.deepEqual(dc,prior(p));
+const dc=require('../../scripts/rio_release_expectations.cjs').restoreCatalog(d);routeCopyOnly(dc.routes.find(x=>x.id===r.id));assert.deepEqual(dc,prior(p));
 const sc=structuredClone(s),ps=sc.sections.find(x=>x.id==='T03-18').paragraphs;assert.equal(ps.filter(x=>x===newPara).length,1);ps[ps.indexOf(newPara)]=oldPara;assert.deepEqual(sc,prior(a));
 for(const mutate of [q=>q.note=oldNote,q=>q.note+='UNREVIEWED',q=>q.annual_records[0].locator=oldLoc[0],q=>q.annual_records[1].locator+='UNREVIEWED']){const x=structuredClone(d);mutate(x.routes.find(q=>q.id===r.id));assert.throws(()=>h.restoreCatalog(x));}
 for(const mutate of [q=>q.paragraphs[q.paragraphs.indexOf(newPara)]=oldPara,q=>q.paragraphs[q.paragraphs.indexOf(newPara)]+='UNREVIEWED']){const x=structuredClone(s);mutate(x.sections.find(q=>q.id==='T03-18'));assert.throws(()=>h.restoreArticle(x));}
-const changed=cp.execFileSync('git',['diff','--name-only',f.baseline,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort();assert.deepEqual(changed,[p,a].sort());
+const changed=cp.execFileSync('git',['diff','--name-only',f.baseline,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort();assert.deepEqual(changed,[...require('../../scripts/rio_release_expectations.cjs').articlePaths(),p,a].sort());
 assert.deepEqual(get('data/stories/serial/index.json'),old('data/stories/serial/index.json'));
 const t=fs.readFileSync('app.js','utf8'),selector=t.slice(t.indexOf('function publicMapRoutesAtYear('),t.indexOf('function routeAuditCatalog(')),legacy={id:'legacy',year:1497,coords:[[0,0],[1,1]]};
 const select=vm.runInNewContext(selector+'\npublicMapRoutesAtYear',{longRoutes:d.routes,window:{AtlasLongRoutes:c},drakeCircumnavigation:null,seventeenthRoutesForWindow:()=>[legacy],occurredByYear:(r,y)=>r.year<=y});

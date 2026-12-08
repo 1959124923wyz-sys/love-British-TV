@@ -81,6 +81,10 @@ if _mad_rows:
     assert [s for s in F['catalog']['sources'] if s['id'] in {q['id'] for q in MAD['sources']}]==MAD['sources']
     ALL_IDS.add(_mad_id);SELECTED.add(_mad_id);PUBLISHED.add(_mad_id);ROUTES[_mad_id]=MAD['route']
     YEARS=sorted(set(YEARS)|{1842,1843,1844,1845,1864,1865,1866,1889})
+from rio_browser_expectations import checked_routes
+for _rio in checked_routes(F['catalog']):
+    _rio_id=_rio['id'];ALL_IDS.add(_rio_id);SELECTED.add(_rio_id);PUBLISHED.add(_rio_id);ROUTES[_rio_id]=_rio
+    YEARS=sorted(set(YEARS)|{v for y in _rio['valid_years'] for v in (y-1,y,y+1)})
 LIVE={'routes':[r for r in F['catalog']['routes'] if r['id'] not in SELECTED]}
 OLD_IDS={r['id'] for r in LIVE['routes']}
 assert OLD_IDS==PUBLISHED-SELECTED

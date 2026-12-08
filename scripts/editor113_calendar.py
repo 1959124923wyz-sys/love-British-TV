@@ -150,4 +150,16 @@ def expected_approved_route_calendar(baseline):
             year=int(key.rsplit('-',1)[-1])
             assert madid not in snapshot['oldRoutes'],(key,'unexpected old Madras route')
             if year in (1844,1865):snapshot['oldRoutes'].append(madid)
+    rio_raw=Path('.github/qa/editor136-rio-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(rio_raw)).encode()+b'\0'+rio_raw).hexdigest()=='b213343e8d4ea9fcaaa89674a60a3dcb532ed9e9'
+    rio=json.loads(rio_raw)
+    for route in rio['routes']:
+        candidate=[r for r in live['routes'] if r['id']==route['id']]
+        if candidate:
+            assert candidate==[route]
+            assert [s for s in live['sources'] if s['id'] in {q['id'] for q in rio['sources']}]==rio['sources']
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     return expected

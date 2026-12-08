@@ -12,7 +12,7 @@ const targets=[{"topic":"T01","id":"E19-T01-ABOLITION-COMPENSATION-APPRENTICESHI
 require('./mauritius_release_expectations.cjs').assertCurrentIncrement();
 const total=new Set();
 for(const t of targets){
- const r=load('research/19c/consolidated/'+t.topic+'_VERIFIED_EVENT_GIS_REGISTER.json'),a=t.topic==='T03'?require('./mauritius_release_expectations.cjs').restoreArticle(load(r.article_file)):load(r.article_file),idx=index.topics.find(x=>x.id===t.id);
+ const r=load('research/19c/consolidated/'+t.topic+'_VERIFIED_EVENT_GIS_REGISTER.json'),a=t.topic==='T03'?require('./mauritius_release_expectations.cjs').restoreArticle(load(r.article_file)):t.topic==='T02'?require('./rio_release_expectations.cjs').restoreArticle(load(r.article_file)):load(r.article_file),idx=index.topics.find(x=>x.id===t.id);
  assert(idx&&idx.status==='published'&&idx.publication_review==='approved');
  assert.equal(a.id,t.id);assert.equal(a.sections.length,t.n);assert(a.lead.length>=120);assert(a.sections.flatMap(s=>s.paragraphs).join('').length>=3000);
  assert.deepEqual(new Set(a.sections.map(s=>s.narrative_chapter)),new Set(t.chapters));
