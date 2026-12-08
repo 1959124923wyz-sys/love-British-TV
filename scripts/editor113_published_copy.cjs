@@ -50,6 +50,7 @@ function expectedData(path,oldRaw){
  return expected;
 }
 function assertPublishedCopy(path,oldRaw,actualRaw){
+ const rio=require('./rio_release_expectations.cjs');if(path===rio.f.article_file&&JSON.parse(actualRaw).topic_source_claims.some(c=>rio.f.claims.some(q=>q.claim_id===c.claim_id))){actualRaw=JSON.stringify(rio.restoreArticle(JSON.parse(actualRaw)),null,2)+'\n';}
  const mu=require('./mauritius_release_expectations.cjs');if(path===mu.f.article_file&&JSON.parse(actualRaw).topic_source_claims.some(c=>c.claim_id===mu.f.claims[0].claim_id)){mu.assertCurrentIncrement();actualRaw=JSON.stringify(mu.restoreArticle(JSON.parse(actualRaw)),null,2)+'\n';}
  const rows=edits(path);
  // #873/#874 are already on the fixed production base; #875 is the inherited

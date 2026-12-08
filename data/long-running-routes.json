@@ -913,6 +913,41 @@
       "title": "A Study of Marathi Settlements in Mauritius",
       "url": "https://mmcct.govmu.org/mmcct/wp-content/uploads/2021/08/Marathi-Settlement-in-Mauritius.pdf#page=13",
       "access": "印13页图4a及正文；Mertoun从Bombay于1843年6月15日抵Port Louis，285名男性及男童、4名女性，173名Marathi；PE 5、PE 6。此前目视核，本轮复核出版物索引及同文镜像。"
+    },
+    {
+      "id": "LR-RIO-MAMIGONIAN",
+      "publisher": "Beatriz G. Mamigonian / Revista Mundos do Trabalho",
+      "title": "2011，里约热内卢获释非洲人转运研究，表2",
+      "url": "https://periodicos.ufsc.br/index.php/mundosdotrabalho/article/download/1984-9222.2011v3n6p67/22748/85078",
+      "access": "印刷75—76页表2及69—76页正文；目视表格。按抵达人数统计；表所引1840年代议会回报尚未全部独立目视。"
+    },
+    {
+      "id": "LR-RIO-BPP1849",
+      "publisher": "British Parliamentary Papers",
+      "title": "Slave Trade, Class B, April 1849–March 1850",
+      "url": "https://www.cloudshare.regeneratedidentities.org/LA/Irish%20Publishing%20Press/Slave%20Trade%2039/Class%20B.%20Correspondence%20with%20the%20British%20ministers%20and%20agents%20in%20foreign%20countries%2C%20and%20with%20foreign%20ministers%20in%20England%2C%20relating%20to%20the%20slave%20trade.%20Apr%201849-Mar%201850.pdf#page=91",
+      "access": "印刷65—67、80—81页；原档可检索文本，截图失败。Hudson 1849年9月5日及12月18日函、Hesketh 11月15日函；Challenger启运112人与实际抵达111人分别记载。"
+    },
+    {
+      "id": "LR-RIO-BPP1856",
+      "publisher": "Emigration Commissioners / British Parliamentary Papers",
+      "title": "Sixteenth General Report of the Emigration Commissioners (1856)",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Sixteenth_General_Report_of_the_Emigration_Commissioners_%28IA_dli.granth.112438%29.pdf#page=70",
+      "access": "原报告数字化可检索文本；截图失败。British Guiana及Trinidad年度移民表交叉核1849年111、323人及1852年圭亚那113人。"
+    },
+    {
+      "id": "LR-RIO-ELTIS",
+      "publisher": "David Eltis 等 / Journal of African History",
+      "title": "The Diaspora of Africans Liberated from Slave Ships in the Nineteenth Century",
+      "url": "https://www.cambridge.org/core/journals/journal-of-african-history/article/diaspora-of-africans-liberated-from-slave-ships-in-the-nineteenth-century/2F7433BAC85D2CD6FF5ECD6F94D8BDBA",
+      "access": "获释非洲人的再迁移、种植园劳动力需求与劳动者处境；学术研究。"
+    },
+    {
+      "id": "LR-RIO-GEO",
+      "publisher": "NOAA NCEI",
+      "title": "Global Self-consistent, Hierarchical, High-resolution Geography Database",
+      "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
+      "access": "现代岸线地理参考，供避陆核验。"
     }
   ],
   "routes": [
@@ -3911,6 +3946,281 @@
       "position_is_historical_survey": false,
       "historical_control_boundary_verified": false,
       "cartographic_note": "Inferred water-only regional connection between documented embarkation and destination; no historical ship positions, intermediate calls, river or berth reconstruction. Arrival-year observations only."
+    },
+    {
+      "id": "LR73-RIO-GUIANA",
+      "year": 1842,
+      "start_year": 1842,
+      "end_year": 1852,
+      "valid_years": [
+        1842,
+        1844,
+        1849,
+        1852
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "获释非洲人转运｜里约热内卢 → 英属圭亚那",
+      "date_label": "登记抵达年份：1842、1844、1849、1852年",
+      "coords": [
+        [
+          -23.5,
+          -43
+        ],
+        [
+          7.4,
+          -57.5
+        ]
+      ],
+      "endpoint_labels": [
+        "里约热内卢外海",
+        "英属圭亚那外海"
+      ],
+      "endpoint_confidence": "里约热内卢转运至英属圭亚那的抵达记录见Mamigonian表2；目的地按殖民地登记。",
+      "segments": [
+        [
+          [
+            -23.5,
+            -43
+          ],
+          [
+            -23.6,
+            -41.3
+          ],
+          [
+            -21,
+            -39
+          ],
+          [
+            -19,
+            -37.5
+          ],
+          [
+            -12,
+            -34
+          ],
+          [
+            -6,
+            -32
+          ],
+          [
+            0,
+            -35
+          ],
+          [
+            4,
+            -44
+          ],
+          [
+            8,
+            -52
+          ],
+          [
+            7.4,
+            -57.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR-RIO-MAMIGONIAN",
+        "LR-RIO-BPP1849",
+        "LR-RIO-BPP1856",
+        "LR-RIO-ELTIS",
+        "LR-RIO-GEO"
+      ],
+      "exploitation_mechanism": "英国海军截获贩奴船后，海事裁决释放被奴役者；英方机构又组织跨海迁移，为英属加勒比种植园补充劳动力。获释者在雇佣、服务期限和谋生选择方面仍受殖民劳动制度约束。",
+      "note": "里约转运至英属圭亚那的登记抵达人数：1842年563人、1844年145人、1849年111人、1852年113人。1849年Challenger于9月4日启运112人，抵达登记111人。1852年Salonica启运116人，抵达113人。",
+      "observations": [
+        {
+          "year": 1842,
+          "vessel": "Nove Irmãos",
+          "source_id": "LR-RIO-MAMIGONIAN",
+          "locator": "印75页表2及正文：1842年抵达总数563人；Nove Irmãos相关115人随后被送往Demerara。"
+        },
+        {
+          "year": 1844,
+          "vessel": "Zulmeira",
+          "source_id": "LR-RIO-MAMIGONIAN",
+          "locator": "印75页表2：1844年抵达145人。"
+        },
+        {
+          "year": 1849,
+          "vessel": "Challenger",
+          "source_id": "LR-RIO-MAMIGONIAN",
+          "locator": "印75页表2：1849年抵达111人；BPP另记9月4日启运112人。"
+        },
+        {
+          "year": 1852,
+          "vessel": "Salonica",
+          "source_id": "LR-RIO-MAMIGONIAN",
+          "locator": "印75页表2：1852年抵达113人，启运116人。"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T02-LIBERATED-AFRICANS-APPRENTICESHIP-1800-1875",
+          "section_id": "T02-12",
+          "year": 1842
+        }
+      ],
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "cartographic_note": "Modern offshore regional references; inferred water-only connection, no historical ship positions, intermediate stops or specific berths."
+    },
+    {
+      "id": "LR74-RIO-TRINIDAD",
+      "year": 1844,
+      "start_year": 1844,
+      "end_year": 1849,
+      "valid_years": [
+        1844,
+        1847,
+        1849
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "获释非洲人转运｜里约热内卢 → 特立尼达",
+      "date_label": "登记抵达年份：1844、1847、1849年",
+      "coords": [
+        [
+          -23.65,
+          -42.8
+        ],
+        [
+          11,
+          -60.3
+        ]
+      ],
+      "endpoint_labels": [
+        "里约热内卢外海",
+        "特立尼达外海"
+      ],
+      "endpoint_confidence": "里约热内卢转运至特立尼达的抵达记录见Mamigonian表2；目的地按殖民地登记。",
+      "segments": [
+        [
+          [
+            -23.65,
+            -42.8
+          ],
+          [
+            -23.85,
+            -40.5
+          ],
+          [
+            -21,
+            -37.8
+          ],
+          [
+            -19,
+            -36
+          ],
+          [
+            -12,
+            -32
+          ],
+          [
+            -5,
+            -30
+          ],
+          [
+            1,
+            -33
+          ],
+          [
+            6,
+            -41
+          ],
+          [
+            10,
+            -51
+          ],
+          [
+            11,
+            -60.3
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR-RIO-MAMIGONIAN",
+        "LR-RIO-BPP1849",
+        "LR-RIO-BPP1856",
+        "LR-RIO-ELTIS",
+        "LR-RIO-GEO"
+      ],
+      "exploitation_mechanism": "英国海军截获贩奴船后，海事裁决释放被奴役者；英方机构又组织跨海迁移，为英属加勒比种植园补充劳动力。获释者在雇佣、服务期限和谋生选择方面仍受殖民劳动制度约束。",
+      "note": "里约转运至特立尼达的登记抵达人数：1844年504人、1847年52人、1849年323人，共879人。1847年Despatch载来的52人包括42名获释者及10名儿童；其中28名曾在巴西服役八年。",
+      "observations": [
+        {
+          "year": 1844,
+          "vessel": "Earl Grey",
+          "source_id": "LR-RIO-MAMIGONIAN",
+          "locator": "印76页表2：1844年抵达216人。"
+        },
+        {
+          "year": 1844,
+          "vessel": "Lancashire Witch",
+          "source_id": "LR-RIO-MAMIGONIAN",
+          "locator": "印76页表2：1844年抵达288人。"
+        },
+        {
+          "year": 1847,
+          "vessel": "Despatch",
+          "source_id": "LR-RIO-MAMIGONIAN",
+          "locator": "印76页表2及正文：1847年抵达52人，包括42名获释者、10名儿童。"
+        },
+        {
+          "year": 1849,
+          "vessel": "Viscount Hardinge",
+          "source_id": "LR-RIO-MAMIGONIAN",
+          "locator": "印76页表2：1849年抵达213人（表作Hardinger）；BPP函件作Hardinge。"
+        },
+        {
+          "year": 1849,
+          "vessel": "Marion Leith",
+          "source_id": "LR-RIO-MAMIGONIAN",
+          "locator": "印76页表2：1849年抵达110人。"
+        }
+      ],
+      "related_event_ids": [
+        "E19-T02-1841-TRINIDAD-TRANSFER"
+      ],
+      "story_links": [
+        {
+          "story_id": "E19-T02-LIBERATED-AFRICANS-APPRENTICESHIP-1800-1875",
+          "section_id": "T02-12",
+          "year": 1844
+        }
+      ],
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "cartographic_note": "Modern offshore regional references; inferred water-only connection, no historical ship positions, intermediate stops or specific berths."
     }
   ]
 }
