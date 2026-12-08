@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Research preview only: actual static files, real native pointer events; no network interception."""
+"""Evidence-reviewed release rehearsal only: actual static files, real native pointer events; no network interception."""
 import json,os
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
@@ -33,7 +33,7 @@ with sync_playwright() as pw:
     return p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter(),s=m.getSize(),b=m.getContainer().getBoundingClientRect();return {year:atlasStoryBridge.currentYear(),center:[c.lat,c.lng],zoom:m.getZoom(),size:[s.x,s.y],rect:[b.x,b.y,b.width,b.height]};}")
  def simultaneous(active,y):
     map_ready()
-    p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.setView([36,-37],4,{animate:false});}")
+    p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.setView([40,-32],4,{animate:false});}")
     def pixels():
       hits=[]
       for r in active:
@@ -65,7 +65,7 @@ with sync_playwright() as pw:
     if not detail.evaluate('e=>e.open'):
       e=detail.locator('summary');e.tap() if touch else e.click()
     rows=detail.locator('li').all_text_contents()
-    assert len(rows)==3
+    assert len(rows)==len(r['annual_records'])
     assert all(str(o['year'])+'年 · '+str(o['value'])+' '+o['unit'] in row and o['source_id'] in row and o['locator'] in row for o,row in zip(r['annual_records'],rows)),rows
  def story_return(r,y):
     rid=r['id'];link=r['story_links'][0];story=link['story_id'];section_id=link['section_id']
@@ -76,8 +76,8 @@ with sync_playwright() as pw:
     p.reload(wait_until='domcontentloaded');section(story,section_id,rid in ids)
     click('.major-story-header [data-story-return]');selected(rid,y)
  try:
-    load(base,1748);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1748);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(base,1754);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1754);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     assert [x for x in after if x['route']['id'] not in ids]==before
     assert {x['route']['id'] for x in after if x['route']['id'] in ids}==ids
@@ -95,10 +95,14 @@ with sync_playwright() as pw:
           rid=r['id'];expected=int(y in r['valid_years'])
           for attr in ('data-route-id','data-route-visual-id'):assert p.locator(f'#map [{attr}="{rid}"]').count()==expected,(y,mode,attr,rid)
           assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==expected*2
+    load(base,1696,'&story='+sid+'&event=1690S-E090')
+    p.locator(f'.major-story-article[data-story-id="{sid}"]').wait_for(state='visible')
+    assert p.locator('#story-section-'+ss).count()==1
+    for r in routes:assert p.locator('#story-section-'+ss+f' [data-long-route-jump="{r["id"]}"]').count()==0
     logs=[]
     for y in f['years']:
-      active=[r for r in oldcat['routes'] if y in r['valid_years']]+routes
-      assert {r['id'] for r in active if r['id'] not in ids}==({'LR10'} if y==1769 else set())
+      active=[r for r in live['routes'] if y in r['valid_years']]
+      assert [r['id'] for r in active if r['id'] not in ids]==f['old_active'][str(y)]
       load(new,y)
       for i,r in enumerate(active):
         hits,fr=simultaneous(active,y)
@@ -115,11 +119,13 @@ with sync_playwright() as pw:
       load(new,1696,'&story='+sid+'&event=1690S-E090')
       p.locator(f'.major-story-article[data-story-id="{sid}"]').wait_for(state='visible')
       click('#story-section-'+ss+f' [data-long-route-jump="{rid}"]')
-      selected(rid,1748)
+      selected(rid,r['valid_years'][0])
       click('[data-story-back]');section(sid,ss,True)
-      print('PASS ORIGINAL STORY TO MAP AND BACK',rid,flush=True)
+      click('.major-story-header [data-story-return]')
+      p.wait_for_function("()=>atlasStoryBridge.currentYear()===1696&&atlasStoryBridge.selectedEventId()==='1690S-E090'")
+      print('PASS ORIGINAL STORY TO MAP AND BACK TO SECTION AND EVENT',rid,flush=True)
     (out/f'editor143-{os.environ["ATLAS_DEVICE"]}.json').write_text(json.dumps(logs,indent=2))
-    print('PASS research preview native mouse/touch, same-screen four new and LR10, 12 measurements, E6-T08 both directions and refresh',flush=True)
+    print('PASS research preview native mouse/touch, same-screen new routes and LR38, 12 direction-year records, E6-T08 both directions and refresh',flush=True)
  finally:
     try:ctx.close()
     finally:b.close()

@@ -51,9 +51,10 @@ jobs:
           pip install --quiet playwright==1.51.0
           python -m playwright install --with-deps chromium
       - run: |
-          git worktree add --detach /tmp/editor143-preview 8c0d056f98eaaec7cbb7e603a584de5f397d71fa
+          git worktree add --detach /tmp/editor146-baseline 8b9535b546c24280410cc87b85ed37e387df4683
+          git worktree add --detach /tmp/editor143-preview 8b9535b546c24280410cc87b85ed37e387df4683
           node scripts/editor143_jamaica_sugar_preview.cjs /tmp/editor143-preview
-          python -m http.server 8766 --bind 127.0.0.1 --directory "$PWD" >/tmp/editor143-base.log 2>&1 &
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/editor146-baseline >/tmp/editor143-base.log 2>&1 &
           old=$!
           python -m http.server 8765 --bind 127.0.0.1 --directory /tmp/editor143-preview >/tmp/editor143-preview.log 2>&1 &
           new=$!

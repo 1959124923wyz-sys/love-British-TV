@@ -115,6 +115,10 @@ with sync_playwright() as pw:
     load(new,1892);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     from ceylon_tea_browser_expectations import checked_public_rows, restore_article
     live=ctx.request.get(new+'data/long-running-routes.json').json()
+    from barbados_sugar_browser_expectations import checked_public_rows as bb_rows, restore_catalog
+    bb_ids=bb_rows(after,live)
+    after=[x for x in after if x['route']['id'] not in bb_ids]
+    live=restore_catalog(live)
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     from ceylon_island_markets_browser_expectations import checked_public_rows as island_rows
     island_ids=island_rows(after,live)
