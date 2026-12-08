@@ -128,4 +128,15 @@ def expected_approved_route_calendar(baseline):
             year=int(key.rsplit('-',1)[-1])
             assert mid not in snapshot['oldRoutes'],(key,'unexpected old Mauritius route')
             if year in (1834,1843):snapshot['oldRoutes'].append(mid)
+    raw=Path('.github/qa/editor132-bombay-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='711f033a4f82f9f3248b1a2a90a1f9cf626c6834'
+    entry=json.loads(raw); bid=entry['route']['id']
+    candidate=[r for r in live['routes'] if r['id']==bid]
+    if candidate:
+        assert candidate==[entry['route']]
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in entry['sources']}]==entry['sources']
+        for key,snapshot in expected.items():
+            year=int(key.rsplit('-',1)[-1])
+            assert bid not in snapshot['oldRoutes'],(key,'unexpected old Bombay route')
+            if year in (1834,1843):snapshot['oldRoutes'].append(bid)
     return expected
