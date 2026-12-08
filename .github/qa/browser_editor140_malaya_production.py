@@ -93,7 +93,9 @@ with sync_playwright() as pw:
     all_new=joint_rows(after,live)
     from gambia_browser_expectations import checked_public_rows as gambia_rows
     gambia_ids=gambia_rows(after,live)
-    assert len(all_new-gambia_ids)==10 and gambia_ids<=all_new and set(ids)<=all_new-gambia_ids
+    from ceylon_tea_browser_expectations import checked_public_rows as ceylon_rows
+    ceylon_ids=ceylon_rows(after,live)
+    assert len(all_new-gambia_ids-ceylon_ids)==10 and (gambia_ids|ceylon_ids)<=all_new and set(ids)<=all_new-gambia_ids-ceylon_ids
     assert [x for x in after if x['route']['id'] not in all_new]==before
     assert ctx.request.get(new+f['article_file']).json()==json.loads(Path(f['article_file']).read_text(encoding='utf8'))
     for oldfile in ('data/stories/serial/index.json','data/historical-routes-batch05.json','data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json','data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json'):

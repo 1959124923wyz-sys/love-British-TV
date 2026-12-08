@@ -19,16 +19,23 @@ jobs:
           node scripts/test_19c_t12_t13_t16_t17_t18.cjs
           node scripts/test_serial_story_contract.js
           python3 - <<'PY'
-          import json,re,subprocess
+          import json,re,subprocess,sys
+          sys.path.insert(0,'.github/qa')
+          from ceylon_tea_browser_expectations import restore_article, f as tea
           from pathlib import Path
           base='6267dc8838ad0ef3844f02aa68de8eb043518112'
           paths=['data/stories/serial/e19-ceylon-kandy-uva-resistance-1802-1818.json','data/stories/serial/e19-t18-ceylon-land-plantations-paddy-tax-1815-1892.json']
           def old(p): return json.loads(subprocess.check_output(['git','show',base+':'+p]))
           def load(p): return json.loads(Path(p).read_bytes())
           changed=subprocess.check_output(['git','diff','--name-only','HEAD^1','HEAD'],text=True).splitlines()
-          if '.github/workflows/ceylon-kandy-land-editorial.yml' in changed:
-              assert set(changed)==set(paths+['.github/workflows/ceylon-kandy-land-editorial.yml']),changed
           original=[old(p) for p in paths]; revised=[load(p) for p in paths]
+          prior=restore_article(revised[1])
+          if prior!=revised[1]:
+              assert prior==json.loads(subprocess.check_output(['git','show',tea['baseline']+':'+tea['article_file']]))
+              assert set(subprocess.check_output(['git','diff','--name-only',tea['baseline'],'HEAD','--','data','app.js','index.html','css','js'],text=True).splitlines())=={tea['catalog_path'],tea['article_file']}
+              revised[1]=prior
+          elif '.github/workflows/ceylon-kandy-land-editorial.yml' in changed:
+              assert set(changed)==set(paths+['.github/workflows/ceylon-kandy-land-editorial.yml']),changed
           idx=load('data/stories/serial/index.json')['topics']; oldidx=old('data/stories/serial/index.json')['topics']
           allowed=[{'kandy-tax-and-office':{3}}, {'T18-1':{0,1,2},'T18-2':{0,1,2}}]
           def links(s): return re.findall(r'\[\[([A-Za-z0-9-]+)\|',''.join(s['paragraphs']))

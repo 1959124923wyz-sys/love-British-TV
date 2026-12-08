@@ -262,4 +262,18 @@ def expected_approved_route_calendar(baseline):
                 if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     else:
         assert not any(s['id'] in {q['id'] for q in gambia['sources']} for s in live['sources'])
+    ceylon_raw=Path('.github/qa/editor140-ceylon-tea-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(ceylon_raw)).encode()+b'\0'+ceylon_raw).hexdigest()=='4be6ff9f6b62655dd78bad0b6466cf7ed16ee01e'
+    ceylon=json.loads(ceylon_raw)
+    observed=[r for r in live['routes'] if r['id'] in ceylon['route_ids']]
+    if observed:
+        assert observed==ceylon['routes']
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in ceylon['sources']}]==ceylon['sources']
+        for route in observed:
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    else:
+        assert not any(s['id'] in {q['id'] for q in ceylon['sources']} for s in live['sources'])
     return expected

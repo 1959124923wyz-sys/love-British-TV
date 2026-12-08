@@ -115,11 +115,13 @@ with sync_playwright() as pw:
     live=ctx.request.get(new+'data/long-running-routes.json').json()
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     assert checked_public_rows(after,live)==set(ids)
-    assert [x for x in after if x['route']['id'] not in ids]==before
+    from ceylon_tea_browser_expectations import checked_public_rows as ceylon_rows, f as ceylon
+    ceylon_ids=ceylon_rows(after,live)
+    assert [x for x in after if x['route']['id'] not in set(ids)|ceylon_ids]==before
     oldcat=ctx.request.get(base+'data/long-running-routes.json').json()
-    assert len(oldcat['routes'])==37 and len(live['routes'])==43
-    assert [r for r in live['routes'] if r['id'] not in ids]==oldcat['routes']
-    assert [s for s in live['sources'] if s['id'] not in {q['id'] for q in f['sources']}]==oldcat['sources']
+    assert len(oldcat['routes'])==37 and len([r for r in live['routes'] if r['id'] not in ceylon_ids])==43
+    assert [r for r in live['routes'] if r['id'] not in set(ids)|ceylon_ids]==oldcat['routes']
+    assert [s for s in live['sources'] if s['id'] not in {q['id'] for q in f['sources']}|{q['id'] for q in ceylon['sources']}]==oldcat['sources']
     assert ctx.request.get(new+f['article_file']).json()==json.loads(Path(f['article_file']).read_text())
     for oldfile in ('data/stories/serial/index.json','data/historical-routes-batch05.json','data/stories/serial/e20-t052-gold-coast-mining-cocoa-1902-1957.json'):
       assert ctx.request.get(new+oldfile).json()==ctx.request.get(base+oldfile).json()

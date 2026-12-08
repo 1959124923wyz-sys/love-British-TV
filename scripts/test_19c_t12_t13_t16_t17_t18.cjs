@@ -15,7 +15,9 @@ for(const event of doc.events){assert(!allEventIds.has(event.id),'duplicate chro
 }
 let sections=0;let linked=new Set();let sourced=0;
 for(const [topic,file] of Object.entries(files)){
- const story=read('data/stories/serial/'+file);
+ const liveStory=read('data/stories/serial/'+file);
+ const story=topic==='T18'?require('./ceylon_tea_release_expectations.cjs').restoreArticle(liveStory):liveStory;
+ if(topic==='T18')assert.equal(story.sources.length,9,'exact original T18 source count after verified tea increment');
  const item=index.topics.find(x=>x.id===story.id);
  assert(item,'missing index entry '+topic);
  assert(['editorial_review','published'].includes(item.status),'invalid publication status '+topic);
