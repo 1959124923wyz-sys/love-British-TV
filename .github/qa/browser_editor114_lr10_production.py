@@ -87,7 +87,8 @@ if _mad_rows:
     ALL_IDS.add(_mad_id);SELECTED.add(_mad_id);PUBLISHED.add(_mad_id);ROUTES[_mad_id]=MAD['route']
     YEARS=sorted(set(YEARS)|{1842,1843,1844,1845,1864,1865,1866,1889})
 from rio_browser_expectations import checked_routes
-for _rio in checked_routes(F['catalog']):
+from banaba_browser_expectations import checked_routes as checked_banaba_routes
+for _rio in checked_routes(F['catalog'])+checked_banaba_routes(F['catalog']):
     _rio_id=_rio['id'];ALL_IDS.add(_rio_id);SELECTED.add(_rio_id);PUBLISHED.add(_rio_id);ROUTES[_rio_id]=_rio
     YEARS=sorted(set(YEARS)|{v for y in _rio['valid_years'] for v in (y-1,y,y+1)})
 LIVE={'routes':[r for r in F['catalog']['routes'] if r['id'] not in SELECTED]}

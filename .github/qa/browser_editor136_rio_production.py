@@ -51,12 +51,14 @@ with sync_playwright() as pw:
     load(base,1844);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1844);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
-    assert [x for x in after if x['route']['id'] not in ids]==before
+    from banaba_browser_expectations import checked_public_rows as banaba_rows
+    banaba_ids=banaba_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    assert [x for x in after if x['route']['id'] not in (set(ids)|banaba_ids)]==before
     mad=json.loads(Path('.github/qa/editor134-madras-evidence.json').read_text())['route']
     assert [x['route'] for x in before if x['route']['id']==mad['id']]==[mad]
     assert [x['route'] for x in after if x['route']['id']==mad['id']]==[mad]
     from rio_browser_expectations import checked_public_rows
-    assert checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())==set(ids)
+    assert checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())==(set(ids)|banaba_ids)
     for y in (1841,1842,1843,1844,1845,1847,1848,1849,1850,1852,1853):
       load(new,y)
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
