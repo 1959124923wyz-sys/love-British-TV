@@ -13,5 +13,6 @@ def checked_public_rows(rows,catalog):
     routes=checked_routes(catalog)
     actual=[x for x in rows if x['route']['id'] in f['route_ids']]
     assert actual==[{'year':r['year'],'mode':'rolling4','route':r} for r in routes]
+    from nauru_browser_expectations import checked_public_rows as nauru_rows
     from banaba_browser_expectations import checked_public_rows as banaba_rows
-    return {r['id'] for r in routes}|banaba_rows(rows,catalog)
+    return {r['id'] for r in routes}|nauru_rows(rows,catalog)|banaba_rows(rows,catalog)

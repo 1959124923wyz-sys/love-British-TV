@@ -52,7 +52,7 @@ jobs:
           pip install --quiet playwright==1.51.0
           python -m playwright install --with-deps chromium
       - run: |
-          git worktree add --detach /tmp/banaba-baseline 60382a2a4c9cc2ac681533086c61e7b2f5c7c0ba
+          git worktree add --detach /tmp/banaba-baseline 06cbc1f1b9640064093ef09b2fa8e9a05b1cf4a0
           python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/banaba-baseline >/tmp/banaba-baseline.log 2>&1 &
           old=$!
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/banaba-http.log 2>&1 &

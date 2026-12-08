@@ -98,16 +98,23 @@ with sync_playwright() as pw:
     from banaba_browser_expectations import checked_public_rows
     assert checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())=={rid}
     assert [x for x in after if x['route']['id']!=rid]==before
+    from nauru_browser_expectations import checked_public_rows as nauru_rows, f as nau
+    assert nauru_rows(before,ctx.request.get(base+'data/long-running-routes.json').json())=={nau['route']['id']}
+    assert nauru_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())=={nau['route']['id']}
+    assert ctx.request.get(new+nau['article_file']).json()==ctx.request.get(base+nau['article_file']).json()
     assert [x for x in before if x['route']['id']==oldid]==[x for x in after if x['route']['id']==oldid] and any(x['route']['id']==oldid for x in before)
     assert ctx.request.get(new+'data/historical-routes-batch05.json').json()==ctx.request.get(base+'data/historical-routes-batch05.json').json()
     assert ctx.request.get(new+f['article_file']).json()==json.loads(Path(f['article_file']).read_text(encoding='utf8'))
-    for y in (1925,1926,1927,1933,1934,1935):
+    for y in (1924,1925,1926,1927,1928,1929,1930,1933,1934,1935):
       load(new,y)
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
         click('#'+mode)
         expected=int(y in r['valid_years'])
         for attr in ('data-route-id','data-route-visual-id'):assert p.locator(f'#map [{attr}="{rid}"]').count()==expected,(y,mode,attr)
         assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==expected*2
+        nid=nau['route']['id'];nexpected=int(y in nau['route']['valid_years'])
+        for attr in ('data-route-id','data-route-visual-id'):assert p.locator(f'#map [{attr}="{nid}"]').count()==nexpected,(nid,y,mode,attr)
+        assert p.locator(f'#map [data-long-route-endpoint="{nid}"]').count()==nexpected*2
         if y==1926:assert p.locator(f'#map [data-route-id="{oldid}"]').count()==1
     # On 1926, both separate routes must expose actual distinct topmost pixels in one frame.
     def pair():

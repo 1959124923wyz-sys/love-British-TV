@@ -30,19 +30,22 @@ function inverseCopy(doc,field,originalSources){
 }
 const revertedFixture=inverseCopy(inverseCopy(f,'sources',previous.sources),'article_sources',previous.article_sources);
 assert.deepEqual(revertedFixture,previous,'only exact access fields may change');
-assert.deepEqual(inverseCopy(d,'sources',previous.sources),JSON.parse(priorFile(f.catalog_path)));
+assert.deepEqual(inverseCopy(require('../../scripts/nauru_release_expectations.cjs').restoreCatalog(d),'sources',previous.sources),JSON.parse(priorFile(f.catalog_path)));
 assert.deepEqual(inverseCopy(a,'sources',previous.article_sources),JSON.parse(priorFile(f.article_file)));
 for(const src of [...f.sources,...f.article_sources])assert.equal(src.access,publicAccess[src.id]);
 for(const mut of [q=>q.sources.find(s=>s.id==='LR135-LADY-CHARLOTTE').access=previous.sources[1].access,q=>q.sources.find(s=>s.id==='LR135-AGRICULTURE').access+='UNREVIEWED']){const bad=structuredClone(d);mut(bad);assert.throws(()=>h.restoreCatalog(bad));}
 const badArticle=structuredClone(a);badArticle.sources.find(s=>s.id==='LR135-AGRICULTURE').access=previous.article_sources[2].access;assert.throws(()=>h.restoreArticle(badArticle));
 console.log('PASS exact terminal reader copy, original evidence byte-for-byte preserved, prior 70-green route and article restored');
 
-assert(h.assertCurrentIncrement());assert.deepEqual(r,f.route);assert.deepEqual(r.valid_years,[1926,1934]);assert.deepEqual(r.observations.map(o=>[o.year,o.vessel]),[[1926,'Stroma'],[1934,'Lady Charlotte']]);assert.deepEqual(r.coords,[r.segments[0][0],r.segments[0].at(-1)]);
+assert(h.assertCurrentIncrement());assert(require('../../scripts/nauru_release_expectations.cjs').assertCurrentIncrement());
+const releaseFile=p=>cp.execFileSync('git',['show',h.releaseBase+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
+assert.equal(fs.readFileSync('data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json','utf8'),releaseFile('data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json'));assert.equal(fs.readFileSync('data/historical-routes-batch05.json','utf8'),releaseFile('data/historical-routes-batch05.json'));
+assert.deepEqual(r,f.route);assert.deepEqual(r.valid_years,[1926,1934]);assert.deepEqual(r.observations.map(o=>[o.year,o.vessel]),[[1926,'Stroma'],[1934,'Lady Charlotte']]);assert.deepEqual(r.coords,[r.segments[0][0],r.segments[0].at(-1)]);
 assert.deepEqual(get('data/historical-routes-batch05.json').routes.find(q=>q.id===f.legacy_route.id),f.legacy_route);
 for(const mut of [q=>q.valid_years.push(1927),q=>q.observations[0].vessel='Strathlorne',q=>q.note+='UNREVIEWED',q=>q.segments[0][1][0]+=.1,q=>q.story_links[1].year=1933,q=>q.publication_review='research_only']){const x=structuredClone(d);mut(x.routes.find(q=>q.id===r.id));assert.throws(()=>h.restoreCatalog(x));}
 for(const mut of [x=>x.sections.find(s=>s.id==='t083-3').paragraphs.pop(),x=>x.sections.find(s=>s.id==='t083-4').paragraphs.pop(),x=>x.sources.pop(),x=>x.topic_source_claims.pop()]){const x=structuredClone(a);mut(x);assert.throws(()=>h.restoreArticle(x));}
 const t=fs.readFileSync('app.js','utf8'),selector=t.slice(t.indexOf('function publicMapRoutesAtYear('),t.indexOf('function routeAuditCatalog(')),legacy={id:'legacy',year:1497,coords:[[0,0],[1,1]]};
 const select=vm.runInNewContext(selector+'\npublicMapRoutesAtYear',{longRoutes:d.routes,window:{AtlasLongRoutes:c},drakeCircumnavigation:null,seventeenthRoutesForWindow:()=>[legacy],occurredByYear:(r,y)=>r.year<=y});
 for(const mode of ['year','rolling4','decade'])for(let y=1497;y<=1999;y++)assert.deepEqual(Array.from(select(y,{routes:[legacy]},mode),q=>q.id),['legacy',...d.routes.filter(q=>q.valid_years.includes(y)).map(q=>q.id)]);
-assert.deepEqual(cp.execFileSync('git',['diff','--name-only',f.baseline,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort(),[f.catalog_path,f.article_file].sort());
+assert.deepEqual(cp.execFileSync('git',['diff','--name-only',h.releaseBase,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort(),[f.catalog_path,f.article_file].sort());
 c.validate(d);c.verifySections(d,async p=>({ok:true,json:async()=>get(p)})).then(()=>console.log('PASS exact Banaba increment, all old routes and permissions, 1509 calendar checks, 10 mutation negatives')).catch(e=>{console.error(e);process.exitCode=1;});
