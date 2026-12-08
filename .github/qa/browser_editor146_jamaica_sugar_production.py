@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Evidence-reviewed release rehearsal only: actual static files, real native pointer events; no network interception."""
+"""Production release candidate: actual static files, real native pointer events; no network interception."""
 import json,os
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
-f=json.loads(Path('docs/research/EDITOR143_JAMAICA_SUGAR_RETURN_CANDIDATE.json').read_text(encoding='utf8'))
+f=json.loads(Path('.github/qa/editor146-jamaica-sugar-evidence.json').read_text(encoding='utf8'))
 routes=f['routes'];ids={r['id'] for r in routes};sid='E6-T08';ss='law-1696'
 base='http://127.0.0.1:8766/';new='http://127.0.0.1:8765/'
 out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
@@ -110,7 +110,7 @@ with sync_playwright() as pw:
           assert p.locator(f'#map [data-route-id="{other["id"]}"]').count()==1
           assert p.locator(f'#map [data-long-route-endpoint="{other["id"]}"]').count()==2
         assert frame()==fr
-        p.screenshot(path=str(out/f'editor143-{os.environ["ATLAS_DEVICE"]}-{y}-{r["id"]}.png'))
+        p.screenshot(path=str(out/f'editor146-{os.environ["ATLAS_DEVICE"]}-{y}-{r["id"]}.png'))
         pointer(hits[i]);archive(r,y);story_return(r,y)
         logs.append(dict(year=y,id=r['id'],pixels=hits,frame=fr))
         print('PASS PHYSICAL COEXISTENCE AND REFRESH',y,r['id'],flush=True)
@@ -124,8 +124,8 @@ with sync_playwright() as pw:
       click('.major-story-header [data-story-return]')
       p.wait_for_function("()=>atlasStoryBridge.currentYear()===1696&&atlasStoryBridge.selectedEventId()==='1690S-E090'")
       print('PASS ORIGINAL STORY TO MAP AND BACK TO SECTION AND EVENT',rid,flush=True)
-    (out/f'editor143-{os.environ["ATLAS_DEVICE"]}.json').write_text(json.dumps(logs,indent=2))
-    print('PASS research preview native mouse/touch, same-screen new routes and LR38, 12 direction-year records, E6-T08 both directions and refresh',flush=True)
+    (out/f'editor146-{os.environ["ATLAS_DEVICE"]}.json').write_text(json.dumps(logs,indent=2))
+    print('PASS production candidate native mouse/touch, same-screen new routes and LR38, 12 direction-year records, E6-T08 both directions and refresh',flush=True)
  finally:
     try:ctx.close()
     finally:b.close()

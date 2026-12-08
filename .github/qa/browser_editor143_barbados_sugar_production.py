@@ -115,6 +115,8 @@ with sync_playwright() as pw:
     load(new,1768);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     old=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    from jamaica_sugar_browser_expectations import checked_public_rows,restore_catalog
+    jmids=checked_public_rows(after,live);after=[x for x in after if x['route']['id'] not in jmids];live=restore_catalog(live)
     assert len(old['routes'])==50 and len(old['sources'])==213
     assert live=={**old,'routes':old['routes']+[r],'sources':old['sources']+f['sources']}
     assert [x for x in after if x['route']['id']==rid]==[{'year':1768,'mode':'rolling4','route':r}]
