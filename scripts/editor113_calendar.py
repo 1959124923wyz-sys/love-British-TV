@@ -90,6 +90,22 @@ def expected_approved_route_calendar(baseline):
                 print('CALENDAR EXACT #886 LR38 ADDITION',key,flush=True)
     from pathlib import Path
     import hashlib
+    # #884 LR02: raw batch18/19 artifacts 16117708722 / 16118117388
+    # add precisely LR02 at 1838 in both viewports; 1837 is not sampled.
+    raw=Path('.github/qa/editor123-lr02-fixed-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='69edb2875f6e8af6cea4dddefee41649ca7ac2aa'
+    entry=json.loads(raw)
+    candidate=[r for r in live['routes'] if r['id']=='LR02']
+    if candidate:
+        assert candidate==[entry['route']]
+        assert entry['route']['valid_years']==[1837,1838] and entry['route']['publication_review']=='approved'
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in entry['sources']}]==entry['sources']
+        for key,snapshot in expected.items():
+            year=int(key.rsplit('-',1)[-1])
+            assert 'LR02' not in snapshot['oldRoutes'],(key,'unexpected old LR02')
+            if year in entry['route']['valid_years']:
+                snapshot['oldRoutes'].append('LR02')
+                print('CALENDAR EXACT #884 LR02 ADDITION',key,flush=True)
     raw=Path('.github/qa/editor129-lisbon-evidence.json').read_bytes()
     assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='089d144f9ac7ad59b3cd34e2493936cc56e767e7'
     entry=json.loads(raw)['registry'][0]
