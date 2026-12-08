@@ -1,0 +1,19 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),vm=require('node:vm'),h=require('../../scripts/ceylon_tea_release_expectations.cjs'),c=require('../../js/long-route-contract.js');
+const f=h.f,get=p=>JSON.parse(fs.readFileSync(p,'utf8')),d=get(f.catalog_path),a=get(f.article_file);
+assert(h.assertCurrentIncrement());assert.equal(d.routes.length,47);assert.equal(h.restoreCatalog(d).routes.length,43);
+assert.deepEqual(f.route_ids,['LR140-CEYLON-UK','LR140-CEYLON-INDIA','LR140-CEYLON-GERMANY','LR140-CEYLON-AUSTRALIA']);
+assert.deepEqual(f.annual.map(x=>[x.years,x.values,x.unit]),[[[1892,1898,1899],[64815075,96133833,103948124],'磅'],[[1892,1898,1899],[528037,1091559,567616],'磅'],[[1892,1898,1899],[123077,352252,316959],'磅'],[[1890,1891,1892,1893,1894,1895,1896],[2.6,3.2,5,7,7.4,9.4,11],'百万磅']]);
+assert.deepEqual(f.harcourt_india_comparison,[5,5.2,3.9,6.2,4.9,6.5,5.6]);assert.equal(f.harcourt_reference,'P&O/4/7, 1896–7, Freight Dept.');
+assert.equal(f.routes.reduce((n,r)=>n+r.annual_records.length,0),16);
+for(const [i,r] of f.routes.entries()){const x=f.annual[i];assert.deepEqual(r.valid_years,x.years);assert.deepEqual(r.annual_records.map(o=>[o.year,o.value,o.unit]),x.years.map((y,j)=>[y,x.values[j],x.unit]));assert(r.annual_records.every(o=>o.kind==='trade_exports'&&o.endpoints[0].scope==='island'&&o.endpoints[1].scope==='region'));assert.deepEqual(r.observations,[]);assert.deepEqual(r.coords,[r.segments[0][0],r.segments[0].at(-1)]);assert.deepEqual(r.story_links.map(l=>[l.story_id,l.section_id,l.year]),[[f.story_id,'T18-3',1892],[f.story_id,'T18-6',1892]]);}
+assert(f.routes.at(-1).annual_records.every((o,i)=>o.locator.includes(f.annual.at(-1).values[i].toFixed(1)+'百万磅')));
+const last=x=>x.routes.find(r=>r.id===f.route_ids.at(-1));
+for(const mut of [x=>x.routes.splice(x.routes.indexOf(last(x)),1),x=>x.routes.find(r=>r.id===f.route_ids[0]).valid_years.unshift(1891),x=>last(x).valid_years.push(1898),x=>last(x).annual_records[0].value*=1000000,x=>last(x).annual_records[0].unit='磅',x=>last(x).endpoint_geography[1].scope='port',x=>last(x).segments[0][1][0]+=.1,x=>x.sources.pop(),x=>last(x).story_links.pop()]){const x=structuredClone(d);mut(x);assert.throws(()=>h.restoreCatalog(x));}
+for(const v of f.deltas)for(const mut of [x=>x.sections.find(s=>s.id===v.section_id).paragraphs.pop(),x=>x.sections.find(s=>s.id===v.section_id).source_keys.pop(),x=>x.sources.pop(),x=>x.topic_source_claims.pop()]){const x=structuredClone(a);mut(x);assert.throws(()=>h.restoreArticle(x));}
+const original=h.restoreArticle(a);assert.equal(original.sections.length,11);assert.equal(original.sources.length,9);assert(original.sections.every(s=>s.paragraphs.length===3));
+const t=fs.readFileSync('app.js','utf8'),selector=t.slice(t.indexOf('function publicMapRoutesAtYear('),t.indexOf('function routeAuditCatalog(')),legacy={id:'legacy',year:1497,coords:[[0,0],[1,1]]};
+const select=vm.runInNewContext(selector+'\npublicMapRoutesAtYear',{longRoutes:d.routes,window:{AtlasLongRoutes:c},drakeCircumnavigation:null,seventeenthRoutesForWindow:()=>[legacy],occurredByYear:(r,y)=>r.year<=y});
+for(const mode of ['year','rolling4','decade'])for(let y=1497;y<=1999;y++)assert.deepEqual(Array.from(select(y,{routes:[legacy]},mode),q=>q.id),['legacy',...d.routes.filter(q=>q.valid_years.includes(y)).map(q=>q.id)]);
+assert.deepEqual(cp.execFileSync('git',['diff','--name-only',f.baseline,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort(),[f.catalog_path,f.article_file].sort());
+c.validate(d);c.verifySections(d,async p=>({ok:true,json:async()=>get(p)})).then(()=>console.log('PASS exact Ceylon tea four routes, 16 directional measurements, 43 old routes, original T18, 1509 exact calendar checks, 17 negative controls')).catch(e=>{console.error(e);process.exitCode=1;});

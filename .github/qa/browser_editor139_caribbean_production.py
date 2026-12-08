@@ -53,7 +53,9 @@ with sync_playwright() as pw:
     all_new=joint_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
     from gambia_browser_expectations import checked_public_rows as gambia_rows
     gambia_ids=gambia_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
-    assert len(all_new-gambia_ids)==10 and gambia_ids<=all_new and ids<=all_new-gambia_ids
+    from ceylon_tea_browser_expectations import checked_public_rows as ceylon_rows
+    ceylon_ids=ceylon_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    assert len(all_new-gambia_ids-ceylon_ids)==10 and (gambia_ids|ceylon_ids)<=all_new and ids<=all_new-gambia_ids-ceylon_ids
     assert [x for x in after if x['route']['id'] not in all_new]==before
     for path in ('data/stories/serial/e19-t02-liberated-africans-apprenticeship-1800-1875.json','data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json','data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json'):
       assert ctx.request.get(new+path).json()==ctx.request.get(base+path).json(),path
