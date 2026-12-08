@@ -52,7 +52,7 @@ jobs:
           pip install --quiet playwright==1.51.0
           python -m playwright install --with-deps chromium
       - run: |
-          git worktree add --detach /tmp/caribbean-baseline 2312b4145971b73c77d5e920e9cef95484a2401d
+          git worktree add --detach /tmp/caribbean-baseline b5dbe4eff67585f02fc77946b9c454d65ead399e
           python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/caribbean-baseline >/tmp/caribbean-baseline.log 2>&1 &
           old=$!
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/caribbean-http.log 2>&1 &

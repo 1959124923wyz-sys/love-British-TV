@@ -50,6 +50,14 @@ with sync_playwright() as pw:
     load(new,1845);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     assert [x for x in after if x['route']['id'] not in ids]==before
+    for path in ('data/stories/serial/e19-t02-liberated-africans-apprenticeship-1800-1875.json','data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json','data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json'):
+      assert ctx.request.get(new+path).json()==ctx.request.get(base+path).json(),path
+    from grenada_browser_expectations import checked_public_rows as grenada_rows
+    from south_phosphate_browser_expectations import checked_public_rows as south_rows
+    prior_catalog=ctx.request.get(base+'data/long-running-routes.json').json()
+    current_catalog=ctx.request.get(new+'data/long-running-routes.json').json()
+    assert grenada_rows(before,prior_catalog)==grenada_rows(after,current_catalog)=={'LR75-SIERRA-LEONE-GRENADA','LR76-ST-HELENA-GRENADA'}
+    assert south_rows(before,prior_catalog)==south_rows(after,current_catalog)=={'LR138-NAURU-LYTTELTON','LR138-NAURU-PORT-CHALMERS','LR138-BANABA-LYTTELTON'}
     catalog=ctx.request.get(new+'data/long-running-routes.json').json()
     observed=[x for x in after if x['route']['id'] in ids]
     (out/f'editor139-caribbean-{os.environ["ATLAS_DEVICE"]}-actual-catalog.json').write_text(json.dumps(observed,ensure_ascii=False,indent=2))

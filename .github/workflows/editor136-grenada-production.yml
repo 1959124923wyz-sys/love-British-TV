@@ -1,0 +1,66 @@
+name: Editor136 Grenada actual production candidate
+on:
+  pull_request:
+    paths:
+      - 'data/long-running-routes.json'
+      - 'data/stories/serial/e19-t02-liberated-africans-apprenticeship-1800-1875.json'
+      - '.github/qa/*editor136*'
+      - '.github/workflows/editor136-grenada-production.yml'
+      - 'scripts/grenada_release_expectations.cjs'
+permissions:
+  contents: read
+jobs:
+  exact-and-water:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: node .github/qa/test_editor136_grenada_production.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python .github/qa/audit_editor136_grenada_water.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor136-grenada-water
+          path: browser-smoke-results/editor136-grenada-*
+  real-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git worktree add --detach /tmp/grenada-baseline a100a646188f586d395a217a5782bae5e8b428bd
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/grenada-baseline >/tmp/grenada-baseline.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/grenada-http.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python .github/qa/browser_editor136_grenada_production.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor136-grenada-production-${{ matrix.device }}
+          path: browser-smoke-results/editor136-grenada-*

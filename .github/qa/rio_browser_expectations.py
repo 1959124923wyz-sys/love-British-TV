@@ -15,8 +15,9 @@ def checked_public_rows(rows,catalog):
     assert actual==[{'year':r['year'],'mode':'rolling4','route':r} for r in routes]
     from nauru_browser_expectations import checked_public_rows as nauru_rows
     from banaba_browser_expectations import checked_public_rows as banaba_rows
+    from grenada_browser_expectations import checked_public_rows as grenada_rows
     from caribbean_browser_expectations import checked_public_rows as car_rows
-    return {r['id'] for r in routes}|nauru_rows(rows,catalog)|banaba_rows(rows,catalog)|car_rows(rows,catalog)
+    return {r['id'] for r in routes}|nauru_rows(rows,catalog)|banaba_rows(rows,catalog)|grenada_rows(rows,catalog)|car_rows(rows,catalog)
 
 def checked_routes(catalog):
     from caribbean_browser_expectations import checked_routes as car_routes

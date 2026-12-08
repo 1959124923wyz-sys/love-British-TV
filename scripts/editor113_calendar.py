@@ -184,6 +184,30 @@ def expected_approved_route_calendar(baseline):
             year=int(key.rsplit('-',1)[-1])
             assert route['id'] not in snapshot['oldRoutes']
             if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    south_raw=Path('.github/qa/editor138-south-phosphate-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(south_raw)).encode()+b'\0'+south_raw).hexdigest()=='c2f83995d26433b38e996323cc04b90ca2811d80'
+    south=json.loads(south_raw)
+    observed=[r for r in live['routes'] if r['id'] in south['route_ids']]
+    if observed:
+        assert observed==south['routes']
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in south['sources']}]==south['sources']
+        for route in observed:
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    grenada_raw=Path('.github/qa/editor136-grenada-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(grenada_raw)).encode()+b'\0'+grenada_raw).hexdigest()=='53a29055129e9cd922b726527652a561d0827aa4'
+    grenada=json.loads(grenada_raw)
+    for route in grenada['routes']:
+        candidate=[r for r in live['routes'] if r['id']==route['id']]
+        if candidate:
+            assert candidate==[route]
+            assert [s for s in live['sources'] if s['id'] in {q['id'] for q in grenada['sources']}]==grenada['sources']
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     car_path=Path('.github/qa/editor139-caribbean-evidence.json')
     if car_path.exists():
         raw=car_path.read_bytes()

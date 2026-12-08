@@ -1,0 +1,499 @@
+{
+  "baseline": "2312b4145971b73c77d5e920e9cef95484a2401d",
+  "catalog_path": "data/long-running-routes.json",
+  "article_file": "data/stories/serial/e19-t02-liberated-africans-apprenticeship-1800-1875.json",
+  "original_catalog_blob": "236fc45a26e3784bf1e8f00b7f7135198ac77219",
+  "original_article_blob": "e59d01560f58baae458b8e759a2d9ea12ef6b1d5",
+  "route_ids": [
+    "LR75-SIERRA-LEONE-GRENADA",
+    "LR76-ST-HELENA-GRENADA"
+  ],
+  "routes": [
+    {
+      "id": "LR75-SIERRA-LEONE-GRENADA",
+      "year": 1849,
+      "start_year": 1849,
+      "end_year": 1850,
+      "valid_years": [
+        1849,
+        1850
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "获释非洲人转运｜塞拉利昂 → 格林纳达",
+      "date_label": "登记抵达年份：1849、1850年",
+      "coords": [
+        [
+          8.2,
+          -14
+        ],
+        [
+          12.45,
+          -61.3
+        ]
+      ],
+      "endpoint_labels": [
+        "塞拉利昂外海",
+        "格林纳达外海"
+      ],
+      "endpoint_confidence": "George印106页表3.1及正文记载塞拉利昂至格林纳达的具名移民船抵达。",
+      "segments": [
+        [
+          [
+            8.2,
+            -14
+          ],
+          [
+            8,
+            -17
+          ],
+          [
+            9,
+            -25
+          ],
+          [
+            11,
+            -34
+          ],
+          [
+            12,
+            -44
+          ],
+          [
+            12.8,
+            -53
+          ],
+          [
+            12.4,
+            -59
+          ],
+          [
+            12.45,
+            -61.3
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR-GRENADA-GEORGE2025",
+        "LR-GRENADA-GEORGE2019",
+        "LR-GRENADA-LABOUR",
+        "LR-GRENADA-GEO"
+      ],
+      "exploitation_mechanism": "英国海军截获贩奴船、海事机构裁决释放被奴役者后，殖民当局组织再转运，为格林纳达种植园招募契约劳动力。劳动者受到契约及劳动纪律约束。",
+      "note": "1849年Clarendon登陆248人；1849年Brandon登陆463人；1850年Atlantic登陆259人，合计970人。 Clarendon启运时船载250人；Brandon在弗里敦登船465人。Atlantic于1850年1月4日启运，正文记运送约257人，表3.1登记登陆259人。",
+      "observations": [
+        {
+          "year": 1849,
+          "vessel": "Clarendon",
+          "source_id": "LR-GRENADA-GEORGE2025",
+          "locator": "印111页：1849年2月24日启运，船载250人；印106页表3.1：格林纳达登陆248人。"
+        },
+        {
+          "year": 1849,
+          "vessel": "Brandon",
+          "source_id": "LR-GRENADA-GEORGE2025",
+          "locator": "印114页：1849年11月弗里敦登船465人；印106页表3.1：格林纳达登陆463人。"
+        },
+        {
+          "year": 1850,
+          "vessel": "Atlantic",
+          "source_id": "LR-GRENADA-GEORGE2025",
+          "locator": "印115页：1850年1月4日启运，正文记运送约257人；印106页表3.1：格林纳达登陆259人。"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T02-LIBERATED-AFRICANS-APPRENTICESHIP-1800-1875",
+          "section_id": "T02-12",
+          "year": 1849
+        }
+      ],
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "cartographic_note": "Offshore regional reference endpoints; inferred continuous water-only corridor; no historical ship positions or intermediate stops."
+    },
+    {
+      "id": "LR76-ST-HELENA-GRENADA",
+      "year": 1849,
+      "start_year": 1849,
+      "end_year": 1863,
+      "valid_years": [
+        1849,
+        1860,
+        1861,
+        1862,
+        1863
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "获释非洲人转运｜圣赫勒拿 → 格林纳达",
+      "date_label": "登记抵达年份：1849、1860、1861、1862、1863年",
+      "coords": [
+        [
+          -15.8,
+          -6.1
+        ],
+        [
+          11.85,
+          -61.35
+        ]
+      ],
+      "endpoint_labels": [
+        "圣赫勒拿外海",
+        "格林纳达外海"
+      ],
+      "endpoint_confidence": "George印106页表3.1及正文记载圣赫勒拿至格林纳达的具名移民船抵达。",
+      "segments": [
+        [
+          [
+            -15.8,
+            -6.1
+          ],
+          [
+            -13,
+            -9
+          ],
+          [
+            -9,
+            -17
+          ],
+          [
+            -4,
+            -23
+          ],
+          [
+            2,
+            -28
+          ],
+          [
+            6,
+            -37
+          ],
+          [
+            8.5,
+            -45
+          ],
+          [
+            10,
+            -54
+          ],
+          [
+            11.6,
+            -60.8
+          ],
+          [
+            11.85,
+            -61.35
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR-GRENADA-GEORGE2025",
+        "LR-GRENADA-GEORGE2019",
+        "LR-GRENADA-LABOUR",
+        "LR-GRENADA-GEO"
+      ],
+      "exploitation_mechanism": "英国海军截获贩奴船、海事机构裁决释放被奴役者后，殖民当局组织再转运，为格林纳达种植园招募契约劳动力。劳动者受到契约及劳动纪律约束。",
+      "note": "1849年Ceres登陆85人；1860年Tartar登陆92人；1861年Akbar登陆122人；1862年Athletoe登陆57人；1863年Barbara Campbell登陆115人，合计471人。 Akbar于1860年12月20日将James Rose获释者241人送往圣文森特和格林纳达两岛。格林纳达1861年登陆登记为122人。",
+      "observations": [
+        {
+          "year": 1849,
+          "vessel": "Ceres",
+          "source_id": "LR-GRENADA-GEORGE2025",
+          "locator": "印106页表3.1：1849年从圣赫勒拿转运至格林纳达，登陆85人。"
+        },
+        {
+          "year": 1860,
+          "vessel": "Tartar",
+          "source_id": "LR-GRENADA-GEORGE2025",
+          "locator": "印106页表3.1：1860年从圣赫勒拿转运至格林纳达，登陆92人。"
+        },
+        {
+          "year": 1861,
+          "vessel": "Akbar",
+          "source_id": "LR-GRENADA-GEORGE2025",
+          "locator": "印124页：1860年12月20日从圣赫勒拿将James Rose获释者241人送往圣文森特和格林纳达两岛；印106页表3.1：1861年格林纳达登陆122人。"
+        },
+        {
+          "year": 1862,
+          "vessel": "Athletoe",
+          "source_id": "LR-GRENADA-GEORGE2025",
+          "locator": "印106页表3.1：1862年从圣赫勒拿转运至格林纳达，登陆57人。"
+        },
+        {
+          "year": 1863,
+          "vessel": "Barbara Campbell",
+          "source_id": "LR-GRENADA-GEORGE2025",
+          "locator": "印106页表3.1：1863年从圣赫勒拿转运至格林纳达，登陆115人。"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T02-LIBERATED-AFRICANS-APPRENTICESHIP-1800-1875",
+          "section_id": "T02-12",
+          "year": 1849
+        }
+      ],
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "cartographic_note": "Offshore regional reference endpoints; inferred continuous water-only corridor; no historical ship positions or intermediate stops."
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR-GRENADA-GEORGE2025",
+      "publisher": "Shantel A. George / Cambridge University Press",
+      "title": "The Yoruba Are on a Rock: New Nations (2025)",
+      "url": "https://doi.org/10.1017/9781009358996.004",
+      "access": "印106页表3.1、印110—115页及123—124页：八艘移民船的出发地区、抵达年份、登陆人数及四船启运相关记载。"
+    },
+    {
+      "id": "LR-GRENADA-GEORGE2019",
+      "publisher": "Shantel George / Boydell & Brewer",
+      "title": "Diaspora Consciousness, Historical Memory, and Culture in Liberated African Villages in Grenada, 1850s–2014 (2019)",
+      "url": "https://www.cambridge.org/core/books/abs/liberated-africans-and-the-abolition-of-the-slave-trade-18071896/diaspora-consciousness-historical-memory-and-culture-in-liberated-african-villages-in-grenada-1850s2014/4FA7091E8D25D887DFFD1283375A6CEE",
+      "access": "1849—1850年四船、1850年1月25日Atlantic抵达及获释者的契约劳动、返乡船费制度。"
+    },
+    {
+      "id": "LR-GRENADA-LABOUR",
+      "publisher": "Shantel A. George / Cambridge University Press",
+      "title": "The Yoruba Are on a Rock: Scenes of Former Slavery (2025)",
+      "url": "https://www.cambridge.org/core/books/abs/yoruba-are-on-a-rock/scenes-of-former-slavery/B2057D562F14B0A62EB76BFF81CC5A6E",
+      "access": "第2章：获释者在接收站的经历、格林纳达糖园和可可种植园契约劳动及抵抗。"
+    },
+    {
+      "id": "LR-GRENADA-BARKLY",
+      "publisher": "Earl Grey / Journal of the Statistical Society of London",
+      "title": "On the Population of the Colony of British Guiana, as Enumerated on the 31st of March, 1851 (1852)",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/On_the_Population_of_the_Colony_of_British_Guiana%2C_as_Enumerated_on_the_31st_of_March%2C_1851._Being_the_Substance_of_a_Despatch_from_Governor_Barkly_%28IA_jstor-2338128%29.pdf#page=17",
+      "access": "印244页表B：1841年10月15日至1851年3月31日公共经费及殖民补助输入移民，按出发地区统计。"
+    },
+    {
+      "id": "LR-GRENADA-GEO",
+      "publisher": "NOAA NCEI",
+      "title": "Global Self-consistent, Hierarchical, High-resolution Geography Database",
+      "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
+      "access": "大西洋与加勒比海岸线。"
+    }
+  ],
+  "annual": [
+    {
+      "route_id": "LR75-SIERRA-LEONE-GRENADA",
+      "rows": [
+        [
+          1849,
+          "Clarendon",
+          248
+        ],
+        [
+          1849,
+          "Brandon",
+          463
+        ],
+        [
+          1850,
+          "Atlantic",
+          259
+        ]
+      ],
+      "unit": "people_landed"
+    },
+    {
+      "route_id": "LR76-ST-HELENA-GRENADA",
+      "rows": [
+        [
+          1849,
+          "Ceres",
+          85
+        ],
+        [
+          1860,
+          "Tartar",
+          92
+        ],
+        [
+          1861,
+          "Akbar",
+          122
+        ],
+        [
+          1862,
+          "Athletoe",
+          57
+        ],
+        [
+          1863,
+          "Barbara Campbell",
+          115
+        ]
+      ],
+      "unit": "people_landed"
+    }
+  ],
+  "section_id": "T02-12",
+  "article_sources": [
+    {
+      "id": "LR-GRENADA-GEORGE2025",
+      "publisher": "Shantel A. George / Cambridge University Press",
+      "title": "The Yoruba Are on a Rock: New Nations (2025)",
+      "url": "https://doi.org/10.1017/9781009358996.004",
+      "access": "印106页表3.1、印110—115页及123—124页：八艘移民船的出发地区、抵达年份、登陆人数及四船启运相关记载。",
+      "label": "Shantel A. George / Cambridge University Press｜The Yoruba Are on a Rock: New Nations (2025)"
+    },
+    {
+      "id": "LR-GRENADA-GEORGE2019",
+      "publisher": "Shantel George / Boydell & Brewer",
+      "title": "Diaspora Consciousness, Historical Memory, and Culture in Liberated African Villages in Grenada, 1850s–2014 (2019)",
+      "url": "https://www.cambridge.org/core/books/abs/liberated-africans-and-the-abolition-of-the-slave-trade-18071896/diaspora-consciousness-historical-memory-and-culture-in-liberated-african-villages-in-grenada-1850s2014/4FA7091E8D25D887DFFD1283375A6CEE",
+      "access": "1849—1850年四船、1850年1月25日Atlantic抵达及获释者的契约劳动、返乡船费制度。",
+      "label": "Shantel George / Boydell & Brewer｜Diaspora Consciousness, Historical Memory, and Culture in Liberated African Villages in Grenada, 1850s–2014 (2019)"
+    },
+    {
+      "id": "LR-GRENADA-LABOUR",
+      "publisher": "Shantel A. George / Cambridge University Press",
+      "title": "The Yoruba Are on a Rock: Scenes of Former Slavery (2025)",
+      "url": "https://www.cambridge.org/core/books/abs/yoruba-are-on-a-rock/scenes-of-former-slavery/B2057D562F14B0A62EB76BFF81CC5A6E",
+      "access": "第2章：获释者在接收站的经历、格林纳达糖园和可可种植园契约劳动及抵抗。",
+      "label": "Shantel A. George / Cambridge University Press｜The Yoruba Are on a Rock: Scenes of Former Slavery (2025)"
+    },
+    {
+      "id": "LR-GRENADA-BARKLY",
+      "publisher": "Earl Grey / Journal of the Statistical Society of London",
+      "title": "On the Population of the Colony of British Guiana, as Enumerated on the 31st of March, 1851 (1852)",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/On_the_Population_of_the_Colony_of_British_Guiana%2C_as_Enumerated_on_the_31st_of_March%2C_1851._Being_the_Substance_of_a_Despatch_from_Governor_Barkly_%28IA_jstor-2338128%29.pdf#page=17",
+      "access": "印244页表B：1841年10月15日至1851年3月31日公共经费及殖民补助输入移民，按出发地区统计。",
+      "label": "Earl Grey / Journal of the Statistical Society of London｜On the Population of the Colony of British Guiana, as Enumerated on the 31st of March, 1851 (1852)"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "EDITOR136-GRENADA-ARRIVALS",
+      "section_id": "T02-12",
+      "claim": "格林纳达八艘移民船抵达、出发地区与登陆人数；两个方向合计970与471人；四船启运相关人数分别按各自口径登记。",
+      "source_keys": [
+        "LR-GRENADA-GEORGE2025",
+        "LR-GRENADA-GEORGE2019"
+      ],
+      "verification_depth": "剑桥印106页表3.1数字化文本及111、114、115、124页；2019年研究交叉核首四艘1055人。剑桥页图请求重定向，原表未独立目视；原CO档案引文未独立阅原件。"
+    },
+    {
+      "claim_id": "EDITOR136-GRENADA-LABOUR",
+      "section_id": "T02-12",
+      "claim": "获释者再转运、糖园与可可园契约劳动及1848年返乡航费政策。 弗里敦获释者拒绝迁移及殖民官员施压。",
+      "source_keys": [
+        "LR-GRENADA-GEORGE2019",
+        "LR-GRENADA-LABOUR",
+        "LR-GRENADA-GEORGE2025"
+      ],
+      "verification_depth": "剑桥出版社第2章摘要与2019年章节正文摘要。 2025年印112—115页正文及所引殖民通信。"
+    },
+    {
+      "claim_id": "EDITOR136-GUIANA-BARKLY",
+      "section_id": "T02-12",
+      "claim": "英属圭亚那公共经费和殖民补助移民按出发地区合计。",
+      "source_keys": [
+        "LR-GRENADA-BARKLY"
+      ],
+      "verification_depth": "印244页原表截图目视；人数口径，含公共经费输入移民；未用作航线船次。"
+    }
+  ],
+  "paragraphs": [
+    "英国海军截获贩奴船后，塞拉利昂与圣赫勒拿成为获释非洲人的接收和再迁移地点。格林纳达的种植园在废除奴役制度后寻求新的劳动力，殖民行政部门安排部分获释者再次横渡大西洋。1849年从塞拉利昂抵岛的Clarendon和Brandon分别登陆248人与463人；1850年1月25日抵达的Atlantic登记登陆259人，三船合计970人。 Clarendon于1849年2月24日启运，船载250人；Brandon于同年11月在弗里敦登船465人。Atlantic于1850年1月4日启运，George正文记运送约257人，表3.1登记登陆259人。",
+    "圣赫勒拿至格林纳达的转运持续到19世纪60年代。1849年Ceres登陆85人；1860年Tartar登陆92人，1861年Akbar登陆122人，1862年Athletoe登陆57人，1863年Barbara Campbell登陆115人，五船合计471人。George所整理的这八艘船合计登陆1,441人。 1860年12月20日，Akbar将截获的James Rose船上241名获释者送往圣文森特和格林纳达两岛。",
+    "1849—1850年抵达格林纳达的获释非洲人主要被安排为种植园契约劳工，糖园和可可种植园使用这类劳动。1848年起英国停止为前往英属加勒比的获释非洲人提供返乡航费，限制了他们离开殖民地的选择。劳工仍通过定居、建立社区以及维持非洲文化来争取自主生活。 1849年，弗里敦接收站部分获释者拒绝迁往加勒比；殖民官员施加压力，亦有人尝试逃离接收安排。",
+    "英属圭亚那也是这一再迁移体系的重要目的地。1851年人口调查附表B记录，自1841年10月15日至1851年3月31日，由殖民补助与公共经费输入的移民中，塞拉利昂出发者4,088人，圣赫勒拿出发者3,010人。"
+  ],
+  "source_keys": [
+    "LR-GRENADA-GEORGE2025",
+    "LR-GRENADA-GEORGE2019",
+    "LR-GRENADA-LABOUR",
+    "LR-GRENADA-BARKLY"
+  ],
+  "guiana": {
+    "source_id": "LR-GRENADA-BARKLY",
+    "period": "1841-10-15 to 1851-03-31",
+    "totals": {
+      "Sierra Leone": 4088,
+      "St Helena": 3010
+    }
+  },
+  "departure_evidence": [
+    {
+      "vessel": "Clarendon",
+      "departure_date": "1849-02-24",
+      "reported_count": 250,
+      "measure": "people_aboard",
+      "destination_scope": [
+        "Grenada"
+      ],
+      "landed_grenada": 248,
+      "page": 111,
+      "archive": "TNA CO 267/214; CO 267/207 (George n.34–35)"
+    },
+    {
+      "vessel": "Brandon",
+      "departure_date": "1849-11",
+      "reported_count": 465,
+      "measure": "people_boarded",
+      "destination_scope": [
+        "Grenada"
+      ],
+      "landed_grenada": 463,
+      "page": 114,
+      "archive": "MacDonald to Grey, 5 April 1850 (George n.51); CO 267/209 nominal list (n.52)"
+    },
+    {
+      "vessel": "Atlantic",
+      "departure_date": "1850-01-04",
+      "reported_count": 257,
+      "measure": "approximately_people_conveyed_in_narrative",
+      "destination_scope": [
+        "Grenada"
+      ],
+      "landed_grenada": 259,
+      "page": 115,
+      "archive": "TNA CO 267/213, MacDonald to Grey, 16 January 1850 (George n.61–62)"
+    },
+    {
+      "vessel": "Akbar",
+      "departure_date": "1860-12-20",
+      "reported_count": 241,
+      "measure": "James Rose recaptives sent to both islands",
+      "destination_scope": [
+        "St Vincent",
+        "Grenada"
+      ],
+      "landed_grenada": 122,
+      "page": 124,
+      "archive": "TNA CO 247/93, Hay to Newcastle, 22 December 1860 (George n.102)"
+    }
+  ]
+}

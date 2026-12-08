@@ -55,14 +55,16 @@ with sync_playwright() as pw:
     nau_ids=nauru_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
     from banaba_browser_expectations import checked_public_rows as banaba_rows
     banaba_ids=banaba_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    from grenada_browser_expectations import checked_public_rows as grenada_rows
+    grenada_ids=grenada_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
     from caribbean_browser_expectations import checked_public_rows as car_rows
     car_ids=car_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
-    assert [x for x in after if x['route']['id'] not in (set(ids)|nau_ids|banaba_ids|car_ids)]==before
+    assert [x for x in after if x['route']['id'] not in (set(ids)|nau_ids|banaba_ids|grenada_ids|car_ids)]==before
     mad=json.loads(Path('.github/qa/editor134-madras-evidence.json').read_text())['route']
     assert [x['route'] for x in before if x['route']['id']==mad['id']]==[mad]
     assert [x['route'] for x in after if x['route']['id']==mad['id']]==[mad]
     from rio_browser_expectations import checked_public_rows
-    assert checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())==(set(ids)|nau_ids|banaba_ids|car_ids)
+    assert checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())==(set(ids)|nau_ids|banaba_ids|grenada_ids|car_ids)
     for y in (1841,1842,1843,1844,1845,1847,1848,1849,1850,1852,1853):
       load(new,y)
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
