@@ -90,8 +90,9 @@ with sync_playwright() as pw:
     return p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter(),s=m.getSize(),b=m.getContainer().getBoundingClientRect();return {year:atlasStoryBridge.currentYear(),center:[c.lat,c.lng],zoom:m.getZoom(),size:[s.x,s.y],rect:[b.x,b.y,b.width,b.height]};}")
  def simultaneous(active,y):
     map_ready()
-    # Regional frame contains distinct parts of all four corridors; no map layers are altered.
-    p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.fitBounds(L.latLngBounds([[-24,57],[14,94]]),{padding:[80,80],animate:false,maxZoom:6});}")
+    # Match the seven-route camera verified on both native pointer devices.
+    # The older bounds overlap the new corridors at its fitted zoom; keep all layers active.
+    p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.setView([1,79],5,{animate:false});}")
     def pixels():
       hits=[]
       for r in active:
