@@ -14,9 +14,9 @@ const old=p=>cp.execFileSync('git',['show',f.baseline+':'+p],{encoding:'utf8',ma
 const releaseBase='06cbc1f1b9640064093ef09b2fa8e9a05b1cf4a0',releaseCatalogBlob='6cbf025f74a6403121aa530f7df48303c62b2b10';
 function assertCurrentIncrement(){const d=get(f.catalog_path),a=get(f.article_file),active=d.routes.some(r=>r.id===f.route.id);
 assert.equal(hash(old(f.catalog_path)),f.original_catalog_blob);assert.equal(hash(old(f.article_file)),f.original_article_blob);
-const reverted=restoreCatalog(d),published=cp.execFileSync('git',['show',releaseBase+':'+f.catalog_path],{encoding:'utf8',maxBuffer:32*1024*1024});
+const south=require('./south_phosphate_release_expectations.cjs');const reverted=restoreCatalog(south.restoreCatalog(d)),published=cp.execFileSync('git',['show',releaseBase+':'+f.catalog_path],{encoding:'utf8',maxBuffer:32*1024*1024});
 assert.equal(hash(published),releaseCatalogBlob);assert.deepEqual(reverted,JSON.parse(published));
-assert.equal(hash(json(require('./nauru_release_expectations.cjs').restoreCatalog(reverted))),f.original_catalog_blob);assert.equal(hash(json(restoreArticle(a))),f.original_article_blob);
+assert.equal(hash(json(require('./nauru_release_expectations.cjs').restoreCatalog(reverted))),f.original_catalog_blob);assert.equal(hash(json(restoreArticle(south.restoreArticle(a)))),f.original_article_blob);
 assert.equal(active,a.topic_source_claims.some(c=>f.claims.some(q=>q.claim_id===c.claim_id)));
 assert.deepEqual(get('data/historical-routes-batch05.json'),JSON.parse(old('data/historical-routes-batch05.json')));
 return active;}
