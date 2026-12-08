@@ -179,8 +179,11 @@ with sync_playwright() as pw:
     assert p.locator('#story-section-'+ss+f' [data-long-route-jump="{rid}"]').count()==1
     click('#story-section-'+ss+f' [data-long-route-jump="{rid}"]');archive(1768)
     click('[data-story-back]');section()
-    assert p.evaluate('atlasStoryBridge.currentYear()')==1692
-    print('PASS independent dated reader to sugar route and back',event,flush=True)
+    print('PASS independent dated reader to sugar route and back',event,'map year',p.evaluate('atlasStoryBridge.currentYear()'),flush=True)
+    # The story-back button restores reading position; the story-return button restores the original map event.
+    click('.major-story-header [data-story-return]')
+    p.wait_for_function("eid=>atlasStoryBridge.currentYear()===1692&&atlasStoryBridge.selectedEventId()===eid",arg=event)
+    print('PASS original 1692 event restored',event,flush=True)
     (out/f'editor143-barbados-sugar-{os.environ["ATLAS_DEVICE"]}.json').write_text(json.dumps(dict(edges=logs,coexist=coexist),indent=2))
     print('PASS real mouse/touch, 1768 and 1785 old/new physical co-existence, exact archive, both reader directions and refresh',flush=True)
  finally:
