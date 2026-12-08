@@ -52,12 +52,16 @@ with sync_playwright() as pw:
     load(new,1844);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     assert [x for x in after if x['route']['id'] not in ids]==before
+    mad=json.loads(Path('.github/qa/editor134-madras-evidence.json').read_text())['route']
+    assert [x['route'] for x in before if x['route']['id']==mad['id']]==[mad]
+    assert [x['route'] for x in after if x['route']['id']==mad['id']]==[mad]
     from rio_browser_expectations import checked_public_rows
     assert checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())==set(ids)
     for y in (1841,1842,1843,1844,1845,1847,1848,1849,1850,1852,1853):
       load(new,y)
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
         click('#'+mode)
+        assert p.locator(f'#map [data-route-id="{mad["id"]}"]').count()==int(y in mad['valid_years'])
         for r in f['routes']:
           rid=r['id'];expected=int(y in r['valid_years'])
           for attr in ('data-route-id','data-route-visual-id'):

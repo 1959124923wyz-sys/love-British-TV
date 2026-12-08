@@ -72,6 +72,15 @@ if _bom_rows:
     assert [s for s in F['catalog']['sources'] if s['id'] in {q['id'] for q in BOM['sources']}]==BOM['sources']
     ALL_IDS.add(_bom_id);SELECTED.add(_bom_id);PUBLISHED.add(_bom_id);ROUTES[_bom_id]=BOM['route']
     YEARS=sorted(set(YEARS)|{1833,1834,1835,1838,1839,1842,1843,1844})
+_mad_raw=Path('.github/qa/editor134-madras-evidence.json').read_bytes()
+assert hashlib.sha1(b'blob '+str(len(_mad_raw)).encode()+b'\0'+_mad_raw).hexdigest()=='9398bc728fa6cbc46a3aae48d0d19901f758a96d'
+MAD=json.loads(_mad_raw); _mad_id=MAD['route']['id']
+_mad_rows=[r for r in F['catalog']['routes'] if r['id']==_mad_id]
+if _mad_rows:
+    assert _mad_rows==[MAD['route']]
+    assert [s for s in F['catalog']['sources'] if s['id'] in {q['id'] for q in MAD['sources']}]==MAD['sources']
+    ALL_IDS.add(_mad_id);SELECTED.add(_mad_id);PUBLISHED.add(_mad_id);ROUTES[_mad_id]=MAD['route']
+    YEARS=sorted(set(YEARS)|{1842,1843,1844,1845,1864,1865,1866,1889})
 from rio_browser_expectations import checked_routes
 for _rio in checked_routes(F['catalog']):
     _rio_id=_rio['id'];ALL_IDS.add(_rio_id);SELECTED.add(_rio_id);PUBLISHED.add(_rio_id);ROUTES[_rio_id]=_rio

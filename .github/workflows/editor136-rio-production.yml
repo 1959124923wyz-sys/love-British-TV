@@ -52,7 +52,7 @@ jobs:
           pip install --quiet playwright==1.51.0
           python -m playwright install --with-deps chromium
       - run: |
-          git worktree add --detach /tmp/rio-baseline c6c2329eaaec13d6918ffb9936877a5a3875fed1
+          git worktree add --detach /tmp/rio-baseline 12877e8e1e6b0fc8eeba00b6b49ca10f69d95129
           python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/rio-baseline >/tmp/rio-baseline.log 2>&1 &
           old=$!
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/rio-http.log 2>&1 &

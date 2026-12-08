@@ -65,9 +65,16 @@ with sync_playwright() as pw:
     if extra:
       assert extra==[{'year':1834,'mode':'rolling4','route':bom['route']}]
       assert [s for s in ctx.request.get(new+'data/long-running-routes.json').json()['sources'] if s['id'] in {q['id'] for q in bom['sources']}]==bom['sources']
+    raw=Path('.github/qa/editor134-madras-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='9398bc728fa6cbc46a3aae48d0d19901f758a96d'
+    mad=json.loads(raw); mid=mad['route']['id']
+    extra=[x for x in after if x['route']['id']==mid]
+    if extra:
+      assert extra==[{'year':1844,'mode':'rolling4','route':mad['route']}]
+      assert [s for s in ctx.request.get(new+'data/long-running-routes.json').json()['sources'] if s['id'] in {q['id'] for q in mad['sources']}]==mad['sources']
     from rio_browser_expectations import checked_public_rows
     rio_ids=checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
-    assert [x for x in after if x['route']['id'] not in ({rid,bid}|rio_ids)]==before
+    assert [x for x in after if x['route']['id'] not in ({rid,bid,mid}|rio_ids)]==before
     assert [x['route'] for x in after if x['route']['id']==rid]==[r]
     assert ctx.request.get(new+'data/long-running-routes.json').json()==json.loads(Path('data/long-running-routes.json').read_text(encoding='utf8'))
     assert ctx.request.get(new+f['article_file']).json()==json.loads(Path(f['article_file']).read_text(encoding='utf8'))

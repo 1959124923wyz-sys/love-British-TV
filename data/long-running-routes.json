@@ -915,6 +915,20 @@
       "access": "印13页图4a及正文；Mertoun从Bombay于1843年6月15日抵Port Louis，285名男性及男童、4名女性，173名Marathi；PE 5、PE 6。此前目视核，本轮复核出版物索引及同文镜像。"
     },
     {
+      "id": "LR11-MAD-AGTF-GODERICH",
+      "publisher": "Aapravasi Ghat Trust Fund",
+      "title": "They Came to Mauritian Shores (2017), fig. 52",
+      "url": "https://globalgirmitinstitute.org/wp-content/uploads/2021/06/They-came-to-Mtius-Book-180-pgs-LR.pdf#page=66",
+      "access": "印65页图52索引图注：Lord Goderich载Tamil及其他南印度契约移民自Madras于1844年2月抵Mauritius；MGIIIA/PE Series。原名册截图失败；只用抵达年份和方向，未推定离港日、具体登陆处或人数。"
+    },
+    {
+      "id": "LR11-MAD-BATES-CARTER-1865",
+      "publisher": "University of Edinburgh Research Explorer / Bates & Carter",
+      "title": "Remigration of Indian Subalterns (2020 author manuscript), pp. 11–12",
+      "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/211109001/BatesCCarterM2020JCCHRemigrationOfIndianSubalterns.pdf#page=12",
+      "access": "印11–12页目视核对：Moulin、Theresa、Porchester来自Madras，载再次迁移者抵Mauritius。CO 167/480，Barkly to Cardwell，1865-08-07，第213号 Immigration Returns 附件；论文表2、3与正文说明统计的是既往迁移经历，并非整船乘客总数。原档附件未直接查阅。"
+    },
+    {
       "id": "LR-RIO-MAMIGONIAN",
       "publisher": "Beatriz G. Mamigonian / Revista Mundos do Trabalho",
       "title": "2011，里约热内卢获释非洲人转运研究，表2",
@@ -3946,6 +3960,170 @@
       "position_is_historical_survey": false,
       "historical_control_boundary_verified": false,
       "cartographic_note": "Inferred water-only regional connection between documented embarkation and destination; no historical ship positions, intermediate calls, river or berth reconstruction. Arrival-year observations only."
+    },
+    {
+      "id": "LR11-MADRAS-MAURITIUS",
+      "year": 1844,
+      "start_year": 1844,
+      "end_year": 1865,
+      "valid_years": [
+        1844,
+        1865
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "契约劳工运输走廊｜马德拉斯 → 毛里求斯",
+      "date_label": "有据抵达年份：1844、1865年",
+      "coords": [
+        [
+          13.1,
+          80.65
+        ],
+        [
+          -19.95,
+          57.2
+        ]
+      ],
+      "endpoint_labels": [
+        "马德拉斯港外海（孟加拉湾参照）",
+        "毛里求斯西北外海（岛屿区域参照）"
+      ],
+      "endpoint_confidence": "AGTF图52图注及Bates、Carter转录的1865年殖民移民统计支持马德拉斯至毛里求斯方向；岛端为外海区域参照。",
+      "segments": [
+        [
+          [
+            13.1,
+            80.65
+          ],
+          [
+            10,
+            82
+          ],
+          [
+            5,
+            82
+          ],
+          [
+            0,
+            80
+          ],
+          [
+            -8,
+            73
+          ],
+          [
+            -15,
+            65.5
+          ],
+          [
+            -19.3,
+            58.3
+          ],
+          [
+            -19.5,
+            57
+          ],
+          [
+            -19.95,
+            57.2
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR11-MAD-AGTF-GODERICH",
+        "LR11-MAD-BATES-CARTER-1865"
+      ],
+      "exploitation_mechanism": "南印度的港口招募与毛里求斯糖园的劳动力需求相连，殖民当局将抵岛移民登记和分派，劳动合同及居留规则塑造其工作和家庭生活。",
+      "note": "1844年2月Lord Goderich载南印度契约移民自马德拉斯抵岛；1865年殖民移民统计记录来自马德拉斯的Moulin、Theresa、Porchester。两年档案分别记录至少1艘、3艘抵岛船舶。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+          "section_id": "T03-18",
+          "year": 1844
+        },
+        {
+          "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
+          "section_id": "T03-17",
+          "year": 1865
+        }
+      ],
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "cartographic_note": "Inferred water-only regional connection between documented embarkation and destination; no historical ship positions, intermediate calls, river or berth reconstruction. Arrival-year observations only.",
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Madras",
+          "scope": "port",
+          "label": "马德拉斯港外海（孟加拉湾参照）",
+          "coords": [
+            13.1,
+            80.65
+          ]
+        },
+        {
+          "name": "Mauritius",
+          "scope": "island",
+          "label": "毛里求斯西北外海（岛屿区域参照）",
+          "coords": [
+            -19.95,
+            57.2
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1844,
+          "kind": "port_arrivals",
+          "source_id": "LR11-MAD-AGTF-GODERICH",
+          "locator": "1844年2月Lord Goderich，AGTF印65页图52图注。",
+          "endpoints": [
+            {
+              "name": "Madras",
+              "scope": "port"
+            },
+            {
+              "name": "Mauritius",
+              "scope": "island"
+            }
+          ],
+          "value": 1,
+          "unit": "recorded_arrivals"
+        },
+        {
+          "year": 1865,
+          "kind": "port_arrivals",
+          "source_id": "LR11-MAD-BATES-CARTER-1865",
+          "locator": "1865年Moulin、Theresa、Porchester抵岛；Bates/Carter印11–12页，CO 167/480第213号移民统计附件。",
+          "endpoints": [
+            {
+              "name": "Madras",
+              "scope": "port"
+            },
+            {
+              "name": "Mauritius",
+              "scope": "island"
+            }
+          ],
+          "value": 3,
+          "unit": "recorded_arrivals"
+        }
+      ]
     },
     {
       "id": "LR73-RIO-GUIANA",
