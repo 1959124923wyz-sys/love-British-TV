@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto'),path=require('node:path');
 const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8'),hash=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex'),json=s=>JSON.parse(s),get=p=>json(read(p));
-const raw=read('.github/qa/editor146-jamaica-sugar-evidence.json');assert.equal(hash(raw),'9800612f41376cc256789e06b5b38014b94cf547','fixed Jamaica evidence');const f=json(raw),routes=f.routes.map(r=>({...r,publication_review:'approved'})),claim={...f.claim,publication_approval:true},articleSources=f.sources.map(({id,label,url,access})=>({id,label,url,access})),ids=new Set(routes.map(r=>r.id)),sourceIds=new Set(f.sources.map(s=>s.id)),keys=[...sourceIds];
+const raw=read('.github/qa/editor146-jamaica-sugar-evidence.json');assert.equal(hash(raw),'f00e04a08da8a5a10dbda80f40aae3fa8c0ba29c','fixed Jamaica evidence');const f=json(raw),routes=f.routes.map(r=>({...r,publication_review:'approved'})),claim={...f.claim,publication_approval:true},articleSources=f.sources.map(({id,label,url,access})=>({id,label,url,access})),ids=new Set(routes.map(r=>r.id)),sourceIds=new Set(f.sources.map(s=>s.id)),keys=[...sourceIds];
 const old=p=>cp.execFileSync('git',['show',f.baseline+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
 function one(a,k,v){const m=a.map((x,i)=>[x,i]).filter(([x])=>x[k]===v[k]);assert.equal(m.length,1);assert.deepEqual(m[0][0],v);a.splice(m[0][1],1);}
 function block(a,b){const m=a.map((_,i)=>i).filter(i=>JSON.stringify(a.slice(i,i+b.length))===JSON.stringify(b));assert.equal(m.length,1);a.splice(m[0],b.length);}

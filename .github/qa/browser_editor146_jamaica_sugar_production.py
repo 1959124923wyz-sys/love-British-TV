@@ -57,9 +57,30 @@ with sync_playwright() as pw:
     p.wait_for_function("s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}",arg=section_id)
     if check_new:
       assert all(t in p.locator('#story-section-'+section_id).inner_text() for t in f['paragraphs'])
+ def public_copy(text):
+    assert '账中所列为选定个船或庄园糖货记录' not in text,text
+    assert '80 puncheons' not in text and '1790年同页Hampden' not in text,text
+ def hover_copy(r,q,y):
+    if touch or r['id'] not in ids:return
+    # Real mouse on the already verified topmost route stroke.
+    expected=p.evaluate("r=>({title:window.AtlasReaderCopy.routeTitle(r.name,r.id),summary:window.AtlasReaderCopy.routeNarrative(r).replace(/\\s+/g,' ').slice(0,56)})",r)
+    assert expected['summary'] and r['note'][:12] in expected['summary']
+    p.mouse.move(q['x'],q['y'])
+    tooltip=p.locator('#map .leaflet-tooltip.atlas-hover').filter(has=p.locator('strong',has_text=expected['title']))
+    tooltip.wait_for(state='visible')
+    summary=tooltip.locator('.atlas-hover-summary').inner_text()
+    assert summary==expected['summary'],(r['id'],summary,expected)
+    public_copy(tooltip.inner_text())
+    print('PASS actual hover copy',y,r['id'],flush=True)
  def archive(r,y):
     selected(r['id'],y)
     if r['id'] not in ids:return
+    body=p.locator('#dossierBody')
+    narrative=body.locator(':scope > p').first.inner_text()
+    expected=p.evaluate("r=>window.AtlasReaderCopy.routeNarrative(r)",r)
+    assert narrative==expected and r['note'][:12] in narrative,(r['id'],narrative,expected)
+    public_copy(narrative)
+    print('PASS actual archive introduction copy',y,r['id'],flush=True)
     detail=p.locator('#dossierBody details.source-details').filter(has=p.locator('summary',has_text='同期记录'))
     assert detail.count()==1
     if not detail.evaluate('e=>e.open'):
@@ -111,6 +132,7 @@ with sync_playwright() as pw:
           assert p.locator(f'#map [data-long-route-endpoint="{other["id"]}"]').count()==2
         assert frame()==fr
         p.screenshot(path=str(out/f'editor146-{os.environ["ATLAS_DEVICE"]}-{y}-{r["id"]}.png'))
+        hover_copy(r,hits[i],y)
         pointer(hits[i]);archive(r,y);story_return(r,y)
         logs.append(dict(year=y,id=r['id'],pixels=hits,frame=fr))
         print('PASS PHYSICAL COEXISTENCE AND REFRESH',y,r['id'],flush=True)

@@ -1,7 +1,7 @@
 import copy,hashlib,json
 from pathlib import Path
 raw=Path('.github/qa/editor146-jamaica-sugar-evidence.json').read_bytes()
-assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='9800612f41376cc256789e06b5b38014b94cf547'
+assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='f00e04a08da8a5a10dbda80f40aae3fa8c0ba29c'
 f=json.loads(raw);expected=[dict(r,publication_review='approved') for r in f['routes']];ids={r['id'] for r in expected};source_ids={s['id'] for s in f['sources']}
 def checked_routes(catalog):
     routes=[r for r in catalog['routes'] if r['id'] in ids]

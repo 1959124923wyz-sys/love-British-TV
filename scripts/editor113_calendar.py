@@ -303,7 +303,7 @@ def expected_approved_route_calendar(baseline):
                 assert route['id'] not in snapshot['oldRoutes']
                 if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     jm_raw=Path('.github/qa/editor146-jamaica-sugar-evidence.json').read_bytes()
-    assert hashlib.sha1(b'blob '+str(len(jm_raw)).encode()+b'\0'+jm_raw).hexdigest()=='9800612f41376cc256789e06b5b38014b94cf547'
+    assert hashlib.sha1(b'blob '+str(len(jm_raw)).encode()+b'\0'+jm_raw).hexdigest()=='f00e04a08da8a5a10dbda80f40aae3fa8c0ba29c'
     jm=json.loads(jm_raw);routes=[dict(r,publication_review='approved') for r in jm['routes']]
     observed=[r for r in live['routes'] if r['id'] in {q['id'] for q in routes}]
     if observed:
