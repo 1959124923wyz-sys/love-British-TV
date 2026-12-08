@@ -46,10 +46,7 @@ with sync_playwright() as pw:
  copy_checked=set()
  forbidden=('未分列港口实卸量','PDF页图抓取失败','不是逐船或逐岛数字','同期船讯全文OCR复核','全文表格与HTML互核','不可将1927费率倒套','不是1926年船位证据','不是装船泊位','港内泊位未核')
  def check_source_links(scope,sources,story=False):
-    details=scope.locator('details.story-sources' if story else 'details.source-details').filter(has=scope.locator('summary',has_text='历史来源' if story else '历史文献与详细考证'))
-    # Article source list has a single details container; use its exact links.
-    if story:
-      details=scope.locator('details').filter(has=scope.locator('.source-list')).last
+    details=scope.locator('details.story-sources') if story else scope.locator('details.source-details').filter(has=p.locator('summary',has_text='历史文献与详细考证'))
     assert details.count()==1
     summary=details.locator('summary')
     opened=details.get_attribute('open') is not None
