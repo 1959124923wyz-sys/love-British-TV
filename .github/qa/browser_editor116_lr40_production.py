@@ -81,7 +81,8 @@ if _mad_rows:
     assert [s for s in F['catalog']['sources'] if s['id'] in {q['id'] for q in MAD['sources']}]==MAD['sources']
     ALL_IDS.add(_mad_id);SELECTED.add(_mad_id);PUBLISHED.add(_mad_id);ROUTES[_mad_id]=MAD['route']
     YEARS=sorted(set(YEARS)|{1842,1843,1844,1845,1864,1865,1866,1889})
-from rio_browser_expectations import checked_routes
+from rio_browser_expectations import checked_rio_routes
+from caribbean_browser_expectations import checked_routes as checked_caribbean_routes
 from nauru_browser_expectations import checked_routes as checked_nauru_routes
 from banaba_browser_expectations import checked_routes as checked_banaba_routes
 # The Nauru helper checks its original Auckland record followed by the South
@@ -92,9 +93,15 @@ _banaba=checked_banaba_routes(F['catalog'])
 _phosphate=_nauru_and_south[:1]+_banaba+_nauru_and_south[1:]
 assert [r for r in F['catalog']['routes'] if r['id'] in {v['id'] for v in _phosphate}]==_phosphate
 from grenada_browser_expectations import checked_routes as checked_grenada_routes
-for _rio in checked_routes(F['catalog'])+_phosphate+checked_grenada_routes(F['catalog']):
+# Keep the independently validated release groups in their exact catalog order:
+# Rio, Auckland/South Island, Grenada, then Editor139 Caribbean. This is the
+# activeEventWindow order (not the anchor-year order of publicRouteAuditCatalog).
+for _rio in checked_rio_routes(F['catalog'])+_phosphate+checked_grenada_routes(F['catalog'])+checked_caribbean_routes(F['catalog']):
     _rio_id=_rio['id'];ALL_IDS.add(_rio_id);SELECTED.add(_rio_id);PUBLISHED.add(_rio_id);ROUTES[_rio_id]=_rio
     YEARS=sorted(set(YEARS)|{v for y in _rio['valid_years'] for v in (y-1,y,y+1)})
+# Reject any reordering of a registered increment; keep the browser comparison
+# below exact, including old routeIds, rows and eventKeys.
+assert [r['id'] for r in F['catalog']['routes'] if r['id'] in SELECTED]==[rid for rid in ROUTES if rid in SELECTED]
 LIVE={'routes':[r for r in F['catalog']['routes'] if r['id'] not in SELECTED]}
 OLD_IDS={r['id'] for r in LIVE['routes']}
 assert OLD_IDS==PUBLISHED-SELECTED
