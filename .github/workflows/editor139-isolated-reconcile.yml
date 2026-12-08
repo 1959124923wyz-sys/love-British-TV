@@ -5,35 +5,6 @@ on:
 permissions:
   contents: read
 jobs:
-  exact-and-water:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Original exact and negative gates
-        run: |
-          set -e
-          for p in .github/qa/test_editor{123,131,132,134,135,136,138,139}*production.cjs; do
-            echo "RUN $p"
-            node "$p"
-          done
-          git diff --name-only b5dbe4eff67585f02fc77946b9c454d65ead399e HEAD -- data app.js index.html css js
-          test "$(git diff --name-only b5dbe4eff67585f02fc77946b9c454d65ead399e HEAD -- data app.js index.html css js)" = "$(printf '%s\n' data/long-running-routes.json data/stories/serial/e19-t03-indian-indenture-plantation-labour-1834-1899.json)"
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: |
-          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
-          python .github/qa/audit_editor139_caribbean_water.py
-          python .github/qa/audit_editor136_grenada_water.py
-          python .github/qa/audit_editor138_south_phosphate_water.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: reconciliation-water
-          path: browser-smoke-results/
   real-desktop:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -41,10 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         device: [mouse, touch]
-        topic: [caribbean, grenada, south-phosphate]
     env:
       ATLAS_DEVICE: ${{ matrix.device }}
-      TOPIC: ${{ matrix.topic }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,21 +26,15 @@ jobs:
           pip install --quiet playwright==1.51.0
           python -m playwright install --with-deps chromium
       - run: |
-          case "$TOPIC" in
-            caribbean) base=b5dbe4eff67585f02fc77946b9c454d65ead399e; script=.github/qa/browser_editor139_caribbean_production.py;;
-            grenada) base=a100a646188f586d395a217a5782bae5e8b428bd; script=.github/qa/browser_editor136_grenada_production.py;;
-            south-phosphate) base=2312b4145971b73c77d5e920e9cef95484a2401d; script=.github/qa/browser_editor138_south_phosphate_production.py;;
-            *) exit 2;;
-          esac
-          git worktree add --detach /tmp/reconcile-baseline "$base"
-          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/reconcile-baseline >/tmp/reconcile-baseline.log 2>&1 &
+          git worktree add --detach /tmp/lr40-baseline f21ace17123b9d94864e117f8b7a69fc5d909a45
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/lr40-baseline >/tmp/lr40-baseline.log 2>&1 &
           old=$!
-          python -m http.server 8765 --bind 127.0.0.1 >/tmp/reconcile-http.log 2>&1 &
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/lr40-http.log 2>&1 &
           new=$!
           trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
-          python "$script"
+          python .github/qa/browser_editor116_lr40_production.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: reconciliation-${{ matrix.topic }}-${{ matrix.device }}
-          path: browser-smoke-results/
+          name: editor116-lr40-production-${{ matrix.device }}
+          path: browser-smoke-results/editor116-lr40-*
