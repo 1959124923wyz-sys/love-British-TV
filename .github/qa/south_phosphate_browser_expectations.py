@@ -24,7 +24,8 @@ def restore_article(article):
     t=next((t for t in f['articles'] if t['story_id']==x['id']),None)
     if t is None:return x
     def remove_one(items,key,value):
-        hits=[i for i,item in enumerate(items) if item[key]==value[key]]
+        assert key in value, (key, value)
+        hits=[i for i,item in enumerate(items) if key in item and item[key]==value[key]]
         assert len(hits)==1 and items[hits[0]]==value
         items.pop(hits[0])
     def remove_block(items,block):
