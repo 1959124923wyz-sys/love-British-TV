@@ -2,7 +2,7 @@
 import json,hashlib
 from pathlib import Path
 raw=Path('.github/qa/editor139-caribbean-evidence.json').read_bytes()
-assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='a20388036e5cc6e712efa720523527bd7400da5a'
+assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='73f79e4978ac828903b289ae99f39b355e44f4ae'
 f=json.loads(raw);ids={r['id'] for r in f['routes']}
 def checked_routes(catalog):
     routes=[r for r in catalog['routes'] if r['id'] in ids]
