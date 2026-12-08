@@ -82,7 +82,7 @@ if _mad_rows:
     ALL_IDS.add(_mad_id);SELECTED.add(_mad_id);PUBLISHED.add(_mad_id);ROUTES[_mad_id]=MAD['route']
     YEARS=sorted(set(YEARS)|{1842,1843,1844,1845,1864,1865,1866,1889})
 from rio_browser_expectations import checked_rio_routes
-from caribbean_browser_expectations import checked_routes as checked_caribbean_routes
+from joint_898_browser_expectations import checked_routes as checked_caribbean_routes
 from nauru_browser_expectations import checked_routes as checked_nauru_routes
 from banaba_browser_expectations import checked_routes as checked_banaba_routes
 # The Nauru helper checks its original Auckland record followed by the South

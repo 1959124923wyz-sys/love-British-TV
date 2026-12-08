@@ -57,7 +57,7 @@ with sync_playwright() as pw:
     banaba_ids=banaba_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
     from grenada_browser_expectations import checked_public_rows as grenada_rows
     grenada_ids=grenada_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
-    from caribbean_browser_expectations import checked_public_rows as car_rows
+    from joint_898_browser_expectations import checked_public_rows as car_rows
     car_ids=car_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
     assert [x for x in after if x['route']['id'] not in (set(ids)|nau_ids|banaba_ids|grenada_ids|car_ids)]==before
     mad=json.loads(Path('.github/qa/editor134-madras-evidence.json').read_text())['route']
