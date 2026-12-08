@@ -184,4 +184,18 @@ def expected_approved_route_calendar(baseline):
             year=int(key.rsplit('-',1)[-1])
             assert route['id'] not in snapshot['oldRoutes']
             if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    car_path=Path('.github/qa/editor139-caribbean-evidence.json')
+    if car_path.exists():
+        raw=car_path.read_bytes()
+        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='a20388036e5cc6e712efa720523527bd7400da5a'
+        car=json.loads(raw);ids={r['id'] for r in car['routes']}
+        active=[r for r in live['routes'] if r['id'] in ids]
+        if active:
+            assert active==car['routes']
+            assert [s for s in live['sources'] if s['id'] in {q['id'] for q in car['sources']}]==car['sources']
+            for route in active:
+                for key,snapshot in expected.items():
+                    year=int(key.rsplit('-',1)[-1])
+                    assert route['id'] not in snapshot['oldRoutes']
+                    if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     return expected
