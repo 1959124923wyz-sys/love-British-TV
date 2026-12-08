@@ -57,6 +57,16 @@ if _lisbon_rows:
     ALL_IDS.add('LR38-LISBON')
     SELECTED.add('LR38-LISBON');PUBLISHED.add('LR38-LISBON');ROUTES['LR38-LISBON']=LISBON['route']
     YEARS=sorted(set(YEARS)|{1792,1793,1794,1819,1820,1821,1833,1834,1835})
+import hashlib
+_mu_raw=Path('.github/qa/editor131-mauritius-evidence.json').read_bytes()
+assert hashlib.sha1(b'blob '+str(len(_mu_raw)).encode()+b'\0'+_mu_raw).hexdigest()=='308bc8951f5677019ec46752695f6be8e7a2bd44'
+MU=json.loads(_mu_raw); _mu_id=MU['route']['id']
+_mu_rows=[r for r in F['catalog']['routes'] if r['id']==_mu_id]
+if _mu_rows:
+    assert _mu_rows==[MU['route']]
+    assert [s for s in F['catalog']['sources'] if s['id'] in {q['id'] for q in MU['sources']}]==MU['sources']
+    ALL_IDS.add(_mu_id);SELECTED.add(_mu_id);PUBLISHED.add(_mu_id);ROUTES[_mu_id]=MU['route']
+    YEARS=sorted(set(YEARS)|{1833,1834,1835,1839,1842,1843,1844})
 LIVE={'routes':[r for r in F['catalog']['routes'] if r['id'] not in SELECTED]}
 OLD_IDS={r['id'] for r in LIVE['routes']}
 assert OLD_IDS==({'LR01','LR04-MADRAS','LR04-CALCUTTA'} if TARGET=='LR10' else {'LR01','LR04-MADRAS','LR04-CALCUTTA','LR10'})

@@ -25,9 +25,17 @@ for(const p of cp.execFileSync('git',['ls-files','data/stories/serial'],{encodin
  // Only the exact T26 finance/humen editorial candidate from #841 is additionally allowed.
  // Add only the exact LR04 T03 joint article; every other serial file remains byte-identical.
  if(p==='data/stories/serial/e19-t26-opium-wars-china-treaty-ports-1839-1899.json'&&read(p)!==old(p)){
-  assert.equal(cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),'e036e9ed51e962849c3a4c9d68b518635a71e2f1',p+' exact #841 T26 article');
+  // The current formal base already includes exact #879 and LR02; keep the #841 hash after checking both published increments.
+  const mu=require('./mauritius_release_expectations.cjs'),lr02=require('./lr02_release_expectations.cjs');
+  const live=read(p),orig=cp.execFileSync('git',['show','8b46ede31ca4abde5d8f47f0f1fcd7d048082def:'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
+  assert.equal(mu.hash(orig),'e036e9ed51e962849c3a4c9d68b518635a71e2f1',p+' exact #841 T26 article');
+  if(live!==orig){
+   assert.equal(mu.hash(live),'d991833aff5c9820358035456c2b18bce6484360',p+' exact formal base T26 article');
+   assert.equal(mu.hash(JSON.stringify(lr02.restoreArticle(JSON.parse(live)),null,2)+'\n'),'aa605546ea146388f1a2fb9092603ad4b8fa08d2',p+' exact #879 before LR02');
+   assert.deepEqual(lr02.t26Changed(JSON.parse(orig)),[p]);
+  }
  }else if(p==='data/stories/serial/e19-t03-indian-indenture-plantation-labour-1834-1899.json'&&read(p)!==old(p)){
-  assert.equal(cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),'44ca70d554ddeec7577a3af16cc65a7223edc447',p+' exact LR04 T03 joint article');
+  require('./mauritius_release_expectations.cjs').assertCurrentIncrement();assert.equal(require('./mauritius_release_expectations.cjs').hash(JSON.stringify(require('./mauritius_release_expectations.cjs').restoreArticle(JSON.parse(read(p))),null,2)+'\n'),'44ca70d554ddeec7577a3af16cc65a7223edc447',p+' exact LR04 T03 joint article');
  }else assertPublishedCopy(p,old(p),read(p));
 }
 assert(!('story_id' in r)&&!('story_entry_event_id' in r)&&!('port_calls' in r));

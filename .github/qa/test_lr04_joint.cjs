@@ -1,8 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),c=require('../../js/long-route-contract.js');
 const get=p=>JSON.parse(fs.readFileSync(p,'utf8')),base='8b46ede31ca4abde5d8f47f0f1fcd7d048082def',old=p=>JSON.parse(cp.execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}));
-const path='data/long-running-routes.json',ap='data/stories/serial/e19-t03-indian-indenture-plantation-labour-1834-1899.json',d=get(path),b=old(path),a=get(ap),o=old(ap);
-c.validate(d);assert.deepEqual(d.routes.slice(0,b.routes.length),b.routes);assert.deepEqual(d.sources.slice(0,b.sources.length),b.sources);
+const path='data/long-running-routes.json',ap='data/stories/serial/e19-t03-indian-indenture-plantation-labour-1834-1899.json',d=get(path),b=old(path),a=require('../../scripts/mauritius_release_expectations.cjs').restoreArticle(get(ap)),o=old(ap);
+require('../../scripts/mauritius_release_expectations.cjs').assertCurrentIncrement();c.validate(d);assert.deepEqual(d.routes.slice(0,b.routes.length),b.routes);assert.deepEqual(d.sources.slice(0,b.sources.length),b.sources);
 const spec={'LR04-MADRAS':[[1860,1864,1878,1896,1897,1898],'T03-20','E19-T03-1860-TRURO',6],'LR04-CALCUTTA':[[1860,1864,1874,1878,1884,1896,1897,1898,1899],'T03-21','E19-T03-1860-BELVEDERE',11]};
 const original=require('../../scripts/lr10_release_expectations.cjs').restoreCatalog(d);
 assert.deepEqual(original.routes.slice(b.routes.length).map(r=>r.id),Object.keys(spec));
@@ -18,5 +18,5 @@ assert.deepEqual(tokens(a),tokens(o));assert.equal(tokens(a).length,32);assert.e
 assert.deepEqual(a.sections.map(s=>[s.id,s.paragraphs.length]),o.sections.map(s=>[s.id,s.paragraphs.length]));
 for(const s of a.sections)if(!['T03-20','T03-21','T03-22','T03-23'].includes(s.id))assert.deepEqual(s,o.sections.find(q=>q.id===s.id));
 assert.deepEqual(get('data/stories/serial/index.json'),old('data/stories/serial/index.json'));
-assert.equal(cp.execFileSync('git',['hash-object',ap],{encoding:'utf8'}).trim(),'44ca70d554ddeec7577a3af16cc65a7223edc447');
+assert.equal(require('../../scripts/mauritius_release_expectations.cjs').hash(JSON.stringify(a,null,2)+'\n'),'44ca70d554ddeec7577a3af16cc65a7223edc447');
 (async()=>{await c.verifySections(d,async p=>({ok:true,json:async()=>get(p)}));console.log('PASS LR04: 2 routes, 15 route-years, 17 observations; original LR01, T03 anchors, index unchanged; 10 negative cases');})().catch(e=>{console.error(e);process.exitCode=1;});
