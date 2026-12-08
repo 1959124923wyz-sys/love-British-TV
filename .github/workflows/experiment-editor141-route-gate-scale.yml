@@ -1,0 +1,46 @@
+name: Editor141 isolated full-scale route gate benchmark
+on:
+  push:
+    branches: [experiment/editor141-route-gate-scale-20261208]
+    paths:
+      - '.github/workflows/experiment-editor141-route-gate-scale.yml'
+      - 'experiments/editor141-route-gate-scale.py'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original pinned tools once
+        run: |
+          python3 -m pip install --quiet playwright==1.51.0 basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python3 -m playwright install --with-deps chromium
+      - name: Fixed baseline and original static inventory and coast checks once
+        run: |
+          set -euo pipefail
+          git worktree add --detach /tmp/editor141-atlas 05b914d2886c803e1edd69a5a50ff78b007ee966
+          mkdir -p "$GITHUB_WORKSPACE/experiment-evidence"
+          cd /tmp/editor141-atlas
+          node scripts/public_route_inventory.cjs | tee "$GITHUB_WORKSPACE/experiment-evidence/inventory.log"
+          python3 scripts/public_route_release_gate.py | tee "$GITHUB_WORKSPACE/experiment-evidence/static-audit.log"
+      - name: Same runner original serial versus independent parallel browsers
+        run: |
+          set -euo pipefail
+          cd /tmp/editor141-atlas
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$GITHUB_WORKSPACE/experiment-evidence/http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          python3 "$GITHUB_WORKSPACE/experiments/editor141-route-gate-scale.py" "$GITHUB_WORKSPACE/experiment-evidence"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor141-full-scale-route-benchmark
+          path: experiment-evidence/
+          if-no-files-found: error
