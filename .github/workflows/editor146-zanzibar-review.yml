@@ -1,0 +1,70 @@
+name: Editor146 Zanzibar pending independent review
+on:
+  pull_request:
+    paths:
+      - 'data/stories/serial/e20-t048-zanzibar-clove-docks-protectorate-1900-1964.json'
+      - 'research/20c/T048_EVIDENCE_REGISTER.json'
+      - 'research/20c/EDITOR146_ZANZIBAR_CLOVE_ROUTES_CANDIDATE.json'
+      - '.github/qa/*editor146_zanzibar*'
+      - '.github/workflows/editor146-zanzibar-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact-and-water:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: node .github/qa/test_editor146_zanzibar_article.cjs
+      - run: node .github/qa/prepare_editor146_zanzibar_hypothetical.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python .github/qa/audit_editor146_zanzibar_water.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor146-zanzibar-water
+          path: browser-smoke-results/editor146-zanzibar-water.json
+  real-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          projection=$(mktemp -d /tmp/editor146-zanzibar-hypothetical-XXXXXX)
+          git archive HEAD | tar -x -C "$projection"
+          node .github/qa/prepare_editor146_zanzibar_hypothetical.cjs "$projection"
+          python -m http.server 8766 --bind 127.0.0.1 --directory "$PWD" >/tmp/zanzibar-preview.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$projection" >/tmp/zanzibar-hypothetical.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true; rm -rf "$projection"' EXIT
+          python .github/qa/browser_editor146_zanzibar_hypothetical.py
+          git diff --exit-code -- data js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor146-zanzibar-hypothetical-${{ matrix.device }}
+          path: browser-smoke-results/editor146-*

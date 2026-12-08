@@ -1,0 +1,891 @@
+{
+  "schema": "editor146-zanzibar-isolated-route-evidence-v1",
+  "baseline": "28b9a74e06c9637c692b697addbd42efbc136bbe",
+  "article_review_sha": "a78fdd23edcb9046fa882be3995051e70d78f1db",
+  "publication_status": "research_only",
+  "publication_approval": false,
+  "article_path": "data/stories/serial/e20-t048-zanzibar-clove-docks-protectorate-1900-1964.json",
+  "catalog_path": "data/long-running-routes.json",
+  "story_id": "E20-T048-ZANZIBAR-CLOVE-DOCKS-PROTECTORATE-1900-1964",
+  "section_id": "e20-t048-1",
+  "origin_event": "E20-T048-COUNC26",
+  "origin_year": 1926,
+  "years": [
+    1913,
+    1914,
+    1915,
+    1916,
+    1917
+  ],
+  "old_active": {
+    "1913": [],
+    "1914": [],
+    "1915": [],
+    "1916": [],
+    "1917": []
+  },
+  "sources": [
+    {
+      "id": "LR146-ZANZIBAR-SLEITH",
+      "publisher": "Union of South Africa, Department of Mines and Industries",
+      "title": "T. Sleith, Report on Trade Conditions in British East Africa, Uganda and Zanzibar (1919), U.G. 35–19",
+      "label": "南非联邦矿业与工业部｜Sleith贸易报告（1919）",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Report_on_trade_conditions_in_British_East_Africa%2C_Uganda_and_Zanzibar_%28IA_reportontradecon00sout%29.pdf#page=91",
+      "access": "印58–59页（PDF88、91页），出口税、生产与1913—1917年丁香目的地出口量"
+    }
+  ],
+  "routes": [
+    {
+      "id": "LR146-ZANZIBAR-UK",
+      "year": 1913,
+      "start_year": 1913,
+      "end_year": 1917,
+      "valid_years": [
+        1913,
+        1914,
+        1915,
+        1916,
+        1917
+      ],
+      "route_scope": "long-running",
+      "publication_review": "research_only",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "丁香贸易｜桑给巴尔 → 英国",
+      "date_label": "1913、1914、1915、1916、1917年",
+      "coords": [
+        [
+          -6,
+          40.5
+        ],
+        [
+          50,
+          -6.5
+        ]
+      ],
+      "endpoint_labels": [
+        "桑给巴尔保护国出口区域外海",
+        "英国西南外海贸易区"
+      ],
+      "endpoint_confidence": "Sleith按目的地区统计丁香出口量；两端为区域外海参照。",
+      "endpoint_geography": [
+        {
+          "name": "Zanzibar Protectorate",
+          "scope": "region",
+          "label": "桑给巴尔保护国出口区域外海",
+          "coords": [
+            -6,
+            40.5
+          ]
+        },
+        {
+          "name": "United Kingdom",
+          "scope": "region",
+          "label": "英国西南外海贸易区",
+          "coords": [
+            50,
+            -6.5
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            -6,
+            40.5
+          ],
+          [
+            -11,
+            42
+          ],
+          [
+            -17,
+            42
+          ],
+          [
+            -24,
+            39
+          ],
+          [
+            -32,
+            32
+          ],
+          [
+            -38,
+            25
+          ],
+          [
+            -38,
+            15
+          ],
+          [
+            -29,
+            2
+          ],
+          [
+            -10,
+            -10
+          ],
+          [
+            8,
+            -24
+          ],
+          [
+            25,
+            -27
+          ],
+          [
+            40,
+            -15
+          ],
+          [
+            48,
+            -9
+          ],
+          [
+            50,
+            -6.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR146-ZANZIBAR-SLEITH"
+      ],
+      "exploitation_mechanism": "温古贾与奔巴种植者和劳动者生产丁香，商人通过收购、融资及海外销售获得收入；英国保护体制下的行政机构从丁香出口征税。",
+      "note": "1913—1917年，桑给巴尔丁香出口统计连续列有英国市场。1913年出口量为1,405 Tons，1917年为1,557 Tons。丁香的海外销售连接两岛生产、贸易商和保护国财政。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1913,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1913年，U.G. 35–19，印59页（PDF91页），United Kingdom / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 1405,
+          "unit": "Tons"
+        },
+        {
+          "year": 1914,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1914年，U.G. 35–19，印59页（PDF91页），United Kingdom / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 1394,
+          "unit": "Tons"
+        },
+        {
+          "year": 1915,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1915年，U.G. 35–19，印59页（PDF91页），United Kingdom / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 3427,
+          "unit": "Tons"
+        },
+        {
+          "year": 1916,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1916年，U.G. 35–19，印59页（PDF91页），United Kingdom / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 3061,
+          "unit": "Tons"
+        },
+        {
+          "year": 1917,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1917年，U.G. 35–19，印59页（PDF91页），United Kingdom / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 1557,
+          "unit": "Tons"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T048-ZANZIBAR-CLOVE-DOCKS-PROTECTORATE-1900-1964",
+          "section_id": "e20-t048-1",
+          "year": 1913
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional schematic offshore connection only; no ship position, specific berth, intermediate call or historical track. Export destination totals, not arrival or vessel counts. Germany 1915–17 blank entries do not activate routes.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR146-ZANZIBAR-INDIA",
+      "year": 1913,
+      "start_year": 1913,
+      "end_year": 1917,
+      "valid_years": [
+        1913,
+        1914,
+        1915,
+        1916,
+        1917
+      ],
+      "route_scope": "long-running",
+      "publication_review": "research_only",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "丁香贸易｜桑给巴尔 → 英属印度",
+      "date_label": "1913、1914、1915、1916、1917年",
+      "coords": [
+        [
+          -5.5,
+          40.7
+        ],
+        [
+          12,
+          72.8
+        ]
+      ],
+      "endpoint_labels": [
+        "桑给巴尔保护国出口区域外海",
+        "印度西岸外海贸易区"
+      ],
+      "endpoint_confidence": "Sleith按目的地区统计丁香出口量；两端为区域外海参照。",
+      "endpoint_geography": [
+        {
+          "name": "Zanzibar Protectorate",
+          "scope": "region",
+          "label": "桑给巴尔保护国出口区域外海",
+          "coords": [
+            -5.5,
+            40.7
+          ]
+        },
+        {
+          "name": "India",
+          "scope": "region",
+          "label": "印度西岸外海贸易区",
+          "coords": [
+            12,
+            72.8
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            -5.5,
+            40.7
+          ],
+          [
+            -1,
+            49
+          ],
+          [
+            5,
+            60
+          ],
+          [
+            12,
+            72.8
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR146-ZANZIBAR-SLEITH"
+      ],
+      "exploitation_mechanism": "温古贾与奔巴种植者和劳动者生产丁香，商人通过收购、融资及海外销售获得收入；英国保护体制下的行政机构从丁香出口征税。",
+      "note": "1913—1917年，桑给巴尔丁香出口统计连续列有英属印度市场。1913年出口量为2,864 Tons，1917年为4,355 Tons。丁香的海外销售连接两岛生产、贸易商和保护国财政。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1913,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1913年，U.G. 35–19，印59页（PDF91页），India / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "India",
+              "scope": "region"
+            }
+          ],
+          "value": 2864,
+          "unit": "Tons"
+        },
+        {
+          "year": 1914,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1914年，U.G. 35–19，印59页（PDF91页），India / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "India",
+              "scope": "region"
+            }
+          ],
+          "value": 3327,
+          "unit": "Tons"
+        },
+        {
+          "year": 1915,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1915年，U.G. 35–19，印59页（PDF91页），India / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "India",
+              "scope": "region"
+            }
+          ],
+          "value": 5015,
+          "unit": "Tons"
+        },
+        {
+          "year": 1916,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1916年，U.G. 35–19，印59页（PDF91页），India / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "India",
+              "scope": "region"
+            }
+          ],
+          "value": 4067,
+          "unit": "Tons"
+        },
+        {
+          "year": 1917,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1917年，U.G. 35–19，印59页（PDF91页），India / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "India",
+              "scope": "region"
+            }
+          ],
+          "value": 4355,
+          "unit": "Tons"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T048-ZANZIBAR-CLOVE-DOCKS-PROTECTORATE-1900-1964",
+          "section_id": "e20-t048-1",
+          "year": 1913
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional schematic offshore connection only; no ship position, specific berth, intermediate call or historical track. Export destination totals, not arrival or vessel counts. Germany 1915–17 blank entries do not activate routes.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR146-ZANZIBAR-USA",
+      "year": 1913,
+      "start_year": 1913,
+      "end_year": 1917,
+      "valid_years": [
+        1913,
+        1914,
+        1915,
+        1916,
+        1917
+      ],
+      "route_scope": "long-running",
+      "publication_review": "research_only",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "丁香贸易｜桑给巴尔 → 美国",
+      "date_label": "1913、1914、1915、1916、1917年",
+      "coords": [
+        [
+          -6.5,
+          40.6
+        ],
+        [
+          38,
+          -72
+        ]
+      ],
+      "endpoint_labels": [
+        "桑给巴尔保护国出口区域外海",
+        "美国东岸外海贸易区"
+      ],
+      "endpoint_confidence": "Sleith按目的地区统计丁香出口量；两端为区域外海参照。",
+      "endpoint_geography": [
+        {
+          "name": "Zanzibar Protectorate",
+          "scope": "region",
+          "label": "桑给巴尔保护国出口区域外海",
+          "coords": [
+            -6.5,
+            40.6
+          ]
+        },
+        {
+          "name": "United States of America",
+          "scope": "region",
+          "label": "美国东岸外海贸易区",
+          "coords": [
+            38,
+            -72
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            -6.5,
+            40.6
+          ],
+          [
+            -11,
+            41.6
+          ],
+          [
+            -17,
+            41.6
+          ],
+          [
+            -24,
+            38.5
+          ],
+          [
+            -33,
+            31
+          ],
+          [
+            -39,
+            24
+          ],
+          [
+            -39,
+            13
+          ],
+          [
+            -29,
+            -5
+          ],
+          [
+            -10,
+            -25
+          ],
+          [
+            10,
+            -40
+          ],
+          [
+            26,
+            -55
+          ],
+          [
+            38,
+            -72
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR146-ZANZIBAR-SLEITH"
+      ],
+      "exploitation_mechanism": "温古贾与奔巴种植者和劳动者生产丁香，商人通过收购、融资及海外销售获得收入；英国保护体制下的行政机构从丁香出口征税。",
+      "note": "1913—1917年，桑给巴尔丁香出口统计连续列有美国市场。1913年出口量为881 Tons，1917年为812 Tons。丁香的海外销售连接两岛生产、贸易商和保护国财政。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1913,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1913年，U.G. 35–19，印59页（PDF91页），United States of America / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "United States of America",
+              "scope": "region"
+            }
+          ],
+          "value": 881,
+          "unit": "Tons"
+        },
+        {
+          "year": 1914,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1914年，U.G. 35–19，印59页（PDF91页），United States of America / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "United States of America",
+              "scope": "region"
+            }
+          ],
+          "value": 1562,
+          "unit": "Tons"
+        },
+        {
+          "year": 1915,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1915年，U.G. 35–19，印59页（PDF91页），United States of America / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "United States of America",
+              "scope": "region"
+            }
+          ],
+          "value": 2006,
+          "unit": "Tons"
+        },
+        {
+          "year": 1916,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1916年，U.G. 35–19，印59页（PDF91页），United States of America / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "United States of America",
+              "scope": "region"
+            }
+          ],
+          "value": 975,
+          "unit": "Tons"
+        },
+        {
+          "year": 1917,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1917年，U.G. 35–19，印59页（PDF91页），United States of America / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "United States of America",
+              "scope": "region"
+            }
+          ],
+          "value": 812,
+          "unit": "Tons"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T048-ZANZIBAR-CLOVE-DOCKS-PROTECTORATE-1900-1964",
+          "section_id": "e20-t048-1",
+          "year": 1913
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional schematic offshore connection only; no ship position, specific berth, intermediate call or historical track. Export destination totals, not arrival or vessel counts. Germany 1915–17 blank entries do not activate routes.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR146-ZANZIBAR-GERMANY",
+      "year": 1913,
+      "start_year": 1913,
+      "end_year": 1914,
+      "valid_years": [
+        1913,
+        1914
+      ],
+      "route_scope": "long-running",
+      "publication_review": "research_only",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "丁香贸易｜桑给巴尔 → 德国",
+      "date_label": "1913、1914年",
+      "coords": [
+        [
+          -5.8,
+          40.6
+        ],
+        [
+          54.8,
+          7.2
+        ]
+      ],
+      "endpoint_labels": [
+        "桑给巴尔保护国出口区域外海",
+        "德国北海外海贸易区"
+      ],
+      "endpoint_confidence": "Sleith按目的地区统计丁香出口量；两端为区域外海参照。",
+      "endpoint_geography": [
+        {
+          "name": "Zanzibar Protectorate",
+          "scope": "region",
+          "label": "桑给巴尔保护国出口区域外海",
+          "coords": [
+            -5.8,
+            40.6
+          ]
+        },
+        {
+          "name": "Germany",
+          "scope": "region",
+          "label": "德国北海外海贸易区",
+          "coords": [
+            54.8,
+            7.2
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            -5.8,
+            40.6
+          ],
+          [
+            -11,
+            42.5
+          ],
+          [
+            -17,
+            42.7
+          ],
+          [
+            -24,
+            40
+          ],
+          [
+            -33,
+            33
+          ],
+          [
+            -40,
+            26
+          ],
+          [
+            -40,
+            17
+          ],
+          [
+            -29,
+            2
+          ],
+          [
+            -14,
+            -15
+          ],
+          [
+            5,
+            -28
+          ],
+          [
+            28,
+            -33
+          ],
+          [
+            45,
+            -35
+          ],
+          [
+            57,
+            -16
+          ],
+          [
+            63,
+            -8
+          ],
+          [
+            63,
+            2
+          ],
+          [
+            57,
+            5
+          ],
+          [
+            54.8,
+            7.2
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR146-ZANZIBAR-SLEITH"
+      ],
+      "exploitation_mechanism": "温古贾与奔巴种植者和劳动者生产丁香，商人通过收购、融资及海外销售获得收入；英国保护体制下的行政机构从丁香出口征税。",
+      "note": "1913—1914年，桑给巴尔丁香出口统计连续列有德国市场。1913年出口量为1,900 Tons，1914年为864 Tons。丁香的海外销售连接两岛生产、贸易商和保护国财政。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1913,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1913年，U.G. 35–19，印59页（PDF91页），Germany / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "Germany",
+              "scope": "region"
+            }
+          ],
+          "value": 1900,
+          "unit": "Tons"
+        },
+        {
+          "year": 1914,
+          "kind": "trade_exports",
+          "source_id": "LR146-ZANZIBAR-SLEITH",
+          "locator": "1914年，U.G. 35–19，印59页（PDF91页），Germany / Tons",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "Germany",
+              "scope": "region"
+            }
+          ],
+          "value": 864,
+          "unit": "Tons"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T048-ZANZIBAR-CLOVE-DOCKS-PROTECTORATE-1900-1964",
+          "section_id": "e20-t048-1",
+          "year": 1913
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional schematic offshore connection only; no ship position, specific berth, intermediate call or historical track. Export destination totals, not arrival or vessel counts. Germany 1915–17 blank entries do not activate routes.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    }
+  ],
+  "limitations": [
+    "独立正文终审未确认。候选四线不进入正式目录，原专题public_preview不变。",
+    "Sleith印59页Tons栏：德国1915–17为空，无记录不激活。1931–33表留待另核。",
+    "只记录区域出口目的地，航线为避陆虚线示意，未确定个船或实际泊位。"
+  ]
+}
