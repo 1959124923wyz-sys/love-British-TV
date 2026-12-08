@@ -30,6 +30,16 @@ if _mu_rows:
     assert [s for s in F['catalog']['sources'] if s['id'] in {q['id'] for q in MU['sources']}]==MU['sources']
     ALL_IDS.add(_mu_id);SELECTED.add(_mu_id);PUBLISHED.add(_mu_id);ROUTES[_mu_id]=MU['route']
     YEARS=sorted(set(YEARS)|{1833,1834,1835,1839,1842,1843,1844})
+import hashlib
+_bom_raw=Path('.github/qa/editor132-bombay-evidence.json').read_bytes()
+assert hashlib.sha1(b'blob '+str(len(_bom_raw)).encode()+b'\0'+_bom_raw).hexdigest()=='711f033a4f82f9f3248b1a2a90a1f9cf626c6834'
+BOM=json.loads(_bom_raw); _bom_id=BOM['route']['id']
+_bom_rows=[r for r in F['catalog']['routes'] if r['id']==_bom_id]
+if _bom_rows:
+    assert _bom_rows==[BOM['route']]
+    assert [s for s in F['catalog']['sources'] if s['id'] in {q['id'] for q in BOM['sources']}]==BOM['sources']
+    ALL_IDS.add(_bom_id);SELECTED.add(_bom_id);PUBLISHED.add(_bom_id);ROUTES[_bom_id]=BOM['route']
+    YEARS=sorted(set(YEARS)|{1833,1834,1835,1838,1839,1842,1843,1844})
 LIVE={'routes':[r for r in F['catalog']['routes'] if r['id'] not in SELECTED]}
 OLD_IDS={r['id'] for r in LIVE['routes']}
 assert OLD_IDS==PUBLISHED-SELECTED

@@ -57,7 +57,15 @@ with sync_playwright() as pw:
     load(new,1834)
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    assert [x for x in after if x['route']['id']!=rid]==before
+    import hashlib
+    raw=Path('.github/qa/editor132-bombay-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='711f033a4f82f9f3248b1a2a90a1f9cf626c6834'
+    bom=json.loads(raw); bid=bom['route']['id']
+    extra=[x for x in after if x['route']['id']==bid]
+    if extra:
+      assert extra==[{'year':1834,'mode':'rolling4','route':bom['route']}]
+      assert [s for s in ctx.request.get(new+'data/long-running-routes.json').json()['sources'] if s['id'] in {q['id'] for q in bom['sources']}]==bom['sources']
+    assert [x for x in after if x['route']['id'] not in {rid,bid}]==before
     assert [x['route'] for x in after if x['route']['id']==rid]==[r]
     assert ctx.request.get(new+'data/long-running-routes.json').json()==json.loads(Path('data/long-running-routes.json').read_text(encoding='utf8'))
     assert ctx.request.get(new+f['article_file']).json()==json.loads(Path(f['article_file']).read_text(encoding='utf8'))

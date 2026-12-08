@@ -84,6 +84,16 @@ with sync_playwright() as pw:
             live=ctx.request.get('http://127.0.0.1:8765/data/long-running-routes.json').json()
             assert [x for x in live['sources'] if x['id'] in {q['id'] for q in mu['sources']}]==mu['sources']
             added.add(mid)
+        raw=Path('.github/qa/editor132-bombay-evidence.json').read_bytes()
+        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='711f033a4f82f9f3248b1a2a90a1f9cf626c6834'
+        bom=json.loads(raw); bid=bom['route']['id']
+        extra=[x for x in cat if x['route']['id']==bid]
+        if extra:
+            assert not any(x['route']['id']==bid for x in old)
+            assert extra==[{'year':1834,'mode':'rolling4','route':bom['route']}]
+            live=ctx.request.get('http://127.0.0.1:8765/data/long-running-routes.json').json()
+            assert [x for x in live['sources'] if x['id'] in {q['id'] for q in bom['sources']}]==bom['sources']
+            added.add(bid)
         assert old==[x for x in cat if x['route']['id'] not in added]
         assert sum(x['route']['id']=='LR02' for x in cat)==1
         assert p.evaluate("matchMedia('(pointer:coarse)').matches")==TOUCH
