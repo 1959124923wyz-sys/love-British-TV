@@ -59,7 +59,7 @@ with sync_playwright() as pw:
     after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     import hashlib
     raw=Path('.github/qa/editor134-madras-evidence.json').read_bytes()
-    assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='6f26c8b7ed1a2f114eb7ed443af9f24968911553'
+    assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='9398bc728fa6cbc46a3aae48d0d19901f758a96d'
     mad=json.loads(raw);mid=mad['route']['id']
     extra=[x for x in after if x['route']['id']==mid]
     if extra:

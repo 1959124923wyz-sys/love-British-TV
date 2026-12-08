@@ -39,12 +39,17 @@ with sync_playwright() as pw:
     assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==2
     rows=p.locator('#dossierBody details.source-details').filter(has=p.locator('summary',has_text='同期记录')).locator('li').all_text_contents()
     assert len(rows)==2 and all(str(o['year'])+'年 · '+str(o['value'])+'条到港记录' in row and o['source_id'] in row for o,row in zip(r['annual_records'],rows)),rows
+    assert all(o['locator'] in row for o,row in zip(r['annual_records'],rows)),rows
+    archive=p.locator('#dossierBody').inner_text()
+    assert '两年档案分别记录至少1艘、3艘抵岛船舶。' in archive
+    assert all(t not in archive for t in ('1844年具体离港日未核','非年度总船次或总人数','非全年总数','均为档案记录下限')),archive
     return q
  def section(x):
     sid=r['story_links'][0]['story_id'];ss=x['section_id']
     p.locator(f'.major-story-article[data-story-id="{sid}"]').wait_for(state='visible')
     p.wait_for_function("s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}",arg=ss)
     assert all(t in p.locator('#story-section-'+ss).inner_text() for t in x['paragraphs'])
+    if ss=='T03-18':assert '该船具体登陆地点尚未确定。' not in p.locator('#story-section-'+ss).inner_text()
  def story_return(x,y):
     sid=r['story_links'][0]['story_id'];ss=x['section_id']
     click(f'[data-long-route-id="{rid}"][data-long-route-story="{sid}"][data-long-route-section="{ss}"]')
