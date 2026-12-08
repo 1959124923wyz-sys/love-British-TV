@@ -1,0 +1,977 @@
+{
+  "status": "reviewed_evidence_pending_real_browser_release_qa",
+  "baseline": "8b9535b546c24280410cc87b85ed37e387df4683",
+  "catalog_path": "data/long-running-routes.json",
+  "catalog_blob": "34556f758e44e36b0c39eb660ebbd0429de31ac6",
+  "article_path": "data/stories/serial/e6-t08-jamaica-conquest-maroons.json",
+  "article_blob": "f4ff454ade138db3423983be59f4b82076d2a927",
+  "baseline_routes": 51,
+  "baseline_sources": 217,
+  "baseline_article_sources": 22,
+  "baseline_article_sections": 14,
+  "baseline_article_claims": 15,
+  "section_id": "law-1696",
+  "baseline_section": {
+    "id": "law-1696",
+    "heading": "十三、1696年：奴役治理法与逃亡者的持续抵抗",
+    "period_start_year": 1696,
+    "period_end_year": 1696,
+    "source_keys": [
+      "JM10",
+      "JM01",
+      "LR09-SV-20188",
+      "LR09-SV-21183",
+      "LR09-SV-90128",
+      "LR09-SV-80405",
+      "LR09-BR48",
+      "LR09-BR19",
+      "LR09-BR203"
+    ],
+    "paragraphs": [
+      "1696年，[[1690S-E090|牙买加殖民立法机关再次制定出入许可、拘押和惩治逃亡者的条例]]。这次修订要求对被奴役者日常行动实施票证控制，并详述若干治安、关押与粮地管理措施。",
+      "法律对逃亡者与所谓叛乱者的恐惧反复出现，说明殖民种植园秩序仍面临持久的反抗。牙买加国家图书馆强调，山区马龙通过隐蔽居住、突袭、快速撤离等方式保持自主；但其17世纪具体营地的准确地籍尚不能从这些概述文本复原。",
+      "同一份法条既有严厉限制，也有少量表面上保障饮食、衣物的措辞。这不代表被奴役者可以自由选举立法机关或能够对侵害获得平等司法保护。应同时阅读条文设下的惩罚权与财产补偿对象，而不能截取单一保护条款为奴役制度辩护。",
+      "1696年奴役治理法颁布后，英国商人继续从非洲海岸向牙买加输入被奴役者。Samuel and Margaret号1699年出航，1700年7月9日抵岛，购人地为New Calabar；Dolphin号1704年出航，1705年11月7日抵牙买加。1744年Pardoe号抵Kingston，1799年出航的Bacchus号于1800年4月27日抵Montego Bay，三艘后者的购人地均记作Calabar。",
+      "布里斯托尔船员册保存的Indian Queen、King David和Levant航次也记录了Old Calabar或New Calabar的贸易以及在牙买加出售被奴役者的活动。跨海贩运为种植园扩张提供强制劳动力，奴役法又限制被迫迁来的人离开庄园。逃亡者、马龙社群及其他岛内居民有各自的历史和行动。"
+    ]
+  },
+  "years": [
+    1754,
+    1788,
+    1789,
+    1790
+  ],
+  "local_water": {
+    "mask": "GSHHS-intermediate basemap-data 2.0.0",
+    "edges": 60,
+    "land_overlap_m": 0,
+    "other_mask": "pending"
+  },
+  "scope_notes": "Earlier Reid fixture remains in prior commit only. Use 1754 clearance, TSK22/11 actual arrivals, and Jemmy actual arrival; not annual port totals. No production release pending dual-device QA.",
+  "sources": [
+    {
+      "id": "LR143-JM-BOWETT-1754",
+      "publisher": "Regional Furniture Society",
+      "title": "Adam Bowett, The Jamaica Trade, Gillow and the Use of Mahogany in the Eighteenth Century (1998), Fig. 2, p.17; CO 142/16",
+      "label": "Bowett｜1754金斯敦清关，印17页图2",
+      "url": "https://regionalfurnituresociety.org/wp-content/uploads/2013/03/the-jamaica-trade-gillow-and-the-use-of-mahogany-in-the-eighteenth-century-adam-bowett.pdf#page=4",
+      "access": "印17页图2影像已读；据CO142/16，离港目的地与个船糖货，非到港或全年合计。"
+    },
+    {
+      "id": "LR143-JM-TSK-BRISTOL",
+      "publisher": "Glasgow City Archives",
+      "title": "Ship arrivals & sales of sugar and rum, 1788–1790, TSK 22 11, Bristol",
+      "label": "格拉斯哥市档｜TSK22/11，布里斯托尔",
+      "url": "https://www.glasgowlife.org.uk/media/2931/tsk-22-11-new.pdf#page=6",
+      "access": "PDF6页原账影像；Hampden糖货到港栏，销售日期另列。"
+    },
+    {
+      "id": "LR143-JM-TSK-LONDON",
+      "publisher": "Glasgow City Archives",
+      "title": "Ship arrivals & sales of sugar and rum, 1788–1790, TSK 22 11, London",
+      "label": "格拉斯哥市档｜TSK22/11，伦敦",
+      "url": "https://www.glasgowlife.org.uk/media/2931/tsk-22-11-new.pdf#page=5",
+      "access": "PDF5、9页原账影像；Frontier糖货到港栏，Hampden朗姆另列。"
+    },
+    {
+      "id": "LR143-JM-TSK-GLASGOW",
+      "publisher": "Glasgow City Archives",
+      "title": "Ship arrivals & sales of sugar and rum, 1788–1790, TSK 22 11, Glasgow",
+      "label": "格拉斯哥市档｜TSK22/11，格拉斯哥",
+      "url": "https://www.glasgowlife.org.uk/media/2931/tsk-22-11-new.pdf#page=2",
+      "access": "PDF2、7页原账影像；Hampden糖货到港栏，地区账名。"
+    },
+    {
+      "id": "LR143-JM-JEMMY",
+      "publisher": "Liverpool Nautical Research Society",
+      "title": "Transactions, New Series Vol. 7 (1952–53), p.40",
+      "label": "利物浦航运研究学会｜Jemmy，印40页",
+      "url": "https://liverpoolmaritimesociety.org/wp-content/uploads/2019/03/Transactions-New-Vol-07-1952-53.pdf#page=44",
+      "access": "印40页影像已读；据Bostock通信，1790年7月15日实际抵利物浦。"
+    },
+    {
+      "id": "LR143-JM-ESTATES",
+      "publisher": "Glasgow Life",
+      "title": "Legacies of Slavery and Empire: Glasgow Plantation Owners in Jamaica",
+      "label": "Glasgow Life｜牙买加糖园与奴役",
+      "url": "https://www.glasgowlife.org.uk/museums/glasgow-life-museums-blogs/legacies-of-slavery-and-empire/glasgow-plantation-owners-in-jamaica",
+      "access": "机构公开全文；Stirling家族在牙买加的Hampden与Frontier庄园及奴役劳动。"
+    },
+    {
+      "id": "LR143-BRISTOL-LABOUR",
+      "publisher": "PortCities Bristol",
+      "title": "The year's work",
+      "label": "布里斯托尔博物馆｜糖园劳动与加工",
+      "url": "https://www.discoveringbristol.org.uk/slavery/routes/places-involved/west-indies/years-work/",
+      "access": "机构公开说明；种植、切割、压榨、煮糖、海运和精炼。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "LR143-JAMAICA-BRISTOL",
+      "year": 1754,
+      "start_year": 1754,
+      "end_year": 1789,
+      "valid_years": [
+        1754,
+        1788,
+        1789
+      ],
+      "route_scope": "long-running",
+      "publication_review": "research_only",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "糖贸易｜牙买加 → 布里斯托尔",
+      "date_label": "1754、1788、1789年（清关或到港记录）",
+      "coords": [
+        [
+          17.55,
+          -76.8
+        ],
+        [
+          51.2,
+          -4.9
+        ]
+      ],
+      "endpoint_labels": [
+        "牙买加岛外海",
+        "布里斯托尔湾外海"
+      ],
+      "endpoint_confidence": "清关目的地区域或实际糖货到港记录；外海锚点为地域参照。",
+      "endpoint_geography": [
+        {
+          "name": "Jamaica",
+          "scope": "island",
+          "label": "牙买加岛外海",
+          "coords": [
+            17.55,
+            -76.8
+          ]
+        },
+        {
+          "name": "Bristol",
+          "scope": "region",
+          "label": "布里斯托尔湾外海",
+          "coords": [
+            51.2,
+            -4.9
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            17.55,
+            -76.8
+          ],
+          [
+            18.2,
+            -75.5
+          ],
+          [
+            19.3,
+            -74.8
+          ],
+          [
+            20.5,
+            -73.8
+          ],
+          [
+            21,
+            -72.2
+          ],
+          [
+            21.8,
+            -70
+          ],
+          [
+            23,
+            -69
+          ],
+          [
+            29,
+            -57
+          ],
+          [
+            36,
+            -43
+          ],
+          [
+            43,
+            -26
+          ],
+          [
+            48.7,
+            -12
+          ],
+          [
+            50,
+            -7.5
+          ],
+          [
+            51.2,
+            -4.9
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR143-JM-BOWETT-1754",
+        "LR143-JM-TSK-BRISTOL",
+        "LR143-JM-ESTATES",
+        "LR143-BRISTOL-LABOUR"
+      ],
+      "exploitation_mechanism": "牙买加糖园依赖被奴役者的种植、收割、压榨及煮糖劳动；庄园主、英国商人、航运与炼糖业通过糖货生产、运输、加工和销售取得收入。",
+      "note": "1754年Sally号载150大桶糖自金斯敦清关，目的地布里斯托尔；Hampden庄园1788年有20大桶糖抵达布里斯托尔，1789年另有两批各10大桶糖到港。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1754,
+          "kind": "trade_exports",
+          "source_id": "LR143-JM-BOWETT-1754",
+          "locator": "1754年，Bowett印17页图2（CO142/16），Sally号自金斯敦清关；个船糖货150大桶，目的港登记。",
+          "value": 150,
+          "unit": "大桶糖（个船清关）",
+          "endpoints": [
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            },
+            {
+              "name": "Bristol",
+              "scope": "region"
+            }
+          ]
+        },
+        {
+          "year": 1788,
+          "kind": "port_arrivals",
+          "source_id": "LR143-JM-TSK-BRISTOL",
+          "locator": "1788年，TSK22/11 PDF6页，Hampden糖货20大桶；9月到港栏，单船。",
+          "value": 1,
+          "unit": "recorded_arrivals",
+          "endpoints": [
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            },
+            {
+              "name": "Bristol",
+              "scope": "region"
+            }
+          ]
+        },
+        {
+          "year": 1789,
+          "kind": "port_arrivals",
+          "source_id": "LR143-JM-TSK-BRISTOL",
+          "locator": "1789年，TSK22/11 PDF6页，Hampden两批糖货各10大桶；7月及9月到港栏。",
+          "value": 2,
+          "unit": "recorded_arrivals",
+          "endpoints": [
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            },
+            {
+              "name": "Bristol",
+              "scope": "region"
+            }
+          ]
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E6-T08",
+          "section_id": "law-1696",
+          "year": 1754
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional schematic offshore connection; no ship position, specific berth or intermediate call. Clearance and recorded arrival are distinct evidence. Selected consignments are not annual port totals; Glasgow is a commercial region, not a specified landing quay.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR143-JAMAICA-LONDON",
+      "year": 1754,
+      "start_year": 1754,
+      "end_year": 1790,
+      "valid_years": [
+        1754,
+        1788,
+        1789,
+        1790
+      ],
+      "route_scope": "long-running",
+      "publication_review": "research_only",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "糖贸易｜牙买加 → 伦敦",
+      "date_label": "1754、1788、1789、1790年（清关或到港记录）",
+      "coords": [
+        [
+          17.55,
+          -76.8
+        ],
+        [
+          51.65,
+          1.6
+        ]
+      ],
+      "endpoint_labels": [
+        "牙买加岛外海",
+        "泰晤士河口外海"
+      ],
+      "endpoint_confidence": "清关目的地区域或实际糖货到港记录；外海锚点为地域参照。",
+      "endpoint_geography": [
+        {
+          "name": "Jamaica",
+          "scope": "island",
+          "label": "牙买加岛外海",
+          "coords": [
+            17.55,
+            -76.8
+          ]
+        },
+        {
+          "name": "London",
+          "scope": "region",
+          "label": "泰晤士河口外海",
+          "coords": [
+            51.65,
+            1.6
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            17.55,
+            -76.8
+          ],
+          [
+            18.2,
+            -75.5
+          ],
+          [
+            19.3,
+            -74.8
+          ],
+          [
+            20.5,
+            -73.8
+          ],
+          [
+            21,
+            -72.2
+          ],
+          [
+            21.8,
+            -70
+          ],
+          [
+            23,
+            -69
+          ],
+          [
+            27,
+            -55
+          ],
+          [
+            33,
+            -39
+          ],
+          [
+            40,
+            -24
+          ],
+          [
+            47,
+            -12
+          ],
+          [
+            49,
+            -6.5
+          ],
+          [
+            49.7,
+            -4.5
+          ],
+          [
+            50,
+            -1.7
+          ],
+          [
+            50.3,
+            0.1
+          ],
+          [
+            50.65,
+            1.1
+          ],
+          [
+            51.15,
+            1.55
+          ],
+          [
+            51.65,
+            1.6
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR143-JM-BOWETT-1754",
+        "LR143-JM-TSK-LONDON",
+        "LR143-JM-ESTATES",
+        "LR143-BRISTOL-LABOUR"
+      ],
+      "exploitation_mechanism": "牙买加糖园依赖被奴役者的种植、收割、压榨及煮糖劳动；庄园主、英国商人、航运与炼糖业通过糖货生产、运输、加工和销售取得收入。",
+      "note": "1754年Argo号载150大桶糖自金斯敦清关，目的地伦敦。Frontier庄园账分别记录1788、1789及1790年实际抵达伦敦的糖货。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1754,
+          "kind": "trade_exports",
+          "source_id": "LR143-JM-BOWETT-1754",
+          "locator": "1754年，Bowett印17页图2（CO142/16），Argo号自金斯敦清关；个船糖货150大桶，目的港登记。",
+          "value": 150,
+          "unit": "大桶糖（个船清关）",
+          "endpoints": [
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            },
+            {
+              "name": "London",
+              "scope": "region"
+            }
+          ]
+        },
+        {
+          "year": 1788,
+          "kind": "port_arrivals",
+          "source_id": "LR143-JM-TSK-LONDON",
+          "locator": "1788年，TSK22/11 PDF5页，Frontier糖货首条30大桶，8月到港栏；选取一条。",
+          "value": 1,
+          "unit": "recorded_arrivals",
+          "endpoints": [
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            },
+            {
+              "name": "London",
+              "scope": "region"
+            }
+          ]
+        },
+        {
+          "year": 1789,
+          "kind": "port_arrivals",
+          "source_id": "LR143-JM-TSK-LONDON",
+          "locator": "1789年，TSK22/11 PDF5页，Frontier糖货首条30大桶，7月到港栏；选取一条。",
+          "value": 1,
+          "unit": "recorded_arrivals",
+          "endpoints": [
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            },
+            {
+              "name": "London",
+              "scope": "region"
+            }
+          ]
+        },
+        {
+          "year": 1790,
+          "kind": "port_arrivals",
+          "source_id": "LR143-JM-TSK-LONDON",
+          "locator": "1790年，TSK22/11 PDF9页，Frontier糖货首条40大桶，7月到港栏；选取一条。",
+          "value": 1,
+          "unit": "recorded_arrivals",
+          "endpoints": [
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            },
+            {
+              "name": "London",
+              "scope": "region"
+            }
+          ]
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E6-T08",
+          "section_id": "law-1696",
+          "year": 1754
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional schematic offshore connection; no ship position, specific berth or intermediate call. Clearance and recorded arrival are distinct evidence. Selected consignments are not annual port totals; Glasgow is a commercial region, not a specified landing quay.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR143-JAMAICA-LIVERPOOL",
+      "year": 1754,
+      "start_year": 1754,
+      "end_year": 1790,
+      "valid_years": [
+        1754,
+        1790
+      ],
+      "route_scope": "long-running",
+      "publication_review": "research_only",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "糖贸易｜牙买加 → 利物浦",
+      "date_label": "1754、1790年（清关或到港记录）",
+      "coords": [
+        [
+          17.55,
+          -76.8
+        ],
+        [
+          53.8,
+          -4.4
+        ]
+      ],
+      "endpoint_labels": [
+        "牙买加岛外海",
+        "利物浦湾外海"
+      ],
+      "endpoint_confidence": "清关目的地区域或实际糖货到港记录；外海锚点为地域参照。",
+      "endpoint_geography": [
+        {
+          "name": "Jamaica",
+          "scope": "island",
+          "label": "牙买加岛外海",
+          "coords": [
+            17.55,
+            -76.8
+          ]
+        },
+        {
+          "name": "Liverpool",
+          "scope": "region",
+          "label": "利物浦湾外海",
+          "coords": [
+            53.8,
+            -4.4
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            17.55,
+            -76.8
+          ],
+          [
+            18.2,
+            -75.5
+          ],
+          [
+            19.3,
+            -74.8
+          ],
+          [
+            20.5,
+            -73.8
+          ],
+          [
+            21,
+            -72.2
+          ],
+          [
+            21.8,
+            -70
+          ],
+          [
+            23,
+            -69
+          ],
+          [
+            32,
+            -57
+          ],
+          [
+            40,
+            -44
+          ],
+          [
+            46,
+            -30
+          ],
+          [
+            49,
+            -15
+          ],
+          [
+            50,
+            -8
+          ],
+          [
+            51.6,
+            -6.4
+          ],
+          [
+            52.5,
+            -5.6
+          ],
+          [
+            53,
+            -5.2
+          ],
+          [
+            53.7,
+            -4.9
+          ],
+          [
+            53.8,
+            -4.4
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR143-JM-BOWETT-1754",
+        "LR143-JM-JEMMY",
+        "LR143-JM-ESTATES",
+        "LR143-BRISTOL-LABOUR"
+      ],
+      "exploitation_mechanism": "牙买加糖园依赖被奴役者的种植、收割、压榨及煮糖劳动；庄园主、英国商人、航运与炼糖业通过糖货生产、运输、加工和销售取得收入。",
+      "note": "1754年Boyne号载94大桶糖自金斯敦清关，目的地利物浦；1790年7月15日，Jemmy号实际抵达利物浦，带回20大桶牙买加糖。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1754,
+          "kind": "trade_exports",
+          "source_id": "LR143-JM-BOWETT-1754",
+          "locator": "1754年，Bowett印17页图2（CO142/16），Boyne号自金斯敦清关；个船糖货94大桶，目的港登记。",
+          "value": 94,
+          "unit": "大桶糖（个船清关）",
+          "endpoints": [
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            },
+            {
+              "name": "Liverpool",
+              "scope": "region"
+            }
+          ]
+        },
+        {
+          "year": 1790,
+          "kind": "port_arrivals",
+          "source_id": "LR143-JM-JEMMY",
+          "locator": "1790年，7月15日，Transactions卷7印40页（PDF44），Jemmy号由牙买加载20大桶糖抵利物浦。",
+          "value": 1,
+          "unit": "recorded_arrivals",
+          "endpoints": [
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            },
+            {
+              "name": "Liverpool",
+              "scope": "region"
+            }
+          ]
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E6-T08",
+          "section_id": "law-1696",
+          "year": 1754
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional schematic offshore connection; no ship position, specific berth or intermediate call. Clearance and recorded arrival are distinct evidence. Selected consignments are not annual port totals; Glasgow is a commercial region, not a specified landing quay.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR143-JAMAICA-GLASGOW",
+      "year": 1788,
+      "start_year": 1788,
+      "end_year": 1790,
+      "valid_years": [
+        1788,
+        1789,
+        1790
+      ],
+      "route_scope": "long-running",
+      "publication_review": "research_only",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "糖贸易｜牙买加 → 格拉斯哥／克莱德贸易区",
+      "date_label": "1788、1789、1790年（清关或到港记录）",
+      "coords": [
+        [
+          17.55,
+          -76.8
+        ],
+        [
+          55.05,
+          -5.6
+        ]
+      ],
+      "endpoint_labels": [
+        "牙买加岛外海",
+        "克莱德地区外海"
+      ],
+      "endpoint_confidence": "Hampden庄园账的Glasgow到港地域标题；克莱德河口外海为格拉斯哥商业区参照。",
+      "endpoint_geography": [
+        {
+          "name": "Jamaica",
+          "scope": "island",
+          "label": "牙买加岛外海",
+          "coords": [
+            17.55,
+            -76.8
+          ]
+        },
+        {
+          "name": "Glasgow",
+          "scope": "region",
+          "label": "克莱德地区外海",
+          "coords": [
+            55.05,
+            -5.6
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            17.55,
+            -76.8
+          ],
+          [
+            18.2,
+            -75.5
+          ],
+          [
+            19.3,
+            -74.8
+          ],
+          [
+            20.5,
+            -73.8
+          ],
+          [
+            21,
+            -72.2
+          ],
+          [
+            21.8,
+            -70
+          ],
+          [
+            23,
+            -69
+          ],
+          [
+            36,
+            -60
+          ],
+          [
+            44,
+            -48
+          ],
+          [
+            50,
+            -34
+          ],
+          [
+            54,
+            -18
+          ],
+          [
+            55.7,
+            -8.5
+          ],
+          [
+            55.55,
+            -6.5
+          ],
+          [
+            55.45,
+            -6.1
+          ],
+          [
+            55.22,
+            -5.95
+          ],
+          [
+            55.05,
+            -5.6
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR143-JM-TSK-GLASGOW",
+        "LR143-JM-ESTATES",
+        "LR143-BRISTOL-LABOUR"
+      ],
+      "exploitation_mechanism": "牙买加糖园依赖被奴役者的种植、收割、压榨及煮糖劳动；庄园主、英国商人、航运与炼糖业通过糖货生产、运输、加工和销售取得收入。",
+      "note": "Hampden庄园账在1788、1789及1790年均记录糖货抵达格拉斯哥商业区，糖与朗姆酒分别登记。庄园产品经克莱德河口地区进入格拉斯哥的贸易网络。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1788,
+          "kind": "port_arrivals",
+          "source_id": "LR143-JM-TSK-GLASGOW",
+          "locator": "1788年，TSK22/11 PDF2页，Hampden糖货到港栏；选取一条。",
+          "value": 1,
+          "unit": "recorded_arrivals",
+          "endpoints": [
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            },
+            {
+              "name": "Glasgow",
+              "scope": "region"
+            }
+          ]
+        },
+        {
+          "year": 1789,
+          "kind": "port_arrivals",
+          "source_id": "LR143-JM-TSK-GLASGOW",
+          "locator": "1789年，TSK22/11 PDF2页，Hampden糖货到港栏；选取一条。",
+          "value": 1,
+          "unit": "recorded_arrivals",
+          "endpoints": [
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            },
+            {
+              "name": "Glasgow",
+              "scope": "region"
+            }
+          ]
+        },
+        {
+          "year": 1790,
+          "kind": "port_arrivals",
+          "source_id": "LR143-JM-TSK-GLASGOW",
+          "locator": "1790年，TSK22/11 PDF7页，Hampden糖货到港栏；选取一条。",
+          "value": 1,
+          "unit": "recorded_arrivals",
+          "endpoints": [
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            },
+            {
+              "name": "Glasgow",
+              "scope": "region"
+            }
+          ]
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E6-T08",
+          "section_id": "law-1696",
+          "year": 1788
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional schematic offshore connection; no ship position, specific berth or intermediate call. Clearance and recorded arrival are distinct evidence. Selected consignments are not annual port totals; Glasgow is a commercial region, not a specified landing quay.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    }
+  ],
+  "paragraphs": [
+    "1696年的奴役治理法所维持的强制劳动制度，后来支撑起牙买加的大规模糖货出口。被奴役者在糖园种植、收割甘蔗，并从事压榨和煮糖工作。1754年，金斯敦清关记录列出运往布里斯托尔的Sally号、伦敦的Argo号和利物浦的Boyne号，三船均装载糖货。",
+    "18世纪末，Stirling家族的Hampden与Frontier糖园账记录了跨洋糖货运输与销售：Hampden糖货在1788、1789年抵达布里斯托尔，在1788、1789及1790年抵达格拉斯哥商业区；Frontier糖货在1788、1789及1790年抵达伦敦。1790年7月15日，Jemmy号还把牙买加糖运抵利物浦。糖园主、英国商人、船主和炼糖业通过被奴役者生产的糖货取得收入，而强制劳动、行动限制和反抗仍贯穿岛内生活。"
+  ],
+  "claim": {
+    "claim_id": "EDITOR146-JM-SUGAR-RETURN",
+    "section_id": "law-1696",
+    "source_keys": [
+      "LR143-JM-BOWETT-1754",
+      "LR143-JM-TSK-BRISTOL",
+      "LR143-JM-TSK-LONDON",
+      "LR143-JM-TSK-GLASGOW",
+      "LR143-JM-JEMMY",
+      "LR143-JM-ESTATES",
+      "LR143-BRISTOL-LABOUR"
+    ],
+    "original_document_page": "Bowett 1998 Fig. 2, p.17, CO142/16; Glasgow City Archives TSK22/11 PDF2,5,6,7,9; Liverpool Nautical Research Society Transactions Vol.7 p.40 (PDF44); Glasgow Life estate history; Bristol museum labour account.",
+    "verification_depth": "published facsimile and archival account images checked; CO142/16 original folio not independently read",
+    "assertion_type": "recurring_sugar_trade_and_enslaved_plantation_labour",
+    "claim_summary": "牙买加糖货反复运往布里斯托尔、伦敦、利物浦和格拉斯哥商业区；奴役劳动与跨洋销售网络。",
+    "conflicting_evidence_or_limits": "1754清关目的地与1788–1790实际抵达分开；仅选定记录，不为全年港口总量；不采用Reid未核影印数；Glasgow地区不指定Greenock泊位；Hampden朗姆酒不作糖货。",
+    "publication_approval": false
+  },
+  "old_active": {
+    "1754": [],
+    "1788": [
+      "LR38"
+    ],
+    "1789": [
+      "LR38"
+    ],
+    "1790": [
+      "LR38"
+    ]
+  }
+}
