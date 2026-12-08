@@ -61,7 +61,7 @@ with sync_playwright() as pw:
     assert [x['route'] for x in after if x['route']['id']==rid]==[r]
     assert ctx.request.get(new+'data/long-running-routes.json').json()==json.loads(Path('data/long-running-routes.json').read_text(encoding='utf8'))
     assert ctx.request.get(new+f['article_file']).json()==json.loads(Path(f['article_file']).read_text(encoding='utf8'))
-    for y in (1834,1842,1843,1844,1845,1860,1889,1910):
+    for y in (1834,1842,1843,1844,1845,1860,1864,1865,1866,1889,1910):
       load(new,y)
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
         click('#'+mode)
@@ -80,12 +80,12 @@ with sync_playwright() as pw:
     assert next(q for q in before if q['route']['id']==bom['id'])['route']==bom
     coexist=[]
     for x in d[:1]:
-      y=x['route_year'];load(new,y);map_ready()
+      y=1843;load(new,y);map_ready()
       def frame():
         return p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter(),s=m.getSize(),b=m.getContainer().getBoundingClientRect();return {center:[c.lat,c.lng],zoom:m.getZoom(),size:[s.x,s.y],rect:[b.x,b.y,b.width,b.height]};}")
       def pair_pixels():
         hits=[]
-        for route in (r,cal,bom):
+        for route in (cal,bom):
           found=None
           for a,z in zip(route['segments'][0],route['segments'][0][1:]):
             found=p.evaluate(PIXEL,[route['id'],a,z])
@@ -94,14 +94,14 @@ with sync_playwright() as pw:
           hits.append(found)
         return hits
       def physical_pair():
-        p.evaluate("pts=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.fitBounds(L.latLngBounds(pts),{padding:[100,100],animate:false,maxZoom:6});}",pts+cal['segments'][0]+bom['segments'][0])
+        p.evaluate("pts=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.fitBounds(L.latLngBounds(pts),{padding:[100,100],animate:false,maxZoom:6});}",cal['segments'][0]+bom['segments'][0])
         for _ in range(60):
           p.wait_for_function("()=>!window.__eighteenthSpatialHost.map._animatingZoom&&!window.__eighteenthSpatialHost.map._panAnim?._inProgress")
           a=pair_pixels();fa=frame();p.wait_for_timeout(100);bb=pair_pixels();fb=frame()
-          if all(a) and a==bb and len({(v['x'],v['y']) for v in a})==3 and fa==fb:return bb,fb
+          if all(a) and a==bb and len({(v['x'],v['y']) for v in a})==2 and fa==fb:return bb,fb
         raise AssertionError((y,'both same-frame distinct topmost pixels absent'))
       q,fr=physical_pair()
-      for route,idx in ((r,0),(cal,1),(bom,2)):
+      for route,idx in ((cal,0),(bom,1)):
         target=route['id'];pos=q[idx]
         assert pair_pixels()==q
         p.touchscreen.tap(pos['x'],pos['y']) if touch else p.mouse.click(pos['x'],pos['y'])

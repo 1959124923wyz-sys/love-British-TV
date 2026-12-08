@@ -140,7 +140,7 @@ def expected_approved_route_calendar(baseline):
             assert bid not in snapshot['oldRoutes'],(key,'unexpected old Bombay route')
             if year in (1834,1843):snapshot['oldRoutes'].append(bid)
     raw=Path('.github/qa/editor134-madras-evidence.json').read_bytes()
-    assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='566e46e9ee5663fcb2a98b98ecb0311bbc4112fc'
+    assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='6f26c8b7ed1a2f114eb7ed443af9f24968911553'
     entry=json.loads(raw); madid=entry['route']['id']
     candidate=[r for r in live['routes'] if r['id']==madid]
     if candidate:
@@ -149,5 +149,5 @@ def expected_approved_route_calendar(baseline):
         for key,snapshot in expected.items():
             year=int(key.rsplit('-',1)[-1])
             assert madid not in snapshot['oldRoutes'],(key,'unexpected old Madras route')
-            if year in (1843,1844):snapshot['oldRoutes'].append(madid)
+            if year in (1844,1865):snapshot['oldRoutes'].append(madid)
     return expected

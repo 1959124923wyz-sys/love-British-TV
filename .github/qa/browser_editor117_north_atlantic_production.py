@@ -68,14 +68,14 @@ if _bom_rows:
     ALL_IDS.add(_bom_id);SELECTED.add(_bom_id);PUBLISHED.add(_bom_id);ROUTES[_bom_id]=BOM['route']
     YEARS=sorted(set(YEARS)|{1833,1834,1835,1838,1839,1842,1843,1844})
 _mad_raw=Path('.github/qa/editor134-madras-evidence.json').read_bytes()
-assert hashlib.sha1(b'blob '+str(len(_mad_raw)).encode()+b'\0'+_mad_raw).hexdigest()=='566e46e9ee5663fcb2a98b98ecb0311bbc4112fc'
+assert hashlib.sha1(b'blob '+str(len(_mad_raw)).encode()+b'\0'+_mad_raw).hexdigest()=='6f26c8b7ed1a2f114eb7ed443af9f24968911553'
 MAD=json.loads(_mad_raw); _mad_id=MAD['route']['id']
 _mad_rows=[r for r in F['catalog']['routes'] if r['id']==_mad_id]
 if _mad_rows:
     assert _mad_rows==[MAD['route']]
     assert [s for s in F['catalog']['sources'] if s['id'] in {q['id'] for q in MAD['sources']}]==MAD['sources']
     ALL_IDS.add(_mad_id);SELECTED.add(_mad_id);PUBLISHED.add(_mad_id);ROUTES[_mad_id]=MAD['route']
-    YEARS=sorted(set(YEARS)|{1842,1843,1844,1845,1889})
+    YEARS=sorted(set(YEARS)|{1842,1843,1844,1845,1864,1865,1866,1889})
 LIVE={'routes':[r for r in F['catalog']['routes'] if r['id'] not in SELECTED]}
 OLD_IDS={r['id'] for r in LIVE['routes']}
 assert OLD_IDS==PUBLISHED-SELECTED

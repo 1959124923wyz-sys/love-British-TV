@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
 const raw=fs.readFileSync(path.resolve(__dirname,'../.github/qa/editor134-madras-evidence.json'),'utf8');
 const hash=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
-assert.equal(hash(raw),'566e46e9ee5663fcb2a98b98ecb0311bbc4112fc','fixed Editor134 evidence');
+assert.equal(hash(raw),'6f26c8b7ed1a2f114eb7ed443af9f24968911553','fixed Editor134 evidence');
 const f=JSON.parse(raw);
 function one(a,key,obj){const m=a.map((x,i)=>[x,i]).filter(([x])=>x[key]===obj[key]);assert.equal(m.length,1);assert.deepEqual(m[0][0],obj);a.splice(m[0][1],1);}
 function block(a,b){const m=a.map((_,i)=>i).filter(i=>JSON.stringify(a.slice(i,i+b.length))===JSON.stringify(b));assert.equal(m.length,1);a.splice(m[0],b.length);}

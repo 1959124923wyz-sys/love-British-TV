@@ -1,26 +1,26 @@
 {
-  "package": "editor134-madras-1843-1844",
+  "package": "editor134-madras-1844-1865",
   "baseline": "c6c2329eaaec13d6918ffb9936877a5a3875fed1",
   "article_file": "data/stories/serial/e19-t03-indian-indenture-plantation-labour-1834-1899.json",
   "review_gate": {
-    "status": "candidate_pending_independent_review_and_ci",
+    "status": "independent_admission_scope_received_ci_pending",
     "runtime_approved_flag": "candidate branch only, not a claim of independent approval",
     "table2_original_image_read": false
   },
   "exclusions": [
     "1889及1890留在#891；不纳入候选",
     "AGTF印90页Table 2原图未读出年度人数，不采数字",
-    "图76同名Gopal不与图77合并，不补1843船名",
-    "1844年输出统计与1844年2月抵岛图注时间口径可能不同；未证实具体离港日"
+    "1843 Gopal仅作T03-17人物经历，图76同名记录不拼接为船名，不激活1843",
+    "1844年2月抵岛，具体离港日未核；1865年三船既往迁移地点不是本航次停靠港"
   ],
   "route": {
     "id": "LR11-MADRAS-MAURITIUS",
-    "year": 1843,
-    "start_year": 1843,
-    "end_year": 1844,
+    "year": 1844,
+    "start_year": 1844,
+    "end_year": 1865,
     "valid_years": [
-      1843,
-      1844
+      1844,
+      1865
     ],
     "route_scope": "long-running",
     "publication_review": "approved",
@@ -28,7 +28,7 @@
     "travel_mode": "sea",
     "route_kind": "documented-endpoints-connection",
     "name": "契约劳工运输走廊｜马德拉斯 → 毛里求斯",
-    "date_label": "有据抵达年份：1843、1844年",
+    "date_label": "有据抵达年份：1844、1865年",
     "coords": [
       [
         13.1,
@@ -43,7 +43,7 @@
       "马德拉斯港外海（孟加拉湾参照）",
       "毛里求斯西北外海（岛屿区域参照）"
     ],
-    "endpoint_confidence": "AGTF图注和1843年教材记载支持马德拉斯至毛里求斯方向；岛端仅为外海区域参照，不确定登陆地点或具体泊位。",
+    "endpoint_confidence": "AGTF图52图注及Bates、Carter转录的1865年殖民移民统计支持马德拉斯至毛里求斯方向；岛端为外海区域参照。",
     "segments": [
       [
         [
@@ -86,24 +86,23 @@
     ],
     "gap_notes": [],
     "source_ids": [
-      "LR11-MAD-AGTF-GOPAL",
-      "LR11-MAD-1843-INFLIBNET",
-      "LR11-MAD-AGTF-GODERICH"
+      "LR11-MAD-AGTF-GODERICH",
+      "LR11-MAD-BATES-CARTER-1865"
     ],
     "exploitation_mechanism": "南印度的港口招募与毛里求斯糖园的劳动力需求相连，殖民当局将抵岛移民登记和分派，劳动合同及居留规则塑造其工作和家庭生活。",
-    "note": "1843年有来自马德拉斯的船抵岛，AGTF另记领工Gopal同年自马德拉斯抵岛；不确定其船名。1844年2月，Lord Goderich自马德拉斯运送南印度契约移民抵岛。每年列一条已见船舶抵达记录的下限，非全年船次或人数；1844年离港日期未核。",
+    "note": "1844年2月Lord Goderich载南印度契约移民自马德拉斯抵岛；1865年殖民移民统计记录来自马德拉斯的Moulin、Theresa、Porchester。两年分别列已核1条、3条船舶抵达记录，均为档案记录下限；1844年具体离港日未核。",
     "observations": [],
     "related_event_ids": [],
     "story_links": [
       {
         "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
-        "section_id": "T03-17",
-        "year": 1843
+        "section_id": "T03-18",
+        "year": 1844
       },
       {
         "story_id": "E19-T03-INDIAN-INDENTURE-PLANTATION-LABOUR-1834-1899",
-        "section_id": "T03-18",
-        "year": 1844
+        "section_id": "T03-17",
+        "year": 1865
       }
     ],
     "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
@@ -141,24 +140,6 @@
     ],
     "annual_records": [
       {
-        "year": 1843,
-        "kind": "port_arrivals",
-        "source_id": "LR11-MAD-1843-INFLIBNET",
-        "locator": "1843年4月21日抵岛记载；已见一船抵达记录下限，船名未载，非年度总船次或总人数。",
-        "endpoints": [
-          {
-            "name": "Madras",
-            "scope": "port"
-          },
-          {
-            "name": "Mauritius",
-            "scope": "island"
-          }
-        ],
-        "value": 1,
-        "unit": "recorded_arrivals"
-      },
-      {
         "year": 1844,
         "kind": "port_arrivals",
         "source_id": "LR11-MAD-AGTF-GODERICH",
@@ -175,30 +156,41 @@
         ],
         "value": 1,
         "unit": "recorded_arrivals"
+      },
+      {
+        "year": 1865,
+        "kind": "port_arrivals",
+        "source_id": "LR11-MAD-BATES-CARTER-1865",
+        "locator": "1865年Moulin、Theresa、Porchester抵岛；Bates/Carter印11–12页，CO 167/480第213号移民统计附件；三艘已见船舶抵达记录下限，非全年总数。",
+        "endpoints": [
+          {
+            "name": "Madras",
+            "scope": "port"
+          },
+          {
+            "name": "Mauritius",
+            "scope": "island"
+          }
+        ],
+        "value": 3,
+        "unit": "recorded_arrivals"
       }
     ]
   },
   "sources": [
-    {
-      "id": "LR11-MAD-AGTF-GOPAL",
-      "publisher": "Aapravasi Ghat Trust Fund",
-      "title": "They Came to Mauritian Shores (2017), fig. 77",
-      "url": "https://globalgirmitinstitute.org/wp-content/uploads/2021/06/They-came-to-Mtius-Book-180-pgs-LR.pdf#page=81",
-      "access": "印80页图77图注转录：Gopal于1843年自Madras抵Mauritius，24岁，任sirdar，后在Trianon糖园工作；1850–60年代承包劳动并拥有小块土地，1868年1月6日因流浪罪被捕入监。相邻图76同名Gopal的Calcutta记录不拼接为本人的船名。原图未独立目视。"
-    },
-    {
-      "id": "LR11-MAD-1843-INFLIBNET",
-      "publisher": "INFLIBNET Centre / e-PG Pathshala",
-      "title": "Tracing Movements and Claiming Spaces: Articulation of Diaspora",
-      "url": "https://ebooks.inflibnet.ac.in/engp08/chapter/tracing-movements-and-claiming-spaces-articulation-of-diaspora/",
-      "access": "网页正文记载1843年4月21日有来自Madras的船抵Mauritius；与图77年份和方向相符。未给船名；教材表述与其他通行二手叙述相同，不能当作独立原始档案。仅采用存在至少一次船舶抵达的下限。"
-    },
     {
       "id": "LR11-MAD-AGTF-GODERICH",
       "publisher": "Aapravasi Ghat Trust Fund",
       "title": "They Came to Mauritian Shores (2017), fig. 52",
       "url": "https://globalgirmitinstitute.org/wp-content/uploads/2021/06/They-came-to-Mtius-Book-180-pgs-LR.pdf#page=66",
       "access": "印65页图52索引图注：Lord Goderich载Tamil及其他南印度契约移民自Madras于1844年2月抵Mauritius；MGIIIA/PE Series。原名册截图失败；只用抵达年份和方向，未推定离港日、具体登陆处或人数。"
+    },
+    {
+      "id": "LR11-MAD-BATES-CARTER-1865",
+      "publisher": "University of Edinburgh Research Explorer / Bates & Carter",
+      "title": "Remigration of Indian Subalterns (2020 author manuscript), pp. 11–12",
+      "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/211109001/BatesCCarterM2020JCCHRemigrationOfIndianSubalterns.pdf#page=12",
+      "access": "印11–12页目视核对：Moulin、Theresa、Porchester来自Madras，载再次迁移者抵Mauritius。CO 167/480，Barkly to Cardwell，1865-08-07，第213号 Immigration Returns 附件；论文表2、3与正文说明统计的是既往迁移经历，并非整船乘客总数。原档附件未直接查阅。"
     }
   ],
   "article_sources": [
@@ -211,20 +203,20 @@
       "label": "Aapravasi Ghat Trust Fund｜They Came to Mauritian Shores (2017), fig. 77"
     },
     {
-      "id": "LR11-MAD-1843-INFLIBNET",
-      "publisher": "INFLIBNET Centre / e-PG Pathshala",
-      "title": "Tracing Movements and Claiming Spaces: Articulation of Diaspora",
-      "url": "https://ebooks.inflibnet.ac.in/engp08/chapter/tracing-movements-and-claiming-spaces-articulation-of-diaspora/",
-      "access": "网页正文记载1843年4月21日有来自Madras的船抵Mauritius；与图77年份和方向相符。未给船名；教材表述与其他通行二手叙述相同，不能当作独立原始档案。仅采用存在至少一次船舶抵达的下限。",
-      "label": "INFLIBNET Centre / e-PG Pathshala｜Tracing Movements and Claiming Spaces: Articulation of Diaspora"
-    },
-    {
       "id": "LR11-MAD-AGTF-GODERICH",
       "publisher": "Aapravasi Ghat Trust Fund",
       "title": "They Came to Mauritian Shores (2017), fig. 52",
       "url": "https://globalgirmitinstitute.org/wp-content/uploads/2021/06/They-came-to-Mtius-Book-180-pgs-LR.pdf#page=66",
       "access": "印65页图52索引图注：Lord Goderich载Tamil及其他南印度契约移民自Madras于1844年2月抵Mauritius；MGIIIA/PE Series。原名册截图失败；只用抵达年份和方向，未推定离港日、具体登陆处或人数。",
       "label": "Aapravasi Ghat Trust Fund｜They Came to Mauritian Shores (2017), fig. 52"
+    },
+    {
+      "id": "LR11-MAD-BATES-CARTER-1865",
+      "publisher": "University of Edinburgh Research Explorer / Bates & Carter",
+      "title": "Remigration of Indian Subalterns (2020 author manuscript), pp. 11–12",
+      "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/211109001/BatesCCarterM2020JCCHRemigrationOfIndianSubalterns.pdf#page=12",
+      "access": "印11–12页目视核对：Moulin、Theresa、Porchester来自Madras，载再次迁移者抵Mauritius。CO 167/480，Barkly to Cardwell，1865-08-07，第213号 Immigration Returns 附件；论文表2、3与正文说明统计的是既往迁移经历，并非整船乘客总数。原档附件未直接查阅。",
+      "label": "University of Edinburgh Research Explorer / Bates & Carter｜Remigration of Indian Subalterns (2020 author manuscript), pp. 11–12"
     }
   ],
   "deltas": [
@@ -232,16 +224,17 @@
       "section_id": "T03-17",
       "source_keys": [
         "LR11-MAD-AGTF-GOPAL",
-        "LR11-MAD-1843-INFLIBNET"
+        "LR11-MAD-BATES-CARTER-1865"
       ],
       "paragraphs": [
-        "马德拉斯（今金奈）同样成为移民跨越印度洋的出发港。1843年，来自马德拉斯的移民船抵达毛里求斯。阿普拉瓦西加特信托基金所刊移民档案图注记载，来自兰契地区的奥拉昂人戈帕尔（Gopal）14岁时离开家乡，先后在加尔各答和马德拉斯工作，1843年以领工（sirdar）身份抵岛，随后在特里亚农（Trianon）糖园工作。1850至1860年代，他成为劳动承包人、小土地所有者和耕作者；1868年又因流浪罪被捕入监。其经历既体现移民在岛内谋生方式的变化，也反映殖民地以流浪法规约束劳动人口。"
+        "马德拉斯（今金奈）同样成为移民跨越印度洋的出发港。阿普拉瓦西加特信托基金所刊移民档案图注记载，来自兰契地区的奥拉昂人戈帕尔（Gopal）14岁时离开家乡，先后在加尔各答和马德拉斯工作，1843年以领工（sirdar）身份抵岛，随后在特里亚农（Trianon）糖园工作。1850至1860年代，他成为劳动承包人、小土地所有者和耕作者；1868年又因流浪罪被捕入监。其经历既体现移民在岛内谋生方式的变化，也反映殖民地以流浪法规约束劳动人口。",
+        "1865年，毛里求斯移民部门登记了从马德拉斯抵岛的Moulin、Theresa和Porchester三艘船上的再次迁移者。部分人此前已在毛里求斯、留尼汪或锡兰等地工作，登记中还包括女性和儿童。糖业殖民地的招募网络使劳工及其家庭得以在不同雇佣地点之间迁移；他们的选择受到工资、工作条件和殖民劳动制度的共同影响。"
       ],
       "event": "E19-MIG-MU-1842-REOPENING",
       "event_year": 1842,
-      "route_year": 1843,
-      "claim": "1843年马德拉斯抵岛方向与Gopal的领工、糖园、土地及被捕经历",
-      "verification_depth": "AGTF印80页图77图注及INFLIBNET网页正文；原图未目视，不确定船名，不合并图76同名记录。"
+      "route_year": 1865,
+      "claim": "1843年Gopal的领工、糖园、土地及被捕经历；1865年三艘马德拉斯抵岛船舶及再次迁移劳工和家庭经历",
+      "verification_depth": "AGTF印80页图77图注（原图未目视）；Bates/Carter印11–12页目视，引用CO 167/480第213号附件。1843仅人物经历，1865统计为既往迁移者子集。"
     },
     {
       "section_id": "T03-18",
@@ -262,12 +255,12 @@
     {
       "claim_id": "EDITOR134-MADRAS-1",
       "section_id": "T03-17",
-      "claim": "1843年马德拉斯抵岛方向与Gopal的领工、糖园、土地及被捕经历",
+      "claim": "1843年Gopal的领工、糖园、土地及被捕经历；1865年三艘马德拉斯抵岛船舶及再次迁移劳工和家庭经历",
       "source_keys": [
         "LR11-MAD-AGTF-GOPAL",
-        "LR11-MAD-1843-INFLIBNET"
+        "LR11-MAD-BATES-CARTER-1865"
       ],
-      "verification_depth": "AGTF印80页图77图注及INFLIBNET网页正文；原图未目视，不确定船名，不合并图76同名记录。"
+      "verification_depth": "AGTF印80页图77图注（原图未目视）；Bates/Carter印11–12页目视，引用CO 167/480第213号附件。1843仅人物经历，1865统计为既往迁移者子集。"
     },
     {
       "claim_id": "EDITOR134-MADRAS-2",

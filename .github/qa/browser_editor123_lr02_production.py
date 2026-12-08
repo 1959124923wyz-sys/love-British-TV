@@ -95,12 +95,12 @@ with sync_playwright() as pw:
             assert [x for x in live['sources'] if x['id'] in {q['id'] for q in bom['sources']}]==bom['sources']
             added.add(bid)
         raw=Path('.github/qa/editor134-madras-evidence.json').read_bytes()
-        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='566e46e9ee5663fcb2a98b98ecb0311bbc4112fc'
+        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='6f26c8b7ed1a2f114eb7ed443af9f24968911553'
         mad=json.loads(raw); mid=mad['route']['id']
         extra=[x for x in cat if x['route']['id']==mid]
         if extra:
             assert not any(x['route']['id']==mid for x in old)
-            assert extra==[{'year':1843,'mode':'rolling4','route':mad['route']}]
+            assert extra==[{'year':1844,'mode':'rolling4','route':mad['route']}]
             live=ctx.request.get('http://127.0.0.1:8765/data/long-running-routes.json').json()
             assert [x for x in live['sources'] if x['id'] in {q['id'] for q in mad['sources']}]==mad['sources']
             added.add(mid)
