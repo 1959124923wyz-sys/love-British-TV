@@ -32,11 +32,18 @@
         "E20-PHOS-SRC-NAU-1920",
         "E20-PHOS-SRC-NAU-1947",
         "E20-PHOS-SRC-BAN-1927",
-        "E20-PHOS-SRC-G-BAN"
+        "E20-PHOS-SRC-G-BAN",
+        "LR138S-TREM-ARR",
+        "LR138S-TREM-UNLOAD",
+        "LR138S-YOS-ARR",
+        "LR138S-YOS-NEXT",
+        "LR138S-YOS-RAIL",
+        "LR138S-TEARA"
       ],
       "paragraphs": [
         "1919年7月2日，[[E20-PHOS-AGREE19|三国签署瑙鲁岛协议]]，建立三名委员的共同经营制度。协议第六条将磷矿及用于开采的土地、建筑、设备权利归于委员；第七至八条规定原企业权益转化为补偿请求及由政府出资。",
-        "1920年，[[E20-PHOS-BPC20|英澳新购入瑙鲁与巴纳巴的公司矿业权益]]。澳大利亚政府1947年文件回顾总购买价格为350万英镑；这一总价是两岛企业资产的政府间购买，不是仅支付给瑙鲁居民的土地价款，也不是巴纳巴赔偿。"
+        "1920年，[[E20-PHOS-BPC20|英澳新购入瑙鲁与巴纳巴的公司矿业权益]]。澳大利亚政府1947年文件回顾总购买价格为350万英镑；这一总价是两岛企业资产的政府间购买，不是仅支付给瑙鲁居民的土地价款，也不是巴纳巴赔偿。",
+        "1925年2月9日，Tremeadow号从瑙鲁抵达利特尔顿，卸矿期间因铁路货车不足而延误。1926年9月3日，Yoseric号又载7,000吨瑙鲁磷矿抵达该港，实际卸下6,155吨，供运往Hornby；余货随后运向新普利茅斯。三国共同经营的矿业通过远洋船运、港口卸货和铁路，把磷矿输送至新西兰的肥料工业与牧场。新西兰政府百科全书Te Ara记述，委员会以低价向新西兰和澳大利亚农业供应矿石，而开采速度压缩了岛民长期获得资源收益的机会。"
       ]
     },
     {
@@ -84,11 +91,20 @@
       "period_end_year": 1942,
       "source_keys": [
         "E20-PHOS-SRC-LAB",
-        "E20-PHOS-SRC-LAB2"
+        "E20-PHOS-SRC-LAB2",
+        "LR138S-PEARL-ARR",
+        "LR138S-PEARL-DONE",
+        "LR138S-CEDAR-ARR",
+        "LR138S-CEDAR-UNLOAD",
+        "LR138S-STRATH-ARR",
+        "LR138S-STRATH-DONE",
+        "LR138S-INDIANOLA",
+        "LR138S-AGRI"
       ],
       "paragraphs": [
         "殖民矿业大量使用来自中国及太平洋地区的契约劳工。有关中国劳工的研究指出，三年期契约将生活用品及集体住宿与雇佣关系绑定，也使劳工在个人生活和家庭团聚方面受到限制。",
-        "矿业劳动因此不仅是当地土地被开采的过程，也是以远距离招募、种族化的雇佣安排维持生产的制度。具体劳动处罚、事故及劳动者收入需要与澳大利亚行政法规及公司档案逐项对应。"
+        "矿业劳动因此不仅是当地土地被开采的过程，也是以远距离招募、种族化的雇佣安排维持生产的制度。具体劳动处罚、事故及劳动者收入需要与澳大利亚行政法规及公司档案逐项对应。",
+        "1925年8月，Pearlmoor号从瑙鲁经利特尔顿抵查尔默斯港，靠泊后卸下余矿。1926年7月Cedarbank号在该港卸矿；同年11月，Strathlorne号经奥克兰补煤、利特尔顿后抵达查尔默斯港卸余矿。1928年6月Indianola号又从瑙鲁载矿到港。新西兰农业部门1928年年报载1926—27年度查尔默斯港接收瑙鲁和巴纳巴两岛磷矿合计9,537吨，次年度为7,399吨。这些运输依靠岛上的矿业劳动和南岛的港口供应体系，开采后的土地恢复则成为瑙鲁居民长期承担的负担。"
       ]
     },
     {
@@ -434,6 +450,36 @@
         "LR138-LAND"
       ],
       "verification_depth": "4月8日抵港电讯、4月9日载货报道与6月11日独立航次文本；新西兰国家图书馆Ellis档案说明复垦调查。"
+    },
+    {
+      "claim_id": "LR138S-t084-2",
+      "section_id": "t084-2",
+      "claim": "1925及1926瑙鲁至利特尔顿抵港卸矿及铁路运送",
+      "source_keys": [
+        "LR138S-TREM-ARR",
+        "LR138S-TREM-UNLOAD",
+        "LR138S-YOS-ARR",
+        "LR138S-YOS-NEXT",
+        "LR138S-YOS-RAIL",
+        "LR138S-TEARA"
+      ],
+      "verification_depth": "Papers Past 同期航运、卸货报道与政府统计；原报数字化文本核证，具体措辞见证据档。"
+    },
+    {
+      "claim_id": "LR138S-t084-5",
+      "section_id": "t084-5",
+      "claim": "1925、1926、1928查尔默斯港瑙鲁矿货及两岛年度到货",
+      "source_keys": [
+        "LR138S-PEARL-ARR",
+        "LR138S-PEARL-DONE",
+        "LR138S-CEDAR-ARR",
+        "LR138S-CEDAR-UNLOAD",
+        "LR138S-STRATH-ARR",
+        "LR138S-STRATH-DONE",
+        "LR138S-INDIANOLA",
+        "LR138S-AGRI"
+      ],
+      "verification_depth": "Papers Past 同期航运、卸货报道与政府统计；原报数字化文本核证，具体措辞见证据档。"
     }
   ],
   "sources": [
@@ -700,6 +746,118 @@
       "url": "https://natlib.govt.nz/records/22599365",
       "access": "磷矿委员经营与环境破坏；1987—88年瑙鲁旧矿地复垦调查。",
       "label": "National Library of New Zealand｜Nauru — Albert Fuller Ellis papers"
+    },
+    {
+      "id": "LR138S-TREM-ARR",
+      "publisher": "Otago Daily Times",
+      "title": "10 February 1925 — Shipping",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19250210.2.23",
+      "access": "2月9日Tremeadow由瑙鲁抵利特尔顿。",
+      "label": "Otago Daily Times｜10 February 1925 — Shipping"
+    },
+    {
+      "id": "LR138S-TREM-UNLOAD",
+      "publisher": "Otago Daily Times",
+      "title": "12 February 1925 — Shipping",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19250212.2.36",
+      "access": "Tremeadow在利特尔顿卸矿因铁路货车不足延迟，余货供查尔默斯港。",
+      "label": "Otago Daily Times｜12 February 1925 — Shipping"
+    },
+    {
+      "id": "LR138S-YOS-ARR",
+      "publisher": "Otago Daily Times",
+      "title": "6 September 1926 — Shipping",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19260906.2.35",
+      "access": "9月3日Yoseric由瑙鲁载7,000吨磷矿抵利特尔顿，货交Kempthorne, Prosser。",
+      "label": "Otago Daily Times｜6 September 1926 — Shipping"
+    },
+    {
+      "id": "LR138S-YOS-NEXT",
+      "publisher": "Otago Daily Times",
+      "title": "9 September 1926 — Shipping",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19260909.2.64",
+      "access": "Yoseric正在利特尔顿卸瑙鲁磷矿，余货拟往新普利茅斯。",
+      "label": "Otago Daily Times｜9 September 1926 — Shipping"
+    },
+    {
+      "id": "LR138S-YOS-RAIL",
+      "publisher": "Otago Witness",
+      "title": "12 October 1926 — Stock and Grazing Notes",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/OW19261012.2.42.11",
+      "access": "Yoseric在利特尔顿卸6,155吨磷矿，供运往Hornby。",
+      "label": "Otago Witness｜12 October 1926 — Stock and Grazing Notes"
+    },
+    {
+      "id": "LR138S-PEARL-ARR",
+      "publisher": "Otago Daily Times",
+      "title": "15 August 1925 — Shipping",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19250815.2.72",
+      "access": "8月14日Pearlmoor由瑙鲁经利特尔顿抵查尔默斯港靠泊，约3,000吨供卸载。",
+      "label": "Otago Daily Times｜15 August 1925 — Shipping"
+    },
+    {
+      "id": "LR138S-PEARL-DONE",
+      "publisher": "Otago Daily Times",
+      "title": "29 August 1925 — Shipping",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19250829.2.43",
+      "access": "Pearlmoor已在查尔默斯港卸完瑙鲁磷矿余货。",
+      "label": "Otago Daily Times｜29 August 1925 — Shipping"
+    },
+    {
+      "id": "LR138S-CEDAR-ARR",
+      "publisher": "Otago Daily Times",
+      "title": "19 July 1926 — Shipping",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19260719.2.22",
+      "access": "7月17日到港表记Cedarbank由瑙鲁经利特尔顿抵港；正文亦记抵港卸矿。",
+      "label": "Otago Daily Times｜19 July 1926 — Shipping"
+    },
+    {
+      "id": "LR138S-CEDAR-UNLOAD",
+      "publisher": "Otago Daily Times",
+      "title": "20 July 1926 — Shipping",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19260720.2.43",
+      "access": "Cedarbank正在查尔默斯港卸磷矿。",
+      "label": "Otago Daily Times｜20 July 1926 — Shipping"
+    },
+    {
+      "id": "LR138S-STRATH-ARR",
+      "publisher": "Otago Daily Times",
+      "title": "17 November 1926 — Shipping",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19261117.2.55",
+      "access": "10月15日自瑙鲁启航，装6,700吨；奥克兰补煤，经利特尔顿，11月16日抵查尔默斯港卸余矿。",
+      "label": "Otago Daily Times｜17 November 1926 — Shipping"
+    },
+    {
+      "id": "LR138S-STRATH-DONE",
+      "publisher": "Otago Daily Times",
+      "title": "2 December 1926 — Shipping",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19261202.2.43",
+      "access": "Strathlorne已在查尔默斯港卸磷矿，进出干船坞后驶离。",
+      "label": "Otago Daily Times｜2 December 1926 — Shipping"
+    },
+    {
+      "id": "LR138S-INDIANOLA",
+      "publisher": "Evening Star",
+      "title": "18 June 1928 — Shipping",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/ESD19280618.2.3",
+      "access": "6月16日下午Indianola抵查尔默斯港卸瑙鲁磷矿。",
+      "label": "Evening Star｜18 June 1928 — Shipping"
+    },
+    {
+      "id": "LR138S-TEARA",
+      "publisher": "Manatū Taonga / Te Ara",
+      "title": "South Pacific economic relations — Sugar and phosphate",
+      "url": "https://teara.govt.nz/en/south-pacific-economic-relations/page-2",
+      "access": "英澳新共同经营、低价供应农业及岛民土地与资源收益。",
+      "label": "Manatū Taonga / Te Ara｜South Pacific economic relations — Sugar and phosphate"
+    },
+    {
+      "id": "LR138S-AGRI",
+      "publisher": "New Zealand Parliament / A. F. Ellis",
+      "title": "1928 Department of Agriculture annual report, H.—29, p.10, Nauru and Ocean Islands Phosphate",
+      "url": "https://paperspast.natlib.govt.nz/parliamentary/AJHR1928-I.2.3.2.36/1",
+      "access": "两岛合计卸矿：1926—27年度利特尔顿21,986吨、查尔默斯港9,537吨；1927—28年度分别20,482、7,399吨。",
+      "label": "New Zealand Parliament / A. F. Ellis｜1928 Department of Agriculture annual report, H.—29, p.10, Nauru and Ocean Islands Phosphate"
     }
   ],
   "related_story_ids": [

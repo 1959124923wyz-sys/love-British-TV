@@ -55,6 +55,13 @@ with sync_playwright() as pw:
     live=ctx.request.get(new+'data/long-running-routes.json').json()
     assert checked_public_rows(after,live)==set(ids)
     assert [x for x in after if x['route']['id'] not in ids]==before
+    from south_phosphate_browser_expectations import checked_public_rows as south_rows, f as south
+    old_catalog=ctx.request.get(base+'data/long-running-routes.json').json()
+    assert south_rows(before,old_catalog)==set(south['route_ids'])
+    assert south_rows(after,live)==set(south['route_ids'])
+    for t in south['articles']:
+      assert ctx.request.get(new+t['path']).json()==ctx.request.get(base+t['path']).json()
+    assert ctx.request.get(new+'data/historical-routes-batch05.json').json()==ctx.request.get(base+'data/historical-routes-batch05.json').json()
     rio=json.loads(Path('.github/qa/editor136-rio-evidence.json').read_text())
     assert [x['route'] for x in after if x['route']['id'] in rio['route_ids']]==rio['routes']
     assert [x['route'] for x in before if x['route']['id'] in rio['route_ids']]==rio['routes']

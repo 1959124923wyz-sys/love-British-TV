@@ -52,7 +52,7 @@ jobs:
           pip install --quiet playwright==1.51.0
           python -m playwright install --with-deps chromium
       - run: |
-          git worktree add --detach /tmp/grenada-baseline 2312b4145971b73c77d5e920e9cef95484a2401d
+          git worktree add --detach /tmp/grenada-baseline a100a646188f586d395a217a5782bae5e8b428bd
           python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/grenada-baseline >/tmp/grenada-baseline.log 2>&1 &
           old=$!
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/grenada-http.log 2>&1 &

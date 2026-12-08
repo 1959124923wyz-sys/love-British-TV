@@ -5,3 +5,7 @@
 ## 圭亚那原表及后续船档
 
 Barkly 1851年调查，1852年刊印244页表B，PDF第17页截图目视（OCR行列错位）。塞拉利昂4088、圣赫勒拿3010是期间公共经费和殖民补助移民人数，不是船次或全员获释者身份；原表列示1842、1843、1844、1845、1846、1847、1848、1850及1851年部分期间的塞拉利昂人数，圣赫勒拿1842、1843、1846、1847、1848、1850有记录。两线先研究留档。Monica Schuler 2000 York University seminar 文本镜像（https://docsbay.net/doc/1035080/during-the-decades-of-the-1840s-to-1860s-the-british-and-french-introduced-into-the-guyanas）列1844 Arabian-IV、1847 Growler、1848 Arabian IX/Helena/Una，以及1846 Margaret-II、1848 Reliance；需回到所引殖民档案。BFASS Ninth annual report (1848) 印36页记Growler 1847年由Sierra Leone至Demerara，出发数字与Schuler转录有异，且原报告页图请求失败。此批不画圭亚那、不把人口数字转船次；先交格林纳达。
+
+## 72/72 后接入正式南岛批次
+
+以 a100a646188f586d395a217a5782bae5e8b428bd 为发布基线，逐ID追加 LR75、LR76 及五来源；25条旧线、167条旧来源与南岛三条的固定证据、T083/T084、旧磷矿批05均保全。T02文章与原格林纳达全绿候选逐字相同，固定史料JSON不动。共同验收先逆验格林纳达与南岛各自增量，再比较原冻结基线；#898 不引入。

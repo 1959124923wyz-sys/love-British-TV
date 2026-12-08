@@ -84,8 +84,15 @@ if _mad_rows:
 from rio_browser_expectations import checked_routes
 from nauru_browser_expectations import checked_routes as checked_nauru_routes
 from banaba_browser_expectations import checked_routes as checked_banaba_routes
+# The Nauru helper checks its original Auckland record followed by the South
+# Island increment. The independently checked Banaba–Auckland record was
+# published between them; keep that exact catalog order in the calendar.
+_nauru_and_south=checked_nauru_routes(F['catalog'])
+_banaba=checked_banaba_routes(F['catalog'])
+_phosphate=_nauru_and_south[:1]+_banaba+_nauru_and_south[1:]
+assert [r for r in F['catalog']['routes'] if r['id'] in {v['id'] for v in _phosphate}]==_phosphate
 from grenada_browser_expectations import checked_routes as checked_grenada_routes
-for _rio in checked_routes(F['catalog'])+checked_nauru_routes(F['catalog'])+checked_banaba_routes(F['catalog'])+checked_grenada_routes(F['catalog']):
+for _rio in checked_routes(F['catalog'])+_phosphate+checked_grenada_routes(F['catalog']):
     _rio_id=_rio['id'];ALL_IDS.add(_rio_id);SELECTED.add(_rio_id);PUBLISHED.add(_rio_id);ROUTES[_rio_id]=_rio
     YEARS=sorted(set(YEARS)|{v for y in _rio['valid_years'] for v in (y-1,y,y+1)})
 LIVE={'routes':[r for r in F['catalog']['routes'] if r['id'] not in SELECTED]}

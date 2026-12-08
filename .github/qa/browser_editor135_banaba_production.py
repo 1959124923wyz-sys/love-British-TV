@@ -54,10 +54,13 @@ with sync_playwright() as pw:
       summary.tap() if touch else summary.click()
     for src in sources:
       link=details.locator('a.source-link').filter(has_text=src['title'])
-      assert link.count()==1,(src['id'],link.count())
-      assert link.is_visible() and link.get_attribute('href')==src['url']
       label=src['label'] if story else src['publisher']+' · '+src['title']
-      assert label in link.inner_text(),(src['id'],link.inner_text())
+      duplicates=[v for t in south['articles'] if t['story_id']==sid for v in t['article_sources'] if v['title']==src['title']] if story else []
+      assert all(v['url']==src['url'] and v['label']==label for v in duplicates)
+      assert link.count()==1+len(duplicates),(src['id'],link.count())
+      for item in link.all():
+        assert item.is_visible() and item.get_attribute('href')==src['url']
+        assert label in item.inner_text(),(src['id'],item.inner_text())
     visible=details.inner_text()
     assert not any(v in visible for v in forbidden),visible
     if not opened:
@@ -97,13 +100,15 @@ with sync_playwright() as pw:
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     from banaba_browser_expectations import checked_public_rows
     assert checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())=={rid}
+    from south_phosphate_browser_expectations import checked_public_rows as south_rows, restore_article, f as south
+    south_ids=south_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
     from grenada_browser_expectations import checked_public_rows as grenada_rows
     grenada_ids=grenada_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
-    assert [x for x in after if x['route']['id'] not in ({rid}|grenada_ids)]==before
+    assert [x for x in after if x['route']['id'] not in ({rid}|south_ids|grenada_ids)]==before
     from nauru_browser_expectations import checked_public_rows as nauru_rows, f as nau
     assert nauru_rows(before,ctx.request.get(base+'data/long-running-routes.json').json())=={nau['route']['id']}
-    assert nauru_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())=={nau['route']['id']}
-    assert ctx.request.get(new+nau['article_file']).json()==ctx.request.get(base+nau['article_file']).json()
+    assert nauru_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())=={nau['route']['id']}|south_ids
+    assert restore_article(ctx.request.get(new+nau['article_file']).json())==ctx.request.get(base+nau['article_file']).json()
     assert [x for x in before if x['route']['id']==oldid]==[x for x in after if x['route']['id']==oldid] and any(x['route']['id']==oldid for x in before)
     assert ctx.request.get(new+'data/historical-routes-batch05.json').json()==ctx.request.get(base+'data/historical-routes-batch05.json').json()
     assert ctx.request.get(new+f['article_file']).json()==json.loads(Path(f['article_file']).read_text(encoding='utf8'))
