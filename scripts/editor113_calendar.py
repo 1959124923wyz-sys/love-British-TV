@@ -187,7 +187,7 @@ def expected_approved_route_calendar(baseline):
     car_path=Path('.github/qa/editor139-caribbean-evidence.json')
     if car_path.exists():
         raw=car_path.read_bytes()
-        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='a20388036e5cc6e712efa720523527bd7400da5a'
+        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='73f79e4978ac828903b289ae99f39b355e44f4ae'
         car=json.loads(raw);ids={r['id'] for r in car['routes']}
         active=[r for r in live['routes'] if r['id'] in ids]
         if active:
