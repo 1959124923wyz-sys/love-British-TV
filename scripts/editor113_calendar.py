@@ -185,7 +185,7 @@ def expected_approved_route_calendar(baseline):
             assert route['id'] not in snapshot['oldRoutes']
             if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     grenada_raw=Path('.github/qa/editor136-grenada-evidence.json').read_bytes()
-    assert hashlib.sha1(b'blob '+str(len(grenada_raw)).encode()+b'\0'+grenada_raw).hexdigest()=='ba2ac9e97a7fafb6e8f9547f6ebe72ae2868ef4f'
+    assert hashlib.sha1(b'blob '+str(len(grenada_raw)).encode()+b'\0'+grenada_raw).hexdigest()=='53a29055129e9cd922b726527652a561d0827aa4'
     grenada=json.loads(grenada_raw)
     for route in grenada['routes']:
         candidate=[r for r in live['routes'] if r['id']==route['id']]

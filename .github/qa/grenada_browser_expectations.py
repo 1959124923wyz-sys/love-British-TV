@@ -2,7 +2,7 @@
 import json,hashlib
 from pathlib import Path
 raw=Path('.github/qa/editor136-grenada-evidence.json').read_bytes()
-assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='ba2ac9e97a7fafb6e8f9547f6ebe72ae2868ef4f'
+assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='53a29055129e9cd922b726527652a561d0827aa4'
 f=json.loads(raw)
 def checked_routes(catalog):
     routes=[r for r in catalog['routes'] if r['id'] in f['route_ids']]

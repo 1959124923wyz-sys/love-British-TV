@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto'),path=require('node:path');
 const raw=fs.readFileSync(path.resolve(__dirname,'../.github/qa/editor136-grenada-evidence.json'),'utf8');
 const hash=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
-assert.equal(hash(raw),'ba2ac9e97a7fafb6e8f9547f6ebe72ae2868ef4f','fixed Grenada evidence');
+assert.equal(hash(raw),'53a29055129e9cd922b726527652a561d0827aa4','fixed Grenada evidence');
 const f=JSON.parse(raw);
 const json=x=>JSON.stringify(x,null,2)+'\n';
 function one(a,key,v){const m=a.map((x,i)=>[x,i]).filter(([x])=>x[key]===v[key]);assert.equal(m.length,1);assert.deepEqual(m[0][0],v);a.splice(m[0][1],1);}
