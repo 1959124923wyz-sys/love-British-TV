@@ -94,6 +94,8 @@ with sync_playwright() as pw:
             live=ctx.request.get('http://127.0.0.1:8765/data/long-running-routes.json').json()
             assert [x for x in live['sources'] if x['id'] in {q['id'] for q in bom['sources']}]==bom['sources']
             added.add(bid)
+        from rio_browser_expectations import checked_public_rows
+        added.update(checked_public_rows(cat,ctx.request.get('http://127.0.0.1:8765/data/long-running-routes.json').json()))
         assert old==[x for x in cat if x['route']['id'] not in added]
         assert sum(x['route']['id']=='LR02' for x in cat)==1
         assert p.evaluate("matchMedia('(pointer:coarse)').matches")==TOUCH

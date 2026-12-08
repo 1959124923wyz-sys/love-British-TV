@@ -52,7 +52,8 @@ with sync_playwright() as pw:
     load(new,1844);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     assert [x for x in after if x['route']['id'] not in ids]==before
-    assert [x['route'] for x in after if x['route']['id'] in ids]==f['routes']
+    from rio_browser_expectations import checked_public_rows
+    assert checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())==set(ids)
     for y in (1841,1842,1843,1844,1845,1847,1848,1849,1850,1852,1853):
       load(new,y)
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):

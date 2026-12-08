@@ -57,7 +57,9 @@ with sync_playwright() as pw:
     load(new,1834)
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    assert [x for x in after if x['route']['id']!=rid]==before
+    from rio_browser_expectations import checked_public_rows
+    rio_ids=checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    assert [x for x in after if x['route']['id'] not in ({rid}|rio_ids)]==before
     assert [x['route'] for x in after if x['route']['id']==rid]==[r]
     assert ctx.request.get(new+'data/long-running-routes.json').json()==json.loads(Path('data/long-running-routes.json').read_text(encoding='utf8'))
     assert ctx.request.get(new+f['article_file']).json()==json.loads(Path(f['article_file']).read_text(encoding='utf8'))
