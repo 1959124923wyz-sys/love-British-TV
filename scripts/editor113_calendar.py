@@ -173,6 +173,17 @@ def expected_approved_route_calendar(baseline):
             year=int(key.rsplit('-',1)[-1])
             assert route['id'] not in snapshot['oldRoutes']
             if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    ban_raw=Path('.github/qa/editor135-banaba-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(ban_raw)).encode()+b'\0'+ban_raw).hexdigest()=='e249985bd802329acf25a0560e19c31530e78480'
+    ban=json.loads(ban_raw);route=ban['route']
+    candidate=[r for r in live['routes'] if r['id']==route['id']]
+    if candidate:
+        assert candidate==[route]
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in ban['sources']}]==ban['sources']
+        for key,snapshot in expected.items():
+            year=int(key.rsplit('-',1)[-1])
+            assert route['id'] not in snapshot['oldRoutes']
+            if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     south_raw=Path('.github/qa/editor138-south-phosphate-evidence.json').read_bytes()
     assert hashlib.sha1(b'blob '+str(len(south_raw)).encode()+b'\0'+south_raw).hexdigest()=='c2f83995d26433b38e996323cc04b90ca2811d80'
     south=json.loads(south_raw)

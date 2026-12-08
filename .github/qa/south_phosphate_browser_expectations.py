@@ -17,3 +17,24 @@ def checked_public_rows(rows,catalog):
     actual=[x for x in rows if x['route']['id'] in f['route_ids']]
     assert actual==[{'year':r['year'],'mode':'rolling4','route':r} for r in routes]
     return {r['id'] for r in routes}
+
+def restore_article(article):
+    import copy
+    x=copy.deepcopy(article)
+    t=next((t for t in f['articles'] if t['story_id']==x['id']),None)
+    if t is None:return x
+    def remove_one(items,key,value):
+        hits=[i for i,item in enumerate(items) if item[key]==value[key]]
+        assert len(hits)==1 and items[hits[0]]==value
+        items.pop(hits[0])
+    def remove_block(items,block):
+        hits=[i for i in range(len(items)) if items[i:i+len(block)]==block]
+        assert len(hits)==1
+        del items[hits[0]:hits[0]+len(block)]
+    for v in t['deltas']:
+        section=next(s for s in x['sections'] if s['id']==v['section_id'])
+        remove_block(section['paragraphs'],v['paragraphs'])
+        remove_block(section['source_keys'],v['source_keys'])
+    for v in t['article_sources']:remove_one(x['sources'],'id',v)
+    for v in t['claims']:remove_one(x['topic_source_claims'],'claim_id',v)
+    return x

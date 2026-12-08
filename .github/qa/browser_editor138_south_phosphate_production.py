@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor138-south-phosphate-evidence.json').read_text(encoding='utf8'));routes=f['routes'];ids=f['route_ids']
+ban=json.loads(Path('.github/qa/editor135-banaba-evidence.json').read_text(encoding='utf-8'));auckland=f['auckland_routes']+[ban['route']]
 base='http://127.0.0.1:8766/';new='http://127.0.0.1:8765/';out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
 PIXEL="""([id,a,b])=>{const h=document.querySelector('#map [data-route-id="'+id+'"]'),rect=document.querySelector('#map').getBoundingClientRect(),m=window.__eighteenthSpatialHost.map,z=m.getZoom();if(!h||!h.getScreenCTM())return null;const x=m.project(a,z),y=m.project(b,z);for(const f of [.5,.4,.6,.3,.7,.2,.8]){const pos=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+pos.x),yy=Math.round(rect.top+pos.y);if(xx<=rect.left+8||xx>=rect.right-8||yy<=rect.top+8||yy>=rect.bottom-8||document.elementFromPoint(xx,yy)!==h)continue;const q=h.ownerSVGElement.createSVGPoint();q.x=xx;q.y=yy;if(h.isPointInStroke(q.matrixTransform(h.getScreenCTM().inverse())))return {x:xx,y:yy};}return null;}"""
 PAIR="""([id,expected,a,b])=>{const m=window.__eighteenthSpatialHost.map,h=document.querySelector('[data-route-id="'+id+'"]'),v=document.querySelector('[data-route-visual-id="'+id+'"]');if(!h||!v)return false;let hg,vg,layer;m.eachLayer(l=>{const e=l.getElement?.();if(e===h)hg=l.getLatLngs();if(e===v){vg=l.getLatLngs();layer=l;}});const arr=x=>x.map(y=>y.map(p=>[p.lat,p.lng]));if(!hg||!vg||!layer||JSON.stringify(arr(hg))!==JSON.stringify(expected)||JSON.stringify(arr(vg))!==JSON.stringify(expected)||h.getAttribute('d')!==v.getAttribute('d')||!v.getAttribute('stroke-dasharray')||layer.options.smoothFactor!==0)return false;const z=m.getZoom(),x=m.project(a,z),y=m.project(b,z),o=m.getPixelOrigin(),p=L.point((x.x+y.x)/2-o.x,(x.y+y.y)/2-o.y);let best=Infinity;for(const s of layer._parts||[])for(let i=1;i<s.length;i++)best=Math.min(best,L.LineUtil.pointToSegmentDistance(p,s[i-1],s[i]));return best<=2;}"""
@@ -87,13 +88,16 @@ with sync_playwright() as pw:
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     assert checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())==set(ids)
     assert [x for x in after if x['route']['id'] not in ids]==before
+    from banaba_browser_expectations import checked_public_rows as banaba_rows
+    assert banaba_rows(before,ctx.request.get(base+'data/long-running-routes.json').json())=={ban['route']['id']}
+    assert banaba_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())=={ban['route']['id']}
     assert ctx.request.get(new+'data/historical-routes-batch05.json').json()==ctx.request.get(base+'data/historical-routes-batch05.json').json()
     for t in f['articles']:assert ctx.request.get(new+t['path']).json()==json.loads(Path(t['path']).read_text(encoding='utf8'))
-    for y in (1924,1925,1926,1927,1928,1929,1930,1931,1934,1935,1936):
+    for y in (1924,1925,1926,1927,1928,1929,1930,1931,1933,1934,1935,1936):
       load(new,y)
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
         click('#'+mode)
-        for r in routes+f['auckland_routes']:
+        for r in routes+auckland:
           rid=r['id'];expected=int(y in r['valid_years'])
           for attr in ('data-route-id','data-route-visual-id'):assert p.locator(f'#map [{attr}="{rid}"]').count()==expected,(y,mode,attr,rid)
           assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==expected*2
@@ -101,11 +105,16 @@ with sync_playwright() as pw:
           for r in f['legacy_routes']:assert p.locator(f'#map [data-route-id="{r["id"]}"]').count()==1
     coexist=[]
     for y in (1925,1926):
-      active=[r for r in routes+f['auckland_routes'] if y in r['valid_years']]
+      active=[r for r in routes+auckland if y in r['valid_years']]
       load(new,y)
       for i,r in enumerate(active):
         hits,fr=simultaneous(active,y);pointer(hits[i]);selected(r['id'],y)
         if r['id'] in ids:archive(r,y);story_return(r,y,True)
+        elif r['id']==ban['route']['id']:
+          x=dict(next(v for v in ban['deltas'] if v['route_year']==y),story_id=r['story_links'][0]['story_id'])
+          click(f'[data-long-route-id="{r["id"]}"][data-long-route-story="{x["story_id"]}"][data-long-route-section="{x["section_id"]}"]');section(x)
+          p.reload(wait_until='domcontentloaded');section(x)
+          click('.major-story-header [data-story-return]');selected(r['id'],y)
         coexist.append(dict(year=y,id=r['id'],pixels=hits,frame=fr))
     for legacy in f['legacy_routes']:
       load(new,1926);rid=legacy['id'];a,z=legacy['segments'][0][1:3]
