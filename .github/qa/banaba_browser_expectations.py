@@ -2,7 +2,7 @@
 import json,hashlib
 from pathlib import Path
 raw=Path('.github/qa/editor135-banaba-evidence.json').read_bytes()
-assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='1b09f0822ef422f3f58534cf2a870aac3f6dc8f9'
+assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='e249985bd802329acf25a0560e19c31530e78480'
 f=json.loads(raw)
 def checked_routes(catalog):
     routes=[r for r in catalog['routes'] if r['id']==f['route']['id']]

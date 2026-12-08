@@ -43,6 +43,28 @@ with sync_playwright() as pw:
     p.locator(f'.major-story-article[data-story-id="{sid}"]').wait_for(state='visible')
     p.wait_for_function("s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}",arg=ss)
     assert all(t in p.locator('#story-section-'+ss).inner_text() for t in x['paragraphs'])
+ copy_checked=set()
+ forbidden=('未分列港口实卸量','PDF页图抓取失败','不是逐船或逐岛数字','同期船讯全文OCR复核','全文表格与HTML互核','不可将1927费率倒套','不是1926年船位证据','不是装船泊位','港内泊位未核')
+ def check_source_links(scope,sources,story=False):
+    details=scope.locator('details.story-sources' if story else 'details.source-details').filter(has=scope.locator('summary',has_text='历史来源' if story else '历史文献与详细考证'))
+    # Article source list has a single details container; use its exact links.
+    if story:
+      details=scope.locator('details').filter(has=scope.locator('.source-list')).last
+    assert details.count()==1
+    summary=details.locator('summary')
+    opened=details.get_attribute('open') is not None
+    if not opened:
+      summary.tap() if touch else summary.click()
+    for src in sources:
+      link=details.locator('a.source-link').filter(has_text=src['title'])
+      assert link.count()==1,(src['id'],link.count())
+      assert link.is_visible() and link.get_attribute('href')==src['url']
+      label=src['label'] if story else src['publisher']+' · '+src['title']
+      assert label in link.inner_text(),(src['id'],link.inner_text())
+    visible=details.inner_text()
+    assert not any(v in visible for v in forbidden),visible
+    if not opened:
+      summary.tap() if touch else summary.click()
  def archive(y):
     selected(rid,y)
     assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==2
@@ -50,10 +72,24 @@ with sync_playwright() as pw:
     assert len(rows)==2 and all(str(o['year'])+'年 · '+o['vessel'] in row for o,row in zip(r['observations'],rows)),rows
     assert all(o['locator'] in row for o,row in zip(r['observations'],rows)),rows
     assert '货物供奥克兰及旺加努伊' in p.locator('#dossierBody').inner_text()
+    if ('archive',y) not in copy_checked:
+      scope=p.locator('#dossierBody')
+      check_source_links(scope,f['sources'])
+      visible=scope.inner_text()
+      assert '78,560吨' in visible and not any(v in visible for v in forbidden),visible
+      copy_checked.add(('archive',y))
+      print('PASS public archive sources and fact-only copy',y,flush=True)
  def story_return(x,y,reload=False):
     ss=x['section_id']
     click(f'[data-long-route-id="{rid}"][data-long-route-story="{sid}"][data-long-route-section="{ss}"]')
-    section(x);q=parse_qs(urlparse(p.url).query);assert q.get('route')==[rid] and q.get('section')==[ss] and q.get('year')==[str(y)],q
+    section(x)
+    if ('story',ss) not in copy_checked:
+      scope=p.locator(f'.major-story-article[data-story-id="{sid}"]')
+      check_source_links(scope,f['article_sources'],True)
+      assert not any(v in scope.inner_text() for v in forbidden)
+      copy_checked.add(('story',ss))
+      print('PASS public T083 source labels and links',ss,flush=True)
+    q=parse_qs(urlparse(p.url).query);assert q.get('route')==[rid] and q.get('section')==[ss] and q.get('year')==[str(y)],q
     if reload:
       p.reload(wait_until='domcontentloaded');section(x)
     click('.major-story-header [data-story-return]');selected(rid,y)
