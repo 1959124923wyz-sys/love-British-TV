@@ -57,7 +57,15 @@ with sync_playwright() as pw:
     load(new,1834)
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    assert [x for x in after if x['route']['id']!=rid]==before
+    import hashlib
+    raw=Path('.github/qa/editor134-madras-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='566e46e9ee5663fcb2a98b98ecb0311bbc4112fc'
+    mad=json.loads(raw);mid=mad['route']['id']
+    extra=[x for x in after if x['route']['id']==mid]
+    if extra:
+      assert extra==[{'year':1843,'mode':'rolling4','route':mad['route']}]
+      assert [s for s in ctx.request.get(new+'data/long-running-routes.json').json()['sources'] if s['id'] in {q['id'] for q in mad['sources']}]==mad['sources']
+    assert [x for x in after if x['route']['id'] not in {rid,mid}]==before
     assert [x['route'] for x in after if x['route']['id']==rid]==[r]
     assert ctx.request.get(new+'data/long-running-routes.json').json()==json.loads(Path('data/long-running-routes.json').read_text(encoding='utf8'))
     assert ctx.request.get(new+f['article_file']).json()==json.loads(Path(f['article_file']).read_text(encoding='utf8'))
@@ -70,7 +78,7 @@ with sync_playwright() as pw:
           assert p.locator(f'#map [{attr}="{rid}"]').count()==expected,(y,mode,attr)
         assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==expected*2
         assert p.locator('#map [data-route-id="LR11-CALCUTTA-MAURITIUS"]').count()==int(y in (1834,1843))
-        assert not p.locator('#map [data-route-id="LR11-MADRAS-MAURITIUS"]').count()
+        assert p.locator('#map [data-route-id="LR11-MADRAS-MAURITIUS"]').count()==int(bool(extra) and y in (1843,1844))
         if y==1834:assert p.locator('#map [data-route-id="LR38-LISBON"]').count()==1
         if y==1860:assert all(p.locator(f'#map [data-route-id="{x}"]').count()==1 for x in ('LR04-MADRAS','LR04-CALCUTTA'))
 

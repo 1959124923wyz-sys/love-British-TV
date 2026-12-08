@@ -1,0 +1,9 @@
+# LR11-MADRAS-MAURITIUS — 1843–1844 candidate
+
+Base: c6c2329eaaec13d6918ffb9936877a5a3875fed1. #891 is unchanged (1889 excluded).
+
+AGTF 2017 print p80 fig77 (PDF p81): Gopal arrival from Madras in 1843, sirdar, Trianon, later contractor/landowner/cultivator, vagrancy arrest 1868. Fig76 names a Gopal in a Calcutta record; do not assign its ship or assume identity. Fig52 print p65 PDF p66: Lord Goderich arrival February 1844. INFLIBNET educational chapter attests an 1843 arrival; no named vessel. Its wording resembles other secondary accounts, so it is corroboration only. Both AGTF captions are indexed/transcribed, not independently visually inspected. Table 2 print p90/PDF p91 (MNA/ARPI) image could not be read; no annual headcounts used.
+
+1844 departure/arrival caveat: [Kanpur Historiographers 2019, p133 PDF](https://searchkanpur.com/journal/historiographers/issues%20of%20Kanpur%20Historiographers/2019/volume%206%20issue%201/Kanpur%20Historiographers%206%2C1%20june%202019.pdf#page=133) reports no emigrants supplied by Madras in 1844. [Coolies of the Empire, p59](https://dokumen.pub/coolies-of-the-empire-indentured-indians-in-the-sugar-colonies-18301920-9781107147959.html) describes restriction of authorized departure to Calcutta from January 1844. Arrival is not departure; specific departure date unresolved. No implied reconstruction. Independent historical review still required.
+
+Existing annual_directional_records contract: one positively documented ship arrival in each year, lower bound only, not total arrivals or people. 1843 ship unnamed. Dashed inferred corridor between port offshore and island offshore, never a vessel track or identified landing site. Runtime approved flag enables isolated branch testing only; do not treat as owner approval. No public UI change. CI must pass before release.
