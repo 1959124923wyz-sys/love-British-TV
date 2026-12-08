@@ -43,7 +43,7 @@ with sync_playwright() as pw:
     p.locator(f'.major-story-article[data-story-id="{sid}"]').wait_for(state='visible')
     p.wait_for_function("s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}",arg=ss)
     assert all(t in p.locator('#story-section-'+ss).inner_text() for t in x['paragraphs'])
- copy_checked=set()
+ diagnostics=[]
  forbidden=('未分列港口实卸量','PDF页图抓取失败','不是逐船或逐岛数字','同期船讯全文OCR复核','全文表格与HTML互核','不可将1927费率倒套','不是1926年船位证据','不是装船泊位','港内泊位未核')
  def check_source_links(scope,sources,story=False):
     details=scope.locator('details.story-sources') if story else scope.locator('details.source-details').filter(has=p.locator('summary',has_text='历史文献与详细考证'))
@@ -69,26 +69,27 @@ with sync_playwright() as pw:
     assert len(rows)==2 and all(str(o['year'])+'年 · '+o['vessel'] in row for o,row in zip(r['observations'],rows)),rows
     assert all(o['locator'] in row for o,row in zip(r['observations'],rows)),rows
     assert '货物供奥克兰及旺加努伊' in p.locator('#dossierBody').inner_text()
-    if ('archive',y) not in copy_checked:
-      scope=p.locator('#dossierBody')
-      check_source_links(scope,f['sources'])
-      visible=scope.inner_text()
-      assert '78,560吨' in visible and not any(v in visible for v in forbidden),visible
-      copy_checked.add(('archive',y))
-      print('PASS public archive sources and fact-only copy',y,flush=True)
+ def reading_snapshot(ss,phase,y):
+    state=p.evaluate("""s=>{const b=document.getElementById('dossierBody'),e=document.getElementById('story-section-'+s),a=b?.querySelector('.major-story-article'),r=b?.getBoundingClientRect(),t=e?.getBoundingClientRect(),focus=document.activeElement,top=r?r.top+b.clientTop:0;const active=[...(b?.querySelectorAll('.story-section')||[])].find(n=>{const q=n.getBoundingClientRect();return q.top<=top+2&&q.bottom>top+2});return {url:location.href,story:a?.dataset.storyId||null,year:window.atlasStoryBridge?.currentYear?.(),section:s,topSection:active?.id||null,scrollTop:b?.scrollTop,scrollHeight:b?.scrollHeight,clientHeight:b?.clientHeight,viewport:r?{top:r.top,bottom:r.bottom}:null,target:t?{top:t.top,bottom:t.bottom}:null,intersects:!!(r&&t&&t.top<=r.bottom&&t.bottom>r.top),focus:focus?{tag:focus.tagName,id:focus.id,role:focus.getAttribute('role'),text:focus.tagName==='SUMMARY'?focus.textContent.trim():null}:null,sourceOpen:!!a?.querySelector('details.story-sources')?.open};}""",ss)
+    state.update(phase=phase,expectedYear=y)
+    diagnostics.append(state)
+    (out/f'editor135-banaba-reading-{os.environ["ATLAS_DEVICE"]}.json').write_text(json.dumps(diagnostics,indent=2,ensure_ascii=False))
+    print('READING_POSITION',json.dumps(state,ensure_ascii=False),flush=True)
+    return state
  def story_return(x,y,reload=False):
     ss=x['section_id']
     click(f'[data-long-route-id="{rid}"][data-long-route-story="{sid}"][data-long-route-section="{ss}"]')
     section(x)
-    if ('story',ss) not in copy_checked:
-      scope=p.locator(f'.major-story-article[data-story-id="{sid}"]')
-      check_source_links(scope,f['article_sources'],True)
-      assert not any(v in scope.inner_text() for v in forbidden)
-      copy_checked.add(('story',ss))
-      print('PASS public T083 source labels and links',ss,flush=True)
     q=parse_qs(urlparse(p.url).query);assert q.get('route')==[rid] and q.get('section')==[ss] and q.get('year')==[str(y)],q
     if reload:
-      p.reload(wait_until='domcontentloaded');section(x)
+      before=reading_snapshot(ss,'anchor-before',y)
+      p.reload(wait_until='domcontentloaded')
+      try:
+        section(x)
+      finally:
+        after=reading_snapshot(ss,'anchor-after',y)
+      assert before['url']==after['url'],(before,after)
+      assert after['intersects'],after
     click('.major-story-header [data-story-return]');selected(rid,y)
  try:
     load(base,1926);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
@@ -143,6 +144,38 @@ with sync_playwright() as pw:
       click('[data-story-back]');section(x)
       p.screenshot(path=str(out/f'editor135-banaba-{os.environ["ATLAS_DEVICE"]}-{y}.png'))
       print('PASS BOTH DIRECTIONS',x['section_id'],y,flush=True)
+    # Separate real reader-source interactions from the chapter-anchor refresh
+    # regressions above. These clicks auto-scroll to the reference list, which
+    # is a distinct reading position from the original route-linked chapter.
+    for x in d:
+      y=x['route_year'];ss=x['section_id'];load(new,y)
+      a,z=pts[0:2];q=physical(a,z,rid,r['segments']);pointer(q);archive(y)
+      scope=p.locator('#dossierBody')
+      check_source_links(scope,f['sources'])
+      visible=scope.inner_text()
+      assert '78,560吨' in visible and not any(v in visible for v in forbidden),visible
+      print('PASS public archive sources and fact-only copy',y,flush=True)
+      click(f'[data-long-route-id="{rid}"][data-long-route-story="{sid}"][data-long-route-section="{ss}"]')
+      section(x)
+      before=reading_snapshot(ss,'sources-before',y)
+      scope=p.locator(f'.major-story-article[data-story-id="{sid}"]')
+      check_source_links(scope,f['article_sources'],True)
+      assert not any(v in scope.inner_text() for v in forbidden)
+      moved=reading_snapshot(ss,'sources-after-click',y)
+      assert moved['url']==before['url'],(before,moved)
+      # A deliberate visit to references changes the reading position. Verify
+      # the actual saved reading offset on reload, not the original chapter.
+      p.reload(wait_until='domcontentloaded')
+      p.locator(f'.major-story-article[data-story-id="{sid}"]').wait_for(state='visible')
+      try:
+        p.wait_for_function("""v=>{const b=document.getElementById('dossierBody');return Math.abs(b.scrollTop-Math.min(v,b.scrollHeight-b.clientHeight))<=2;}""",arg=moved['scrollTop'])
+      finally:
+        restored=reading_snapshot(ss,'sources-after-reload',y)
+      assert restored['url']==moved['url'],(moved,restored)
+      assert restored['story']==sid and restored['year']==y,restored
+      if moved['topSection'] is not None:assert restored['topSection']==moved['topSection'],(moved,restored)
+      click('.major-story-header [data-story-return]');selected(rid,y)
+      print('PASS public T083 source labels, links, actual reading position and original route return',ss,flush=True)
     (out/f'editor135-banaba-{os.environ["ATLAS_DEVICE"]}.json').write_text(json.dumps(logs,indent=2))
     print('PASS real SVG physical edges, old Stroma coexistence, both original story links and returns, year modes',flush=True)
  finally:
