@@ -249,7 +249,7 @@ def expected_approved_route_calendar(baseline):
                 assert route['id'] not in snapshot['oldRoutes']
                 if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     gambia_raw=Path('.github/qa/editor136-gambia-evidence.json').read_bytes()
-    assert hashlib.sha1(b'blob '+str(len(gambia_raw)).encode()+b'\0'+gambia_raw).hexdigest()=='50f06899351e3fb6b205dad811abe2c75e7f3ae0'
+    assert hashlib.sha1(b'blob '+str(len(gambia_raw)).encode()+b'\0'+gambia_raw).hexdigest()=='6917b295f240e2cb6ac9b9d2b0e9fb22d7a823e3'
     gambia=json.loads(gambia_raw)
     observed=[r for r in live['routes'] if r['id'] in gambia['route_ids']]
     if observed:

@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto'),path=require('node:path');
 const raw=fs.readFileSync(path.resolve(__dirname,'../.github/qa/editor136-gambia-evidence.json'),'utf8');
 const hash=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
-assert.equal(hash(raw),'50f06899351e3fb6b205dad811abe2c75e7f3ae0','fixed Gambia evidence');
+assert.equal(hash(raw),'6917b295f240e2cb6ac9b9d2b0e9fb22d7a823e3','fixed Gambia evidence');
 const f=JSON.parse(raw),json=x=>JSON.stringify(x,null,2)+'\n';
 function one(a,key,v){const m=a.map((x,i)=>[x,i]).filter(([x])=>x[key]===v[key]);assert.equal(m.length,1);assert.deepEqual(m[0][0],v);a.splice(m[0][1],1);}
 function block(a,b){const m=a.map((_,i)=>i).filter(i=>JSON.stringify(a.slice(i,i+b.length))===JSON.stringify(b));assert.equal(m.length,1);a.splice(m[0],b.length);}

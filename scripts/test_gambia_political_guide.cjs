@@ -2,7 +2,28 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const base='d2081924fb90fab58f34ce604c71a2e1cbe552be',d='data/stories/serial/',file=d+'e20-t054-gambia-groundnut-tax-labour-1900-1965.json';
 const load=p=>JSON.parse(fs.readFileSync(p,'utf8')),old=p=>JSON.parse(execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}));
-const a=load(file),b=old(file),g=a.geography_guide,section=a.sections[11],orig=b.sections[11],keys=new Set(a.sources.map(s=>s.id));
+const h=require('./gambia_release_expectations.cjs'),live=load(file);
+assert(h.assertCurrentIncrement(),'exact approved groundnut increment must be present');
+assert.equal(h.f.article_file,file);assert.equal(h.f.article_sources.length,7);
+const a=h.restoreArticle(live),b=old(file),g=a.geography_guide,section=a.sections[11],orig=b.sections[11],keys=new Set(a.sources.map(s=>s.id));
+assert.equal(live.sources.length,a.sources.length+7);
+assert.deepEqual(live.sources.slice(a.sources.length),h.f.article_sources);
+// Negative controls: reject every changed append, and show that removing the
+// registered groundnut additions never conceals modifications to old politics.
+for(const mutate of [
+ x=>x.sources.find(q=>q.id===h.f.article_sources[0].id).url+='UNREVIEWED',
+ x=>x.sections.find(q=>q.id===h.f.deltas[0].section_id).paragraphs.pop(),
+ x=>x.sections.find(q=>q.id===h.f.deltas[1].section_id).source_keys.pop(),
+ x=>x.topic_source_claims.find(q=>q.claim_id===h.f.claims[0].claim_id).claim+='UNREVIEWED'
+]){const bad=structuredClone(live);mutate(bad);assert.throws(()=>h.restoreArticle(bad));}
+for(const mutate of [
+ x=>x.sources.find(q=>q.id==='E20-T054-POL-ASSEMBLY').url+='UNREVIEWED',
+ x=>{const i=x.sources.findIndex(q=>q.id==='E20-T054-POL-ASSEMBLY');[x.sources[i],x.sources[i+1]]=[x.sources[i+1],x.sources[i]];},
+ x=>x.sections[0].paragraphs[0]+='UNREVIEWED',
+ x=>x.topic_source_claims[0].claim+='UNREVIEWED',
+ x=>x.geography_guide.places[0].event_id='UNREVIEWED'
+]){const bad=structuredClone(live);mutate(bad);assert.throws(()=>assert.deepEqual(h.restoreArticle(bad),a));}
+console.log('PASS exact seven-source groundnut inverse, nine negative controls; now original political assertions');
 assert.equal(keys.size,a.sources.length);assert.equal(a.sources.length,b.sources.length+7);
 assert.deepEqual(a.sources.slice(0,b.sources.length),b.sources);
 assert.deepEqual(a.sections.slice(0,11),b.sections.slice(0,11));

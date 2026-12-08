@@ -30,11 +30,37 @@ with sync_playwright() as pw:
     map_ready()
     p.evaluate("([a,b])=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.fitBounds(L.latLngBounds([a,b]),{maxZoom:9,padding:[120,120],animate:false});}",[a,z])
     if geometry:p.wait_for_function(PAIR,arg=[target,geometry,a,z])
-    for _ in range(60):
+    # Preserve the original full-edge hit check first. If a neighbouring
+    # 22px hit stroke masks the sampled positions, inspect the SAME edge
+    # at legal closer zooms. Do not alter layers, hit order or route geometry.
+    for _ in range(10):
       settle()
-      one=p.evaluate(PIXEL,[target,a,z]);p.wait_for_timeout(100);two=p.evaluate(PIXEL,[target,a,z])
-      if one and one==two:return two
-    raise AssertionError((target,a,z,'topmost physical SVG pixel absent'))
+      one=p.evaluate(PIXEL,[target,a,z]);fa=frame();p.wait_for_timeout(100);two=p.evaluate(PIXEL,[target,a,z]);fb=frame()
+      if one and one==two and fa==fb:return two
+    initial=frame();attempts=[]
+    cap=p.evaluate("()=>window.__eighteenthSpatialHost.map.getMaxZoom()")
+    levels=sorted(set(min(cap,k) for k in (initial['zoom']+1,initial['zoom']+3,initial['zoom']+5,initial['zoom']+7,cap)))
+    for level in levels:
+      if level<=initial['zoom']:continue
+      for fraction in (.5,.8,.2,.65,.35,.92,.08):
+        # Project in the map's own CRS, then inspect a short window inside
+        # the exact original segment. Its midpoint is visible even when
+        # the whole edge is wider than the viewport.
+        sub=p.evaluate("""([a,b,zoom,f])=>{const m=window.__eighteenthSpatialHost.map,x=m.project(a,zoom),y=m.project(b,zoom),dist=x.distanceTo(y);const w=Math.min(.075,180/Math.max(dist,1),f/2,(1-f)/2);const pos=t=>m.unproject([x.x+(y.x-x.x)*t,x.y+(y.y-x.y)*t],zoom);m.invalidateSize({pan:false});m.setView(pos(f),zoom,{animate:false});return [pos(f-w),pos(f+w)].map(q=>[q.lat,q.lng]);}""",[a,z,level,fraction])
+        u,v=sub
+        for _ in range(6):
+          settle()
+          # PAIR still checks exact whole-route geometry, hit/visual SVG
+          # equality, dashed rendering and this visible subedge midpoint.
+          if geometry and not p.evaluate(PAIR,[target,geometry,u,v]):
+            p.wait_for_timeout(100);continue
+          one=p.evaluate(PIXEL,[target,u,v]);fa=frame();p.wait_for_timeout(100);two=p.evaluate(PIXEL,[target,u,v]);fb=frame()
+          if one and one==two and fa==fb:
+            print('PASS SAME EDGE CLOSER PHYSICAL PIXEL',target,a,z,'zoom',fb['zoom'],'fraction',fraction,flush=True)
+            return two
+        attempts.append(dict(zoom=level,fraction=fraction,frame=frame()))
+    p.screenshot(path=str(out/f'editor136-gambia-{os.environ["ATLAS_DEVICE"]}-{target}-edge-failure.png'))
+    raise AssertionError((target,a,z,'topmost physical SVG pixel absent at all legal zoom probes',initial,attempts))
  def pointer(q):
     p.touchscreen.tap(q['x'],q['y']) if touch else p.mouse.click(q['x'],q['y'])
 

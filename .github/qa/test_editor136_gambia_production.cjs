@@ -1,7 +1,17 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),vm=require('node:vm'),h=require('../../scripts/gambia_release_expectations.cjs'),c=require('../../js/long-route-contract.js');
 const f=h.f,get=p=>JSON.parse(fs.readFileSync(p,'utf8')),d=get(f.catalog_path),a=get(f.article_file);
-assert(h.assertCurrentIncrement());assert.deepEqual(d.routes.filter(r=>f.route_ids.includes(r.id)),f.routes);assert.equal(d.routes.length,43);assert.equal(h.restoreCatalog(d).routes.length,37);
+assert(h.assertCurrentIncrement());
+// Terminal reader copy: exact original candidate evidence, with only the one
+// visible Chinese paragraph space removed. All other fields are unchanged.
+const priorRaw=cp.execFileSync('git',['show','6407bce9d1f08411bb98367741b25260c5ec299e:.github/qa/editor136-gambia-evidence.json'],{encoding:'utf8',maxBuffer:32*1024*1024});
+const crypto=require('node:crypto');assert.equal(crypto.createHash('sha1').update('blob '+Buffer.byteLength(priorRaw)+'\0').update(priorRaw).digest('hex'),'50f06899351e3fb6b205dad811abe2c75e7f3ae0');
+const previous=JSON.parse(priorRaw),reverted=structuredClone(f);
+assert(reverted.deltas[0].paragraphs[0].includes('网络。从邻近'));
+reverted.deltas[0].paragraphs[0]=reverted.deltas[0].paragraphs[0].replace('网络。从邻近','网络。 从邻近');
+assert.deepEqual(reverted,previous,'only the approved public paragraph whitespace may change');
+const reader=require('../../js/atlas-reader-copy.js');assert(reader.narrative(f.deltas[0].paragraphs[0]).includes('网络。从邻近'));
+assert.deepEqual(d.routes.filter(r=>f.route_ids.includes(r.id)),f.routes);assert.equal(d.routes.length,43);assert.equal(h.restoreCatalog(d).routes.length,37);
 assert.deepEqual(f.annual.map(x=>x.rows),[[[1931,1595],[1932,7619],[1934,8185],[1936,9029]],[[1931,10291],[1932,3669],[1934,17085],[1936,12652]],[[1931,39476],[1932,23506]],[[1931,13746],[1934,37696],[1936,6210]],[[1934,4133],[1936,10338]],[[1934,4324],[1936,11174]]]);
 assert.deepEqual(f.table_totals,[[1931,66811,1703],[1932,37315,2521],[1934,71919,496],[1936,49654,251]]);
 for(const [y,total,other] of f.table_totals)assert.equal(f.annual.reduce((n,x)=>n+(x.rows.find(r=>r[0]===y)?.[1]||0),0)+other,total);
