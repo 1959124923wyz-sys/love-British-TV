@@ -16,11 +16,13 @@ def checked_public_rows(rows,catalog):
     routes=checked_routes(catalog)
     actual=[x for x in rows if x['route']['id'] in f['route_ids']]
     assert actual==[{'year':r['year'],'mode':'rolling4','route':r} for r in sorted(routes,key=lambda r:r['year'])]
-    return {r['id'] for r in routes}
+    from ceylon_island_markets_browser_expectations import checked_public_rows as island_rows
+    return {r['id'] for r in routes}|island_rows(rows,catalog)
 
 def restore_article(article):
     import copy
-    x=copy.deepcopy(article)
+    from ceylon_island_markets_browser_expectations import restore_article as restore_island
+    x=restore_island(article)
     if x['id']!=f['story_id']:return x
     def remove_one(items,key,value):
         assert key in value

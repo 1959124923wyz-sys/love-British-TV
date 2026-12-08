@@ -10066,6 +10066,624 @@
       "exclude_from_area_aggregation": true,
       "position_is_historical_survey": false,
       "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR139-CEYLON-MAURITIUS",
+      "year": 1892,
+      "start_year": 1892,
+      "end_year": 1899,
+      "valid_years": [
+        1892,
+        1898,
+        1899
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "茶叶外运｜锡兰 → 毛里求斯",
+      "date_label": "1892、1898、1899年",
+      "coords": [
+        [
+          6.2,
+          78.5
+        ],
+        [
+          -19.8,
+          58.1
+        ]
+      ],
+      "endpoint_labels": [
+        "锡兰外海",
+        "毛里求斯东北侧外海"
+      ],
+      "endpoint_confidence": "锡兰商会与Rutherford分市场表登记锡兰输往毛里求斯的茶叶出口。",
+      "endpoint_geography": [
+        {
+          "name": "Ceylon",
+          "scope": "island",
+          "label": "锡兰外海",
+          "coords": [
+            6.2,
+            78.5
+          ]
+        },
+        {
+          "name": "Mauritius",
+          "scope": "region",
+          "label": "毛里求斯东北侧外海",
+          "coords": [
+            -19.8,
+            58.1
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            6.2,
+            78.5
+          ],
+          [
+            1,
+            76
+          ],
+          [
+            -8,
+            69
+          ],
+          [
+            -17,
+            61
+          ],
+          [
+            -19.8,
+            58.1
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR140-CEYLON-CHAMBER1893",
+        "LR140-CEYLON-RUTHERFORD1902",
+        "LR140-CEYLON-LABOUR",
+        "LR140-CEYLON-TEABOARD",
+        "LR140-CEYLON-CTTA"
+      ],
+      "exploitation_mechanism": "王室土地制度、咖啡园向茶园转换与南印度移民劳动支撑出口经济；庄园业主、茶商、经纪与航运商组织生产、交易和运输，康加尼招募及债务、工资和口粮控制加重工人依附。",
+      "note": "锡兰茶叶输往毛里求斯的出口登记：1892年89,617磅，1898年33,299磅，1899年100,218磅。印度洋的毛里求斯市场也接入锡兰茶园的销售网络，种植园工人负责采摘与加工，商人组织装箱外运。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1892,
+          "kind": "trade_exports",
+          "source_id": "LR140-CEYLON-CHAMBER1893",
+          "locator": "印41页（PDF95），1892年 Mauritius栏，茶叶出口磅数",
+          "endpoints": [
+            {
+              "name": "Ceylon",
+              "scope": "island"
+            },
+            {
+              "name": "Mauritius",
+              "scope": "region"
+            }
+          ],
+          "value": 89617,
+          "unit": "磅"
+        },
+        {
+          "year": 1898,
+          "kind": "trade_exports",
+          "source_id": "LR140-CEYLON-RUTHERFORD1902",
+          "locator": "印165页（PDF187），1898年 Mauritius栏，茶叶出口磅数",
+          "endpoints": [
+            {
+              "name": "Ceylon",
+              "scope": "island"
+            },
+            {
+              "name": "Mauritius",
+              "scope": "region"
+            }
+          ],
+          "value": 33299,
+          "unit": "磅"
+        },
+        {
+          "year": 1899,
+          "kind": "trade_exports",
+          "source_id": "LR140-CEYLON-RUTHERFORD1902",
+          "locator": "印165页（PDF187），1899年 Mauritius栏，茶叶出口磅数",
+          "endpoints": [
+            {
+              "name": "Ceylon",
+              "scope": "island"
+            },
+            {
+              "name": "Mauritius",
+              "scope": "region"
+            }
+          ],
+          "value": 100218,
+          "unit": "磅"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T18-CEYLON-LAND-PLANTATIONS-PADDY-TAX-1815-1892",
+          "section_id": "T18-3",
+          "year": 1892
+        },
+        {
+          "story_id": "E19-T18-CEYLON-LAND-PLANTATIONS-PADDY-TAX-1815-1892",
+          "section_id": "T18-6",
+          "year": 1892
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Offshore reference to the recorded destination market. Schematic continuous water corridor; bends are cartographic choices, not a documented itinerary, ship positions, named ports or intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR139-CEYLON-SINGAPORE",
+      "year": 1892,
+      "start_year": 1892,
+      "end_year": 1899,
+      "valid_years": [
+        1892,
+        1898,
+        1899
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "茶叶外运｜锡兰 → 新加坡",
+      "date_label": "1892、1898、1899年",
+      "coords": [
+        [
+          6.2,
+          78.5
+        ],
+        [
+          1.15,
+          103.6
+        ]
+      ],
+      "endpoint_labels": [
+        "锡兰外海",
+        "新加坡西南侧外海"
+      ],
+      "endpoint_confidence": "锡兰商会与Rutherford分市场表登记锡兰输往新加坡的茶叶出口。",
+      "endpoint_geography": [
+        {
+          "name": "Ceylon",
+          "scope": "island",
+          "label": "锡兰外海",
+          "coords": [
+            6.2,
+            78.5
+          ]
+        },
+        {
+          "name": "Singapore",
+          "scope": "region",
+          "label": "新加坡西南侧外海",
+          "coords": [
+            1.15,
+            103.6
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            6.2,
+            78.5
+          ],
+          [
+            4.7,
+            81
+          ],
+          [
+            5,
+            87
+          ],
+          [
+            5.8,
+            93
+          ],
+          [
+            6.1,
+            95.4
+          ],
+          [
+            5.9,
+            97.3
+          ],
+          [
+            5,
+            98.6
+          ],
+          [
+            4,
+            99.7
+          ],
+          [
+            3.2,
+            100.4
+          ],
+          [
+            2.5,
+            101.2
+          ],
+          [
+            2,
+            102
+          ],
+          [
+            1.4,
+            103
+          ],
+          [
+            1.15,
+            103.6
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR140-CEYLON-CHAMBER1893",
+        "LR140-CEYLON-RUTHERFORD1902",
+        "LR140-CEYLON-LABOUR",
+        "LR140-CEYLON-TEABOARD",
+        "LR140-CEYLON-CTTA"
+      ],
+      "exploitation_mechanism": "王室土地制度、咖啡园向茶园转换与南印度移民劳动支撑出口经济；庄园业主、茶商、经纪与航运商组织生产、交易和运输，康加尼招募及债务、工资和口粮控制加重工人依附。",
+      "note": "锡兰茶叶输往新加坡的出口登记：1892年11,381磅，1898年59,867磅，1899年83,813磅。锡兰茶叶经商人销售输往海峡殖民地的新加坡市场，茶园、加工环节与区域贸易网络相连。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1892,
+          "kind": "trade_exports",
+          "source_id": "LR140-CEYLON-CHAMBER1893",
+          "locator": "印41页（PDF95），1892年 Singapore栏，茶叶出口磅数",
+          "endpoints": [
+            {
+              "name": "Ceylon",
+              "scope": "island"
+            },
+            {
+              "name": "Singapore",
+              "scope": "region"
+            }
+          ],
+          "value": 11381,
+          "unit": "磅"
+        },
+        {
+          "year": 1898,
+          "kind": "trade_exports",
+          "source_id": "LR140-CEYLON-RUTHERFORD1902",
+          "locator": "印165页（PDF187），1898年 Singapore栏，茶叶出口磅数",
+          "endpoints": [
+            {
+              "name": "Ceylon",
+              "scope": "island"
+            },
+            {
+              "name": "Singapore",
+              "scope": "region"
+            }
+          ],
+          "value": 59867,
+          "unit": "磅"
+        },
+        {
+          "year": 1899,
+          "kind": "trade_exports",
+          "source_id": "LR140-CEYLON-RUTHERFORD1902",
+          "locator": "印165页（PDF187），1899年 Singapore栏，茶叶出口磅数",
+          "endpoints": [
+            {
+              "name": "Ceylon",
+              "scope": "island"
+            },
+            {
+              "name": "Singapore",
+              "scope": "region"
+            }
+          ],
+          "value": 83813,
+          "unit": "磅"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T18-CEYLON-LAND-PLANTATIONS-PADDY-TAX-1815-1892",
+          "section_id": "T18-3",
+          "year": 1892
+        },
+        {
+          "story_id": "E19-T18-CEYLON-LAND-PLANTATIONS-PADDY-TAX-1815-1892",
+          "section_id": "T18-6",
+          "year": 1892
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Offshore reference to the recorded destination market. Schematic continuous water corridor; bends are cartographic choices, not a documented itinerary, ship positions, named ports or intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR139-CEYLON-MALTA",
+      "year": 1892,
+      "start_year": 1892,
+      "end_year": 1899,
+      "valid_years": [
+        1892,
+        1898,
+        1899
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "茶叶外运｜锡兰 → 马耳他",
+      "date_label": "1892、1898、1899年",
+      "coords": [
+        [
+          6.2,
+          78.5
+        ],
+        [
+          35.5,
+          14.3
+        ]
+      ],
+      "endpoint_labels": [
+        "锡兰外海",
+        "马耳他南侧外海"
+      ],
+      "endpoint_confidence": "锡兰商会与Rutherford分市场表登记锡兰输往马耳他的茶叶出口。",
+      "endpoint_geography": [
+        {
+          "name": "Ceylon",
+          "scope": "island",
+          "label": "锡兰外海",
+          "coords": [
+            6.2,
+            78.5
+          ]
+        },
+        {
+          "name": "Malta",
+          "scope": "region",
+          "label": "马耳他南侧外海",
+          "coords": [
+            35.5,
+            14.3
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            6.2,
+            78.5
+          ],
+          [
+            0,
+            71
+          ],
+          [
+            -20,
+            62
+          ],
+          [
+            -32,
+            50
+          ],
+          [
+            -38,
+            31
+          ],
+          [
+            -38,
+            21
+          ],
+          [
+            -37,
+            14
+          ],
+          [
+            -25,
+            3
+          ],
+          [
+            -10,
+            -12
+          ],
+          [
+            5,
+            -28
+          ],
+          [
+            25,
+            -27
+          ],
+          [
+            32,
+            -15
+          ],
+          [
+            35.8,
+            -7
+          ],
+          [
+            35.91,
+            -5.65
+          ],
+          [
+            35.935,
+            -5.35
+          ],
+          [
+            36.05,
+            -4.9
+          ],
+          [
+            36.5,
+            -3
+          ],
+          [
+            37.1,
+            1
+          ],
+          [
+            37.8,
+            6
+          ],
+          [
+            37.8,
+            10
+          ],
+          [
+            37.2,
+            11.6
+          ],
+          [
+            36.5,
+            12.1
+          ],
+          [
+            35.7,
+            13.7
+          ],
+          [
+            35.5,
+            14.3
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR140-CEYLON-CHAMBER1893",
+        "LR140-CEYLON-RUTHERFORD1902",
+        "LR140-CEYLON-LABOUR",
+        "LR140-CEYLON-TEABOARD",
+        "LR140-CEYLON-CTTA"
+      ],
+      "exploitation_mechanism": "王室土地制度、咖啡园向茶园转换与南印度移民劳动支撑出口经济；庄园业主、茶商、经纪与航运商组织生产、交易和运输，康加尼招募及债务、工资和口粮控制加重工人依附。",
+      "note": "锡兰茶叶输往马耳他的出口登记：1892年18,326磅，1898年196,852磅，1899年257,232磅。地中海的马耳他市场登记的锡兰茶叶出口量在19世纪末增加，海外交易使庄园生产与远距离商品市场相联。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1892,
+          "kind": "trade_exports",
+          "source_id": "LR140-CEYLON-CHAMBER1893",
+          "locator": "印41页（PDF95），1892年 Malta栏，茶叶出口磅数",
+          "endpoints": [
+            {
+              "name": "Ceylon",
+              "scope": "island"
+            },
+            {
+              "name": "Malta",
+              "scope": "region"
+            }
+          ],
+          "value": 18326,
+          "unit": "磅"
+        },
+        {
+          "year": 1898,
+          "kind": "trade_exports",
+          "source_id": "LR140-CEYLON-RUTHERFORD1902",
+          "locator": "印165页（PDF187），1898年 Malta栏，茶叶出口磅数",
+          "endpoints": [
+            {
+              "name": "Ceylon",
+              "scope": "island"
+            },
+            {
+              "name": "Malta",
+              "scope": "region"
+            }
+          ],
+          "value": 196852,
+          "unit": "磅"
+        },
+        {
+          "year": 1899,
+          "kind": "trade_exports",
+          "source_id": "LR140-CEYLON-RUTHERFORD1902",
+          "locator": "印165页（PDF187），1899年 Malta栏，茶叶出口磅数",
+          "endpoints": [
+            {
+              "name": "Ceylon",
+              "scope": "island"
+            },
+            {
+              "name": "Malta",
+              "scope": "region"
+            }
+          ],
+          "value": 257232,
+          "unit": "磅"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T18-CEYLON-LAND-PLANTATIONS-PADDY-TAX-1815-1892",
+          "section_id": "T18-3",
+          "year": 1892
+        },
+        {
+          "story_id": "E19-T18-CEYLON-LAND-PLANTATIONS-PADDY-TAX-1815-1892",
+          "section_id": "T18-6",
+          "year": 1892
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Offshore reference to the recorded destination market. Schematic continuous water corridor; bends are cartographic choices, not a documented itinerary, ship positions, named ports or intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
     }
   ]
 }

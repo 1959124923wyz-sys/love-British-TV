@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),vm=require('node:vm'),h=require('../../scripts/ceylon_tea_release_expectations.cjs'),c=require('../../js/long-route-contract.js');
 const f=h.f,get=p=>JSON.parse(fs.readFileSync(p,'utf8')),d=get(f.catalog_path),a=get(f.article_file);
-assert(h.assertCurrentIncrement());assert.equal(d.routes.length,47);assert.equal(h.restoreCatalog(d).routes.length,43);
+assert(h.assertCurrentIncrement());const island=require('../../scripts/ceylon_island_markets_release_expectations.cjs');assert(island.assertCurrentIncrement());assert.equal(island.restoreCatalog(d).routes.length,47);assert.equal(h.restoreCatalog(d).routes.length,43);
 assert.deepEqual(f.route_ids,['LR140-CEYLON-UK','LR140-CEYLON-INDIA','LR140-CEYLON-GERMANY','LR140-CEYLON-AUSTRALIA']);
 assert.deepEqual(f.annual.map(x=>[x.years,x.values,x.unit]),[[[1892,1898,1899],[64815075,96133833,103948124],'磅'],[[1892,1898,1899],[528037,1091559,567616],'磅'],[[1892,1898,1899],[123077,352252,346959],'磅'],[[1890,1891,1892,1893,1894,1895,1896],[2.6,3.2,5,7,7.4,9.4,11],'百万磅']]);
 assert.deepEqual(f.harcourt_india_comparison,[5,5.2,3.9,6.2,4.9,6.5,5.6]);assert.equal(f.harcourt_reference,'P&O/4/7, 1896–7, Freight Dept.');
