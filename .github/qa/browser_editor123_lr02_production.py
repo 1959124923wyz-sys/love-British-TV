@@ -94,6 +94,16 @@ with sync_playwright() as pw:
             live=ctx.request.get('http://127.0.0.1:8765/data/long-running-routes.json').json()
             assert [x for x in live['sources'] if x['id'] in {q['id'] for q in bom['sources']}]==bom['sources']
             added.add(bid)
+        raw=Path('.github/qa/editor134-madras-evidence.json').read_bytes()
+        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='9398bc728fa6cbc46a3aae48d0d19901f758a96d'
+        mad=json.loads(raw); mid=mad['route']['id']
+        extra=[x for x in cat if x['route']['id']==mid]
+        if extra:
+            assert not any(x['route']['id']==mid for x in old)
+            assert extra==[{'year':1844,'mode':'rolling4','route':mad['route']}]
+            live=ctx.request.get('http://127.0.0.1:8765/data/long-running-routes.json').json()
+            assert [x for x in live['sources'] if x['id'] in {q['id'] for q in mad['sources']}]==mad['sources']
+            added.add(mid)
         assert old==[x for x in cat if x['route']['id'] not in added]
         assert sum(x['route']['id']=='LR02' for x in cat)==1
         assert p.evaluate("matchMedia('(pointer:coarse)').matches")==TOUCH
