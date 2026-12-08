@@ -56,7 +56,9 @@ with sync_playwright() as pw:
     assert checked_public_rows(after,live)==set(ids)
     from joint_898_browser_expectations import checked_public_rows as joint_rows
     all_new=joint_rows(after,live)
-    assert len(all_new)==10 and set(ids)<=all_new
+    from gambia_browser_expectations import checked_public_rows as gambia_rows
+    gambia_ids=gambia_rows(after,live)
+    assert len(all_new-gambia_ids)==10 and gambia_ids<=all_new and set(ids)<=all_new-gambia_ids
     assert [x for x in after if x['route']['id'] not in all_new]==before
     from south_phosphate_browser_expectations import checked_public_rows as south_rows, f as south
     old_catalog=ctx.request.get(base+'data/long-running-routes.json').json()

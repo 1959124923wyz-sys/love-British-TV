@@ -1,5 +1,5 @@
 """Public desktop geography guide: actual entry, pointer/keyboard focus, archives and return."""
-import os,json
+import os,json,hashlib
 from pathlib import Path
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -42,7 +42,20 @@ try:
     assert [e.get_attribute('data-story-index-event') for e in driver.find_elements(By.CSS_SELECTOR,g+' [data-story-index-event]')]==ids
     driver.save_screenshot(str(out/'gambia-political-guide-overview.png'))
     hit('.major-story-article details.story-sources summary').click()
-    for s in data['sources'][-7:]:
+    fixture_raw=Path('.github/qa/editor136-gambia-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(fixture_raw)).encode()+b'\0'+fixture_raw).hexdigest()=='6917b295f240e2cb6ac9b9d2b0e9fb22d7a823e3'
+    fixture=json.loads(fixture_raw)
+    additions=fixture['article_sources'];new_ids={s['id'] for s in additions}
+    assert len(additions)==len(new_ids)==7
+    assert [s for s in data['sources'] if s['id'] in new_ids]==additions
+    old_sources=[s for s in data['sources'] if s['id'] not in new_ids]
+    assert len(old_sources)==20
+    political_sources=old_sources[-7:]
+    assert [s['id'] for s in political_sources]==['E20-T054-POL-ASSEMBLY','E20-T054-POL-PPP','E20-T054-POL-CONF61','E20-T054-POL-REG63','E20-T054-POL-AUT63','E20-T054-POL-IND64','E20-T054-POL-DISPUTE63']
+    urls=[s['url'] for s in political_sources]
+    actual=[e.get_dom_attribute('href') for e in driver.find_elements(By.CSS_SELECTOR,'.major-story-article details.story-sources .source-link')]
+    assert [u for u in actual if u in urls]==urls
+    for s in political_sources:
         link=hit('.major-story-article .source-link[href="'+s['url']+'"]')
         assert link.text.strip() and link.get_attribute('target')=='_blank'
     driver.save_screenshot(str(out/'gambia-political-guide-sources.png'))

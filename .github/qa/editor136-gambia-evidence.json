@@ -1,0 +1,1475 @@
+{
+  "baseline": "8b2435c1a58e9ab4d6b4a7c06744dbcf7523128a",
+  "catalog_path": "data/long-running-routes.json",
+  "article_file": "data/stories/serial/e20-t054-gambia-groundnut-tax-labour-1900-1965.json",
+  "original_catalog_blob": "401fac98ecdf8b35361480d0dd77daf8eb5b9c31",
+  "original_article_blob": "37838e6dddfc4b78c04b915f36b97420373111de",
+  "route_ids": [
+    "LR136-GAMBIA-UK",
+    "LR136-GAMBIA-NL",
+    "LR136-GAMBIA-FR",
+    "LR136-GAMBIA-DE",
+    "LR136-GAMBIA-BE",
+    "LR136-GAMBIA-DK"
+  ],
+  "routes": [
+    {
+      "id": "LR136-GAMBIA-UK",
+      "year": 1931,
+      "start_year": 1931,
+      "end_year": 1936,
+      "valid_years": [
+        1931,
+        1932,
+        1934,
+        1936
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "花生外运｜冈比亚 → 英国",
+      "date_label": "出口记录：1931、1932、1934、1936年",
+      "coords": [
+        [
+          13.45,
+          -17.8
+        ],
+        [
+          49.8,
+          -7.8
+        ]
+      ],
+      "endpoint_labels": [
+        "冈比亚河口外海",
+        "英国西南外海"
+      ],
+      "endpoint_confidence": "冈比亚殖民年报按出口目的国登记销往英国的花生。",
+      "segments": [
+        [
+          [
+            13.45,
+            -17.8
+          ],
+          [
+            17,
+            -21
+          ],
+          [
+            26,
+            -25
+          ],
+          [
+            35,
+            -22
+          ],
+          [
+            44,
+            -15
+          ],
+          [
+            49.8,
+            -7.8
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR-GAMBIA-1931",
+        "LR-GAMBIA-1932",
+        "LR-GAMBIA-1934",
+        "LR-GAMBIA-1936",
+        "LR-GAMBIA-LABOUR",
+        "LR-GAMBIA-RIVER",
+        "LR-GAMBIA-TRADE",
+        "LR-GAMBIA-GEO",
+        "LR-GAMBIA-TAX"
+      ],
+      "exploitation_mechanism": "非洲农户和季节性外来农工种植花生，沿河交易站与商行组织收购和出口。殖民行政征收花生出口税，并管制种子和市场，农户通过合作营销争取售价和种子供应。",
+      "note": "1931年出口1,595吨；1932年出口7,619吨；1934年出口8,185吨；1936年出口9,029吨。出口登记以目的国为单位。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965",
+          "section_id": "e20-t054-1",
+          "year": 1931
+        },
+        {
+          "story_id": "E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965",
+          "section_id": "e20-t054-5",
+          "year": 1931
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Country-level offshore references; inferred continuous water-only corridors, no attributed individual port, ship or stops.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Gambia",
+          "scope": "region",
+          "label": "冈比亚河口外海",
+          "coords": [
+            13.45,
+            -17.8
+          ]
+        },
+        {
+          "name": "United Kingdom",
+          "scope": "region",
+          "label": "英国西南外海",
+          "coords": [
+            49.8,
+            -7.8
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1931",
+          "locator": "1931年报印15页；Groundnuts Tons，United Kingdom栏，1,595吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 1595,
+          "unit": "tons"
+        },
+        {
+          "year": 1932,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1932",
+          "locator": "1932年报印18页；Groundnuts Tons，United Kingdom栏，7,619吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 7619,
+          "unit": "tons"
+        },
+        {
+          "year": 1934,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1934",
+          "locator": "1934年报印20页；Groundnuts Tons，United Kingdom栏，8,185吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 8185,
+          "unit": "tons"
+        },
+        {
+          "year": 1936,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1936",
+          "locator": "1936年报印21页；Groundnuts Tons，United Kingdom栏，9,029吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 9029,
+          "unit": "tons"
+        }
+      ]
+    },
+    {
+      "id": "LR136-GAMBIA-NL",
+      "year": 1931,
+      "start_year": 1931,
+      "end_year": 1936,
+      "valid_years": [
+        1931,
+        1932,
+        1934,
+        1936
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "花生外运｜冈比亚 → 荷兰",
+      "date_label": "出口记录：1931、1932、1934、1936年",
+      "coords": [
+        [
+          13.6,
+          -17.6
+        ],
+        [
+          52.8,
+          3.4
+        ]
+      ],
+      "endpoint_labels": [
+        "冈比亚河口外海",
+        "荷兰北海外海"
+      ],
+      "endpoint_confidence": "冈比亚殖民年报按出口目的国登记销往荷兰的花生。",
+      "segments": [
+        [
+          [
+            13.6,
+            -17.6
+          ],
+          [
+            19,
+            -19.5
+          ],
+          [
+            28,
+            -19
+          ],
+          [
+            33,
+            -19.2
+          ],
+          [
+            38,
+            -14
+          ],
+          [
+            47,
+            -8
+          ],
+          [
+            48.4,
+            -5.9
+          ],
+          [
+            49.4,
+            -4.6
+          ],
+          [
+            50,
+            -2.8
+          ],
+          [
+            50.35,
+            -1.4
+          ],
+          [
+            50.4,
+            -0.4
+          ],
+          [
+            50.8,
+            1.1
+          ],
+          [
+            51.25,
+            1.7
+          ],
+          [
+            52,
+            2.7
+          ],
+          [
+            52.8,
+            3.4
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR-GAMBIA-1931",
+        "LR-GAMBIA-1932",
+        "LR-GAMBIA-1934",
+        "LR-GAMBIA-1936",
+        "LR-GAMBIA-LABOUR",
+        "LR-GAMBIA-RIVER",
+        "LR-GAMBIA-TRADE",
+        "LR-GAMBIA-GEO",
+        "LR-GAMBIA-TAX"
+      ],
+      "exploitation_mechanism": "非洲农户和季节性外来农工种植花生，沿河交易站与商行组织收购和出口。殖民行政征收花生出口税，并管制种子和市场，农户通过合作营销争取售价和种子供应。",
+      "note": "1931年出口10,291吨；1932年出口3,669吨；1934年出口17,085吨；1936年出口12,652吨。出口登记以目的国为单位。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965",
+          "section_id": "e20-t054-1",
+          "year": 1931
+        },
+        {
+          "story_id": "E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965",
+          "section_id": "e20-t054-5",
+          "year": 1931
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Country-level offshore references; inferred continuous water-only corridors, no attributed individual port, ship or stops.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Gambia",
+          "scope": "region",
+          "label": "冈比亚河口外海",
+          "coords": [
+            13.6,
+            -17.6
+          ]
+        },
+        {
+          "name": "Holland",
+          "scope": "region",
+          "label": "荷兰北海外海",
+          "coords": [
+            52.8,
+            3.4
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1931",
+          "locator": "1931年报印15页；Groundnuts Tons，Holland栏，10,291吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "Holland",
+              "scope": "region"
+            }
+          ],
+          "value": 10291,
+          "unit": "tons"
+        },
+        {
+          "year": 1932,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1932",
+          "locator": "1932年报印18页；Groundnuts Tons，Holland栏，3,669吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "Holland",
+              "scope": "region"
+            }
+          ],
+          "value": 3669,
+          "unit": "tons"
+        },
+        {
+          "year": 1934,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1934",
+          "locator": "1934年报印20页；Groundnuts Tons，Holland栏，17,085吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "Holland",
+              "scope": "region"
+            }
+          ],
+          "value": 17085,
+          "unit": "tons"
+        },
+        {
+          "year": 1936,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1936",
+          "locator": "1936年报印21页；Groundnuts Tons，Holland栏，12,652吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "Holland",
+              "scope": "region"
+            }
+          ],
+          "value": 12652,
+          "unit": "tons"
+        }
+      ]
+    },
+    {
+      "id": "LR136-GAMBIA-FR",
+      "year": 1931,
+      "start_year": 1931,
+      "end_year": 1932,
+      "valid_years": [
+        1931,
+        1932
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "花生外运｜冈比亚 → 法国",
+      "date_label": "出口记录：1931、1932年",
+      "coords": [
+        [
+          13.25,
+          -17.4
+        ],
+        [
+          46,
+          -4.8
+        ]
+      ],
+      "endpoint_labels": [
+        "冈比亚河口外海",
+        "法国大西洋外海"
+      ],
+      "endpoint_confidence": "冈比亚殖民年报按出口目的国登记销往法国的花生。",
+      "segments": [
+        [
+          [
+            13.25,
+            -17.4
+          ],
+          [
+            19,
+            -18.7
+          ],
+          [
+            28,
+            -20.5
+          ],
+          [
+            33,
+            -18.8
+          ],
+          [
+            36,
+            -12.5
+          ],
+          [
+            43,
+            -10
+          ],
+          [
+            46,
+            -4.8
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR-GAMBIA-1931",
+        "LR-GAMBIA-1932",
+        "LR-GAMBIA-LABOUR",
+        "LR-GAMBIA-RIVER",
+        "LR-GAMBIA-TRADE",
+        "LR-GAMBIA-GEO",
+        "LR-GAMBIA-TAX"
+      ],
+      "exploitation_mechanism": "非洲农户和季节性外来农工种植花生，沿河交易站与商行组织收购和出口。殖民行政征收花生出口税，并管制种子和市场，农户通过合作营销争取售价和种子供应。",
+      "note": "1931年出口39,476吨；1932年出口23,506吨。出口登记以目的国为单位。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965",
+          "section_id": "e20-t054-1",
+          "year": 1931
+        },
+        {
+          "story_id": "E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965",
+          "section_id": "e20-t054-5",
+          "year": 1931
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Country-level offshore references; inferred continuous water-only corridors, no attributed individual port, ship or stops.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Gambia",
+          "scope": "region",
+          "label": "冈比亚河口外海",
+          "coords": [
+            13.25,
+            -17.4
+          ]
+        },
+        {
+          "name": "France",
+          "scope": "region",
+          "label": "法国大西洋外海",
+          "coords": [
+            46,
+            -4.8
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1931",
+          "locator": "1931年报印15页；Groundnuts Tons，France栏，39,476吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "France",
+              "scope": "region"
+            }
+          ],
+          "value": 39476,
+          "unit": "tons"
+        },
+        {
+          "year": 1932,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1932",
+          "locator": "1932年报印18页；Groundnuts Tons，France栏，23,506吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "France",
+              "scope": "region"
+            }
+          ],
+          "value": 23506,
+          "unit": "tons"
+        }
+      ]
+    },
+    {
+      "id": "LR136-GAMBIA-DE",
+      "year": 1931,
+      "start_year": 1931,
+      "end_year": 1936,
+      "valid_years": [
+        1931,
+        1934,
+        1936
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "花生外运｜冈比亚 → 德国",
+      "date_label": "出口记录：1931、1934、1936年",
+      "coords": [
+        [
+          13.75,
+          -17.9
+        ],
+        [
+          54.7,
+          6.3
+        ]
+      ],
+      "endpoint_labels": [
+        "冈比亚河口外海",
+        "德国北海外海"
+      ],
+      "endpoint_confidence": "冈比亚殖民年报按出口目的国登记销往德国的花生。",
+      "segments": [
+        [
+          [
+            13.75,
+            -17.9
+          ],
+          [
+            19,
+            -23
+          ],
+          [
+            29,
+            -29
+          ],
+          [
+            40,
+            -31
+          ],
+          [
+            50,
+            -19
+          ],
+          [
+            56,
+            -13
+          ],
+          [
+            59,
+            -8
+          ],
+          [
+            59.8,
+            -4
+          ],
+          [
+            58.9,
+            -0.2
+          ],
+          [
+            56.3,
+            3.5
+          ],
+          [
+            54.7,
+            6.3
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR-GAMBIA-1931",
+        "LR-GAMBIA-1934",
+        "LR-GAMBIA-1936",
+        "LR-GAMBIA-LABOUR",
+        "LR-GAMBIA-RIVER",
+        "LR-GAMBIA-TRADE",
+        "LR-GAMBIA-GEO",
+        "LR-GAMBIA-TAX"
+      ],
+      "exploitation_mechanism": "非洲农户和季节性外来农工种植花生，沿河交易站与商行组织收购和出口。殖民行政征收花生出口税，并管制种子和市场，农户通过合作营销争取售价和种子供应。",
+      "note": "1931年出口13,746吨；1934年出口37,696吨；1936年出口6,210吨。出口登记以目的国为单位。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965",
+          "section_id": "e20-t054-1",
+          "year": 1931
+        },
+        {
+          "story_id": "E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965",
+          "section_id": "e20-t054-5",
+          "year": 1931
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Country-level offshore references; inferred continuous water-only corridors, no attributed individual port, ship or stops.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Gambia",
+          "scope": "region",
+          "label": "冈比亚河口外海",
+          "coords": [
+            13.75,
+            -17.9
+          ]
+        },
+        {
+          "name": "Germany",
+          "scope": "region",
+          "label": "德国北海外海",
+          "coords": [
+            54.7,
+            6.3
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1931",
+          "locator": "1931年报印15页；Groundnuts Tons，Germany栏，13,746吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "Germany",
+              "scope": "region"
+            }
+          ],
+          "value": 13746,
+          "unit": "tons"
+        },
+        {
+          "year": 1934,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1934",
+          "locator": "1934年报印20页；Groundnuts Tons，Germany栏，37,696吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "Germany",
+              "scope": "region"
+            }
+          ],
+          "value": 37696,
+          "unit": "tons"
+        },
+        {
+          "year": 1936,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1936",
+          "locator": "1936年报印21页；Groundnuts Tons，Germany栏，6,210吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "Germany",
+              "scope": "region"
+            }
+          ],
+          "value": 6210,
+          "unit": "tons"
+        }
+      ]
+    },
+    {
+      "id": "LR136-GAMBIA-BE",
+      "year": 1934,
+      "start_year": 1934,
+      "end_year": 1936,
+      "valid_years": [
+        1934,
+        1936
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "花生外运｜冈比亚 → 比利时",
+      "date_label": "出口记录：1934、1936年",
+      "coords": [
+        [
+          13.35,
+          -17.55
+        ],
+        [
+          51.55,
+          2.5
+        ]
+      ],
+      "endpoint_labels": [
+        "冈比亚河口外海",
+        "比利时北海外海"
+      ],
+      "endpoint_confidence": "冈比亚殖民年报按出口目的国登记销往比利时的花生。",
+      "segments": [
+        [
+          [
+            13.35,
+            -17.55
+          ],
+          [
+            17,
+            -20
+          ],
+          [
+            26,
+            -21
+          ],
+          [
+            36,
+            -16
+          ],
+          [
+            46.5,
+            -9
+          ],
+          [
+            48.3,
+            -6.2
+          ],
+          [
+            49.25,
+            -4.9
+          ],
+          [
+            49.9,
+            -2.8
+          ],
+          [
+            50.15,
+            -1.4
+          ],
+          [
+            50.25,
+            -0.4
+          ],
+          [
+            50.7,
+            1
+          ],
+          [
+            51.1,
+            1.8
+          ],
+          [
+            51.55,
+            2.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR-GAMBIA-1934",
+        "LR-GAMBIA-1936",
+        "LR-GAMBIA-LABOUR",
+        "LR-GAMBIA-RIVER",
+        "LR-GAMBIA-TRADE",
+        "LR-GAMBIA-GEO",
+        "LR-GAMBIA-TAX"
+      ],
+      "exploitation_mechanism": "非洲农户和季节性外来农工种植花生，沿河交易站与商行组织收购和出口。殖民行政征收花生出口税，并管制种子和市场，农户通过合作营销争取售价和种子供应。",
+      "note": "1934年出口4,133吨；1936年出口10,338吨。出口登记以目的国为单位。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965",
+          "section_id": "e20-t054-1",
+          "year": 1934
+        },
+        {
+          "story_id": "E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965",
+          "section_id": "e20-t054-5",
+          "year": 1934
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Country-level offshore references; inferred continuous water-only corridors, no attributed individual port, ship or stops.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Gambia",
+          "scope": "region",
+          "label": "冈比亚河口外海",
+          "coords": [
+            13.35,
+            -17.55
+          ]
+        },
+        {
+          "name": "Belgium",
+          "scope": "region",
+          "label": "比利时北海外海",
+          "coords": [
+            51.55,
+            2.5
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1934,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1934",
+          "locator": "1934年报印20页；Groundnuts Tons，Belgium栏，4,133吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "Belgium",
+              "scope": "region"
+            }
+          ],
+          "value": 4133,
+          "unit": "tons"
+        },
+        {
+          "year": 1936,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1936",
+          "locator": "1936年报印21页；Groundnuts Tons，Belgium栏，10,338吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "Belgium",
+              "scope": "region"
+            }
+          ],
+          "value": 10338,
+          "unit": "tons"
+        }
+      ]
+    },
+    {
+      "id": "LR136-GAMBIA-DK",
+      "year": 1934,
+      "start_year": 1934,
+      "end_year": 1936,
+      "valid_years": [
+        1934,
+        1936
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "花生外运｜冈比亚 → 丹麦",
+      "date_label": "出口记录：1934、1936年",
+      "coords": [
+        [
+          13.85,
+          -18.1
+        ],
+        [
+          56.5,
+          6.5
+        ]
+      ],
+      "endpoint_labels": [
+        "冈比亚河口外海",
+        "丹麦北海外海"
+      ],
+      "endpoint_confidence": "冈比亚殖民年报按出口目的国登记销往丹麦的花生。",
+      "segments": [
+        [
+          [
+            13.85,
+            -18.1
+          ],
+          [
+            21,
+            -25
+          ],
+          [
+            31,
+            -32
+          ],
+          [
+            42,
+            -29
+          ],
+          [
+            52,
+            -22
+          ],
+          [
+            57,
+            -15
+          ],
+          [
+            60,
+            -9
+          ],
+          [
+            61.4,
+            -4
+          ],
+          [
+            61.4,
+            1.5
+          ],
+          [
+            58.2,
+            4.2
+          ],
+          [
+            56.5,
+            6.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR-GAMBIA-1934",
+        "LR-GAMBIA-1936",
+        "LR-GAMBIA-LABOUR",
+        "LR-GAMBIA-RIVER",
+        "LR-GAMBIA-TRADE",
+        "LR-GAMBIA-GEO",
+        "LR-GAMBIA-TAX"
+      ],
+      "exploitation_mechanism": "非洲农户和季节性外来农工种植花生，沿河交易站与商行组织收购和出口。殖民行政征收花生出口税，并管制种子和市场，农户通过合作营销争取售价和种子供应。",
+      "note": "1934年出口4,324吨；1936年出口11,174吨。出口登记以目的国为单位。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965",
+          "section_id": "e20-t054-1",
+          "year": 1934
+        },
+        {
+          "story_id": "E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965",
+          "section_id": "e20-t054-5",
+          "year": 1934
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Country-level offshore references; inferred continuous water-only corridors, no attributed individual port, ship or stops.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Gambia",
+          "scope": "region",
+          "label": "冈比亚河口外海",
+          "coords": [
+            13.85,
+            -18.1
+          ]
+        },
+        {
+          "name": "Denmark",
+          "scope": "region",
+          "label": "丹麦北海外海",
+          "coords": [
+            56.5,
+            6.5
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1934,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1934",
+          "locator": "1934年报印20页；Groundnuts Tons，Denmark栏，4,324吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "Denmark",
+              "scope": "region"
+            }
+          ],
+          "value": 4324,
+          "unit": "tons"
+        },
+        {
+          "year": 1936,
+          "kind": "trade_exports",
+          "source_id": "LR-GAMBIA-1936",
+          "locator": "1936年报印21页；Groundnuts Tons，Denmark栏，11,174吨。",
+          "endpoints": [
+            {
+              "name": "Gambia",
+              "scope": "region"
+            },
+            {
+              "name": "Denmark",
+              "scope": "region"
+            }
+          ],
+          "value": 11174,
+          "unit": "tons"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR-GAMBIA-1931",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gambia Annual Report 1931",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/466568/466568_1931/466568_1931_opt.pdf#page=18",
+      "access": "印15页，主要出口商品按国家列示；Groundnuts Tons栏。"
+    },
+    {
+      "id": "LR-GAMBIA-1932",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gambia Annual Report 1932",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/466568/466568_1932/466568_1932_opt.pdf#page=21",
+      "access": "印18页，主要出口商品按国家列示；Groundnuts Tons栏。"
+    },
+    {
+      "id": "LR-GAMBIA-1934",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gambia Annual Report 1934",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/466568/466568_1934/466568_1934_opt.pdf#page=23",
+      "access": "印20页，主要出口商品按国家列示；Groundnuts Tons栏。"
+    },
+    {
+      "id": "LR-GAMBIA-1936",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gambia Annual Report 1936",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/466568/466568_1936/466568_1936_opt.pdf#page=24",
+      "access": "印21页，主要出口商品按国家列示；Groundnuts Tons栏。"
+    },
+    {
+      "id": "LR-GAMBIA-LABOUR",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gambia Annual Report 1934",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/466568/466568_1934/466568_1934_opt.pdf#page=16",
+      "access": "印13页移民、印16页生产：季节农工、非洲农户、粮食作物。"
+    },
+    {
+      "id": "LR-GAMBIA-RIVER",
+      "publisher": "Journal of British Studies / Cambridge University Press",
+      "title": "A Bold Experiment in the Technique of Administration: Nutrition Science and Development in the Gambia, 1946–50",
+      "url": "https://www.cambridge.org/core/journals/journal-of-british-studies/article/bold-experiment-in-the-technique-of-administration-nutrition-science-and-development-in-the-gambia-194650/18F366EF0F07BE473137C0E22FBAABF8",
+      "access": "正文：河流通往大西洋的集散网络、萧条和粮食生产压力。"
+    },
+    {
+      "id": "LR-GAMBIA-TRADE",
+      "publisher": "学位论文机构库",
+      "title": "Britain and the Grains Trade in the Gambia, 1830–1965",
+      "url": "https://pgsdspace.ictp.it/xmlui/bitstream/handle/123456789/1730/FINAL%20PHD%20THESIS%20AFTER%20DEFENSE.pdf?isAllowed=y&sequence=1",
+      "access": "原T054所用论文印72、95、131–132页，CRN1/7合作营销、SEC1/338种子储备与农户税款。"
+    },
+    {
+      "id": "LR-GAMBIA-GEO",
+      "publisher": "NOAA NCEI",
+      "title": "Global Self-consistent, Hierarchical, High-resolution Geography Database",
+      "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
+      "access": "大西洋、英吉利海峡、北海岸线。"
+    },
+    {
+      "id": "LR-GAMBIA-TAX",
+      "publisher": "Leigh Gardner / Financial History Review / LSE Research Online",
+      "title": "The Curious Incident of the Franc in the Gambia: Exchange Rate Instability and Imperial Monetary Systems in the 1920s (2015)",
+      "url": "https://eprints.lse.ac.uk/65070/1/__lse.ac.uk_storage_LIBRARY_Secondary_libfile_shared_repository_Content_Gardner%2C%20L.A_Curious%20incident_Gardner_Curious%20incident_2016.pdf#page=20",
+      "access": "作者接受稿印18–20页：花生出口税、季节农工、跨境货物流入及殖民财政。"
+    }
+  ],
+  "article_sources": [
+    {
+      "id": "LR-GAMBIA-1931",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gambia Annual Report 1931",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/466568/466568_1931/466568_1931_opt.pdf#page=18",
+      "access": "印15页，主要出口商品按国家列示；Groundnuts Tons栏。",
+      "label": "Colonial Office / HMSO｜Gambia Annual Report 1931"
+    },
+    {
+      "id": "LR-GAMBIA-1932",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gambia Annual Report 1932",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/466568/466568_1932/466568_1932_opt.pdf#page=21",
+      "access": "印18页，主要出口商品按国家列示；Groundnuts Tons栏。",
+      "label": "Colonial Office / HMSO｜Gambia Annual Report 1932"
+    },
+    {
+      "id": "LR-GAMBIA-1934",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gambia Annual Report 1934",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/466568/466568_1934/466568_1934_opt.pdf#page=23",
+      "access": "印20页，主要出口商品按国家列示；Groundnuts Tons栏。",
+      "label": "Colonial Office / HMSO｜Gambia Annual Report 1934"
+    },
+    {
+      "id": "LR-GAMBIA-1936",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gambia Annual Report 1936",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/466568/466568_1936/466568_1936_opt.pdf#page=24",
+      "access": "印21页，主要出口商品按国家列示；Groundnuts Tons栏。",
+      "label": "Colonial Office / HMSO｜Gambia Annual Report 1936"
+    },
+    {
+      "id": "LR-GAMBIA-LABOUR",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gambia Annual Report 1934",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/466568/466568_1934/466568_1934_opt.pdf#page=16",
+      "access": "印13页移民、印16页生产：季节农工、非洲农户、粮食作物。",
+      "label": "Colonial Office / HMSO｜Gambia Annual Report 1934"
+    },
+    {
+      "id": "LR-GAMBIA-RIVER",
+      "publisher": "Journal of British Studies / Cambridge University Press",
+      "title": "A Bold Experiment in the Technique of Administration: Nutrition Science and Development in the Gambia, 1946–50",
+      "url": "https://www.cambridge.org/core/journals/journal-of-british-studies/article/bold-experiment-in-the-technique-of-administration-nutrition-science-and-development-in-the-gambia-194650/18F366EF0F07BE473137C0E22FBAABF8",
+      "access": "正文：河流通往大西洋的集散网络、萧条和粮食生产压力。",
+      "label": "Journal of British Studies / Cambridge University Press｜A Bold Experiment in the Technique of Administration: Nutrition Science and Development in the Gambia, 1946–50"
+    },
+    {
+      "id": "LR-GAMBIA-TAX",
+      "publisher": "Leigh Gardner / Financial History Review / LSE Research Online",
+      "title": "The Curious Incident of the Franc in the Gambia: Exchange Rate Instability and Imperial Monetary Systems in the 1920s (2015)",
+      "url": "https://eprints.lse.ac.uk/65070/1/__lse.ac.uk_storage_LIBRARY_Secondary_libfile_shared_repository_Content_Gardner%2C%20L.A_Curious%20incident_Gardner_Curious%20incident_2016.pdf#page=20",
+      "access": "作者接受稿印18–20页：花生出口税、季节农工、跨境货物流入及殖民财政。",
+      "label": "Leigh Gardner / Financial History Review / LSE Research Online｜The Curious Incident of the Franc in the Gambia: Exchange Rate Instability and Imperial Monetary Systems in the 1920s (2015)"
+    }
+  ],
+  "deltas": [
+    {
+      "section_id": "e20-t054-1",
+      "source_keys": [
+        "LR-GAMBIA-1931",
+        "LR-GAMBIA-1932",
+        "LR-GAMBIA-1934",
+        "LR-GAMBIA-1936",
+        "LR-GAMBIA-LABOUR",
+        "LR-GAMBIA-RIVER",
+        "LR-GAMBIA-TAX"
+      ],
+      "paragraphs": [
+        "冈比亚河把沿岸交易站与大西洋贸易连在一起。1934年殖民年报记载，花生出口作物由非洲农户种植；种植季还有来自周边法属地区的季节农工，协助播种和收获，在出售作物后返乡。农户、外来劳动者、沿河收购商与远洋出口企业共同构成这套贸易网络。从邻近法属地区进入冈比亚贸易网络的花生也可经当地外运。",
+        "殖民年报按出口目的国列出花生数量。1931、1932、1934、1936年销往英国分别为1,595、7,619、8,185、9,029吨，销往荷兰分别为10,291、3,669、17,085、12,652吨。1931、1932年销往法国39,476和23,506吨；1931、1934、1936年销往德国13,746、37,696和6,210吨。1934、1936年销往比利时4,133和10,338吨，销往丹麦4,324和11,174吨。"
+      ]
+    },
+    {
+      "section_id": "e20-t054-5",
+      "source_keys": [
+        "LR-GAMBIA-1931",
+        "LR-GAMBIA-1932",
+        "LR-GAMBIA-1934",
+        "LR-GAMBIA-RIVER",
+        "LR-GAMBIA-TAX"
+      ],
+      "paragraphs": [
+        "年报记录的花生平均出口价格从1930年每吨11英镑12先令1便士降至1931年7英镑11先令6便士，1934年进一步降至5英镑7先令9便士。出口市场的变化影响农户现金收入，而殖民税款、种子与粮食开支仍需承担。殖民政府从花生外运征收出口税，并对外来农民征收人头税；季节农工也依靠这一收成取得收入。",
+        "1931至1932年前后的合作营销诉求正处于这段价格波动之中。农户要求改变收购和销售安排，同时争取种用花生与进口稻米的供应；依赖出口现金收入的村庄需要在出售花生与下一季播种、家庭粮食之间分配资源。"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "EDITOR136-GAMBIA-EXPORTS",
+      "section_id": "e20-t054-1",
+      "claim": "冈比亚六国花生出口年度吨数、非洲农户及季节农工、河流集散。 周边地区货物流入。",
+      "source_keys": [
+        "LR-GAMBIA-1931",
+        "LR-GAMBIA-1932",
+        "LR-GAMBIA-1934",
+        "LR-GAMBIA-1936",
+        "LR-GAMBIA-LABOUR",
+        "LR-GAMBIA-RIVER",
+        "LR-GAMBIA-TAX"
+      ],
+      "verification_depth": "1931印15、1932印18、1934印20、1936印21原页截图目视；1934印13、16文字；Journal of British Studies正文。 Gardner接受稿印18–20页，数字化正文核读。"
+    },
+    {
+      "claim_id": "EDITOR136-GAMBIA-MARKETING",
+      "section_id": "e20-t054-5",
+      "claim": "花生平均出口价格变化与农户合作营销、税款和种粮供应。 花生出口税与外来农民人头税。",
+      "source_keys": [
+        "LR-GAMBIA-1931",
+        "LR-GAMBIA-1932",
+        "LR-GAMBIA-1934",
+        "LR-GAMBIA-RIVER",
+        "E20-T054-SRC-TRADE",
+        "LR-GAMBIA-TAX"
+      ],
+      "verification_depth": "1931印15、1932印18、1934印20原页；原T054论文引CRN1/7与SEC1/338，未独立调档。 Gardner接受稿印18–20页，数字化正文核读。"
+    }
+  ],
+  "annual": [
+    {
+      "id": "LR136-GAMBIA-UK",
+      "rows": [
+        [
+          1931,
+          1595
+        ],
+        [
+          1932,
+          7619
+        ],
+        [
+          1934,
+          8185
+        ],
+        [
+          1936,
+          9029
+        ]
+      ]
+    },
+    {
+      "id": "LR136-GAMBIA-NL",
+      "rows": [
+        [
+          1931,
+          10291
+        ],
+        [
+          1932,
+          3669
+        ],
+        [
+          1934,
+          17085
+        ],
+        [
+          1936,
+          12652
+        ]
+      ]
+    },
+    {
+      "id": "LR136-GAMBIA-FR",
+      "rows": [
+        [
+          1931,
+          39476
+        ],
+        [
+          1932,
+          23506
+        ]
+      ]
+    },
+    {
+      "id": "LR136-GAMBIA-DE",
+      "rows": [
+        [
+          1931,
+          13746
+        ],
+        [
+          1934,
+          37696
+        ],
+        [
+          1936,
+          6210
+        ]
+      ]
+    },
+    {
+      "id": "LR136-GAMBIA-BE",
+      "rows": [
+        [
+          1934,
+          4133
+        ],
+        [
+          1936,
+          10338
+        ]
+      ]
+    },
+    {
+      "id": "LR136-GAMBIA-DK",
+      "rows": [
+        [
+          1934,
+          4324
+        ],
+        [
+          1936,
+          11174
+        ]
+      ]
+    }
+  ],
+  "table_totals": [
+    [
+      1931,
+      66811,
+      1703
+    ],
+    [
+      1932,
+      37315,
+      2521
+    ],
+    [
+      1934,
+      71919,
+      496
+    ],
+    [
+      1936,
+      49654,
+      251
+    ]
+  ]
+}
