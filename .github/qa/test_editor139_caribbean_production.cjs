@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),h=require('../../scripts/caribbean_release_expectations.cjs'),c=require('../../js/long-route-contract.js');
 const f=h.f,get=p=>JSON.parse(fs.readFileSync(p,'utf8')),d=get(f.catalog_path),a=get(f.article_file);
-assert(h.assertCurrentIncrement());
+assert(h.assertCurrentIncrement());assert(require('../../scripts/joint_898_release_expectations.cjs').assertCurrentIncrement());
 assert.deepEqual(f.routes.map(r=>r.valid_years),[[1845,1858],[1858,1859,1860,1861,1873],[1838,1845,1846,1858],[1845,1846]]);
 assert.equal(f.routes.reduce((n,r)=>n+r.observations.length,0),24);
 for(const mut of [r=>r.valid_years.push(1847),r=>r.observations[0].vessel+='X',r=>r.segments[0][1][0]+=.1,r=>r.story_links[0].year=1847,r=>r.publication_review='research_only']){const x=structuredClone(d);mut(x.routes.find(r=>r.id===f.routes[0].id));assert.throws(()=>h.restoreCatalog(x));}

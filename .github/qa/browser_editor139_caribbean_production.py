@@ -49,7 +49,10 @@ with sync_playwright() as pw:
     load(base,1845);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1845);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
-    assert [x for x in after if x['route']['id'] not in ids]==before
+    from joint_898_browser_expectations import checked_public_rows as joint_rows
+    all_new=joint_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    assert len(all_new)==10 and ids<=all_new
+    assert [x for x in after if x['route']['id'] not in all_new]==before
     for path in ('data/stories/serial/e19-t02-liberated-africans-apprenticeship-1800-1875.json','data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json','data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json'):
       assert ctx.request.get(new+path).json()==ctx.request.get(base+path).json(),path
     from grenada_browser_expectations import checked_public_rows as grenada_rows

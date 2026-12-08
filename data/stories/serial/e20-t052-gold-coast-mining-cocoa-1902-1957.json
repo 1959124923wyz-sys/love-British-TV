@@ -46,12 +46,24 @@
       "source_keys": [
         "E20-T052-SRC-COCO",
         "E20-T052-SRC-PAR",
-        "E20-T052-SRC-FUND"
+        "E20-T052-SRC-FUND",
+        "LR-GCC-1927",
+        "LR-GCC-1928",
+        "LR-GCC-1929",
+        "LR-GCC-1930",
+        "LR-GCC-TAX",
+        "LR-GCC-HOLDUP",
+        "LR-GCC-MERCHANTS",
+        "LR-GCC-HANSARD"
       ],
       "paragraphs": [
         "[[E20-T052-CONST46|1946年伯恩斯宪制]]。战后黄金海岸出现扩大当地政治代表权的制度调整，但英国殖民政府仍掌握重要行政权力。与此同时，依靠农户种植和出口市场的可可产业已成为当地重要收入来源。",
         "加纳可可局的历史记载强调当地生产者推动产业发展。19世纪末，来自奥苏的Tetteh Quarshie从海外带回可可种子，在当地建立农场，其他农户购买种子，种植逐步推广。殖民政府也通过植物园分发幼苗。",
-        "20世纪可可经济的扩张依靠农户的劳动与生产投入。殖民行政在贸易、收购和出口方面的制度安排则决定了农户与销售市场之间的关系，政治代表权的扩大也使这些经济安排成为地方公共议题。"
+        "20世纪可可经济的扩张依靠农户的劳动与生产投入。殖民行政在贸易、收购和出口方面的制度安排则决定了农户与销售市场之间的关系，政治代表权的扩大也使这些经济安排成为地方公共议题。",
+        "20世纪20年代末，黄金海岸农户种植、采收并处理可可豆，非洲经纪人和次级经纪人将产品送往收购站，海外商行负责出口并联系欧洲和北美市场。农户能够从可可销售取得收入，但农场投入、劳动和国际价格变化带来的风险仍由生产者承担。",
+        "殖民地年报按出口目的国登记，1927至1930年，黄金海岸销往英国的可可登记量分别为48,288、51,214、46,389、42,486吨可可；美国分别为60,529、52,737、84,947、37,129吨；德国为44,040、54,330、48,044、56,285吨；荷兰为38,953、43,042、36,006、39,753吨。1929年报另列阿克拉、塔科拉迪等出口港的合计。",
+        "世界经济萧条期间，可可平均离岸价由1929年的每吨41英镑降至1930年的37英镑。1930年年报记载，原可可出口的离岸货值包含每吨1英镑3先令4便士的出口税；这一税收由英国殖民政府征收。价格下跌压低当地购买力，殖民政府的关税收入也受到影响。",
+        "1930年10月23日，黄金海岸与阿散蒂可可联合会推动农户拒售，以争取更高价格。殖民年报称，殖民地本部的可可销售几乎停至1931年1月6日，阿散蒂仍有销售。1929年第四季度海陆出口83,242吨，1930年同期减至41,705吨。商人、农户和政府代表随后举行会议，库存重新进入市场，价格继续下跌。"
       ]
     },
     {
@@ -336,6 +348,31 @@
         "E20-KEN-SRC-GH"
       ],
       "verification_depth": "同期议会原文、当地政府或大学资料；原卷与检索层级见制作审计。"
+    },
+    {
+      "section_id": "e20-t052-3",
+      "claim_id": "EDITOR136-GCC-EXPORTS",
+      "claim": "1927–1930年黄金海岸可可分国出口数量及海陆统计区别。",
+      "source_keys": [
+        "LR-GCC-1927",
+        "LR-GCC-1928",
+        "LR-GCC-1929",
+        "LR-GCC-1930"
+      ],
+      "verification_depth": "四份年报原表目视，1927–28和1928–29互核1927，1928–29和1929–30互核1928，1929–30和1930–31互核1929；1930美国37,129与原表合计一致。"
+    },
+    {
+      "section_id": "e20-t052-3",
+      "claim_id": "EDITOR136-GCC-LABOUR",
+      "claim": "农户、经纪人和海外收购商；出口税、价格下跌及拒售。",
+      "source_keys": [
+        "LR-GCC-TAX",
+        "LR-GCC-HOLDUP",
+        "LR-GCC-1930",
+        "LR-GCC-MERCHANTS",
+        "LR-GCC-HANSARD"
+      ],
+      "verification_depth": "1930–31年报印1、17、18页图，Hansard 1931-01-28及学术文献摘要。"
     }
   ],
   "sources": [
@@ -506,6 +543,70 @@
       "label": "加纳司法部门｜加纳独立与法院沿革",
       "url": "https://judicial.gov.gh/jsweb/index.php/about-the-judiciary/history/after-independence",
       "access": "1957年3月6日独立。"
+    },
+    {
+      "id": "LR-GCC-1927",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gold Coast Annual General Report 1927–1928",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/5530214/5530214_1927_1928/5530214_1927_1928_opt.pdf#page=20",
+      "access": "印21页§12续表：1927年按出口目的国列数量及货值。",
+      "label": "Colonial Office / HMSO｜Gold Coast Annual General Report 1927–1928"
+    },
+    {
+      "id": "LR-GCC-1928",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gold Coast Annual General Report 1928–1929",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/5530214/5530214_1928_1929/5530214_1928_1929_opt.pdf#page=25",
+      "access": "印15页§63：1927、1928年可可装运目的国数量。",
+      "label": "Colonial Office / HMSO｜Gold Coast Annual General Report 1928–1929"
+    },
+    {
+      "id": "LR-GCC-1929",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gold Coast Annual General Report 1929–1930",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/5530214/5530214_1929_1930/5530214_1929_1930_opt.pdf#page=28",
+      "access": "印18页§61：1928、1929年分国海运可可；§62另列出港。",
+      "label": "Colonial Office / HMSO｜Gold Coast Annual General Report 1929–1930"
+    },
+    {
+      "id": "LR-GCC-1930",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gold Coast Annual General Report 1930–1931",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/5530214/5530214_1930_1931/5530214_1930_1931_opt.pdf#page=28",
+      "access": "印18页§57：1929、1930年分国海运可可；§58另列出港。",
+      "label": "Colonial Office / HMSO｜Gold Coast Annual General Report 1930–1931"
+    },
+    {
+      "id": "LR-GCC-TAX",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gold Coast Annual General Report 1930–1931",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/5530214/5530214_1930_1931/5530214_1930_1931_opt.pdf#page=27",
+      "access": "印17页§56：生可可出口、陆路数量及出口税。",
+      "label": "Colonial Office / HMSO｜Gold Coast Annual General Report 1930–1931"
+    },
+    {
+      "id": "LR-GCC-HOLDUP",
+      "publisher": "Colonial Office / HMSO",
+      "title": "Gold Coast Annual General Report 1930–1931",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/africana/books2011-05/5530214/5530214_1930_1931/5530214_1930_1931_opt.pdf#page=11",
+      "access": "印1页§1–2：经济萧条、可可价格与1930年10月23日拒售。",
+      "label": "Colonial Office / HMSO｜Gold Coast Annual General Report 1930–1931"
+    },
+    {
+      "id": "LR-GCC-MERCHANTS",
+      "publisher": "AfricaBib / International Journal of African Historical Studies",
+      "title": "Farmers, Traders and Brokers in the Gold Coast Cocoa Economy (1978)",
+      "url": "https://www.africabib.org/rec.php?RID=185547796",
+      "access": "农户、非洲经纪人及海外收购企业之间的商业联系。",
+      "label": "AfricaBib / International Journal of African Historical Studies｜Farmers, Traders and Brokers in the Gold Coast Cocoa Economy (1978)"
+    },
+    {
+      "id": "LR-GCC-HANSARD",
+      "publisher": "UK Parliament / Hansard",
+      "title": "Gold Coast (Cocoa), 28 January 1931",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1931/jan/28/gold-coast-cocoa",
+      "access": "殖民政府、商人和种植者代表的协商与解除拒售。",
+      "label": "UK Parliament / Hansard｜Gold Coast (Cocoa), 28 January 1931"
     }
   ],
   "related_story_ids": [

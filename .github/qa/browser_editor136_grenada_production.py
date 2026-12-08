@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     from grenada_browser_expectations import checked_public_rows
     live=ctx.request.get(new+'data/long-running-routes.json').json()
     assert checked_public_rows(after,live)==set(ids)
-    from caribbean_browser_expectations import checked_public_rows as car_rows
+    from joint_898_browser_expectations import checked_public_rows as car_rows
     car_ids=car_rows(after,live)
     assert [x for x in after if x['route']['id'] not in (set(ids)|car_ids)]==before
     from south_phosphate_browser_expectations import checked_public_rows as south_rows, f as south
