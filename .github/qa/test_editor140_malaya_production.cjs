@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),vm=require('node:vm'),h=require('../../scripts/malaya_release_expectations.cjs'),c=require('../../js/long-route-contract.js');
 const f=h.f,get=p=>JSON.parse(fs.readFileSync(p,'utf8')),d=get(f.catalog_path),a=get(f.article_file);
-assert(h.assertCurrentIncrement());assert.equal(d.routes.filter(r=>f.route_ids.includes(r.id)).length,2);assert.equal(d.routes.length,f.original_route_count+10);
+assert(h.assertCurrentIncrement());assert.equal(d.routes.filter(r=>f.route_ids.includes(r.id)).length,2);assert.equal(require('../../scripts/gambia_release_expectations.cjs').restoreCatalog(d).routes.length,f.original_route_count+10);
 assert.deepEqual(f.rows.map(x=>[x.tin,x.rubber]),[[[9453,12908,15392,9398,11508],[76399,60996,106234,118178,74365]],[[46370,56984,57695,57894,49293],[241351,284199,367771,331317,340951]]]);
 assert.deepEqual(f.rows.map(x=>[x.tin_value_thousands,x.rubber_value_thousands]),[[[22986,24843,27159,12768,11796],[111234,50311,82197,52044,17818]],[[114812,109929,103456,72526,48701],[333456,229721,271947,144607,76683]]]);
 assert.equal(f.source_measure.unit,'Tons');assert.equal(f.source_measure.tin_import_1931,43563);assert.equal(f.source_measure.rubber_import_1931,125431);

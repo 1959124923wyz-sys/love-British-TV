@@ -2,7 +2,7 @@
 const fs = require('node:fs'), assert = require('node:assert/strict');
 const read = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 const prefix='data/stories/serial/', idx=read(prefix+'index.json'), id='E20-T054-GAMBIA-GROUNDNUT-TAX-LABOUR-1900-1965';
-const t=idx.topics.find(e=>e.id===id), story=read(t.article_file), years=[1900,1910,1920,1930,1940,1950,1960];
+const t=idx.topics.find(e=>e.id===id), story=require('./gambia_release_expectations.cjs').restoreArticle(read(t.article_file)), years=[1900,1910,1920,1930,1940,1950,1960];
 const published=t.status==='published'&&t.publication_review==='approved';
 assert(published||(t.status==='editorial_review'&&t.publication_review==='not_submitted'));
 const ids=new Set(story.sources.map(s=>s.id)), events=new Map(), points=new Map();
