@@ -1263,6 +1263,34 @@
       "title": "Global Self-consistent, Hierarchical, High-resolution Geography Database",
       "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
       "access": "大西洋与加勒比海岸线。"
+    },
+    {
+      "id": "LR140-MALAYA-RUBBER1931",
+      "publisher": "英国殖民部／HM Stationery Office",
+      "title": "Annual Report on the Social and Economic Progress of the People of the Straits Settlements 1931 (1932)",
+      "url": "https://seadelt.net/Asset/Source/Document_ID-407_No-01.pdf#page=52",
+      "access": "印49页，Exports of Para Rubber and Latex in the Years 1927–1931，United Kingdom、United States of America 分国栏 Tons 与 Value Thousands $；乳胶另列总项。"
+    },
+    {
+      "id": "LR140-MALAYA-TIN1931",
+      "publisher": "英国殖民部／HM Stationery Office",
+      "title": "Annual Report on the Social and Economic Progress of the People of the Straits Settlements 1931 (1932)",
+      "url": "https://seadelt.net/Asset/Source/Document_ID-407_No-01.pdf#page=53",
+      "access": "印50页，Imports of Tin-ore and Exports of Tin，1927—1931年，锡出口分国栏 Tons 与 Value Thousands $；上半表为进口矿石。"
+    },
+    {
+      "id": "LR140-MALAYA-TRADE1931",
+      "publisher": "英国殖民部／HM Stationery Office",
+      "title": "Annual Report on the Social and Economic Progress of the People of the Straits Settlements 1931 (1932)",
+      "url": "https://seadelt.net/Asset/Source/Document_ID-407_No-01.pdf#page=34",
+      "access": "印31—32页，第七章 Commerce：马来亚贸易口径包括转口、锡矿石与橡胶进口、出口数量和价值。"
+    },
+    {
+      "id": "LR140-MALAYA-SMELTING1932",
+      "publisher": "英国殖民部／HM Stationery Office",
+      "title": "Annual Report on the Social and Economic Progress of the People of the Straits Settlements 1932 (1933)",
+      "url": "https://seadelt.net/Asset/Source/Document_ID-426_No-01.pdf#page=31",
+      "access": "印29页，Commerce：马来各邦矿石和进口矿石在新加坡、槟城冶炼后出口；1932年锡业限产。"
     }
   ],
   "routes": [
@@ -5602,6 +5630,676 @@
       "position_is_historical_survey": false,
       "historical_control_boundary_verified": false,
       "cartographic_note": "Offshore regional reference endpoints; inferred continuous water-only corridor; no historical ship positions or intermediate stops."
+    },
+    {
+      "id": "LR140-MALAYA-UK",
+      "year": 1927,
+      "start_year": 1927,
+      "end_year": 1931,
+      "valid_years": [
+        1927,
+        1928,
+        1929,
+        1930,
+        1931
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "马来亚 → 英国锡与橡胶贸易",
+      "date_label": "1927—1931年",
+      "coords": [
+        [
+          5.8,
+          98.8
+        ],
+        [
+          50,
+          -6.5
+        ]
+      ],
+      "endpoint_labels": [
+        "马来亚外海",
+        "英国外海"
+      ],
+      "endpoint_confidence": "1931年海峡殖民地年报分国出口表记录马来亚输往英国的锡与橡胶。",
+      "endpoint_geography": [
+        {
+          "name": "Malaya",
+          "scope": "region",
+          "label": "马来亚外海",
+          "coords": [
+            5.8,
+            98.8
+          ]
+        },
+        {
+          "name": "United Kingdom",
+          "scope": "region",
+          "label": "英国外海",
+          "coords": [
+            50,
+            -6.5
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            5.8,
+            98.8
+          ],
+          [
+            6.7,
+            95.6
+          ],
+          [
+            4,
+            88
+          ],
+          [
+            -4,
+            76
+          ],
+          [
+            -27,
+            55
+          ],
+          [
+            -34,
+            36
+          ],
+          [
+            -37,
+            23
+          ],
+          [
+            -37,
+            15
+          ],
+          [
+            -25,
+            5
+          ],
+          [
+            -10,
+            -7
+          ],
+          [
+            8,
+            -20
+          ],
+          [
+            25,
+            -25
+          ],
+          [
+            40,
+            -15
+          ],
+          [
+            48,
+            -9
+          ],
+          [
+            50,
+            -6.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR140-MALAYA-RUBBER1931",
+        "LR140-MALAYA-TIN1931",
+        "LR140-MALAYA-TRADE1931",
+        "LR140-MALAYA-SMELTING1932"
+      ],
+      "exploitation_mechanism": "殖民矿权与土地特许、机械化采矿及移民劳动力支撑锡矿和胶园生产，区域贸易商与冶炼体系汇集原料并外销；世界价格下跌使工人承受减薪、失业和遣返压力。",
+      "note": "1927—1931年马来亚连续向英国出口锡和橡胶。1931年锡为11,508吨，橡胶分国栏为74,365吨。出口贸易包括转口，锡冶炼使用马来各邦的本地矿石及进口矿石，橡胶汇集本地胶园与外来货源。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1927,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-TIN1931",
+          "locator": "印50页，Exports of Tin，1927年 United Kingdom，Tons（锡）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 9453,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1927,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-RUBBER1931",
+          "locator": "印49页，Exports of Para Rubber and Latex，1927年 United Kingdom，Tons（橡胶分国栏）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 76399,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-TIN1931",
+          "locator": "印50页，Exports of Tin，1928年 United Kingdom，Tons（锡）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 12908,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-RUBBER1931",
+          "locator": "印49页，Exports of Para Rubber and Latex，1928年 United Kingdom，Tons（橡胶分国栏）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 60996,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-TIN1931",
+          "locator": "印50页，Exports of Tin，1929年 United Kingdom，Tons（锡）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 15392,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-RUBBER1931",
+          "locator": "印49页，Exports of Para Rubber and Latex，1929年 United Kingdom，Tons（橡胶分国栏）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 106234,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-TIN1931",
+          "locator": "印50页，Exports of Tin，1930年 United Kingdom，Tons（锡）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 9398,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-RUBBER1931",
+          "locator": "印49页，Exports of Para Rubber and Latex，1930年 United Kingdom，Tons（橡胶分国栏）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 118178,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-TIN1931",
+          "locator": "印50页，Exports of Tin，1931年 United Kingdom，Tons（锡）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 11508,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-RUBBER1931",
+          "locator": "印49页，Exports of Para Rubber and Latex，1931年 United Kingdom，Tons（橡胶分国栏）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 74365,
+          "unit": "吨（橡胶）"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-5",
+          "year": 1927
+        },
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-10",
+          "year": 1931
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Country destination rows, no named ports or confirmed coast; offshore reference near Malaya, SW Britain and US Atlantic ocean for display, indicative water-only corridor via southern Africa; no historical vessel positions, prescribed Cape itinerary or intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR140-MALAYA-US",
+      "year": 1927,
+      "start_year": 1927,
+      "end_year": 1931,
+      "valid_years": [
+        1927,
+        1928,
+        1929,
+        1930,
+        1931
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "马来亚 → 美国锡与橡胶贸易",
+      "date_label": "1927—1931年",
+      "coords": [
+        [
+          5.8,
+          98.8
+        ],
+        [
+          37,
+          -72
+        ]
+      ],
+      "endpoint_labels": [
+        "马来亚外海",
+        "美国外海"
+      ],
+      "endpoint_confidence": "1931年海峡殖民地年报分国出口表记录马来亚输往美国的锡与橡胶。",
+      "endpoint_geography": [
+        {
+          "name": "Malaya",
+          "scope": "region",
+          "label": "马来亚外海",
+          "coords": [
+            5.8,
+            98.8
+          ]
+        },
+        {
+          "name": "United States of America",
+          "scope": "region",
+          "label": "美国外海",
+          "coords": [
+            37,
+            -72
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            5.8,
+            98.8
+          ],
+          [
+            7.1,
+            95.5
+          ],
+          [
+            5,
+            89
+          ],
+          [
+            -7,
+            75
+          ],
+          [
+            -25,
+            55
+          ],
+          [
+            -33,
+            39
+          ],
+          [
+            -39,
+            22
+          ],
+          [
+            -38,
+            12
+          ],
+          [
+            -26,
+            -3
+          ],
+          [
+            -14,
+            -22
+          ],
+          [
+            0,
+            -40
+          ],
+          [
+            17,
+            -55
+          ],
+          [
+            29,
+            -68
+          ],
+          [
+            37,
+            -72
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR140-MALAYA-RUBBER1931",
+        "LR140-MALAYA-TIN1931",
+        "LR140-MALAYA-TRADE1931",
+        "LR140-MALAYA-SMELTING1932"
+      ],
+      "exploitation_mechanism": "殖民矿权与土地特许、机械化采矿及移民劳动力支撑锡矿和胶园生产，区域贸易商与冶炼体系汇集原料并外销；世界价格下跌使工人承受减薪、失业和遣返压力。",
+      "note": "1927—1931年马来亚连续向美国出口锡和橡胶。1931年锡为49,293吨，橡胶分国栏为340,951吨。出口贸易包括转口，锡冶炼使用马来各邦的本地矿石及进口矿石，橡胶汇集本地胶园与外来货源。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1927,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-TIN1931",
+          "locator": "印50页，Exports of Tin，1927年 United States of America，Tons（锡）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United States of America",
+              "scope": "region"
+            }
+          ],
+          "value": 46370,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1927,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-RUBBER1931",
+          "locator": "印49页，Exports of Para Rubber and Latex，1927年 United States of America，Tons（橡胶分国栏）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United States of America",
+              "scope": "region"
+            }
+          ],
+          "value": 241351,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-TIN1931",
+          "locator": "印50页，Exports of Tin，1928年 United States of America，Tons（锡）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United States of America",
+              "scope": "region"
+            }
+          ],
+          "value": 56984,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-RUBBER1931",
+          "locator": "印49页，Exports of Para Rubber and Latex，1928年 United States of America，Tons（橡胶分国栏）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United States of America",
+              "scope": "region"
+            }
+          ],
+          "value": 284199,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-TIN1931",
+          "locator": "印50页，Exports of Tin，1929年 United States of America，Tons（锡）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United States of America",
+              "scope": "region"
+            }
+          ],
+          "value": 57695,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-RUBBER1931",
+          "locator": "印49页，Exports of Para Rubber and Latex，1929年 United States of America，Tons（橡胶分国栏）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United States of America",
+              "scope": "region"
+            }
+          ],
+          "value": 367771,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-TIN1931",
+          "locator": "印50页，Exports of Tin，1930年 United States of America，Tons（锡）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United States of America",
+              "scope": "region"
+            }
+          ],
+          "value": 57894,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-RUBBER1931",
+          "locator": "印49页，Exports of Para Rubber and Latex，1930年 United States of America，Tons（橡胶分国栏）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United States of America",
+              "scope": "region"
+            }
+          ],
+          "value": 331317,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-TIN1931",
+          "locator": "印50页，Exports of Tin，1931年 United States of America，Tons（锡）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United States of America",
+              "scope": "region"
+            }
+          ],
+          "value": 49293,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR140-MALAYA-RUBBER1931",
+          "locator": "印49页，Exports of Para Rubber and Latex，1931年 United States of America，Tons（橡胶分国栏）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "United States of America",
+              "scope": "region"
+            }
+          ],
+          "value": 340951,
+          "unit": "吨（橡胶）"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-5",
+          "year": 1927
+        },
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-10",
+          "year": 1931
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Country destination rows, no named ports or confirmed coast; offshore reference near Malaya, SW Britain and US Atlantic ocean for display, indicative water-only corridor via southern Africa; no historical vessel positions, prescribed Cape itinerary or intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
     }
   ]
 }

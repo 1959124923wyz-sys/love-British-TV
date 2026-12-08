@@ -8,9 +8,10 @@ def checked_routes(catalog):
     routes=[r for r in catalog['routes'] if r['id'] in f['route_ids']]
     assert routes==f['routes']
     assert [s for s in catalog['sources'] if s['id'] in {q['id'] for q in f['sources']}]==f['sources']
-    return routes
+    from malaya_browser_expectations import checked_routes as malaya_routes
+    return routes+malaya_routes(catalog)
 def checked_public_rows(rows,catalog):
     routes=checked_routes(catalog)
-    actual=[x for x in rows if x['route']['id'] in f['route_ids']]
+    actual=[x for x in rows if x['route']['id'] in {r['id'] for r in routes}]
     assert actual==[{'year':r['year'],'mode':'rolling4','route':r} for r in routes]
     return {r['id'] for r in routes}
