@@ -13,7 +13,7 @@ const get=p=>JSON.parse(fs.readFileSync(path.resolve(__dirname,'..',p),'utf8'));
 const old=p=>cp.execFileSync('git',['show',f.baseline+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
 function assertCurrentIncrement(){const d=get(f.catalog_path),a=get(f.article_file),active=d.routes.some(r=>r.id===f.route.id);
 assert.equal(hash(old(f.catalog_path)),f.original_catalog_blob);assert.equal(hash(old(f.article_file)),f.original_article_blob);
-assert.equal(hash(json(restoreCatalog(d))),f.original_catalog_blob);assert.equal(hash(json(restoreArticle(a))),f.original_article_blob);
+assert.equal(hash(json(restoreCatalog(require('./banaba_release_expectations.cjs').restoreCatalog(d)))),f.original_catalog_blob);assert.equal(hash(json(restoreArticle(a))),f.original_article_blob);
 assert.equal(active,a.topic_source_claims.some(c=>f.claims.some(q=>q.claim_id===c.claim_id)));
 assert.deepEqual(get('data/historical-routes-batch05.json'),JSON.parse(old('data/historical-routes-batch05.json')));
 return active;}

@@ -50,6 +50,7 @@ function expectedData(path,oldRaw){
  return expected;
 }
 function assertPublishedCopy(path,oldRaw,actualRaw){
+ const ban=require('./banaba_release_expectations.cjs');if(path===ban.f.article_file&&!JSON.parse(oldRaw).topic_source_claims.some(c=>ban.f.claims.some(q=>q.claim_id===c.claim_id))&&JSON.parse(actualRaw).topic_source_claims.some(c=>ban.f.claims.some(q=>q.claim_id===c.claim_id))){ban.assertCurrentIncrement();actualRaw=JSON.stringify(ban.restoreArticle(JSON.parse(actualRaw)),null,2)+'\n';}
  const nau=require('./nauru_release_expectations.cjs');if(path===nau.f.article_file&&!JSON.parse(oldRaw).topic_source_claims.some(c=>nau.f.claims.some(q=>q.claim_id===c.claim_id))&&JSON.parse(actualRaw).topic_source_claims.some(c=>nau.f.claims.some(q=>q.claim_id===c.claim_id))){nau.assertCurrentIncrement();actualRaw=JSON.stringify(nau.restoreArticle(JSON.parse(actualRaw)),null,2)+'\n';}
  const rio=require('./rio_release_expectations.cjs');if(path===rio.f.article_file&&JSON.parse(actualRaw).topic_source_claims.some(c=>rio.f.claims.some(q=>q.claim_id===c.claim_id))){actualRaw=JSON.stringify(rio.restoreArticle(JSON.parse(actualRaw)),null,2)+'\n';}
  const mu=require('./mauritius_release_expectations.cjs');if(path===mu.f.article_file&&JSON.parse(actualRaw).topic_source_claims.some(c=>c.claim_id===mu.f.claims[0].claim_id)){mu.assertCurrentIncrement();actualRaw=JSON.stringify(mu.restoreArticle(JSON.parse(actualRaw)),null,2)+'\n';}

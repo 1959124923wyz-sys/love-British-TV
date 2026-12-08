@@ -1,0 +1,66 @@
+name: Editor135 Banaba actual production candidate
+on:
+  pull_request:
+    paths:
+      - 'data/long-running-routes.json'
+      - 'data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json'
+      - '.github/qa/*editor135*'
+      - '.github/workflows/editor135-banaba-production.yml'
+      - 'scripts/banaba_release_expectations.cjs'
+permissions:
+  contents: read
+jobs:
+  exact-and-water:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: node .github/qa/test_editor135_banaba_production.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python .github/qa/audit_editor135_banaba_water.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor135-banaba-water
+          path: browser-smoke-results/editor135-banaba-*
+  real-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git worktree add --detach /tmp/banaba-baseline 06cbc1f1b9640064093ef09b2fa8e9a05b1cf4a0
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/banaba-baseline >/tmp/banaba-baseline.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/banaba-http.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python .github/qa/browser_editor135_banaba_production.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor135-banaba-production-${{ matrix.device }}
+          path: browser-smoke-results/editor135-banaba-*

@@ -18,7 +18,7 @@ function chars(a){return prose(a).replace(/\[\[[^|]+\|([^\]]+)\]\]/g,'$1').lengt
 for(const [i,path] of paths.entries()){
  const a=load(path),b=old(path),t=idx.topics.find(t=>t.id===a.id),ls=links(a),sourceIds=new Set(a.sources.map(s=>s.id));
  assert(t&&t.status==='published'&&t.publication_review==='approved');
- const nau=require('./nauru_release_expectations.cjs'),reader=nau.restoreArticle(a);if(path===nau.f.article_file)nau.assertCurrentIncrement();assert.deepEqual(reader,editor97.expectedData(path,editor97.snapshot(takeover,path)),'exact original reader copy after checked Nauru inverse');
+ const nau=require('./nauru_release_expectations.cjs'),ban=require('./banaba_release_expectations.cjs'),reader=ban.restoreArticle(nau.restoreArticle(a));if(path===nau.f.article_file)nau.assertCurrentIncrement();if(path===ban.f.article_file)ban.assertCurrentIncrement();assert.deepEqual(reader,editor97.expectedData(path,editor97.snapshot(takeover,path)),'exact original reader copy after checked Nauru inverse');
  for(const k of Object.keys(b).filter(k=>!['sections','sources','topic_source_claims'].includes(k)))assert.deepEqual(published(path)[k],b[k],k);
  assert.deepEqual(ls,links(b),'original link tokens and order');assert.deepEqual(ls.map(x=>x[0]),t.event_ids);assert.equal(ls.length,[26,21][i]);ls.forEach(x=>{assert(events.has(x[0]));union.add(x[0])});
  assert.equal(a.sections.length,[14,15][i]);assert(chars(a)>=3000);assert(chars(reader)<=chars(b),'edited prose should reduce repetition without weakening floor');
