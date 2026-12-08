@@ -62,8 +62,11 @@ with sync_playwright() as pw:
     load(new,1925);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     from nauru_browser_expectations import checked_public_rows
-    assert checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())=={rid}
-    assert [x for x in after if x['route']['id']!=rid]==before
+    from south_phosphate_browser_expectations import checked_public_rows as south_rows
+    cat=ctx.request.get(new+'data/long-running-routes.json').json()
+    south_ids=south_rows(after,cat)
+    assert checked_public_rows(after,cat)=={rid}|south_ids
+    assert [x for x in after if x['route']['id'] not in ({rid}|south_ids)]==before
     assert [x for x in before if x['route']['id']==oldid]==[x for x in after if x['route']['id']==oldid] and any(x['route']['id']==oldid for x in before)
     assert ctx.request.get(new+'data/historical-routes-batch05.json').json()==ctx.request.get(base+'data/historical-routes-batch05.json').json()
     assert ctx.request.get(new+f['article_file']).json()==json.loads(Path(f['article_file']).read_text(encoding='utf8'))
