@@ -1,0 +1,25 @@
+name: Editor140 paired blind Munster reader diagnostic
+on:
+  push:
+    branches: [qa/editor140-pr896-paired-pilot]
+    paths:
+      - '.github/workflows/editor140-paired-pilot.yml'
+      - '.github/qa/editor140_paired_pilot.py'
+permissions:
+  contents: read
+jobs:
+  pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: pip install selenium
+      - run: python .github/qa/editor140_paired_pilot.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor140-paired-pilot
+          path: editor140-paired-results/
