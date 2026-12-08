@@ -65,7 +65,7 @@ function restoreArticle(article){
  const {all,ids}=registry(),live=JSON.parse(read(catalogPath));restoreCatalog(live);
  const rows=all.filter(x=>x.delta.story_id===article.id);
  if(!rows.length)return article;
- let old=require('./lr38_release_expectations.cjs').restoreArticle(article);
+ let old=require('./barbados_sugar_release_expectations.cjs').restoreArticle(require('./lr38_release_expectations.cjs').restoreArticle(article));
  for(const {route,delta} of rows){const has=article.topic_source_claims.some(c=>c.claim_id===delta.append_claim.claim_id);assert.equal(has,ids.includes(route.id),'route and article claim together '+route.id);if(has)old=removeArticleDelta(old,delta);}
  assert.equal(hash(json(old)),rows[0].delta.baseline_blob,'all original article fields unchanged '+article.id+'; future unrelated increments require their own exact approval record');
  return old;

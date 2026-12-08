@@ -115,6 +115,10 @@ with sync_playwright() as pw:
     from ceylon_island_markets_browser_expectations import checked_public_rows, restore_article
     live=ctx.request.get(new+'data/long-running-routes.json').json()
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
+    from barbados_sugar_browser_expectations import checked_public_rows as bb_rows, restore_catalog
+    bb_ids=bb_rows(after,live)
+    after=[x for x in after if x['route']['id'] not in bb_ids]
+    live=restore_catalog(live)
     assert checked_public_rows(after,live)==set(ids)
     assert [x for x in after if x['route']['id'] not in ids]==before
     oldcat=ctx.request.get(base+'data/long-running-routes.json').json()

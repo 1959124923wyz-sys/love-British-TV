@@ -51,6 +51,19 @@ def expected_calendar(baseline):
                 else:
                     assert i==8,(key,eid,i)
                 break
+    bb_raw=Path('.github/qa/editor143-barbados-sugar-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(bb_raw)).encode()+b'\0'+bb_raw).hexdigest()=='6afa4517f8fccc0dcb0463afec8d456b91b726bd'
+    bb=json.loads(bb_raw);route=bb['route']
+    active=[r for r in live['routes'] if r['id']==route['id']]
+    if active:
+        assert active==[route]
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in bb['sources']}]==bb['sources']
+        for key,snapshot in expected.items():
+            year=int(key.rsplit('-',1)[-1])
+            assert route['id'] not in snapshot['oldRoutes']
+            if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    else:
+        assert not any(s['id'] in {q['id'] for q in bb['sources']} for s in live['sources'])
     return expected
 
 def expected_approved_route_calendar(baseline):

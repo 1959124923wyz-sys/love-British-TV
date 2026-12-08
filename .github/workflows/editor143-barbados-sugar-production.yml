@@ -1,0 +1,66 @@
+name: Editor143 Barbados Bristol sugar production candidate
+on:
+  pull_request:
+    paths:
+      - 'data/long-running-routes.json'
+      - 'data/stories/serial/e6-t07-barbados.json'
+      - '.github/qa/*editor143-barbados-sugar*'
+      - '.github/workflows/editor143-barbados-sugar-production.yml'
+      - 'scripts/barbados_sugar_release_expectations.cjs'
+permissions:
+  contents: read
+jobs:
+  exact-and-water:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: node .github/qa/test_editor143_barbados_sugar_production.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python .github/qa/audit_editor143_barbados_sugar_water.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor143-barbados-sugar-water
+          path: browser-smoke-results/editor143-barbados-sugar-*
+  real-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git worktree add --detach /tmp/barbados-sugar-baseline 9d0838c85bb7e1deb4b168f1914a88be638588c7
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/barbados-sugar-baseline >/tmp/barbados-sugar-baseline.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/barbados-sugar-http.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python .github/qa/browser_editor143_barbados_sugar_production.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor143-barbados-sugar-production-${{ matrix.device }}
+          path: browser-smoke-results/editor143-barbados-sugar-*
