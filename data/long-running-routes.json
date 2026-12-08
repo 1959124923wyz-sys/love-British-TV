@@ -962,6 +962,55 @@
       "title": "Global Self-consistent, Hierarchical, High-resolution Geography Database",
       "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
       "access": "现代岸线地理参考，供避陆核验。"
+    },
+    {
+      "id": "LR135-STROMA",
+      "publisher": "Wanganui Chronicle",
+      "title": "7 October 1926, p.9 — With Ocean Island Phosphate",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/WC19261007.2.78",
+      "access": "同期船讯全文OCR复核：10月2日满载巴纳巴磷矿抵奥克兰并靠泊卸货；2376净吨为船舶登记净吨位。"
+    },
+    {
+      "id": "LR135-LADY-CHARLOTTE",
+      "publisher": "Otago Daily Times",
+      "title": "13 August 1934, p.8 — Tramp Steamer Lady Charlotte",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19340813.2.43",
+      "access": "同期船讯全文OCR复核：首次抵奥克兰，星期二（8月7日）由Ocean Island抵港，满载磷矿供奥克兰及旺加努伊；未分列港口实卸量。"
+    },
+    {
+      "id": "LR135-AGRICULTURE",
+      "publisher": "New Zealand Parliament / A. F. Ellis",
+      "title": "1928 Department of Agriculture annual report, H.—29, p.10, Nauru and Ocean Islands Phosphate",
+      "url": "https://paperspast.natlib.govt.nz/parliamentary/AJHR1928-I.2.3.2.36/1",
+      "access": "PDF文字表核1926–27两岛出货593340吨、1927–28合计501915吨；1926–27港口两岛合并到货奥克兰78560、利特尔顿21986、查尔默斯9537吨，总139535吨；1927–28出货目的地新西兰124270吨、澳大利亚377645吨，港口到货另计136717吨。PDF页图抓取失败，全文表格与HTML互核。不是逐船或逐岛数字。"
+    },
+    {
+      "id": "LR135-ROYALTY",
+      "publisher": "UK Parliament, Hansard",
+      "title": "Ocean Island (Phosphates), 12 December 1927",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/1927/dec/12/ocean-island-phosphates",
+      "access": "两岛1920共同经营；巴纳巴每吨装运一先令权利金，部分入殖民财政、部分入岛民基金，另有土地价款；不可将1927费率倒套到单船1926年。"
+    },
+    {
+      "id": "LR135-COAST",
+      "publisher": "NOAA NCEI / GSHHG",
+      "title": "Global Self-consistent, Hierarchical, High-resolution Geography Database",
+      "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
+      "access": "与仓库Natural Earth 110m陆地独立避陆；不是1926年船位证据。"
+    },
+    {
+      "id": "LR135-GEO-BAN",
+      "publisher": "GeoNames",
+      "title": "Banaba Island 2110256",
+      "url": "https://www.geonames.org/2110256",
+      "access": "现代岛屿参考 -0.855,169.539；不是装船泊位。"
+    },
+    {
+      "id": "LR135-GEO-AKL",
+      "publisher": "GeoNames",
+      "title": "Auckland",
+      "url": "https://www.geonames.org/2193733/auckland.html",
+      "access": "现代城市概略参考，港内泊位未核。"
     }
   ],
   "routes": [
@@ -4399,6 +4448,124 @@
       "position_is_historical_survey": false,
       "historical_control_boundary_verified": false,
       "cartographic_note": "Modern offshore regional references; inferred water-only connection, no historical ship positions, intermediate stops or specific berths."
+    },
+    {
+      "id": "LR135-BANABA-AUCKLAND",
+      "year": 1926,
+      "start_year": 1926,
+      "end_year": 1934,
+      "valid_years": [
+        1926,
+        1934
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "巴纳巴 → 奥克兰磷矿贸易",
+      "date_label": "1926、1934年载矿抵港",
+      "coords": [
+        [
+          -1.15,
+          169.85
+        ],
+        [
+          -35.3,
+          176
+        ]
+      ],
+      "endpoint_labels": [
+        "巴纳巴（Ocean Island）外海",
+        "奥克兰北东外海"
+      ],
+      "endpoint_confidence": "两年同期船讯证实巴纳巴装矿与奥克兰实际抵港；两端以外海为地理参照。",
+      "segments": [
+        [
+          [
+            -1.15,
+            169.85
+          ],
+          [
+            -5,
+            171.2
+          ],
+          [
+            -10,
+            173
+          ],
+          [
+            -17,
+            174.2
+          ],
+          [
+            -24,
+            175.2
+          ],
+          [
+            -30,
+            176
+          ],
+          [
+            -35.3,
+            176
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR135-STROMA",
+        "LR135-LADY-CHARLOTTE",
+        "LR135-AGRICULTURE",
+        "LR135-ROYALTY",
+        "LR135-COAST",
+        "LR135-GEO-BAN",
+        "LR135-GEO-AKL"
+      ],
+      "exploitation_mechanism": "英国殖民地巴纳巴的磷矿由英澳新三国政府任命的委员共同经营，向新西兰农业提供肥料原料。矿石装运形成权利金收入，部分进入殖民财政、部分进入岛民基金。持续开采占用岛民土地，削弱耕作和居住条件，迁居资金亦来自岛民矿业收入。",
+      "note": "1926年10月2日，Stroma号满载巴纳巴磷矿抵奥克兰并靠泊卸货。1934年8月7日，Lady Charlotte号满载巴纳巴磷矿抵奥克兰，货物供奥克兰及旺加努伊。1928年新西兰农业年报载1926—27年度奥克兰收到巴纳巴和瑙鲁两岛磷矿合计78,560吨。",
+      "observations": [
+        {
+          "year": 1926,
+          "vessel": "Stroma",
+          "source_id": "LR135-STROMA",
+          "locator": "1926年10月7日第9页，10月2日实际抵港并靠泊卸货。"
+        },
+        {
+          "year": 1934,
+          "vessel": "Lady Charlotte",
+          "source_id": "LR135-LADY-CHARLOTTE",
+          "locator": "1934年8月13日第8页，8月7日实际抵奥克兰，磷矿货供奥克兰及旺加努伊。"
+        }
+      ],
+      "related_event_ids": [
+        "E20-T083-ROY27",
+        "E20-T083-ACQUIRE31"
+      ],
+      "story_links": [
+        {
+          "story_id": "E20-T083-BANABA-PHOSPHATE-1900-1997",
+          "section_id": "t083-3",
+          "year": 1926
+        },
+        {
+          "story_id": "E20-T083-BANABA-PHOSPHATE-1900-1997",
+          "section_id": "t083-4",
+          "year": 1934
+        }
+      ],
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "cartographic_note": "Continuous inferred regional offshore connection; no ship positions, intermediate port calls or berth reconstruction. Original single voyage dossiers are retained."
     }
   ]
 }
