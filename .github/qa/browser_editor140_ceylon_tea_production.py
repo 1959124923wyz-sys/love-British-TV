@@ -90,8 +90,9 @@ with sync_playwright() as pw:
     return p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter(),s=m.getSize(),b=m.getContainer().getBoundingClientRect();return {year:atlasStoryBridge.currentYear(),center:[c.lat,c.lng],zoom:m.getZoom(),size:[s.x,s.y],rect:[b.x,b.y,b.width,b.height]};}")
  def simultaneous(active,y):
     map_ready()
-    # Regional frame contains distinct parts of all four corridors; no map layers are altered.
-    p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.fitBounds(L.latLngBounds([[-24,57],[14,94]]),{padding:[80,80],animate:false,maxZoom:6});}")
+    # Match the seven-route camera verified on both native pointer devices.
+    # The older bounds overlap the new corridors at its fitted zoom; keep all layers active.
+    p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.setView([1,79],5,{animate:false});}")
     def pixels():
       hits=[]
       for r in active:
@@ -115,11 +116,14 @@ with sync_playwright() as pw:
     from ceylon_tea_browser_expectations import checked_public_rows, restore_article
     live=ctx.request.get(new+'data/long-running-routes.json').json()
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
-    assert checked_public_rows(after,live)==set(ids)
-    assert [x for x in after if x['route']['id'] not in ids]==before
+    from ceylon_island_markets_browser_expectations import checked_public_rows as island_rows
+    island_ids=island_rows(after,live)
+    assert len(island_ids)==3
+    assert checked_public_rows(after,live)==set(ids)|island_ids
+    assert [x for x in after if x['route']['id'] not in set(ids)|island_ids]==before
     oldcat=ctx.request.get(base+'data/long-running-routes.json').json()
-    assert len(oldcat['routes'])==43 and len(live['routes'])==47
-    assert [r for r in live['routes'] if r['id'] not in ids]==oldcat['routes']
+    assert len(oldcat['routes'])==43 and len([r for r in live['routes'] if r['id'] not in island_ids])==47
+    assert [r for r in live['routes'] if r['id'] not in set(ids)|island_ids]==oldcat['routes']
     assert [s for s in live['sources'] if s['id'] not in {q['id'] for q in f['sources']}]==oldcat['sources']
     article=ctx.request.get(new+f['article_file']).json()
     assert article==json.loads(Path(f['article_file']).read_text(encoding='utf8'))

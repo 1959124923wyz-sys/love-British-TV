@@ -276,4 +276,17 @@ def expected_approved_route_calendar(baseline):
                 if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     else:
         assert not any(s['id'] in {q['id'] for q in ceylon['sources']} for s in live['sources'])
+    from sys import path as _path
+    island_raw=Path('.github/qa/editor139-ceylon-island-markets-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(island_raw)).encode()+b'\0'+island_raw).hexdigest()=='295070d9f07809da1cb1b03b8b341c1b5cd937f3'
+    island=json.loads(island_raw)
+    observed=[r for r in live['routes'] if r['id'] in island['route_ids']]
+    if observed:
+        assert observed==island['routes']
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in island['reused_sources']}]==island['reused_sources']
+        for route in observed:
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     return expected

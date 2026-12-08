@@ -5,7 +5,7 @@ from gold_coast_cocoa_browser_expectations import checked_routes as cocoa_routes
 from gambia_browser_expectations import checked_routes as gambia_routes, checked_public_rows as gambia_rows
 from ceylon_tea_browser_expectations import checked_routes as ceylon_routes, checked_public_rows as ceylon_rows
 def checked_routes(catalog):
-    expected=car_routes(catalog)+malaya_routes(catalog)+cocoa_routes(catalog)+gambia_routes(catalog)+ceylon_routes(catalog)
+    expected=car_routes(catalog)+malaya_routes(catalog)+cocoa_routes(catalog)+gambia_routes(catalog)+ceylon_routes(catalog)+__import__('ceylon_island_markets_browser_expectations').checked_routes(catalog)
     ids={r['id'] for r in expected}
     assert [r for r in catalog['routes'] if r['id'] in ids]==expected
     return expected
