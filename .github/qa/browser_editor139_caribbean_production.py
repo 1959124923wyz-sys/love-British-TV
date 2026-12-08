@@ -4,6 +4,7 @@ import json,os
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
+from caribbean_browser_expectations import checked_public_rows,check_negative_controls
 f=json.loads(Path('.github/qa/editor139-caribbean-evidence.json').read_text(encoding='utf8'))
 base='http://127.0.0.1:8766/';new='http://127.0.0.1:8765/';out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
 PIXEL="""([id,a,b])=>{const h=document.querySelector('#map [data-route-id="'+id+'"]'),rect=document.querySelector('#map').getBoundingClientRect(),m=window.__eighteenthSpatialHost.map,z=m.getZoom();if(!h||!h.getScreenCTM())return null;const x=m.project(a,z),y=m.project(b,z);for(const f of [.5,.4,.6,.3,.7,.2,.8]){const pos=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+pos.x),yy=Math.round(rect.top+pos.y);if(xx<=rect.left+8||xx>=rect.right-8||yy<=rect.top+8||yy>=rect.bottom-8||document.elementFromPoint(xx,yy)!==h)continue;const q=h.ownerSVGElement.createSVGPoint();q.x=xx;q.y=yy;if(h.isPointInStroke(q.matrixTransform(h.getScreenCTM().inverse())))return {x:xx,y:yy};}return null;}"""
@@ -49,7 +50,12 @@ with sync_playwright() as pw:
     load(new,1845);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     assert [x for x in after if x['route']['id'] not in ids]==before
-    assert [x for x in after if x['route']['id'] in ids]==[{'year':r['year'],'mode':'rolling4','route':r} for r in f['routes']]
+    catalog=ctx.request.get(new+'data/long-running-routes.json').json()
+    observed=[x for x in after if x['route']['id'] in ids]
+    (out/f'editor139-caribbean-{os.environ["ATLAS_DEVICE"]}-actual-catalog.json').write_text(json.dumps(observed,ensure_ascii=False,indent=2))
+    print('ACTUAL PUBLIC ROWS',[(x['route']['id'],x['year'],x['mode']) for x in observed],flush=True)
+    assert checked_public_rows(after,catalog)==ids
+    check_negative_controls(after,catalog)
     for path in ('data/historical-routes-batch04.json','data/historical-routes-batch08.json'):
       assert ctx.request.get(new+path).json()==ctx.request.get(base+path).json()
     for y in (1838,1839,1845,1846,1847,1848,1857,1858,1859,1860,1861,1862,1872,1873,1874):
@@ -60,6 +66,58 @@ with sync_playwright() as pw:
           rid=r['id'];n=int(y in r['valid_years'])
           for attr in ('data-route-id','data-route-visual-id'):assert p.locator(f'#map [{attr}="{rid}"]').count()==n,(rid,y,mode,attr)
           assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==n*2
+
+    # Same physical frame: do not accept isolated hitboxes or intercepted clicks.
+    # Each candidate must have its own topmost stroke pixel alongside the others.
+    byid={r['id']:r for r in catalog['routes']}
+    for path in ('data/historical-routes-batch04.json','data/historical-routes-batch08.json'):
+      byid.update({r['id']:r for r in ctx.request.get(new+path).json()['routes']})
+    cases=[
+      (1838,['LR139-CALCUTTA-GUIANA','B08-1838-HESPERUS-CALCUTTA-DEMERARA'],[([9,-52],6),([17,89],6),([7,-50],5)]),
+      (1845,['LR139-CALCUTTA-TRINIDAD','LR139-CALCUTTA-GUIANA','LR139-MADRAS-GUIANA','B04-1845-FUTTLE-ROZACK-CALCUTTA-TRINIDAD'],[([-26,-10],5),([-25,-10],4),([-31,3],5)]),
+      (1858,['LR139-CALCUTTA-TRINIDAD','LR139-CALCUTTA-GUIANA','LR139-MADRAS-TRINIDAD'],[([-36,15],5),([-25,-10],5),([-32,0],4)]),
+      (1860,['LR139-MADRAS-TRINIDAD','LR04-MADRAS','LR04-CALCUTTA'],[([-24,49],5),([-15,64],5),([-24,55],4)]),
+    ]
+    def frame():
+      return p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter(),s=m.getSize();return {center:[c.lat,c.lng],zoom:m.getZoom(),size:[s.x,s.y]};}")
+    def points_in_frame(targets):
+      points={}
+      for rid in targets:
+        for seg in byid[rid]['segments']:
+          for a,z in zip(seg,seg[1:]):
+            q=p.evaluate(PIXEL,[rid,a,z])
+            if q:
+              points[rid]=q;break
+          if rid in points:break
+      return points
+    def coexist_pixels(targets,view):
+      map_ready()
+      p.evaluate("([c,z])=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.setView(c,z,{animate:false});}",view)
+      for _ in range(15):
+        p.wait_for_function("()=>!window.__eighteenthSpatialHost.map._animatingZoom&&!window.__eighteenthSpatialHost.map._panAnim?._inProgress")
+        before_frame=frame();a=points_in_frame(targets);p.wait_for_timeout(100);z=points_in_frame(targets);after_frame=frame()
+        if before_frame==after_frame and a==z and len(z)==len(targets) and len({(v['x'],v['y']) for v in z.values()})==len(targets):
+          return z,after_frame
+      return None
+    coexist=[]
+    for y,targets,views in cases:
+      load(new,y);click('#showYearEventsOnly')
+      assert all(p.locator(f'#map [data-route-id="{rid}"]').count()==1 for rid in targets),(y,targets)
+      chosen=None
+      for view in views:
+        if coexist_pixels(targets,view):
+          chosen=view;break
+      assert chosen,(y,targets,'no common stable physical frame')
+      for rid in targets:
+        load(new,y);click('#showYearEventsOnly')
+        result=coexist_pixels(targets,chosen)
+        assert result,(y,rid,'common frame lost')
+        pixels,actual_frame=result
+        assert points_in_frame(targets)==pixels,(y,rid,'physical hit changed before click')
+        pointer(pixels[rid]);selected(rid,y)
+        coexist.append({'year':y,'id':rid,'pixels':pixels,'frame':actual_frame})
+        (out/f'editor139-caribbean-{os.environ["ATLAS_DEVICE"]}-coexist.json').write_text(json.dumps(coexist,indent=2))
+        print('PASS COEXIST PHYSICAL',y,rid,pixels[rid],flush=True)
     events={'T03-6':(1838,'E19-GUI-1838-INDENTURE-ARRIVAL'),'T03-8':(1839,'E19-GUI-1839-INDENTURE-SUSPENSION'),'T03-9':(1845,'E19-MIG-TT-1845-ARRIVAL'),'T03-10':(1846,'E19-MIG-TT-1846-MASTERS')}
     logs=[]
     for r in f['routes']:
@@ -76,6 +134,7 @@ with sync_playwright() as pw:
             p.reload(wait_until='domcontentloaded');section(x)
           click('.major-story-header [data-story-return]');selected(rid,y)
           logs.append({'route':rid,'year':y,'section':ss,'edge':i,'pointer':q})
+          (out/f'editor139-caribbean-{os.environ["ATLAS_DEVICE"]}.json').write_text(json.dumps(logs,indent=2))
         ey,eid=events[ss];load(new,ey,'&story='+sid+'&event='+eid)
         p.locator(f'.major-story-article[data-story-id="{sid}"]').wait_for(state='visible')
         click('#story-section-'+ss+f' [data-long-route-jump="{rid}"]');selected(rid,y)
