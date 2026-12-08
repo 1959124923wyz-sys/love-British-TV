@@ -52,6 +52,22 @@ try:
     wait.until(lambda _: js(ready))
     assert js("return !!window.atlasStoryBridge.eventById(arguments[0])", first) == published
     assert js("return window.atlasStoryBridge.activeSpatialHasEvent(arguments[0])", first) == published
+    if published:
+        # Real public reader entry: ordinary URL, existing event dossier and reader button.
+        js("window.atlasStoryBridge.openEvent(window.atlasStoryBridge.eventById(arguments[0]))", first)
+        link=wait.until(lambda _:driver.find_element(By.CSS_SELECTOR,'[data-story-open="'+topic+'"]'))
+        js("arguments[0].scrollIntoView({block:'center'})",link)
+        link.click()
+        public_article=wait.until(lambda _:driver.find_element(By.CSS_SELECTOR,'.major-story-article'))
+        public_text=public_article.get_attribute('textContent')
+        for fact in ('1910年8月','苏拉达号（Surada）','加尔各答','Pointe aux Cannoniers检疫站','登陆、登记和分派','戈欣德（Gohind）','Gros Bois糖园','1923—1924年的试验性输入'):
+            assert fact in public_text,fact
+        assert '最后一艘正式' not in public_text
+        assert public_article.find_elements(By.CSS_SELECTOR,'[data-story-event="'+first+'"]')
+        assert 'review20c' not in driver.current_url
+        out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
+        driver.save_screenshot(str(out/'T064-surada-public-reader.png'))
+        print('PASS Surada ordinary public dossier reader entry and revised prose',flush=True)
     if not published:
         driver.execute_async_script("const done=arguments[arguments.length-1];Promise.resolve(window.HistoryStories.openStory(arguments[0],false,arguments[1])).then(()=>done(true),()=>done(false))", topic, first)
         assert not driver.find_elements(By.CSS_SELECTOR, '.major-story-article')
