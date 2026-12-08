@@ -63,6 +63,52 @@ with sync_playwright() as pw:
           for attr in ('data-route-id','data-route-visual-id'):
             assert p.locator(f'#map [{attr}="{rid}"]').count()==expected,(rid,y,mode,attr)
           assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==expected*2
+    # Two independent topmost route pixels in the same unchanged camera frame.
+    # Test both overlap years and keep the original every-edge tests below.
+    coexist=[]
+    def map_ready():
+      if p.locator('#resetDossier').is_visible():click('#resetDossier')
+      p.wait_for_function("()=>!document.querySelector('.map-stage').inert")
+    def frame():
+      return p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter(),s=m.getSize(),b=m.getContainer().getBoundingClientRect();return {year:atlasStoryBridge.currentYear(),center:[c.lat,c.lng],zoom:m.getZoom(),size:[s.x,s.y],rect:[b.x,b.y,b.width,b.height]};}")
+    def pair_pixels():
+      hits=[]
+      for route in f['routes']:
+        found=None
+        pts=route['segments'][0]
+        for a,z in reversed(list(zip(pts,pts[1:]))):
+          found=p.evaluate(PIXEL,[route['id'],a,z])
+          if found and p.evaluate(PAIR,[route['id'],route['segments'],a,z]):break
+          found=None
+        hits.append(found)
+      return hits
+    def physical_pair(y):
+      map_ready()
+      p.evaluate("pts=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.fitBounds(L.latLngBounds(pts),{padding:[100,100],animate:false,maxZoom:6});}",[pt for r in f['routes'] for pt in r['segments'][0]])
+      for _ in range(60):
+        p.wait_for_function("()=>!window.__eighteenthSpatialHost.map._animatingZoom&&!window.__eighteenthSpatialHost.map._panAnim?._inProgress")
+        a=pair_pixels();fa=frame();p.wait_for_timeout(100);bb=pair_pixels();fb=frame()
+        if all(a) and a==bb and a[0]!=a[1] and fa==fb and fa['year']==y:return bb,fb
+      raise AssertionError((y,'both same-frame distinct topmost pixels absent'))
+    for y in (1844,1849):
+      load(new,y)
+      for idx,r in enumerate(f['routes']):
+        rid=r['id'];q,fr=physical_pair(y);pos=q[idx]
+        assert frame()==fr and pair_pixels()==q
+        for other in ids:
+          assert p.locator(f'#map [data-route-id="{other}"]').count()==1
+          assert p.locator(f'#map [data-long-route-endpoint="{other}"]').count()==2
+        p.screenshot(path=str(out/f'editor136-rio-coexist-{os.environ["ATLAS_DEVICE"]}-{y}-{rid}.png'))
+        p.touchscreen.tap(pos['x'],pos['y']) if touch else p.mouse.click(pos['x'],pos['y'])
+        selected(rid,y)
+        click(f'[data-long-route-id="{rid}"][data-long-route-story="{sid}"][data-long-route-section="{ss}"]')
+        section();query=parse_qs(urlparse(p.url).query)
+        assert query.get('route')==[rid] and query.get('section')==[ss] and query.get('year')==[str(y)],query
+        p.reload(wait_until='domcontentloaded');section()
+        click('.major-story-header [data-story-return]');selected(rid,y)
+        coexist.append(dict(year=y,route=rid,frame=fr,simultaneous_pixels=q,return_section=ss))
+        print('PASS PHYSICAL COEXISTENCE RETURN',y,rid,flush=True)
+    (out/f'editor136-rio-coexist-{os.environ["ATLAS_DEVICE"]}.json').write_text(json.dumps(coexist,indent=2))
     logs=[]
     for r in f['routes']:
       rid=r['id']
