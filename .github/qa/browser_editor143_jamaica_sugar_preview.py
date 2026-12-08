@@ -66,7 +66,7 @@ with sync_playwright() as pw:
       e=detail.locator('summary');e.tap() if touch else e.click()
     rows=detail.locator('li').all_text_contents()
     assert len(rows)==len(r['annual_records'])
-    assert all(str(o['year'])+'年 · '+str(o['value'])+' '+o['unit'] in row and o['source_id'] in row and o['locator'] in row for o,row in zip(r['annual_records'],rows)),rows
+    assert all(str(o['year'])+'年 · '+(str(o['value'])+'条到港记录' if o['kind']=='port_arrivals' else str(o['value'])+' '+o['unit']) in row and o['source_id'] in row and o['locator'] in row for o,row in zip(r['annual_records'],rows)),rows
  def story_return(r,y):
     rid=r['id'];link=r['story_links'][0];story=link['story_id'];section_id=link['section_id']
     click(f'[data-long-route-id="{rid}"][data-long-route-story="{story}"][data-long-route-section="{section_id}"]')
