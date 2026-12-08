@@ -1,0 +1,63 @@
+name: Editor139 Ceylon three market production candidate
+on:
+  push:
+    branches: [qa/editor139-ceylon-island-markets-20261208]
+permissions:
+  contents: read
+jobs:
+  exact-and-water:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          node .github/qa/test_editor139_ceylon_island_markets_production.cjs
+          node .github/qa/test_editor140_ceylon_tea_production.cjs
+          node scripts/test_19c_t12_t13_t16_t17_t18.cjs
+          node .github/qa/test_editor136_gambia_production.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python .github/qa/audit_editor139_ceylon_island_markets_water.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor139-ceylon-island-markets-water
+          path: browser-smoke-results/editor139-ceylon-island-markets-*
+  real-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git worktree add --detach /tmp/ceylon-tea-baseline 05b914d2886c803e1edd69a5a50ff78b007ee966
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/ceylon-tea-baseline >/tmp/ceylon-tea-baseline.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/ceylon-tea-http.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python .github/qa/browser_editor139_ceylon_island_markets_production.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor139-ceylon-island-markets-production-${{ matrix.device }}
+          path: browser-smoke-results/editor139-ceylon-island-markets-*
