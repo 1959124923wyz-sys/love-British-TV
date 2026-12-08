@@ -70,7 +70,9 @@ with sync_playwright() as pw:
     banaba_ids=banaba_rows(after,cat)
     from grenada_browser_expectations import checked_public_rows as grenada_rows
     grenada_ids=grenada_rows(after,cat)
-    assert [x for x in after if x['route']['id'] not in ({rid}|south_ids|banaba_ids|grenada_ids)]==before
+    from joint_898_browser_expectations import checked_public_rows as car_rows
+    car_ids=car_rows(after,cat)
+    assert [x for x in after if x['route']['id'] not in ({rid}|south_ids|banaba_ids|grenada_ids|car_ids)]==before
     assert [x for x in before if x['route']['id']==oldid]==[x for x in after if x['route']['id']==oldid] and any(x['route']['id']==oldid for x in before)
     assert ctx.request.get(new+'data/historical-routes-batch05.json').json()==ctx.request.get(base+'data/historical-routes-batch05.json').json()
     assert ctx.request.get(new+f['article_file']).json()==json.loads(Path(f['article_file']).read_text(encoding='utf8'))

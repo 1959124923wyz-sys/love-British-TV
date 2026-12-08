@@ -208,4 +208,44 @@ def expected_approved_route_calendar(baseline):
                 year=int(key.rsplit('-',1)[-1])
                 assert route['id'] not in snapshot['oldRoutes']
                 if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    car_path=Path('.github/qa/editor139-caribbean-evidence.json')
+    if car_path.exists():
+        raw=car_path.read_bytes()
+        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='73f79e4978ac828903b289ae99f39b355e44f4ae'
+        car=json.loads(raw);ids={r['id'] for r in car['routes']}
+        active=[r for r in live['routes'] if r['id'] in ids]
+        if active:
+            assert active==car['routes']
+            assert [s for s in live['sources'] if s['id'] in {q['id'] for q in car['sources']}]==car['sources']
+            for route in active:
+                for key,snapshot in expected.items():
+                    year=int(key.rsplit('-',1)[-1])
+                    assert route['id'] not in snapshot['oldRoutes']
+                    if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    malaya_raw=Path('.github/qa/editor140-malaya-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(malaya_raw)).encode()+b'\0'+malaya_raw).hexdigest()=='67098a10840aca9af3217499a2f2ca12e97e5ac1'
+    malaya=json.loads(malaya_raw)
+    active=[r for r in live['routes'] if r['id'] in malaya['route_ids']]
+    if active:
+        assert active==malaya['routes']
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in malaya['sources']}]==malaya['sources']
+        for route in active:
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    else:
+        assert not any(s['id'] in {q['id'] for q in malaya['sources']} for s in live['sources'])
+    cocoa_raw=Path('.github/qa/editor136-gold-coast-cocoa-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(cocoa_raw)).encode()+b'\0'+cocoa_raw).hexdigest()=='bf30ae5977075e32287b4a3075c6b63ebfb807d2'
+    cocoa=json.loads(cocoa_raw)
+    observed=[r for r in live['routes'] if r['id'] in cocoa['route_ids']]
+    if observed:
+        assert observed==cocoa['routes']
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in cocoa['sources']}]==cocoa['sources']
+        for route in observed:
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     return expected

@@ -89,7 +89,9 @@ with sync_playwright() as pw:
     assert checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())==set(ids)
     from grenada_browser_expectations import checked_public_rows as grenada_rows
     grenada_ids=grenada_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
-    assert [x for x in after if x['route']['id'] not in (set(ids)|grenada_ids)]==before
+    from joint_898_browser_expectations import checked_public_rows as car_rows
+    car_ids=car_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    assert [x for x in after if x['route']['id'] not in (set(ids)|grenada_ids|car_ids)]==before
     from banaba_browser_expectations import checked_public_rows as banaba_rows
     assert banaba_rows(before,ctx.request.get(base+'data/long-running-routes.json').json())=={ban['route']['id']}
     assert banaba_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())=={ban['route']['id']}

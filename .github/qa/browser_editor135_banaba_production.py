@@ -104,7 +104,9 @@ with sync_playwright() as pw:
     south_ids=south_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
     from grenada_browser_expectations import checked_public_rows as grenada_rows
     grenada_ids=grenada_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
-    assert [x for x in after if x['route']['id'] not in ({rid}|south_ids|grenada_ids)]==before
+    from joint_898_browser_expectations import checked_public_rows as car_rows
+    car_ids=car_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    assert [x for x in after if x['route']['id'] not in ({rid}|south_ids|grenada_ids|car_ids)]==before
     from nauru_browser_expectations import checked_public_rows as nauru_rows, f as nau
     assert nauru_rows(before,ctx.request.get(base+'data/long-running-routes.json').json())=={nau['route']['id']}
     assert nauru_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())=={nau['route']['id']}|south_ids
