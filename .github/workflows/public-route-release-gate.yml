@@ -1,6 +1,12 @@
 name: Permanent public route release gate
 on:
   workflow_call:
+    inputs:
+      browser_mode:
+        description: 'Explicit serial rollback; no automatic retry/fallback'
+        required: false
+        type: string
+        default: parallel
 permissions:
   contents: read
 jobs:
@@ -23,12 +29,16 @@ jobs:
         run: node scripts/public_route_inventory.cjs
       - name: Reject new or changed undocumented gaps, seam jumps and land crossings
         run: python3 scripts/public_route_release_gate.py
+      - name: Test public route browser scheduling and fail-closed evidence merge
+        run: python3 scripts/test_public_route_browser_scheduler.py
       - name: Enumerate actual public catalog; verify all visible and hit geometries and real mouse/touch
+        env:
+          ROUTE_GATE_BROWSER_MODE: ${{ inputs.browser_mode }}
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/public-route-release-http.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
-          python3 scripts/browser_public_route_release_gate.py
+          python3 scripts/run_public_route_browser_gate.py --mode "$ROUTE_GATE_BROWSER_MODE"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -41,6 +51,7 @@ jobs:
             browser-smoke-results/public-route-reader-copy-results.json
             browser-smoke-results/public-route-evidence-results.json
             browser-smoke-results/public-route-*.png
+            browser-smoke-results/public-route-browser-workers/**
           if-no-files-found: warn
 
   long-route-reader:

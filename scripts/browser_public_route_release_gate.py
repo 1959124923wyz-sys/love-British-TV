@@ -339,7 +339,21 @@ def run(browser,mobile):
         (OUT/'public-route-evidence-results.json').write_text(json.dumps(evidence_results,ensure_ascii=False,indent=2),encoding='utf-8')
         (OUT/'public-route-reader-copy-results.json').write_text(json.dumps(copy_results,ensure_ascii=False,indent=2),encoding='utf-8')
 
-with sync_playwright() as pw:
-    browser=pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
-    try:run(browser,False);run(browser,True)
-    finally:browser.close()
+def main():
+    # Only scheduling/output location changes. The complete run() remains identical.
+    import argparse
+    global OUT
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--device',choices=('serial','desktop','touch'),default='serial')
+    parser.add_argument('--output-dir',type=Path,default=OUT)
+    args=parser.parse_args()
+    OUT=args.output_dir
+    OUT.mkdir(parents=True,exist_ok=True)
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+        try:
+            if args.device in ('serial','desktop'):run(browser,False)
+            if args.device in ('serial','touch'):run(browser,True)
+        finally:browser.close()
+
+if __name__=='__main__':main()
