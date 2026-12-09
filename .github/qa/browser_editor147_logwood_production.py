@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Held source proposal, isolated local worktree preview; real desktop mouse/simulated touch, no request interception."""
+"""Actual 75-route baseline and 76-route production candidate; real desktop mouse/simulated touch, no request interception."""
 import json,os,copy
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
-f=json.loads(Path('.github/qa/editor147-logwood-held-evidence.json').read_text(encoding='utf8'))
-routes={r['id']:dict(r,publication_review='approved') for r in f['routes']};ids=set(routes);sid=f['story_id']
+f=json.loads(Path('.github/qa/editor147-logwood-evidence.json').read_text(encoding='utf8'))
+routes={r['id']:r for r in f['routes']};ids=set(routes);sid=f['story_id']
 base='http://127.0.0.1:8766/';new='http://127.0.0.1:8765/'
 out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
 PIXEL="""([id,a,b])=>{const h=document.querySelector('#map [data-route-id="'+id+'"]'),rect=document.querySelector('#map').getBoundingClientRect(),m=window.__eighteenthSpatialHost.map,z=m.getZoom();if(!h||!h.getScreenCTM())return null;const x=m.project(a,z),y=m.project(b,z);for(const f of [.5,.4,.6,.3,.7,.2,.8]){const pos=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+pos.x),yy=Math.round(rect.top+pos.y);if(xx<=rect.left+8||xx>=rect.right-8||yy<=rect.top+8||yy>=rect.bottom-8||document.elementFromPoint(xx,yy)!==h)continue;const q=h.ownerSVGElement.createSVGPoint();q.x=xx;q.y=yy;if(h.isPointInStroke(q.matrixTransform(h.getScreenCTM().inverse())))return {x:xx,y:yy};}return null;}"""
@@ -77,7 +77,7 @@ with sync_playwright() as pw:
     if refresh:p.reload(wait_until='domcontentloaded');section(s)
     click('.major-story-header [data-story-return]');selected(rid,y)
  try:
-    assert not f['review']['map_eligible'] and not f['review']['visual_verified']
+    assert f['review']['map_eligible'] and f['review']['visual_verified']
     oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
     r=next(iter(routes.values()));rid=r['id']
     assert len(oldcat['routes'])==75 and len(live['routes'])==76
@@ -109,12 +109,18 @@ with sync_playwright() as pw:
         q=hit(r,y,side);archive(r,y)
         p.screenshot(path=str(out/f'editor147-logwood-{os.environ["ATLAS_DEVICE"]}-{y}-{side}.png'))
         print('PASS actual topmost stroke pixel',y,side,q,flush=True)
-      route_story(r,y,'T06-18',refresh=True)
+        route_story(r,y,'T06-18',refresh=True)
+        a,z=(r['segments'][0][:2] if side==0 else r['segments'][0][-2:])
+        map_ready();p.evaluate("([a,z])=>{const m=window.__eighteenthSpatialHost.map;m.fitBounds(L.latLngBounds([a,z]),{maxZoom:9,padding:[120,120],animate:false});}",[a,z])
+        loc=p.locator(f'#map [data-long-route-endpoint="{rid}"][data-endpoint-index="{side}"]')
+        loc.wait_for(state='visible')
+        q=loc.evaluate("""e=>{const b=e.getBoundingClientRect();for(const f of [.5,.3,.7])for(const g of [.5,.3,.7]){const x=b.x+b.width*f,y=b.y+b.height*g;if(document.elementFromPoint(x,y)===e)return {x,y};}return null;}""")
+        assert q,(y,side,'endpoint not clickable');point(q);archive(r,y);route_story(r,y,'T06-18')
     entry(new);click(f'#story-section-T06-18 [data-long-route-jump="{rid}"]');archive(r,1871)
     click('[data-story-back]');section('T06-18');return_event()
     load(new,1875,'&route='+rid+'&story='+sid+'&section=T06-18')
     assert p.locator(f'#map [data-route-id="{rid}"]').count()==0
     assert p.locator('.major-story-article').count()==0
-    print('PASS held preview only; both shores, two years, T06-18, refresh and original event return',os.environ['ATLAS_DEVICE'],flush=True)
+    print('PASS production candidate; both shores, two years, T06-18, refresh and original event return',os.environ['ATLAS_DEVICE'],flush=True)
  finally:
     ctx.close();b.close()

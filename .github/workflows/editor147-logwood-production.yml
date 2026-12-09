@@ -1,17 +1,21 @@
-name: Editor147 held logwood isolated preview QA
+name: Editor147 British Honduras logwood production candidate
 on:
   push:
     branches: ['research/editor147-honduras-logwood-20261209']
   pull_request:
     paths:
+      - 'data/long-running-routes.json'
+      - 'data/stories/serial/e19-t06-belize-guiana-timber-land-rights-1814-1893.json'
+      - 'js/long-route-contract.js'
+      - 'scripts/logwood_release_expectations.cjs'
       - '.github/qa/*editor147_logwood*'
-      - '.github/qa/editor147-logwood-held-evidence.json'
-      - '.github/workflows/editor147-logwood-held-preview.yml'
-      - 'docs/research/EDITOR147_HONDURAS_LOGWOOD_HELD_20261209.md'
+      - '.github/qa/editor147-logwood-evidence.json'
+      - '.github/workflows/editor147-logwood-production.yml'
+      - 'docs/research/EDITOR147_HONDURAS_LOGWOOD_20261209.md'
 permissions:
   contents: read
 jobs:
-  held-exact-and-water:
+  exact-and-water:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -19,11 +23,9 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - run: |
-          test -z "$(git diff --name-only 4defe7a947ceb0b5ae084f51d1f950e4aaefe708 HEAD -- data app.js js css index.html)"
-          git worktree add --detach /tmp/editor147-logwood-preview-exact 4defe7a947ceb0b5ae084f51d1f950e4aaefe708
-          node .github/qa/prepare_editor147_logwood_preview.cjs /tmp/editor147-logwood-preview-exact
-          node scripts/test_serial_story_contract.js
+      - run: node .github/qa/test_editor147_logwood_production.cjs
+      - run: node .github/qa/test_long_route_contract.cjs && node scripts/test_19c_t04_t06.cjs && node scripts/test_serial_story_contract.js
+      - run: node .github/qa/test_editor123_bushire_bombay_production.cjs && node .github/qa/test_editor128_burma_rice_production.cjs && node .github/qa/test_editor128_ryan_markets_production.cjs && node .github/qa/test_editor128_ryan_scope.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -33,10 +35,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: editor147-logwood-preview-water
-          path: browser-smoke-results/editor147-logwood-preview-water.json
-  preview-desktop:
-    needs: held-exact-and-water
+          name: editor147-logwood-water
+          path: browser-smoke-results/editor147-logwood-water.json
+  real-desktop:
+    needs: exact-and-water
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -59,16 +61,14 @@ jobs:
           python -m playwright install --with-deps chromium
       - run: |
           git worktree add --detach /tmp/editor147-logwood-baseline 4defe7a947ceb0b5ae084f51d1f950e4aaefe708
-          git worktree add --detach /tmp/editor147-logwood-preview-browser 4defe7a947ceb0b5ae084f51d1f950e4aaefe708
-          node .github/qa/prepare_editor147_logwood_preview.cjs /tmp/editor147-logwood-preview-browser
           python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/editor147-logwood-baseline >/tmp/logwood-old.log 2>&1 &
           old=$!
-          python -m http.server 8765 --bind 127.0.0.1 --directory /tmp/editor147-logwood-preview-browser >/tmp/logwood-preview.log 2>&1 &
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$PWD" >/tmp/logwood-preview.log 2>&1 &
           new=$!
           trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
-          python .github/qa/browser_editor147_logwood_preview.py
+          python .github/qa/browser_editor147_logwood_production.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: editor147-logwood-preview-${{ matrix.device }}
+          name: editor147-logwood-${{ matrix.device }}
           path: browser-smoke-results/editor147-logwood-*

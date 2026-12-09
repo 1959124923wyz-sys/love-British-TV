@@ -87,7 +87,7 @@ function expectedHoimaTest(before){
 }
 if(require.main===module){
  for(const path of new Set(manifest.edits.map(e=>e.path))){
-  assert.deepEqual(JSON.parse(fs.readFileSync(path,'utf8')),expectedData(path,mainData(path)),path);
+  assert.deepEqual(require('./logwood_release_expectations.cjs').restoreArticle(JSON.parse(fs.readFileSync(path,'utf8'))),expectedData(path,mainData(path)),path);
  }
  const path='data/stories/serial/chronology-1860-1869.json',b=mainData(path);
  const e=editsFor(path)[0],wrong=structuredClone(b);wrong.events[Number(e.locator[1])].description+='!';

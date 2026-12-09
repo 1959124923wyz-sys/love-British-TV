@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path('scripts').resolve()))
 from audit_historical_routes_batch03_water import coasts
 from public_route_release_gate import split_world_edges
-f=json.loads(Path('.github/qa/editor147-logwood-held-evidence.json').read_text(encoding='utf8'))
+f=json.loads(Path('.github/qa/editor147-logwood-evidence.json').read_text(encoding='utf8'))
 masks=coasts();rows=[]
 for name,mask in masks.items():
     assert mask.overlap_m([[[48,2],[48,3]]])>100000,name
@@ -21,5 +21,5 @@ for r in f['routes']:
         print('WATER',r['id'],i,vals,flush=True)
 assert len(rows)==f['water_edges']
 out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
-(out/'editor147-logwood-preview-water.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+(out/'editor147-logwood-water.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
 print('PASS 15 edges x 2 original coast masks, zero overlap',flush=True)

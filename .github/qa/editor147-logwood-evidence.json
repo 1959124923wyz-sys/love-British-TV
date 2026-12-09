@@ -1,5 +1,5 @@
 {
-  "schema": "atlas-held-long-route-proposal-v1",
+  "schema": "atlas-long-route-production-evidence-v1",
   "baseline": "4defe7a947ceb0b5ae084f51d1f950e4aaefe708",
   "original_catalog_blob": "5cc507278ecc6201483dfcd9ad21b80f21a334ab",
   "original_article_blob": "95f3e895639276add55b5726b75cc7f376c1027d",
@@ -11,10 +11,10 @@
   ],
   "provisional_id": true,
   "review": {
-    "status": "held_pending_image_review",
-    "map_eligible": false,
-    "visual_verified": false,
-    "blocker": "Both PDF screenshots returned inaccessible; direct download failed. Searchable text supports the four figures but no page image was examined. Do not publish or change status without independent visual review.",
+    "status": "source_images_verified_pending_final_review",
+    "map_eligible": true,
+    "visual_verified": true,
+    "visual_review": "Dot独立打开两份PDF原页并逐行目视核对；据用户本轮交接确认：英国一般进口 DYE WOODS / Logwood / British Honduras，1871印43（PDF56）9,174 Tons、£43,550；1886印54（PDF65）15,591 Tons、£96,653。主编147沿用该独立复核，不重复考证。",
     "excluded": "Mahogany: only one confirmed year; no route."
   },
   "routes": [
@@ -28,7 +28,7 @@
         1886
       ],
       "route_scope": "long-running",
-      "publication_review": "not_submitted",
+      "publication_review": "approved",
       "category": "voyage",
       "travel_mode": "sea",
       "route_kind": "documented-endpoints-connection",
@@ -250,14 +250,14 @@
       "publisher": "Great Britain, Customs Establishment, Statistical Office / ESCoE digital copy",
       "title": "Annual Statement of the Trade of the United Kingdom with Foreign Countries and British Possessions for the Year 1871 (London: HMSO, 1872), p.43",
       "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2020/09/18143209/Annual-Statement-of-Trade-of-the-United-Kingdom-1871.pdf#page=56",
-      "access": "印43页／PDF第56页；General Imports (Articles Free of Duty)，右栏 Dye Woods—Logwood—British Honduras，Quantities (Tons) 9,174；Value (£) 43,550。已核可检索文本；原页影像读取失败，待图验。"
+      "access": "印43页／PDF第56页；General Imports (Articles Free of Duty)，右栏 Dye Woods—Logwood—British Honduras，Quantities (Tons) 9,174；Value (£) 43,550。同期官方原印统计表影像；Dot独立目视核对原行、数量列和货值列。"
     },
     {
       "id": "LR147-LOGWOOD-1886",
       "publisher": "Great Britain, Customs Establishment, Statistical Office / ESCoE digital copy",
       "title": "Annual Statement of the Trade of the United Kingdom, 1882–1886, General Imports for 1886 (London: HMSO, 1887), p.54",
       "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2021/02/11181042/Annual-Statement-of-the-Trade-of-the-United-Kingdom-1882-1886.pdf#page=65",
-      "access": "印54页／PDF第65页；1886 General Imports (Articles Free of Duty)，Dye Woods (Contd.)—Logwood (Contd.)—British Honduras，Quantities (Tons) 15,591；Value (£) 96,653。已核可检索文本；原页影像读取失败，待图验。"
+      "access": "印54页／PDF第65页；1886 General Imports (Articles Free of Duty)，Dye Woods (Contd.)—Logwood (Contd.)—British Honduras，Quantities (Tons) 15,591；Value (£) 96,653。同期官方原印统计表影像；Dot独立目视核对原行、数量列和货值列。"
     },
     {
       "id": "LR147-LOGWOOD-LOC",
@@ -280,7 +280,7 @@
       "publisher": "Great Britain, Customs Establishment, Statistical Office / ESCoE digital copy",
       "title": "Annual Statement of the Trade of the United Kingdom with Foreign Countries and British Possessions for the Year 1871 (London: HMSO, 1872), p.43",
       "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2020/09/18143209/Annual-Statement-of-Trade-of-the-United-Kingdom-1871.pdf#page=56",
-      "access": "印43页／PDF第56页；General Imports (Articles Free of Duty)，右栏 Dye Woods—Logwood—British Honduras，Quantities (Tons) 9,174；Value (£) 43,550。已核可检索文本；原页影像读取失败，待图验。",
+      "access": "印43页／PDF第56页；General Imports (Articles Free of Duty)，右栏 Dye Woods—Logwood—British Honduras，Quantities (Tons) 9,174；Value (£) 43,550。同期官方原印统计表影像；Dot独立目视核对原行、数量列和货值列。",
       "label": "Great Britain, Customs Establishment, Statistical Office / ESCoE digital copy：Annual Statement of the Trade of the United Kingdom with Foreign Countries and British Possessions for the Year 1871 (London: HMSO, 1872), p.43"
     },
     {
@@ -288,7 +288,7 @@
       "publisher": "Great Britain, Customs Establishment, Statistical Office / ESCoE digital copy",
       "title": "Annual Statement of the Trade of the United Kingdom, 1882–1886, General Imports for 1886 (London: HMSO, 1887), p.54",
       "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2021/02/11181042/Annual-Statement-of-the-Trade-of-the-United-Kingdom-1882-1886.pdf#page=65",
-      "access": "印54页／PDF第65页；1886 General Imports (Articles Free of Duty)，Dye Woods (Contd.)—Logwood (Contd.)—British Honduras，Quantities (Tons) 15,591；Value (£) 96,653。已核可检索文本；原页影像读取失败，待图验。",
+      "access": "印54页／PDF第65页；1886 General Imports (Articles Free of Duty)，Dye Woods (Contd.)—Logwood (Contd.)—British Honduras，Quantities (Tons) 15,591；Value (£) 96,653。同期官方原印统计表影像；Dot独立目视核对原行、数量列和货值列。",
       "label": "Great Britain, Customs Establishment, Statistical Office / ESCoE digital copy：Annual Statement of the Trade of the United Kingdom, 1882–1886, General Imports for 1886 (London: HMSO, 1887), p.54"
     },
     {
@@ -324,7 +324,7 @@
         "LR147-LOGWOOD-LABOUR",
         "19C-T06-A56-S01"
       ],
-      "verification_depth": "两份官方进口统计原页可检索文本复核；印43及印54页的影像仍待目视核验；劳动机制为大学出版社历史研究章节检索文本，土地及租地背景承接原T06。"
+      "verification_depth": "两份同期官方进口统计原印表影像经Dot独立逐行目视核对（1871印43、1886印54）；劳动机制为大学出版社历史研究章节检索文本，土地及租地背景承接原T06。"
     }
   ],
   "origin_entry": {
@@ -335,5 +335,6 @@
   "years": [
     1871,
     1886
-  ]
+  ],
+  "original_contract_blob": "8d27941e3c5d898bc7caf776bf13466eb4e120c0"
 }

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Actual 74-route baseline and 75-route candidate, desktop mouse/simulated touch, no injected data."""
 import json,os,copy
+import logwood_browser_expectations as logwood
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
@@ -90,7 +91,7 @@ with sync_playwright() as pw:
       if r['id'] in ids:archive(r,y)
     print('PASS SAME VIEW DISTINCT NATIVE CLICKS',y,[r['id'] for r in rs],flush=True)
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=ctx.request.get(new+f['catalog_path']).json();live=logwood.restore_catalog(live_raw)
     assert len(oldcat['routes'])==74 and len(live['routes'])==75
     assert live['routes']==oldcat['routes']+f['routes'] and live['sources']==oldcat['sources']+f['sources']
     oldstory=ctx.request.get(base+f['article_path']).json();story=ctx.request.get(new+f['article_path']).json()
@@ -108,6 +109,7 @@ with sync_playwright() as pw:
     load(base,1864);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1864);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
+    logwood_ids=logwood.checked_public_rows(after,live_raw);after=[q for q in after if q['route']['id'] not in logwood_ids]
     assert [q for q in after if q['route']['id']!=rid]==before
     assert [q for q in after if q['route']['id']==rid]==[{'year':r['year'],'mode':'rolling4','route':r}]
     for y in (1862,1863,1864,1865,1866):

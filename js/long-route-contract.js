@@ -28,7 +28,7 @@
   for(const o of r.annual_records){
    check(keys(o,['year','kind','source_id','locator','endpoints','value','unit'])&&exactYear(r,o.year)&&r.source_ids.includes(o.source_id)&&text(o.locator)&&new RegExp('(^|[^0-9])'+o.year+'([^0-9]|$)').test(o.locator),'annual record year and source '+name);
    check(Array.isArray(o.endpoints)&&o.endpoints.length===2&&o.endpoints.every((g,i)=>geographicScope(g)&&g.name===endpoints[i].name&&g.scope===endpoints[i].scope),'annual record directional geography '+name);
-   check(Number.isFinite(o.value)&&o.value>0&&text(o.unit)&&((o.kind==='port_arrivals'&&Number.isSafeInteger(o.value)&&o.unit==='recorded_arrivals')||(o.kind==='trade_exports')),'positive directional annual measure '+name);
+   check(Number.isFinite(o.value)&&o.value>0&&text(o.unit)&&((o.kind==='port_arrivals'&&Number.isSafeInteger(o.value)&&o.unit==='recorded_arrivals')||(o.kind==='trade_exports'||o.kind==='trade_imports')),'positive directional annual measure '+name);
    const key=JSON.stringify([o.source_id,o.locator.trim()]);
    check(!seen.has(key),'duplicate annual citation '+name);
    seen.add(key);
