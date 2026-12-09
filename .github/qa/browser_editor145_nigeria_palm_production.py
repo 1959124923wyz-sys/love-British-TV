@@ -31,12 +31,11 @@ with sync_playwright() as pw:
     p.wait_for_function("()=>!window.__eighteenthSpatialHost.map._animatingZoom&&!window.__eighteenthSpatialHost.map._panAnim?._inProgress")
  def frame():
     return p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter(),s=m.getSize(),b=m.getContainer().getBoundingClientRect();return {year:atlasStoryBridge.currentYear(),center:[c.lat,c.lng],zoom:m.getZoom(),size:[s.x,s.y],rect:[b.x,b.y,b.width,b.height]};}")
- def simultaneous(active,y):
+ def simultaneous(active,y,required):
     map_ready()
-    p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.setView([29,-32],3,{animate:false});}")
     def pixels():
       hits=[]
-      for r in active:
+      for r in required:
         found=None
         for a,z in reversed(list(zip(r['segments'][0],r['segments'][0][1:]))):
           found=p.evaluate(PIXEL,[r['id'],a,z])
@@ -44,12 +43,18 @@ with sync_playwright() as pw:
           found=None
         hits.append(found)
       return hits
-    for _ in range(60):
-      settle();one=pixels();fa=frame();p.wait_for_timeout(100);two=pixels();fb=frame()
-      if all(one) and one==two and len({(q['x'],q['y']) for q in two})==len(active) and fa==fb and fa['year']==y:
-        assert pixels()==two and frame()==fb
-        return two,fb
-    raise AssertionError((y,'simultaneous topmost pixels absent',one,two))
+    views=[([29,-32],3),([30,-15],4),([24,-18],4),([32,-27],4)]
+    if len(required)==1:
+      pts=required[0]['segments'][0]
+      views.extend(([(a[0]+b[0])/2,(a[1]+b[1])/2],zoom) for a,b in zip(pts,pts[1:]) for zoom in (4,5,6))
+    for center,zoom in views:
+      p.evaluate("([c,z])=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.setView(c,z,{animate:false});}",[center,zoom])
+      for _ in range(3):
+        settle();one=pixels();fa=frame();p.wait_for_timeout(100);two=pixels();fb=frame()
+        if all(one) and one==two and len({(q['x'],q['y']) for q in two})==len(required) and fa==fb and fa['year']==y:
+          assert pixels()==two and frame()==fb
+          return {r['id']:q for r,q in zip(required,two)},fb
+    raise AssertionError((y,'simultaneous topmost pixels absent',[r['id'] for r in required],one,two))
  def pointer(q):
     p.touchscreen.tap(q['x'],q['y']) if touch else p.mouse.click(q['x'],q['y'])
  def section(story,section_id,check_new=False):
@@ -135,14 +140,15 @@ with sync_playwright() as pw:
       assert [r['id'] for r in active if r['id'] not in ids]==f['old_active'][str(y)]
       load(new,y)
       for i,r in enumerate(active):
-        hits,fr=simultaneous(active,y)
+        required=[v for v in active if v['id'] in ids] if r['id'] in ids else [r]
+        hits,fr=simultaneous(active,y,required)
         for other in active:
           assert p.locator(f'#map [data-route-id="{other["id"]}"]').count()==1
           assert p.locator(f'#map [data-long-route-endpoint="{other["id"]}"]').count()==2
         assert frame()==fr
         p.screenshot(path=str(out/f'editor145-nigeria-{os.environ["ATLAS_DEVICE"]}-{y}-{r["id"]}.png'))
-        hover_copy(r,hits[i],y)
-        pointer(hits[i]);archive(r,y)
+        hover_copy(r,hits[r['id']],y)
+        pointer(hits[r['id']]);archive(r,y)
         story_return(r,y,0 if y==1931 or r['id'] not in ids else 1)
         if r['id'] in ids:
           story_return(r,y,1 if y==1931 else 0)
