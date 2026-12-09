@@ -2,7 +2,7 @@
 import copy,hashlib,json
 from pathlib import Path
 raw=Path('.github/qa/editor123-bushire-bombay-evidence.json').read_bytes()
-assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='6a6d5871a33948318726f93d8853c35f4cf5d5f4'
+assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='126e3eff5252466155a2c1d484373e89a74ad4f3'
 f=json.loads(raw);ids=set(f['route_ids']);source_ids={s['id'] for s in f['sources']}
 def checked_routes(catalog):
     rows=[r for r in catalog['routes'] if r['id'] in ids];sources=[s for s in catalog['sources'] if s['id'] in source_ids]

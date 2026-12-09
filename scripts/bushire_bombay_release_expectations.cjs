@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),cp=require('node:child_process');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),format=x=>JSON.stringify(x,null,2)+'\n',blobHash=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
-const raw=read('.github/qa/editor123-bushire-bombay-evidence.json');assert.equal(blobHash(raw),'6a6d5871a33948318726f93d8853c35f4cf5d5f4','fixed Bushire–Bombay evidence');const f=JSON.parse(raw);
+const raw=read('.github/qa/editor123-bushire-bombay-evidence.json');assert.equal(blobHash(raw),'126e3eff5252466155a2c1d484373e89a74ad4f3','fixed Bushire–Bombay evidence');const f=JSON.parse(raw);
 function one(a,k,v){const hits=a.map((x,i)=>[x,i]).filter(([x])=>x[k]===v[k]);assert.equal(hits.length,1);assert.deepEqual(hits[0][0],v);a.splice(hits[0][1],1);}
 function tail(a,b){assert.deepEqual(a.slice(-b.length),b);a.splice(-b.length,b.length);}
 function restoreCatalog(d){const x=structuredClone(d),r=x.routes.filter(v=>f.route_ids.includes(v.id)),s=x.sources.filter(v=>f.sources.some(q=>q.id===v.id));if(!r.length){assert.deepEqual(s,[]);return x;}assert.deepEqual(r,f.routes);assert.deepEqual(s,f.sources);for(const v of f.routes)one(x.routes,'id',v);for(const v of f.sources)one(x.sources,'id',v);return x;}
