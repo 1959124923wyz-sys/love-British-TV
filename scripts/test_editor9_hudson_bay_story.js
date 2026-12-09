@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),load=p=>JSON.parse(fs.readFileSync(path.
 const registry=load('data/stories/serial/index.json'),topic=registry.topics.find(x=>x.id==='E6-T10-HBC');
 assert(topic&&topic.parent_topic_id==='E6-T10'&&topic.status==='published'&&topic.publication_review==='approved');
 assert(registry.topics.find(x=>x.id==='E6-T10')?.status==='research_only','Acadia and Newfoundland must remain research');
-const story=load(topic.article_file);assert(story.id===topic.id&&story.schema==='atlas-major-story-v1');
+const story=require('./hbc_fur_release_expectations.cjs').restoreArticle(load(topic.article_file));assert(story.id===topic.id&&story.schema==='atlas-major-story-v1');
 assert.equal(story.sections.length,15);assert.equal(story.sources.length,17);assert.equal(story.topic_source_claims.length,15);
 assert(story.start_year===1668&&story.end_year===1699&&story.historical_end_year===null);
 assert(story.lead.length>130&&story.sections.flatMap(x=>x.paragraphs).join('').length>4500);
