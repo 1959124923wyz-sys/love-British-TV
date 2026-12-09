@@ -330,7 +330,7 @@ def expected_approved_route_calendar(baseline):
     else:
         assert not any(s['id'] in {q['id'] for q in z['sources']} for s in live['sources'])
     palm_raw=Path('.github/qa/editor145-nigeria-palm-evidence.json').read_bytes()
-    assert hashlib.sha1(b'blob '+str(len(palm_raw)).encode()+b'\0'+palm_raw).hexdigest()=='36bc2eb53506d33796da491a2c4a639d1fbf7d19'
+    assert hashlib.sha1(b'blob '+str(len(palm_raw)).encode()+b'\0'+palm_raw).hexdigest()=='7e494787f55af6377b0ba2d892ac89c4189487a3'
     palm=json.loads(palm_raw);active=[r for r in live['routes'] if r['id'] in palm['route_ids']]
     if active:
         assert active==palm['routes']

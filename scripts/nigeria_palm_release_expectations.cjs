@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),hash=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
-const raw=read('.github/qa/editor145-nigeria-palm-evidence.json');assert.equal(hash(raw),'36bc2eb53506d33796da491a2c4a639d1fbf7d19','fixed Nigeria palm evidence');const f=JSON.parse(raw);
+const raw=read('.github/qa/editor145-nigeria-palm-evidence.json');assert.equal(hash(raw),'7e494787f55af6377b0ba2d892ac89c4189487a3','fixed Nigeria palm evidence');const f=JSON.parse(raw);
 const old=p=>cp.execFileSync('git',['show',f.baseline+':'+p],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024});
 function one(a,key,v){const hits=a.map((x,i)=>[x,i]).filter(([x])=>x[key]===v[key]);assert.equal(hits.length,1);assert.deepEqual(hits[0][0],v);a.splice(hits[0][1],1);}
 function block(a,b){const hits=a.map((_,i)=>i).filter(i=>JSON.stringify(a.slice(i,i+b.length))===JSON.stringify(b));assert.equal(hits.length,1);a.splice(hits[0],b.length);}
