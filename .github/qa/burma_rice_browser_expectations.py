@@ -13,7 +13,7 @@ def checked_routes(catalog):
     return rows
 def checked_public_rows(rows,catalog):
     routes=checked_routes(catalog)
-    assert [r for r in rows if r['route']['id'] in ids]==[{'year':r['year'],'mode':'rolling4','route':r} for r in routes]
+    assert [r for r in rows if r['route']['id'] in ids]==[{'year':r['year'],'mode':'rolling4','route':r} for r in sorted(routes,key=lambda r:r['year'])]
     return {r['id'] for r in routes}
 def restore_catalog(catalog):
     checked_routes(catalog);x=copy.deepcopy(catalog)
