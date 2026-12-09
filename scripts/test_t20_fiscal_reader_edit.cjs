@@ -8,7 +8,7 @@ execFileSync('git',['merge-base','--is-ancestor',fiscalRelease,'HEAD']);
 const diff=execFileSync('git',['diff','--name-only',base,fiscalRelease],{encoding:'utf8'}).trim().split('\n');
 assert.deepEqual(diff.slice().sort(),[...allowed].sort(),'#815 exact independent change paths');
 const load=p=>JSON.parse(fs.readFileSync(p,'utf8')),old=p=>JSON.parse(execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}));
-const a=load(p),b=old(p);
+const cotton=require('./bombay_cotton_release_expectations.cjs');cotton.assertCurrentIncrement();const a=cotton.restoreArticle(load(p)),b=old(p);
 // Check whole-file equality to the exact two replacements in the previous approved candidate.
 const prior='8e6bbc537eb2f60d0f5730db38e2bcb807ac0b3f', chronology='data/stories/serial/chronology-1860-1869.json', target='E19-T20-1869-B69-E03';
 const raw=execFileSync('git',['show',prior+':'+chronology],{encoding:'utf8',maxBuffer:32*1024*1024});
@@ -18,7 +18,7 @@ const corrections={description:"Bogart与Chaudhary整理的1869年3月31日铁�
 let exact=raw;for(const [k,v] of Object.entries(corrections)){const token=JSON.stringify(archived[k]);assert.equal(exact.split(token).length,2);exact=exact.replace(token,JSON.stringify(v));}
 assert.equal(fs.readFileSync(chronology,'utf8'),editor97.expectedRaw(chronology,exact),'only the original two T20 strings and exact Editor97 Letterkenny copy may change');
 Object.assign(archived,corrections);assert.deepEqual(load(chronology),editor97.expectedData(chronology,previous));
-assert.equal(fs.readFileSync(p,'utf8'),execFileSync('git',['show',prior+':'+p],{encoding:'utf8'}),'previous article byte identical');
+assert.equal(JSON.stringify(a,null,2)+'\n',execFileSync('git',['show',prior+':'+p],{encoding:'utf8'}),'previous article byte identical');
 console.log('PASS exact two-field public chronology correction; prior article and all other data unchanged');
 const idxPath='data/stories/serial/index.json',idx=load(idxPath);assert.deepEqual(idx,old(idxPath));
 const t=idx.topics.find(x=>x.id===a.id);assert(t&&t.status==='published'&&t.publication_review==='approved');

@@ -108,9 +108,12 @@ with sync_playwright() as pw:
     load(base,1931);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1931);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
+    from bombay_cotton_browser_expectations import checked_public_rows as cottonrows,restore_catalog as cottonrestore
+    cid=cottonrows(after,ctx.request.get(new+f['catalog_path']).json())
+    after=[x for x in after if x['route']['id'] not in cid]
     assert [x for x in after if x['route']['id'] not in ids]==before
     assert {x['route']['id'] for x in after if x['route']['id'] in ids}==ids
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live=cottonrestore(ctx.request.get(new+f['catalog_path']).json())
     assert len(oldcat['routes'])==59 and len(live['routes'])==63
     assert [r for r in live['routes'] if r['id'] not in ids]==oldcat['routes']
     assert [s for s in live['sources'] if s['id'] not in {q['id'] for q in f['sources']}]==oldcat['sources']
