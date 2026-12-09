@@ -9,11 +9,11 @@ def checked_routes(catalog):
     rows=[r for r in catalog['routes'] if r['id'] in ids];sources=[s for s in catalog['sources'] if s['id'] in source_ids]
     if not rows:
         assert not sources
-        return []
+        return palm.checked_routes(catalog)
     assert rows==f['routes'] and sources==f['sources']
-    return rows
+    return rows+palm.checked_routes(catalog)
 def checked_public_rows(rows,catalog):
-    routes=checked_routes(catalog)
+    routes=[r for r in checked_routes(catalog) if r['id'] in ids]
     assert [r for r in rows if r['route']['id'] in ids]==[{'year':r['year'],'mode':'rolling4','route':r} for r in routes]
     return {r['id'] for r in routes}|palm.checked_public_rows(rows,catalog)
 def restore_catalog(catalog):
