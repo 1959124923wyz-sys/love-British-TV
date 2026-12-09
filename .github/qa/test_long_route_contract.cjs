@@ -24,6 +24,12 @@ for(const [i,[id,years,links,events]] of specs.entries()){
 if(process.argv.includes('--fixture')){process.stdout.write(JSON.stringify(fixture));process.exit(0);}
 const fetchFile=async p=>({ok:fs.existsSync(p),json:async()=>read(p)});
 async function main(){
+ // The permanent Pages gate checks the actual HTML resource URL, not just require() of fresh bytes.
+ const cache=require('../../scripts/long_route_asset_version.cjs'),html=fs.readFileSync('index.html','utf8'),contract=fs.readFileSync('js/long-route-contract.js','utf8'),url=cache.expectedUrl(contract);
+ cache.assertVersion(html,contract);
+ for(const bad of [html.replace(url,'js/long-route-contract.js?v=stale'),html.replace(url,'js/other.js'),html+'<script src="'+url+'"></script>'])assert.throws(()=>cache.assertVersion(bad,contract));
+ assert.throws(()=>cache.assertVersion(html,contract+'\n'));
+ console.log('PASS contract content-bound cache URL and four stale/missing/duplicate/changed-byte negatives');
  const live=read('data/long-running-routes.json');
  c.validate(live);await c.verifySections(live,fetchFile);
  assert(!JSON.stringify(live).includes('LRQA-SOURCE')&&!live.routes.some(r=>/-QA$/.test(r.id)||r.source_ids.some(s=>s.includes('QA-'))),'fixture leaked into production');

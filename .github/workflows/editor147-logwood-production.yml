@@ -7,6 +7,9 @@ on:
       - 'data/long-running-routes.json'
       - 'data/stories/serial/e19-t06-belize-guiana-timber-land-rights-1814-1893.json'
       - 'js/long-route-contract.js'
+      - 'index.html'
+      - 'scripts/long_route_asset_version.cjs'
+      - '.github/qa/browser_editor148_long_route_cache.py'
       - 'scripts/logwood_release_expectations.cjs'
       - '.github/qa/*editor147_logwood*'
       - '.github/qa/editor147-logwood-evidence.json'
@@ -47,6 +50,7 @@ jobs:
         device: [mouse, touch]
     env:
       ATLAS_DEVICE: ${{ matrix.device }}
+      ATLAS_CACHE_PUBLIC_PROBE: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,9 +70,12 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 --directory "$PWD" >/tmp/logwood-preview.log 2>&1 &
           new=$!
           trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python .github/qa/browser_editor148_long_route_cache.py
           python .github/qa/browser_editor147_logwood_production.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: editor147-logwood-${{ matrix.device }}
-          path: browser-smoke-results/editor147-logwood-*
+          path: |
+            browser-smoke-results/editor147-logwood-*
+            browser-smoke-results/long-route-cache-*

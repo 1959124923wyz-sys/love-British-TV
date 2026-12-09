@@ -22,7 +22,7 @@ const fetcher=async p=>({ok:true,json:async()=>get(p)});
  h.restoreCatalog(live);h.restoreArticle(article);
  assert.deepEqual(priorLive.routes.slice(0,-1),production.routes);assert.deepEqual(priorLive.sources.slice(0,-1),production.sources);
  for(const r of production.routes)assert.deepEqual(live.routes.find(x=>x.id===r.id),r);
- for(const p of ['data/stories/serial/index.json','js/history-stories.js','js/voyage-geometry.js','index.html'])assert.equal(p==='data/stories/serial/index.json'?JSON.stringify(require('../../scripts/zanzibar_release_expectations.cjs').restoreManifest(get(p)),null,2)+'\n':read(p),old(p),p);
+ for(const p of ['data/stories/serial/index.json','js/history-stories.js','js/voyage-geometry.js','index.html'])assert.equal(p==='data/stories/serial/index.json'?JSON.stringify(require('../../scripts/zanzibar_release_expectations.cjs').restoreManifest(get(p)),null,2)+'\n':p==='index.html'?require('../../scripts/long_route_asset_version.cjs').restoreIndex(read(p)):read(p),old(p),p);
  const changed=cp.execFileSync('git',['diff','--name-only',base,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort();
  require('../../scripts/surada_release_expectations.cjs').checkScope(changed,base);assert.deepEqual(changed,[...new Set([...require('../../scripts/rio_release_expectations.cjs').articlePaths(),...require('../../scripts/mauritius_release_expectations.cjs').assertCurrentIncrement(),cpth,d.article_file,h.registry().all.find(x=>x.route.id==='LR37').delta.article_file,'app.js','js/long-route-contract.js',...lr02.t26Changed(JSON.parse(old('data/stories/serial/e19-t26-opium-wars-china-treaty-ports-1839-1899.json')))])].sort());
  c.validate(live);await c.verifySections(live,fetcher);
