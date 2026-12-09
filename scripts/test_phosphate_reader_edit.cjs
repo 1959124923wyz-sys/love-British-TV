@@ -9,7 +9,13 @@ execFileSync('git',['merge-base','--is-ancestor',isolated,release]);
 const published=p=>editor97.snapshot(release,p);
 for(const path of paths)assert.deepEqual(published(path),editor97.snapshot(isolated,path),'#813 merged article equals exact isolated candidate');
 const changed=execFileSync('git',['diff','--name-only',base,isolated],{encoding:'utf8'}).trim().split('\n');assert.deepEqual(new Set(changed),own,'exact isolated #813 changed-path set');
-const idxPath='data/stories/serial/index.json',idx=load(idxPath);assert.deepEqual(published(idxPath),old(idxPath));assert.deepEqual(idx,editor97.snapshot(takeover,idxPath));
+const idxPath='data/stories/serial/index.json',idx=load(idxPath);assert.deepEqual(published(idxPath),old(idxPath));const zanzibar=require('./zanzibar_release_expectations.cjs'),priorIndex=editor97.snapshot(takeover,idxPath);
+assert.deepEqual(priorIndex.topics.find(t=>t.id===zanzibar.f.story_id),zanzibar.f.prior_topic);
+assert.deepEqual(idx.topics.find(t=>t.id===zanzibar.f.story_id),zanzibar.f.approved_topic,'T048 must remain published and approved');
+assert.deepEqual(zanzibar.restoreManifest(idx),priorIndex,'only the exact already published T048 manifest transition');
+assert.deepEqual(idx,editor97.snapshot('a3559bd8796fb86c20af37e496cee0f748d47698',idxPath),'current approved manifest equals formal main');
+for(const mutate of [x=>x.topics.find(t=>t.id===zanzibar.f.story_id).public_preview=true,x=>x.topics.find(t=>t.id===zanzibar.f.story_id).publication_review='not_submitted',x=>x.topics[0].status='research_only']){const x=structuredClone(idx);mutate(x);assert.throws(()=>{assert.deepEqual(x.topics.find(t=>t.id===zanzibar.f.story_id),zanzibar.f.approved_topic);assert.deepEqual(zanzibar.restoreManifest(x),priorIndex);});}
+console.log('PASS exact published T048 transition, all other manifest fields and order preserved, 3 negative controls');
 const events=new Map();for(let y=1900;y<2000;y+=10){const p='data/stories/serial/chronology-'+y+'-'+(y+9)+'.json';for(const e of load(p).events)events.set(e.id,e);}
 const union=new Set(),results=[];
 function prose(a){return a.sections.flatMap(s=>s.paragraphs).join('')}
