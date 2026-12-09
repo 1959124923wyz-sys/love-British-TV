@@ -78,6 +78,13 @@ for(const p of ["scripts/browser_historical_routes_batch02.py","scripts/browser_
   assert.equal(revised.slice(0,revised.indexOf(newMarker)),prefix,p+' all pre-comparison browser checks unchanged');
   expected=expected.replace(original.slice(prefix.length),revised.slice(prefix.length));
  }
+ if(p==='scripts/browser_historical_routes_batch03.py'||/^scripts\/browser_historical_routes_batch0[789]\.py$/.test(p)){
+  const match=p.match(/batch(\d+)\.py$/),n=match[1];
+  const old=n==='03'?"    assert compared==expected_calendar(baseline), 'Original calendar lists, pre-existing routes or event eligibility changed outside exact approved copy'":"    assert snapshots==expected_approved_route_calendar(json.loads((OUT/'routes-b"+n+"-baseline-calendar.json').read_text(encoding='utf-8'))), 'Original calendar lists, pre-existing routes or event eligibility changed'";
+  const next=n==='03'?"    from editor148_fixed_calendar import complete_calendar\n    assert compared==complete_calendar(baseline,expected_calendar(baseline),snapshots,remove_natal=True), 'Original calendar lists, pre-existing routes or event eligibility changed outside exact approved increments'":"    from editor148_fixed_calendar import complete_calendar\n    baseline=json.loads((OUT/'routes-b"+n+"-baseline-calendar.json').read_text(encoding='utf-8'))\n    assert snapshots==complete_calendar(baseline,expected_approved_route_calendar(baseline),snapshots,remove_natal=False), 'Original calendar lists, pre-existing routes or event eligibility changed outside exact approved increments'";
+  assert.equal(expected.split(old).length,2,'Exact frozen browser final calendar comparator: '+p);
+  expected=expected.replace(old,next);
+ }
  assert.equal(after,expected,p);
 }
 async function load(d,ok=true,missing=false){

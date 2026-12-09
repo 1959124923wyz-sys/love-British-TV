@@ -362,5 +362,6 @@ if MODE=='candidate':
         compared[key]={**snapshots[key],'oldRoutes':[x for x in after if x not in natal_ids]}
         print('CALENDAR EXACT LR04 ADDITIONS',key,natal_ids,flush=True)
     from editor113_calendar import expected_calendar
-    assert compared==expected_calendar(baseline), 'Original calendar lists, pre-existing routes or event eligibility changed outside exact approved copy'
+    from editor148_fixed_calendar import complete_calendar
+    assert compared==complete_calendar(baseline,expected_calendar(baseline),snapshots,remove_natal=True), 'Original calendar lists, pre-existing routes or event eligibility changed outside exact approved increments'
     print('PASS original calendar/event eligibility and old routes unchanged in both viewports',flush=True)

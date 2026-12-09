@@ -1,5 +1,6 @@
 """Exact published calendar copy deltas, verified on original #870 browser artifacts."""
-import copy,json,subprocess
+import copy,json,subprocess,hashlib
+from pathlib import Path
 from functools import lru_cache
 
 SURINAME='1660S-E127'
@@ -51,6 +52,7 @@ def expected_calendar(baseline):
                 else:
                     assert i==8,(key,eid,i)
                 break
+    live=json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8'))
     bb_raw=Path('.github/qa/editor143-barbados-sugar-evidence.json').read_bytes()
     assert hashlib.sha1(b'blob '+str(len(bb_raw)).encode()+b'\0'+bb_raw).hexdigest()=='6afa4517f8fccc0dcb0463afec8d456b91b726bd'
     bb=json.loads(bb_raw);route=bb['route']
