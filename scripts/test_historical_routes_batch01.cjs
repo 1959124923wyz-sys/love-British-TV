@@ -73,10 +73,11 @@ if(descendant){
  assert.deepEqual(changed(candidateBase,fiscalRelease),candidateAllowed,'#815 exact published independent path contract');
  for(const path of candidateAllowed.filter(p=>p!=='scripts/test_historical_routes_batch01.cjs')){
   const published=gitText(fiscalRelease,path);
-  const expected=path==='data/stories/serial/chronology-1860-1869.json'?editor97.expectedRaw(path,published):
+  let expected=path==='data/stories/serial/chronology-1860-1869.json'?editor97.expectedRaw(path,published):
    path==='scripts/test_t20_fiscal_reader_edit.cjs'?editor97.expectedFiscalTest(published):
    path==='scripts/test_19c_t19_t20_t31_t38.cjs'?editor97.expectedHoimaTest(published):
    path==='.github/workflows/t20-fiscal-reader-edit.yml'?editor97.expectedFiscalWorkflow(published):published;
+  expected=require('./editor148_published_t20_qa.cjs').expected(path,expected);
   let actual=fs.readFileSync(path,'utf8');
   // The two independently approved cotton routes (#909) and two jute routes
   // (#910) are append-only increments to the same frozen #815 T20 article.
