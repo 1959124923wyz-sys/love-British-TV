@@ -1,0 +1,71 @@
+name: Editor145 Bombay cotton production candidate
+on:
+  push:
+    branches: ['feat/editor145-bombay-cotton-20261209']
+  pull_request:
+    paths:
+      - 'data/long-running-routes.json'
+      - 'data/stories/serial/e19-t20-india-fiscal-railway-resource-transfer-1849-1899.json'
+      - '.github/qa/editor145-bombay-cotton-evidence.json'
+      - '.github/qa/*editor145_cotton*'
+      - 'scripts/bombay_cotton_release_expectations.cjs'
+      - '.github/workflows/editor145-bombay-cotton-production.yml'
+permissions:
+  contents: read
+jobs:
+  exact-and-water:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: node .github/qa/test_editor145_bombay_cotton_production.cjs
+      - run: node scripts/test_t20_fiscal_reader_edit.cjs && node scripts/test_19c_t19_t20_t31_t38.cjs && node scripts/test_serial_story_contract.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python .github/qa/audit_editor145_cotton_water.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor145-cotton-water
+          path: browser-smoke-results/editor145-cotton-water.json
+  real-desktop:
+    needs: exact-and-water
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git worktree add --detach /tmp/editor145-cotton-baseline 6e9a02a7eff5da31b4fc5c7fd659577f1201d960
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/editor145-cotton-baseline >/tmp/editor145-cotton-base.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$PWD" >/tmp/editor145-cotton-production.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python .github/qa/browser_editor145_bombay_cotton_production.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor145-cotton-${{ matrix.device }}
+          path: browser-smoke-results/editor145-cotton-*

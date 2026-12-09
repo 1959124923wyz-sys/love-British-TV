@@ -1,0 +1,57 @@
+name: Editor145 two reader regression evidence
+on:
+  push:
+    branches: ['feat/editor145-bombay-cotton-20261209']
+    paths:
+      - 'scripts/browser_t20_fiscal_reader_edit.py'
+      - 'scripts/browser_major_story_pilot.py'
+      - 'scripts/probe_desmond_startup.py'
+      - '.github/workflows/editor145-reader-regression.yml'
+permissions:
+  contents: read
+jobs:
+  t20:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install selenium==4.28.1
+      - run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/t20-regression.log 2>&1 &
+          python scripts/browser_t20_fiscal_reader_edit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor145-t20-real-reader
+          path: browser-smoke-results/t20-fiscal-*.png
+  desmond:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: pip install selenium
+      - run: |
+          git worktree add --detach /tmp/desmond-baseline 6e9a02a7eff5da31b4fc5c7fd659577f1201d960
+          git worktree add --detach /tmp/desmond-candidate 9604c8689a457c70263e8d13b724128afc653a08
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/desmond-baseline >/tmp/desmond-base.log 2>&1 &
+          python -m http.server 8767 --bind 127.0.0.1 --directory /tmp/desmond-candidate >/tmp/desmond-old.log 2>&1 &
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/desmond-new.log 2>&1 &
+          python scripts/probe_desmond_startup.py baseline http://127.0.0.1:8766/
+          python scripts/probe_desmond_startup.py original-candidate http://127.0.0.1:8767/
+          ATLAS_TEST_URL=http://127.0.0.1:8766/ python scripts/browser_major_story_pilot.py
+          cp -a story-pilot-browser-results /tmp/desmond-baseline-results
+          python scripts/browser_major_story_pilot.py
+          mv /tmp/desmond-baseline-results story-pilot-browser-results/baseline-full
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor145-desmond-real-reader
+          path: story-pilot-browser-results/

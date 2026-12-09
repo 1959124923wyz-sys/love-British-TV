@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Real Chromium pilot: long story, map focus, double click dossier, return and chronology."""
+import os
 from pathlib import Path
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -18,14 +19,29 @@ driver=webdriver.Chrome(options=opt)
 wait=WebDriverWait(driver,45)
 story_entry='.major-story-enter[data-story-open="munster-desmond-1579-1586"]'
 try:
-    driver.get("http://127.0.0.1:8765/?year=1580")
-    wait.until(lambda d:d.execute_script("""return document.querySelector('#bigYear')?.textContent==='1580' &&
+    driver.get(os.environ.get("ATLAS_TEST_URL","http://127.0.0.1:8765/")+"?year=1580")
+    wait.until(lambda d:d.execute_script("""return document.getElementById('workspace')?.dataset.atlasReady==='true' &&
+      document.querySelector('#bigYear')?.textContent==='1580' &&
       document.querySelector('#eventList .event-item[data-eid="1580S-E002"]') &&
       window.HistoryStories?.eventLinkMarkup?.({id:'1580S-E002'},'event').length>20"""))
     item=driver.find_element(By.CSS_SELECTOR,'#eventList .event-item[data-eid="1580S-E002"]')
     driver.execute_script("arguments[0].scrollIntoView({block:'center'})",item)
+    # A visible year/list can precede the final atlas startup. Wait for the
+    # existing readiness flag and a real topmost target, then click only once.
+    wait.until(lambda d:d.execute_script("""const e=document.querySelector('#eventList .event-item[data-eid="1580S-E002"]');
+      if(!e||!e.isConnected)return false;const r=e.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+      return !!h&&(h===e||e.contains(h))&&!document.getElementById('workspace').classList.contains('sidebar-collapsed');"""))
+    item=driver.find_element(By.CSS_SELECTOR,'#eventList .event-item[data-eid="1580S-E002"]')
+    print("DESMOND BEFORE SINGLE CLICK",driver.execute_script("""return {ready:document.getElementById('workspace').dataset.atlasReady,year:window.atlasStoryBridge.currentYear(),selected:window.atlasStoryBridge.selectedEventId()};"""),flush=True)
     item.click()
-    wait.until(lambda d: d.find_elements(By.CSS_SELECTOR,story_entry))
+    try:
+        wait.until(lambda d:d.execute_script("return window.atlasStoryBridge.selectedEventId()==='1580S-E002'"))
+        wait.until(lambda d: d.find_elements(By.CSS_SELECTOR,story_entry))
+    except Exception:
+        print("DESMOND CLICK FAILURE",driver.execute_script("""return {ready:document.getElementById('workspace').dataset.atlasReady,year:window.atlasStoryBridge.currentYear(),selected:window.atlasStoryBridge.selectedEventId(),body:document.getElementById('dossierBody')?.innerText?.slice(0,600),workspace:document.getElementById('workspace').className};"""),driver.get_log('browser'),flush=True)
+        driver.save_screenshot(str(OUT/'desmond-single-click-failed.png'))
+        raise
+    print("PASS DESMOND SINGLE REAL CLICK AND STORY ENTRY",flush=True)
     assert driver.execute_script("return document.getElementById('bigYear').textContent==='1580'")
     driver.save_screenshot(str(OUT/"01-short-event-and-story-entry.png"))
     driver.find_element(By.CSS_SELECTOR,story_entry).click()

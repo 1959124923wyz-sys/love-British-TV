@@ -1,6 +1,6 @@
 """Actual ordinary T20 desktop visitor, all 19 original body anchors, map and back.
 Browser JS only observes DOM and scrolls; actual pointer and keyboard activate links."""
-import json,os,re,time
+import hashlib,json,os,re,time
 from pathlib import Path
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -92,10 +92,25 @@ try:
  shot('overview')
  hit('.major-story-article details.story-sources summary').click()
  links=d.find_elements(By.CSS_SELECTOR,'.major-story-article .source-list a.source-link')
- assert len(links)==31
+ # Original #815 source objects and their order are frozen, not merely counted.
+ def blob_sha(raw):
+  return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+ raw=(root/'.github/qa/editor145-bombay-cotton-evidence.json').read_bytes()
+ assert blob_sha(raw)=='3b8679d026ec8674b61750a000664cabc3193512'
+ cotton=json.loads(raw)
+ original=a['sources'][:31]
+ assert len(original)==31
+ assert blob_sha((json.dumps(original,ensure_ascii=False,indent=2)+'\n').encode())=='f4b87488d8b475911358856085d941554f0d22d0'
+ extra=cotton['article_sources']
+ assert [s['id'] for s in extra]==['LR28-COTTON-1865-01-07','LR28-COTTON-1866-01-27','LR28-COTTON-DECCAN','LR28-COTTON-MILLS']
+ assert a['sources']==original+extra
+ assert len(links)==31+len(extra)
+ assert [x.get_attribute('href') for x in links[:31]]==[s['url'] for s in original]
+ assert [x.get_attribute('href') for x in links[31:33]]==[s['url'] for s in extra[:2]]
+ assert [x.get_attribute('href') for x in links[33:]]==[s['url'] for s in extra[2:]]
  assert [x.get_attribute('href') for x in links]==[s['url'] for s in a['sources']]
  assert all(x.get_attribute('target')=='_blank' for x in links)
- print('PASS 19 body anchors, 19 original sections, 31 sources, ordinary approved entry',flush=True)
+ print('PASS 19 body anchors, 19 original sections, exact ordered 31 old sources + 2 Economist + 2 background sources, all external links, ordinary approved entry',flush=True)
  # Exercise every link by real input; keyboard and pointer alternate.
  # For each mapped entry, confirm center modulo 360 and unchanged zoom.
  # For each unlocated entry, confirm only year changes and a text preview appears.

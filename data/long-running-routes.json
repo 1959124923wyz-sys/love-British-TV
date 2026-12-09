@@ -1694,6 +1694,38 @@
       "url": "https://www.historians.org/resource/riot-or-rebellion-the-womens-market-rebellion-of-1929/",
       "access": "Perham 1937回述：1929年妇女市场贸易、向小商贩出售棕榈油、棕榈产品价格下跌及进口日用品涨价。",
       "label": "美国历史学会｜1929年妇女市场反抗史料（Perham 1937）"
+    },
+    {
+      "id": "LR28-COTTON-1865-01-07",
+      "publisher": "The Economist / Nicol & Co.",
+      "title": "The Economist, 7 January 1865, vol.23 no.1115",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/The_Economist_1865-01-07-_Vol_23_Iss_1115_%28IA_sim_economist_1865-01-07_23_1115%29.pdf#page=21",
+      "access": "印19页／PDF21，Cotton Trade—Bombay，Exports of Cotton from Bombay from Jan. 1 to Dec. 13，1863年列，Liverpool 与 London，单位 bales。",
+      "label": "《经济学人》1865年1月7日｜孟买原棉出口表"
+    },
+    {
+      "id": "LR28-COTTON-1866-01-27",
+      "publisher": "The Economist / Nicol & Co.",
+      "title": "The Economist, 27 January 1866, vol.24 no.1170",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/The_Economist_1866-01-27-_Vol_24_Iss_1170_%28IA_sim_economist_1866-01-27_24_1170%29.pdf#page=17",
+      "access": "印105页／PDF17，Exports of Cotton from Bombay from Jan. 1 to Dec. 28，1864、1865年列，Liverpool 与 London，单位 bales；同页商讯记载货币市场紧张与汇价变动。",
+      "label": "《经济学人》1866年1月27日｜孟买原棉出口表"
+    },
+    {
+      "id": "LR28-COTTON-DECCAN",
+      "publisher": "NCERT，经 IIT Kanpur SATHEE 刊",
+      "title": "Colonialism and the Countryside: Exploring Official Archives",
+      "url": "https://sathee.iitk.ac.in/sathee-clat/student-corner/ncert-books/class-12/themes-in-indian-history/chapter-09-colonialism-and-the-countryside-exploring-official-archives/",
+      "access": "The cotton boom 与 Credit dries up；铁路孟买终点站待运棉包的 Illustrated London News 1862年8月23日图；南北战争、德干棉农信用链与战后信贷收缩。",
+      "label": "印度 NCERT｜德干棉花繁荣、铁路与信用"
+    },
+    {
+      "id": "LR28-COTTON-MILLS",
+      "publisher": "College of Charleston Libraries, Lowcountry Digital History Initiative",
+      "title": "Impact on the British Cotton Trade",
+      "url": "https://ldhi.library.cofc.edu/exhibits/show/liverpools-abercromby-square/britain-and-us-civil-war/impact-cotton-trade",
+      "access": "英国棉业专题：美国内战导致原棉供应骤减，英国商人转向印度和埃及；兰开夏及柴郡工厂减产、停工与工人贫困。",
+      "label": "查尔斯顿学院数字历史展｜美国内战与英国棉业"
     }
   ],
   "routes": [
@@ -13479,6 +13511,482 @@
           ],
           "value": 30017,
           "unit": "吨（棕榈仁）"
+        }
+      ]
+    },
+    {
+      "id": "LR28-BOMBAY-LIVERPOOL",
+      "year": 1863,
+      "start_year": 1863,
+      "end_year": 1865,
+      "valid_years": [
+        1863,
+        1864,
+        1865
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "原棉外运｜孟买 → 利物浦",
+      "date_label": "出口统计：1863—1865年",
+      "coords": [
+        [
+          18.8,
+          72.4
+        ],
+        [
+          53.8,
+          -4.4
+        ]
+      ],
+      "endpoint_labels": [
+        "孟买港外海",
+        "利物浦湾外海"
+      ],
+      "endpoint_confidence": "Nicol & Co.的孟买棉花出口表列明目的港；端点采用港口外围水域。",
+      "segments": [
+        [
+          [
+            18.8,
+            72.4
+          ],
+          [
+            13,
+            69
+          ],
+          [
+            3,
+            65
+          ],
+          [
+            -11,
+            63
+          ],
+          [
+            -25,
+            57
+          ],
+          [
+            -34,
+            43
+          ],
+          [
+            -39,
+            28
+          ],
+          [
+            -40,
+            17
+          ],
+          [
+            -32,
+            6
+          ],
+          [
+            -18,
+            -9
+          ],
+          [
+            -2,
+            -24
+          ],
+          [
+            16,
+            -32
+          ],
+          [
+            32,
+            -34
+          ],
+          [
+            41,
+            -32
+          ],
+          [
+            48,
+            -15
+          ],
+          [
+            50,
+            -8
+          ],
+          [
+            51.6,
+            -6.4
+          ],
+          [
+            52.5,
+            -5.6
+          ],
+          [
+            53,
+            -5.2
+          ],
+          [
+            53.7,
+            -4.9
+          ],
+          [
+            53.8,
+            -4.4
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR28-COTTON-1865-01-07",
+        "LR28-COTTON-1866-01-27",
+        "LR28-COTTON-DECCAN",
+        "LR28-COTTON-MILLS"
+      ],
+      "exploitation_mechanism": "美国内战造成英国棉厂原料短缺，孟买出口商经内陆贸易商和放贷者筹集原棉，铁路将产地与港口连接；棉农承担地税、借贷与作物价格波动的压力，英国棉业从印度获得替代原料。",
+      "note": "孟买输往利物浦的原棉：1863年1月1日至12月13日804,624包；1864年1月1日至12月28日849,200½包；1865年同期1,043,075包。商行统计为按目的地列示的出口货量。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T20-INDIA-FISCAL-RAILWAY-RESOURCE-TRANSFER-1849-1899",
+          "section_id": "T20-2",
+          "year": 1863
+        },
+        {
+          "story_id": "E19-T20-INDIA-FISCAL-RAILWAY-RESOURCE-TRANSFER-1849-1899",
+          "section_id": "T20-10",
+          "year": 1864
+        },
+        {
+          "story_id": "E19-T20-INDIA-FISCAL-RAILWAY-RESOURCE-TRANSFER-1849-1899",
+          "section_id": "T20-14",
+          "year": 1865
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Named ports with offshore schematic endpoints; continuous indicative sea corridor via southern Africa, before Suez Canal opening in 1869; no vessel positions, intermediate calls or confirmed ship itinerary.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Bombay",
+          "scope": "port",
+          "label": "孟买港外海",
+          "coords": [
+            18.8,
+            72.4
+          ]
+        },
+        {
+          "name": "Liverpool",
+          "scope": "port",
+          "label": "利物浦湾外海",
+          "coords": [
+            53.8,
+            -4.4
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1863,
+          "kind": "trade_exports",
+          "source_id": "LR28-COTTON-1865-01-07",
+          "locator": "1865-01-07 印19页／PDF21，Exports of Cotton from Bombay，1863年1月1日至12月13日，Liverpool，bales",
+          "endpoints": [
+            {
+              "name": "Bombay",
+              "scope": "port"
+            },
+            {
+              "name": "Liverpool",
+              "scope": "port"
+            }
+          ],
+          "value": 804624,
+          "unit": "包（原棉）"
+        },
+        {
+          "year": 1864,
+          "kind": "trade_exports",
+          "source_id": "LR28-COTTON-1866-01-27",
+          "locator": "1866-01-27 印105页／PDF17，Exports of Cotton from Bombay，1864年1月1日至12月28日，Liverpool，bales",
+          "endpoints": [
+            {
+              "name": "Bombay",
+              "scope": "port"
+            },
+            {
+              "name": "Liverpool",
+              "scope": "port"
+            }
+          ],
+          "value": 849200.5,
+          "unit": "包（原棉）"
+        },
+        {
+          "year": 1865,
+          "kind": "trade_exports",
+          "source_id": "LR28-COTTON-1866-01-27",
+          "locator": "1866-01-27 印105页／PDF17，Exports of Cotton from Bombay，1865年1月1日至12月28日，Liverpool，bales",
+          "endpoints": [
+            {
+              "name": "Bombay",
+              "scope": "port"
+            },
+            {
+              "name": "Liverpool",
+              "scope": "port"
+            }
+          ],
+          "value": 1043075,
+          "unit": "包（原棉）"
+        }
+      ]
+    },
+    {
+      "id": "LR28-BOMBAY-LONDON",
+      "year": 1863,
+      "start_year": 1863,
+      "end_year": 1865,
+      "valid_years": [
+        1863,
+        1864,
+        1865
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "原棉外运｜孟买 → 伦敦",
+      "date_label": "出口统计：1863—1865年",
+      "coords": [
+        [
+          18.7,
+          72.3
+        ],
+        [
+          51.65,
+          1.6
+        ]
+      ],
+      "endpoint_labels": [
+        "孟买港外海",
+        "泰晤士河口外海"
+      ],
+      "endpoint_confidence": "Nicol & Co.的孟买棉花出口表列明目的港；端点采用港口外围水域。",
+      "segments": [
+        [
+          [
+            18.7,
+            72.3
+          ],
+          [
+            12,
+            67
+          ],
+          [
+            2,
+            59
+          ],
+          [
+            -12,
+            54
+          ],
+          [
+            -28,
+            48
+          ],
+          [
+            -37,
+            38
+          ],
+          [
+            -42,
+            22
+          ],
+          [
+            -40,
+            9
+          ],
+          [
+            -30,
+            -3
+          ],
+          [
+            -14,
+            -12
+          ],
+          [
+            3,
+            -18
+          ],
+          [
+            20,
+            -22
+          ],
+          [
+            35,
+            -22
+          ],
+          [
+            47,
+            -12
+          ],
+          [
+            49,
+            -6.5
+          ],
+          [
+            49.7,
+            -4.5
+          ],
+          [
+            50,
+            -1.7
+          ],
+          [
+            50.3,
+            0.1
+          ],
+          [
+            50.65,
+            1.1
+          ],
+          [
+            51.15,
+            1.55
+          ],
+          [
+            51.65,
+            1.6
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR28-COTTON-1865-01-07",
+        "LR28-COTTON-1866-01-27",
+        "LR28-COTTON-DECCAN",
+        "LR28-COTTON-MILLS"
+      ],
+      "exploitation_mechanism": "美国内战造成英国棉厂原料短缺，孟买出口商经内陆贸易商和放贷者筹集原棉，铁路将产地与港口连接；棉农承担地税、借贷与作物价格波动的压力，英国棉业从印度获得替代原料。",
+      "note": "孟买输往伦敦的原棉：1863年1月1日至12月13日19,592包；1864年1月1日至12月28日16,352½包；1865年同期23,218½包。商行统计为按目的地列示的出口货量。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T20-INDIA-FISCAL-RAILWAY-RESOURCE-TRANSFER-1849-1899",
+          "section_id": "T20-2",
+          "year": 1863
+        },
+        {
+          "story_id": "E19-T20-INDIA-FISCAL-RAILWAY-RESOURCE-TRANSFER-1849-1899",
+          "section_id": "T20-10",
+          "year": 1864
+        },
+        {
+          "story_id": "E19-T20-INDIA-FISCAL-RAILWAY-RESOURCE-TRANSFER-1849-1899",
+          "section_id": "T20-14",
+          "year": 1865
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Named ports with offshore schematic endpoints; continuous indicative sea corridor via southern Africa, before Suez Canal opening in 1869; no vessel positions, intermediate calls or confirmed ship itinerary.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Bombay",
+          "scope": "port",
+          "label": "孟买港外海",
+          "coords": [
+            18.7,
+            72.3
+          ]
+        },
+        {
+          "name": "London",
+          "scope": "port",
+          "label": "泰晤士河口外海",
+          "coords": [
+            51.65,
+            1.6
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1863,
+          "kind": "trade_exports",
+          "source_id": "LR28-COTTON-1865-01-07",
+          "locator": "1865-01-07 印19页／PDF21，Exports of Cotton from Bombay，1863年1月1日至12月13日，London，bales",
+          "endpoints": [
+            {
+              "name": "Bombay",
+              "scope": "port"
+            },
+            {
+              "name": "London",
+              "scope": "port"
+            }
+          ],
+          "value": 19592,
+          "unit": "包（原棉）"
+        },
+        {
+          "year": 1864,
+          "kind": "trade_exports",
+          "source_id": "LR28-COTTON-1866-01-27",
+          "locator": "1866-01-27 印105页／PDF17，Exports of Cotton from Bombay，1864年1月1日至12月28日，London，bales",
+          "endpoints": [
+            {
+              "name": "Bombay",
+              "scope": "port"
+            },
+            {
+              "name": "London",
+              "scope": "port"
+            }
+          ],
+          "value": 16352.5,
+          "unit": "包（原棉）"
+        },
+        {
+          "year": 1865,
+          "kind": "trade_exports",
+          "source_id": "LR28-COTTON-1866-01-27",
+          "locator": "1866-01-27 印105页／PDF17，Exports of Cotton from Bombay，1865年1月1日至12月28日，London，bales",
+          "endpoints": [
+            {
+              "name": "Bombay",
+              "scope": "port"
+            },
+            {
+              "name": "London",
+              "scope": "port"
+            }
+          ],
+          "value": 23218.5,
+          "unit": "包（原棉）"
         }
       ]
     }

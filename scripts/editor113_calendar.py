@@ -342,4 +342,17 @@ def expected_approved_route_calendar(baseline):
                 if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     else:
         assert not any(s['id'] in {q['id'] for q in palm['sources']} for s in live['sources'])
+    cotton_raw=Path('.github/qa/editor145-bombay-cotton-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(cotton_raw)).encode()+b'\0'+cotton_raw).hexdigest()=='3b8679d026ec8674b61750a000664cabc3193512'
+    cotton=json.loads(cotton_raw);active=[r for r in live['routes'] if r['id'] in cotton['route_ids']]
+    if active:
+        assert active==cotton['routes']
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in cotton['sources']}]==cotton['sources']
+        for route in active:
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    else:
+        assert not any(s['id'] in {q['id'] for q in cotton['sources']} for s in live['sources'])
     return expected
