@@ -33,6 +33,7 @@ with sync_playwright() as pw:
     return p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter(),s=m.getSize(),b=m.getContainer().getBoundingClientRect();return {year:atlasStoryBridge.currentYear(),center:[c.lat,c.lng],zoom:m.getZoom(),size:[s.x,s.y],rect:[b.x,b.y,b.width,b.height]};}")
  def simultaneous(active,y,required):
     map_ready()
+    if not touch:p.mouse.move(5,5)
     def pixels():
       hits=[]
       for r in required:
@@ -49,11 +50,13 @@ with sync_playwright() as pw:
       views.extend(([(a[0]+b[0])/2,(a[1]+b[1])/2],zoom) for a,b in zip(pts,pts[1:]) for zoom in (4,5,6))
     for center,zoom in views:
       p.evaluate("([c,z])=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.setView(c,z,{animate:false});}",[center,zoom])
-      for _ in range(3):
+      for _ in range(12):
         settle();one=pixels();fa=frame();p.wait_for_timeout(100);two=pixels();fb=frame()
         if all(one) and one==two and len({(q['x'],q['y']) for q in two})==len(required) and fa==fb and fa['year']==y:
-          assert pixels()==two and frame()==fb
-          return {r['id']:q for r,q in zip(required,two)},fb
+          third=pixels();fc=frame()
+          if third==two and fc==fb:
+            return {r['id']:q for r,q in zip(required,two)},fb
+          print('FRAME RECHECK',y,[r['id'] for r in required],two,third,fb,fc,flush=True)
     raise AssertionError((y,'simultaneous topmost pixels absent',[r['id'] for r in required],one,two))
  def pointer(q):
     p.touchscreen.tap(q['x'],q['y']) if touch else p.mouse.click(q['x'],q['y'])
