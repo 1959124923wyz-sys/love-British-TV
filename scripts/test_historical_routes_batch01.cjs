@@ -77,7 +77,19 @@ if(descendant){
    path==='scripts/test_t20_fiscal_reader_edit.cjs'?editor97.expectedFiscalTest(published):
    path==='scripts/test_19c_t19_t20_t31_t38.cjs'?editor97.expectedHoimaTest(published):
    path==='.github/workflows/t20-fiscal-reader-edit.yml'?editor97.expectedFiscalWorkflow(published):published;
-  assert.equal(fs.readFileSync(path,'utf8'),expected,'Published #815 file changed outside exact Editor97 allowances: '+path);
+  let actual=fs.readFileSync(path,'utf8');
+  // The two independently approved cotton routes (#909) and two jute routes
+  // (#910) are append-only increments to the same frozen #815 T20 article.
+  if(path==='data/stories/serial/e19-t20-india-fiscal-railway-resource-transfer-1849-1899.json'&&
+     cp.spawnSync('git',['merge-base','--is-ancestor','943990007cd7244383d305f3d411b4e2bd6dde19','HEAD']).status===0){
+   const cotton=require('./bombay_cotton_release_expectations.cjs');
+   assert.equal(cotton.f.article_path,path);
+   assert.equal(cotton.f.original_article_blob,'7d651c5261247885d10f2ea4f08b860ddf7ce645');
+   assert.equal(actual,gitText('943990007cd7244383d305f3d411b4e2bd6dde19',path),'exact approved #909/#910 T20');
+   cotton.assertCurrentIncrement();
+   actual=JSON.stringify(cotton.restoreArticle(JSON.parse(actual)),null,2)+'\n';
+  }
+  assert.equal(actual,expected,'Published #815 file changed outside exact Editor97 allowances: '+path);
  }
 }else{
  assert.deepEqual(changed(candidateBase,'HEAD'),candidateAllowed,'#815 exact independent editorial and QA path contract');
