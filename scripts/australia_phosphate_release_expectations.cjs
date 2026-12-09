@@ -9,4 +9,10 @@ function restoreArticle(d){const x=structuredClone(d),t=f.articles.find(t=>t.sto
 const old=p=>cp.execFileSync('git',['show',f.baseline+':'+p],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024});
 function assertCurrentIncrement(){const d=JSON.parse(read(f.catalog_path));const active=d.routes.some(r=>f.route_ids.includes(r.id));assert.equal(hash(old(f.catalog_path)),f.original_catalog_blob);assert.equal(format(restoreCatalog(d)),old(f.catalog_path));for(const t of f.articles){const a=JSON.parse(read(t.path));assert.equal(hash(old(t.path)),t.original_blob);assert.equal(format(restoreArticle(a)),old(t.path));assert.equal(active,a.topic_source_claims.some(c=>t.claims.some(q=>q.claim_id===c.claim_id)));}assert.equal(hash(read(f.legacy_path)),f.legacy_blob);return active;}
 function articlePaths(){return assertCurrentIncrement()?f.articles.map(t=>t.path):[];}
-module.exports={f,hash,restoreCatalog,restoreArticle,assertCurrentIncrement,articlePaths};
+// Only exact new increments may be omitted from an older unchanged article scope.
+function checkScope(changed,baseline){for(const t of f.articles){if(!changed.includes(t.path))continue;assert.equal(changed.filter(p=>p===t.path).length,1);const a=JSON.parse(read(t.path));if(!a.topic_source_claims.some(c=>t.claims.some(q=>q.claim_id===c.claim_id)))continue;
+if(cp.spawnSync('git',['cat-file','-e',baseline+':'+t.path],{cwd:root}).status!==0)continue;
+const before=cp.execFileSync('git',['show',baseline+':'+t.path],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024});if(hash(before)!==t.original_blob)continue;
+assert(assertCurrentIncrement());assert.equal(format(restoreArticle(a)),before);changed.splice(changed.indexOf(t.path),1);}}
+function checkedScopePaths(changed,baseline){const x=changed.slice();checkScope(x,baseline);return x;}
+module.exports={f,hash,restoreCatalog,restoreArticle,assertCurrentIncrement,articlePaths,checkScope,checkedScopePaths};

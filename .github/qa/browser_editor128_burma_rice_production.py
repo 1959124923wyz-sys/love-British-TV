@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Actual 70-route baseline and 74-route candidate, desktop mouse/simulated touch, no injected data."""
 import json,os,copy
+import australia_phosphate_browser_expectations as au
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
@@ -90,7 +91,7 @@ with sync_playwright() as pw:
       if r['id'] in ids:archive(r,y)
     print('PASS SAME VIEW DISTINCT NATIVE CLICKS',y,[r['id'] for r in rs],flush=True)
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=ctx.request.get(new+f['catalog_path']).json();live=au.restore_catalog(live_raw)
     assert len(oldcat['routes'])==70 and len(live['routes'])==74
     assert live['routes']==oldcat['routes']+f['routes'] and live['sources']==oldcat['sources']+f['sources']
     oldstory=ctx.request.get(base+f['article_path']).json();story=ctx.request.get(new+f['article_path']).json()
@@ -108,6 +109,7 @@ with sync_playwright() as pw:
     entry(new);return_event()
     load(base,1936);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1936);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    au_ids=au.checked_public_rows(after,live_raw);after=[q for q in after if q['route']['id'] not in au_ids]
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     assert [q for q in after if q['route']['id'] not in ids]==before
     assert [q for q in after if q['route']['id'] in ids]==[{'year':r['year'],'mode':'rolling4','route':r} for r in sorted(f['routes'],key=lambda r:r['year'])]
