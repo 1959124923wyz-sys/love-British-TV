@@ -1,0 +1,339 @@
+{
+  "schema": "atlas-held-long-route-proposal-v1",
+  "baseline": "4defe7a947ceb0b5ae084f51d1f950e4aaefe708",
+  "original_catalog_blob": "5cc507278ecc6201483dfcd9ad21b80f21a334ab",
+  "original_article_blob": "95f3e895639276add55b5726b75cc7f376c1027d",
+  "catalog_path": "data/long-running-routes.json",
+  "article_path": "data/stories/serial/e19-t06-belize-guiana-timber-land-rights-1814-1893.json",
+  "story_id": "E19-T06-BELIZE-GUIANA-TIMBER-LAND-RIGHTS-1814-1893",
+  "route_ids": [
+    "LR147-BRITISH-HONDURAS-UK-LOGWOOD"
+  ],
+  "provisional_id": true,
+  "review": {
+    "status": "held_pending_image_review",
+    "map_eligible": false,
+    "visual_verified": false,
+    "blocker": "Both PDF screenshots returned inaccessible; direct download failed. Searchable text supports the four figures but no page image was examined. Do not publish or change status without independent visual review.",
+    "excluded": "Mahogany: only one confirmed year; no route."
+  },
+  "routes": [
+    {
+      "id": "LR147-BRITISH-HONDURAS-UK-LOGWOOD",
+      "year": 1871,
+      "start_year": 1871,
+      "end_year": 1886,
+      "valid_years": [
+        1871,
+        1886
+      ],
+      "route_scope": "long-running",
+      "publication_review": "not_submitted",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "染料木贸易｜英属洪都拉斯 → 英国",
+      "date_label": "英国进口记录：1871、1886年",
+      "coords": [
+        [
+          17.3,
+          -87.15
+        ],
+        [
+          50,
+          -7.5
+        ]
+      ],
+      "endpoint_labels": [
+        "英属洪都拉斯外海（区域参照）",
+        "英国西南外海（全国参照）"
+      ],
+      "endpoint_confidence": "英国一般进口统计按来源地区记录英属洪都拉斯与英国全国间的货物流动；两端均为区域外海参照。",
+      "segments": [
+        [
+          [
+            17.3,
+            -87.15
+          ],
+          [
+            16.6,
+            -84.5
+          ],
+          [
+            16.4,
+            -81
+          ],
+          [
+            17,
+            -78.8
+          ],
+          [
+            17.55,
+            -76.8
+          ],
+          [
+            18.2,
+            -75.5
+          ],
+          [
+            19.3,
+            -74.8
+          ],
+          [
+            20.5,
+            -73.8
+          ],
+          [
+            21,
+            -72.2
+          ],
+          [
+            21.8,
+            -70
+          ],
+          [
+            23,
+            -69
+          ],
+          [
+            29,
+            -57
+          ],
+          [
+            36,
+            -43
+          ],
+          [
+            43,
+            -26
+          ],
+          [
+            48.7,
+            -12
+          ],
+          [
+            50,
+            -7.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR147-LOGWOOD-1871",
+        "LR147-LOGWOOD-1886",
+        "LR147-LOGWOOD-LOC",
+        "LR147-LOGWOOD-LABOUR"
+      ],
+      "exploitation_mechanism": "大型木材经营者与伦敦资本控制土地和收购销售网络；伐木营的招募、预支和雇主供货制度可使劳工陷入债务束缚，玛雅居民围绕土地使用及租金提出权利要求。英国进口表记录贸易规模，经营者的实际利润取决于成本与售价。",
+      "note": "英国一般进口统计记载，1871年从英属洪都拉斯进口染料木9,174 Tons，货值43,550英镑；1886年为15,591 Tons，货值96,653英镑。数字按英国进口来源地区登记，货值为进口统计价值。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T06-BELIZE-GUIANA-TIMBER-LAND-RIGHTS-1814-1893",
+          "section_id": "T06-18",
+          "year": 1871
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore reference only; geometry inferred from modern water corridor, no single departure or arrival port, intermediate call, ship positions, named berth or cargo provenance asserted.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "British Honduras",
+          "scope": "region",
+          "label": "英属洪都拉斯外海（区域参照）",
+          "coords": [
+            17.3,
+            -87.15
+          ]
+        },
+        {
+          "name": "United Kingdom",
+          "scope": "region",
+          "label": "英国西南外海（全国参照）",
+          "coords": [
+            50,
+            -7.5
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1871,
+          "kind": "trade_imports",
+          "source_id": "LR147-LOGWOOD-1871",
+          "locator": "1871 General Imports，印43页／PDF第56页，Dye Woods—Logwood—British Honduras，Quantities 栏",
+          "endpoints": [
+            {
+              "name": "British Honduras",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 9174,
+          "unit": "Tons（染料木进口量）"
+        },
+        {
+          "year": 1871,
+          "kind": "trade_imports",
+          "source_id": "LR147-LOGWOOD-1871",
+          "locator": "1871 General Imports，印43页／PDF第56页，Dye Woods—Logwood—British Honduras，Value 栏",
+          "endpoints": [
+            {
+              "name": "British Honduras",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 43550,
+          "unit": "英镑（进口货值）"
+        },
+        {
+          "year": 1886,
+          "kind": "trade_imports",
+          "source_id": "LR147-LOGWOOD-1886",
+          "locator": "1886 General Imports，印54页／PDF第65页，Dye Woods—Logwood—British Honduras，Quantities 栏",
+          "endpoints": [
+            {
+              "name": "British Honduras",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 15591,
+          "unit": "Tons（染料木进口量）"
+        },
+        {
+          "year": 1886,
+          "kind": "trade_imports",
+          "source_id": "LR147-LOGWOOD-1886",
+          "locator": "1886 General Imports，印54页／PDF第65页，Dye Woods—Logwood—British Honduras，Value 栏",
+          "endpoints": [
+            {
+              "name": "British Honduras",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 96653,
+          "unit": "英镑（进口货值）"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR147-LOGWOOD-1871",
+      "publisher": "British Board of Trade / ESCoE historical data",
+      "title": "Annual Statement of Trade of the United Kingdom, 1871, p.43",
+      "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2020/09/18143209/Annual-Statement-of-Trade-of-the-United-Kingdom-1871.pdf#page=56",
+      "access": "印43页／PDF第56页；General Imports (Articles Free of Duty)，右栏 Dye Woods—Logwood—British Honduras，Quantities (Tons) 9,174；Value (£) 43,550。已核可检索文本；原页影像读取失败，待图验。"
+    },
+    {
+      "id": "LR147-LOGWOOD-1886",
+      "publisher": "British Board of Trade / ESCoE historical data",
+      "title": "Annual Statement of the Trade of the United Kingdom, 1882–1886, year 1886, p.54",
+      "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2021/02/11181042/Annual-Statement-of-the-Trade-of-the-United-Kingdom-1882-1886.pdf#page=65",
+      "access": "印54页／PDF第65页；1886 General Imports (Articles Free of Duty)，Dye Woods (Contd.)—Logwood (Contd.)—British Honduras，Quantities (Tons) 15,591；Value (£) 96,653。已核可检索文本；原页影像读取失败，待图验。"
+    },
+    {
+      "id": "LR147-LOGWOOD-LOC",
+      "publisher": "Library of Congress Federal Research Division",
+      "title": "Guyana and Belize: Country Studies (1993), Colonial Stagnation and Crisis / Mayan Emigration and Conflict",
+      "url": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/gu/guyanabelizecoun00merr_0/guyanabelizecoun00merr_0.pdf#page=211",
+      "access": "原T06的19C-T06-A56-S01机构研究；印169–174页，既有土地集中与玛雅租地诉求背景；此次仅重核检索文字：1875伦敦公司约占私人土地半数。"
+    },
+    {
+      "id": "LR147-LOGWOOD-LABOUR",
+      "publisher": "University Press of Colorado Open Books",
+      "title": "Maya-British Conflict at the Edge of the Yucatecan Caste War, chapter 3",
+      "url": "https://read.upcolorado.com/read/93ef9a1c-e19f-4736-805f-5c25f4afff18/section/ff256bce-ede7-4dcd-87c3-5d5ba61f6f45",
+      "access": "章节检索文字：19世纪中叶桃花心木和染料木公司分包伐木，招募玛雅劳工并以工资预支和雇主供货形成债务束缚；机制背景，不将具体批次木材归给某个营地。"
+    }
+  ],
+  "article_sources": [
+    {
+      "id": "LR147-LOGWOOD-1871",
+      "publisher": "British Board of Trade / ESCoE historical data",
+      "title": "Annual Statement of Trade of the United Kingdom, 1871, p.43",
+      "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2020/09/18143209/Annual-Statement-of-Trade-of-the-United-Kingdom-1871.pdf#page=56",
+      "access": "印43页／PDF第56页；General Imports (Articles Free of Duty)，右栏 Dye Woods—Logwood—British Honduras，Quantities (Tons) 9,174；Value (£) 43,550。已核可检索文本；原页影像读取失败，待图验。",
+      "label": "British Board of Trade / ESCoE historical data：Annual Statement of Trade of the United Kingdom, 1871, p.43"
+    },
+    {
+      "id": "LR147-LOGWOOD-1886",
+      "publisher": "British Board of Trade / ESCoE historical data",
+      "title": "Annual Statement of the Trade of the United Kingdom, 1882–1886, year 1886, p.54",
+      "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2021/02/11181042/Annual-Statement-of-the-Trade-of-the-United-Kingdom-1882-1886.pdf#page=65",
+      "access": "印54页／PDF第65页；1886 General Imports (Articles Free of Duty)，Dye Woods (Contd.)—Logwood (Contd.)—British Honduras，Quantities (Tons) 15,591；Value (£) 96,653。已核可检索文本；原页影像读取失败，待图验。",
+      "label": "British Board of Trade / ESCoE historical data：Annual Statement of the Trade of the United Kingdom, 1882–1886, year 1886, p.54"
+    },
+    {
+      "id": "LR147-LOGWOOD-LABOUR",
+      "publisher": "University Press of Colorado Open Books",
+      "title": "Maya-British Conflict at the Edge of the Yucatecan Caste War, chapter 3",
+      "url": "https://read.upcolorado.com/read/93ef9a1c-e19f-4736-805f-5c25f4afff18/section/ff256bce-ede7-4dcd-87c3-5d5ba61f6f45",
+      "access": "章节检索文字：19世纪中叶桃花心木和染料木公司分包伐木，招募玛雅劳工并以工资预支和雇主供货形成债务束缚；机制背景，不将具体批次木材归给某个营地。",
+      "label": "University Press of Colorado Open Books：Maya-British Conflict at the Edge of the Yucatecan Caste War, chapter 3"
+    }
+  ],
+  "deltas": [
+    {
+      "section_id": "T06-18",
+      "source_keys": [
+        "LR147-LOGWOOD-1871",
+        "LR147-LOGWOOD-1886",
+        "LR147-LOGWOOD-LABOUR"
+      ],
+      "paragraphs": [
+        "木材公司扩大土地经营的时期，英国仍从英属洪都拉斯进口染料木。英国一般进口统计列出1871年9,174 Tons、货值43,550英镑；1886年15,591 Tons、货值96,653英镑。这里的染料木是制取染料的木材，与家具用桃花心木分别统计；数字采用英国进口来源地区及原表单位，货值为进口统计价值。",
+        "林业经营依靠土地、伐木营、运输和商行的收购销售网络。大型经营者能够借助土地控制与伦敦资本组织经营。19世纪中叶的木材业分包招工，工资预支和雇主供货可使工人背负债务，限制其离开雇主的能力。此前玛雅居民已围绕布拉沃河木材营提出土地租金要求，争取土地使用和收益权。"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "section_id": "T06-18",
+      "claim": "1871、1886年英国自英属洪都拉斯进口染料木；与木材经济土地、劳动及玛雅租地权利的既有历史脉络关联",
+      "source_keys": [
+        "LR147-LOGWOOD-1871",
+        "LR147-LOGWOOD-1886",
+        "LR147-LOGWOOD-LABOUR",
+        "19C-T06-A56-S01"
+      ],
+      "verification_depth": "两份官方进口统计原页可检索文本复核；印43及印54页的影像仍待目视核验；劳动机制为大学出版社历史研究章节检索文本，土地及租地背景承接原T06。"
+    }
+  ],
+  "origin_entry": {
+    "year": 1875,
+    "event": "E19-T06-1875-A56-E05"
+  },
+  "water_edges": 15,
+  "years": [
+    1871,
+    1886
+  ]
+}
