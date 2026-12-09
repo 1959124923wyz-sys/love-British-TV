@@ -1831,6 +1831,41 @@
       "title": "The Fur Trade",
       "url": "https://waskaganish.ca/the-fur-trade/",
       "access": "社区史及Morantz对公司商站档案的研究：克里人按自身生计与交换安排参与贸易。"
+    },
+    {
+      "id": "LR38-RYAN-TABLE-III",
+      "publisher": "Acadiensis / University of New Brunswick",
+      "title": "Shannon Ryan, Fishery to Colony: A Newfoundland Watershed, 1793–1815 — p.47",
+      "url": "https://journals.lib.unb.ca/index.php/Acadiensis/article/download/11587/12336/15581#page=14",
+      "access": "印47页Table III，British West Indies列，quintals；逐行目视1797及1803–1812。1810注5缺五港区；1801注2合美国，1802空，1813注6改West Indies。作者据CO 194年度报告；未阅原报告。"
+    },
+    {
+      "id": "LR38-RYAN-GIBRALTAR-46",
+      "publisher": "Acadiensis / University of New Brunswick",
+      "title": "Shannon Ryan, Fishery to Colony: A Newfoundland Watershed, 1793–1815 — p.46",
+      "url": "https://journals.lib.unb.ca/index.php/Acadiensis/article/download/11587/12336/15581#page=13",
+      "access": "印46页影印：1807进口130,000 cwts；1808发往超过208,000 cwts；1809葡萄牙与直布罗陀合列。"
+    },
+    {
+      "id": "LR38-RYAN-GIBRALTAR-48",
+      "publisher": "Acadiensis / University of New Brunswick",
+      "title": "Shannon Ryan, Fishery to Colony: A Newfoundland Watershed, 1793–1815 — p.48",
+      "url": "https://journals.lib.unb.ca/index.php/Acadiensis/article/download/11587/12336/15581#page=15",
+      "access": "印48页影印：1811运往140,000 cwts；1812发运67,000 cwts；正文约数。"
+    },
+    {
+      "id": "LR38-RYAN-WAR-MARKETS",
+      "publisher": "Acadiensis / University of New Brunswick",
+      "title": "Shannon Ryan, Fishery to Colony: A Newfoundland Watershed, 1793–1815 — p.44",
+      "url": "https://journals.lib.unb.ca/index.php/Acadiensis/article/download/11587/12336/15581#page=11",
+      "access": "印44页影印：英国限制巴巴多斯、圣文森特、格林纳达从美国购鱼；牙买加和德梅拉拉仍采购美国鱼；居民渔业和仓储发展。"
+    },
+    {
+      "id": "LR38-MUN-WEST-INDIES",
+      "publisher": "Newfoundland and Labrador Heritage / Memorial University",
+      "title": "Keith Collier, 19th Century Salt Fish Markets, 1793–1850s",
+      "url": "https://www.heritage.nf.ca/articles/economy/salt-fish-markets-1793.php",
+      "access": "机构历史文章：糖园奴役劳动、廉价盐鱼需求与不同市场鱼货等级。"
     }
   ],
   "routes": [
@@ -14690,6 +14725,511 @@
       "exclude_from_area_aggregation": true,
       "position_is_historical_survey": false,
       "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR38-BRITISH-WEST-INDIES",
+      "year": 1797,
+      "start_year": 1797,
+      "end_year": 1812,
+      "valid_years": [
+        1797,
+        1803,
+        1804,
+        1805,
+        1806,
+        1807,
+        1808,
+        1809,
+        1810,
+        1811,
+        1812
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "盐鳕鱼贸易｜纽芬兰 → 英属西印度群岛",
+      "date_label": "1797、1803–1812年（出口记录）",
+      "coords": [
+        [
+          47.5,
+          -52.1
+        ],
+        [
+          17,
+          -57.5
+        ]
+      ],
+      "endpoint_labels": [
+        "纽芬兰东部外海（岛屿渔业区参照）",
+        "英属西印度群岛贸易区东侧外海（区域参照）"
+      ],
+      "endpoint_confidence": "年度贸易报告汇编列示英属西印度群岛区域出口，涵盖多个殖民地。",
+      "segments": [
+        [
+          [
+            47.5,
+            -52.1
+          ],
+          [
+            43,
+            -53
+          ],
+          [
+            35,
+            -54
+          ],
+          [
+            28,
+            -55
+          ],
+          [
+            22,
+            -56
+          ],
+          [
+            17,
+            -57.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR38-RYAN-TABLE-III",
+        "LR38-RYAN-WAR-MARKETS",
+        "LR38-MUN-WEST-INDIES"
+      ],
+      "exploitation_mechanism": "纽芬兰渔商向加勒比糖园销售廉价耐储盐鱼，种植园主以外购食物维持被奴役者的劳动；战争和贸易限制改变供应商的市场份额。",
+      "note": "1797年出口35,008 quintals；1806年100,936，1811年152,184，1812年91,864。1810年151,869的统计缺少五个港区；1801年合计含美国，1813年起区域名称改为西印度群岛。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E6-T10-NEWFOUNDLAND",
+          "section_id": "act-1699",
+          "year": 1797
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Water-only schematic offshore market direction, no actual vessel track or intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Newfoundland",
+          "scope": "island",
+          "label": "纽芬兰东部外海（岛屿渔业区参照）",
+          "coords": [
+            47.5,
+            -52.1
+          ]
+        },
+        {
+          "name": "British West Indies",
+          "scope": "region",
+          "label": "英属西印度群岛贸易区东侧外海（区域参照）",
+          "coords": [
+            17,
+            -57.5
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1797,
+          "kind": "trade_exports",
+          "source_id": "LR38-RYAN-TABLE-III",
+          "locator": "1797年，Ryan印47页 Table III，British West Indies出口列",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "British West Indies",
+              "scope": "region"
+            }
+          ],
+          "value": 35008,
+          "unit": "quintals（出口）"
+        },
+        {
+          "year": 1803,
+          "kind": "trade_exports",
+          "source_id": "LR38-RYAN-TABLE-III",
+          "locator": "1803年，Ryan印47页 Table III，British West Indies出口列",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "British West Indies",
+              "scope": "region"
+            }
+          ],
+          "value": 64248,
+          "unit": "quintals（出口）"
+        },
+        {
+          "year": 1804,
+          "kind": "trade_exports",
+          "source_id": "LR38-RYAN-TABLE-III",
+          "locator": "1804年，Ryan印47页 Table III，British West Indies出口列",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "British West Indies",
+              "scope": "region"
+            }
+          ],
+          "value": 41590,
+          "unit": "quintals（出口）"
+        },
+        {
+          "year": 1805,
+          "kind": "trade_exports",
+          "source_id": "LR38-RYAN-TABLE-III",
+          "locator": "1805年，Ryan印47页 Table III，British West Indies出口列",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "British West Indies",
+              "scope": "region"
+            }
+          ],
+          "value": 81488,
+          "unit": "quintals（出口）"
+        },
+        {
+          "year": 1806,
+          "kind": "trade_exports",
+          "source_id": "LR38-RYAN-TABLE-III",
+          "locator": "1806年，Ryan印47页 Table III，British West Indies出口列",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "British West Indies",
+              "scope": "region"
+            }
+          ],
+          "value": 100936,
+          "unit": "quintals（出口）"
+        },
+        {
+          "year": 1807,
+          "kind": "trade_exports",
+          "source_id": "LR38-RYAN-TABLE-III",
+          "locator": "1807年，Ryan印47页 Table III，British West Indies出口列",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "British West Indies",
+              "scope": "region"
+            }
+          ],
+          "value": 103418,
+          "unit": "quintals（出口）"
+        },
+        {
+          "year": 1808,
+          "kind": "trade_exports",
+          "source_id": "LR38-RYAN-TABLE-III",
+          "locator": "1808年，Ryan印47页 Table III，British West Indies出口列",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "British West Indies",
+              "scope": "region"
+            }
+          ],
+          "value": 115677,
+          "unit": "quintals（出口）"
+        },
+        {
+          "year": 1809,
+          "kind": "trade_exports",
+          "source_id": "LR38-RYAN-TABLE-III",
+          "locator": "1809年，Ryan印47页 Table III，British West Indies出口列",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "British West Indies",
+              "scope": "region"
+            }
+          ],
+          "value": 133359,
+          "unit": "quintals（出口）"
+        },
+        {
+          "year": 1810,
+          "kind": "trade_exports",
+          "source_id": "LR38-RYAN-TABLE-III",
+          "locator": "1810年，Ryan印47页 Table III，British West Indies出口列；注5：Bonavista、Conception Bay、Fortune Bay、Burin、Bay of Bulls缺项",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "British West Indies",
+              "scope": "region"
+            }
+          ],
+          "value": 151869,
+          "unit": "quintals（出口，部分港区缺项）"
+        },
+        {
+          "year": 1811,
+          "kind": "trade_exports",
+          "source_id": "LR38-RYAN-TABLE-III",
+          "locator": "1811年，Ryan印47页 Table III，British West Indies出口列",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "British West Indies",
+              "scope": "region"
+            }
+          ],
+          "value": 152184,
+          "unit": "quintals（出口）"
+        },
+        {
+          "year": 1812,
+          "kind": "trade_exports",
+          "source_id": "LR38-RYAN-TABLE-III",
+          "locator": "1812年，Ryan印47页 Table III，British West Indies出口列",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "British West Indies",
+              "scope": "region"
+            }
+          ],
+          "value": 91864,
+          "unit": "quintals（出口）"
+        }
+      ]
+    },
+    {
+      "id": "LR38-GIBRALTAR",
+      "year": 1807,
+      "start_year": 1807,
+      "end_year": 1812,
+      "valid_years": [
+        1807,
+        1808,
+        1811,
+        1812
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "盐鳕鱼贸易｜纽芬兰 → 直布罗陀",
+      "date_label": "1807、1808、1811、1812年（贸易记录）",
+      "coords": [
+        [
+          47.5,
+          -52.1
+        ],
+        [
+          35.92,
+          -6.2
+        ]
+      ],
+      "endpoint_labels": [
+        "纽芬兰东部外海（岛屿渔业区参照）",
+        "直布罗陀海峡西部外海（港口方向参照）"
+      ],
+      "endpoint_confidence": "Ryan正文分列直布罗陀进口及发运的年份和约数；外海点为港口方向参照。",
+      "segments": [
+        [
+          [
+            47.5,
+            -52.1
+          ],
+          [
+            44.5,
+            -41
+          ],
+          [
+            41,
+            -30
+          ],
+          [
+            38,
+            -20
+          ],
+          [
+            36.3,
+            -11
+          ],
+          [
+            35.92,
+            -6.2
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR38-RYAN-GIBRALTAR-46",
+        "LR38-RYAN-GIBRALTAR-48",
+        "LR38-MUN-WEST-INDIES"
+      ],
+      "exploitation_mechanism": "战争封锁与葡萄牙港口暂时关闭使直布罗陀成为盐鱼转口市场，纽芬兰渔商借此寻找销路；英美战争造成商船短缺。",
+      "note": "1807年直布罗陀进口约130,000 cwts；1808年纽芬兰出口商发往该港超过208,000 cwts。1811年运往约140,000 cwts，1812年发运约67,000 cwts。1809年葡萄牙与直布罗陀合计。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E6-T10-NEWFOUNDLAND",
+          "section_id": "act-1699",
+          "year": 1807
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Water-only schematic offshore market direction, no actual vessel track or intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Newfoundland",
+          "scope": "island",
+          "label": "纽芬兰东部外海（岛屿渔业区参照）",
+          "coords": [
+            47.5,
+            -52.1
+          ]
+        },
+        {
+          "name": "Gibraltar",
+          "scope": "port",
+          "label": "直布罗陀海峡西部外海（港口方向参照）",
+          "coords": [
+            35.92,
+            -6.2
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1807,
+          "kind": "trade_exports",
+          "source_id": "LR38-RYAN-GIBRALTAR-46",
+          "locator": "1807年，Ryan印46页；进口约数130,000 cwts",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "Gibraltar",
+              "scope": "port"
+            }
+          ],
+          "value": 130000,
+          "unit": "cwts（进口约数）"
+        },
+        {
+          "year": 1808,
+          "kind": "trade_exports",
+          "source_id": "LR38-RYAN-GIBRALTAR-46",
+          "locator": "1808年，Ryan印46页；发运超过208,000 cwts（严格下限）",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "Gibraltar",
+              "scope": "port"
+            }
+          ],
+          "value": 208000,
+          "unit": "cwts（发运超过，数值为下限）"
+        },
+        {
+          "year": 1811,
+          "kind": "trade_exports",
+          "source_id": "LR38-RYAN-GIBRALTAR-48",
+          "locator": "1811年，Ryan印48页；运往约数140,000 cwts",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "Gibraltar",
+              "scope": "port"
+            }
+          ],
+          "value": 140000,
+          "unit": "cwts（运往约数）"
+        },
+        {
+          "year": 1812,
+          "kind": "trade_exports",
+          "source_id": "LR38-RYAN-GIBRALTAR-48",
+          "locator": "1812年，Ryan印48页；发运约数67,000 cwts",
+          "endpoints": [
+            {
+              "name": "Newfoundland",
+              "scope": "island"
+            },
+            {
+              "name": "Gibraltar",
+              "scope": "port"
+            }
+          ],
+          "value": 67000,
+          "unit": "cwts（发运约数）"
+        }
+      ]
     }
   ]
 }

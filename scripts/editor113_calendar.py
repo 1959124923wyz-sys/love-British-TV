@@ -381,4 +381,19 @@ def expected_approved_route_calendar(baseline):
                 if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     else:
         assert not any(s['id'] in {q['id'] for q in hbc['sources']} for s in live['sources'])
+    ryan_path=Path('.github/qa/editor128-ryan-markets-evidence.json')
+    if ryan_path.exists():
+        ryan_raw=ryan_path.read_bytes()
+        assert hashlib.sha1(b'blob '+str(len(ryan_raw)).encode()+b'\0'+ryan_raw).hexdigest()=='f1275957dbb19904e618ec5049473441883c1bc0'
+        ryan=json.loads(ryan_raw);active=[r for r in live['routes'] if r['id'] in ryan['route_ids']]
+        if active:
+            assert active==ryan['routes']
+            assert [s for s in live['sources'] if s['id'] in {q['id'] for q in ryan['sources']}]==ryan['sources']
+            for route in active:
+                for key,snapshot in expected.items():
+                    year=int(key.rsplit('-',1)[-1])
+                    assert route['id'] not in snapshot['oldRoutes']
+                    if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+        else:
+            assert not any(s['id'] in {q['id'] for q in ryan['sources']} for s in live['sources'])
     return expected
