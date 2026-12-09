@@ -165,7 +165,7 @@ for(const [label,mutate] of [
  console.log('NEGATIVE_BLOCKED #879 finance freeze:',label);
 }
 const meta=idx.topics.find(t=>t.id===a.id);assert.equal(meta.status,'published');assert.equal(meta.publication_review,'approved');
-assert.deepEqual(idx,old('data/stories/serial/index.json'));assert.deepEqual(get(crisisPath),old(crisisPath));
+assert.deepEqual(require('../../scripts/zanzibar_release_expectations.cjs').restoreManifest(idx),old('data/stories/serial/index.json'));assert.deepEqual(get(crisisPath),old(crisisPath));
 const hidden=idx.topics.find(t=>t.id==='E19-OPIUM-TRADE-CRISIS');assert.equal(hidden.status,'editorial_review');assert.equal(hidden.publication_review,'not_submitted');
 assert.deepEqual(r.story_links,[{story_id:a.id,section_id:'finance',year:1832}]);
 const tokens=s=>s.sections.flatMap(x=>x.paragraphs.flatMap(p=>Array.from(p.matchAll(/\[\[([^\]]+)\]\]/g),m=>m[1])));

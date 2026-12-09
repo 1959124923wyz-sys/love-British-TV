@@ -100,14 +100,17 @@ with sync_playwright() as pw:
     load(base,1754);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1754);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
+    from zanzibar_browser_expectations import checked_public_rows as zrows,restore_catalog as zrestore,restore_manifest as zmanifest
+    zid=zrows(after,ctx.request.get(new+f['catalog_path']).json())
+    after=[x for x in after if x['route']['id'] not in zid]
     assert [x for x in after if x['route']['id'] not in ids]==before
     assert {x['route']['id'] for x in after if x['route']['id'] in ids}==ids
     oldcat=ctx.request.get(base+f['catalog_path']).json()
-    live=ctx.request.get(new+f['catalog_path']).json()
+    live=zrestore(ctx.request.get(new+f['catalog_path']).json())
     assert [r for r in live['routes'] if r['id'] not in ids]==oldcat['routes']
     assert [s for s in live['sources'] if s['id'] not in {q['id'] for q in f['sources']}]==oldcat['sources']
     assert [r for r in live['routes'] if r['id'] in ids]==[{**r,'publication_review':'approved'} for r in routes]
-    assert ctx.request.get(new+'data/stories/serial/index.json').json()==ctx.request.get(base+'data/stories/serial/index.json').json()
+    assert zmanifest(ctx.request.get(new+'data/stories/serial/index.json').json())==ctx.request.get(base+'data/stories/serial/index.json').json()
     for y in sorted({v for year in f['years'] for v in (year-1,year,year+1)}):
       load(new,y)
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):

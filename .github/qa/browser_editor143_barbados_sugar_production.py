@@ -127,7 +127,8 @@ with sync_playwright() as pw:
     sec['paragraphs']+=f['paragraphs'];sec['source_keys']+=f['source_keys']
     expected['sources']+=f['article_sources'];expected['topic_source_claims'].append(f['claim'])
     assert ctx.request.get(new+f['article_file']).json()==expected
-    assert ctx.request.get(new+'data/stories/serial/index.json').json()==ctx.request.get(base+'data/stories/serial/index.json').json()
+    from zanzibar_browser_expectations import restore_manifest
+    assert restore_manifest(ctx.request.get(new+'data/stories/serial/index.json').json())==ctx.request.get(base+'data/stories/serial/index.json').json()
     for y in (1767,1768,1769,1784,1785,1786):
       load(new,y)
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):

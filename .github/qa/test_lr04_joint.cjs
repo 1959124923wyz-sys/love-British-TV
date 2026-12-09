@@ -17,6 +17,6 @@ const tokens=x=>x.sections.flatMap(s=>s.paragraphs.flatMap(p=>Array.from(p.match
 assert.deepEqual(tokens(a),tokens(o));assert.equal(tokens(a).length,32);assert.equal(a.sections.length,32);assert.equal(a.sources.length,40);assert.deepEqual(a.sources.slice(0,o.sources.length),o.sources);
 assert.deepEqual(a.sections.map(s=>[s.id,s.paragraphs.length]),o.sections.map(s=>[s.id,s.paragraphs.length]));
 for(const s of a.sections)if(!['T03-20','T03-21','T03-22','T03-23'].includes(s.id))assert.deepEqual(s,o.sections.find(q=>q.id===s.id));
-assert.deepEqual(get('data/stories/serial/index.json'),old('data/stories/serial/index.json'));
+assert.deepEqual(require('../../scripts/zanzibar_release_expectations.cjs').restoreManifest(get('data/stories/serial/index.json')),old('data/stories/serial/index.json'));
 assert.equal(require('../../scripts/mauritius_release_expectations.cjs').hash(JSON.stringify(a,null,2)+'\n'),'44ca70d554ddeec7577a3af16cc65a7223edc447');
 (async()=>{await c.verifySections(d,async p=>({ok:true,json:async()=>get(p)}));console.log('PASS LR04: 2 routes, 15 route-years, 17 observations; original LR01, T03 anchors, index unchanged; 10 negative cases');})().catch(e=>{console.error(e);process.exitCode=1;});

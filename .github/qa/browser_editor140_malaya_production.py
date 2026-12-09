@@ -101,7 +101,9 @@ with sync_playwright() as pw:
     assert [x for x in after if x['route']['id'] not in all_new]==before
     assert ctx.request.get(new+f['article_file']).json()==json.loads(Path(f['article_file']).read_text(encoding='utf8'))
     for oldfile in ('data/stories/serial/index.json','data/historical-routes-batch05.json','data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json','data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json'):
-      assert ctx.request.get(new+oldfile).json()==ctx.request.get(base+oldfile).json()
+      from zanzibar_browser_expectations import restore_manifest
+      actual=ctx.request.get(new+oldfile).json()
+      assert (restore_manifest(actual) if oldfile=='data/stories/serial/index.json' else actual)==ctx.request.get(base+oldfile).json()
     for y in range(1926,1933):
       load(new,y)
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):

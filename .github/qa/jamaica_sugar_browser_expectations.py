@@ -1,5 +1,6 @@
 import copy,hashlib,json
 from pathlib import Path
+import zanzibar_browser_expectations as z
 raw=Path('.github/qa/editor146-jamaica-sugar-evidence.json').read_bytes()
 assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='f00e04a08da8a5a10dbda80f40aae3fa8c0ba29c'
 f=json.loads(raw);expected=[dict(r,publication_review='approved') for r in f['routes']];ids={r['id'] for r in expected};source_ids={s['id'] for s in f['sources']}
@@ -8,15 +9,15 @@ def checked_routes(catalog):
     sources=[s for s in catalog['sources'] if s['id'] in source_ids]
     if not routes:
         assert not sources
-        return []
+        return z.checked_routes(catalog)
     assert routes==expected and sources==f['sources']
-    return routes
+    return routes+z.checked_routes(catalog)
 def checked_public_rows(rows,catalog):
-    routes=checked_routes(catalog)
+    routes=[r for r in checked_routes(catalog) if r['id'] in ids]
     assert [x for x in rows if x['route']['id'] in ids]==[{'year':r['year'],'mode':'rolling4','route':r} for r in sorted(routes,key=lambda r:r['year'])]
-    return {r['id'] for r in routes}
+    return {r['id'] for r in routes}|z.checked_public_rows(rows,catalog)
 def restore_catalog(catalog):
-    checked_routes(catalog);x=copy.deepcopy(catalog)
+    checked_routes(catalog);x=z.restore_catalog(catalog)
     x['routes']=[r for r in x['routes'] if r['id'] not in ids]
     x['sources']=[s for s in x['sources'] if s['id'] not in source_ids]
     return x

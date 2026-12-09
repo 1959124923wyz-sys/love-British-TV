@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),vm=require('node:vm');
-const h=require('../../scripts/jamaica_sugar_release_expectations.cjs'),c=require('../../js/long-route-contract.js'),f=h.f,get=p=>JSON.parse(fs.readFileSync(p,'utf8')),d=get(f.catalog_path),a=get(f.article_path);
+const h=require('../../scripts/jamaica_sugar_release_expectations.cjs'),c=require('../../js/long-route-contract.js'),f=h.f,get=p=>JSON.parse(fs.readFileSync(p,'utf8')),d=require('../../scripts/zanzibar_release_expectations.cjs').restoreCatalog(get(f.catalog_path)),a=get(f.article_path);
 assert(h.assertCurrentIncrement());
 
 // Final copy review: against the last fully green production candidate, only these four note leaves may change.
@@ -13,7 +13,7 @@ for(const p of [f.catalog_path,'.github/qa/editor146-jamaica-sugar-evidence.json
   assert(r.note.endsWith(suffix));r.note=r.note.slice(0,-suffix.length);
   if(id==='LR143-JAMAICA-LONDON'){const clause='1790年同页Hampden的80 puncheons为朗姆酒。';assert(r.note.includes(clause));r.note=r.note.replace(clause,'');}
  }
- assert.deepEqual(get(p),original,p+' only four exact note leaves changed');
+ assert.deepEqual(p===f.catalog_path?d:get(p),original,p+' only four exact note leaves changed');
 }
 assert.deepEqual(a,prior(f.article_path),'entire Jamaica article and archival citations unchanged');
 console.log('PASS exact final copy delta: only four Jamaica route notes, original article and evidence fields unchanged');
@@ -26,5 +26,5 @@ for(const mut of [x=>x.sections.find(s=>s.id===f.section_id).paragraphs.pop(),x=
 const t=fs.readFileSync('app.js','utf8'),selector=t.slice(t.indexOf('function publicMapRoutesAtYear('),t.indexOf('function routeAuditCatalog(')),legacy={id:'legacy',year:1497,coords:[[0,0],[1,1]]};
 const select=vm.runInNewContext(selector+'\npublicMapRoutesAtYear',{longRoutes:d.routes,window:{AtlasLongRoutes:c},drakeCircumnavigation:null,seventeenthRoutesForWindow:()=>[legacy],occurredByYear:(r,y)=>r.year<=y});
 for(const mode of ['year','rolling4','decade'])for(let y=1497;y<=1999;y++)assert.deepEqual(Array.from(select(y,{routes:[legacy]},mode),q=>q.id),['legacy',...d.routes.filter(q=>q.valid_years.includes(y)).map(q=>q.id)]);
-assert.deepEqual(cp.execFileSync('git',['diff','--name-only',f.baseline,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort(),[f.catalog_path,f.article_path].sort());
+assert.deepEqual(cp.execFileSync('git',['diff','--name-only',f.baseline,'HEAD','--','data','app.js','index.html','css','js'],{encoding:'utf8'}).trim().split('\n').sort(),[f.catalog_path,f.article_path,...require('../../scripts/zanzibar_release_expectations.cjs').scopePaths()].sort());
 c.validate(d);c.verifySections(d,async p=>({ok:true,json:async()=>get(p)})).then(()=>console.log('PASS Jamaica production exact 51 old routes + 217 old sources, 12 direction-year records, original article, 1509 calendar checks and 28 mutation negatives')).catch(e=>{console.error(e);process.exitCode=1;});

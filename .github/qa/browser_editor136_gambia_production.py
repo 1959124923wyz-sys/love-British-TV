@@ -128,7 +128,9 @@ with sync_playwright() as pw:
     assert [s for s in live['sources'] if s['id'] not in {q['id'] for q in f['sources']}|{q['id'] for q in ceylon['sources']}]==oldcat['sources']
     assert ctx.request.get(new+f['article_file']).json()==json.loads(Path(f['article_file']).read_text())
     for oldfile in ('data/stories/serial/index.json','data/historical-routes-batch05.json','data/stories/serial/e20-t052-gold-coast-mining-cocoa-1902-1957.json'):
-      assert ctx.request.get(new+oldfile).json()==ctx.request.get(base+oldfile).json()
+      from zanzibar_browser_expectations import restore_manifest
+      actual=ctx.request.get(new+oldfile).json()
+      assert (restore_manifest(actual) if oldfile=='data/stories/serial/index.json' else actual)==ctx.request.get(base+oldfile).json()
     for y in range(1930,1938):
       load(new,y)
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):

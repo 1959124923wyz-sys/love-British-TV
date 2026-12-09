@@ -1,0 +1,71 @@
+name: Editor146 Zanzibar formal production candidate
+on:
+  pull_request:
+    paths:
+      - 'data/long-running-routes.json'
+      - 'data/stories/serial/index.json'
+      - 'data/stories/serial/e20-t048-zanzibar-clove-docks-protectorate-1900-1964.json'
+      - 'research/20c/T048_EVIDENCE_REGISTER.json'
+      - '.github/qa/editor146-zanzibar-production-evidence.json'
+      - '.github/qa/*editor146_zanzibar*'
+      - 'scripts/zanzibar_release_expectations.cjs'
+      - '.github/workflows/editor146-zanzibar-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact-and-water:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: node .github/qa/test_editor146_zanzibar_article.cjs
+      - run: node scripts/test_20c_release_cohort_04.cjs && node scripts/test_serial_story_contract.js
+      - run: node .github/qa/test_editor146_zanzibar_production.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python .github/qa/audit_editor146_zanzibar_water.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor146-zanzibar-water
+          path: browser-smoke-results/editor146-zanzibar-water.json
+  real-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git worktree add --detach /tmp/editor146-zanzibar-reviewed 0286cddcabc6b214a988064224a97870f2acbe50
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/editor146-zanzibar-reviewed >/tmp/zanzibar-preview.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$PWD" >/tmp/zanzibar-production.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python .github/qa/browser_editor146_zanzibar_production.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor146-zanzibar-production-${{ matrix.device }}
+          path: browser-smoke-results/editor146-*

@@ -5666,8 +5666,8 @@
       "visible_from": 1934,
       "date_label": "1934年7月12日",
       "name": "丁香商品分级政策",
-      "description": "英国议会辩论中殖民部长称将通过丁香协会进行商品分级并改善生产者所得。实际收购价及利益分配仍待账册。",
-      "short_description": "英国议会辩论中殖民部长称将通过丁香协会进行商品分级并改善生产者所得。实际收购价及利益分配仍待账册。",
+      "description": "1934年英国议会辩论中殖民部长提出通过丁香协会改善商品分级和生产者报酬。",
+      "short_description": "1934年英国议会辩论中殖民部长提出通过丁香协会改善商品分级和生产者报酬。",
       "category": "economic",
       "icon_code": "TRADE",
       "lat": null,
@@ -5723,16 +5723,17 @@
       "end_year": 1937,
       "visible_from": 1937,
       "date_label": "1937—1938年",
-      "name": "印度商界停业与丁香贸易抵制",
-      "description": "同期议会证实印度商界停业抗议，学术研究摘要记载抵制在法令生效后继续。不同商人、生产者与劳工利益须分别分析。",
-      "short_description": "同期议会证实印度商界停业抗议，学术研究摘要记载抵制在法令生效后继续。不同商人、生产者与劳工利益须分别分析。",
+      "name": "印度商界停业与跨境丁香抵制",
+      "description": "1937年商界集体停业，随后发生丁香行业及印度进口抵制。12月殖民部长确认抵制持续；1938年5月19日解除。",
+      "short_description": "1937年商界集体停业，随后发生丁香行业及印度进口抵制。12月殖民部长确认抵制持续；1938年5月19日解除。",
       "category": "social",
       "icon_code": "DOC",
       "lat": null,
       "lng": null,
       "source_ids": [
         "E20-T048-SRC-CLOVE37",
-        "E20-T048-SRC-IND"
+        "E20-T048-SRC-IND",
+        "E20-T048-SRC-BOYCOTT37"
       ],
       "responsibility": "当地印度商界组织",
       "geo_precision": "unlocated",
@@ -11133,6 +11134,14 @@
       "label": "Sudan Government officers / The Anglo-Egyptian Sudan｜Sudan Agreement, 19 January 1899, printed pp. 283–285",
       "url": "https://www.gutenberg.org/files/74584/74584-h/74584-h.htm",
       "access": "殖民官方汇编所载联统原约印本；重点是任免和总督公告权。1899作为制度背景。"
+    },
+    {
+      "id": "E20-T048-SRC-BOYCOTT37",
+      "publisher": "UK Parliament",
+      "title": "Zanzibar, 22 December 1937",
+      "label": "UK Parliament｜Zanzibar, 22 December 1937",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1937/dec/22/zanzibar",
+      "access": "HC 330 cc1956–1957，抵制持续及出口税收入"
     }
   ]
 }

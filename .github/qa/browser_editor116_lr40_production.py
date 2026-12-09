@@ -106,6 +106,48 @@ LIVE={'routes':[r for r in F['catalog']['routes'] if r['id'] not in SELECTED]}
 OLD_IDS={r['id'] for r in LIVE['routes']}
 assert OLD_IDS==PUBLISHED-SELECTED
 assert [r for r in F['catalog']['routes'] if r['id']=='LR40']==[{**ROUTES['LR40'],'publication_review':'approved'}]
+# Only two independently reviewed T048 titles may differ from the old reader.
+# Dates, priority tags and the actual year-window boundaries stay explicit.
+from zanzibar_browser_expectations import checked_routes as checked_zanzibar_routes
+T048_ACTIVE=bool(checked_zanzibar_routes(F['catalog']))
+T048_TITLES={
+    'E20-T048-PROT37':(1937,'1937—1938年','印度商界停业与丁香贸易抵制','印度商界停业与跨境丁香抵制','印度商界停业与跨境丁香抵制'),
+    # The current reader strips only a 16xx year prefix; 1961 remains part of the title.
+    'E20-T048-EL61':(1961,'1961年','地方选举产生立法会议多数席位','1961年选举与两委员会非官方多数','1961年选举与两委员会非官方多数'),
+}
+T048_WINDOWS={rid:{f'{event_year}-showYearEventsOnly',
+                   *(f'{y}-showRollingFourYears' for y in range(event_year,event_year+4)),
+                   *(f'{y}-showDecadeEventsToYear' for y in range(event_year,event_year//10*10+10))}
+              for rid,(event_year,*_) in T048_TITLES.items()}
+assert {rid:len(keys) for rid,keys in T048_WINDOWS.items()}=={'E20-T048-PROT37':8,'E20-T048-EL61':14}
+if T048_ACTIVE:
+    # Keep every original route year and add all affected calendar windows
+    # plus before/after negatives, including the rolling cross-decade boundary.
+    YEARS=sorted(set(YEARS)|set(range(1936,1942))|set(range(1960,1971)))
+
+def expected_t048_rows(key,rows):
+    """Exact leaf copy and only the EL61 title-sort move; never use candidate rows as expectations."""
+    out=[row[:] for row in rows]
+    year=int(key.split('-')[0])
+    for rid,(event_year,date,old_title,new_name,new_title) in T048_TITLES.items():
+        positions=[i for i,row in enumerate(out) if row[0]==rid]
+        assert len(positions)==int(key in T048_WINDOWS[rid]),(key,rid,'old event-window membership',positions)
+        if not positions:continue
+        i=positions[0]
+        suffix=' 本年新 关键' if year==event_year else ' 关键'
+        assert out[i]==[rid,date+old_title+suffix],(key,rid,out[i])
+        if rid=='E20-T048-PROT37':
+            assert i>0 and i+1<len(out) and [r[0] for r in out[i-1:i+2]]==['E20-T032-EXILE',rid,'E20-T074-LAW37'],(key,'PROT37 original order')
+            out[i][1]=date+new_title+suffix
+        else:
+            # renderEventList sorts the original year/priority cohort by raw name
+            # with localeCompare('zh'). The new numeric prefix precedes the two
+            # original preceding T055 rows, and changes no other relative order.
+            assert i>=2 and [r[0] for r in out[i-2:i+1]]==['E20-T055-C61VOTEN','E20-T055-NORTH61',rid],(key,'EL61 original order')
+            out.pop(i)
+            out.insert(i-2,[rid,date+new_title+suffix])
+    return out
+
 PIXEL="""([id,a,b])=>{const h=document.querySelector('#map [data-route-id="'+id+'"]'),rect=document.querySelector('#map').getBoundingClientRect(),m=window.__eighteenthSpatialHost.map,z=m.getZoom();if(!h||!h.getScreenCTM())return null;const x=m.project(a,z),y=m.project(b,z);for(const f of [.5,.4,.6,.3,.7,.2,.8]){const pos=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+pos.x),yy=Math.round(rect.top+pos.y);if(xx<=rect.left+8||xx>=rect.right-8||yy<=rect.top+8||yy>=rect.bottom-8||document.elementFromPoint(xx,yy)!==h)continue;const q=h.ownerSVGElement.createSVGPoint();q.x=xx;q.y=yy;if(h.isPointInStroke(q.matrixTransform(h.getScreenCTM().inverse())))return {x:xx,y:yy};}return null;}"""
 PAIR="""([id,expected,a,b])=>{const m=window.__eighteenthSpatialHost.map,h=document.querySelector('[data-route-id="'+id+'"]'),v=document.querySelector('[data-route-visual-id="'+id+'"]');if(!h||!v)return false;let hg,vg,layer;m.eachLayer(l=>{const e=l.getElement?.();if(e===h)hg=l.getLatLngs();if(e===v){vg=l.getLatLngs();layer=l;}});const arr=x=>x.map(y=>y.map(p=>[p.lat,p.lng]));if(!hg||!vg||!layer||JSON.stringify(arr(hg))!==JSON.stringify(expected)||JSON.stringify(arr(vg))!==JSON.stringify(expected)||h.getAttribute('d')!==v.getAttribute('d')||!v.getAttribute('stroke-dasharray')||layer.options.smoothFactor!==0)return false;const z=m.getZoom(),x=m.project(a,z),y=m.project(b,z),o=m.getPixelOrigin(),p=L.point((x.x+y.x)/2-o.x,(x.y+y.y)/2-o.y);let best=Infinity;for(const s of layer._parts||[])for(let i=1;i<s.length;i++)best=Math.min(best,L.LineUtil.pointToSegmentDistance(p,s[i-1],s[i]));return best<=2;}"""
 FRAME="""()=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter();return {year:atlasStoryBridge.currentYear(),lat:c.lat,lng:c.lng,zoom:m.getZoom()};}"""
@@ -260,13 +302,36 @@ def run(browser,touch):
         actual_calendar=calendar_frames()
         (OUT/f'{PREFIX}-{name}-candidate-calendar.json').write_text(json.dumps(actual_calendar,ensure_ascii=False,indent=2),encoding='utf-8')
         assert set(actual_calendar)==set(old_calendar) and len(old_calendar)==len(YEARS)*3
+        if T048_ACTIVE:
+            for rid,(event_year,date,old_title,new_name,new_title) in T048_TITLES.items():
+                decade=event_year//10*10
+                path=f'data/stories/serial/chronology-{decade}-{decade+9}.json'
+                for origin,title in ((BASELINE,old_title),(BASE,new_name)):
+                    response=ctx.request.get(origin+path)
+                    assert response.status==200,(origin,path)
+                    records=[e for e in response.json()['events'] if e['id']==rid]
+                    assert len(records)==1 and (records[0]['year'],records[0]['date_label'],records[0]['name'],records[0]['significance']['level'])==(event_year,date,title,6),(origin,rid,records)
+                assert T048_WINDOWS[rid]<=set(old_calendar),(name,rid,'missing calendar window')
+        t048_hits={rid:[] for rid in T048_TITLES}
         for key,old in old_calendar.items():
             year=int(key.split('-')[0])
             assert not SELECTED.intersection(old['routeIds']),(name,key,old)
             added=[rid for rid,r in ROUTES.items() if year in r['valid_years']]
             expected={**old,'routeIds':old['routeIds']+added}
+            if T048_ACTIVE:
+                expected['rows']=expected_t048_rows(key,old['rows'])
             assert actual_calendar[key]==expected,(name,key,expected,actual_calendar[key])
+            if T048_ACTIVE:
+                for rid,windows in T048_WINDOWS.items():
+                    if key in windows:
+                        before=next(i for i,row in enumerate(old['rows']) if row[0]==rid)
+                        after=next(i for i,row in enumerate(expected['rows']) if row[0]==rid)
+                        t048_hits[rid].append(key)
+                        print('PASS EXACT T048 CALENDAR ROW',name,key,rid,'index',before,'->',after,flush=True)
             print('PASS EXACT LR40 CALENDAR',name,key,'added',added,flush=True)
+        if T048_ACTIVE:
+            assert {rid:set(keys) for rid,keys in t048_hits.items()}==T048_WINDOWS
+            print('PASS T048 EXACT COMPLETE WINDOWS',name,{rid:len(keys) for rid,keys in t048_hits.items()},'all frames',len(old_calendar),flush=True)
         for old in LIVE['routes']:
             y=old['valid_years'][0];rid=old['id'];link=old['story_links'][0]
             load(y,'&route='+rid)
