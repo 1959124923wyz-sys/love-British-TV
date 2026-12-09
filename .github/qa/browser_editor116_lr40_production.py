@@ -112,7 +112,8 @@ from zanzibar_browser_expectations import checked_routes as checked_zanzibar_rou
 T048_ACTIVE=bool(checked_zanzibar_routes(F['catalog']))
 T048_TITLES={
     'E20-T048-PROT37':(1937,'1937—1938年','印度商界停业与丁香贸易抵制','印度商界停业与跨境丁香抵制','印度商界停业与跨境丁香抵制'),
-    'E20-T048-EL61':(1961,'1961年','地方选举产生立法会议多数席位','1961年选举与两委员会非官方多数','选举与两委员会非官方多数'),
+    # The current reader strips only a 16xx year prefix; 1961 remains part of the title.
+    'E20-T048-EL61':(1961,'1961年','地方选举产生立法会议多数席位','1961年选举与两委员会非官方多数','1961年选举与两委员会非官方多数'),
 }
 T048_WINDOWS={rid:{f'{event_year}-showYearEventsOnly',
                    *(f'{y}-showRollingFourYears' for y in range(event_year,event_year+4)),
