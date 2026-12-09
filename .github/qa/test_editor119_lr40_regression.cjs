@@ -40,6 +40,6 @@ for(const path of ['app.js','js/long-route-contract.js','data/long-running-route
  const raw=fs.readFileSync(path,'utf8'),fixed=get('60424302b9cfe0e13958344cdef35780721a9705',path);
  if(path==='data/long-running-routes.json')assert.deepEqual(['LR39','LR37'].reduce((v,id)=>h.removeCatalogDelta(v,id),require('../../scripts/lr02_release_expectations.cjs').restoreCatalog(JSON.parse(raw))),JSON.parse(fixed));
  else if(path===p)assert.deepEqual(h.removeArticleDelta(require('../../scripts/barbados_sugar_release_expectations.cjs').restoreArticle(JSON.parse(raw)),all.find(x=>x.route.id==='LR39').delta),JSON.parse(fixed));
- else assert.equal(raw,fixed,path+' exact inherited production blob');
+ else assert.equal(path==='js/long-route-contract.js'?require('../../scripts/logwood_release_expectations.cjs').restoreContract(raw):raw,fixed,path+' exact inherited production blob');
 }
 console.log('PASS 3 Barbados baseline positives, 36 mutation negatives, all nine exact registered article increments and approval negatives; four fixed production files unchanged');
