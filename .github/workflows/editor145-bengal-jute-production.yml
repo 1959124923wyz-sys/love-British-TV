@@ -1,7 +1,7 @@
 name: Editor145 Bengal jute production candidate
 on:
   push:
-    branches: ['feat/editor145-bengal-jute-dundee-20261209']
+    branches: ['feat/editor145-bengal-jute-dundee-20261209', 'qa/editor145-jute-fur-910']
   pull_request:
     paths:
       - 'data/long-running-routes.json'
@@ -21,6 +21,7 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - run: node .github/qa/test_editor145_147_combined.cjs
       - run: node .github/qa/test_editor145_bengal_jute_production.cjs
       - run: node scripts/test_t20_fiscal_reader_edit.cjs && node scripts/test_19c_t19_t20_t31_t38.cjs && node scripts/test_serial_story_contract.js
       - uses: actions/setup-python@v5

@@ -109,11 +109,13 @@ with sync_playwright() as pw:
     load(new,1863);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     from bengal_jute_browser_expectations import checked_public_rows as juterows,restore_catalog as juterestore
-    jid=juterows(after,ctx.request.get(new+f['catalog_path']).json())
+    import hbc_fur_browser_expectations as hbc
+    live_raw=ctx.request.get(new+f['catalog_path']).json()
+    jid=juterows(after,live_raw)|hbc.checked_public_rows(after,live_raw)
     after=[x for x in after if x['route']['id'] not in jid]
     assert [x for x in after if x['route']['id'] not in ids]==before
     assert {x['route']['id'] for x in after if x['route']['id'] in ids}==ids
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=juterestore(ctx.request.get(new+f['catalog_path']).json())
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live=juterestore(hbc.restore_catalog(live_raw))
     assert len(oldcat['routes'])==63 and len(live['routes'])==65
     assert [r for r in live['routes'] if r['id'] not in ids]==oldcat['routes']
     assert [s for s in live['sources'] if s['id'] not in {q['id'] for q in f['sources']}]==oldcat['sources']

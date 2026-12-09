@@ -1,7 +1,7 @@
 name: Editor147 LR69 James Bay fur production candidate
 on:
   push:
-    branches: ['feat/editor147-lr69-james-bay-fur-20261209']
+    branches: ['feat/editor147-lr69-james-bay-fur-20261209', 'feat/editor145-bengal-jute-dundee-20261209', 'qa/editor145-jute-fur-910']
   pull_request:
     paths:
       - 'data/long-running-routes.json'
@@ -38,6 +38,12 @@ jobs:
     needs: exact-and-water
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,5 +67,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: editor147-hbc-mouse
+          name: editor147-hbc-${{ matrix.device }}
           path: browser-smoke-results/editor147-hbc-*
