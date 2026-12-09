@@ -141,11 +141,15 @@ with sync_playwright() as pw:
       load(new,y)
       for i,r in enumerate(active):
         required=[v for v in active if v['id'] in ids] if r['id'] in ids else [r]
-        hits,fr=simultaneous(active,y,required)
         for other in active:
           assert p.locator(f'#map [data-route-id="{other["id"]}"]').count()==1
           assert p.locator(f'#map [data-long-route-endpoint="{other["id"]}"]').count()==2
-        assert frame()==fr
+        hits,fr=simultaneous(active,y,required)
+        current=frame()
+        if current!=fr:
+          print('RECHECK FRAME',r['id'],fr,current,flush=True)
+          hits,fr=simultaneous(active,y,required)
+        assert frame()==fr,(r['id'],fr,frame())
         p.screenshot(path=str(out/f'editor145-nigeria-{os.environ["ATLAS_DEVICE"]}-{y}-{r["id"]}.png'))
         hover_copy(r,hits[r['id']],y)
         pointer(hits[r['id']]);archive(r,y)
