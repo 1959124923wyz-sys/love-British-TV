@@ -85,6 +85,16 @@ for(const p of ["scripts/browser_historical_routes_batch02.py","scripts/browser_
   assert.equal(expected.split(old).length,2,'Exact frozen browser final calendar comparator: '+p);
   expected=expected.replace(old,next);
  }
+ if(/^scripts\/browser_historical_routes_batch0[89]\.py$/.test(p)){
+  const old="'B08-1838-HESPERUS-CALCUTTA-DEMERARA':(18,88.3,4),";
+  assert.equal(expected.split(old).length,2,'Original Hesperus QA viewport');
+  expected=expected.replace(old,"# #139 approved Calcutta–Guiana overlaps this offshore leg at zoom 4.\n 'B08-1838-HESPERUS-CALCUTTA-DEMERARA':(16.5,88.3,6),");
+  if(p.endsWith('batch08.py')){
+   const coast="('bengal-offshore',18,88.3,5)";
+   assert.equal(expected.split(coast).length,2,'Original Hesperus east-end QA viewport');
+   expected=expected.replace(coast,"('bengal-offshore',18,88.3,6)");
+  }
+ }
  assert.equal(after,expected,p);
 }
 async function load(d,ok=true,missing=false){

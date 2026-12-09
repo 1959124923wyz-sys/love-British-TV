@@ -35,7 +35,8 @@ sources={s['id']:s['url'] for s in batch['sources']}
 expected_sources={r['id']:{sources[s] for s in r['source_ids']} for r in batch['routes']}
 PRIMARY={
  'B09-1947-ORMONDE-TILBURY-FREMANTLE':(51.545,1.85,6),
- 'B08-1838-HESPERUS-CALCUTTA-DEMERARA':(18,88.3,4),
+ # #139 approved Calcutta–Guiana overlaps this offshore leg at zoom 4.
+ 'B08-1838-HESPERUS-CALCUTTA-DEMERARA':(16.5,88.3,6),
  'B07-1774-FOX-CAMEROONS-DOMINICA':(8,-36,4),
  'B07-1764-BLACK-PRINCE-GOLD-COAST-ANTIGUA':(10,-37,4),
  'R02-1774-1775-AFRICA-NEW-CALABAR-ST-KITTS':(11,-28,4),
