@@ -100,10 +100,13 @@ with sync_playwright() as pw:
     load(base,1913);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1913);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
+    from nigeria_palm_browser_expectations import checked_public_rows as palmrows,restore_catalog as palmrestore
+    pid=palmrows(after,ctx.request.get(new+f['catalog_path']).json())
+    after=[x for x in after if x['route']['id'] not in pid]
     assert [x for x in after if x['route']['id'] not in ids]==before
     assert {x['route']['id'] for x in after if x['route']['id'] in ids}==ids
     oldcat=ctx.request.get(base+f['catalog_path']).json()
-    live=ctx.request.get(new+f['catalog_path']).json()
+    live=palmrestore(ctx.request.get(new+f['catalog_path']).json())
     assert [r for r in live['routes'] if r['id'] not in ids]==oldcat['routes']
     assert [s for s in live['sources'] if s['id'] not in {q['id'] for q in f['sources']}]==oldcat['sources']
     assert [r for r in live['routes'] if r['id'] in ids]==routes

@@ -1,0 +1,1095 @@
+{
+  "baseline": "54c9edaae8ae3891ba5348a51bb1d0cf2ea0a8e1",
+  "catalog_path": "data/long-running-routes.json",
+  "article_path": "data/stories/serial/e20-t050-nigeria-tax-labour-1914-1960.json",
+  "original_catalog_blob": "6bafcd31bec5152aea32040f77b9fc5d55c783b7",
+  "original_article_blob": "ca9a3a064c5f57d5eae58f65b9ee7a5018cb8bf2",
+  "original_route_count": 59,
+  "original_source_count": 225,
+  "story_id": "E20-T050-NIGERIA-TAX-LABOUR-1914-1960",
+  "section_id": "e20-t050-1",
+  "years": [
+    1931,
+    1933
+  ],
+  "route_ids": [
+    "LR57-NIGERIA-UK",
+    "LR57-NIGERIA-GERMANY",
+    "LR57-NIGERIA-USA",
+    "LR57-NIGERIA-NETHERLANDS"
+  ],
+  "rows": [
+    {
+      "suffix": "UK",
+      "oil": [
+        30230,
+        63820
+      ],
+      "kernels": [
+        96044,
+        102316
+      ]
+    },
+    {
+      "suffix": "GERMANY",
+      "oil": [
+        14075,
+        9686
+      ],
+      "kernels": [
+        126015,
+        104585
+      ]
+    },
+    {
+      "suffix": "USA",
+      "oil": [
+        43898,
+        23592
+      ],
+      "kernels": [
+        15082,
+        6338
+      ]
+    },
+    {
+      "suffix": "NETHERLANDS",
+      "oil": [
+        7388,
+        5130
+      ],
+      "kernels": [
+        12573,
+        30017
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "LR57-NIGERIA-UK",
+      "year": 1931,
+      "start_year": 1931,
+      "end_year": 1933,
+      "valid_years": [
+        1931,
+        1933
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "棕榈油与棕榈仁外运｜尼日利亚 → 英国",
+      "date_label": "出口记录：1931、1933年",
+      "coords": [
+        [
+          4,
+          3.5
+        ],
+        [
+          49.7,
+          -8.3
+        ]
+      ],
+      "endpoint_labels": [
+        "尼日利亚南部海运出口区域外海",
+        "英国西南外海"
+      ],
+      "endpoint_confidence": "尼日利亚1934年殖民报告按目的国列示棕榈油和棕榈仁出口。",
+      "segments": [
+        [
+          [
+            4,
+            3.5
+          ],
+          [
+            2.4,
+            -3
+          ],
+          [
+            2,
+            -12
+          ],
+          [
+            7,
+            -20
+          ],
+          [
+            16,
+            -30
+          ],
+          [
+            29,
+            -29
+          ],
+          [
+            40,
+            -20
+          ],
+          [
+            46,
+            -13
+          ],
+          [
+            49.7,
+            -8.3
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR57-NIGERIA-EXPORTS",
+        "LR57-NIGERIA-PROCESS",
+        "LR57-NIGERIA-KERNELS",
+        "LR57-NIGERIA-SHIPPING",
+        "LR57-NIGERIA-TAX",
+        "LR57-NIGERIA-MARKETS"
+      ],
+      "exploitation_mechanism": "尼日利亚南部妇女加工棕榈果、砸壳取仁，市场小商贩和出口商收购并组织外运；殖民政府征收出口税，海外工业使用这些原料生产肥皂、食用油和其他产品。",
+      "note": "1931年向英国出口棕榈油30,230吨、棕榈仁96,044吨；1933年分别为63,820吨和102,316吨。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T050-NIGERIA-TAX-LABOUR-1914-1960",
+          "section_id": "e20-t050-1",
+          "year": 1931
+        },
+        {
+          "story_id": "E20-T050-NIGERIA-TAX-LABOUR-1914-1960",
+          "section_id": "e20-t050-5",
+          "year": 1933
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore schematic connection; destination countries as recorded, no individual port, stop or vessel itinerary asserted.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Nigeria",
+          "scope": "region",
+          "label": "尼日利亚南部海运出口区域外海",
+          "coords": [
+            4,
+            3.5
+          ]
+        },
+        {
+          "name": "United Kingdom",
+          "scope": "region",
+          "label": "英国西南外海",
+          "coords": [
+            49.7,
+            -8.3
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1931年 Palm Oil，United Kingdom，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 30230,
+          "unit": "吨（棕榈油）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1931年 Palm Kernels，United Kingdom，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 96044,
+          "unit": "吨（棕榈仁）"
+        },
+        {
+          "year": 1933,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1933年 Palm Oil，United Kingdom，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 63820,
+          "unit": "吨（棕榈油）"
+        },
+        {
+          "year": 1933,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1933年 Palm Kernels，United Kingdom，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 102316,
+          "unit": "吨（棕榈仁）"
+        }
+      ]
+    },
+    {
+      "id": "LR57-NIGERIA-GERMANY",
+      "year": 1931,
+      "start_year": 1931,
+      "end_year": 1933,
+      "valid_years": [
+        1931,
+        1933
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "棕榈油与棕榈仁外运｜尼日利亚 → 德国",
+      "date_label": "出口记录：1931、1933年",
+      "coords": [
+        [
+          3.8,
+          4.9
+        ],
+        [
+          54.9,
+          6.7
+        ]
+      ],
+      "endpoint_labels": [
+        "尼日利亚南部海运出口区域外海",
+        "德国北海外海"
+      ],
+      "endpoint_confidence": "尼日利亚1934年殖民报告按目的国列示棕榈油和棕榈仁出口。",
+      "segments": [
+        [
+          [
+            3.8,
+            4.9
+          ],
+          [
+            1.5,
+            -3
+          ],
+          [
+            1.1,
+            -10
+          ],
+          [
+            6,
+            -22
+          ],
+          [
+            18,
+            -30
+          ],
+          [
+            32,
+            -34
+          ],
+          [
+            45,
+            -30
+          ],
+          [
+            54,
+            -16
+          ],
+          [
+            59,
+            -9
+          ],
+          [
+            60.2,
+            -4.4
+          ],
+          [
+            59.5,
+            -0.5
+          ],
+          [
+            57.1,
+            3
+          ],
+          [
+            54.9,
+            6.7
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR57-NIGERIA-EXPORTS",
+        "LR57-NIGERIA-PROCESS",
+        "LR57-NIGERIA-KERNELS",
+        "LR57-NIGERIA-SHIPPING",
+        "LR57-NIGERIA-TAX",
+        "LR57-NIGERIA-MARKETS"
+      ],
+      "exploitation_mechanism": "尼日利亚南部妇女加工棕榈果、砸壳取仁，市场小商贩和出口商收购并组织外运；殖民政府征收出口税，海外工业使用这些原料生产肥皂、食用油和其他产品。",
+      "note": "1931年向德国出口棕榈油14,075吨、棕榈仁126,015吨；1933年分别为9,686吨和104,585吨。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T050-NIGERIA-TAX-LABOUR-1914-1960",
+          "section_id": "e20-t050-1",
+          "year": 1931
+        },
+        {
+          "story_id": "E20-T050-NIGERIA-TAX-LABOUR-1914-1960",
+          "section_id": "e20-t050-5",
+          "year": 1933
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore schematic connection; destination countries as recorded, no individual port, stop or vessel itinerary asserted.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Nigeria",
+          "scope": "region",
+          "label": "尼日利亚南部海运出口区域外海",
+          "coords": [
+            3.8,
+            4.9
+          ]
+        },
+        {
+          "name": "Germany",
+          "scope": "region",
+          "label": "德国北海外海",
+          "coords": [
+            54.9,
+            6.7
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1931年 Palm Oil，Germany，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "Germany",
+              "scope": "region"
+            }
+          ],
+          "value": 14075,
+          "unit": "吨（棕榈油）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1931年 Palm Kernels，Germany，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "Germany",
+              "scope": "region"
+            }
+          ],
+          "value": 126015,
+          "unit": "吨（棕榈仁）"
+        },
+        {
+          "year": 1933,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1933年 Palm Oil，Germany，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "Germany",
+              "scope": "region"
+            }
+          ],
+          "value": 9686,
+          "unit": "吨（棕榈油）"
+        },
+        {
+          "year": 1933,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1933年 Palm Kernels，Germany，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "Germany",
+              "scope": "region"
+            }
+          ],
+          "value": 104585,
+          "unit": "吨（棕榈仁）"
+        }
+      ]
+    },
+    {
+      "id": "LR57-NIGERIA-USA",
+      "year": 1931,
+      "start_year": 1931,
+      "end_year": 1933,
+      "valid_years": [
+        1931,
+        1933
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "棕榈油与棕榈仁外运｜尼日利亚 → 美国",
+      "date_label": "出口记录：1931、1933年",
+      "coords": [
+        [
+          3.5,
+          5.8
+        ],
+        [
+          37.5,
+          -71.5
+        ]
+      ],
+      "endpoint_labels": [
+        "尼日利亚南部海运出口区域外海",
+        "美国东部大西洋外海"
+      ],
+      "endpoint_confidence": "尼日利亚1934年殖民报告按目的国列示棕榈油和棕榈仁出口。",
+      "segments": [
+        [
+          [
+            3.5,
+            5.8
+          ],
+          [
+            0.8,
+            -4
+          ],
+          [
+            0.1,
+            -13
+          ],
+          [
+            4,
+            -24
+          ],
+          [
+            10,
+            -38
+          ],
+          [
+            20,
+            -51
+          ],
+          [
+            30,
+            -68
+          ],
+          [
+            37.5,
+            -71.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR57-NIGERIA-EXPORTS",
+        "LR57-NIGERIA-PROCESS",
+        "LR57-NIGERIA-KERNELS",
+        "LR57-NIGERIA-SHIPPING",
+        "LR57-NIGERIA-TAX",
+        "LR57-NIGERIA-MARKETS"
+      ],
+      "exploitation_mechanism": "尼日利亚南部妇女加工棕榈果、砸壳取仁，市场小商贩和出口商收购并组织外运；殖民政府征收出口税，海外工业使用这些原料生产肥皂、食用油和其他产品。",
+      "note": "1931年向美国出口棕榈油43,898吨、棕榈仁15,082吨；1933年分别为23,592吨和6,338吨。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T050-NIGERIA-TAX-LABOUR-1914-1960",
+          "section_id": "e20-t050-1",
+          "year": 1931
+        },
+        {
+          "story_id": "E20-T050-NIGERIA-TAX-LABOUR-1914-1960",
+          "section_id": "e20-t050-5",
+          "year": 1933
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore schematic connection; destination countries as recorded, no individual port, stop or vessel itinerary asserted.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Nigeria",
+          "scope": "region",
+          "label": "尼日利亚南部海运出口区域外海",
+          "coords": [
+            3.5,
+            5.8
+          ]
+        },
+        {
+          "name": "U. S. America",
+          "scope": "region",
+          "label": "美国东部大西洋外海",
+          "coords": [
+            37.5,
+            -71.5
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1931年 Palm Oil，U. S. America，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "U. S. America",
+              "scope": "region"
+            }
+          ],
+          "value": 43898,
+          "unit": "吨（棕榈油）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1931年 Palm Kernels，U. S. America，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "U. S. America",
+              "scope": "region"
+            }
+          ],
+          "value": 15082,
+          "unit": "吨（棕榈仁）"
+        },
+        {
+          "year": 1933,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1933年 Palm Oil，U. S. America，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "U. S. America",
+              "scope": "region"
+            }
+          ],
+          "value": 23592,
+          "unit": "吨（棕榈油）"
+        },
+        {
+          "year": 1933,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1933年 Palm Kernels，U. S. America，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "U. S. America",
+              "scope": "region"
+            }
+          ],
+          "value": 6338,
+          "unit": "吨（棕榈仁）"
+        }
+      ]
+    },
+    {
+      "id": "LR57-NIGERIA-NETHERLANDS",
+      "year": 1931,
+      "start_year": 1931,
+      "end_year": 1933,
+      "valid_years": [
+        1931,
+        1933
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "棕榈油与棕榈仁外运｜尼日利亚 → 荷兰",
+      "date_label": "出口记录：1931、1933年",
+      "coords": [
+        [
+          4.3,
+          3.1
+        ],
+        [
+          52.45,
+          3.2
+        ]
+      ],
+      "endpoint_labels": [
+        "尼日利亚南部海运出口区域外海",
+        "荷兰北海外海"
+      ],
+      "endpoint_confidence": "尼日利亚1934年殖民报告按目的国列示棕榈油和棕榈仁出口。",
+      "segments": [
+        [
+          [
+            4.3,
+            3.1
+          ],
+          [
+            3,
+            -4
+          ],
+          [
+            2.8,
+            -11
+          ],
+          [
+            8,
+            -18
+          ],
+          [
+            20,
+            -19
+          ],
+          [
+            32,
+            -18
+          ],
+          [
+            43,
+            -13
+          ],
+          [
+            48.1,
+            -6.5
+          ],
+          [
+            49.25,
+            -4.9
+          ],
+          [
+            49.9,
+            -2.8
+          ],
+          [
+            50.15,
+            -1.4
+          ],
+          [
+            50.25,
+            -0.4
+          ],
+          [
+            50.7,
+            1
+          ],
+          [
+            51.1,
+            1.8
+          ],
+          [
+            51.8,
+            2.6
+          ],
+          [
+            52.45,
+            3.2
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR57-NIGERIA-EXPORTS",
+        "LR57-NIGERIA-PROCESS",
+        "LR57-NIGERIA-KERNELS",
+        "LR57-NIGERIA-SHIPPING",
+        "LR57-NIGERIA-TAX",
+        "LR57-NIGERIA-MARKETS"
+      ],
+      "exploitation_mechanism": "尼日利亚南部妇女加工棕榈果、砸壳取仁，市场小商贩和出口商收购并组织外运；殖民政府征收出口税，海外工业使用这些原料生产肥皂、食用油和其他产品。",
+      "note": "1931年向荷兰出口棕榈油7,388吨、棕榈仁12,573吨；1933年分别为5,130吨和30,017吨。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T050-NIGERIA-TAX-LABOUR-1914-1960",
+          "section_id": "e20-t050-1",
+          "year": 1931
+        },
+        {
+          "story_id": "E20-T050-NIGERIA-TAX-LABOUR-1914-1960",
+          "section_id": "e20-t050-5",
+          "year": 1933
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore schematic connection; destination countries as recorded, no individual port, stop or vessel itinerary asserted.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Nigeria",
+          "scope": "region",
+          "label": "尼日利亚南部海运出口区域外海",
+          "coords": [
+            4.3,
+            3.1
+          ]
+        },
+        {
+          "name": "Holland",
+          "scope": "region",
+          "label": "荷兰北海外海",
+          "coords": [
+            52.45,
+            3.2
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1931年 Palm Oil，Holland，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "Holland",
+              "scope": "region"
+            }
+          ],
+          "value": 7388,
+          "unit": "吨（棕榈油）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1931年 Palm Kernels，Holland，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "Holland",
+              "scope": "region"
+            }
+          ],
+          "value": 12573,
+          "unit": "吨（棕榈仁）"
+        },
+        {
+          "year": 1933,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1933年 Palm Oil，Holland，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "Holland",
+              "scope": "region"
+            }
+          ],
+          "value": 5130,
+          "unit": "吨（棕榈油）"
+        },
+        {
+          "year": 1933,
+          "kind": "trade_exports",
+          "source_id": "LR57-NIGERIA-EXPORTS",
+          "locator": "1934年报印52页§154，1933年 Palm Kernels，Holland，Quantity (Tons)",
+          "endpoints": [
+            {
+              "name": "Nigeria",
+              "scope": "region"
+            },
+            {
+              "name": "Holland",
+              "scope": "region"
+            }
+          ],
+          "value": 30017,
+          "unit": "吨（棕榈仁）"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR57-NIGERIA-EXPORTS",
+      "publisher": "英国殖民部／HMSO",
+      "title": "Annual Report on the Social and Economic Progress of the People of Nigeria, 1934 (Colonial Reports—Annual No. 1710)",
+      "url": "https://wasc.org.uk/Nigeria%20history%20docs/Annual%20Reports%20Nigeria/Nigeria%20colonial%20report%201934.pdf#page=58",
+      "access": "印52页第154段：棕榈油、棕榈仁按目的国列示出口数量（Tons）和货值。",
+      "label": "尼日利亚1934年殖民报告第1710号｜印52页第154段"
+    },
+    {
+      "id": "LR57-NIGERIA-PROCESS",
+      "publisher": "英国殖民部／HMSO",
+      "title": "Annual Report on the Social and Economic Progress of the People of Nigeria, 1934 (Colonial Reports—Annual No. 1710)",
+      "url": "https://wasc.org.uk/Nigeria%20history%20docs/Annual%20Reports%20Nigeria/Nigeria%20colonial%20report%201934.pdf#page=42",
+      "access": "印36页第107—108段：妇女承担大量棕榈油及棕榈仁加工；欧美棕榈油主要用于制皂。",
+      "label": "尼日利亚1934年殖民报告第1710号｜印36页第107—108段"
+    },
+    {
+      "id": "LR57-NIGERIA-KERNELS",
+      "publisher": "英国殖民部／HMSO",
+      "title": "Annual Report on the Social and Economic Progress of the People of Nigeria, 1934 (Colonial Reports—Annual No. 1710)",
+      "url": "https://wasc.org.uk/Nigeria%20history%20docs/Annual%20Reports%20Nigeria/Nigeria%20colonial%20report%201934.pdf#page=43",
+      "access": "印37页第112段：妇女砸壳取仁、出口商收购价格、欧洲压榨及食品工业用途。",
+      "label": "尼日利亚1934年殖民报告第1710号｜印37页第112段"
+    },
+    {
+      "id": "LR57-NIGERIA-SHIPPING",
+      "publisher": "英国殖民部／HMSO",
+      "title": "Annual Report on the Social and Economic Progress of the People of Nigeria, 1934 (Colonial Reports—Annual No. 1710)",
+      "url": "https://wasc.org.uk/Nigeria%20history%20docs/Annual%20Reports%20Nigeria/Nigeria%20colonial%20report%201934.pdf#page=63",
+      "access": "印57页第158段：1934年尼日利亚与英国、欧洲大陆及美国港口定期邮运、客运与货运。",
+      "label": "尼日利亚1934年殖民报告第1710号｜印57页第158段"
+    },
+    {
+      "id": "LR57-NIGERIA-TAX",
+      "publisher": "英国殖民部／HMSO",
+      "title": "Annual Report on the Social and Economic Progress of the People of Nigeria, 1934 (Colonial Reports—Annual No. 1710)",
+      "url": "https://wasc.org.uk/Nigeria%20history%20docs/Annual%20Reports%20Nigeria/Nigeria%20colonial%20report%201934.pdf#page=95",
+      "access": "印89页第275段：1934年第2号决议和命令调低棕榈油和棕榈仁出口税。",
+      "label": "尼日利亚1934年殖民报告第1710号｜印89页第275段"
+    },
+    {
+      "id": "LR57-NIGERIA-MARKETS",
+      "publisher": "American Historical Association",
+      "title": "Riot or Rebellion? The Women's Market Rebellion of 1929 (Margery Perham, 1937 excerpt)",
+      "url": "https://www.historians.org/resource/riot-or-rebellion-the-womens-market-rebellion-of-1929/",
+      "access": "Perham 1937回述：1929年妇女市场贸易、向小商贩出售棕榈油、棕榈产品价格下跌及进口日用品涨价。",
+      "label": "美国历史学会｜1929年妇女市场反抗史料（Perham 1937）"
+    }
+  ],
+  "article_sources": [
+    {
+      "id": "LR57-NIGERIA-EXPORTS",
+      "publisher": "英国殖民部／HMSO",
+      "title": "Annual Report on the Social and Economic Progress of the People of Nigeria, 1934 (Colonial Reports—Annual No. 1710)",
+      "url": "https://wasc.org.uk/Nigeria%20history%20docs/Annual%20Reports%20Nigeria/Nigeria%20colonial%20report%201934.pdf#page=58",
+      "access": "印52页第154段：棕榈油、棕榈仁按目的国列示出口数量（Tons）和货值。",
+      "label": "尼日利亚1934年殖民报告第1710号｜印52页第154段"
+    },
+    {
+      "id": "LR57-NIGERIA-PROCESS",
+      "publisher": "英国殖民部／HMSO",
+      "title": "Annual Report on the Social and Economic Progress of the People of Nigeria, 1934 (Colonial Reports—Annual No. 1710)",
+      "url": "https://wasc.org.uk/Nigeria%20history%20docs/Annual%20Reports%20Nigeria/Nigeria%20colonial%20report%201934.pdf#page=42",
+      "access": "印36页第107—108段：妇女承担大量棕榈油及棕榈仁加工；欧美棕榈油主要用于制皂。",
+      "label": "尼日利亚1934年殖民报告第1710号｜印36页第107—108段"
+    },
+    {
+      "id": "LR57-NIGERIA-KERNELS",
+      "publisher": "英国殖民部／HMSO",
+      "title": "Annual Report on the Social and Economic Progress of the People of Nigeria, 1934 (Colonial Reports—Annual No. 1710)",
+      "url": "https://wasc.org.uk/Nigeria%20history%20docs/Annual%20Reports%20Nigeria/Nigeria%20colonial%20report%201934.pdf#page=43",
+      "access": "印37页第112段：妇女砸壳取仁、出口商收购价格、欧洲压榨及食品工业用途。",
+      "label": "尼日利亚1934年殖民报告第1710号｜印37页第112段"
+    },
+    {
+      "id": "LR57-NIGERIA-SHIPPING",
+      "publisher": "英国殖民部／HMSO",
+      "title": "Annual Report on the Social and Economic Progress of the People of Nigeria, 1934 (Colonial Reports—Annual No. 1710)",
+      "url": "https://wasc.org.uk/Nigeria%20history%20docs/Annual%20Reports%20Nigeria/Nigeria%20colonial%20report%201934.pdf#page=63",
+      "access": "印57页第158段：1934年尼日利亚与英国、欧洲大陆及美国港口定期邮运、客运与货运。",
+      "label": "尼日利亚1934年殖民报告第1710号｜印57页第158段"
+    },
+    {
+      "id": "LR57-NIGERIA-TAX",
+      "publisher": "英国殖民部／HMSO",
+      "title": "Annual Report on the Social and Economic Progress of the People of Nigeria, 1934 (Colonial Reports—Annual No. 1710)",
+      "url": "https://wasc.org.uk/Nigeria%20history%20docs/Annual%20Reports%20Nigeria/Nigeria%20colonial%20report%201934.pdf#page=95",
+      "access": "印89页第275段：1934年第2号决议和命令调低棕榈油和棕榈仁出口税。",
+      "label": "尼日利亚1934年殖民报告第1710号｜印89页第275段"
+    }
+  ],
+  "deltas": [
+    {
+      "section_id": "e20-t050-1",
+      "source_keys": [
+        "LR57-NIGERIA-PROCESS",
+        "LR57-NIGERIA-KERNELS",
+        "LR57-NIGERIA-EXPORTS"
+      ],
+      "paragraphs": [
+        "20世纪30年代的殖民报告记载，尼日利亚南部棕榈油和棕榈仁来自同一种油棕果实。采果后，妇女承担大量榨油与取仁工作：果肉榨油，坚果晾干后再逐颗砸壳、拣出棕榈仁，晾干后交售。棕榈油在南部也用于日常饮食，外运到欧美的油主要用于制皂；出口棕榈仁经压榨可生产食用油，油渣可用作饲料。",
+        "1934年殖民报告所列1931年、1933年出口统计显示，英国、德国、美国、荷兰均是两类产品的目的国。1931年输英棕榈油30,230吨、棕榈仁96,044吨；输德分别为14,075吨、126,015吨；1933年输英分别为63,820吨、102,316吨，输德分别为9,686吨、104,585吨。妇女加工的产品通过地方收购商和出口贸易进入海外工业市场，商人的收购价格关系到农户可用于纳税和购买日用品的现金收入。"
+      ]
+    },
+    {
+      "section_id": "e20-t050-5",
+      "source_keys": [
+        "LR57-NIGERIA-EXPORTS",
+        "LR57-NIGERIA-SHIPPING",
+        "LR57-NIGERIA-TAX",
+        "E20-T050-SRC-AHA"
+      ],
+      "paragraphs": [
+        "回述1929年妇女反抗的资料记载，当地妇女在市场上出售棕榈油给小商贩，当时棕榈产品价格下跌，部分进口日用品因关税涨价；在家庭现金收入受到挤压的背景下，税籍清查引发了对新增征税的担忧。1931年及1933年的出口表呈现的是反抗之后的贸易状况。",
+        "1931年输美棕榈油43,898吨、棕榈仁15,082吨；输荷分别为7,388吨、12,573吨。1933年输美分别为23,592吨、6,338吨，输荷分别为5,130吨、30,017吨。1934年殖民报告记载尼日利亚与英国、欧洲大陆及美国港口维持定期海运服务。同年根据第2号决议和命令，殖民政府调低棕榈油和棕榈仁的出口税。出口税是商品外运环节的征收，直接税则通过地方行政影响居民的家庭收支。"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "EDITOR145-NIGERIA-PALM-PROCESS-EXPORTS",
+      "section_id": "e20-t050-1",
+      "claim": "妇女加工棕榈油和棕榈仁、海外工业用途及1931、1933年输英输德两商品出口。",
+      "source_keys": [
+        "LR57-NIGERIA-PROCESS",
+        "LR57-NIGERIA-KERNELS",
+        "LR57-NIGERIA-EXPORTS"
+      ],
+      "verification_depth": "1934年殖民报告第1710号印36、37、52、57、89页原页影印目视核对；1929年市场情形用Perham 1937回述与原专题史料分列。"
+    },
+    {
+      "claim_id": "EDITOR145-NIGERIA-MARKETS-TAX",
+      "section_id": "e20-t050-5",
+      "claim": "1929年妇女市场贸易与价格压力；1931、1933年输美输荷两种商品出口；1934年定期航运和出口税调整。",
+      "source_keys": [
+        "LR57-NIGERIA-EXPORTS",
+        "LR57-NIGERIA-SHIPPING",
+        "LR57-NIGERIA-TAX",
+        "E20-T050-SRC-AHA"
+      ],
+      "verification_depth": "1934年殖民报告第1710号印36、37、52、57、89页原页影印目视核对；1929年市场情形用Perham 1937回述与原专题史料分列。"
+    }
+  ],
+  "old_active": {
+    "1931": [
+      "LR140-MALAYA-UK",
+      "LR140-MALAYA-US",
+      "LR136-GAMBIA-UK",
+      "LR136-GAMBIA-NL",
+      "LR136-GAMBIA-FR",
+      "LR136-GAMBIA-DE"
+    ],
+    "1933": []
+  },
+  "origin_entries": [
+    {
+      "section": "e20-t050-1",
+      "year": 1928,
+      "event": "E20-T050-TAX28",
+      "route_year": 1931
+    },
+    {
+      "section": "e20-t050-5",
+      "year": 1930,
+      "event": "E20-T050-INQ30",
+      "route_year": 1933
+    }
+  ],
+  "water_edges": 42
+}

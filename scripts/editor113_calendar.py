@@ -329,4 +329,17 @@ def expected_approved_route_calendar(baseline):
                 if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     else:
         assert not any(s['id'] in {q['id'] for q in z['sources']} for s in live['sources'])
+    palm_raw=Path('.github/qa/editor145-nigeria-palm-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(palm_raw)).encode()+b'\0'+palm_raw).hexdigest()=='7e494787f55af6377b0ba2d892ac89c4189487a3'
+    palm=json.loads(palm_raw);active=[r for r in live['routes'] if r['id'] in palm['route_ids']]
+    if active:
+        assert active==palm['routes']
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in palm['sources']}]==palm['sources']
+        for route in active:
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    else:
+        assert not any(s['id'] in {q['id'] for q in palm['sources']} for s in live['sources'])
     return expected
