@@ -1,5 +1,7 @@
 name: Editor128 Ryan Newfoundland markets production candidate
 on:
+  push:
+    branches: ['qa/editor128-ryan-scope-911']
   pull_request:
     paths:
       - 'data/long-running-routes.json'
@@ -11,7 +13,38 @@ on:
 permissions:
   contents: read
 jobs:
+  scope-16:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: node .github/qa/test_editor128_ryan_scope.cjs
+      - name: Run all 16 previously failing exact gates
+        shell: bash
+        run: |
+          failed=0
+          node .github/qa/test_editor139_ceylon_island_markets_production.cjs || failed=1
+          node .github/qa/test_editor136_rio_production.cjs || failed=1
+          node .github/qa/test_editor138_nauru_production.cjs || failed=1
+          node .github/qa/test_editor134_madras_production.cjs || failed=1
+          node .github/qa/test_editor140_malaya_production.cjs || failed=1
+          node .github/qa/test_editor132_bombay_production.cjs || failed=1
+          node .github/qa/test_editor146_jamaica_sugar_production.cjs || failed=1
+          node .github/qa/test_editor131_mauritius_production.cjs || failed=1
+          node .github/qa/test_editor136_grenada_production.cjs || failed=1
+          node .github/qa/test_editor140_ceylon_tea_production.cjs || failed=1
+          node .github/qa/test_editor135_banaba_production.cjs || failed=1
+          node .github/qa/test_editor138_south_phosphate_production.cjs || failed=1
+          node .github/qa/test_editor136_gambia_production.cjs || failed=1
+          node .github/qa/test_editor145_nigeria_palm_production.cjs || failed=1
+          node .github/qa/test_editor143_barbados_sugar_production.cjs || failed=1
+          node .github/qa/test_editor136_gold_coast_cocoa_production.cjs || failed=1
+          exit "$failed"
   exact-and-water:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
