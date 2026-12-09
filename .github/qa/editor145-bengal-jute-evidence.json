@@ -1,0 +1,713 @@
+{
+  "baseline": "03a0e28f18b73fbf9bfaf272e48b209f75deddc3",
+  "catalog_path": "data/long-running-routes.json",
+  "article_path": "data/stories/serial/e19-t20-india-fiscal-railway-resource-transfer-1849-1899.json",
+  "original_catalog_blob": "d0426b2d2426ba386d660cb79b12b35166b53289",
+  "original_article_blob": "319606bd27d464c441061c792e631674e5b2ac70",
+  "original_route_count": 65,
+  "original_source_count": 235,
+  "story_id": "E19-T20-INDIA-FISCAL-RAILWAY-RESOURCE-TRANSFER-1849-1899",
+  "section_id": "T20-14",
+  "years": [
+    1887,
+    1888,
+    1889,
+    1893
+  ],
+  "route_ids": [
+    "LR145-JUTE-CALCUTTA-DUNDEE",
+    "LR145-JUTE-CHITTAGONG-DUNDEE"
+  ],
+  "routes": [
+    {
+      "id": "LR145-JUTE-CALCUTTA-DUNDEE",
+      "year": 1887,
+      "start_year": 1887,
+      "end_year": 1893,
+      "valid_years": [
+        1887,
+        1888,
+        1889,
+        1893
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "原黄麻外运｜加尔各答 → 邓迪",
+      "date_label": "抵达邓迪记录：1887、1888、1889、1893年",
+      "coords": [
+        [
+          20.5,
+          88.3
+        ],
+        [
+          56.35,
+          -2.05
+        ]
+      ],
+      "endpoint_labels": [
+        "加尔各答港区外海",
+        "邓迪泰河口外海"
+      ],
+      "endpoint_confidence": "邓迪Photopolis馆藏说明列明起运港、抵达邓迪和黄麻货种；港区外海为示意端点。",
+      "segments": [
+        [
+          [
+            20.5,
+            88.3
+          ],
+          [
+            15,
+            88.5
+          ],
+          [
+            7,
+            86
+          ],
+          [
+            -5,
+            82
+          ],
+          [
+            -17,
+            70
+          ],
+          [
+            -29,
+            49
+          ],
+          [
+            -36.5,
+            32
+          ],
+          [
+            -37,
+            20
+          ],
+          [
+            -35.8,
+            10
+          ],
+          [
+            -28,
+            -6
+          ],
+          [
+            -16,
+            -22
+          ],
+          [
+            -2,
+            -31
+          ],
+          [
+            16,
+            -32
+          ],
+          [
+            32,
+            -34
+          ],
+          [
+            41,
+            -32
+          ],
+          [
+            48,
+            -15
+          ],
+          [
+            54,
+            -16
+          ],
+          [
+            59,
+            -9
+          ],
+          [
+            60.2,
+            -4.4
+          ],
+          [
+            59.5,
+            -0.5
+          ],
+          [
+            57.1,
+            1.2
+          ],
+          [
+            56.35,
+            -2.05
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR145-JUTE-WC0853",
+        "LR145-JUTE-WC0857",
+        "LR145-JUTE-WC0909",
+        "LR145-JUTE-WC0862",
+        "LR145-JUTE-WC0777",
+        "LR145-JUTE-TOMLINSON",
+        "LR145-JUTE-ALI"
+      ],
+      "exploitation_mechanism": "东孟加拉小农种植黄麻，经多层收购商、河运与铁路进入集货和出口市场；加尔各答贸易商拥有较强议价能力。邓迪纺织厂以进口原黄麻生产麻袋和包装织物，海外需求和价格变化影响种植户收入。",
+      "note": "加尔各答至邓迪的原黄麻海运由多次抵港船档见证。1887年02月24日 Lochee：黄麻12,375包；1888年04月 County of Linlithgow：黄麻2,122 tons；1888年06月14日 Sierra Morena：黄麻货量未载；1889年05月10日 Dovenby Hall：黄麻1,998 tons；1893年03月06日 Benvenue：黄麻2,033 tons。货量为各船所载，tons沿用馆录单位。",
+      "observations": [
+        {
+          "year": 1887,
+          "vessel": "Lochee",
+          "source_id": "LR145-JUTE-WC0853",
+          "locator": "WC0853 馆藏说明；1887-02-24 自加尔各答抵邓迪，黄麻12,375包"
+        },
+        {
+          "year": 1888,
+          "vessel": "County of Linlithgow",
+          "source_id": "LR145-JUTE-WC0857",
+          "locator": "WC0857 馆藏说明；1888-04 自加尔各答抵邓迪，黄麻2,122 tons"
+        },
+        {
+          "year": 1888,
+          "vessel": "Sierra Morena",
+          "source_id": "LR145-JUTE-WC0909",
+          "locator": "WC0909 馆藏说明；1888-06-14 自加尔各答抵邓迪，黄麻货量未载"
+        },
+        {
+          "year": 1889,
+          "vessel": "Dovenby Hall",
+          "source_id": "LR145-JUTE-WC0862",
+          "locator": "WC0862 馆藏说明；1889-05-10 自加尔各答抵邓迪，黄麻1,998 tons"
+        },
+        {
+          "year": 1893,
+          "vessel": "Benvenue",
+          "source_id": "LR145-JUTE-WC0777",
+          "locator": "WC0777 馆藏说明；1893-03-06 自加尔各答抵邓迪，黄麻2,033 tons；抵达日期据Dundee Yearbook"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T20-INDIA-FISCAL-RAILWAY-RESOURCE-TRANSFER-1849-1899",
+          "section_id": "T20-14",
+          "year": 1888
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Named ports with offshore water cues. Indicative sailing-era sea corridor around southern Africa; intervening waters, including the approach to the North Sea, are schematic rather than documented courses or calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR145-JUTE-CHITTAGONG-DUNDEE",
+      "year": 1888,
+      "start_year": 1888,
+      "end_year": 1889,
+      "valid_years": [
+        1888,
+        1889
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "原黄麻外运｜吉大港 → 邓迪",
+      "date_label": "抵达邓迪记录：1888、1889年",
+      "coords": [
+        [
+          21,
+          91.1
+        ],
+        [
+          56.3,
+          -2
+        ]
+      ],
+      "endpoint_labels": [
+        "吉大港港区外海",
+        "邓迪泰河口外海"
+      ],
+      "endpoint_confidence": "邓迪Photopolis馆藏说明列明起运港、抵达邓迪和黄麻货种；港区外海为示意端点。",
+      "segments": [
+        [
+          [
+            21,
+            91.1
+          ],
+          [
+            16,
+            92
+          ],
+          [
+            8,
+            91
+          ],
+          [
+            -4,
+            86
+          ],
+          [
+            -18,
+            72
+          ],
+          [
+            -29.5,
+            52
+          ],
+          [
+            -38.5,
+            33
+          ],
+          [
+            -39,
+            20
+          ],
+          [
+            -36.8,
+            12
+          ],
+          [
+            -26,
+            -5
+          ],
+          [
+            -14,
+            -19
+          ],
+          [
+            3,
+            -18
+          ],
+          [
+            20,
+            -22
+          ],
+          [
+            35,
+            -22
+          ],
+          [
+            47,
+            -12
+          ],
+          [
+            49,
+            -6.5
+          ],
+          [
+            49.7,
+            -4.5
+          ],
+          [
+            50,
+            -1.7
+          ],
+          [
+            50.3,
+            0.1
+          ],
+          [
+            50.65,
+            1.1
+          ],
+          [
+            51.15,
+            1.55
+          ],
+          [
+            51.65,
+            1.6
+          ],
+          [
+            52.8,
+            2.4
+          ],
+          [
+            54.3,
+            1.5
+          ],
+          [
+            55.3,
+            0
+          ],
+          [
+            56.3,
+            -2
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR145-JUTE-WC0853",
+        "LR145-JUTE-WC0857",
+        "LR145-JUTE-WC0777",
+        "LR145-JUTE-WC0862",
+        "LR145-JUTE-WC0909",
+        "LR145-JUTE-TOMLINSON",
+        "LR145-JUTE-ALI"
+      ],
+      "exploitation_mechanism": "东孟加拉小农种植黄麻，经多层收购商、河运与铁路进入集货和出口市场；加尔各答贸易商拥有较强议价能力。邓迪纺织厂以进口原黄麻生产麻袋和包装织物，海外需求和价格变化影响种植户收入。",
+      "note": "吉大港至邓迪的原黄麻海运由多次抵港船档见证。1888年01月13日 Lochee：黄麻12,604包；1888年04月 Tilkhurst：黄麻1,527 tons；1888年04月 Loudon Hill：黄麻2,000 tons；1889年03月24日 Benvenue：黄麻2,032 tons；1889年05月13日 Madagascar：黄麻2,000 tons；1889年06月30日 Sierra Morena：黄麻货量未载。货量为各船所载，tons沿用馆录单位。",
+      "observations": [
+        {
+          "year": 1888,
+          "vessel": "Lochee",
+          "source_id": "LR145-JUTE-WC0853",
+          "locator": "WC0853 馆藏说明；1888-01-13 自吉大港抵邓迪，黄麻12,604包"
+        },
+        {
+          "year": 1888,
+          "vessel": "Tilkhurst",
+          "source_id": "LR145-JUTE-WC0857",
+          "locator": "WC0857 馆藏说明；1888-04 自吉大港抵邓迪，黄麻1,527 tons"
+        },
+        {
+          "year": 1888,
+          "vessel": "Loudon Hill",
+          "source_id": "LR145-JUTE-WC0857",
+          "locator": "WC0857 馆藏说明；1888-04 自吉大港抵邓迪，黄麻2,000 tons"
+        },
+        {
+          "year": 1889,
+          "vessel": "Benvenue",
+          "source_id": "LR145-JUTE-WC0777",
+          "locator": "WC0777 馆藏说明；1889-03-24 自吉大港抵邓迪，黄麻2,032 tons；抵达日期据Dundee Yearbook"
+        },
+        {
+          "year": 1889,
+          "vessel": "Madagascar",
+          "source_id": "LR145-JUTE-WC0862",
+          "locator": "WC0862 馆藏说明；1889-05-13 自吉大港抵邓迪，黄麻2,000 tons"
+        },
+        {
+          "year": 1889,
+          "vessel": "Sierra Morena",
+          "source_id": "LR145-JUTE-WC0909",
+          "locator": "WC0909 馆藏说明；1889-06-30 自吉大港抵邓迪，黄麻货量未载"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T20-INDIA-FISCAL-RAILWAY-RESOURCE-TRANSFER-1849-1899",
+          "section_id": "T20-14",
+          "year": 1888
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Named ports with offshore water cues. Indicative sailing-era sea corridor around southern Africa; intervening waters, including the approach to the North Sea, are schematic rather than documented courses or calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR145-JUTE-WC0857",
+      "publisher": "Leisure & Culture Dundee / Photopolis",
+      "title": "Three Ships in Dundee Harbour",
+      "url": "https://www.leisureandculturedundee.com/photopolis/three-ships-dundee-harbour",
+      "access": "WC0857 馆方图录说明：1888年4月三船抵邓迪，货种黄麻；Tilkhurst（原图题名误作Tickhurst）与Loudon Hill来自吉大港，County of Linlithgow来自加尔各答，分别记录1,527、2,000、2,122 tons货量。",
+      "label": "邓迪馆藏 WC0857｜Three Ships in Dundee Harbour"
+    },
+    {
+      "id": "LR145-JUTE-WC0862",
+      "publisher": "Leisure & Culture Dundee / Photopolis",
+      "title": "Dovenby Hall and Madagascar in Dundee Harbour",
+      "url": "https://www.leisureandculturedundee.com/photopolis/dovenby-hall-and-madagascar-dundee-harbour",
+      "access": "WC0862 馆方图录说明：1889年5月10日Dovenby Hall自加尔各答抵邓迪，1,998 tons黄麻；5月13日Madagascar自吉大港抵达，2,000 tons黄麻。",
+      "label": "邓迪馆藏 WC0862｜Dovenby Hall and Madagascar in Dundee Harbour"
+    },
+    {
+      "id": "LR145-JUTE-WC0853",
+      "publisher": "Leisure & Culture Dundee / Photopolis",
+      "title": "Lochee in Dundee Harbour",
+      "url": "https://www.leisureandculturedundee.com/photopolis/lochee-dundee-harbour",
+      "access": "WC0853 馆方引用Dundee Yearbook：1887年2月24日来自加尔各答，12,375 bales黄麻；1888年1月13日来自吉大港，12,604 bales。",
+      "label": "邓迪馆藏 WC0853｜Lochee in Dundee Harbour"
+    },
+    {
+      "id": "LR145-JUTE-WC0909",
+      "publisher": "Leisure & Culture Dundee / Photopolis",
+      "title": "Sierra Morena in Dundee Harbour",
+      "url": "https://www.leisureandculturedundee.com/photopolis/sierra-morena-dundee-harbour-0",
+      "access": "WC0909 馆方说明：1888年6月14日自加尔各答抵邓迪，1889年6月30日自吉大港抵达，两次均载黄麻；未列货量，船舶gross tonnage另属船舶指标。",
+      "label": "邓迪馆藏 WC0909｜Sierra Morena in Dundee Harbour"
+    },
+    {
+      "id": "LR145-JUTE-WC0777",
+      "publisher": "Leisure & Culture Dundee / Photopolis",
+      "title": "Benvenue in Dundee Docks",
+      "url": "https://www.leisureandculturedundee.com/photopolis/benvenue-dundee-docks",
+      "access": "WC0777 馆方引用Dundee Yearbook：1889年3月24日吉大港黄麻2,032 tons；1893年3月6日加尔各答黄麻2,033 tons。照片日期有疑问，抵达日期取年鉴记录。",
+      "label": "邓迪馆藏 WC0777｜Benvenue in Dundee Docks"
+    },
+    {
+      "id": "LR145-JUTE-TOMLINSON",
+      "publisher": "Commodities of Empire / Jim Tomlinson",
+      "title": "Supplying ‘Juteopolis’: Dundee and Bengal Jute, c.1850-1914 (Working Paper 31, 2020)",
+      "url": "https://commoditiesofempire.org.uk/publications/working-papers/working-paper-31/",
+      "access": "研究摘要：东孟加拉产黄麻、邓迪工业及世界包装需求；加尔各答商人市场力量与农户议价能力不对称。",
+      "label": "Jim Tomlinson｜邓迪与孟加拉黄麻贸易（2020）"
+    },
+    {
+      "id": "LR145-JUTE-ALI",
+      "publisher": "Princeton University Press / Tariq Omar Ali",
+      "title": "A Local History of Global Capital: Jute and Peasant Life in the Bengal Delta (2018)",
+      "url": "https://www.jstor.org/stable/j.ctv3hh4gq",
+      "access": "导论及第3章 The Spaces of Jute（pp.67–93）公开摘要：小农种植、河运铁路、多层中间商、集货分级与港口；晚19世纪农户收入与商品市场联系。",
+      "label": "Tariq Omar Ali｜孟加拉黄麻与农户生活（2018）"
+    }
+  ],
+  "article_sources": [
+    {
+      "id": "LR145-JUTE-WC0857",
+      "publisher": "Leisure & Culture Dundee / Photopolis",
+      "title": "Three Ships in Dundee Harbour",
+      "url": "https://www.leisureandculturedundee.com/photopolis/three-ships-dundee-harbour",
+      "access": "WC0857 馆方图录说明：1888年4月三船抵邓迪，货种黄麻；Tilkhurst（原图题名误作Tickhurst）与Loudon Hill来自吉大港，County of Linlithgow来自加尔各答，分别记录1,527、2,000、2,122 tons货量。",
+      "label": "邓迪馆藏 WC0857｜Three Ships in Dundee Harbour"
+    },
+    {
+      "id": "LR145-JUTE-WC0862",
+      "publisher": "Leisure & Culture Dundee / Photopolis",
+      "title": "Dovenby Hall and Madagascar in Dundee Harbour",
+      "url": "https://www.leisureandculturedundee.com/photopolis/dovenby-hall-and-madagascar-dundee-harbour",
+      "access": "WC0862 馆方图录说明：1889年5月10日Dovenby Hall自加尔各答抵邓迪，1,998 tons黄麻；5月13日Madagascar自吉大港抵达，2,000 tons黄麻。",
+      "label": "邓迪馆藏 WC0862｜Dovenby Hall and Madagascar in Dundee Harbour"
+    },
+    {
+      "id": "LR145-JUTE-WC0853",
+      "publisher": "Leisure & Culture Dundee / Photopolis",
+      "title": "Lochee in Dundee Harbour",
+      "url": "https://www.leisureandculturedundee.com/photopolis/lochee-dundee-harbour",
+      "access": "WC0853 馆方引用Dundee Yearbook：1887年2月24日来自加尔各答，12,375 bales黄麻；1888年1月13日来自吉大港，12,604 bales。",
+      "label": "邓迪馆藏 WC0853｜Lochee in Dundee Harbour"
+    },
+    {
+      "id": "LR145-JUTE-WC0909",
+      "publisher": "Leisure & Culture Dundee / Photopolis",
+      "title": "Sierra Morena in Dundee Harbour",
+      "url": "https://www.leisureandculturedundee.com/photopolis/sierra-morena-dundee-harbour-0",
+      "access": "WC0909 馆方说明：1888年6月14日自加尔各答抵邓迪，1889年6月30日自吉大港抵达，两次均载黄麻；未列货量，船舶gross tonnage另属船舶指标。",
+      "label": "邓迪馆藏 WC0909｜Sierra Morena in Dundee Harbour"
+    },
+    {
+      "id": "LR145-JUTE-WC0777",
+      "publisher": "Leisure & Culture Dundee / Photopolis",
+      "title": "Benvenue in Dundee Docks",
+      "url": "https://www.leisureandculturedundee.com/photopolis/benvenue-dundee-docks",
+      "access": "WC0777 馆方引用Dundee Yearbook：1889年3月24日吉大港黄麻2,032 tons；1893年3月6日加尔各答黄麻2,033 tons。照片日期有疑问，抵达日期取年鉴记录。",
+      "label": "邓迪馆藏 WC0777｜Benvenue in Dundee Docks"
+    },
+    {
+      "id": "LR145-JUTE-TOMLINSON",
+      "publisher": "Commodities of Empire / Jim Tomlinson",
+      "title": "Supplying ‘Juteopolis’: Dundee and Bengal Jute, c.1850-1914 (Working Paper 31, 2020)",
+      "url": "https://commoditiesofempire.org.uk/publications/working-papers/working-paper-31/",
+      "access": "研究摘要：东孟加拉产黄麻、邓迪工业及世界包装需求；加尔各答商人市场力量与农户议价能力不对称。",
+      "label": "Jim Tomlinson｜邓迪与孟加拉黄麻贸易（2020）"
+    },
+    {
+      "id": "LR145-JUTE-ALI",
+      "publisher": "Princeton University Press / Tariq Omar Ali",
+      "title": "A Local History of Global Capital: Jute and Peasant Life in the Bengal Delta (2018)",
+      "url": "https://www.jstor.org/stable/j.ctv3hh4gq",
+      "access": "导论及第3章 The Spaces of Jute（pp.67–93）公开摘要：小农种植、河运铁路、多层中间商、集货分级与港口；晚19世纪农户收入与商品市场联系。",
+      "label": "Tariq Omar Ali｜孟加拉黄麻与农户生活（2018）"
+    }
+  ],
+  "deltas": [
+    {
+      "section_id": "T20-14",
+      "source_keys": [
+        "LR145-JUTE-WC0857",
+        "LR145-JUTE-WC0862",
+        "LR145-JUTE-WC0853",
+        "LR145-JUTE-WC0909",
+        "LR145-JUTE-WC0777",
+        "LR145-JUTE-TOMLINSON",
+        "LR145-JUTE-ALI"
+      ],
+      "paragraphs": [
+        "同一时期，孟加拉原黄麻也进入英国工业。东孟加拉小农种植黄麻，经多层商贩收购、河运与铁路集货；加尔各答商人拥有较强议价能力，种植户收入随市场价格变化。邓迪工厂利用进口黄麻生产麻袋及包装织物，孟加拉本地手工业和加尔各答机器工厂也使用这种原料。邓迪馆藏记录显示，1888年4月从加尔各答抵达的County of Linlithgow载黄麻2,122 tons，从吉大港抵达的Tilkhurst和Loudon Hill分别载1,527及2,000 tons；1889年两港仍有黄麻船抵达。港口档案逐船保存包数或原载tons货量。"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "EDITOR145-BENGAL-JUTE-DUNDEE",
+      "section_id": "T20-14",
+      "claim": "1887—1893年加尔各答与吉大港输邓迪黄麻的十一船次；东孟加拉种植、商人议价与邓迪包装工业。",
+      "source_keys": [
+        "LR145-JUTE-WC0857",
+        "LR145-JUTE-WC0862",
+        "LR145-JUTE-WC0853",
+        "LR145-JUTE-WC0909",
+        "LR145-JUTE-WC0777",
+        "LR145-JUTE-TOMLINSON",
+        "LR145-JUTE-ALI"
+      ],
+      "verification_depth": "Photopolis WC0857、WC0862、WC0853、WC0909、WC0777馆藏原网页说明逐船核对；Lochee及Benvenue抵达日期据馆方引用Dundee Yearbook，照片日期与抵达日期分开。背景据Tomlinson工作论文及Ali专著公开摘要。"
+    }
+  ],
+  "records": [
+    {
+      "origin": "CALCUTTA",
+      "destination": "Dundee",
+      "arrival": "1887-02-24",
+      "year": 1887,
+      "vessel": "Lochee",
+      "ref": "WC0853",
+      "cargo": 12375,
+      "unit": "bales",
+      "commodity": "raw jute"
+    },
+    {
+      "origin": "CALCUTTA",
+      "destination": "Dundee",
+      "arrival": "1888-04",
+      "year": 1888,
+      "vessel": "County of Linlithgow",
+      "ref": "WC0857",
+      "cargo": 2122,
+      "unit": "tons",
+      "commodity": "raw jute"
+    },
+    {
+      "origin": "CALCUTTA",
+      "destination": "Dundee",
+      "arrival": "1888-06-14",
+      "year": 1888,
+      "vessel": "Sierra Morena",
+      "ref": "WC0909",
+      "cargo": null,
+      "unit": null,
+      "commodity": "raw jute"
+    },
+    {
+      "origin": "CALCUTTA",
+      "destination": "Dundee",
+      "arrival": "1889-05-10",
+      "year": 1889,
+      "vessel": "Dovenby Hall",
+      "ref": "WC0862",
+      "cargo": 1998,
+      "unit": "tons",
+      "commodity": "raw jute"
+    },
+    {
+      "origin": "CALCUTTA",
+      "destination": "Dundee",
+      "arrival": "1893-03-06",
+      "year": 1893,
+      "vessel": "Benvenue",
+      "ref": "WC0777",
+      "cargo": 2033,
+      "unit": "tons",
+      "commodity": "raw jute"
+    },
+    {
+      "origin": "CHITTAGONG",
+      "destination": "Dundee",
+      "arrival": "1888-01-13",
+      "year": 1888,
+      "vessel": "Lochee",
+      "ref": "WC0853",
+      "cargo": 12604,
+      "unit": "bales",
+      "commodity": "raw jute"
+    },
+    {
+      "origin": "CHITTAGONG",
+      "destination": "Dundee",
+      "arrival": "1888-04",
+      "year": 1888,
+      "vessel": "Tilkhurst",
+      "ref": "WC0857",
+      "cargo": 1527,
+      "unit": "tons",
+      "commodity": "raw jute"
+    },
+    {
+      "origin": "CHITTAGONG",
+      "destination": "Dundee",
+      "arrival": "1888-04",
+      "year": 1888,
+      "vessel": "Loudon Hill",
+      "ref": "WC0857",
+      "cargo": 2000,
+      "unit": "tons",
+      "commodity": "raw jute"
+    },
+    {
+      "origin": "CHITTAGONG",
+      "destination": "Dundee",
+      "arrival": "1889-03-24",
+      "year": 1889,
+      "vessel": "Benvenue",
+      "ref": "WC0777",
+      "cargo": 2032,
+      "unit": "tons",
+      "commodity": "raw jute"
+    },
+    {
+      "origin": "CHITTAGONG",
+      "destination": "Dundee",
+      "arrival": "1889-05-13",
+      "year": 1889,
+      "vessel": "Madagascar",
+      "ref": "WC0862",
+      "cargo": 2000,
+      "unit": "tons",
+      "commodity": "raw jute"
+    },
+    {
+      "origin": "CHITTAGONG",
+      "destination": "Dundee",
+      "arrival": "1889-06-30",
+      "year": 1889,
+      "vessel": "Sierra Morena",
+      "ref": "WC0909",
+      "cargo": null,
+      "unit": null,
+      "commodity": "raw jute"
+    }
+  ],
+  "old_active": {
+    "1887": [],
+    "1888": [],
+    "1889": [],
+    "1893": [
+      "LR140-CEYLON-AUSTRALIA"
+    ]
+  },
+  "origin_entries": [
+    {
+      "section": "T20-14",
+      "year": 1896,
+      "event": "E19-T20-1896-B74-E03",
+      "route_year": 1888
+    }
+  ],
+  "water_edges": 46
+}

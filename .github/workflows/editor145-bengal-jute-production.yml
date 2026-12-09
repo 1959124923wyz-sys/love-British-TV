@@ -1,0 +1,92 @@
+name: Editor145 Bengal jute production candidate
+on:
+  push:
+    branches: ['feat/editor145-bengal-jute-dundee-20261209']
+  pull_request:
+    paths:
+      - 'data/long-running-routes.json'
+      - 'data/stories/serial/e19-t20-india-fiscal-railway-resource-transfer-1849-1899.json'
+      - '.github/qa/editor145-bengal-jute-evidence.json'
+      - '.github/qa/*editor145_jute*'
+      - 'scripts/bengal_jute_release_expectations.cjs'
+      - '.github/workflows/editor145-bengal-jute-production.yml'
+permissions:
+  contents: read
+jobs:
+  exact-and-water:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: node .github/qa/test_editor145_bengal_jute_production.cjs
+      - run: node scripts/test_t20_fiscal_reader_edit.cjs && node scripts/test_19c_t19_t20_t31_t38.cjs && node scripts/test_serial_story_contract.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python .github/qa/audit_editor145_jute_water.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor145-jute-water
+          path: browser-smoke-results/editor145-jute-water.json
+  original-t20-reader:
+    needs: exact-and-water
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install selenium==4.28.1
+      - run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/jute-t20.log 2>&1 &
+          python scripts/browser_t20_fiscal_reader_edit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor145-jute-t20
+          path: browser-smoke-results/t20-fiscal-*.png
+  real-desktop:
+    needs: exact-and-water
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git worktree add --detach /tmp/editor145-jute-baseline 03a0e28f18b73fbf9bfaf272e48b209f75deddc3
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/editor145-jute-baseline >/tmp/editor145-jute-base.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$PWD" >/tmp/editor145-jute-production.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python .github/qa/browser_editor145_bengal_jute_production.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor145-jute-${{ matrix.device }}
+          path: browser-smoke-results/editor145-jute-*

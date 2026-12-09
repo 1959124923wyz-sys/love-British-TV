@@ -103,14 +103,19 @@ try:
  assert blob_sha((json.dumps(original,ensure_ascii=False,indent=2)+'\n').encode())=='f4b87488d8b475911358856085d941554f0d22d0'
  extra=cotton['article_sources']
  assert [s['id'] for s in extra]==['LR28-COTTON-1865-01-07','LR28-COTTON-1866-01-27','LR28-COTTON-DECCAN','LR28-COTTON-MILLS']
- assert a['sources']==original+extra
- assert len(links)==31+len(extra)
+ jute_raw=(root/'.github/qa/editor145-bengal-jute-evidence.json').read_bytes()
+ assert blob_sha(jute_raw)=='50cb1394222fede2256b06206c3abedf523b1192'
+ jute=json.loads(jute_raw)['article_sources']
+ assert [s['id'] for s in jute]==["LR145-JUTE-WC0857","LR145-JUTE-WC0862","LR145-JUTE-WC0853","LR145-JUTE-WC0909","LR145-JUTE-WC0777","LR145-JUTE-TOMLINSON","LR145-JUTE-ALI"]
+ assert a['sources']==original+extra+jute
+ assert len(links)==31+len(extra)+len(jute)
  assert [x.get_attribute('href') for x in links[:31]]==[s['url'] for s in original]
  assert [x.get_attribute('href') for x in links[31:33]]==[s['url'] for s in extra[:2]]
- assert [x.get_attribute('href') for x in links[33:]]==[s['url'] for s in extra[2:]]
+ assert [x.get_attribute('href') for x in links[33:35]]==[s['url'] for s in extra[2:]]
+ assert [x.get_attribute('href') for x in links[35:]]==[s['url'] for s in jute]
  assert [x.get_attribute('href') for x in links]==[s['url'] for s in a['sources']]
  assert all(x.get_attribute('target')=='_blank' for x in links)
- print('PASS 19 body anchors, 19 original sections, exact ordered 31 old sources + 2 Economist + 2 background sources, all external links, ordinary approved entry',flush=True)
+ print('PASS 19 body anchors, 19 original sections, exact ordered 31 old sources + 2 Economist + 2 background sources + 7 exact jute sources, all external links, ordinary approved entry',flush=True)
  # Exercise every link by real input; keyboard and pointer alternate.
  # For each mapped entry, confirm center modulo 360 and unchanged zoom.
  # For each unlocated entry, confirm only year changes and a text preview appears.
