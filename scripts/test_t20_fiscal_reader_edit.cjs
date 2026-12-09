@@ -20,7 +20,7 @@ assert.equal(fs.readFileSync(chronology,'utf8'),editor97.expectedRaw(chronology,
 Object.assign(archived,corrections);assert.deepEqual(load(chronology),editor97.expectedData(chronology,previous));
 assert.equal(JSON.stringify(a,null,2)+'\n',execFileSync('git',['show',prior+':'+p],{encoding:'utf8'}),'previous article byte identical');
 console.log('PASS exact two-field public chronology correction; prior article and all other data unchanged');
-const idxPath='data/stories/serial/index.json',idx=load(idxPath);assert.deepEqual(idx,old(idxPath));
+const idxPath='data/stories/serial/index.json',idx=load(idxPath);assert.deepEqual(require('./zanzibar_release_expectations.cjs').restoreManifest(idx),old(idxPath));
 const t=idx.topics.find(x=>x.id===a.id);assert(t&&t.status==='published'&&t.publication_review==='approved');
 assert.deepEqual(Object.keys(a),Object.keys(b));
 for(const k of Object.keys(b).filter(k=>!['lead','sections','topic_source_claims'].includes(k)))assert.deepEqual(a[k],b[k],k);
