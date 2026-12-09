@@ -1866,6 +1866,34 @@
       "title": "Keith Collier, 19th Century Salt Fish Markets, 1793–1850s",
       "url": "https://www.heritage.nf.ca/articles/economy/salt-fish-markets-1793.php",
       "access": "机构历史文章：糖园奴役劳动、廉价盐鱼需求与不同市场鱼货等级。"
+    },
+    {
+      "id": "LR128-BURMA-RICE-ADMIN1935-36",
+      "publisher": "Government of Burma / Myanmar Law Library",
+      "title": "Report on the Administration of Burma, 1935–36, p.86 §112",
+      "url": "https://www.myanmar-law-library.org/IMG/pdf/1935-36_report_on_the_administration_of_burma-2.pdf#page=108",
+      "access": "印86页第112段，1935–36年及括号内1934–35年对印度出口；段末明确为rice and paddy合计，原单位tons。档案全文文字可辨，原页图像请求失败。"
+    },
+    {
+      "id": "LR128-BURMA-RICE-LATHAM135",
+      "publisher": "A. J. H. Latham / Routledge",
+      "title": "The Rangoon Gazette and inter-Asian competition in the intra-Asian rice trade 1920–41, p.135",
+      "url": "https://www.researchgate.net/publication/365096886_The_Rangoon_Gazette_and_inter-Asian_competition_in_the_intra-Asian_rice_trade_1920-41",
+      "access": "印135页转引《Rangoon Gazette》1928-06-25第5页，英国1925–26、1926–27年所取缅甸米数量，原单位tons，千吨精度；已核公开章节全文，未直阅报纸原页。"
+    },
+    {
+      "id": "LR128-BURMA-RICE-LATHAM147-148",
+      "publisher": "A. J. H. Latham / Routledge",
+      "title": "The Rangoon Gazette and inter-Asian competition in the intra-Asian rice trade 1920–41, pp.147–148",
+      "url": "https://www.researchgate.net/publication/365096886_The_Rangoon_Gazette_and_inter-Asian_competition_in_the_intra-Asian_rice_trade_1920-41",
+      "access": "印147–148页转引《Rangoon Gazette》1937-04-05第19–21页，稻米出口调查报告，荷属东印度销售量与香港市场数量，1931–32及1935–36，原单位tons，千吨精度；未直阅报纸及调查报告原页。"
+    },
+    {
+      "id": "LR128-BURMA-RICE-MARKETS",
+      "publisher": "Cambridge University Press",
+      "title": "Ian Brown, Burma’s Economy in the Twentieth Century: The economy at the beginning of the twentieth century",
+      "url": "https://www.cambridge.org/core/books/abs/burmas-economy-in-the-twentieth-century/economy-at-the-beginning-of-the-twentieth-century/C71C501546FC6558BE477B9CB7B83030",
+      "access": "章节摘要：印度与锡兰粮食市场，东南亚矿业和种植园工人的稻米供给，欧洲加工和再出口。"
     }
   ],
   "routes": [
@@ -15228,6 +15256,714 @@
           ],
           "value": 67000,
           "unit": "cwts（发运约数）"
+        }
+      ]
+    },
+    {
+      "id": "LR128-BURMA-RICE-INDIA",
+      "year": 1935,
+      "start_year": 1935,
+      "end_year": 1936,
+      "valid_years": [
+        1935,
+        1936
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "稻米外运｜缅甸 → 英属印度",
+      "date_label": "1934–35年度、1935–36年度",
+      "coords": [
+        [
+          15.1,
+          94.7
+        ],
+        [
+          16.1,
+          83.8
+        ]
+      ],
+      "endpoint_labels": [
+        "缅甸南部海运出口区域外海",
+        "英属印度东岸外海（区域方向）"
+      ],
+      "endpoint_confidence": "殖民行政年报明确分列印度与外国出口，印度为区域市场。",
+      "segments": [
+        [
+          [
+            15.1,
+            94.7
+          ],
+          [
+            16.1,
+            90.7
+          ],
+          [
+            16.1,
+            86.5
+          ],
+          [
+            16.1,
+            83.8
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR128-BURMA-RICE-ADMIN1935-36",
+        "LR128-BURMA-RICE-MARKETS"
+      ],
+      "exploitation_mechanism": "三角洲小农依赖收获前借款，碾米商、经纪、出口商及航运公司分别经手加工与运输；市场价格下降时，农户售粮收入减少，抵押债务和土地止赎压力加重。",
+      "note": "1934—35年度输往印度2,199,679 tons，1935—36年度1,747,630 tons。原报告合计米与稻谷，以统计年度结束年显示。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T011-BURMA-RICE-LAND-REBELLION-1900-1937",
+          "section_id": "t011-1",
+          "year": 1935
+        },
+        {
+          "story_id": "E20-T011-BURMA-RICE-LAND-REBELLION-1900-1937",
+          "section_id": "t011-2",
+          "year": 1936
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore reference only, inferred water corridor. Different offshore anchors distinguish documented market directions, not loading ports or vessel tracks. UK Cape path is schematic; no intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Burma",
+          "scope": "region",
+          "label": "缅甸南部海运出口区域外海",
+          "coords": [
+            15.1,
+            94.7
+          ]
+        },
+        {
+          "name": "British India",
+          "scope": "region",
+          "label": "英属印度东岸外海（区域方向）",
+          "coords": [
+            16.1,
+            83.8
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1935,
+          "kind": "trade_exports",
+          "source_id": "LR128-BURMA-RICE-ADMIN1935-36",
+          "locator": "1934–35年度（结束年1935），印86页§112，对印度出口；rice and paddy合计",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "British India",
+              "scope": "region"
+            }
+          ],
+          "value": 2199679,
+          "unit": "tons（米与稻谷合计，出口）"
+        },
+        {
+          "year": 1936,
+          "kind": "trade_exports",
+          "source_id": "LR128-BURMA-RICE-ADMIN1935-36",
+          "locator": "1935–36年度（结束年1936），印86页§112，对印度出口；rice and paddy合计",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "British India",
+              "scope": "region"
+            }
+          ],
+          "value": 1747630,
+          "unit": "tons（米与稻谷合计，出口）"
+        }
+      ]
+    },
+    {
+      "id": "LR128-BURMA-RICE-UK",
+      "year": 1926,
+      "start_year": 1926,
+      "end_year": 1927,
+      "valid_years": [
+        1926,
+        1927
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "稻米外运｜缅甸 → 英国",
+      "date_label": "1925–26年度、1926–27年度",
+      "coords": [
+        [
+          14.8,
+          95
+        ],
+        [
+          50,
+          -6.5
+        ]
+      ],
+      "endpoint_labels": [
+        "缅甸南部海运出口区域外海",
+        "英国西南外海（区域方向）"
+      ],
+      "endpoint_confidence": "Latham转引同期报纸对缅甸米出口市场的分国报道，英国为区域市场。",
+      "segments": [
+        [
+          [
+            14.8,
+            95
+          ],
+          [
+            14.7,
+            90.5
+          ],
+          [
+            8,
+            89
+          ],
+          [
+            4,
+            88
+          ],
+          [
+            -4,
+            76
+          ],
+          [
+            -27,
+            55
+          ],
+          [
+            -34,
+            36
+          ],
+          [
+            -37,
+            23
+          ],
+          [
+            -37,
+            15
+          ],
+          [
+            -25,
+            5
+          ],
+          [
+            -10,
+            -7
+          ],
+          [
+            8,
+            -20
+          ],
+          [
+            25,
+            -25
+          ],
+          [
+            40,
+            -15
+          ],
+          [
+            48,
+            -9
+          ],
+          [
+            50,
+            -6.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR128-BURMA-RICE-LATHAM135",
+        "LR128-BURMA-RICE-MARKETS"
+      ],
+      "exploitation_mechanism": "三角洲小农依赖收获前借款，碾米商、经纪、出口商及航运公司分别经手加工与运输；市场价格下降时，农户售粮收入减少，抵押债务和土地止赎压力加重。",
+      "note": "1925—26年度英国所取缅甸米102,000 tons，1926—27年度77,000 tons。英国市场数量为原文千吨精度。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T011-BURMA-RICE-LAND-REBELLION-1900-1937",
+          "section_id": "t011-1",
+          "year": 1926
+        },
+        {
+          "story_id": "E20-T011-BURMA-RICE-LAND-REBELLION-1900-1937",
+          "section_id": "t011-2",
+          "year": 1927
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore reference only, inferred water corridor. Different offshore anchors distinguish documented market directions, not loading ports or vessel tracks. UK Cape path is schematic; no intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Burma",
+          "scope": "region",
+          "label": "缅甸南部海运出口区域外海",
+          "coords": [
+            14.8,
+            95
+          ]
+        },
+        {
+          "name": "United Kingdom",
+          "scope": "region",
+          "label": "英国西南外海（区域方向）",
+          "coords": [
+            50,
+            -6.5
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1926,
+          "kind": "trade_exports",
+          "source_id": "LR128-BURMA-RICE-LATHAM135",
+          "locator": "1925–26年度（结束年1926），Latham印135页，引1928-06-25《Rangoon Gazette》第5页，英国所取缅甸米",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 102000,
+          "unit": "tons（米，出口目的地数量；千吨精度）"
+        },
+        {
+          "year": 1927,
+          "kind": "trade_exports",
+          "source_id": "LR128-BURMA-RICE-LATHAM135",
+          "locator": "1926–27年度（结束年1927），Latham印135页，引1928-06-25《Rangoon Gazette》第5页，英国所取缅甸米",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 77000,
+          "unit": "tons（米，出口目的地数量；千吨精度）"
+        }
+      ]
+    },
+    {
+      "id": "LR128-BURMA-RICE-HONG-KONG",
+      "year": 1932,
+      "start_year": 1932,
+      "end_year": 1936,
+      "valid_years": [
+        1932,
+        1936
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "稻米外运｜缅甸 → 香港",
+      "date_label": "1931–32年度、1935–36年度",
+      "coords": [
+        [
+          14.7,
+          96.1
+        ],
+        [
+          21.9,
+          114.4
+        ]
+      ],
+      "endpoint_labels": [
+        "缅甸南部海运出口区域外海",
+        "香港南部外海（贸易区方向）"
+      ],
+      "endpoint_confidence": "Latham转引同期出口调查，记载缅甸米销往香港及其转口贸易变化。",
+      "segments": [
+        [
+          [
+            14.7,
+            96.1
+          ],
+          [
+            11.2,
+            97
+          ],
+          [
+            8.3,
+            97
+          ],
+          [
+            6.2,
+            96
+          ],
+          [
+            5.8,
+            98
+          ],
+          [
+            4.5,
+            99
+          ],
+          [
+            3.4,
+            100.4
+          ],
+          [
+            2.675,
+            101
+          ],
+          [
+            2.375,
+            101.5
+          ],
+          [
+            2.05,
+            102
+          ],
+          [
+            1.475,
+            102.8
+          ],
+          [
+            1.3,
+            103.2
+          ],
+          [
+            1.175,
+            103.5
+          ],
+          [
+            1.14,
+            103.65
+          ],
+          [
+            1.175,
+            103.8
+          ],
+          [
+            1.25,
+            104
+          ],
+          [
+            1.25,
+            104.2
+          ],
+          [
+            1.3,
+            104.4
+          ],
+          [
+            1.6,
+            104.7
+          ],
+          [
+            3,
+            105.6
+          ],
+          [
+            6,
+            106.5
+          ],
+          [
+            13,
+            113
+          ],
+          [
+            21.9,
+            114.4
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR128-BURMA-RICE-LATHAM147-148",
+        "LR128-BURMA-RICE-MARKETS"
+      ],
+      "exploitation_mechanism": "三角洲小农依赖收获前借款，碾米商、经纪、出口商及航运公司分别经手加工与运输；市场价格下降时，农户售粮收入减少，抵押债务和土地止赎压力加重。",
+      "note": "1931—32年度香港市场所取缅甸米60,000 tons，1935—36年度5,000 tons。香港转口角色减弱，部分米货改为直接销往中国沿海。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T011-BURMA-RICE-LAND-REBELLION-1900-1937",
+          "section_id": "t011-1",
+          "year": 1932
+        },
+        {
+          "story_id": "E20-T011-BURMA-RICE-LAND-REBELLION-1900-1937",
+          "section_id": "t011-2",
+          "year": 1936
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore reference only, inferred water corridor. Different offshore anchors distinguish documented market directions, not loading ports or vessel tracks. UK Cape path is schematic; no intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Burma",
+          "scope": "region",
+          "label": "缅甸南部海运出口区域外海",
+          "coords": [
+            14.7,
+            96.1
+          ]
+        },
+        {
+          "name": "Hong Kong",
+          "scope": "region",
+          "label": "香港南部外海（贸易区方向）",
+          "coords": [
+            21.9,
+            114.4
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1932,
+          "kind": "trade_exports",
+          "source_id": "LR128-BURMA-RICE-LATHAM147-148",
+          "locator": "1931–32年度（结束年1932），Latham印148页，引1937-04-05《Rangoon Gazette》第19–21页，缅甸米香港市场",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Hong Kong",
+              "scope": "region"
+            }
+          ],
+          "value": 60000,
+          "unit": "tons（米，香港市场数量；千吨精度）"
+        },
+        {
+          "year": 1936,
+          "kind": "trade_exports",
+          "source_id": "LR128-BURMA-RICE-LATHAM147-148",
+          "locator": "1935–36年度（结束年1936），Latham印148页，引1937-04-05《Rangoon Gazette》第19–21页，缅甸米香港市场",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Hong Kong",
+              "scope": "region"
+            }
+          ],
+          "value": 5000,
+          "unit": "tons（米，香港市场数量；千吨精度）"
+        }
+      ]
+    },
+    {
+      "id": "LR128-BURMA-RICE-DUTCH-EAST-INDIES",
+      "year": 1932,
+      "start_year": 1932,
+      "end_year": 1936,
+      "valid_years": [
+        1932,
+        1936
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "稻米外运｜缅甸 → 荷属东印度",
+      "date_label": "1931–32年度、1935–36年度",
+      "coords": [
+        [
+          14.9,
+          95.6
+        ],
+        [
+          1.8,
+          95
+        ]
+      ],
+      "endpoint_labels": [
+        "缅甸南部海运出口区域外海",
+        "荷属东印度西侧外海（区域方向）"
+      ],
+      "endpoint_confidence": "Latham转引同期出口调查分列荷属东印度销售量；区域数字未拆至岛屿或港口。",
+      "segments": [
+        [
+          [
+            14.9,
+            95.6
+          ],
+          [
+            10.5,
+            95.3
+          ],
+          [
+            7.5,
+            95.5
+          ],
+          [
+            5.9,
+            94.6
+          ],
+          [
+            2.8,
+            93.8
+          ],
+          [
+            1.8,
+            95
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR128-BURMA-RICE-LATHAM147-148",
+        "LR128-BURMA-RICE-MARKETS"
+      ],
+      "exploitation_mechanism": "三角洲小农依赖收获前借款，碾米商、经纪、出口商及航运公司分别经手加工与运输；市场价格下降时，农户售粮收入减少，抵押债务和土地止赎压力加重。",
+      "note": "1931—32年度缅甸米销往荷属东印度157,000 tons，1935—36年度79,000 tons。种植业萧条使需求下降，印度商人经手约三分之二的销售。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T011-BURMA-RICE-LAND-REBELLION-1900-1937",
+          "section_id": "t011-1",
+          "year": 1932
+        },
+        {
+          "story_id": "E20-T011-BURMA-RICE-LAND-REBELLION-1900-1937",
+          "section_id": "t011-2",
+          "year": 1936
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore reference only, inferred water corridor. Different offshore anchors distinguish documented market directions, not loading ports or vessel tracks. UK Cape path is schematic; no intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Burma",
+          "scope": "region",
+          "label": "缅甸南部海运出口区域外海",
+          "coords": [
+            14.9,
+            95.6
+          ]
+        },
+        {
+          "name": "Dutch East Indies",
+          "scope": "region",
+          "label": "荷属东印度西侧外海（区域方向）",
+          "coords": [
+            1.8,
+            95
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1932,
+          "kind": "trade_exports",
+          "source_id": "LR128-BURMA-RICE-LATHAM147-148",
+          "locator": "1931–32年度（结束年1932），Latham印147页，引1937-04-05《Rangoon Gazette》第19–21页，荷属东印度销售量",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Dutch East Indies",
+              "scope": "region"
+            }
+          ],
+          "value": 157000,
+          "unit": "tons（米，销售目的地数量；千吨精度）"
+        },
+        {
+          "year": 1936,
+          "kind": "trade_exports",
+          "source_id": "LR128-BURMA-RICE-LATHAM147-148",
+          "locator": "1935–36年度（结束年1936），Latham印147页，引1937-04-05《Rangoon Gazette》第19–21页，荷属东印度销售量",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Dutch East Indies",
+              "scope": "region"
+            }
+          ],
+          "value": 79000,
+          "unit": "tons（米，销售目的地数量；千吨精度）"
         }
       ]
     }
