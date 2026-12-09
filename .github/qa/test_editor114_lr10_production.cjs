@@ -13,7 +13,7 @@ const s=o.sections.find(s=>s.id===e.delta.section_id);
 s.paragraphs.push(...e.delta.append_paragraphs);s.source_keys.push(...e.delta.append_source_keys);
 o.sources.push(...e.delta.append_sources);o.topic_source_claims.push(claim);
 assert.deepEqual(art,o);
-assert.deepEqual(get('data/stories/serial/index.json'),old('data/stories/serial/index.json'));
+assert.deepEqual(require('../../scripts/zanzibar_release_expectations.cjs').restoreManifest(get('data/stories/serial/index.json')),old('data/stories/serial/index.json'));
 assert.deepEqual(route.valid_years,[1750,1764,1769]);assert.deepEqual(route.observations.map(x=>[x.year,x.vessel,x.source_id]),[[1750,'Black Prince','LR10-SV-17258'],[1764,'Royal Briton','LR10-SV-17563'],[1769,'Venus','LR10-SV-17713']]);
 assert.equal(e.ledger.voyage_records[1].report_date,'1765-01-22');assert.equal(e.ledger.voyage_records[1].embarkation_place_recorded,'Anomabu; New Calabar');
 assert(route.dash_only&&!route.territorial_claim&&route.no_intermediate_stops_implied&&route.area_sqkm===null);

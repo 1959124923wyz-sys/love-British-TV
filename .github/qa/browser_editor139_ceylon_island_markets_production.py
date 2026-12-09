@@ -129,7 +129,9 @@ with sync_playwright() as pw:
     assert article==json.loads(Path(f['article_file']).read_text(encoding='utf8'))
     assert restore_article(article)==ctx.request.get(base+f['article_file']).json()
     for oldfile in ('data/stories/serial/index.json','data/stories/serial/e19-ceylon-kandy-uva-resistance-1802-1818.json','data/stories/serial/e20-t010-ceylon-plantation-martial-law-1900-1948.json'):
-      assert ctx.request.get(new+oldfile).json()==ctx.request.get(base+oldfile).json()
+      from zanzibar_browser_expectations import restore_manifest
+      actual=ctx.request.get(new+oldfile).json()
+      assert (restore_manifest(actual) if oldfile=='data/stories/serial/index.json' else actual)==ctx.request.get(base+oldfile).json()
     for y in range(1889,1901):
       load(new,y)
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
