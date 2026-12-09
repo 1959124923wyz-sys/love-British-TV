@@ -316,4 +316,17 @@ def expected_approved_route_calendar(baseline):
                 if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     else:
         assert not any(s['id'] in {q['id'] for q in jm['sources']} for s in live['sources'])
+    zraw=Path('.github/qa/editor146-zanzibar-production-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(zraw)).encode()+b'\0'+zraw).hexdigest()=='f60fc5c7b7fd4a694b265e5b26334904d1838162'
+    z=json.loads(zraw);zids={r['id'] for r in z['routes']};active=[r for r in live['routes'] if r['id'] in zids]
+    if active:
+        assert active==z['routes']
+        assert [q for q in live['sources'] if q['id'] in {s['id'] for s in z['sources']}]==z['sources']
+        for route in active:
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    else:
+        assert not any(s['id'] in {q['id'] for q in z['sources']} for s in live['sources'])
     return expected

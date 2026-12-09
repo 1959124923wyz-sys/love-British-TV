@@ -147,7 +147,9 @@ with sync_playwright() as pw:
     old_active=[r for r in live['routes'] if 1927 in r['valid_years']]
     assert old_route in old_active and not any(r['id'] in ids for r in old_active)
     assert all(p.locator(f'#map [data-route-id="{r["id"]}"]').count()==1 for r in old_active)
-    print('PASS old active routes at 1927, no invented same-year clove overlap',flush=True)
+    hits,fr=simultaneous([old_route],1927)
+    pointer(hits[0]);selected(old_route['id'],1927)
+    print('PASS real old Malaya route pointer at 1927; no invented same-year clove overlap',flush=True)
     logs=[]
     for y in f['years']:
       active=[r for r in live['routes'] if y in r['valid_years']]
