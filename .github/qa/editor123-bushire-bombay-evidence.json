@@ -1,0 +1,277 @@
+{
+  "baseline": "a3559bd8796fb86c20af37e496cee0f748d47698",
+  "catalog_path": "data/long-running-routes.json",
+  "article_path": "data/stories/serial/e19-t24-aden-gulf-oman-persian-war-1809-1899.json",
+  "story_id": "E19-T24-ADEN-GULF-OMAN-PERSIAN-WAR-1809-1899",
+  "section_id": "T24-10",
+  "route_ids": [
+    "LR123-BUSHIRE-BOMBAY"
+  ],
+  "routes": [
+    {
+      "id": "LR123-BUSHIRE-BOMBAY",
+      "year": 1863,
+      "start_year": 1863,
+      "end_year": 1864,
+      "valid_years": [
+        1863,
+        1864
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "波斯湾贸易｜布什尔 → 孟买",
+      "date_label": "1862–63、1863–64贸易季（结束年）",
+      "coords": [
+        [
+          28.9,
+          50.55
+        ],
+        [
+          19.05,
+          72.25
+        ]
+      ],
+      "endpoint_labels": [
+        "布什尔港外海",
+        "孟买港外海"
+      ],
+      "endpoint_confidence": "佩利1864年统计明列布什尔至孟买出口；外海点为港口方向地理参照。",
+      "segments": [
+        [
+          [
+            28.9,
+            50.55
+          ],
+          [
+            27.8,
+            51.44
+          ],
+          [
+            26.45,
+            53.8
+          ],
+          [
+            26.45,
+            54.35
+          ],
+          [
+            26.43,
+            54.6
+          ],
+          [
+            26.44,
+            56.24
+          ],
+          [
+            26.44,
+            56.52
+          ],
+          [
+            25.16,
+            58
+          ],
+          [
+            24.7,
+            59
+          ],
+          [
+            22,
+            63
+          ],
+          [
+            19.5,
+            69
+          ],
+          [
+            19.05,
+            72.25
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR123-BUSHIRE-PELLY-F30",
+        "LR123-BUSHIRE-PELLY-1863",
+        "LR123-BUSHIRE-BOMBAY-1864"
+      ],
+      "exploitation_mechanism": "波斯商人组织产区货源、贸易与运输；孟买的商业需求联系印度与英国工业市场，英方凭1857年和约的最惠国商业待遇及驻扎官交涉扩大商业影响。布什尔仍属伊朗。",
+      "note": "1862—63贸易季（1862年10月至1863年5月）约10,000包棉花，1863—64贸易季（1863年10月至1864年5月）约40,000包。出口表还列丝、羊毛、鸦片、五倍子和马匹。两季为出口估计，棉花以原表 bales 计。",
+      "observations": [],
+      "related_event_ids": [
+        "E19-T24-1857-PARIS"
+      ],
+      "story_links": [
+        {
+          "story_id": "E19-T24-ADEN-GULF-OMAN-PERSIAN-WAR-1809-1899",
+          "section_id": "T24-10",
+          "year": 1864
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Modern offshore port cues and inferred water-only geometry; vertices and the strait are not historical ship positions or observed calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Bushire",
+          "scope": "port",
+          "label": "布什尔港外海",
+          "coords": [
+            28.9,
+            50.55
+          ]
+        },
+        {
+          "name": "Bombay",
+          "scope": "port",
+          "label": "孟买港外海",
+          "coords": [
+            19.05,
+            72.25
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1863,
+          "kind": "trade_exports",
+          "source_id": "LR123-BUSHIRE-PELLY-F30",
+          "locator": "Mss Eur F126/48 f.30，QDL 30r，1862年10月至1863年5月（结束年1863），棉花栏实际出口估计",
+          "endpoints": [
+            {
+              "name": "Bushire",
+              "scope": "port"
+            },
+            {
+              "name": "Bombay",
+              "scope": "port"
+            }
+          ],
+          "value": 10000,
+          "unit": "bales（棉花包，原表约数）"
+        },
+        {
+          "year": 1864,
+          "kind": "trade_exports",
+          "source_id": "LR123-BUSHIRE-PELLY-F30",
+          "locator": "Mss Eur F126/48 f.30，QDL 30r，1863年10月至1864年5月（结束年1864），棉花栏实际出口估计",
+          "endpoints": [
+            {
+              "name": "Bushire",
+              "scope": "port"
+            },
+            {
+              "name": "Bombay",
+              "scope": "port"
+            }
+          ],
+          "value": 40000,
+          "unit": "bales（棉花包，原表约数）"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR123-BUSHIRE-PELLY-F30",
+      "publisher": "英国图书馆／QDL",
+      "title": "Approximate statement of the principal exports from Bushire to Bombay (1864), Mss Eur F126/48, f.30",
+      "url": "https://www.qdl.qa/en/archive/81055/vdc_100022698109.0x00003c",
+      "access": "QDL 30r；档案目录及馆方原图已核。1862年10月至1863年5月、1863年10月至1864年5月棉花栏约10,000、40,000 bales；1864–65为预计。注B称200箱鸦片来自阿巴斯港，未用混港数量。",
+      "label": "英国图书馆／QDL｜Approximate statement of the principal exports from Bushire to Bombay (1864), Mss Eur F126/48, f.30"
+    },
+    {
+      "id": "LR123-BUSHIRE-PELLY-1863",
+      "publisher": "英国图书馆／QDL",
+      "title": "Pelly report No.67 (13 April 1863), Mss Eur F126/48, 6r, para.59",
+      "url": "https://qdl.qa/en/archive/81055/vdc_100022698109.0x00000c",
+      "access": "馆藏转录：美国内战刺激布什尔棉花交易，波斯内陆运输、港口装卸经营与英方驻扎官交涉；殖民官员观察及评价。",
+      "label": "英国图书馆／QDL｜Pelly report No.67 (13 April 1863), Mss Eur F126/48, 6r, para.59"
+    },
+    {
+      "id": "LR123-BUSHIRE-BOMBAY-1864",
+      "publisher": "英国图书馆／QDL",
+      "title": "Annual Report of the Administration of the Bombay Presidency for 1863–64, 180v",
+      "url": "https://www.qdl.qa/en/archive/81055/vdc_100139330383.0x00008b",
+      "access": "馆藏转录记布什尔与德黑兰电报线完成、波斯商人使用电报意愿增加及小麦和棉花大量装运；此处不另作港对港数量。",
+      "label": "英国图书馆／QDL｜Annual Report of the Administration of the Bombay Presidency for 1863–64, 180v"
+    }
+  ],
+  "article_sources": [
+    {
+      "id": "LR123-BUSHIRE-PELLY-F30",
+      "publisher": "英国图书馆／QDL",
+      "title": "Approximate statement of the principal exports from Bushire to Bombay (1864), Mss Eur F126/48, f.30",
+      "url": "https://www.qdl.qa/en/archive/81055/vdc_100022698109.0x00003c",
+      "access": "QDL 30r；档案目录及馆方原图已核。1862年10月至1863年5月、1863年10月至1864年5月棉花栏约10,000、40,000 bales；1864–65为预计。注B称200箱鸦片来自阿巴斯港，未用混港数量。",
+      "label": "英国图书馆／QDL｜Approximate statement of the principal exports from Bushire to Bombay (1864), Mss Eur F126/48, f.30"
+    },
+    {
+      "id": "LR123-BUSHIRE-PELLY-1863",
+      "publisher": "英国图书馆／QDL",
+      "title": "Pelly report No.67 (13 April 1863), Mss Eur F126/48, 6r, para.59",
+      "url": "https://qdl.qa/en/archive/81055/vdc_100022698109.0x00000c",
+      "access": "馆藏转录：美国内战刺激布什尔棉花交易，波斯内陆运输、港口装卸经营与英方驻扎官交涉；殖民官员观察及评价。",
+      "label": "英国图书馆／QDL｜Pelly report No.67 (13 April 1863), Mss Eur F126/48, 6r, para.59"
+    },
+    {
+      "id": "LR123-BUSHIRE-BOMBAY-1864",
+      "publisher": "英国图书馆／QDL",
+      "title": "Annual Report of the Administration of the Bombay Presidency for 1863–64, 180v",
+      "url": "https://www.qdl.qa/en/archive/81055/vdc_100139330383.0x00008b",
+      "access": "馆藏转录记布什尔与德黑兰电报线完成、波斯商人使用电报意愿增加及小麦和棉花大量装运；此处不另作港对港数量。",
+      "label": "英国图书馆／QDL｜Annual Report of the Administration of the Bombay Presidency for 1863–64, 180v"
+    }
+  ],
+  "deltas": [
+    {
+      "section_id": "T24-10",
+      "paragraphs": [
+        "美国内战期间，英国纺织工业寻找新的原棉来源，波斯棉花贸易随之扩大。英国驻波斯湾政治代表刘易斯·佩利在1864年编制的布什尔至孟买出口估计表中，记录1862年10月至1863年5月约10,000包棉花、1863年10月至1864年5月约40,000包棉花。表中还列有丝、羊毛、鸦片、五倍子及马匹等货物。这是按贸易季统计的主要出口，棉花包数沿用原表单位。",
+        "波斯商人组织内陆货源与海运交易，孟买市场的需求和价格影响产区的经营。1863—64年度孟买管区行政报告记载，布什尔至德黑兰的电报线已经完成，波斯商人愈益希望利用电报通信。英国商人依1857年巴黎和约获得最惠国待遇，驻波斯湾官员亦介入商业交涉；布什尔仍属伊朗，港口贸易与英国商业特权的扩展发生在伊朗主权之下。"
+      ],
+      "source_keys": [
+        "LR123-BUSHIRE-PELLY-F30",
+        "LR123-BUSHIRE-PELLY-1863",
+        "LR123-BUSHIRE-BOMBAY-1864"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "EDITOR123-BUSHIRE-BOMBAY-TRADE",
+      "section_id": "T24-10",
+      "claim": "布什尔至孟买两季主要出口、波斯商人和市场联系及英国最惠国商业待遇。",
+      "source_keys": [
+        "LR123-BUSHIRE-PELLY-F30",
+        "LR123-BUSHIRE-PELLY-1863",
+        "LR123-BUSHIRE-BOMBAY-1864",
+        "19C-T24-IRANICA",
+        "19C-T24-HERAT"
+      ],
+      "verification_depth": "英国图书馆 Mss Eur F126/48 f.30 QDL 30r 档案目录及馆方原图已核；1863报告6r与孟买行政报告180v转录辅助。仅两季实际出口估计，以结束年入图；第三季预计、阿巴斯港混入鸦片数和反向候选均不入图。",
+      "publication_approval": true
+    }
+  ],
+  "origin_entry": {
+    "year": 1857,
+    "event": "E19-T24-1857-PARIS"
+  },
+  "original_article_blob": "50d327b2a302c1dadf8074e9329cc793d9b37299",
+  "original_catalog_blob": "3c57f15227b5025b9f203411f9d54ec5a7742c9a",
+  "water_edges": 11,
+  "review_reference": "https://chatgpt.com/c/6b190e8e-c478-83ea-9e9f-d36fc2dce564?messageId=1f9fceee-e052-404e-b83c-483a5f8a6ece",
+  "review_limit": "任务转述总控8独审范围，未能读取独审原文或原规划编号；按74线内容排重，候选暂用LR123-BUSHIRE-BOMBAY。据业主转达的Dot独立逐格目视复核，30r馆方原图已核：https://iiif.qdl.qa/iiif/images/81055/vdc_100000001524.0x0003bb/Mss%20Eur%20F126_48_0059.jp2/full/,1200/0/default.jpg；1864–65预计50,000 bales与注B的200箱均不计入本线统计。保留Draft。"
+}

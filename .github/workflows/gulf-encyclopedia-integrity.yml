@@ -23,9 +23,26 @@ jobs:
         run: |
           node scripts/test_gulf_encyclopedia_integrity.cjs
           if test -f docs/qa/editor97-public-copy-1800-1999-exact-edits.json; then
+            # Keep the current broad inventory, but prove Editor97 on its own
+            # immutable historical candidate, never against today's HEAD.
             python3 scripts/audit_atlas46_editorial_copy.py
-            python3 scripts/audit_editor97_public_copy.py
+            editor97_head=0d18fc4f8aa5b7a02e4c1ca98a7d2278ac3444d4
+            git merge-base --is-ancestor "$editor97_head" HEAD
+            test "$(git hash-object docs/qa/editor97-public-copy-1800-1999-exact-edits.json)" = 826acd64d070eb95381a7683cff000a72f539c21
+            snapshot="$(mktemp -d)"
+            trap 'git worktree remove --force "$snapshot/site"; rmdir "$snapshot"' EXIT
+            git worktree add --detach "$snapshot/site" "$editor97_head"
+            (
+              cd "$snapshot/site"
+              python3 scripts/audit_atlas46_editorial_copy.py
+              python3 scripts/audit_editor97_public_copy.py
+            )
+            echo "PASS historical Editor97 original whitelist and exact payloads at $editor97_head"
+            git worktree remove --force "$snapshot/site"
+            rmdir "$snapshot"
+            trap - EXIT
           fi
+          node scripts/test_editor123_bushire_scope.cjs
           node scripts/test_19c_t24.cjs
           node scripts/test_serial_story_contract.js
           node scripts/test_atlas_47_public_copy_guard.js

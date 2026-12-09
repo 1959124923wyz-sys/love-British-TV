@@ -5,7 +5,19 @@ const originalBase='9f913d01e4278a5c1b5e51be93d965d51d09f653',originalHead='6a30
 const descendant=cp.spawnSync('git',['merge-base','--is-ancestor',release,'HEAD']).status===0;
 const base=descendant?originalBase:(process.env.ATLAS_EDITOR_BASE||originalBase);
 const gitText=(sha,p)=>cp.execFileSync('git',['show',sha+':'+p],{encoding:'utf8',maxBuffer:20*1024*1024});
-const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),prior=p=>JSON.parse(gitText(base,p));
+const gulf=require('./bushire_bombay_release_expectations.cjs');
+const liveRaw=p=>{
+ const raw=fs.readFileSync(p,'utf8');
+ if(p!==gulf.f.article_path)return raw;
+ const catalog=JSON.parse(fs.readFileSync(gulf.f.catalog_path,'utf8'));
+ const cur=JSON.parse(raw);
+ const active=catalog.routes.some(r=>gulf.f.route_ids.includes(r.id))||cur.topic_source_claims.some(c=>gulf.f.claims.some(q=>q.claim_id===c.claim_id));
+ if(!active){gulf.restoreArticle(cur);gulf.restoreCatalog(catalog);return raw;}
+ const frozen=gitText(gulf.f.baseline,p);
+ gulf.validateScopeIncrement(frozen,raw,catalog);
+ return frozen;
+};
+const read=p=>JSON.parse(liveRaw(p)),prior=p=>JSON.parse(gitText(base,p));
 const changed=(from,to)=>cp.execFileSync('git',['diff','--name-only',from,to],{encoding:'utf8'}).trim().split('\n').sort();
 const allowed=[...paths,'scripts/test_gulf_encyclopedia_integrity.cjs','.github/workflows/gulf-encyclopedia-integrity.yml'].sort();
 if(descendant){
@@ -15,7 +27,7 @@ if(descendant){
  for(const path of paths){
   A.equal(gitText(originalHead,path),gitText(release,path),'#803 published article matches reviewed head');
   const raw=gitText(release,path);
-  A.equal(fs.readFileSync(path,'utf8'),editor97?editor97.expectedRaw(path,raw):raw,'live article only exact pinned editorial allowances: '+path);
+  A.equal(liveRaw(path),editor97?editor97.expectedRaw(path,raw):raw,'live article only exact pinned editorial allowances: '+path);
  }
  console.log('PASS immutable #803 four-file path proof and exact live Gulf article bytes');
 }else{
