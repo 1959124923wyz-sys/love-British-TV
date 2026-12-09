@@ -107,10 +107,14 @@ with sync_playwright() as pw:
  try:
     load(base,1863);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1863);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    import hbc_fur_browser_expectations as hbc
+    live_raw=ctx.request.get(new+f['catalog_path']).json()
+    hbcids=hbc.checked_public_rows(after,live_raw)
+    after=[x for x in after if x['route']['id'] not in hbcids]
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     assert [x for x in after if x['route']['id'] not in ids]==before
     assert {x['route']['id'] for x in after if x['route']['id'] in ids}==ids
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live=hbc.restore_catalog(live_raw)
     assert len(oldcat['routes'])==63 and len(live['routes'])==65
     assert [r for r in live['routes'] if r['id'] not in ids]==oldcat['routes']
     assert [s for s in live['sources'] if s['id'] not in {q['id'] for q in f['sources']}]==oldcat['sources']
