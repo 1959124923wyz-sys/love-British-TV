@@ -399,7 +399,7 @@ def expected_approved_route_calendar(baseline):
     burma_path=Path('.github/qa/editor128-burma-rice-evidence.json')
     if burma_path.exists():
         burma_raw=burma_path.read_bytes()
-        assert hashlib.sha1(b'blob '+str(len(burma_raw)).encode()+b'\0'+burma_raw).hexdigest()=='0169b1f16f7fcd0337f0fd76698b3ed95a05db0c'
+        assert hashlib.sha1(b'blob '+str(len(burma_raw)).encode()+b'\0'+burma_raw).hexdigest()=='733df4b64370af4ba920f6f598a8bd8b2623eaa9'
         burma=json.loads(burma_raw);active=[r for r in live['routes'] if r['id'] in burma['route_ids']]
         if active:
             assert active==burma['routes']
