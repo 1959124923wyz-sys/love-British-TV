@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),h=require('../../scripts/ryan_markets_release_expectations.cjs'),f=h.f;
-const before=cp.execFileSync('git',['show',f.baseline+':'+f.article_path],{encoding:'utf8',maxBuffer:32*1024*1024}),raw=fs.readFileSync(f.article_path,'utf8'),catalog=JSON.parse(fs.readFileSync(f.catalog_path,'utf8')),article=JSON.parse(raw),fmt=x=>JSON.stringify(x,null,2)+'\n',section=x=>x.sections.find(s=>s.id===f.section_id);
+const before=cp.execFileSync('git',['show',f.baseline+':'+f.article_path],{encoding:'utf8',maxBuffer:32*1024*1024}),raw=fs.readFileSync(f.article_path,'utf8'),catalog=require('../../scripts/burma_rice_release_expectations.cjs').restoreCatalog(JSON.parse(fs.readFileSync(f.catalog_path,'utf8'))),article=JSON.parse(raw),fmt=x=>JSON.stringify(x,null,2)+'\n',section=x=>x.sections.find(s=>s.id===f.section_id);
 h.validateScopeIncrement(before,raw,catalog);
 const paths=['app.js',f.article_path,'data/unreviewed.json'];assert.deepEqual(h.checkedScopePaths(paths,f.baseline),['app.js','data/unreviewed.json']);assert.deepEqual(paths,['app.js',f.article_path,'data/unreviewed.json']);assert.deepEqual(h.checkedScopePaths(['data/unreviewed.json'],f.baseline),['data/unreviewed.json']);assert.throws(()=>h.checkedScopePaths([f.article_path,f.article_path],f.baseline));
 let n=0;
