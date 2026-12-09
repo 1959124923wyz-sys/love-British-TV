@@ -26,6 +26,7 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - run: node scripts/editor148_published_legacy_deltas.cjs
       - run: node .github/qa/test_editor147_logwood_production.cjs
       - run: node .github/qa/test_long_route_contract.cjs && node scripts/test_19c_t04_t06.cjs && node scripts/test_serial_story_contract.js
       - run: node .github/qa/test_editor123_bushire_bombay_production.cjs && node .github/qa/test_editor128_burma_rice_production.cjs && node .github/qa/test_editor128_ryan_markets_production.cjs && node .github/qa/test_editor128_ryan_scope.cjs

@@ -17,7 +17,7 @@ const items=[
  ['data/stories/serial/chronology-1970-1979.json','R29-1973-NORDVAER-PEROS-BANHOS-PORT-LOUIS',1973,1,'E20-T066-CHAGOS-FORCED-DISPLACEMENT-1964-1998',['E20-T066-LAST73','E20-T066-RESIST73'],[[-5.33333,71.85],[-20.1619444,57.4988889]],['4月27日','拒绝下船','5月26日','6月13日','当事方']]
 ];
 const index='data/stories/serial/index.json',idx=read(index);
-assert.deepEqual(idx,old(index),'shared registry/approval unchanged');
+assert.deepEqual(JSON.parse(require('./editor148_published_legacy_deltas.cjs').restore907(index,gitText(base,index),fs.readFileSync(index,'utf8'))),old(index),'shared registry/approval unchanged except exact published #907 delta');
 for(const [path,id,year,sourceAdd,story,events,coords,facts] of items){
  const o=old(path),n=read(path),r=n.routes.at(-1);
  // Only the two explicitly approved literal replacements on this single event may
