@@ -1,0 +1,498 @@
+{
+  "schema": "research-only-raw-sugar-evidence-v1",
+  "status": "research_only_not_map_eligible",
+  "baseline": "ccaf2a75f25bea3210139dadc28856121376e00e",
+  "baseline_catalog_blob": "8fbe897660e8045d5765ad8a1a2801e53f478297",
+  "baseline_route_count": 85,
+  "preserved_route_ids": [
+    "LR143-GUIANA-CANADA-SUGAR",
+    "LR143-BARBADOS-CANADA-SUGAR",
+    "LR143-JAMAICA-CANADA-SUGAR",
+    "LR143-TRINIDAD-TOBAGO-CANADA-SUGAR"
+  ],
+  "baseline_article_blobs": {
+    "e20-t064-mauritius-sugar-land-indenture-1900-1968.json": "d9ae3bbef4dfbda08b3ce29a3dce462bd01b4069",
+    "e20-t069-guiana-sugar-land-1900-1966.json": "082ed0192c679e0b75d65257ca4b39c29cca229f"
+  },
+  "original_catalog_record": "https://publications.gc.ca/site/eng/9.831794/publication.html",
+  "original_scan_review": {
+    "status": "blocked",
+    "attempts": [
+      "official PDF direct open and screenshot on PDF51/43/45",
+      "official alternate www and cloud hosts",
+      "direct download"
+    ],
+    "note": "indexed transcription and arithmetic only; no image claimed; no local facsimile stored",
+    "required": "Visually verify ten cells, 1926 full column and printed page 17/18 text; do not assign production valid_years before review."
+  },
+  "sources": [
+    {
+      "id": "LR143-UK-RAW-SUGAR-1935-P21",
+      "publisher": "Canada Dominion Bureau of Statistics / Government of Canada Publications",
+      "title": "The sugar industry in Canada with special reference to Empire trade (1935), printed p.21",
+      "url": "https://publications.gc.ca/collections/collection_2017/statcan/CS32-D-63-1935-eng.pdf#page=51",
+      "locator": "印21 / PDF51，Imports of Raw Sugar into the United Kingdom，Mauritius、British Guiana 两行，1926–1930各栏；印22 / PDF53 脚注引 The Sugar Federation of the British Empire, Memorandum on Empire Sugar, July 1932",
+      "verification": "official indexed text retrieved; screenshot and direct PDF retrieval failed; ten values not visually certified; 1926 subtotal mismatch"
+    },
+    {
+      "id": "LR143-UK-RAW-SUGAR-1935-P17",
+      "publisher": "Canada Dominion Bureau of Statistics",
+      "title": "The sugar industry in Canada with special reference to Empire trade (1935), printed p.17",
+      "url": "https://publications.gc.ca/collections/collection_2017/statcan/CS32-D-63-1935-eng.pdf#page=43",
+      "locator": "印17 / PDF43，Mauritius 与 British Guiana 条目",
+      "verification": "official indexed text retrieved; original scan not opened; context only"
+    },
+    {
+      "id": "LR143-UK-RAW-SUGAR-1935-P18",
+      "publisher": "Canada Dominion Bureau of Statistics",
+      "title": "The sugar industry in Canada with special reference to Empire trade (1935), printed p.18",
+      "url": "https://publications.gc.ca/collections/collection_2017/statcan/CS32-D-63-1935-eng.pdf#page=45",
+      "locator": "印18 / PDF45，British Guiana 条目续",
+      "verification": "official indexed text retrieved; original scan not opened; context only"
+    },
+    {
+      "id": "LR143-UK-SUGAR-HC1946-DEC03",
+      "publisher": "UK Parliament / Hansard",
+      "title": "Sugar Imports, 3 December 1946",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/1946/dec/03/sugar-imports",
+      "locator": "HC Deb vol 431 cc36–38W, question 81 and footnote (b)",
+      "verification": "official parliamentary full text read; corroboration separate from 1926–30"
+    },
+    {
+      "id": "LR143-UK-SUGAR-HC1946-FEB20",
+      "publisher": "UK Parliament / Hansard",
+      "title": "Empire Sugar, 20 February 1946",
+      "url": "https://hansard.parliament.uk/Commons/1946-02-20/debates/458ee7d5-4cf6-4aa4-adf1-a78d44bc2d2d/EmpireSugar",
+      "locator": "Mr Gammans / Sir B. Smith, 1937 imports and 1945 diversion",
+      "verification": "official parliamentary full text read; Guiana aggregated with British West Indies; no new raw-sugar year"
+    },
+    {
+      "id": "LR143-SUGAR-HC1930-PREFERENCES",
+      "publisher": "UK Parliament / Hansard",
+      "title": "West Indies And Canada (Preferences), 3 December 1930",
+      "url": "https://hansard.parliament.uk/Commons/1930-12-03/debates/6ece890a-c707-4be4-87c3-4c5eb2c4b57c/WestIndiesAndCanada%28Preferences%29",
+      "locator": "reciprocal tariff agreements 1912, revised 1920 and 1925",
+      "verification": "official parliamentary indexed answer read"
+    },
+    {
+      "id": "LR143-SUGAR-HL1930-DEPRESSION",
+      "publisher": "UK Parliament / Hansard",
+      "title": "West Indian Sugar Industry, 30 July 1930",
+      "url": "https://api.parliament.uk/historic-hansard/lords/1930/jul/30/west-indian-sugar-industry",
+      "locator": "debate on sugar price and wages, Mauritius wage cuts and Guiana concerns reportedly operating at a loss",
+      "verification": "official indexed debate; attributed claims, not audited firm profits"
+    }
+  ],
+  "candidate_series": [
+    {
+      "proposed_id": "LR143-MAURITIUS-UK-RAW-SUGAR",
+      "origin": "Mauritius",
+      "origin_cn": "毛里求斯",
+      "scope": "island",
+      "destination": "United Kingdom",
+      "destination_scope": "region",
+      "topic": "E20-T064-MAURITIUS-SUGAR-LAND-INDENTURE-1900-1968",
+      "sections": [
+        "e20-t064-2",
+        "e20-t064-8"
+      ],
+      "values": [
+        "203.9",
+        "192.6",
+        "184.1",
+        "275.0",
+        "136.0"
+      ],
+      "proposed_years": [
+        1926,
+        1927,
+        1928,
+        1929,
+        1930
+      ],
+      "production_valid_years": [],
+      "map_eligible": false,
+      "evidence_kind": "annual_directional_records_candidate",
+      "records": [
+        {
+          "year": 1926,
+          "kind": "trade_imports",
+          "value": 203.9,
+          "original_cell": "203.9",
+          "unit": "千英吨（1000 long tons，原表一位小数）",
+          "source_id": "LR143-UK-RAW-SUGAR-1935-P21",
+          "locator": "印21 / PDF51，Mauritius行，1926栏",
+          "verification": "indexed_text_column_mismatch"
+        },
+        {
+          "year": 1927,
+          "kind": "trade_imports",
+          "value": 192.6,
+          "original_cell": "192.6",
+          "unit": "千英吨（1000 long tons，原表一位小数）",
+          "source_id": "LR143-UK-RAW-SUGAR-1935-P21",
+          "locator": "印21 / PDF51，Mauritius行，1927栏",
+          "verification": "indexed_text_column_reconciled_not_visual"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_imports",
+          "value": 184.1,
+          "original_cell": "184.1",
+          "unit": "千英吨（1000 long tons，原表一位小数）",
+          "source_id": "LR143-UK-RAW-SUGAR-1935-P21",
+          "locator": "印21 / PDF51，Mauritius行，1928栏",
+          "verification": "indexed_text_column_reconciled_not_visual"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_imports",
+          "value": 275,
+          "original_cell": "275.0",
+          "unit": "千英吨（1000 long tons，原表一位小数）",
+          "source_id": "LR143-UK-RAW-SUGAR-1935-P21",
+          "locator": "印21 / PDF51，Mauritius行，1929栏",
+          "verification": "indexed_text_column_reconciled_not_visual"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_imports",
+          "value": 136,
+          "original_cell": "136.0",
+          "unit": "千英吨（1000 long tons，原表一位小数）",
+          "source_id": "LR143-UK-RAW-SUGAR-1935-P21",
+          "locator": "印21 / PDF51，Mauritius行，1930栏",
+          "verification": "indexed_text_column_reconciled_not_visual"
+        }
+      ],
+      "geography_note": "区域方向；不指定单港、船舶、实际航迹或中间停靠；不提供生产几何"
+    },
+    {
+      "proposed_id": "LR143-GUIANA-UK-RAW-SUGAR",
+      "origin": "British Guiana",
+      "origin_cn": "英属圭亚那",
+      "scope": "region",
+      "destination": "United Kingdom",
+      "destination_scope": "region",
+      "topic": "E20-T069-GUIANA-SUGAR-LAND-1900-1966",
+      "sections": [
+        "e20-t069-1",
+        "e20-t069-6"
+      ],
+      "values": [
+        "34.0",
+        "31.9",
+        "47.5",
+        "23.9",
+        "33.5"
+      ],
+      "proposed_years": [
+        1926,
+        1927,
+        1928,
+        1929,
+        1930
+      ],
+      "production_valid_years": [],
+      "map_eligible": false,
+      "evidence_kind": "annual_directional_records_candidate",
+      "records": [
+        {
+          "year": 1926,
+          "kind": "trade_imports",
+          "value": 34,
+          "original_cell": "34.0",
+          "unit": "千英吨（1000 long tons，原表一位小数）",
+          "source_id": "LR143-UK-RAW-SUGAR-1935-P21",
+          "locator": "印21 / PDF51，British Guiana行，1926栏",
+          "verification": "indexed_text_column_mismatch"
+        },
+        {
+          "year": 1927,
+          "kind": "trade_imports",
+          "value": 31.9,
+          "original_cell": "31.9",
+          "unit": "千英吨（1000 long tons，原表一位小数）",
+          "source_id": "LR143-UK-RAW-SUGAR-1935-P21",
+          "locator": "印21 / PDF51，British Guiana行，1927栏",
+          "verification": "indexed_text_column_reconciled_not_visual"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_imports",
+          "value": 47.5,
+          "original_cell": "47.5",
+          "unit": "千英吨（1000 long tons，原表一位小数）",
+          "source_id": "LR143-UK-RAW-SUGAR-1935-P21",
+          "locator": "印21 / PDF51，British Guiana行，1928栏",
+          "verification": "indexed_text_column_reconciled_not_visual"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_imports",
+          "value": 23.9,
+          "original_cell": "23.9",
+          "unit": "千英吨（1000 long tons，原表一位小数）",
+          "source_id": "LR143-UK-RAW-SUGAR-1935-P21",
+          "locator": "印21 / PDF51，British Guiana行，1929栏",
+          "verification": "indexed_text_column_reconciled_not_visual"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_imports",
+          "value": 33.5,
+          "original_cell": "33.5",
+          "unit": "千英吨（1000 long tons，原表一位小数）",
+          "source_id": "LR143-UK-RAW-SUGAR-1935-P21",
+          "locator": "印21 / PDF51，British Guiana行，1930栏",
+          "verification": "indexed_text_column_reconciled_not_visual"
+        }
+      ],
+      "geography_note": "区域方向；不指定单港、船舶、实际航迹或中间停靠；不提供生产几何"
+    }
+  ],
+  "column_audit": {
+    "unit": "1000 long tons",
+    "rows": [
+      [
+        "Australia",
+        [
+          "151.3",
+          "83.3",
+          "151.4",
+          "212.0",
+          "186.3"
+        ]
+      ],
+      [
+        "British Guiana",
+        [
+          "34.0",
+          "31.9",
+          "47.5",
+          "23.9",
+          "33.5"
+        ]
+      ],
+      [
+        "British West Indies",
+        [
+          "64.8",
+          "60.4",
+          "90.9",
+          "68.5",
+          "47.4"
+        ]
+      ],
+      [
+        "Fiji",
+        [
+          "-",
+          "-",
+          "6.9",
+          "26.8",
+          "32.6"
+        ]
+      ],
+      [
+        "Mauritius",
+        [
+          "203.9",
+          "192.6",
+          "184.1",
+          "275.0",
+          "136.0"
+        ]
+      ],
+      [
+        "Union of South Africa",
+        [
+          "58.0",
+          "43.9",
+          "71.5",
+          "96.8",
+          "107.4"
+        ]
+      ],
+      [
+        "Other British Countries",
+        [
+          "1.9",
+          "0.4",
+          "0.3",
+          "-",
+          "-"
+        ]
+      ]
+    ],
+    "checks": [
+      {
+        "year": 1926,
+        "reported": "511.9",
+        "sum": "513.9",
+        "difference": "2.0",
+        "status": "unresolved_transcription_or_original_total_discrepancy"
+      },
+      {
+        "year": 1927,
+        "reported": "412.5",
+        "sum": "412.5",
+        "difference": "0.0",
+        "status": "arithmetically_consistent_not_visual"
+      },
+      {
+        "year": 1928,
+        "reported": "552.6",
+        "sum": "552.6",
+        "difference": "0.0",
+        "status": "arithmetically_consistent_not_visual"
+      },
+      {
+        "year": 1929,
+        "reported": "703.0",
+        "sum": "703.0",
+        "difference": "0.0",
+        "status": "arithmetically_consistent_not_visual"
+      },
+      {
+        "year": 1930,
+        "reported": "543.2",
+        "sum": "543.2",
+        "difference": "0.0",
+        "status": "arithmetically_consistent_not_visual"
+      }
+    ]
+  },
+  "background_unverified_image": {
+    "mauritius": {
+      "period": "1925–1929",
+      "annual_average_total_exports_approx_long_tons": 216000,
+      "uk_share": "over 90 percent",
+      "source": "LR143-UK-RAW-SUGAR-1935-P17"
+    },
+    "guiana": {
+      "year": 1930,
+      "unrefined_export_reported_tons": 110408,
+      "reexports_tons": 234,
+      "domestic_exports_to_canada_tons": 85929,
+      "domestic_exports_to_uk_tons": 24157,
+      "following_sentence_canada_exports_1930_tons": 86097,
+      "conflict": "85,929 vs 86,097 Canada figures; no choice until scan; total/export/re-export semantics also pending",
+      "source": "LR143-UK-RAW-SUGAR-1935-P17"
+    },
+    "uk": {
+      "year": 1930,
+      "raw_imports_for_refining_share_of_consumption_approx_percent": 77,
+      "source": "LR143-UK-RAW-SUGAR-1935-P21"
+    }
+  },
+  "independent_hansard": {
+    "source": "LR143-UK-SUGAR-HC1946-DEC03",
+    "unit": "thousand cwts (英担)",
+    "records": [
+      {
+        "origin": "Mauritius",
+        "year": 1920,
+        "total_domestic_exports": 3592,
+        "to_uk": 2681,
+        "percent": 75,
+        "kind": "trade_exports"
+      },
+      {
+        "origin": "Mauritius",
+        "year": 1937,
+        "total_domestic_exports": 6161,
+        "to_uk": 5702,
+        "percent": 93,
+        "kind": "trade_exports"
+      },
+      {
+        "origin": "British Guiana",
+        "year": 1920,
+        "total_domestic_exports": 1675,
+        "to_uk": 377,
+        "percent": 23,
+        "kind": "trade_imports",
+        "footnote": "UK unrefined import returns substituted for unavailable colony exports to UK; ratio mixed statistical bases"
+      },
+      {
+        "origin": "British Guiana",
+        "year": 1937,
+        "total_domestic_exports": 3631,
+        "to_uk": 1363,
+        "percent": 38,
+        "kind": "trade_exports"
+      }
+    ],
+    "note": "general sugar trade except explicit 1920 Guiana raw sugar import substitute; not appended to raw sugar series"
+  },
+  "drafts_ready": [
+    {
+      "section_id": "e20-t064-2",
+      "status": "ready_independent_hansard_only",
+      "source_ids": [
+        "LR143-UK-SUGAR-HC1946-DEC03",
+        "E20-T064-SRC-LAND",
+        "E20-T064-SRC-LAW"
+      ],
+      "paragraphs": [
+        "毛里求斯糖业的土地经营与海外市场紧密相连。英国议会1946年公布的回溯统计显示，1920年毛里求斯本地糖出口为3,592千英担，其中2,681千英担输往英国，占75%；1937年分别为6,161千英担和5,702千英担，占93%。大园主、独立蔗农与佃农都依赖甘蔗进入糖厂和糖货获得销路，但拥有土地、取得信贷及参与分成的条件不同。"
+      ]
+    },
+    {
+      "section_id": "e20-t064-8",
+      "status": "ready_independent_hansard_only",
+      "source_ids": [
+        "LR143-UK-SUGAR-HC1946-FEB20",
+        "E20-T064-SRC-SUGAR",
+        "E20-T064-SRC-WAGE"
+      ],
+      "paragraphs": [
+        "英国的采购和实际运输在战时可以分开。英国食品部1946年2月说明，1945年购入的毛里求斯糖货因航运安排调拨到其他供给地区。战后采购价的分配涉及糖厂设备、生产者收入、工人工资和福利。1950年议会答复列出毛里求斯成年男性各工级平均最低日工资：1948年11月为3先令8便士，1949年为4先令1便士，1950年为4先令2便士；同一答复列出榨季约5.8万人受雇、淡季约5.1万人。每英担原糖采购价与日工资是不同的收入环节，季节性就业还影响家庭全年所得。"
+      ]
+    },
+    {
+      "section_id": "e20-t069-1",
+      "status": "ready_independent_hansard_only",
+      "source_ids": [
+        "LR143-UK-SUGAR-HC1946-DEC03",
+        "LR143-SUGAR-HC1930-PREFERENCES",
+        "E20-T069-SRC-STATE"
+      ],
+      "paragraphs": [
+        "英属圭亚那的糖园面向多个帝国市场。英国议会1946年回溯统计显示，1937年当地本地糖出口共3,631千英担，其中1,363千英担输往英国，占38%。加拿大与英属西印度的贸易优惠安排也影响糖货销路。拥有土地、糖厂与销售渠道的庄园经营者可以取得糖货销售收入，同时承担价格波动和经营成本；当地雇工主要从劳动报酬和自家耕作取得生计。"
+      ]
+    },
+    {
+      "section_id": "e20-t069-6",
+      "status": "ready_independent_hansard_only",
+      "source_ids": [
+        "LR143-UK-SUGAR-HC1946-DEC03",
+        "E20-T069-SRC-WAGE46",
+        "E20-T069-SRC-WAGE44"
+      ],
+      "paragraphs": [
+        "1937年殖民地输英糖出口与全地区供出口糖产量是两个统计项目。1946年12月18日的英国议会答复还记载，住在糖园的家庭通常获配庄园内的小地块，许多非住园家庭拥有或租用土地种植食物；政府为土地安置购入一处可供150户家庭使用的庄园。不同工类每周平均工作3.5至5.5天。糖货采购价能否转化为足够的家庭收入，取决于工资水平、实际就业天数及取得耕地的条件。"
+      ]
+    }
+  ],
+  "drafts_pending_image": [
+    {
+      "section_id": "e20-t064-2",
+      "source_ids": [
+        "LR143-UK-RAW-SUGAR-1935-P21",
+        "LR143-UK-RAW-SUGAR-1935-P17"
+      ],
+      "paragraph": "1926至1930年，英国按来源地区登记自毛里求斯进口的原糖依次为203.9、192.6、184.1、275.0和136.0千英吨。加拿大1935年帝国糖业贸易报告还估计，1925至1929年毛里求斯年均糖出口约216千英吨，九成以上输往英国。英国精炼市场的需求与蔗地、糖厂和收购关系相连，影响大小生产者的销路。"
+    },
+    {
+      "section_id": "e20-t069-1",
+      "source_ids": [
+        "LR143-UK-RAW-SUGAR-1935-P21",
+        "LR143-UK-RAW-SUGAR-1935-P17",
+        "LR143-UK-RAW-SUGAR-1935-P18"
+      ],
+      "paragraph": "1926至1930年，英国按来源地区登记自英属圭亚那进口的原糖依次为34.0、31.9、47.5、23.9和33.5千英吨。同期殖民地也向加拿大输出糖货。当地庄园的销售收入受两地市场需求与贸易优惠影响；工人能否分享市场收益，还取决于雇佣条件、工资和土地机会。"
+    }
+  ]
+}
