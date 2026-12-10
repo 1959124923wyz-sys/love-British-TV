@@ -2,7 +2,7 @@
 import copy,hashlib,json
 from pathlib import Path
 raw=Path('.github/qa/editor144-malaya-markets-evidence.json').read_bytes()
-assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='66fa69335441a8d926f78b18e0f83708b1b6e63e'
+assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='344b9482b17da5ab53f01d2339dc587e2dc9f02c'
 f=json.loads(raw);ids=set(f['route_ids']);source_ids={s['id'] for s in f['sources']};claim_ids={c['claim_id'] for c in f['claims']}
 def checked_routes(catalog):
     routes=[r for r in catalog['routes'] if r['id'] in ids];sources=[s for s in catalog['sources'] if s['id'] in source_ids]

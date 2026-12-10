@@ -2,7 +2,7 @@
 // Exact append-only inverse of the separately reviewed Japan/continental Europe rows.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),cp=require('node:child_process');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),fmt=x=>JSON.stringify(x,null,2)+'\n',hash=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
-const raw=read('.github/qa/editor144-malaya-markets-evidence.json');assert.equal(hash(raw),'66fa69335441a8d926f78b18e0f83708b1b6e63e');const f=JSON.parse(raw),ids=new Set(f.route_ids),src=new Set(f.sources.map(s=>s.id)),claimIds=new Set(f.claims.map(c=>c.claim_id));
+const raw=read('.github/qa/editor144-malaya-markets-evidence.json');assert.equal(hash(raw),'344b9482b17da5ab53f01d2339dc587e2dc9f02c');const f=JSON.parse(raw),ids=new Set(f.route_ids),src=new Set(f.sources.map(s=>s.id)),claimIds=new Set(f.claims.map(c=>c.claim_id));
 const git=(p,sha=f.baseline)=>cp.execFileSync('git',['show',sha+':'+p],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024});
 function one(a,key,v){const hits=a.map((x,i)=>[x,i]).filter(([x])=>x[key]===v[key]);assert.equal(hits.length,1);assert.deepEqual(hits[0][0],v);a.splice(hits[0][1],1);}
 function block(a,b){const hits=a.map((_,i)=>i).filter(i=>JSON.stringify(a.slice(i,i+b.length))===JSON.stringify(b));assert.equal(hits.length,1);a.splice(hits[0],b.length);}
