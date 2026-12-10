@@ -86,18 +86,56 @@ with sync_playwright() as pw:
  def same_frame(a,b):
     assert all(a[k]==b[k] for k in ('year','zoom','size','rect')),(a,b)
     assert p.evaluate("([a,b,z])=>{const m=window.__eighteenthSpatialHost.map;return m.project(a,z).distanceTo(m.project(b,z))<=1;}",[a['center'],b['center'],a['zoom']]),(a,b)
- def entry(y,event,url=new):
+ def entry(y,event,url,ss):
     load(url,y)
     click(f'#eventList [data-eid="{event}"]')
-    click('[data-story-open]')
+    p.wait_for_function("([id,y])=>atlasStoryBridge.selectedEventId()===id&&atlasStoryBridge.currentYear()===y",arg=[event,y])
+    source=p.locator(f'#dossierBody [data-story-open="{sid}"][data-story-source="{event}"]')
+    assert source.count()==1,(url,event,sid)
+    source.tap() if touch else source.click()
     p.locator(f'.major-story-article[data-story-id="{sid}"]').wait_for(state='visible')
- def from_story(r,ss,y,event,route_year):
-    entry(y,event)
+    p.wait_for_function("()=>!document.getElementById('workspace').getAnimations().some(a=>a.transitionProperty==='grid-template-columns'&&a.playState==='running')")
+    state=p.evaluate("""s=>{const b=document.getElementById('dossierBody'),a=b.querySelector('.major-story-article'),e=b.querySelector('#story-section-'+s),v=b.getBoundingClientRect(),r=e?.getBoundingClientRect();return {story:a?.dataset.storyId,selected:atlasStoryBridge.selectedEventId(),year:atlasStoryBridge.currentYear(),container:b.id,overflow:getComputedStyle(b).overflowY,scroll:b.scrollTop,scrollable:b.scrollHeight>b.clientHeight,sectionExists:Boolean(e),inView:Boolean(r&&r.top<=v.bottom&&r.bottom>v.top)}}""",ss)
+    q=parse_qs(urlparse(p.url).query)
+    assert q.get('story')==[sid] and q.get('event')==[event] and q.get('year')==[str(y)] and 'section' not in q and 'route' not in q,(url,q)
+    assert state['story']==sid and state['selected']=='' and state['year']==y and state['container']=='dossierBody' and state['scrollable'] and state['sectionExists'],state
+    print('ORDINARY EVENT ENTRY',url,event,ss,json.dumps(state,ensure_ascii=False),flush=True)
+    return state
+ def reading_position(ss,rid):
+    return p.evaluate("""([s,id])=>{const b=document.getElementById('dossierBody'),sec=b.querySelector('#story-section-'+s),btn=sec?.querySelector('[data-long-route-jump="'+id+'"]'),v=b.getBoundingClientRect(),r=sec?.getBoundingClientRect(),k=btn?.getBoundingClientRect(),top=v.top+b.clientTop;return {scroll:b.scrollTop,sectionTop:r?r.top-top:null,buttonTop:k?k.top-top:null,buttonVisible:Boolean(k&&k.top>=top&&k.bottom<=top+b.clientHeight),story:b.querySelector('.major-story-article')?.dataset.storyId}}""",[ss,rid])
+ def assert_position(ss,rid,original):
+    p.wait_for_function("""([s,id,o])=>{const b=document.getElementById('dossierBody'),sec=b.querySelector('#story-section-'+s),btn=sec?.querySelector('[data-long-route-jump="'+id+'"]');if(!btn)return false;const top=b.getBoundingClientRect().top+b.clientTop,r=sec.getBoundingClientRect(),k=btn.getBoundingClientRect();return Math.abs(b.scrollTop-o.scroll)<=2&&Math.abs(r.top-top-o.sectionTop)<=2&&Math.abs(k.top-top-o.buttonTop)<=2&&k.top>=top&&k.bottom<=top+b.clientHeight}""",arg=[ss,rid,original])
     section(ss)
-    click('#story-section-'+ss+f' [data-long-route-jump="{r["id"]}"]')
+    state=reading_position(ss,rid)
+    assert state['story']==sid and state['buttonVisible'],state
+    return state
+ def from_story(r,ss,y,event,route_year):
+    # Compare real event buttons on both actual sites before scrolling. An
+    # ordinary event opens the whole article at its beginning, not a section.
+    old=entry(y,event,base,ss)
+    assert all(p.locator(f'#story-section-{ss} [data-long-route-jump="{rid}"]').count()==0 for rid in ids)
+    now=entry(y,event,new,ss)
+    assert old==now,(old,now)
+    assert old['scroll']==0 and not old['inView'],old
+    rid=r['id']
+    button=p.locator(f'#story-section-{ss} [data-long-route-jump="{rid}"]')
+    assert button.count()==1 and button.get_attribute('data-long-route-year')==str(route_year)
+    # Scroll the actual existing reader button into view, as a reader does.
+    # Do not navigate to a section URL or call a reader/route bridge to open it.
+    button.scroll_into_view_if_needed()
+    section(ss)
+    original=reading_position(ss,rid)
+    assert original['story']==sid and original['scroll']>0 and original['buttonVisible'],original
+    button.tap() if touch else button.click()
     archive(r,route_year)
     click('[data-story-back]')
-    section(ss)
+    returned=assert_position(ss,rid,original)
+    q=parse_qs(urlparse(p.url).query)
+    assert q.get('story')==[sid] and q.get('event')==[event] and q.get('year')==[str(y)] and 'route' not in q,q
+    p.reload(wait_until='domcontentloaded')
+    refreshed=assert_position(ss,rid,original)
+    p.wait_for_function("y=>atlasStoryBridge.currentYear()===y",arg=y)
+    print('PASS EVENT ENTRY SCROLL ROUTE RETURN REFRESH',os.environ['ATLAS_DEVICE'],rid,ss,event,json.dumps(dict(before=original,returned=returned,refreshed=refreshed),ensure_ascii=False),flush=True)
  try:
     oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
     assert len(oldcat['routes'])==85 and len(live['routes'])==87
