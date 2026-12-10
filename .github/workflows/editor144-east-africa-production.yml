@@ -1,0 +1,71 @@
+name: Editor144 East Africa Indian Ocean actual production candidate
+on:
+  pull_request:
+    paths:
+      - 'data/long-running-routes.json'
+      - 'data/stories/serial/e20-t044-kenya-land-1900-1963.json'
+      - 'data/stories/serial/e20-t048-zanzibar-clove-docks-protectorate-1900-1964.json'
+      - 'research/20c/T048_EVIDENCE_REGISTER.json'
+      - '.github/qa/*editor144_east_africa*'
+      - '.github/qa/editor144-east-africa-evidence.json'
+      - 'scripts/east_africa_trade_release_expectations.cjs'
+      - '.github/workflows/editor144-east-africa-production.yml'
+permissions:
+  contents: read
+jobs:
+  exact-and-water:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: node .github/qa/test_editor144_east_africa_production.cjs
+      - run: node scripts/test_20c_t044_t045.cjs && node scripts/test_20c_release_cohort_04.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python .github/qa/audit_editor144_east_africa_water.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor144-east-africa-water
+          path: browser-smoke-results/editor144-east-africa-water.json
+  real-desktop:
+    needs: exact-and-water
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git worktree add --detach /tmp/editor144-east-africa-base 446beec45a5272e4e2068764f9be1b392e886983
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/editor144-east-africa-base >/tmp/editor144-east-africa-base.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$PWD" >/tmp/editor144-east-africa-new.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python .github/qa/browser_editor144_east_africa_production.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor144-east-africa-${{ matrix.device }}
+          path: browser-smoke-results/editor144-east-africa-*

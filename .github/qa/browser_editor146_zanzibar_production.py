@@ -115,7 +115,8 @@ with sync_playwright() as pw:
     before_topic=next(t for t in before_idx['topics'] if t['id']==sid)
     assert before_topic['public_preview'] and before_topic['publication_review']=='not_submitted'
     assert [t for t in after_idx['topics'] if t['id']!=sid]==[t for t in before_idx['topics'] if t['id']!=sid]
-    approved=ctx.request.get(new+f['article_path']).json()
+    from east_africa_trade_browser_expectations import restore_article as eastrestore
+    approved=eastrestore(ctx.request.get(new+f['article_path']).json())
     prior=ctx.request.get(base+f['article_path']).json()
     assert approved['sections']==prior['sections'] and approved['sources']==prior['sources']
     assert next(t for t in after_idx['topics'] if t['id']==sid)==f['approved_topic']

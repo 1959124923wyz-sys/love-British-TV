@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),load=p=>JSON.parse(fs.readFileSync(p,'utf8'));
-const idx=load('data/stories/serial/index.json'),t=idx.topics.find(x=>x.id==='E20-T044-KENYA-LAND-1900-1963'),a=load(t.article_file),h=load('data/stories/serial/e20-hola-kenya-1950-1959.json');
+const idx=load('data/stories/serial/index.json'),t=idx.topics.find(x=>x.id==='E20-T044-KENYA-LAND-1900-1963'),a=require('./east_africa_trade_release_expectations.cjs').restoreArticle(load(t.article_file)),h=load('data/stories/serial/e20-hola-kenya-1950-1959.json');
 const events=new Map(),maps=new Map();
 for(let y=1900;y<=1960;y+=10){const d=y+'-'+(y+9),c=load('data/stories/serial/chronology-'+d+'.json'),keys=new Set(c.sources.map(s=>s.id));for(const e of c.events){assert(!events.has(e.id),e.id);events.set(e.id,e);if(e.id.startsWith('E20-T044-'))assert(e.source_ids.every(k=>keys.has(k)),e.id);}if(y===1910||y===1920){const g=load('data/twentieth-century-spatial-'+d+'.geojson');for(const f of g.features.filter(f=>f.id.startsWith('kenya-t044-')))maps.set(f.properties.related_event_ids[0],f);}}
 const keys=new Set(a.sources.map(s=>s.id)),body=a.sections.flatMap(s=>s.paragraphs).join(''),links=[...new Set([...body.matchAll(/\[\[([A-Z0-9-]+)\|/g)].map(x=>x[1]))];
