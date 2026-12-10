@@ -2090,6 +2090,48 @@
       "url": "https://www.theigc.org/sites/default/files/2012/03/Johnson-Ed.-2012-.pdf#page=482",
       "access": "已目视印472—473页（PDF482—483），回溯DELCO、初步选矿、铁路和工人；表12.2为全目的地出口。",
       "label": "International Growth Centre｜Herbert P. M’cleod, Sustainable Development and Iron Ore Production in Sierra Leone: The Next Fifty Years (2012), pp.472–473"
+    },
+    {
+      "id": "LR143-MALAYA-PARA-RUBBER1931-BORNEO-INDOCHINA",
+      "publisher": "英国殖民部／HM Stationery Office",
+      "title": "Annual Report on the Social and Economic Progress of the People of the Straits Settlements, 1931, Colonial Reports—Annual No. 1599, HMSO 1932",
+      "url": "https://seadelt.net/Asset/Source/Document_ID-407_No-01.pdf#page=51",
+      "access": "印48页 Table XVII（PDF51），Imports of Para Rubber in the Years 1927–1931；British North Borneo and Sarawak 合列及 French Indo-China 行，Tons、Value Thousands $；#921 原图逐格目视及全栏复算。"
+    },
+    {
+      "id": "LR143-MALAYA-TIN-ORE1931-SOUTH-AFRICA",
+      "publisher": "英国殖民部／HM Stationery Office",
+      "title": "Annual Report on the Social and Economic Progress of the People of the Straits Settlements, 1931, Colonial Reports—Annual No. 1599, HMSO 1932",
+      "url": "https://seadelt.net/Asset/Source/Document_ID-407_No-01.pdf#page=53",
+      "access": "印50页 Table XVIII（PDF53）上半表 Imports of Tin-ore，Union of South Africa 行，Tons、Value Thousands $；#921 原图目视，1930及1931年货值为767及351千元。"
+    },
+    {
+      "id": "LR143-NORTH-BORNEO-INDENTURE",
+      "publisher": "Labor History / Taylor & Francis",
+      "title": "‘Shameful forms of oppression’: Anglo-American activism and the slow decline of Chinese indentured labour in British North Borneo, 1920s–1940s",
+      "url": "https://www.tandfonline.com/doi/abs/10.1080/0023656X.2020.1839635",
+      "access": "同行评审论文公开摘要，1920—1930年代英属北婆罗洲胶园中国契约劳工与雇佣制度争议；仅采用摘要支持的制度背景。"
+    },
+    {
+      "id": "LR143-SARAWAK-RUBBER-SMALLHOLDINGS",
+      "publisher": "Economic History Malaysia",
+      "title": "Sarawak's economy from the late 19th century to the mid-20th century",
+      "url": "https://www.ehm.my/publications/articles/sarawaks-economy-from-the-late-19th-century-to-the-mid-20th-century",
+      "access": "经济史研究，砂拉越土地政策、大种植园与小农橡胶经营；不据1930年代末的结构反推本表合列的份额。"
+    },
+    {
+      "id": "LR143-FRENCH-INDOCHINA-RUBBER-PLANTATIONS",
+      "publisher": "Modern Asian Studies / Cambridge University Press",
+      "title": "Profits or People? Rubber plantations and everyday technology in rural Indochina",
+      "url": "https://www.cambridge.org/core/journals/modern-asian-studies/article/abs/profits-or-people-rubber-plantations-and-everyday-technology-in-rural-indochina/84B1D4B6D2C349397D3550206887B742",
+      "access": "同行评审论文公开摘要，殖民橡胶种植园与越南乡村生产技术、1927—1930年胶乳技术推广及1930年代社会影响；不用来分配本表进口来源。"
+    },
+    {
+      "id": "LR143-FRENCH-INDOCHINA-RUBBER-LABOUR",
+      "publisher": "East Asian Science, Technology and Society: An International Journal / Taylor & Francis",
+      "title": "The Scientist, the Governor, and the Planter: The Political Economy of Agricultural Knowledge in Indochina During the Creation of a ‘Science of Rubber,’ 1900–1940",
+      "url": "https://www.tandfonline.com/doi/full/10.1215/s12280-009-9092-7",
+      "access": "论文公开文本，殖民政府、种植园资本、橡胶技术与劳资冲突；不把特定企业与本表货物配对。"
     }
   ],
   "routes": [
@@ -19433,6 +19475,652 @@
       "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
       "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
       "cartographic_note": "Regional country-of-consignment import statistics; offshore regional cues and inferred water-only corridor, no named loading or unloading port, no historical vessel positions or intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR143-BORNEO-SARAWAK-MALAYA",
+      "year": 1927,
+      "start_year": 1927,
+      "end_year": 1931,
+      "valid_years": [
+        1927,
+        1928,
+        1929,
+        1930,
+        1931
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "英属北婆罗洲与砂拉越 → 马来亚橡胶贸易",
+      "date_label": "1927—1931年",
+      "coords": [
+        [
+          3.8,
+          111.3
+        ],
+        [
+          2.6,
+          104.7
+        ]
+      ],
+      "endpoint_labels": [
+        "英属北婆罗洲与砂拉越外海",
+        "马来亚外海"
+      ],
+      "endpoint_confidence": "1931年海峡殖民地年报按来源地区登记马来亚进口橡胶；原表合列英属北婆罗洲与砂拉越。以地区为统计单位。",
+      "endpoint_geography": [
+        {
+          "name": "British North Borneo and Sarawak",
+          "scope": "region",
+          "label": "英属北婆罗洲与砂拉越外海",
+          "coords": [
+            3.8,
+            111.3
+          ]
+        },
+        {
+          "name": "Malaya",
+          "scope": "region",
+          "label": "马来亚外海",
+          "coords": [
+            2.6,
+            104.7
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            3.8,
+            111.3
+          ],
+          [
+            3.7,
+            110
+          ],
+          [
+            3.5,
+            109
+          ],
+          [
+            2.7,
+            108.4
+          ],
+          [
+            2.3,
+            106.9
+          ],
+          [
+            2.1,
+            105.5
+          ],
+          [
+            2.6,
+            104.7
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR143-MALAYA-PARA-RUBBER1931-BORNEO-INDOCHINA",
+        "LR140-MALAYA-TRADE1931",
+        "LR140-MALAYA-SMELTING1932",
+        "LR143-NORTH-BORNEO-INDENTURE",
+        "LR143-SARAWAK-RUBBER-SMALLHOLDINGS"
+      ],
+      "exploitation_mechanism": "北婆罗洲胶园雇佣契约劳工，砂拉越也发展小农种胶；马来亚贸易商与加工销售网络连接胶园、种胶家庭及海外市场，土地、劳动关系与收购价格影响所得分配。",
+      "note": "1927—1931年马来亚每年均有来自英属北婆罗洲与砂拉越的橡胶进口登记。1931年进口12,975吨（原表 Tons），货值2,593千元。橡胶进入区域收购与加工贸易网络，马来亚出口另含本地产出及转口。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1927,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER1931-BORNEO-INDOCHINA",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1927年 British North Borneo and Sarawak，Tons",
+          "endpoints": [
+            {
+              "name": "British North Borneo and Sarawak",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 13869,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER1931-BORNEO-INDOCHINA",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1928年 British North Borneo and Sarawak，Tons",
+          "endpoints": [
+            {
+              "name": "British North Borneo and Sarawak",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 12995,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER1931-BORNEO-INDOCHINA",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1929年 British North Borneo and Sarawak，Tons",
+          "endpoints": [
+            {
+              "name": "British North Borneo and Sarawak",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 14098,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER1931-BORNEO-INDOCHINA",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1930年 British North Borneo and Sarawak，Tons",
+          "endpoints": [
+            {
+              "name": "British North Borneo and Sarawak",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 13045,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER1931-BORNEO-INDOCHINA",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1931年 British North Borneo and Sarawak，Tons",
+          "endpoints": [
+            {
+              "name": "British North Borneo and Sarawak",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 12975,
+          "unit": "吨（橡胶）"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-5",
+          "year": 1927
+        },
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-10",
+          "year": 1931
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Original regional import-origin row, illustrative continuous water-only corridor, no named loading/unloading port, mine, estate, vessel position, itinerary or intermediate calls. Original Tons retained; no shipment-level matching to exports.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR143-FRENCH-INDOCHINA-MALAYA",
+      "year": 1927,
+      "start_year": 1927,
+      "end_year": 1931,
+      "valid_years": [
+        1927,
+        1928,
+        1929,
+        1930,
+        1931
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "法属印度支那 → 马来亚橡胶贸易",
+      "date_label": "1927—1931年",
+      "coords": [
+        [
+          9,
+          107.9
+        ],
+        [
+          4.5,
+          104.4
+        ]
+      ],
+      "endpoint_labels": [
+        "法属印度支那外海",
+        "马来亚外海"
+      ],
+      "endpoint_confidence": "1931年海峡殖民地年报按来源地区登记马来亚进口橡胶；以地区为统计单位。",
+      "endpoint_geography": [
+        {
+          "name": "French Indo-China",
+          "scope": "region",
+          "label": "法属印度支那外海",
+          "coords": [
+            9,
+            107.9
+          ]
+        },
+        {
+          "name": "Malaya",
+          "scope": "region",
+          "label": "马来亚外海",
+          "coords": [
+            4.5,
+            104.4
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            9,
+            107.9
+          ],
+          [
+            7.5,
+            107
+          ],
+          [
+            5.5,
+            106
+          ],
+          [
+            4.5,
+            104.4
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR143-MALAYA-PARA-RUBBER1931-BORNEO-INDOCHINA",
+        "LR140-MALAYA-TRADE1931",
+        "LR140-MALAYA-SMELTING1932",
+        "LR143-FRENCH-INDOCHINA-RUBBER-PLANTATIONS",
+        "LR143-FRENCH-INDOCHINA-RUBBER-LABOUR"
+      ],
+      "exploitation_mechanism": "法国殖民地胶园生产依赖土地、资本及雇佣劳动，马来亚贸易商的收购加工与出口网络连接区域生产与工业市场，价格下跌冲击生产者与工人生计。",
+      "note": "1927—1931年马来亚每年均有来自法属印度支那的橡胶进口登记。1931年进口3,764吨（原表 Tons），货值772千元。橡胶进入区域收购与加工贸易网络，马来亚出口另含本地产出及转口。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1927,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER1931-BORNEO-INDOCHINA",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1927年 French Indo-China，Tons",
+          "endpoints": [
+            {
+              "name": "French Indo-China",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 2249,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER1931-BORNEO-INDOCHINA",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1928年 French Indo-China，Tons",
+          "endpoints": [
+            {
+              "name": "French Indo-China",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 2893,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER1931-BORNEO-INDOCHINA",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1929年 French Indo-China，Tons",
+          "endpoints": [
+            {
+              "name": "French Indo-China",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 4393,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER1931-BORNEO-INDOCHINA",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1930年 French Indo-China，Tons",
+          "endpoints": [
+            {
+              "name": "French Indo-China",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 5361,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER1931-BORNEO-INDOCHINA",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1931年 French Indo-China，Tons",
+          "endpoints": [
+            {
+              "name": "French Indo-China",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 3764,
+          "unit": "吨（橡胶）"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-5",
+          "year": 1927
+        },
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-10",
+          "year": 1931
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Original regional import-origin row, illustrative continuous water-only corridor, no named loading/unloading port, mine, estate, vessel position, itinerary or intermediate calls. Original Tons retained; no shipment-level matching to exports.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR143-SOUTH-AFRICA-MALAYA",
+      "year": 1927,
+      "start_year": 1927,
+      "end_year": 1931,
+      "valid_years": [
+        1927,
+        1928,
+        1929,
+        1930,
+        1931
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "南非联邦 → 马来亚锡矿石贸易",
+      "date_label": "1927—1931年",
+      "coords": [
+        [
+          -34,
+          30
+        ],
+        [
+          5.5,
+          99
+        ]
+      ],
+      "endpoint_labels": [
+        "南非联邦外海",
+        "马来亚外海"
+      ],
+      "endpoint_confidence": "1931年海峡殖民地年报按来源地区登记马来亚进口锡矿石；以地区为统计单位。",
+      "endpoint_geography": [
+        {
+          "name": "Union of South Africa",
+          "scope": "region",
+          "label": "南非联邦外海",
+          "coords": [
+            -34,
+            30
+          ]
+        },
+        {
+          "name": "Malaya",
+          "scope": "region",
+          "label": "马来亚外海",
+          "coords": [
+            5.5,
+            99
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            -34,
+            30
+          ],
+          [
+            -29,
+            43
+          ],
+          [
+            -23,
+            57
+          ],
+          [
+            -8,
+            74
+          ],
+          [
+            0,
+            85
+          ],
+          [
+            3.2,
+            91
+          ],
+          [
+            6.7,
+            94.2
+          ],
+          [
+            7.5,
+            96.7
+          ],
+          [
+            6.8,
+            98.3
+          ],
+          [
+            5.5,
+            99
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR143-MALAYA-TIN-ORE1931-SOUTH-AFRICA",
+        "LR140-MALAYA-TRADE1931",
+        "LR140-MALAYA-SMELTING1932"
+      ],
+      "exploitation_mechanism": "南非联邦矿石进入马来亚区域冶炼体系，矿业经营者、贸易商与掌握冶炼设施的企业参与销售、加工和出口，矿工及冶炼工人的报酬受劳动关系与市场价格制约。",
+      "note": "1927—1931年马来亚每年均有来自南非联邦的锡矿石进口登记。1931年进口578吨（原表 Tons），货值351千元。矿石进入区域冶炼贸易体系；锡矿石进口和冶炼锡出口各自登记。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1927,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-TIN-ORE1931-SOUTH-AFRICA",
+          "locator": "印50页 Table XVIII 上半表，Imports of Tin-ore，1927年 Union of South Africa，Tons",
+          "endpoints": [
+            {
+              "name": "Union of South Africa",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 1808,
+          "unit": "吨（锡矿石）"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-TIN-ORE1931-SOUTH-AFRICA",
+          "locator": "印50页 Table XVIII 上半表，Imports of Tin-ore，1928年 Union of South Africa，Tons",
+          "endpoints": [
+            {
+              "name": "Union of South Africa",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 1839,
+          "unit": "吨（锡矿石）"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-TIN-ORE1931-SOUTH-AFRICA",
+          "locator": "印50页 Table XVIII 上半表，Imports of Tin-ore，1929年 Union of South Africa，Tons",
+          "endpoints": [
+            {
+              "name": "Union of South Africa",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 1651,
+          "unit": "吨（锡矿石）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-TIN-ORE1931-SOUTH-AFRICA",
+          "locator": "印50页 Table XVIII 上半表，Imports of Tin-ore，1930年 Union of South Africa，Tons",
+          "endpoints": [
+            {
+              "name": "Union of South Africa",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 1032,
+          "unit": "吨（锡矿石）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-TIN-ORE1931-SOUTH-AFRICA",
+          "locator": "印50页 Table XVIII 上半表，Imports of Tin-ore，1931年 Union of South Africa，Tons",
+          "endpoints": [
+            {
+              "name": "Union of South Africa",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 578,
+          "unit": "吨（锡矿石）"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-5",
+          "year": 1927
+        },
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-10",
+          "year": 1931
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Original regional import-origin row, illustrative continuous water-only corridor, no named loading/unloading port, mine, estate, vessel position, itinerary or intermediate calls. Original Tons retained; no shipment-level matching to exports.",
       "no_intermediate_stops_implied": true,
       "dash_only": true,
       "fill_authorized": false,
