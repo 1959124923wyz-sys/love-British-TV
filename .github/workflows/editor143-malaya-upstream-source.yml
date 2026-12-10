@@ -1,0 +1,56 @@
+name: Editor143 Malaya upstream original image retrieval
+on:
+  pull_request:
+    paths:
+      - 'docs/research/EDITOR143_MALAYA_UPSTREAM_20261210.json'
+      - '.github/workflows/editor143-malaya-upstream-source.yml'
+permissions:
+  contents: read
+jobs:
+  original-image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        page: [34, 51, 53]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve and render public archival PDF
+        env:
+          PAGE: ${{ matrix.page }}
+        run: |
+          mkdir -p source-images
+          curl --fail --location --retry 2 --max-time 90 -o /tmp/straits1931.pdf 'https://seadelt.net/Asset/Source/Document_ID-407_No-01.pdf'
+          python -m pip install --quiet pymupdf pillow
+          python - <<'PY'
+          import fitz, os, hashlib, base64, io
+          from PIL import Image
+          p=int(os.environ['PAGE'])
+          raw=open('/tmp/straits1931.pdf','rb').read()
+          assert raw.startswith(b'%PDF')
+          print('SOURCE_SHA256',hashlib.sha256(raw).hexdigest(),flush=True)
+          d=fitz.open(stream=raw,filetype='pdf')
+          assert len(d)>=53
+          page=d[p-1]
+          pix=page.get_pixmap(matrix=fitz.Matrix(2.5,2.5),colorspace=fitz.csGRAY,alpha=False)
+          im=Image.frombytes('L',(pix.width,pix.height),pix.samples)
+          # Preserve complete page; rotate sideways tables for visual review.
+          if p in (51,53) and im.height>im.width: im=im.rotate(90,expand=True)
+          im.thumbnail((1900,1900))
+          buf=io.BytesIO();im.save(buf,format='JPEG',quality=70,optimize=True)
+          data=buf.getvalue()
+          open(f'source-images/page-{p}.jpg','wb').write(data)
+          encoded=base64.b64encode(data).decode()
+          print('IMAGE_SHA256',hashlib.sha256(data).hexdigest(),'BASE64_LENGTH',len(encoded),flush=True)
+          for i in range(0,len(encoded),1500):
+              print(f'SCAN_PAGE_{p}_PART_{i//1500:05d} '+encoded[i:i+1500],flush=True)
+          print(f'SCAN_PAGE_{p}_END',flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: malaya-upstream-1931-page-${{ matrix.page }}
+          path: source-images/
