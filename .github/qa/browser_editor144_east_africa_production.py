@@ -80,7 +80,11 @@ with sync_playwright() as pw:
     else:raise AssertionError(('no stable dual view',y))
     hits,fr=q;p.screenshot(path=str(out/f'editor144-east-africa-{os.environ["ATLAS_DEVICE"]}-{y}-dual.png'))
     for i,r in enumerate(rs):
-      again=stable(targets,[-3.8,43],zoom);assert again and again==(hits,fr),(again,q)
+      again=stable(targets,[-3.8,43],zoom);assert again and again[0]==hits,(again,q)
+      # Leaflet may round the reset center by a subpixel; the actual viewport
+      # and both native hit pixels must stay identical, not merely nearby.
+      af=again[1];assert all(af[k]==fr[k] for k in ('zoom','size','year')),(af,fr)
+      assert p.evaluate("([a,b,z])=>{const m=window.__eighteenthSpatialHost.map;return m.project(a,z).distanceTo(m.project(b,z))<=1}",[af['center'],fr['center'],fr['zoom']]),(af,fr)
       pointer(hits[i]);archive(r,y)
     print('PASS SAME VIEW DISTINCT NATIVE CLICKS',y,[r['id'] for r in rs],flush=True)
  try:
