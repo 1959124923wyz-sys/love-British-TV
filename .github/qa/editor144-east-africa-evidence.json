@@ -1,0 +1,697 @@
+{
+  "baseline": "446beec45a5272e4e2068764f9be1b392e886983",
+  "catalog_path": "data/long-running-routes.json",
+  "original_catalog_blob": "fd445fceff7a563b96d7b4fde17ded1ca6ed777f",
+  "route_ids": [
+    "LR81-KENYA-INDIA",
+    "LR81-KENYA-ZANZIBAR",
+    "LR82-ZANZIBAR-EAST-AFRICA"
+  ],
+  "routes": [
+    {
+      "id": "LR81-KENYA-INDIA",
+      "year": 1935,
+      "start_year": 1935,
+      "end_year": 1936,
+      "valid_years": [
+        1935,
+        1936
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "商品贸易｜肯尼亚 → 英属印度",
+      "date_label": "1935、1936年",
+      "coords": [
+        [
+          -3,
+          41.6
+        ],
+        [
+          12,
+          72.8
+        ]
+      ],
+      "endpoint_labels": [
+        "肯尼亚海运出口区外海",
+        "英属印度西岸外海贸易区"
+      ],
+      "endpoint_confidence": "肯尼亚年报 Table A 分列 India 市场；起讫为区域贸易方向。",
+      "endpoint_geography": [
+        {
+          "name": "Kenya Colony and Protectorate",
+          "scope": "region",
+          "label": "肯尼亚海运出口区外海",
+          "coords": [
+            -3,
+            41.6
+          ]
+        },
+        {
+          "name": "British India",
+          "scope": "region",
+          "label": "英属印度西岸外海贸易区",
+          "coords": [
+            12,
+            72.8
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            -3,
+            41.6
+          ],
+          [
+            -1,
+            49
+          ],
+          [
+            5,
+            60
+          ],
+          [
+            12,
+            72.8
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR81-KENYA-REPORT1935",
+        "LR81-KENYA-REPORT1936"
+      ],
+      "exploitation_mechanism": "殖民土地制度限制高地的农业准入，出口经济连接种植者、加工与收购商、港口和航运；不同货种和生产者的收入受市场与制度共同影响。",
+      "note": "1935年肯尼亚本地产商品输往英属印度的货值为94,000英镑，1936年为66,000英镑，按原表千镑取整。原棉分别为62,000和34,000英镑，碳酸钠16,000和17,000英镑。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1935,
+          "kind": "trade_exports",
+          "source_id": "LR81-KENYA-REPORT1935",
+          "locator": "1935年，印22页 Table A，Kenya Total 行／India 栏（£1,000精度）",
+          "value": 94000,
+          "unit": "£（本地产商品出口货值，千镑精度）",
+          "endpoints": [
+            {
+              "name": "Kenya Colony and Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "British India",
+              "scope": "region"
+            }
+          ]
+        },
+        {
+          "year": 1936,
+          "kind": "trade_exports",
+          "source_id": "LR81-KENYA-REPORT1936",
+          "locator": "1936年，印25页 Table A，Kenya Total 行／India 栏（£1,000精度）",
+          "value": 66000,
+          "unit": "£（本地产商品出口货值，千镑精度）",
+          "endpoints": [
+            {
+              "name": "Kenya Colony and Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "British India",
+              "scope": "region"
+            }
+          ]
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T044-KENYA-LAND-1900-1963",
+          "section_id": "t044-5",
+          "year": 1935
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore schematic water corridor, no single-port attribution, vessel track or intermediate calls. Fiscal ending years for import series; Kenya values rounded to nearest £1,000.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR81-KENYA-ZANZIBAR",
+      "year": 1935,
+      "start_year": 1935,
+      "end_year": 1936,
+      "valid_years": [
+        1935,
+        1936
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "商品贸易｜肯尼亚 → 桑给巴尔",
+      "date_label": "1935、1936年",
+      "coords": [
+        [
+          -3.8,
+          41
+        ],
+        [
+          -5.8,
+          40.6
+        ]
+      ],
+      "endpoint_labels": [
+        "肯尼亚海运出口区外海",
+        "桑给巴尔保护国海运贸易区外海"
+      ],
+      "endpoint_confidence": "肯尼亚年报 Table A 分列 Zanzibar 市场；起讫为区域贸易方向。",
+      "endpoint_geography": [
+        {
+          "name": "Kenya Colony and Protectorate",
+          "scope": "region",
+          "label": "肯尼亚海运出口区外海",
+          "coords": [
+            -3.8,
+            41
+          ]
+        },
+        {
+          "name": "Zanzibar Protectorate",
+          "scope": "region",
+          "label": "桑给巴尔保护国海运贸易区外海",
+          "coords": [
+            -5.8,
+            40.6
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            -3.8,
+            41
+          ],
+          [
+            -4.7,
+            41.1
+          ],
+          [
+            -5.8,
+            40.6
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR81-KENYA-REPORT1935",
+        "LR81-KENYA-REPORT1936"
+      ],
+      "exploitation_mechanism": "殖民土地制度限制高地的农业准入，出口经济连接种植者、加工与收购商、港口和航运；不同货种和生产者的收入受市场与制度共同影响。",
+      "note": "1935年肯尼亚本地产商品输往桑给巴尔的货值为27,000英镑，1936年为28,000英镑，按原表千镑取整。茶叶分别占6,000和5,000英镑，另有其他商品。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1935,
+          "kind": "trade_exports",
+          "source_id": "LR81-KENYA-REPORT1935",
+          "locator": "1935年，印22页 Table A，Kenya Total 行／Zanzibar 栏（£1,000精度）",
+          "value": 27000,
+          "unit": "£（本地产商品出口货值，千镑精度）",
+          "endpoints": [
+            {
+              "name": "Kenya Colony and Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            }
+          ]
+        },
+        {
+          "year": 1936,
+          "kind": "trade_exports",
+          "source_id": "LR81-KENYA-REPORT1936",
+          "locator": "1936年，印25页 Table A，Kenya Total 行／Zanzibar 栏（£1,000精度）",
+          "value": 28000,
+          "unit": "£（本地产商品出口货值，千镑精度）",
+          "endpoints": [
+            {
+              "name": "Kenya Colony and Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            }
+          ]
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T044-KENYA-LAND-1900-1963",
+          "section_id": "t044-5",
+          "year": 1935
+        },
+        {
+          "story_id": "E20-T048-ZANZIBAR-CLOVE-DOCKS-PROTECTORATE-1900-1964",
+          "section_id": "e20-t048-12",
+          "year": 1935
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore schematic water corridor, no single-port attribution, vessel track or intermediate calls. Fiscal ending years for import series; Kenya values rounded to nearest £1,000.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR82-ZANZIBAR-EAST-AFRICA",
+      "year": 1910,
+      "start_year": 1910,
+      "end_year": 1911,
+      "valid_years": [
+        1910,
+        1911
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "商品贸易｜桑给巴尔 → 东非保护国",
+      "date_label": "1909–10、1910–11财年",
+      "coords": [
+        [
+          -5.5,
+          40.7
+        ],
+        [
+          -3.5,
+          41.4
+        ]
+      ],
+      "endpoint_labels": [
+        "桑给巴尔保护国海运贸易区外海",
+        "东非保护国海运进口区外海"
+      ],
+      "endpoint_confidence": "东非保护国行政报告 Appendix 4 从进口来源地登记 Zanzibar，起讫均为区域贸易方向。",
+      "endpoint_geography": [
+        {
+          "name": "Zanzibar Protectorate",
+          "scope": "region",
+          "label": "桑给巴尔保护国海运贸易区外海",
+          "coords": [
+            -5.5,
+            40.7
+          ]
+        },
+        {
+          "name": "East Africa Protectorate",
+          "scope": "region",
+          "label": "东非保护国海运进口区外海",
+          "coords": [
+            -3.5,
+            41.4
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            -5.5,
+            40.7
+          ],
+          [
+            -4.6,
+            41.3
+          ],
+          [
+            -3.5,
+            41.4
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR82-EAP-REPORT1910-11"
+      ],
+      "exploitation_mechanism": "桑给巴尔和东非大陆的港口贸易由岛内商人、商品公司、航运及装卸劳工维系；港口和收购渠道连接区域市场。",
+      "note": "东非保护国自桑给巴尔输入商品，1909—10财年货值2,902英镑，1910—11财年5,477英镑。进口统计排除政府物资、铸币及金银、过境货物。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1910,
+          "kind": "trade_imports",
+          "source_id": "LR82-EAP-REPORT1910-11",
+          "locator": "1909–1910财年（结束年1910），印62页 Appendix 4，Zanzibar 行",
+          "value": 2902,
+          "unit": "£（进口货值）",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "East Africa Protectorate",
+              "scope": "region"
+            }
+          ]
+        },
+        {
+          "year": 1911,
+          "kind": "trade_imports",
+          "source_id": "LR82-EAP-REPORT1910-11",
+          "locator": "1910–1911财年（结束年1911），印62页 Appendix 4，Zanzibar 行",
+          "value": 5477,
+          "unit": "£（进口货值）",
+          "endpoints": [
+            {
+              "name": "Zanzibar Protectorate",
+              "scope": "region"
+            },
+            {
+              "name": "East Africa Protectorate",
+              "scope": "region"
+            }
+          ]
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T048-ZANZIBAR-CLOVE-DOCKS-PROTECTORATE-1900-1964",
+          "section_id": "e20-t048-12",
+          "year": 1910
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore schematic water corridor, no single-port attribution, vessel track or intermediate calls. Fiscal ending years for import series; Kenya values rounded to nearest £1,000.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR81-KENYA-REPORT1935",
+      "publisher": "British Colonial Office / University of Illinois Urbana-Champaign",
+      "title": "Kenya Colony and Protectorate, 1935",
+      "label": "英国殖民部｜Kenya Colony and Protectorate, 1935",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/Africana/Books2011-05/5530244/5530244_1935/5530244_1935_opt.pdf#page=22",
+      "access": "印22页 Table A（PDF22页）原图目视核 India、Zanzibar 栏与 Kenya Total 行；货值按最接近£1,000取整。"
+    },
+    {
+      "id": "LR81-KENYA-REPORT1936",
+      "publisher": "British Colonial Office / University of Illinois Urbana-Champaign",
+      "title": "Kenya Colony and Protectorate, 1936",
+      "label": "英国殖民部｜Kenya Colony and Protectorate, 1936",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/Africana/Books2011-05/5530244/5530244_1936/5530244_1936_opt.pdf#page=28",
+      "access": "印25页 Table A（PDF28页）原图目视核列，排除机器识别错列；货值按最接近£1,000取整。"
+    },
+    {
+      "id": "LR82-EAP-REPORT1910-11",
+      "publisher": "British Colonial Office / University of Illinois Urbana-Champaign",
+      "title": "East Africa Protectorate, 1910–11",
+      "label": "英国殖民部｜East Africa Protectorate, 1910–11",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/Africana/Books2011-05/5530244/5530244_1910_1911/5530244_1910_1911_opt.pdf#page=62",
+      "access": "印62页 Appendix 4（PDF62页）原图目视核 Zanzibar 行；进口不含政府物资、铸币及金银、过境货物。财年3月31日结束。"
+    }
+  ],
+  "deltas": [
+    {
+      "path": "data/stories/serial/e20-t044-kenya-land-1900-1963.json",
+      "story_id": "E20-T044-KENYA-LAND-1900-1963",
+      "section_id": "t044-5",
+      "original_article_blob": "806e41abaef70db00edbdce0e6fc892e7ffb1551",
+      "paragraphs": [
+        "殖民地出口经济也把肯尼亚与印度洋市场联系起来。1935、1936年肯尼亚年报的本地产商品出口表显示，销往英属印度的货值分别为94,000和66,000英镑，销往桑给巴尔的货值分别为27,000和28,000英镑（原表以千英镑取整）。英属印度市场的原棉分别为62,000和34,000英镑、碳酸钠为16,000和17,000英镑；桑给巴尔市场的茶叶分别为6,000和5,000英镑。高地土地准入与农业生产机会的种族差别，同收购、加工及港口销售网络一起影响生产者取得出口收入的机会。年报按肯尼亚本地产商品分市场汇总，既包括农产品也包括矿产，未分列不同农场的出口值。"
+      ],
+      "source_keys": [
+        "LR81-KENYA-REPORT1935",
+        "LR81-KENYA-REPORT1936"
+      ],
+      "article_sources": [
+        {
+          "id": "LR81-KENYA-REPORT1935",
+          "publisher": "British Colonial Office / University of Illinois Urbana-Champaign",
+          "title": "Kenya Colony and Protectorate, 1935",
+          "label": "英国殖民部｜Kenya Colony and Protectorate, 1935",
+          "url": "https://libsysdigi.library.illinois.edu/ilharvest/Africana/Books2011-05/5530244/5530244_1935/5530244_1935_opt.pdf#page=22",
+          "access": "印22页 Table A（PDF22页）原图目视核 India、Zanzibar 栏与 Kenya Total 行；货值按最接近£1,000取整。"
+        },
+        {
+          "id": "LR81-KENYA-REPORT1936",
+          "publisher": "British Colonial Office / University of Illinois Urbana-Champaign",
+          "title": "Kenya Colony and Protectorate, 1936",
+          "label": "英国殖民部｜Kenya Colony and Protectorate, 1936",
+          "url": "https://libsysdigi.library.illinois.edu/ilharvest/Africana/Books2011-05/5530244/5530244_1936/5530244_1936_opt.pdf#page=28",
+          "access": "印25页 Table A（PDF28页）原图目视核列，排除机器识别错列；货值按最接近£1,000取整。"
+        }
+      ],
+      "prior_claim": {
+        "section_id": "t044-5",
+        "claim": "卡特委员会和高地制度",
+        "source_keys": [
+          "E20-T044-SRC-CAR53",
+          "E20-T044-SRC-H37"
+        ],
+        "verification_depth": "肯尼亚调查与司法记录、同期议会文书；来源登记区分报告转录与原始议会记录"
+      },
+      "claim": {
+        "section_id": "t044-5",
+        "claim": "卡特委员会和高地制度",
+        "source_keys": [
+          "E20-T044-SRC-CAR53",
+          "E20-T044-SRC-H37",
+          "LR81-KENYA-REPORT1935",
+          "LR81-KENYA-REPORT1936"
+        ],
+        "verification_depth": "肯尼亚调查与司法记录、同期议会文书；来源登记区分报告转录与原始议会记录",
+        "original_document_page": "1935年报印22页、1936年报印25页 Table A（肯尼亚本地产商品出口，千英镑精度）"
+      }
+    },
+    {
+      "path": "data/stories/serial/e20-t048-zanzibar-clove-docks-protectorate-1900-1964.json",
+      "story_id": "E20-T048-ZANZIBAR-CLOVE-DOCKS-PROTECTORATE-1900-1964",
+      "section_id": "e20-t048-12",
+      "original_article_blob": "7cb65e00b49cb596e8162f84c254bf90886a342a",
+      "paragraphs": [
+        "桑给巴尔与东非大陆的商品交换在保护国早期已有统计。东非保护国行政年报按进口来源地记载，自桑给巴尔输入商品的货值在1909—10财年为2,902英镑，1910—11财年为5,477英镑；统计排除政府物资、铸币及金银、过境货物。到1935、1936年，肯尼亚本地产商品销往桑给巴尔的货值分别为27,000和28,000英镑，其中茶叶为6,000和5,000英镑（按原表千英镑取整）。两组数字分别来自大陆进口和肯尼亚出口统计，呈现两个不同时段的相反贸易方向。商品经收购、批发和海运进入区域市场，岛上商人与港口劳动者参与其流通。"
+      ],
+      "source_keys": [
+        "LR81-KENYA-REPORT1935",
+        "LR81-KENYA-REPORT1936",
+        "LR82-EAP-REPORT1910-11"
+      ],
+      "article_sources": [
+        {
+          "id": "LR81-KENYA-REPORT1935",
+          "publisher": "British Colonial Office / University of Illinois Urbana-Champaign",
+          "title": "Kenya Colony and Protectorate, 1935",
+          "label": "英国殖民部｜Kenya Colony and Protectorate, 1935",
+          "url": "https://libsysdigi.library.illinois.edu/ilharvest/Africana/Books2011-05/5530244/5530244_1935/5530244_1935_opt.pdf#page=22",
+          "access": "印22页 Table A（PDF22页）原图目视核 India、Zanzibar 栏与 Kenya Total 行；货值按最接近£1,000取整。"
+        },
+        {
+          "id": "LR81-KENYA-REPORT1936",
+          "publisher": "British Colonial Office / University of Illinois Urbana-Champaign",
+          "title": "Kenya Colony and Protectorate, 1936",
+          "label": "英国殖民部｜Kenya Colony and Protectorate, 1936",
+          "url": "https://libsysdigi.library.illinois.edu/ilharvest/Africana/Books2011-05/5530244/5530244_1936/5530244_1936_opt.pdf#page=28",
+          "access": "印25页 Table A（PDF28页）原图目视核列，排除机器识别错列；货值按最接近£1,000取整。"
+        },
+        {
+          "id": "LR82-EAP-REPORT1910-11",
+          "publisher": "British Colonial Office / University of Illinois Urbana-Champaign",
+          "title": "East Africa Protectorate, 1910–11",
+          "label": "英国殖民部｜East Africa Protectorate, 1910–11",
+          "url": "https://libsysdigi.library.illinois.edu/ilharvest/Africana/Books2011-05/5530244/5530244_1910_1911/5530244_1910_1911_opt.pdf#page=62",
+          "access": "印62页 Appendix 4（PDF62页）原图目视核 Zanzibar 行；进口不含政府物资、铸币及金银、过境货物。财年3月31日结束。"
+        }
+      ],
+      "prior_claim": {
+        "section_id": "e20-t048-12",
+        "claim": "桑给巴尔城与港口劳动",
+        "source_keys": [
+          "E20-T048-SRC-G",
+          "E20-T048-SRC-HOUSE",
+          "E20-T048-SRC-IND",
+          "E20-T048-SRC-STUDY",
+          "E20-T048-SRC-LOCAL",
+          "E20-T048-SRC-FO20"
+        ],
+        "verification_depth": "独立审核固定0286cddcabc6b214a988064224a97870f2acbe50；出处见本节原始文献定位。",
+        "original_document_page": "GeoNames 148730；HC 456 cc866–867；原1948城市参考要素；外交部手册印90、93页（港口、驳运、集散）"
+      },
+      "claim": {
+        "section_id": "e20-t048-12",
+        "claim": "桑给巴尔城与港口劳动",
+        "source_keys": [
+          "E20-T048-SRC-G",
+          "E20-T048-SRC-HOUSE",
+          "E20-T048-SRC-IND",
+          "E20-T048-SRC-STUDY",
+          "E20-T048-SRC-LOCAL",
+          "E20-T048-SRC-FO20",
+          "LR81-KENYA-REPORT1935",
+          "LR81-KENYA-REPORT1936",
+          "LR82-EAP-REPORT1910-11"
+        ],
+        "verification_depth": "独立审核固定0286cddcabc6b214a988064224a97870f2acbe50；出处见本节原始文献定位。",
+        "original_document_page": "GeoNames 148730；HC 456 cc866–867；原1948城市参考要素；外交部手册印90、93页（港口、驳运、集散）；东非保护国1910–11年报印62页 Appendix 4；肯尼亚1935年报印22页、1936年报印25页 Table A"
+      }
+    }
+  ],
+  "register_path": "research/20c/T048_EVIDENCE_REGISTER.json",
+  "original_register_blob": "bc175cd3994093a0748142065224d2e06da0e1e4",
+  "register_quantitative": [
+    {
+      "year": 1935,
+      "kind": "trade_exports",
+      "source_id": "LR81-KENYA-REPORT1935",
+      "locator": "1935年，印22页 Table A，Kenya Total 行／Zanzibar 栏（£1,000精度）",
+      "value": 27000,
+      "unit": "£（本地产商品出口货值，千镑精度）",
+      "endpoints": [
+        {
+          "name": "Kenya Colony and Protectorate",
+          "scope": "region"
+        },
+        {
+          "name": "Zanzibar Protectorate",
+          "scope": "region"
+        }
+      ],
+      "direction": [
+        "Kenya Colony and Protectorate",
+        "Zanzibar Protectorate"
+      ]
+    },
+    {
+      "year": 1936,
+      "kind": "trade_exports",
+      "source_id": "LR81-KENYA-REPORT1936",
+      "locator": "1936年，印25页 Table A，Kenya Total 行／Zanzibar 栏（£1,000精度）",
+      "value": 28000,
+      "unit": "£（本地产商品出口货值，千镑精度）",
+      "endpoints": [
+        {
+          "name": "Kenya Colony and Protectorate",
+          "scope": "region"
+        },
+        {
+          "name": "Zanzibar Protectorate",
+          "scope": "region"
+        }
+      ],
+      "direction": [
+        "Kenya Colony and Protectorate",
+        "Zanzibar Protectorate"
+      ]
+    },
+    {
+      "year": 1910,
+      "kind": "trade_imports",
+      "source_id": "LR82-EAP-REPORT1910-11",
+      "locator": "1909–1910财年（结束年1910），印62页 Appendix 4，Zanzibar 行",
+      "value": 2902,
+      "unit": "£（进口货值）",
+      "endpoints": [
+        {
+          "name": "Zanzibar Protectorate",
+          "scope": "region"
+        },
+        {
+          "name": "East Africa Protectorate",
+          "scope": "region"
+        }
+      ],
+      "direction": [
+        "Zanzibar Protectorate",
+        "East Africa Protectorate"
+      ]
+    },
+    {
+      "year": 1911,
+      "kind": "trade_imports",
+      "source_id": "LR82-EAP-REPORT1910-11",
+      "locator": "1910–1911财年（结束年1911），印62页 Appendix 4，Zanzibar 行",
+      "value": 5477,
+      "unit": "£（进口货值）",
+      "endpoints": [
+        {
+          "name": "Zanzibar Protectorate",
+          "scope": "region"
+        },
+        {
+          "name": "East Africa Protectorate",
+          "scope": "region"
+        }
+      ],
+      "direction": [
+        "Zanzibar Protectorate",
+        "East Africa Protectorate"
+      ]
+    }
+  ],
+  "original_index_blob": "264f248a4f2b8b6b09decf41f7f7187f99c30feb",
+  "visual_review": "verified: 1935印22、1936印25 Table A 及1910–11印62 Appendix 4 三张原图逐列目视核定",
+  "commodity_values": {
+    "india_raw_cotton": [
+      62000,
+      34000
+    ],
+    "india_sodium_carbonate": [
+      16000,
+      17000
+    ],
+    "zanzibar_tea": [
+      6000,
+      5000
+    ]
+  },
+  "water_edges": 7,
+  "origin_entries": [
+    {
+      "story_id": "E20-T044-KENYA-LAND-1900-1963",
+      "year": 1934,
+      "event": "E20-T044-CAR34"
+    },
+    {
+      "story_id": "E20-T048-ZANZIBAR-CLOVE-DOCKS-PROTECTORATE-1900-1964",
+      "year": 1948,
+      "event": "E20-T048-STR48"
+    }
+  ]
+}

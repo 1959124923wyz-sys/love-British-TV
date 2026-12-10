@@ -172,6 +172,30 @@
       "label": "坦桑尼亚议会｜1964年坦噶尼喀与桑给巴尔联合法令",
       "url": "https://polis.bunge.go.tz/uploads/bills/acts/1565177092-The%20Union%20of%20Tanganyika%20and%20Zanzibar%20Act%2C%201964.pdf#page=6",
       "access": "法令序言及附表联合协定第(viii)条（批准程序）；附表第(iii)–(v)条，印6–7页，过渡机构、联合权限及现行法律"
+    },
+    {
+      "id": "LR81-KENYA-REPORT1935",
+      "publisher": "British Colonial Office / University of Illinois Urbana-Champaign",
+      "title": "Kenya Colony and Protectorate, 1935",
+      "label": "英国殖民部｜Kenya Colony and Protectorate, 1935",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/Africana/Books2011-05/5530244/5530244_1935/5530244_1935_opt.pdf#page=22",
+      "access": "印22页 Table A（PDF22页）原图目视核 India、Zanzibar 栏与 Kenya Total 行；货值按最接近£1,000取整。"
+    },
+    {
+      "id": "LR81-KENYA-REPORT1936",
+      "publisher": "British Colonial Office / University of Illinois Urbana-Champaign",
+      "title": "Kenya Colony and Protectorate, 1936",
+      "label": "英国殖民部｜Kenya Colony and Protectorate, 1936",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/Africana/Books2011-05/5530244/5530244_1936/5530244_1936_opt.pdf#page=28",
+      "access": "印25页 Table A（PDF28页）原图目视核列，排除机器识别错列；货值按最接近£1,000取整。"
+    },
+    {
+      "id": "LR82-EAP-REPORT1910-11",
+      "publisher": "British Colonial Office / University of Illinois Urbana-Champaign",
+      "title": "East Africa Protectorate, 1910–11",
+      "label": "英国殖民部｜East Africa Protectorate, 1910–11",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/Africana/Books2011-05/5530244/5530244_1910_1911/5530244_1910_1911_opt.pdf#page=62",
+      "access": "印62页 Appendix 4（PDF62页）原图目视核 Zanzibar 行；进口不含政府物资、铸币及金银、过境货物。财年3月31日结束。"
     }
   ],
   "events": [
@@ -904,6 +928,94 @@
         "Zanzibar Protectorate",
         "Germany"
       ]
+    },
+    {
+      "year": 1935,
+      "kind": "trade_exports",
+      "source_id": "LR81-KENYA-REPORT1935",
+      "locator": "1935年，印22页 Table A，Kenya Total 行／Zanzibar 栏（£1,000精度）",
+      "value": 27000,
+      "unit": "£（本地产商品出口货值，千镑精度）",
+      "endpoints": [
+        {
+          "name": "Kenya Colony and Protectorate",
+          "scope": "region"
+        },
+        {
+          "name": "Zanzibar Protectorate",
+          "scope": "region"
+        }
+      ],
+      "direction": [
+        "Kenya Colony and Protectorate",
+        "Zanzibar Protectorate"
+      ]
+    },
+    {
+      "year": 1936,
+      "kind": "trade_exports",
+      "source_id": "LR81-KENYA-REPORT1936",
+      "locator": "1936年，印25页 Table A，Kenya Total 行／Zanzibar 栏（£1,000精度）",
+      "value": 28000,
+      "unit": "£（本地产商品出口货值，千镑精度）",
+      "endpoints": [
+        {
+          "name": "Kenya Colony and Protectorate",
+          "scope": "region"
+        },
+        {
+          "name": "Zanzibar Protectorate",
+          "scope": "region"
+        }
+      ],
+      "direction": [
+        "Kenya Colony and Protectorate",
+        "Zanzibar Protectorate"
+      ]
+    },
+    {
+      "year": 1910,
+      "kind": "trade_imports",
+      "source_id": "LR82-EAP-REPORT1910-11",
+      "locator": "1909–1910财年（结束年1910），印62页 Appendix 4，Zanzibar 行",
+      "value": 2902,
+      "unit": "£（进口货值）",
+      "endpoints": [
+        {
+          "name": "Zanzibar Protectorate",
+          "scope": "region"
+        },
+        {
+          "name": "East Africa Protectorate",
+          "scope": "region"
+        }
+      ],
+      "direction": [
+        "Zanzibar Protectorate",
+        "East Africa Protectorate"
+      ]
+    },
+    {
+      "year": 1911,
+      "kind": "trade_imports",
+      "source_id": "LR82-EAP-REPORT1910-11",
+      "locator": "1910–1911财年（结束年1911），印62页 Appendix 4，Zanzibar 行",
+      "value": 5477,
+      "unit": "£（进口货值）",
+      "endpoints": [
+        {
+          "name": "Zanzibar Protectorate",
+          "scope": "region"
+        },
+        {
+          "name": "East Africa Protectorate",
+          "scope": "region"
+        }
+      ],
+      "direction": [
+        "Zanzibar Protectorate",
+        "East Africa Protectorate"
+      ]
     }
   ],
   "limitations": [
@@ -1060,10 +1172,13 @@
         "E20-T048-SRC-IND",
         "E20-T048-SRC-STUDY",
         "E20-T048-SRC-LOCAL",
-        "E20-T048-SRC-FO20"
+        "E20-T048-SRC-FO20",
+        "LR81-KENYA-REPORT1935",
+        "LR81-KENYA-REPORT1936",
+        "LR82-EAP-REPORT1910-11"
       ],
       "verification_depth": "独立审核固定0286cddcabc6b214a988064224a97870f2acbe50；出处见本节原始文献定位。",
-      "original_document_page": "GeoNames 148730；HC 456 cc866–867；原1948城市参考要素；外交部手册印90、93页（港口、驳运、集散）"
+      "original_document_page": "GeoNames 148730；HC 456 cc866–867；原1948城市参考要素；外交部手册印90、93页（港口、驳运、集散）；东非保护国1910–11年报印62页 Appendix 4；肯尼亚1935年报印22页、1936年报印25页 Table A"
     }
   ]
 }
