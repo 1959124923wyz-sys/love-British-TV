@@ -75,7 +75,7 @@ with sync_playwright() as pw:
           found=None
         hits.append(found)
       return hits
-    # Regional camera keeps short incoming corridors independently hittable while the four published outbound corridors remain present.
+    # Preserve the original Atlantic common camera for the long-running corridor.
     for center,zoom in [([29,-18],3),([29,-18],4),([36,-18],4),([18,-18],4),([40,-15],5)]:
       p.evaluate("([c,z])=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.setView(c,z,{animate:false});}",[center,zoom])
       for _ in range(12):
@@ -160,27 +160,89 @@ with sync_playwright() as pw:
       return frame()
     def drawn():
       return p.evaluate("""()=>Array.from(document.querySelectorAll('#map [data-route-id]')).map(e=>({id:e.getAttribute('data-route-id'),d:e.getAttribute('d')}))""")
+    # The fixed base's 1950s chronology contains two historical event routes
+    # outside the long-running catalog.  Freeze the actual records and windows
+    # independently, so dropping a baseline route on both pages cannot pass.
+    chronology='data/stories/serial/chronology-1950-1959.json'
+    legacy_rows=ctx.request.get(base+chronology).json()['routes']
+    assert ctx.request.get(new+chronology).json()==ctx.request.get(base+chronology).json()
+    assert [q['id'] for q in legacy_rows]==['E20-KEN-ROUTE-KAP','E20-KEN-ROUTE-LOD']
+    legacy={q['id']:q for q in legacy_rows}
+    kap,lod='E20-KEN-ROUTE-KAP','E20-KEN-ROUTE-LOD'
+    assert [(legacy[k]['year'],legacy[k]['travel_mode'],legacy[k]['coords']) for k in (kap,lod)]==[(1952,'land',[[-1.2921,36.8219],[1.2333,35.1167]]),(1959,'land',[[4.266667,35.75],[3.115,35.596]])]
+    assert all(next(v['route'] for v in before if v['route']['id']==k)==legacy[k] for k in legacy)
+    assert all(next(v['route'] for v in after if v['route']['id']==k)==legacy[k] for k in legacy)
+    modes={'showYearEventsOnly':'year','showRollingFourYears':'rolling4','showDecadeEventsToYear':'decade'}
+    windows={
+      1957:[[],[],[kap]],1958:[[],[],[kap]],1959:[[lod],[lod],[kap,lod]],
+      1960:[[],[lod],[]],1961:[[],[lod],[]]
+    }
+    def assert_window(y,mode,expected):
+      a=p.evaluate("atlasStoryBridge.activeEventWindow()")
+      assert a['mode']==modes[mode] and a['to']==y and a['routeIds']==expected,(y,mode,a,expected)
+      assert [q['id'] for q in drawn()]==expected,(y,mode,drawn(),expected)
+    def legacy_shape(k):
+      # Event routes are flat land polylines (smoothFactor=1), not the
+      # segmented, unsimplified sea corridor tested by PAIR. Inspect both
+      # actual Leaflet layers and the actual SVG paths without changing them.
+      v=p.evaluate("""id=>{const m=window.__eighteenthSpatialHost.map,h=document.querySelector('#map [data-route-id="'+id+'"]'),v=document.querySelector('#map [data-route-visual-id="'+id+'"]');if(!h||!v)return null;let a,b;m.eachLayer(l=>{const e=l.getElement?.();if(e===h)a=l;if(e===v)b=l;});if(!a||!b)return null;const coords=l=>l.getLatLngs().map(q=>[q.lat,q.lng]);return {hit:coords(a),visual:coords(b),hitD:h.getAttribute('d'),visualD:v.getAttribute('d'),dash:v.getAttribute('stroke-dasharray'),hitPane:a.options.pane,visualPane:b.options.pane,hitSmooth:a.options.smoothFactor,visualSmooth:b.options.smoothFactor,hitWeight:a.options.weight,interactive:a.options.interactive};}""",k)
+      assert v and v['hit']==v['visual']==legacy[k]['coords'] and v['hitD']==v['visualD'] and v['hitD']!='M0 0', (k,v)
+      assert v['dash'] and v['hitPane']==v['visualPane']=='voyagePane' and v['hitSmooth']==v['visualSmooth']==1 and v['hitWeight']==22 and v['interactive'] is True,(k,v)
+      return v
+    def paired_legacy(y,mode,oldids,ex):
+      # Kenya's short land routes need a closer camera than the Atlantic
+      # corridor. Keep all routes/layers enabled; compare each actual native
+      # hit in precisely the same year, mode and camera on both sites.
+      for k in oldids:
+        a,z=legacy[k]['coords']
+        results=[]
+        for url,wanted in ((base,oldids),(new,oldids+([rid] if ex else []))):
+          load(url,y);click('#'+mode)
+          assert_window(y,mode,wanted)
+          hit=physical(a,z,k)
+          fr=frame();shape=legacy_shape(k)
+          assert_window(y,mode,wanted)
+          pointer(hit);selected(k,y)
+          dossier=p.locator('#dossierBody')
+          assert dossier.locator('h2').inner_text().strip()
+          assert p.locator(f'#map [data-long-route-endpoint="{k}"]').count()==0
+          results.append((fr,shape,dossier.inner_text(),hit))
+          print('NATIVE OLD EVENT ROUTE',os.environ['ATLAS_DEVICE'],url,y,mode,k,hit,flush=True)
+        oldfr,oldshape,oldtext,_=results[0];newfr,newshape,newtext,_=results[1]
+        same_frame(oldfr,newfr)
+        assert oldshape==newshape and oldtext==newtext,(y,mode,k,results)
+        print('PASS PAIRED OLD EVENT ROUTE',os.environ['ATLAS_DEVICE'],y,mode,k,flush=True)
     for y in range(1957,1962):
-      for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
+      for i,mode in enumerate(modes):
+        oldids=windows[y][i];ex=int(y in f['years'])
         load(base,y);click('#'+mode);oldfr=view();oldrows=drawn()
+        assert_window(y,mode,oldids)
         load(new,y);click('#'+mode);newfr=view();newrows=drawn()
+        assert_window(y,mode,oldids+([rid] if ex else []))
         same_frame(oldfr,newfr)
         assert [q for q in newrows if q['id']!=rid]==oldrows,(y,mode,oldrows,newrows)
-        ex=int(y in f['years'])
         assert p.locator(f'#map [data-route-id="{rid}"]').count()==ex
         assert p.locator(f'#map [data-route-visual-id="{rid}"]').count()==ex
         assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==2*ex
         print('PASS BASELINE SAME VIEW',y,mode,[q['id'] for q in oldrows],flush=True)
+        paired_legacy(y,mode,oldids,ex)
       if y not in f['years']:continue
-      load(base,y);click('#showYearEventsOnly');view();oldids={q['id'] for q in drawn()}
-      load(new,y);click('#showYearEventsOnly');view()
+      load(base,y);click('#showYearEventsOnly');oldfr=view();oldids=[q['id'] for q in drawn()]
+      assert oldids==windows[y][0]
+      load(new,y);click('#showYearEventsOnly');newfr=view()
+      same_frame(oldfr,newfr)
       active=[q for q in live['routes'] if y in q['valid_years']]
-      assert {q['id'] for q in active}==oldids|{rid},(y,oldids,active)
+      assert [q['id'] for q in active]==[rid],(y,active)
+      assert_window(y,'showYearEventsOnly',oldids+[rid])
+      # The full rendered inventory includes the event routes tested above.
+      # This following native same-frame test remains the long-route test;
+      # it no longer mistakes the full-map inventory for the long catalog.
       initial=None
       for i,q in enumerate(active):
         hits,fr=simultaneous(active,y)
         if initial is None:initial=fr
         else:same_frame(initial,fr)
+        assert_window(y,'showYearEventsOnly',oldids+[rid])
         pointer(hits[i]);selected(q['id'],y)
         if q['id']==rid:archive(q,y)
         print('PASS SAME FRAME NATIVE HIT',os.environ['ATLAS_DEVICE'],y,q['id'],hits[i],flush=True)
