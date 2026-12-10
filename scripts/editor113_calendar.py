@@ -429,7 +429,7 @@ def expected_approved_route_calendar(baseline):
         else:
             assert not any(s['id'] in {q['id'] for q in second['sources']} for s in live['sources'])
     sugar_raw=Path('.github/qa/editor143-canada-sugar-evidence.json').read_bytes()
-    assert hashlib.sha1(b'blob '+str(len(sugar_raw)).encode()+b'\0'+sugar_raw).hexdigest()=='589f347c3fe3627f8524d3e631fdc78073a5f477'
+    assert hashlib.sha1(b'blob '+str(len(sugar_raw)).encode()+b'\0'+sugar_raw).hexdigest()=='e80e061d284c4daf3b389df7d1c08b9ce20f9a68'
     sugar=json.loads(sugar_raw);active=[r for r in live['routes'] if r['id'] in sugar['route_ids']]
     if active:
         assert active==sugar['routes']

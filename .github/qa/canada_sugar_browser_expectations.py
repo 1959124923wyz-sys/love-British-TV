@@ -2,7 +2,7 @@
 import copy,hashlib,json
 from pathlib import Path
 raw=Path('.github/qa/editor143-canada-sugar-evidence.json').read_bytes()
-assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='589f347c3fe3627f8524d3e631fdc78073a5f477'
+assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='e80e061d284c4daf3b389df7d1c08b9ce20f9a68'
 f=json.loads(raw);ids=set(f['route_ids']);source_ids={s['id'] for s in f['sources']}
 def checked_routes(catalog):
     routes=[r for r in catalog['routes'] if r['id'] in ids];sources=[s for s in catalog['sources'] if s['id'] in source_ids]
