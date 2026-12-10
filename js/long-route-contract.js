@@ -28,12 +28,14 @@
   for(const o of r.annual_records){
    check(keys(o,['year','kind','source_id','locator','endpoints','value','unit'])&&exactYear(r,o.year)&&r.source_ids.includes(o.source_id)&&text(o.locator)&&new RegExp('(^|[^0-9])'+o.year+'([^0-9]|$)').test(o.locator),'annual record year and source '+name);
    check(Array.isArray(o.endpoints)&&o.endpoints.length===2&&o.endpoints.every((g,i)=>geographicScope(g)&&g.name===endpoints[i].name&&g.scope===endpoints[i].scope),'annual record directional geography '+name);
-   check(Number.isFinite(o.value)&&o.value>0&&text(o.unit)&&((o.kind==='port_arrivals'&&Number.isSafeInteger(o.value)&&o.unit==='recorded_arrivals')||(o.kind==='trade_exports'||o.kind==='trade_imports')),'positive directional annual measure '+name);
+   if(o.kind==='trade_confirmed')check(o.value===null&&o.unit==='已证实运，数量未核定'&&endpoints.every(g=>g.scope!=='port'),'qualitative actual regional shipment without quantity '+name);
+   else check(Number.isFinite(o.value)&&o.value>0&&text(o.unit)&&((o.kind==='port_arrivals'&&Number.isSafeInteger(o.value)&&o.unit==='recorded_arrivals')||(o.kind==='trade_exports'||o.kind==='trade_imports')),'positive directional annual measure '+name);
    const key=JSON.stringify([o.source_id,o.locator.trim()]);
    check(!seen.has(key),'duplicate annual citation '+name);
    seen.add(key);
   }
   check(r.valid_years.every(y=>r.annual_records.some(o=>o.year===y)),'annual record for each exact year '+name);
+  if(r.annual_records.some(o=>o.kind==='trade_confirmed'))check(r.annual_records.some(o=>o.kind==='trade_exports'&&Number.isFinite(o.value)&&o.value>0),'qualitative shipment requires independent quantitative trade year '+name);
  }
  function validate(doc,{routeIds=new Set(),sourceIds=new Set(),hasYear=()=>true,hasEvent=()=>true}={}){
   check(doc?.schema===schema&&doc.scope==='route_dossiers_only'&&Array.isArray(doc.sources)&&Array.isArray(doc.routes),'schema');

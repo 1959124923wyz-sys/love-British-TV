@@ -413,4 +413,19 @@ def expected_approved_route_calendar(baseline):
                     if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
         else:
             assert not any(s['id'] in {q['id'] for q in burma['sources']} for s in live['sources'])
+    second_path=Path('.github/qa/editor128-burma-rice-second-evidence.json')
+    if second_path.exists():
+        second_raw=second_path.read_bytes()
+        assert hashlib.sha1(b'blob '+str(len(second_raw)).encode()+b'\0'+second_raw).hexdigest()=='c18dfe3da064c8c081444ca9f11ab736caa6f27a'
+        second=json.loads(second_raw);active=[r for r in live['routes'] if r['id'] in second['route_ids']]
+        if active:
+            assert active==second['routes']
+            assert [s for s in live['sources'] if s['id'] in {q['id'] for q in second['sources']}]==second['sources']
+            for route in active:
+                for key,snapshot in expected.items():
+                    year=int(key.rsplit('-',1)[-1])
+                    assert route['id'] not in snapshot['oldRoutes']
+                    if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+        else:
+            assert not any(s['id'] in {q['id'] for q in second['sources']} for s in live['sources'])
     return expected

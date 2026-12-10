@@ -1,0 +1,421 @@
+{
+  "baseline": "f37c1a4a6668328fc97ea3583907b30b0c20284a",
+  "catalog_path": "data/long-running-routes.json",
+  "article_path": "data/stories/serial/e20-t011-burma-rice-land-rebellion-1900-1937.json",
+  "story_id": "E20-T011-BURMA-RICE-LAND-REBELLION-1900-1937",
+  "route_ids": [
+    "LR128-BURMA-RICE-STRAITS-SETTLEMENTS",
+    "LR128-BURMA-RICE-CEYLON"
+  ],
+  "routes": [
+    {
+      "id": "LR128-BURMA-RICE-STRAITS-SETTLEMENTS",
+      "year": 1914,
+      "start_year": 1914,
+      "end_year": 1918,
+      "valid_years": [
+        1914,
+        1918
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "稻米外运｜缅甸 → 海峡殖民地",
+      "date_label": "1913–14、1917–18财年",
+      "coords": [
+        [
+          14.7,
+          96.1
+        ],
+        [
+          5.8,
+          98
+        ]
+      ],
+      "endpoint_labels": [
+        "缅甸南部海运出口区域外海",
+        "海峡殖民地西侧外海（区域方向）"
+      ],
+      "endpoint_confidence": "商业手册表61分目的地出口记录；行政报告亦记1917—18出口增长。",
+      "segments": [
+        [
+          [
+            14.7,
+            96.1
+          ],
+          [
+            11.2,
+            97
+          ],
+          [
+            8.3,
+            97
+          ],
+          [
+            6.2,
+            96
+          ],
+          [
+            5.8,
+            98
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR128-BURMA-RICE-TABLE61-TAMIL",
+        "LR128-BURMA-RICE-TABLE61-IGNCA",
+        "LR128-BURMA-RICE-ADMIN1917-18",
+        "LR128-BURMA-RICE-TABLE61-GHP"
+      ],
+      "exploitation_mechanism": "伊洛瓦底三角洲农户借贷投入生产，碾米、收购、出口和航运由不同商号经手；区域粮食市场与战时运力、采购政策影响售粮收入与偿债能力。",
+      "note": "1913—14财年缅甸稻米输往海峡殖民地280,922 tons，1917—18财年出口288,552 tons。统计为区域市场。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T011-BURMA-RICE-LAND-REBELLION-1900-1937",
+          "section_id": "t011-1",
+          "year": 1914
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore schematic direction; no individual port or actual vessel itinerary. Fiscal ending years only.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Burma",
+          "scope": "region",
+          "label": "缅甸南部海运出口区域外海",
+          "coords": [
+            14.7,
+            96.1
+          ]
+        },
+        {
+          "name": "Straits Settlements",
+          "scope": "region",
+          "label": "海峡殖民地西侧外海（区域方向）",
+          "coords": [
+            5.8,
+            98
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1914,
+          "kind": "trade_exports",
+          "source_id": "LR128-BURMA-RICE-TABLE61-GHP",
+          "locator": "1913–14财年（结束年1914），印141页表61，Straits Settlements行，Tons",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Straits Settlements",
+              "scope": "region"
+            }
+          ],
+          "value": 280922,
+          "unit": "tons（稻米出口，表61原单位）"
+        },
+        {
+          "year": 1918,
+          "kind": "trade_exports",
+          "source_id": "LR128-BURMA-RICE-TABLE61-GHP",
+          "locator": "1917–18财年（结束年1918），印141页表61，Straits Settlements行，Tons",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Straits Settlements",
+              "scope": "region"
+            }
+          ],
+          "value": 288552,
+          "unit": "tons（稻米出口，表61原单位）"
+        }
+      ]
+    },
+    {
+      "id": "LR128-BURMA-RICE-CEYLON",
+      "year": 1917,
+      "start_year": 1917,
+      "end_year": 1918,
+      "valid_years": [
+        1917,
+        1918
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "稻米外运｜缅甸 → 锡兰",
+      "date_label": "1916–17、1917–18财年",
+      "coords": [
+        [
+          15.1,
+          94.7
+        ],
+        [
+          7.5,
+          82.5
+        ]
+      ],
+      "endpoint_labels": [
+        "缅甸南部海运出口区域外海",
+        "锡兰东侧外海（岛屿方向）"
+      ],
+      "endpoint_confidence": "商业手册分目的地出口统计与缅甸行政报告的跨年收货记述。",
+      "segments": [
+        [
+          [
+            15.1,
+            94.7
+          ],
+          [
+            16.1,
+            90.7
+          ],
+          [
+            16.1,
+            86.5
+          ],
+          [
+            13,
+            85
+          ],
+          [
+            10,
+            84
+          ],
+          [
+            7.5,
+            82.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR128-BURMA-RICE-TABLE61-TAMIL",
+        "LR128-BURMA-RICE-TABLE61-IGNCA",
+        "LR128-BURMA-RICE-ADMIN1917-18",
+        "LR128-BURMA-RICE-TABLE61-GHP"
+      ],
+      "exploitation_mechanism": "伊洛瓦底三角洲农户借贷投入生产，碾米、收购、出口和航运由不同商号经手；区域粮食市场与战时运力、采购政策影响售粮收入与偿债能力。",
+      "note": "1916—17财年已有稻米运抵锡兰，1917—18财年出口164,589 tons。行政报告另记1917—18收货量略低于上年度。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T011-BURMA-RICE-LAND-REBELLION-1900-1937",
+          "section_id": "t011-1",
+          "year": 1917
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore schematic direction; no individual port or actual vessel itinerary. Fiscal ending years only.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Burma",
+          "scope": "region",
+          "label": "缅甸南部海运出口区域外海",
+          "coords": [
+            15.1,
+            94.7
+          ]
+        },
+        {
+          "name": "Ceylon",
+          "scope": "island",
+          "label": "锡兰东侧外海（岛屿方向）",
+          "coords": [
+            7.5,
+            82.5
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1917,
+          "kind": "trade_confirmed",
+          "source_id": "LR128-BURMA-RICE-ADMIN1917-18",
+          "locator": "1916–17财年（结束年1917），1917–18行政报告印94页§116，锡兰本年收货略少于上年，证明上年度实运",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Ceylon",
+              "scope": "island"
+            }
+          ],
+          "value": null,
+          "unit": "已证实运，数量未核定"
+        },
+        {
+          "year": 1918,
+          "kind": "trade_exports",
+          "source_id": "LR128-BURMA-RICE-TABLE61-GHP",
+          "locator": "1917–18财年（结束年1918），印141页表61，Ceylon行，Tons",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Ceylon",
+              "scope": "island"
+            }
+          ],
+          "value": 164589,
+          "unit": "tons（稻米出口，表61原单位）"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR128-BURMA-RICE-TABLE61-TAMIL",
+      "publisher": "Government of India / Tamil Digital Library",
+      "title": "C. W. E. Cotton, Handbook of Commercial Information for India (1919), p.140, Table 61",
+      "url": "https://www.tamildigitallibrary.in/admin/assets/book/TVA_BOK_0042942/TVA_BOK_0042942_Hand_book_for_commercial_information.pdf#page=151",
+      "access": "扫描本PDF151页表61文本提取；1913–14海峡殖民地280,922，1917–18两数与GHP馆藏扫描一致。"
+    },
+    {
+      "id": "LR128-BURMA-RICE-TABLE61-IGNCA",
+      "publisher": "Government of India / Indira Gandhi National Centre for the Arts",
+      "title": "C. W. E. Cotton, Handbook of Commercial Information for India (1919), p.140, Table 61, alternate copy",
+      "url": "https://ignca.gov.in/Asi_data/21448.pdf#page=154",
+      "access": "扫描本PDF154页检索文本1913–14海峡殖民地异读280,923；GHP馆藏原页目视核定280,922。1917–18两数一致。"
+    },
+    {
+      "id": "LR128-BURMA-RICE-ADMIN1917-18",
+      "publisher": "Government of Burma / Myanmar Law Library",
+      "title": "Report on the Administration of Burma for the year 1917–18, p.94 §116",
+      "url": "https://myanmar-law-library.org/IMG/pdf/1917-18_report_on_the_administration_of_burma-2.pdf#page=111",
+      "access": "Dot目视印94页§116：米与稻谷合计的全省各港出口（排除港间贸易）；锡兰本年略少于上年，海峡殖民地本年多于此前四年。锡兰1916–17实际收货可证，未列确数。"
+    },
+    {
+      "id": "LR128-BURMA-RICE-TABLE61-GHP",
+      "publisher": "Government of India / Gandhi Heritage Portal",
+      "title": "C. W. E. Cotton, Handbook of Commercial Information for India (1919), p.141, Table 61",
+      "url": "https://www.gandhiheritageportal.org/sd/ghp_booksection_detail/MjUyMi0zNzY0LTEx#page/154/mode/2up",
+      "access": "Dot目视馆方扫描印141页表61：海峡殖民地1913–14为280,922、1917–18为288,552；锡兰1917–18为164,589，原单位Tons。"
+    }
+  ],
+  "article_sources": [
+    {
+      "id": "LR128-BURMA-RICE-TABLE61-TAMIL",
+      "publisher": "Government of India / Tamil Digital Library",
+      "title": "C. W. E. Cotton, Handbook of Commercial Information for India (1919), p.140, Table 61",
+      "url": "https://www.tamildigitallibrary.in/admin/assets/book/TVA_BOK_0042942/TVA_BOK_0042942_Hand_book_for_commercial_information.pdf#page=151",
+      "access": "扫描本PDF151页表61文本提取；1913–14海峡殖民地280,922，1917–18两数与GHP馆藏扫描一致。",
+      "label": "Government of India / Tamil Digital Library｜C. W. E. Cotton, Handbook of Commercial Information for India (1919), p.140, Table 61"
+    },
+    {
+      "id": "LR128-BURMA-RICE-TABLE61-IGNCA",
+      "publisher": "Government of India / Indira Gandhi National Centre for the Arts",
+      "title": "C. W. E. Cotton, Handbook of Commercial Information for India (1919), p.140, Table 61, alternate copy",
+      "url": "https://ignca.gov.in/Asi_data/21448.pdf#page=154",
+      "access": "扫描本PDF154页检索文本1913–14海峡殖民地异读280,923；GHP馆藏原页目视核定280,922。1917–18两数一致。",
+      "label": "Government of India / Indira Gandhi National Centre for the Arts｜C. W. E. Cotton, Handbook of Commercial Information for India (1919), p.140, Table 61, alternate copy"
+    },
+    {
+      "id": "LR128-BURMA-RICE-ADMIN1917-18",
+      "publisher": "Government of Burma / Myanmar Law Library",
+      "title": "Report on the Administration of Burma for the year 1917–18, p.94 §116",
+      "url": "https://myanmar-law-library.org/IMG/pdf/1917-18_report_on_the_administration_of_burma-2.pdf#page=111",
+      "access": "Dot目视印94页§116：米与稻谷合计的全省各港出口（排除港间贸易）；锡兰本年略少于上年，海峡殖民地本年多于此前四年。锡兰1916–17实际收货可证，未列确数。",
+      "label": "Government of Burma / Myanmar Law Library｜Report on the Administration of Burma for the year 1917–18, p.94 §116"
+    },
+    {
+      "id": "LR128-BURMA-RICE-TABLE61-GHP",
+      "publisher": "Government of India / Gandhi Heritage Portal",
+      "title": "C. W. E. Cotton, Handbook of Commercial Information for India (1919), p.141, Table 61",
+      "url": "https://www.gandhiheritageportal.org/sd/ghp_booksection_detail/MjUyMi0zNzY0LTEx#page/154/mode/2up",
+      "access": "Dot目视馆方扫描印141页表61：海峡殖民地1913–14为280,922、1917–18为288,552；锡兰1917–18为164,589，原单位Tons。",
+      "label": "Government of India / Gandhi Heritage Portal｜C. W. E. Cotton, Handbook of Commercial Information for India (1919), p.141, Table 61"
+    }
+  ],
+  "deltas": [
+    {
+      "section_id": "t011-1",
+      "source_keys": [
+        "LR128-BURMA-RICE-TABLE61-TAMIL",
+        "LR128-BURMA-RICE-TABLE61-IGNCA",
+        "LR128-BURMA-RICE-ADMIN1917-18",
+        "LR128-BURMA-RICE-TABLE61-GHP"
+      ],
+      "paragraphs": [
+        "第一次世界大战前后，海峡殖民地和锡兰也是缅甸稻米的销售市场。1913—14财年缅甸对海峡殖民地出口稻米280,922 tons；1917—18财年商业手册表61记录对海峡殖民地出口288,552 tons、对锡兰出口164,589 tons。缅甸行政报告还记载锡兰本年收货略少于上一财年。战时船舶运力短缺与政府采购改变稻米市场，碾米商及运输商组织加工和外运，小农则依靠售粮所得维持家庭和偿还生产借款。"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "EDITOR128-BURMA-RICE-STRAITS-CEYLON",
+      "section_id": "t011-1",
+      "claim": "海峡殖民地与锡兰跨财年稻米外运及战时市场条件",
+      "source_keys": [
+        "LR128-BURMA-RICE-TABLE61-TAMIL",
+        "LR128-BURMA-RICE-TABLE61-IGNCA",
+        "LR128-BURMA-RICE-ADMIN1917-18",
+        "LR128-BURMA-RICE-TABLE61-GHP"
+      ],
+      "verification_depth": "Dot目视GHP馆藏商业手册印141页表61及缅甸行政报告印94页§116；三项原单位Tons数值核定，锡兰1916–17实运无确数。",
+      "publication_approval": true
+    }
+  ],
+  "origin_entry": {
+    "year": 1930,
+    "event": "E20-T011-DEBT"
+  },
+  "original_catalog_blob": "b39770bb6c49cfe5999a7d7e71f003d05311c2da",
+  "original_article_blob": "8f14eef979bf1304e61d614cb0c70e3e320a3d80",
+  "original_app_blob": "835c2a954e38701cf712c6f43047647fbf3f9031",
+  "original_contract_blob": "0c254e80886f53c5da79bddeb8f4a690c718eba2",
+  "water_edges": 9,
+  "visual_review": "verified: Dot independently visually checked GHP printed p.141 Table 61 and Burma administration report printed p.94 §116; 280922, 288552, 164589 Tons; Ceylon 1916–17 actual shipment without quantity",
+  "table61_variant": {
+    "tamil_text": 280922,
+    "ignca_search_text": 280923,
+    "british_possessions_total": 589870,
+    "other_british_possessions": 308948,
+    "arithmetic_residual": 280922,
+    "accepted_quantity": 280922
+  },
+  "original_index_blob": "0d1e6015ab7efa9d9bc9cf5e0033dbb4c0ad8961",
+  "reviewed_contract_blob": "2e51cbf68f362658081179b61ae891895e0cf1cb",
+  "reviewed_app_blob": "e1964ce91aa1f8a2f35e6dc28eee4036c1bbf22e",
+  "reviewed_index_blob": "a5883cd8869b586b67b3e081d914c78d27a1c81d"
+}

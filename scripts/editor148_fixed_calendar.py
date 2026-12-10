@@ -20,7 +20,12 @@ def fixed_routes():
     assert [r for r in live['routes'] if r['id'] in ids]==pinned['routes'], 'Fixed published route payloads and order'
     sources={q['id'] for q in pinned['sources']}
     assert [q for q in live['sources'] if q['id'] in sources]==pinned['sources'], 'Fixed published source payloads and order'
-    return pinned['routes']
+    fixture=Path('.github/qa/editor128-burma-rice-second-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(fixture)).encode()+b'\0'+fixture).hexdigest()=='c18dfe3da064c8c081444ca9f11ab736caa6f27a'
+    f=json.loads(fixture)
+    assert live['routes']==pinned['routes']+f['routes']
+    assert live['sources']==pinned['sources']+f['sources']
+    return pinned['routes']+f['routes']
 
 def complete_calendar(baseline,previous,raw_candidate,remove_natal=False):
     """Retain all previously checked expectations; add only independently pinned route IDs.

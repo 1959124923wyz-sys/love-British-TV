@@ -2,6 +2,7 @@
 """Actual 70-route baseline and 74-route candidate, desktop mouse/simulated touch, no injected data."""
 import json,os,copy
 import bushire_bombay_browser_expectations as gulf
+import burma_rice_second_browser_expectations as second
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
@@ -94,7 +95,7 @@ with sync_playwright() as pw:
     oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=ctx.request.get(new+f['catalog_path']).json();live=gulf.restore_catalog(live_raw)
     assert len(oldcat['routes'])==70 and len(live['routes'])==74
     assert live['routes']==oldcat['routes']+f['routes'] and live['sources']==oldcat['sources']+f['sources']
-    oldstory=ctx.request.get(base+f['article_path']).json();story=ctx.request.get(new+f['article_path']).json()
+    oldstory=ctx.request.get(base+f['article_path']).json();story=second.restore_article(ctx.request.get(new+f['article_path']).json())
     assert len(story['sections'])==len(oldstory['sections'])==15
     restored=copy.deepcopy(story)
     for delta in f['deltas']:

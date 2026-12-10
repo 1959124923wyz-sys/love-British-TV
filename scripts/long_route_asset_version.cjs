@@ -12,6 +12,7 @@ function assertVersion(html,contract){
 const oldUrl="js/long-route-contract.js?v=editor94-20261207-v1-corridor-v2",newUrl="js/long-route-contract.js?v=blob-0c254e80886f53c5da79bddeb8f4a690c718eba2";
 const oldIndexBlob='f463276f49452f72e8f84e9d32216ad2429008b6';
 function restoreIndex(html){
+ html=require('./burma_rice_second_release_expectations.cjs').restoreCode('index.html',html);
  assert.equal(html.split(newUrl).length,2,'one exact editor148 resource URL');
  const restored=html.replace(newUrl,oldUrl);
  assert.equal(blobHash(restored),oldIndexBlob,'only the exact reviewed cache URL change');
