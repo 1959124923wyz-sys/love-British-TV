@@ -1,0 +1,51 @@
+name: Keyboard reader 781 live Pages anonymous verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/live-keyboard-reader-781.yml'
+permissions:
+  contents: read
+jobs:
+  visitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ATLAS_TEST_URL: https://1959124923wyz-sys.github.io/love-British-TV/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 57fae3248ba4134e9c97230ec0420c4f99620a24
+          persist-credentials: false
+      - name: Compare public HTTP bytes to released main
+        run: |
+          python3 - <<'PY'
+          import pathlib,urllib.request,hashlib,time
+          base='https://1959124923wyz-sys.github.io/love-British-TV/'
+          paths=['index.html','app.js','css/dark-atlas-v2.css','js/history-stories.js','data/stories/serial/index.json','data/stories/serial/e20-t054-gambia-groundnut-tax-labour-1900-1965.json','data/stories/serial/chronology-1920-1929.json','data/stories/serial/chronology-1940-1949.json','data/twentieth-century-spatial-1920-1929.geojson','data/twentieth-century-spatial-1940-1949.geojson']
+          for p in paths:
+              expected=pathlib.Path(p).read_bytes()
+              for i in range(12):
+                  try:
+                      req=urllib.request.Request(base+('' if p=='index.html' else p)+'?verify=57fae3248ba4134e9c97230ec0420c4f99620a24',headers={'User-Agent':'Atlas release QA','Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req,timeout=25) as res:
+                          assert res.status==200 and res.geturl().startswith(base)
+                          actual=res.read()
+                      assert actual==expected,'content mismatch'
+                      print('PASS HTTP 200 exact bytes',p,hashlib.sha256(actual).hexdigest(),flush=True)
+                      break
+                  except Exception as exc:
+                      print('Attempt',i+1,p,repr(exc),flush=True);time.sleep(10)
+              else:raise SystemExit('LIVE SITE VERIFICATION FAILED '+p)
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Actual anonymous desktop keyboard-only year map event and reading journey
+        run: python3 scripts/browser_keyboard_reader_navigation.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: keyboard-781-live-visitor-screenshots
+          path: browser-smoke-results/keyboard-*.png
+          if-no-files-found: ignore
