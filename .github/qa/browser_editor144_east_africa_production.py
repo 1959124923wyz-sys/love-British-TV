@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Actual 78-route baseline versus 81-route candidate. Native desktop mouse/touch."""
 import json,os
+import canada_sugar_browser_expectations as canada
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
@@ -88,7 +89,7 @@ with sync_playwright() as pw:
       pointer(hits[i]);archive(r,y)
     print('PASS SAME VIEW DISTINCT NATIVE CLICKS',y,[r['id'] for r in rs],flush=True)
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=ctx.request.get(new+f['catalog_path']).json();live=canada.restore_catalog(live_raw)
     assert len(oldcat['routes'])==78 and len(live['routes'])==81
     assert live['routes']==oldcat['routes']+routes and live['sources']==oldcat['sources']+f['sources']
     assert ctx.request.get(base+'data/stories/serial/index.json').body()==ctx.request.get(new+'data/stories/serial/index.json').body()
@@ -101,6 +102,7 @@ with sync_playwright() as pw:
       entry(base,v['story_id']);assert all(p.locator(f'[data-long-route-jump="{rid}"]').count()==0 for rid in ids);return_event(v['story_id'])
     load(base,1935);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()");load(new,1935);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
+    canada_ids=canada.checked_public_rows(after,live_raw);after=[q for q in after if q['route']['id'] not in canada_ids]
     assert [q for q in after if q['route']['id'] not in ids]==before
     assert [q for q in after if q['route']['id'] in ids]==[{'year':r['year'],'mode':'rolling4','route':r} for r in sorted(routes,key=lambda r:r['year'])]
     for y in (1909,1910,1911,1912,1934,1935,1936,1937):

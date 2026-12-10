@@ -15,12 +15,16 @@
       "period_start_year": 1900,
       "period_end_year": 1922,
       "source_keys": [
-        "E20-T069-SRC-STATE"
+        "E20-T069-SRC-STATE",
+        "LR143-CANADA-SUGAR-T13-P10",
+        "LR143-CANADA-SUGAR-T13-P11",
+        "LR143-CANADA-SUGAR-INDUSTRY"
       ],
       "paragraphs": [
         "[[E20-T069-EST00|1900年80座糖业庄园]]。圭亚那农业部在2017年政策文件的历史回顾中说明，糖业种植从荷兰殖民时期的埃塞奎博扩展至伯比斯和德梅拉拉，早期大量庄园各设糖厂。英国统治时期，部分庄园关闭，另一些合并经营。",
         "[[E20-T069-EST22|1922年庄园数量降至39座]]。与20世纪初相比，庄园经营单位继续减少。农业部还指出，早期生产长期依靠被奴役的非洲劳工，1838年后开始有印度契约劳工来到当地，不少契约期满者定居并继续在糖业工作。",
-        "这段历史形成了英属圭亚那特有的农业劳工与社会结构。种植园所掌握的土地、加工设施和雇佣机会影响工人及其家庭的生计，而印度裔劳动者在长期糖业发展中逐步成为主要劳动群体之一。"
+        "这段历史形成了英属圭亚那特有的农业劳工与社会结构。种植园所掌握的土地、加工设施和雇佣机会影响工人及其家庭的生计，而印度裔劳动者在长期糖业发展中逐步成为主要劳动群体之一。",
+        "加拿大按来源地区登记国内消费进口：1935年自英属圭亚那进口色泽不高于D.S.16号的其他糖206,881,800磅，专供精炼的高于16号糖30,326,600磅；1936年分别为234,861,300磅和24,626,700磅。 1936年加拿大有10座炼糖厂，甘蔗糖产量达937,224,803磅。糖业庄园掌握土地、糖厂及雇佣机会，销售糖货取得收入；加拿大进口商和精炼企业从供给、加工及销售中经营获益，庄园劳工则依靠工资生活。"
       ]
     },
     {
@@ -182,11 +186,14 @@
   "topic_source_claims": [
     {
       "section_id": "e20-t069-1",
-      "claim": "糖业庄园与殖民经济",
+      "claim": "糖业庄园与殖民经济；1935及1936年英属圭亚那输往加拿大的两类糖货进口登记与精炼市场",
       "source_keys": [
-        "E20-T069-SRC-STATE"
+        "E20-T069-SRC-STATE",
+        "LR143-CANADA-SUGAR-T13-P10",
+        "LR143-CANADA-SUGAR-T13-P11",
+        "LR143-CANADA-SUGAR-INDUSTRY"
       ],
-      "verification_depth": "同期议会原文、地方政府历史资料或已登记官方独立资料；详细证据审计另存。"
+      "verification_depth": "同期议会原文、地方政府历史资料或已登记官方独立资料；详细证据审计另存。 加拿大统计局1936年制糖业报告Table 13印10–11页及PDF第3页原图目视核证。"
     },
     {
       "section_id": "e20-t069-2",
@@ -435,6 +442,30 @@
       "label": "联合国｜原托管及非自治领土名录",
       "url": "https://www.un.org/dppa/decolonization/history/former-trust-and-nsgts",
       "access": "独立与地位改变年份"
+    },
+    {
+      "id": "LR143-CANADA-SUGAR-T13-P10",
+      "publisher": "Canada Dominion Bureau of Statistics / Publications.gc.ca",
+      "title": "The Sugar Refining Industry in Canada, 1936 — Table 13 印10页",
+      "label": "加拿大自治领统计局｜1936年制糖业报告 Table 13 印10页",
+      "url": "https://publications.gc.ca/collections/collection_2019/statcan/32-222/CS32-222-1936-eng.pdf#page=12",
+      "access": "1937年刊；原表影像目视核1935及1936日历年国内消费进口登记，色泽不高于D.S.16号的其他糖，重量磅；各栏合计复核。"
+    },
+    {
+      "id": "LR143-CANADA-SUGAR-T13-P11",
+      "publisher": "Canada Dominion Bureau of Statistics / Publications.gc.ca",
+      "title": "The Sugar Refining Industry in Canada, 1936 — Table 13 印11页",
+      "label": "加拿大自治领统计局｜1936年制糖业报告 Table 13 印11页",
+      "url": "https://publications.gc.ca/collections/collection_2019/statcan/32-222/CS32-222-1936-eng.pdf#page=13",
+      "access": "原表影像目视核1935及1936日历年国内消费进口登记，色泽高于D.S.16号且仅供精炼的糖，重量磅。"
+    },
+    {
+      "id": "LR143-CANADA-SUGAR-INDUSTRY",
+      "publisher": "Canada Dominion Bureau of Statistics / Publications.gc.ca",
+      "title": "The Sugar Refining Industry in Canada, 1936 — 行业概况",
+      "label": "加拿大自治领统计局｜1936年制糖业报告 行业概况",
+      "url": "https://publications.gc.ca/collections/collection_2019/statcan/32-222/CS32-222-1936-eng.pdf#page=3",
+      "access": "PDF第3页原图：1936年10座炼糖厂，甘蔗糖产量937,224,803磅；厂址按省统计，未按糖货来源列具体工厂。"
     }
   ],
   "related_story_ids": [
