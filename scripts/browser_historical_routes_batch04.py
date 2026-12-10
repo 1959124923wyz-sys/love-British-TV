@@ -330,5 +330,7 @@ file=OUT/f'routes-b04-{MODE}-calendar.json'
 file.write_text(json.dumps(snapshots,ensure_ascii=False,indent=2),encoding='utf-8')
 if MODE=='candidate':
     from editor113_calendar import expected_calendar
-    assert snapshots==expected_calendar(json.loads((OUT/'routes-b04-baseline-calendar.json').read_text(encoding='utf-8'))), 'Original calendar lists, pre-existing routes or event eligibility changed outside exact approved copy'
+    from editor148_fixed_calendar import complete_calendar
+    baseline=json.loads((OUT/'routes-b04-baseline-calendar.json').read_text(encoding='utf-8'))
+    assert snapshots==complete_calendar(baseline,expected_calendar(baseline),snapshots,remove_natal=False), 'Original calendar lists, pre-existing routes or event eligibility changed outside exact approved increments'
     print('PASS original calendar/event eligibility and old routes unchanged in both viewports',flush=True)

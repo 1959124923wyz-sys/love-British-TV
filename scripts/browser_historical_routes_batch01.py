@@ -281,5 +281,6 @@ if MODE=='candidate':
             assert before.count(added)==0 and after.count(added)==1, ('Unexpected LR04 route multiplicity',key,added,before,after)
         compared[key]={**snapshots[key],'oldRoutes':[x for x in after if x not in natal_ids]}
         print('CALENDAR EXACT LR04 ADDITIONS',key,natal_ids,flush=True)
-    assert compared==baseline, 'Original calendar lists, pre-existing routes or event eligibility changed'
+    from editor148_fixed_calendar import complete_calendar
+    assert compared==complete_calendar(baseline,baseline,snapshots,remove_natal=True), 'Original calendar lists, pre-existing routes or event eligibility changed outside exact approved increments'
     print('PASS original calendar/event eligibility and old routes unchanged in both viewports',flush=True)

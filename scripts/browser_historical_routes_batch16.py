@@ -55,7 +55,8 @@ PRIMARY={
  'B10-1764-SALLY-ANGOLA-SOUTH-CAROLINA':(-11,7.5,4),
  'B03-1668-NONSUCH-GRAVESEND-RUPERT':(62.2,-72,4),
  'B09-1947-ORMONDE-TILBURY-FREMANTLE':(51.545,1.85,6),
- 'B08-1838-HESPERUS-CALCUTTA-DEMERARA':(18,88.3,4),
+ # #139 approved Calcutta–Guiana overlaps this offshore leg at zoom 4.
+ 'B08-1838-HESPERUS-CALCUTTA-DEMERARA':(16.5,88.3,6),
  'B07-1774-FOX-CAMEROONS-DOMINICA':(8,-36,4),
  'B07-1764-BLACK-PRINCE-GOLD-COAST-ANTIGUA':(10,-37,4),
  'R02-1774-1775-AFRICA-NEW-CALABAR-ST-KITTS':(11,-28,4),
@@ -480,5 +481,6 @@ if MODE=='candidate':
         print('CALENDAR EXACT LR04 ADDITIONS',key,natal_ids,flush=True)
     from editor113_calendar import expected_calendar
     from editor113_calendar import expected_approved_route_calendar
-    assert compared==expected_approved_route_calendar(expected_calendar(baseline)), 'Original calendar lists, pre-existing routes or event eligibility changed outside exact approved copy'
+    from editor148_fixed_calendar import complete_calendar
+    assert compared==complete_calendar(baseline,expected_approved_route_calendar(expected_calendar(baseline)),snapshots,remove_natal=True), 'Original calendar lists, pre-existing routes or event eligibility changed outside exact approved increments'
     print('PASS original calendar/event eligibility and old routes unchanged in both viewports',flush=True)

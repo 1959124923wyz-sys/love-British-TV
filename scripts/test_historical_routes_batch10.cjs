@@ -63,6 +63,38 @@ for(const p of ["scripts/browser_historical_routes_batch02.py","scripts/browser_
   assert.equal(expected.split(a).length,2,p+' exact old LR10 calendar comparison');
   expected=expected.replace(a,b);
  }
+ // Editor148: the archived batch02 comparison proved exactly these later
+ // route-year additions. Retain every earlier script-freeze transformation.
+ if(p==='scripts/browser_historical_routes_batch02.py'&&
+    cp.spawnSync('git',['merge-base','--is-ancestor','e61ac2f470d6e57f9338a2b0c72d6b1de1f0b2a9','HEAD']).status===0){
+  const original=show('1f16798d80b626540ef30f0dca51d92542a248f6',p);
+  const revised=show('e61ac2f470d6e57f9338a2b0c72d6b1de1f0b2a9',p);
+  assert.equal(expected,original,p+' all prior frozen transformations preserved');
+  const marker='    compared=snapshots\n    # Exact published LR04 addition:';
+  const newMarker='    # Actual archived dual-device artifact 16341292684';
+  assert.equal(original.split(marker).length,2,p+' exact prior comparison');
+  assert.equal(revised.split(newMarker).length,2,p+' exact reviewed comparison');
+  const prefix=original.slice(0,original.indexOf(marker));
+  assert.equal(revised.slice(0,revised.indexOf(newMarker)),prefix,p+' all pre-comparison browser checks unchanged');
+  expected=expected.replace(original.slice(prefix.length),revised.slice(prefix.length));
+ }
+ if(p==='scripts/browser_historical_routes_batch03.py'||/^scripts\/browser_historical_routes_batch0[789]\.py$/.test(p)){
+  const match=p.match(/batch(\d+)\.py$/),n=match[1];
+  const old=n==='03'?"    assert compared==expected_calendar(baseline), 'Original calendar lists, pre-existing routes or event eligibility changed outside exact approved copy'":"    assert snapshots==expected_approved_route_calendar(json.loads((OUT/'routes-b"+n+"-baseline-calendar.json').read_text(encoding='utf-8'))), 'Original calendar lists, pre-existing routes or event eligibility changed'";
+  const next=n==='03'?"    from editor148_fixed_calendar import complete_calendar\n    assert compared==complete_calendar(baseline,expected_calendar(baseline),snapshots,remove_natal=True), 'Original calendar lists, pre-existing routes or event eligibility changed outside exact approved increments'":"    from editor148_fixed_calendar import complete_calendar\n    baseline=json.loads((OUT/'routes-b"+n+"-baseline-calendar.json').read_text(encoding='utf-8'))\n    assert snapshots==complete_calendar(baseline,expected_approved_route_calendar(baseline),snapshots,remove_natal=False), 'Original calendar lists, pre-existing routes or event eligibility changed outside exact approved increments'";
+  assert.equal(expected.split(old).length,2,'Exact frozen browser final calendar comparator: '+p);
+  expected=expected.replace(old,next);
+ }
+ if(/^scripts\/browser_historical_routes_batch0[89]\.py$/.test(p)){
+  const old="'B08-1838-HESPERUS-CALCUTTA-DEMERARA':(18,88.3,4),";
+  assert.equal(expected.split(old).length,2,'Original Hesperus QA viewport');
+  expected=expected.replace(old,"# #139 approved Calcutta–Guiana overlaps this offshore leg at zoom 4.\n 'B08-1838-HESPERUS-CALCUTTA-DEMERARA':(16.5,88.3,6),");
+  if(p.endsWith('batch08.py')){
+   const coast="('bengal-offshore',18,88.3,5)";
+   assert.equal(expected.split(coast).length,2,'Original Hesperus east-end QA viewport');
+   expected=expected.replace(coast,"('bengal-offshore',18,88.3,6)");
+  }
+ }
  assert.equal(after,expected,p);
 }
 async function load(d,ok=true,missing=false){

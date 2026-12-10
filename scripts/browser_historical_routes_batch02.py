@@ -223,18 +223,56 @@ file=OUT/f'routes-b02-{MODE}-calendar.json'
 file.write_text(json.dumps(snapshots,ensure_ascii=False,indent=2),encoding='utf-8')
 if MODE=='candidate':
     baseline=json.loads((OUT/'routes-b02-baseline-calendar.json').read_text(encoding='utf-8'))
-    compared=snapshots
-    # Exact published LR04 addition: two route IDs in the two 1860 snapshots.
-    # Raw snapshots remain intact; every other year, field and route order is compared.
-    natal_ids=('LR04-MADRAS','LR04-CALCUTTA')
-    compared=dict(compared)
-    for key in ('desktop1780x1020-1860','touch390x844-1860'):
-        assert key in baseline and key in snapshots, ('Missing audited 1860 snapshot',key)
-        before=baseline[key]['oldRoutes']
-        after=snapshots[key]['oldRoutes']
-        for added in natal_ids:
-            assert before.count(added)==0 and after.count(added)==1, ('Unexpected LR04 route multiplicity',key,added,before,after)
-        compared[key]={**snapshots[key],'oldRoutes':[x for x in after if x not in natal_ids]}
-        print('CALENDAR EXACT LR04 ADDITIONS',key,natal_ids,flush=True)
-    assert compared==baseline, 'Original calendar lists, pre-existing routes or event eligibility changed'
-    print('PASS original calendar/event eligibility and old routes unchanged in both viewports',flush=True)
+    # Actual archived dual-device artifact 16341292684 (run 48419739164):
+    # all event rows and eligible keys matched; only these published route suffixes differ.
+    from copy import deepcopy
+    import subprocess
+    additions={
+        1767:('LR38',),
+        1774:('LR38',),
+        1860:('LR04-MADRAS','LR04-CALCUTTA','LR76-ST-HELENA-GRENADA','LR139-MADRAS-TRINIDAD'),
+        1797:('LR38-BRITISH-WEST-INDIES',),
+    }
+    # Verify each exact record and year against independently released main, not against the observed diff.
+    catalog_path='data/long-running-routes.json'
+    published=json.loads(subprocess.check_output(['git','show','575dd5a145ef28ddde756ed7234847a946cd63d8:'+catalog_path],text=True))
+    live=json.loads(Path(catalog_path).read_text(encoding='utf-8'))
+    for year,ids in additions.items():
+        for rid in ids:
+            approved=[r for r in published['routes'] if r['id']==rid]
+            current=[r for r in live['routes'] if r['id']==rid]
+            assert len(approved)==len(current)==1 and current==approved,(rid,'exact approved route record')
+            assert approved[0]['publication_review']=='approved' and year in approved[0]['valid_years'],(rid,year)
+    def compare_calendars(original,candidate,log=False):
+        compared=dict(candidate)
+        for device in ('desktop1780x1020','touch390x844'):
+            for year,ids in additions.items():
+                key=f'{device}-{year}'
+                assert key in original and key in candidate,('Missing audited snapshot',key)
+                before=original[key]['oldRoutes']
+                after=candidate[key]['oldRoutes']
+                for added in ids:
+                    assert before.count(added)==0 and after.count(added)==1,('Unexpected published route multiplicity',key,added,before,after)
+                assert after==before+list(ids),('Exact ordered approved suffix required',key,before,after,ids)
+                compared[key]={**candidate[key],'oldRoutes':[x for x in after if x not in ids]}
+                if log: print('CALENDAR EXACT PUBLISHED ADDITIONS',key,ids,flush=True)
+        assert compared==original,'Original calendar lists, pre-existing routes or event eligibility changed'
+    compare_calendars(baseline,snapshots,True)
+    # Mutation negatives on the actual snapshots; all original comparisons remain mandatory.
+    key='desktop1780x1020-1860'
+    mutations=[
+        lambda d:d[key]['oldRoutes'].append('UNREVIEWED'),
+        lambda d:d[key]['oldRoutes'].pop(),
+        lambda d:d[key]['oldRoutes'].append('LR04-MADRAS'),
+        lambda d:d[key]['oldRoutes'].reverse(),
+        lambda d:d.pop('touch390x844-1797'),
+    ]
+    for field in snapshots[key]:
+        if field!='oldRoutes':
+            mutations.append(lambda d,f=field:d[key].__setitem__(f,None))
+    for mutate in mutations:
+        bad=deepcopy(snapshots);mutate(bad)
+        try: compare_calendars(baseline,bad)
+        except AssertionError: pass
+        else: raise AssertionError('Unreviewed calendar mutation accepted')
+    print('PASS original calendar/event eligibility and old routes unchanged in both viewports;',len(mutations),'negative controls',flush=True)

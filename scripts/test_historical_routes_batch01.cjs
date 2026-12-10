@@ -17,7 +17,7 @@ const items=[
  ['data/stories/serial/chronology-1970-1979.json','R29-1973-NORDVAER-PEROS-BANHOS-PORT-LOUIS',1973,1,'E20-T066-CHAGOS-FORCED-DISPLACEMENT-1964-1998',['E20-T066-LAST73','E20-T066-RESIST73'],[[-5.33333,71.85],[-20.1619444,57.4988889]],['4月27日','拒绝下船','5月26日','6月13日','当事方']]
 ];
 const index='data/stories/serial/index.json',idx=read(index);
-assert.deepEqual(idx,old(index),'shared registry/approval unchanged');
+assert.deepEqual(JSON.parse(require('./editor148_published_legacy_deltas.cjs').restore907(index,gitText(base,index),fs.readFileSync(index,'utf8'))),old(index),'shared registry/approval unchanged except exact published #907 delta');
 for(const [path,id,year,sourceAdd,story,events,coords,facts] of items){
  const o=old(path),n=read(path),r=n.routes.at(-1);
  // Only the two explicitly approved literal replacements on this single event may
@@ -73,11 +73,24 @@ if(descendant){
  assert.deepEqual(changed(candidateBase,fiscalRelease),candidateAllowed,'#815 exact published independent path contract');
  for(const path of candidateAllowed.filter(p=>p!=='scripts/test_historical_routes_batch01.cjs')){
   const published=gitText(fiscalRelease,path);
-  const expected=path==='data/stories/serial/chronology-1860-1869.json'?editor97.expectedRaw(path,published):
+  let expected=path==='data/stories/serial/chronology-1860-1869.json'?editor97.expectedRaw(path,published):
    path==='scripts/test_t20_fiscal_reader_edit.cjs'?editor97.expectedFiscalTest(published):
    path==='scripts/test_19c_t19_t20_t31_t38.cjs'?editor97.expectedHoimaTest(published):
    path==='.github/workflows/t20-fiscal-reader-edit.yml'?editor97.expectedFiscalWorkflow(published):published;
-  assert.equal(fs.readFileSync(path,'utf8'),expected,'Published #815 file changed outside exact Editor97 allowances: '+path);
+  expected=require('./editor148_published_t20_qa.cjs').expected(path,expected);
+  let actual=fs.readFileSync(path,'utf8');
+  // The two independently approved cotton routes (#909) and two jute routes
+  // (#910) are append-only increments to the same frozen #815 T20 article.
+  if(path==='data/stories/serial/e19-t20-india-fiscal-railway-resource-transfer-1849-1899.json'&&
+     cp.spawnSync('git',['merge-base','--is-ancestor','943990007cd7244383d305f3d411b4e2bd6dde19','HEAD']).status===0){
+   const cotton=require('./bombay_cotton_release_expectations.cjs');
+   assert.equal(cotton.f.article_path,path);
+   assert.equal(cotton.f.original_article_blob,'7d651c5261247885d10f2ea4f08b860ddf7ce645');
+   assert.equal(actual,gitText('943990007cd7244383d305f3d411b4e2bd6dde19',path),'exact approved #909/#910 T20');
+   cotton.assertCurrentIncrement();
+   actual=JSON.stringify(cotton.restoreArticle(JSON.parse(actual)),null,2)+'\n';
+  }
+  assert.equal(actual,expected,'Published #815 file changed outside exact Editor97 allowances: '+path);
  }
 }else{
  assert.deepEqual(changed(candidateBase,'HEAD'),candidateAllowed,'#815 exact independent editorial and QA path contract');
