@@ -2050,6 +2050,46 @@
       "title": "Annual Report on the Social and Economic Progress of the People of the Straits Settlements, 1931, Colonial Reports—Annual No. 1599, HMSO 1932",
       "url": "https://seadelt.net/Asset/Source/Document_ID-407_No-01.pdf#page=53",
       "access": "印50页 Table XVIII（PDF53）上半表 Imports of Tin-ore；Netherlands India、Burma 两行，Tons及Value Thousands $；原页目视及全列复算。"
+    },
+    {
+      "id": "LR123-SIERRA-IRON-UNIDO",
+      "publisher": "联合国工业发展组织（UNIDO）",
+      "title": "Report on the Iron and Steel Industry, Section 2, p. II-145",
+      "url": "https://www.unido.org/publications/ot/9635842/pdf#page=148",
+      "access": "印II-145页（PDF第148页），已目视馆方原表，转载英国钢铁联合会 Statistical Handbook Vol.11 (1962)；按发运国统计英国全年铁矿进口，单位1000 British Standard Ton；铁矿与锰矿分列。",
+      "label": "联合国工业发展组织（UNIDO）｜Report on the Iron and Steel Industry, Section 2, p. II-145"
+    },
+    {
+      "id": "LR123-SIERRA-IRON-HANSARD1960",
+      "publisher": "英国议会",
+      "title": "Iron Ore, 5 December 1960, HC Deb vol.631 cc831–833",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1960/dec/05/iron-ore",
+      "access": "1959和1960年1—9月英国自塞拉利昂进口铁矿数量（Tons）及到岸总货值（£ c.i.f.），与全年序列分列。",
+      "label": "英国议会｜Iron Ore, 5 December 1960, HC Deb vol.631 cc831–833"
+    },
+    {
+      "id": "LR123-SIERRA-IRON-HANSARD1952",
+      "publisher": "英国议会",
+      "title": "Iron Ore, 26 November 1952, HC Deb vol.508 c49W",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/1952/nov/26/iron-ore",
+      "access": "第56—57问：1951年54%出口往英国；马兰帕99年特许、私营铁路及殖民发展基金贷款，1944年通科利利特许。",
+      "label": "英国议会｜Iron Ore, 26 November 1952, HC Deb vol.508 c49W"
+    },
+    {
+      "id": "LR123-SIERRA-IRON-LABOUR",
+      "publisher": "Cambridge University Press／African Studies Review",
+      "title": "Ibrahim Abdullah, Profit versus Social Reproduction: Labor Protests in the Sierra Leonean Iron-Ore Mines, 1933–38 (1992), pp.13–41",
+      "url": "https://doi.org/10.2307/525126",
+      "access": "出版社公开摘要：1935—1938年两次铁矿罢工，工资、工作条件与严苛纪律争议。",
+      "label": "Cambridge University Press／African Studies Review｜Ibrahim Abdullah, Profit versus Social Reproduction: Labor Protests in the Sierra Leonean Iron-Ore Mines, 1933–38 (1992), pp.13–41"
+    },
+    {
+      "id": "LR123-SIERRA-IRON-MCLEOD",
+      "publisher": "International Growth Centre",
+      "title": "Herbert P. M’cleod, Sustainable Development and Iron Ore Production in Sierra Leone: The Next Fifty Years (2012), pp.472–473",
+      "url": "https://www.theigc.org/sites/default/files/2012/03/Johnson-Ed.-2012-.pdf#page=482",
+      "access": "已目视印472—473页（PDF482—483），回溯DELCO、初步选矿、铁路和工人；表12.2为全目的地出口。",
+      "label": "International Growth Centre｜Herbert P. M’cleod, Sustainable Development and Iron Ore Production in Sierra Leone: The Next Fifty Years (2012), pp.472–473"
     }
   ],
   "routes": [
@@ -19212,6 +19252,187 @@
       "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
       "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
       "cartographic_note": "Regional import-origin rows; no named port, historical vessel positions, confirmed itinerary or intermediate calls. Offshore illustrative water-only corridor; original Tons retained. Import of ore is separate from smelted tin exports; no shipment-level pairing.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR123-SIERRA-LEONE-UK-IRON",
+      "year": 1958,
+      "start_year": 1958,
+      "end_year": 1960,
+      "valid_years": [
+        1958,
+        1959,
+        1960
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "塞拉利昂 → 英国铁矿贸易",
+      "date_label": "1958—1960年",
+      "coords": [
+        [
+          8.3,
+          -14.2
+        ],
+        [
+          50,
+          -7.5
+        ]
+      ],
+      "endpoint_labels": [
+        "塞拉利昂外海",
+        "英国外海"
+      ],
+      "endpoint_confidence": "英国钢铁联合会按发运国统计的英国铁矿进口记录列明塞拉利昂；两端均为区域外海。",
+      "endpoint_geography": [
+        {
+          "name": "Sierra Leone",
+          "scope": "region",
+          "label": "塞拉利昂外海",
+          "coords": [
+            8.3,
+            -14.2
+          ]
+        },
+        {
+          "name": "United Kingdom",
+          "scope": "region",
+          "label": "英国外海",
+          "coords": [
+            50,
+            -7.5
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            8.3,
+            -14.2
+          ],
+          [
+            11,
+            -17.5
+          ],
+          [
+            16,
+            -20.5
+          ],
+          [
+            24,
+            -22.5
+          ],
+          [
+            35,
+            -20
+          ],
+          [
+            45,
+            -13
+          ],
+          [
+            50,
+            -7.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR123-SIERRA-IRON-UNIDO",
+        "LR123-SIERRA-IRON-HANSARD1960",
+        "LR123-SIERRA-IRON-HANSARD1952",
+        "LR123-SIERRA-IRON-LABOUR",
+        "LR123-SIERRA-IRON-MCLEOD"
+      ],
+      "exploitation_mechanism": "英国企业的长期矿业特许、铁路及殖民发展贷款支撑原料外运；矿工通过罢工争取工资与工作条件，海外钢铁工业在冶炼、制钢与成品销售环节创造后续收益。",
+      "note": "1958、1959、1960年英国自塞拉利昂发运进口铁矿分别为728.1、761.6、737.5千英制标准吨。1959年1—9月进口510,336吨、到岸总货值2,250,765英镑；1960年同期565,744吨、2,509,798英镑。两期九个月数据另据英国议会，1951年出口往英国比例为54%。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1958,
+          "kind": "trade_imports",
+          "source_id": "LR123-SIERRA-IRON-UNIDO",
+          "locator": "印II-145页（PDF第148页），UK imports of iron ore and manganese ore 1958–1962，Sierra Leone，1958年全年铁矿进口，Country of Consignment",
+          "endpoints": [
+            {
+              "name": "Sierra Leone",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 728.1,
+          "unit": "千英制标准吨（铁矿石）"
+        },
+        {
+          "year": 1959,
+          "kind": "trade_imports",
+          "source_id": "LR123-SIERRA-IRON-UNIDO",
+          "locator": "印II-145页（PDF第148页），UK imports of iron ore and manganese ore 1958–1962，Sierra Leone，1959年全年铁矿进口，Country of Consignment",
+          "endpoints": [
+            {
+              "name": "Sierra Leone",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 761.6,
+          "unit": "千英制标准吨（铁矿石）"
+        },
+        {
+          "year": 1960,
+          "kind": "trade_imports",
+          "source_id": "LR123-SIERRA-IRON-UNIDO",
+          "locator": "印II-145页（PDF第148页），UK imports of iron ore and manganese ore 1958–1962，Sierra Leone，1960年全年铁矿进口，Country of Consignment",
+          "endpoints": [
+            {
+              "name": "Sierra Leone",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 737.5,
+          "unit": "千英制标准吨（铁矿石）"
+        }
+      ],
+      "related_event_ids": [
+        "E20-T053-IRON33",
+        "E20-T053-IRON38"
+      ],
+      "story_links": [
+        {
+          "story_id": "E20-T053-SIERRA-LEONE-TAX-MINING-LABOUR-1900-1961",
+          "section_id": "e20-t053-2",
+          "year": 1958
+        },
+        {
+          "story_id": "E20-T053-SIERRA-LEONE-TAX-MINING-LABOUR-1900-1961",
+          "section_id": "e20-t053-4",
+          "year": 1960
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional country-of-consignment import statistics; offshore regional cues and inferred water-only corridor, no named loading or unloading port, no historical vessel positions or intermediate calls.",
       "no_intermediate_stops_implied": true,
       "dash_only": true,
       "fill_authorized": false,

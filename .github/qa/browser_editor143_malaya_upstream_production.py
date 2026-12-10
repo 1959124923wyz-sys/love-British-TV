@@ -2,6 +2,7 @@
 """Real HTTP browser: both directions, native mouse/touch, exact regional geometry and original catalog."""
 import json,os
 import malaya_upstream_browser_expectations as exact
+import sierra_iron_browser_expectations as iron
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
@@ -140,7 +141,7 @@ with sync_playwright() as pw:
     p.wait_for_function("y=>atlasStoryBridge.currentYear()===y",arg=y)
     print('PASS EVENT ENTRY SCROLL ROUTE RETURN REFRESH',os.environ['ATLAS_DEVICE'],rid,ss,event,json.dumps(dict(before=original,returned=returned,refreshed=refreshed),ensure_ascii=False),flush=True)
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=ctx.request.get(new+f['catalog_path']).json();live=iron.restore_catalog(live_raw)
     assert len(oldcat['routes'])==87 and len(live['routes'])==89
     assert len(oldcat['sources'])==277 and len(live['sources'])==279
     assert exact.restore_catalog(live)==oldcat
@@ -148,7 +149,7 @@ with sync_playwright() as pw:
     assert exact.restore_article(article)==oldarticle
     active=[next(r for r in live['routes'] if r['id']==rid) for rid in f['preserved_ids']]+routes
     load(base,1927);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1927);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1927);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()");extra=iron.checked_public_rows(after,live_raw);after=[q for q in after if q['route']['id'] not in extra]
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     assert exact.checked_public_rows(after,live)==set(ids)
     assert [q for q in after if q['route']['id'] not in ids]==before
