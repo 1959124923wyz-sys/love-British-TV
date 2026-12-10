@@ -2022,6 +2022,20 @@
       "label": "加拿大自治领统计局｜1936年制糖业报告 行业概况",
       "url": "https://publications.gc.ca/collections/collection_2019/statcan/32-222/CS32-222-1936-eng.pdf#page=3",
       "access": "PDF第3页原图：1936年10座炼糖厂，甘蔗糖产量937,224,803磅；厂址按省统计，未按糖货来源列具体工厂。"
+    },
+    {
+      "id": "LR144-MALAYA-RUBBER1931-ADDITIONAL-MARKETS",
+      "publisher": "英国殖民部／HM Stationery Office",
+      "title": "Annual Report on the Social and Economic Progress of the People of the Straits Settlements, 1931, Colonial Reports—Annual No. 1599, HMSO 1932",
+      "url": "https://seadelt.net/Asset/Source/Document_ID-407_No-01.pdf#page=52",
+      "access": "印49页 Table XVII（PDF52页），Exports of Para Rubber and Latex；Japan、Continent of Europe 两行的 Tons 与 Value Thousands $；乳胶另列总项，原页影像逐格核对。"
+    },
+    {
+      "id": "LR144-MALAYA-TIN1931-ADDITIONAL-MARKETS",
+      "publisher": "英国殖民部／HM Stationery Office",
+      "title": "Annual Report on the Social and Economic Progress of the People of the Straits Settlements, 1931, Colonial Reports—Annual No. 1599, HMSO 1932",
+      "url": "https://seadelt.net/Asset/Source/Document_ID-407_No-01.pdf#page=53",
+      "access": "印50页 Table XVIII（PDF53页），Exports of Tin 下半表；Japan、Continent of Europe 两行的 Tons 与 Value Thousands $；不取上半进口矿石表，原页影像逐格核对。"
     }
   ],
   "routes": [
@@ -17932,6 +17946,668 @@
       "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
       "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
       "cartographic_note": "Schematic regional offshore connection, not actual ship track, berth or individual port. Canada calendar-year imports for consumption, not origin export statistics. Trinidad and Tobago combined in original table.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR140-MALAYA-JAPAN",
+      "year": 1927,
+      "start_year": 1927,
+      "end_year": 1931,
+      "valid_years": [
+        1927,
+        1928,
+        1929,
+        1930,
+        1931
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "马来亚 → 日本锡与橡胶贸易",
+      "date_label": "1927—1931年",
+      "coords": [
+        [
+          3,
+          105.3
+        ],
+        [
+          33,
+          138
+        ]
+      ],
+      "endpoint_labels": [
+        "马来亚外海",
+        "日本外海"
+      ],
+      "endpoint_confidence": "1931年海峡殖民地年报按市场记载马来亚输往日本的锡及橡胶数量；出口包含转口，未分列具体装卸港。",
+      "endpoint_geography": [
+        {
+          "name": "Malaya",
+          "scope": "region",
+          "label": "马来亚外海",
+          "coords": [
+            3,
+            105.3
+          ]
+        },
+        {
+          "name": "Japan",
+          "scope": "region",
+          "label": "日本外海",
+          "coords": [
+            33,
+            138
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            3,
+            105.3
+          ],
+          [
+            7,
+            109
+          ],
+          [
+            13,
+            114
+          ],
+          [
+            18,
+            117.5
+          ],
+          [
+            20,
+            120.3
+          ],
+          [
+            21.4,
+            121.8
+          ],
+          [
+            21,
+            124
+          ],
+          [
+            24,
+            127
+          ],
+          [
+            28,
+            134
+          ],
+          [
+            33,
+            138
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR144-MALAYA-RUBBER1931-ADDITIONAL-MARKETS",
+        "LR144-MALAYA-TIN1931-ADDITIONAL-MARKETS",
+        "LR140-MALAYA-TRADE1931",
+        "LR140-MALAYA-SMELTING1932"
+      ],
+      "exploitation_mechanism": "殖民矿权与土地特许、机械化采矿及移民劳动力支撑锡矿和胶园生产，区域贸易商与冶炼体系汇集原料并外销；世界价格下跌使工人承受减薪、失业和遣返压力。",
+      "note": "1927—1931年马来亚每年均有锡及橡胶输往日本的出口记录。1931年锡1,979吨、橡胶32,529吨（原表 Tons）。出口包括转口及以进口矿石冶炼的锡，橡胶取分市场行，另列乳胶总项不分摊。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1927,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-TIN1931-ADDITIONAL-MARKETS",
+          "locator": "印50页 Table XVIII，Exports of Tin，1927年 Japan，Tons（锡出口）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Japan",
+              "scope": "region"
+            }
+          ],
+          "value": 1922,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1927,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-RUBBER1931-ADDITIONAL-MARKETS",
+          "locator": "印49页 Table XVII，Exports of Para Rubber and Latex，1927年 Japan，Tons（橡胶分市场行）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Japan",
+              "scope": "region"
+            }
+          ],
+          "value": 19622,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-TIN1931-ADDITIONAL-MARKETS",
+          "locator": "印50页 Table XVIII，Exports of Tin，1928年 Japan，Tons（锡出口）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Japan",
+              "scope": "region"
+            }
+          ],
+          "value": 2401,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-RUBBER1931-ADDITIONAL-MARKETS",
+          "locator": "印49页 Table XVII，Exports of Para Rubber and Latex，1928年 Japan，Tons（橡胶分市场行）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Japan",
+              "scope": "region"
+            }
+          ],
+          "value": 26380,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-TIN1931-ADDITIONAL-MARKETS",
+          "locator": "印50页 Table XVIII，Exports of Tin，1929年 Japan，Tons（锡出口）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Japan",
+              "scope": "region"
+            }
+          ],
+          "value": 2045,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-RUBBER1931-ADDITIONAL-MARKETS",
+          "locator": "印49页 Table XVII，Exports of Para Rubber and Latex，1929年 Japan，Tons（橡胶分市场行）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Japan",
+              "scope": "region"
+            }
+          ],
+          "value": 29934,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-TIN1931-ADDITIONAL-MARKETS",
+          "locator": "印50页 Table XVIII，Exports of Tin，1930年 Japan，Tons（锡出口）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Japan",
+              "scope": "region"
+            }
+          ],
+          "value": 1552,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-RUBBER1931-ADDITIONAL-MARKETS",
+          "locator": "印49页 Table XVII，Exports of Para Rubber and Latex，1930年 Japan，Tons（橡胶分市场行）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Japan",
+              "scope": "region"
+            }
+          ],
+          "value": 28029,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-TIN1931-ADDITIONAL-MARKETS",
+          "locator": "印50页 Table XVIII，Exports of Tin，1931年 Japan，Tons（锡出口）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Japan",
+              "scope": "region"
+            }
+          ],
+          "value": 1979,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-RUBBER1931-ADDITIONAL-MARKETS",
+          "locator": "印49页 Table XVII，Exports of Para Rubber and Latex，1931年 Japan，Tons（橡胶分市场行）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Japan",
+              "scope": "region"
+            }
+          ],
+          "value": 32529,
+          "unit": "吨（橡胶）"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-5",
+          "year": 1927
+        },
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-10",
+          "year": 1931
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional destination rows; no named port, historical vessel positions, confirmed itinerary or intermediate calls. Offshore illustrative water-only corridor; original Tons retained, not converted to metric tonnes.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR140-MALAYA-CONTINENTAL-EUROPE",
+      "year": 1927,
+      "start_year": 1927,
+      "end_year": 1931,
+      "valid_years": [
+        1927,
+        1928,
+        1929,
+        1930,
+        1931
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "马来亚 → 欧洲大陆锡与橡胶贸易",
+      "date_label": "1927—1931年",
+      "coords": [
+        [
+          5.2,
+          98.5
+        ],
+        [
+          46,
+          -6
+        ]
+      ],
+      "endpoint_labels": [
+        "马来亚外海",
+        "欧洲大陆外海"
+      ],
+      "endpoint_confidence": "1931年海峡殖民地年报按市场记载马来亚输往欧洲大陆的锡及橡胶数量；出口包含转口，未分列具体装卸港。",
+      "endpoint_geography": [
+        {
+          "name": "Malaya",
+          "scope": "region",
+          "label": "马来亚外海",
+          "coords": [
+            5.2,
+            98.5
+          ]
+        },
+        {
+          "name": "Continent of Europe",
+          "scope": "region",
+          "label": "欧洲大陆外海",
+          "coords": [
+            46,
+            -6
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            5.2,
+            98.5
+          ],
+          [
+            6.1,
+            96.8
+          ],
+          [
+            6.3,
+            94.4
+          ],
+          [
+            1,
+            91
+          ],
+          [
+            -8,
+            85
+          ],
+          [
+            -24,
+            65
+          ],
+          [
+            -35,
+            48
+          ],
+          [
+            -43,
+            28
+          ],
+          [
+            -43,
+            10
+          ],
+          [
+            -31,
+            -5
+          ],
+          [
+            -17,
+            -17
+          ],
+          [
+            -2,
+            -31
+          ],
+          [
+            18,
+            -40
+          ],
+          [
+            33,
+            -35
+          ],
+          [
+            41,
+            -35
+          ],
+          [
+            43,
+            -23
+          ],
+          [
+            46,
+            -6
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR144-MALAYA-RUBBER1931-ADDITIONAL-MARKETS",
+        "LR144-MALAYA-TIN1931-ADDITIONAL-MARKETS",
+        "LR140-MALAYA-TRADE1931",
+        "LR140-MALAYA-SMELTING1932"
+      ],
+      "exploitation_mechanism": "殖民矿权与土地特许、机械化采矿及移民劳动力支撑锡矿和胶园生产，区域贸易商与冶炼体系汇集原料并外销；世界价格下跌使工人承受减薪、失业和遣返压力。",
+      "note": "1927—1931年马来亚每年均有锡及橡胶输往欧洲大陆的出口记录。1931年锡16,128吨、橡胶54,943吨（原表 Tons）。出口包括转口及以进口矿石冶炼的锡，橡胶取分市场行，另列乳胶总项不分摊。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1927,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-TIN1931-ADDITIONAL-MARKETS",
+          "locator": "印50页 Table XVIII，Exports of Tin，1927年 Continent of Europe，Tons（锡出口）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Continent of Europe",
+              "scope": "region"
+            }
+          ],
+          "value": 19771,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1927,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-RUBBER1931-ADDITIONAL-MARKETS",
+          "locator": "印49页 Table XVII，Exports of Para Rubber and Latex，1927年 Continent of Europe，Tons（橡胶分市场行）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Continent of Europe",
+              "scope": "region"
+            }
+          ],
+          "value": 26375,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-TIN1931-ADDITIONAL-MARKETS",
+          "locator": "印50页 Table XVIII，Exports of Tin，1928年 Continent of Europe，Tons（锡出口）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Continent of Europe",
+              "scope": "region"
+            }
+          ],
+          "value": 19769,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-RUBBER1931-ADDITIONAL-MARKETS",
+          "locator": "印49页 Table XVII，Exports of Para Rubber and Latex，1928年 Continent of Europe，Tons（橡胶分市场行）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Continent of Europe",
+              "scope": "region"
+            }
+          ],
+          "value": 29380,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-TIN1931-ADDITIONAL-MARKETS",
+          "locator": "印50页 Table XVIII，Exports of Tin，1929年 Continent of Europe，Tons（锡出口）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Continent of Europe",
+              "scope": "region"
+            }
+          ],
+          "value": 20622,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-RUBBER1931-ADDITIONAL-MARKETS",
+          "locator": "印49页 Table XVII，Exports of Para Rubber and Latex，1929年 Continent of Europe，Tons（橡胶分市场行）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Continent of Europe",
+              "scope": "region"
+            }
+          ],
+          "value": 60549,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-TIN1931-ADDITIONAL-MARKETS",
+          "locator": "印50页 Table XVIII，Exports of Tin，1930年 Continent of Europe，Tons（锡出口）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Continent of Europe",
+              "scope": "region"
+            }
+          ],
+          "value": 22361,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-RUBBER1931-ADDITIONAL-MARKETS",
+          "locator": "印49页 Table XVII，Exports of Para Rubber and Latex，1930年 Continent of Europe，Tons（橡胶分市场行）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Continent of Europe",
+              "scope": "region"
+            }
+          ],
+          "value": 69835,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-TIN1931-ADDITIONAL-MARKETS",
+          "locator": "印50页 Table XVIII，Exports of Tin，1931年 Continent of Europe，Tons（锡出口）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Continent of Europe",
+              "scope": "region"
+            }
+          ],
+          "value": 16128,
+          "unit": "吨（锡）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_exports",
+          "source_id": "LR144-MALAYA-RUBBER1931-ADDITIONAL-MARKETS",
+          "locator": "印49页 Table XVII，Exports of Para Rubber and Latex，1931年 Continent of Europe，Tons（橡胶分市场行）",
+          "endpoints": [
+            {
+              "name": "Malaya",
+              "scope": "region"
+            },
+            {
+              "name": "Continent of Europe",
+              "scope": "region"
+            }
+          ],
+          "value": 54943,
+          "unit": "吨（橡胶）"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-5",
+          "year": 1927
+        },
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-10",
+          "year": 1931
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional destination rows; no named port, historical vessel positions, confirmed itinerary or intermediate calls. Offshore illustrative water-only corridor; original Tons retained, not converted to metric tonnes.",
       "no_intermediate_stops_implied": true,
       "dash_only": true,
       "fill_authorized": false,

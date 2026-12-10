@@ -1,5 +1,6 @@
 """Exact reviewed Caribbean sugar import increment for older browser comparisons."""
 import copy,hashlib,json
+import malaya_additional_markets_browser_expectations as malaya_more
 from pathlib import Path
 raw=Path('.github/qa/editor143-canada-sugar-evidence.json').read_bytes()
 assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='e80e061d284c4daf3b389df7d1c08b9ce20f9a68'
@@ -8,15 +9,15 @@ def checked_routes(catalog):
     routes=[r for r in catalog['routes'] if r['id'] in ids];sources=[s for s in catalog['sources'] if s['id'] in source_ids]
     if not routes:
         assert not sources
-        return []
+        return malaya_more.checked_routes(catalog)
     assert routes==f['routes'] and sources==f['sources']
-    return routes
+    return routes+malaya_more.checked_routes(catalog)
 def checked_public_rows(rows,catalog):
-    routes=checked_routes(catalog)
+    routes=[r for r in checked_routes(catalog) if r['id'] in ids]
     assert [x for x in rows if x['route']['id'] in ids]==[{'year':r['year'],'mode':'rolling4','route':r} for r in sorted(routes,key=lambda r:r['year'])]
-    return {r['id'] for r in routes}
+    return {r['id'] for r in routes}|malaya_more.checked_public_rows(rows,catalog)
 def restore_catalog(catalog):
-    checked_routes(catalog);x=copy.deepcopy(catalog)
+    checked_routes(catalog);x=malaya_more.restore_catalog(catalog)
     x['routes']=[r for r in x['routes'] if r['id'] not in ids];x['sources']=[s for s in x['sources'] if s['id'] not in source_ids]
     return x
 def restore_article(article):
