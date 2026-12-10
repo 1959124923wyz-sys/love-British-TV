@@ -31,7 +31,7 @@ new_app=(ROOT/APP).read_bytes()
 def blob(data):return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
 PUBLISHED_URL='/'+JS+'?v=blob-'+blob(published_js)
 APP_OLD_URL='/'+re.search(rb'<script src="(app\.js\?v=[^"]+)"',published_html)[1].decode()
-APP_NEW_URL='/'+APP+'?v=blob-'+blob(new_app)
+APP_NEW_URL=APP_OLD_URL+'-blob-'+blob(new_app)
 assert old_app!=new_app and published_js!=new_js
 assert blob(published_html)=='0d1e6015ab7efa9d9bc9cf5e0033dbb4c0ad8961'
 assert published_html.replace(PUBLISHED_URL[1:].encode(),(JS+'?v=blob-'+blob(new_js)).encode()).replace(APP_OLD_URL[1:].encode(),APP_NEW_URL[1:].encode())==new_html

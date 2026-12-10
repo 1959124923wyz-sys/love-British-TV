@@ -2,7 +2,7 @@
 import copy,hashlib,json
 from pathlib import Path
 raw=Path('.github/qa/editor128-burma-rice-second-evidence.json').read_bytes()
-assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='c18dfe3da064c8c081444ca9f11ab736caa6f27a'
+assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='4e8637f8f845d86c5c300828230f76a0b8e8056f'
 f=json.loads(raw);ids=set(f['route_ids']);source_ids={s['id'] for s in f['sources']}
 def checked_routes(catalog):
     rows=[r for r in catalog['routes'] if r['id'] in ids];sources=[s for s in catalog['sources'] if s['id'] in source_ids]

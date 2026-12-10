@@ -21,7 +21,7 @@ def fixed_routes():
     sources={q['id'] for q in pinned['sources']}
     assert [q for q in live['sources'] if q['id'] in sources]==pinned['sources'], 'Fixed published source payloads and order'
     fixture=Path('.github/qa/editor128-burma-rice-second-evidence.json').read_bytes()
-    assert hashlib.sha1(b'blob '+str(len(fixture)).encode()+b'\0'+fixture).hexdigest()=='c18dfe3da064c8c081444ca9f11ab736caa6f27a'
+    assert hashlib.sha1(b'blob '+str(len(fixture)).encode()+b'\0'+fixture).hexdigest()=='4e8637f8f845d86c5c300828230f76a0b8e8056f'
     f=json.loads(fixture)
     assert live['routes']==pinned['routes']+f['routes']
     assert live['sources']==pinned['sources']+f['sources']

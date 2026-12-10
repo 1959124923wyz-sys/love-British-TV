@@ -66,9 +66,10 @@ for(const p of ["scripts/browser_historical_routes_batch02.py","scripts/browser_
  // Editor148: the archived batch02 comparison proved exactly these later
  // route-year additions. Retain every earlier script-freeze transformation.
  if(p==='scripts/browser_historical_routes_batch02.py'&&
-    cp.spawnSync('git',['merge-base','--is-ancestor','e61ac2f470d6e57f9338a2b0c72d6b1de1f0b2a9','HEAD']).status===0){
+    (cp.spawnSync('git',['merge-base','--is-ancestor','e61ac2f470d6e57f9338a2b0c72d6b1de1f0b2a9','HEAD']).status===0||cp.spawnSync('git',['merge-base','--is-ancestor','f37c1a4a6668328fc97ea3583907b30b0c20284a','HEAD']).status===0)){
   const original=show('1f16798d80b626540ef30f0dca51d92542a248f6',p);
   const revised=show('e61ac2f470d6e57f9338a2b0c72d6b1de1f0b2a9',p);
+  assert.equal(show('f37c1a4a6668328fc97ea3583907b30b0c20284a',p),revised,p+' exact #917 squash-published browser bytes');
   assert.equal(expected,original,p+' all prior frozen transformations preserved');
   const marker='    compared=snapshots\n    # Exact published LR04 addition:';
   const newMarker='    # Actual archived dual-device artifact 16341292684';
