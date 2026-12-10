@@ -50,6 +50,7 @@ function expectedData(path,oldRaw){
  return expected;
 }
 function assertPublishedCopy(path,oldRaw,actualRaw){
+ const second=require('./burma_rice_second_release_expectations.cjs');if(path===second.f.article_path&&!JSON.parse(oldRaw).topic_source_claims.some(c=>second.f.claims.some(q=>q.claim_id===c.claim_id))&&JSON.parse(actualRaw).topic_source_claims.some(c=>second.f.claims.some(q=>q.claim_id===c.claim_id))){actualRaw=JSON.stringify(second.restoreArticle(JSON.parse(actualRaw)),null,2)+'\n';}
  actualRaw=require('./editor148_published_legacy_deltas.cjs').restore(path,oldRaw,actualRaw);
  const burma=require('./burma_rice_release_expectations.cjs');if(path===burma.f.article_path&&!JSON.parse(oldRaw).topic_source_claims.some(c=>burma.f.claims.some(q=>q.claim_id===c.claim_id))&&JSON.parse(actualRaw).topic_source_claims.some(c=>burma.f.claims.some(q=>q.claim_id===c.claim_id))){actualRaw=JSON.stringify(burma.restoreArticle(JSON.parse(actualRaw)),null,2)+'\n';}
  const ryan=require('./ryan_markets_release_expectations.cjs');if(path===ryan.f.article_path&&!JSON.parse(oldRaw).topic_source_claims.some(c=>c.claim_id===ryan.f.claims[0].claim_id)&&JSON.parse(actualRaw).topic_source_claims.some(c=>c.claim_id===ryan.f.claims[0].claim_id)){actualRaw=JSON.stringify(ryan.restoreArticle(JSON.parse(actualRaw)),null,2)+'\n';}

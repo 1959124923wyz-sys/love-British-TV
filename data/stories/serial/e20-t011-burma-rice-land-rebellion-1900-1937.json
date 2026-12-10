@@ -18,12 +18,17 @@
         "E20-T011-SRC-ECON",
         "E20-T011-SRC-CREDIT",
         "LR128-BURMA-RICE-LATHAM135",
-        "LR128-BURMA-RICE-MARKETS"
+        "LR128-BURMA-RICE-MARKETS",
+        "LR128-BURMA-RICE-TABLE61-TAMIL",
+        "LR128-BURMA-RICE-TABLE61-IGNCA",
+        "LR128-BURMA-RICE-ADMIN1917-18",
+        "LR128-BURMA-RICE-TABLE61-GHP"
       ],
       "paragraphs": [
         "英属缅甸的伊洛瓦底三角洲在十九世纪的征服、土地制度和出口贸易扩张中逐步形成商品稻米经济。二十世纪初，生产增长仍然与土地开垦、劳动力和信贷投入密切相连。农民需在收获之前筹集生产所需的资金，售粮后才能偿还借款。",
         "英国殖民政府所维持的财产、信贷和司法制度构成土地交易的制度背景。农户的生产风险包括天气、收成和国际粮价；出口农业使最后一项尤其重要。在市场繁荣时期，资金流入可以帮助农户扩大耕作；在价格下降时，既定债务便可能成为家庭失去土地的途径。",
-        "下缅甸的米货经碾米厂、经纪和出口商进入远洋市场。印度与锡兰购买粮食，东南亚种植园和矿区也需要供应劳动者的口粮；欧洲市场则包括消费、再加工与转售。同期贸易报道记录英国在1925—26年度取得缅甸米102,000 tons，次年度为77,000 tons。加工、收购、运输和销售由不同商号经营，农户主要依赖收获后的售粮收入。"
+        "下缅甸的米货经碾米厂、经纪和出口商进入远洋市场。印度与锡兰购买粮食，东南亚种植园和矿区也需要供应劳动者的口粮；欧洲市场则包括消费、再加工与转售。同期贸易报道记录英国在1925—26年度取得缅甸米102,000 tons，次年度为77,000 tons。加工、收购、运输和销售由不同商号经营，农户主要依赖收获后的售粮收入。",
+        "第一次世界大战前后，海峡殖民地和锡兰也是缅甸稻米的销售市场。1913—14财年缅甸对海峡殖民地出口稻米280,922 tons；1917—18财年商业手册表61记录对海峡殖民地出口288,552 tons、对锡兰出口164,589 tons。缅甸行政报告还记载锡兰本年收货略少于上一财年。战时船舶运力短缺与政府采购改变稻米市场，碾米商及运输商组织加工和外运，小农则依靠售粮所得维持家庭和偿还生产借款。"
       ]
     },
     {
@@ -363,6 +368,19 @@
       ],
       "verification_depth": "殖民年度报告印86页第112段文字与Latham印147–148页公开章节；原报刊及调查报告未直接取得",
       "publication_approval": true
+    },
+    {
+      "claim_id": "EDITOR128-BURMA-RICE-STRAITS-CEYLON",
+      "section_id": "t011-1",
+      "claim": "海峡殖民地与锡兰跨财年稻米外运及战时市场条件",
+      "source_keys": [
+        "LR128-BURMA-RICE-TABLE61-TAMIL",
+        "LR128-BURMA-RICE-TABLE61-IGNCA",
+        "LR128-BURMA-RICE-ADMIN1917-18",
+        "LR128-BURMA-RICE-TABLE61-GHP"
+      ],
+      "verification_depth": "Dot目视GHP馆藏商业手册印141页表61及缅甸行政报告印94页§116；三项原单位Tons数值核定，锡兰1916–17实运无确数。",
+      "publication_approval": true
     }
   ],
   "sources": [
@@ -501,6 +519,38 @@
       "url": "https://www.cambridge.org/core/books/abs/burmas-economy-in-the-twentieth-century/economy-at-the-beginning-of-the-twentieth-century/C71C501546FC6558BE477B9CB7B83030",
       "access": "章节摘要：印度与锡兰粮食市场，东南亚矿业和种植园工人的稻米供给，欧洲加工和再出口。",
       "label": "Cambridge University Press｜Ian Brown, Burma’s Economy in the Twentieth Century: The economy at the beginning of the twentieth century"
+    },
+    {
+      "id": "LR128-BURMA-RICE-TABLE61-TAMIL",
+      "publisher": "Government of India / Tamil Digital Library",
+      "title": "C. W. E. Cotton, Handbook of Commercial Information for India (1919), p.140, Table 61",
+      "url": "https://www.tamildigitallibrary.in/admin/assets/book/TVA_BOK_0042942/TVA_BOK_0042942_Hand_book_for_commercial_information.pdf#page=151",
+      "access": "扫描本PDF151页表61文本提取；1913–14海峡殖民地280,922，1917–18两数与GHP馆藏扫描一致。",
+      "label": "Government of India / Tamil Digital Library｜C. W. E. Cotton, Handbook of Commercial Information for India (1919), p.140, Table 61"
+    },
+    {
+      "id": "LR128-BURMA-RICE-TABLE61-IGNCA",
+      "publisher": "Government of India / Indira Gandhi National Centre for the Arts",
+      "title": "C. W. E. Cotton, Handbook of Commercial Information for India (1919), p.140, Table 61, alternate copy",
+      "url": "https://ignca.gov.in/Asi_data/21448.pdf#page=154",
+      "access": "扫描本PDF154页检索文本1913–14海峡殖民地异读280,923；GHP馆藏原页目视核定280,922。1917–18两数一致。",
+      "label": "Government of India / Indira Gandhi National Centre for the Arts｜C. W. E. Cotton, Handbook of Commercial Information for India (1919), p.140, Table 61, alternate copy"
+    },
+    {
+      "id": "LR128-BURMA-RICE-ADMIN1917-18",
+      "publisher": "Government of Burma / Myanmar Law Library",
+      "title": "Report on the Administration of Burma for the year 1917–18, p.94 §116",
+      "url": "https://myanmar-law-library.org/IMG/pdf/1917-18_report_on_the_administration_of_burma-2.pdf#page=111",
+      "access": "Dot目视印94页§116：米与稻谷合计的全省各港出口（排除港间贸易）；锡兰本年略少于上年，海峡殖民地本年多于此前四年。锡兰1916–17实际收货可证，未列确数。",
+      "label": "Government of Burma / Myanmar Law Library｜Report on the Administration of Burma for the year 1917–18, p.94 §116"
+    },
+    {
+      "id": "LR128-BURMA-RICE-TABLE61-GHP",
+      "publisher": "Government of India / Gandhi Heritage Portal",
+      "title": "C. W. E. Cotton, Handbook of Commercial Information for India (1919), p.141, Table 61",
+      "url": "https://www.gandhiheritageportal.org/sd/ghp_booksection_detail/MjUyMi0zNzY0LTEx#page/154/mode/2up",
+      "access": "Dot目视馆方扫描印141页表61：海峡殖民地1913–14为280,922、1917–18为288,552；锡兰1917–18为164,589，原单位Tons。",
+      "label": "Government of India / Gandhi Heritage Portal｜C. W. E. Cotton, Handbook of Commercial Information for India (1919), p.141, Table 61"
     }
   ],
   "related_story_ids": [

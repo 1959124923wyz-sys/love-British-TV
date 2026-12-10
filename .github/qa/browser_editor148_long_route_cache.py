@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Real desktop reader with a controlled old-URL cache; all JSON and JS are actual Git files."""
-import functools,json,os,subprocess,threading
+import functools,hashlib,json,os,re,subprocess,threading
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -9,6 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path.cwd()
 OLD='4defe7a947ceb0b5ae084f51d1f950e4aaefe708'
 BROKEN='575dd5a145ef28ddde756ed7234847a946cd63d8'
+PUBLISHED='f37c1a4a6668328fc97ea3583907b30b0c20284a'
 CAT='data/long-running-routes.json'
 JS='js/long-route-contract.js'
 OLD_URL='/'+JS+'?v=editor94-20261207-v1-corridor-v2'
@@ -21,14 +22,30 @@ old_catalog=git(OLD,CAT)
 new_catalog=(ROOT/CAT).read_bytes()
 new_html=(ROOT/'index.html').read_bytes()
 new_js=(ROOT/JS).read_bytes()
+published_html=git(PUBLISHED,'index.html')
+published_js=git(PUBLISHED,JS)
+published_catalog=git(PUBLISHED,CAT)
+APP='app.js'
+old_app=git(PUBLISHED,APP)
+new_app=(ROOT/APP).read_bytes()
+def blob(data):return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+PUBLISHED_URL='/'+JS+'?v=blob-'+blob(published_js)
+APP_OLD_URL='/'+re.search(rb'<script src="(app\.js\?v=[^"]+)"',published_html)[1].decode()
+APP_NEW_URL=APP_OLD_URL+'-blob-'+blob(new_app)
+assert old_app!=new_app and published_js!=new_js
+assert blob(published_html)=='0d1e6015ab7efa9d9bc9cf5e0033dbb4c0ad8961'
+assert published_html.replace(PUBLISHED_URL[1:].encode(),(JS+'?v=blob-'+blob(new_js)).encode()).replace(APP_OLD_URL[1:].encode(),APP_NEW_URL[1:].encode())==new_html
+assert len(json.loads(published_catalog)['routes'])==76
 # Cache emulation is at the HTTP origin only; never intercept Playwright requests,
 # disable browser caching or inject route data into the application.
 assert old_html==broken_html and old_js!=new_js
 assert len(json.loads(old_catalog)['routes'])==75
 catalog=json.loads(new_catalog)
-assert len(catalog['routes'])==76
+assert len(catalog['routes'])==78
+assert catalog['routes'][:76]==json.loads(published_catalog)['routes']
+assert catalog['sources'][:len(json.loads(published_catalog)['sources'])]==json.loads(published_catalog)['sources']
 expected={r['id'] for r in catalog['routes']}
-assert old_html.replace(OLD_URL[1:].encode(),b'js/long-route-contract.js?v=blob-0c254e80886f53c5da79bddeb8f4a690c718eba2')==new_html
+assert old_html.replace(OLD_URL[1:].encode(),b'js/long-route-contract.js?v=blob-0c254e80886f53c5da79bddeb8f4a690c718eba2')==published_html
 state={'phase':'before','requests':[]}
 
 class Handler(SimpleHTTPRequestHandler):
@@ -38,13 +55,18 @@ class Handler(SimpleHTTPRequestHandler):
         kind='application/json'
         cache='no-store'
         if path in ('/','/index.html'):
-            data={'before':old_html,'mixed':broken_html,'fixed':new_html}[state['phase']]
+            data={'before':old_html,'mixed':broken_html,'published':published_html,'mixed-second':published_html,'fixed':new_html}[state['phase']]
             kind='text/html; charset=utf-8'
         elif path=='/'+CAT:
-            data=old_catalog if state['phase']=='before' else new_catalog
+            data=old_catalog if state['phase']=='before' else published_catalog if state['phase'] in ('mixed','published') else new_catalog
         elif path=='/'+JS:
             # An old URL may still return the old cached response even after deployment.
-            data=old_js if self.path==OLD_URL else new_js
+            data=old_js if self.path==OLD_URL else published_js if self.path==PUBLISHED_URL else new_js
+            kind='application/javascript; charset=utf-8'
+            cache='public, max-age=86400, immutable'
+            state['requests'].append((state['phase'],self.path))
+        elif path=='/'+APP:
+            data=old_app if self.path==APP_OLD_URL else new_app
             kind='application/javascript; charset=utf-8'
             cache='public, max-age=86400, immutable'
             state['requests'].append((state['phase'],self.path))
@@ -98,19 +120,32 @@ try:
             snapshot(p,'mixed',y)
         assert len(warnings)==3 and all('positive directional annual measure' in w and logwood in w for w in warnings),warnings
         print('PASS old URL with new no-store data: all long routes withheld in 1871/1886/1863',flush=True)
+        state['phase']='published'
+        load(p,url,1871,'&cache_case=published')
+        assert ids(p)=={r['id'] for r in json.loads(published_catalog)['routes']}
+        visible(p,logwood,True)
+        state['phase']='mixed-second'
+        ceylon='LR128-BURMA-RICE-CEYLON'
+        straits='LR128-BURMA-RICE-STRAITS-SETTLEMENTS'
+        for y,rid in [(1914,straits),(1917,ceylon),(1863,bushire)]:
+            load(p,url,y,'&cache_case=mixed-second')
+            assert not ids(p),(y,'published URL plus new catalog must fail closed')
+            visible(p,rid,False);snapshot(p,'mixed-second',y)
+        assert len(warnings)==6 and all('positive directional annual measure' in w and ceylon in w for w in warnings[3:]),warnings
         state['phase']='fixed'
-        for y,rid in checks:
+        for y,rid in checks+[(1914,straits),(1917,ceylon),(1918,straits),(1918,ceylon),(1863,bushire)]:
             load(p,url,y,'&cache_case=fixed')
             assert ids(p)==expected,(y,'complete production catalog')
             visible(p,rid,True)
             snapshot(p,'fixed',y)
-        assert len(warnings)==3,warnings
+        assert len(warnings)==6,warnings
+        assert any(phase=='fixed' and path==APP_NEW_URL for phase,path in state['requests']),state
         assert any(phase=='fixed' and path.startswith('/'+JS+'?v=blob-') for phase,path in state['requests']),state
         p.reload(wait_until='domcontentloaded',timeout=90000)
         p.wait_for_function("()=>document.getElementById('workspace').dataset.atlasReady==='true'",timeout=90000)
         assert ids(p)==expected
         visible(p,bushire,True)
-        print('PASS same reader profile after new URL: all 76, three exact years, reload',flush=True)
+        print('PASS same reader profile after new URL: all 78, original and new exact years, reload',flush=True)
         ctx.close()
         # Public observation is diagnostic, not a release dependency: the live
         # site remains the pre-fix deployment and may be updated independently.

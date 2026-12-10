@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Actual 75-route baseline and 76-route production candidate; real desktop mouse/simulated touch, no request interception."""
 import json,os,copy
+import burma_rice_second_browser_expectations as second
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
@@ -78,7 +79,7 @@ with sync_playwright() as pw:
     click('.major-story-header [data-story-return]');selected(rid,y)
  try:
     assert f['review']['map_eligible'] and f['review']['visual_verified']
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live=second.restore_catalog(ctx.request.get(new+f['catalog_path']).json())
     r=next(iter(routes.values()));rid=r['id']
     assert len(oldcat['routes'])==75 and len(live['routes'])==76
     assert live['routes']==oldcat['routes']+[r] and live['sources']==oldcat['sources']+f['sources']
@@ -92,7 +93,7 @@ with sync_playwright() as pw:
     entry(base);assert p.locator(f'[data-long-route-jump="{rid}"]').count()==0;return_event()
     entry(new);return_event()
     load(base,1871);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1871);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1871);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()");raw_live=ctx.request.get(new+f['catalog_path']).json();extra=second.checked_public_rows(after,raw_live);after=[q for q in after if q['route']['id'] not in extra]
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     assert [q for q in after if q['route']['id']!=rid]==before
     assert [q for q in after if q['route']['id']==rid]==[{'year':1871,'mode':'rolling4','route':r}]
