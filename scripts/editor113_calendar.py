@@ -441,4 +441,17 @@ def expected_approved_route_calendar(baseline):
                 if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     else:
         assert not any(s['id'] in {q['id'] for q in sugar['sources']} for s in live['sources'])
+    upstream_raw=Path('.github/qa/editor143-malaya-upstream-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(upstream_raw)).encode()+b'\0'+upstream_raw).hexdigest()=='2e7de4485eee1f0f294982038280220aa4126fde'
+    upstream=json.loads(upstream_raw);active=[r for r in live['routes'] if r['id'] in upstream['route_ids']]
+    if active:
+        assert active==upstream['routes']
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in upstream['sources']}]==upstream['sources']
+        for route in active:
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    else:
+        assert not any(s['id'] in {q['id'] for q in upstream['sources']} for s in live['sources'])
     return expected

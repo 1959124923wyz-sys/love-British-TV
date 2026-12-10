@@ -2036,6 +2036,20 @@
       "title": "Annual Report on the Social and Economic Progress of the People of the Straits Settlements, 1931, Colonial Reports—Annual No. 1599, HMSO 1932",
       "url": "https://seadelt.net/Asset/Source/Document_ID-407_No-01.pdf#page=53",
       "access": "印50页 Table XVIII（PDF53页），Exports of Tin 下半表；Japan、Continent of Europe 两行的 Tons 与 Value Thousands $；不取上半进口矿石表，原页影像逐格核对。"
+    },
+    {
+      "id": "LR143-MALAYA-PARA-RUBBER-IMPORT1931",
+      "publisher": "英国殖民部／HM Stationery Office",
+      "title": "Annual Report on the Social and Economic Progress of the People of the Straits Settlements, 1931, Colonial Reports—Annual No. 1599, HMSO 1932",
+      "url": "https://seadelt.net/Asset/Source/Document_ID-407_No-01.pdf#page=51",
+      "access": "印48页 Table XVII（PDF51），Imports of Para Rubber in the Years 1927–1931；Netherlands India、Burma 两行，Tons及Value Thousands $；原页目视及全列复算。"
+    },
+    {
+      "id": "LR143-MALAYA-TIN-ORE-IMPORT1931",
+      "publisher": "英国殖民部／HM Stationery Office",
+      "title": "Annual Report on the Social and Economic Progress of the People of the Straits Settlements, 1931, Colonial Reports—Annual No. 1599, HMSO 1932",
+      "url": "https://seadelt.net/Asset/Source/Document_ID-407_No-01.pdf#page=53",
+      "access": "印50页 Table XVIII（PDF53）上半表 Imports of Tin-ore；Netherlands India、Burma 两行，Tons及Value Thousands $；原页目视及全列复算。"
     }
   ],
   "routes": [
@@ -18608,6 +18622,596 @@
       "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
       "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
       "cartographic_note": "Regional destination rows; no named port, historical vessel positions, confirmed itinerary or intermediate calls. Offshore illustrative water-only corridor; original Tons retained, not converted to metric tonnes.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR143-DUTCH-EAST-INDIES-MALAYA",
+      "year": 1927,
+      "start_year": 1927,
+      "end_year": 1931,
+      "valid_years": [
+        1927,
+        1928,
+        1929,
+        1930,
+        1931
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "荷属东印度 → 马来亚橡胶与锡矿石贸易",
+      "date_label": "1927—1931年",
+      "coords": [
+        [
+          2.375,
+          101.5
+        ],
+        [
+          4.5,
+          99
+        ]
+      ],
+      "endpoint_labels": [
+        "荷属东印度外海",
+        "马来亚外海"
+      ],
+      "endpoint_confidence": "1931年海峡殖民地年报按来源地区记载马来亚进口橡胶与锡矿石，贸易统计未分列具体装卸港。",
+      "endpoint_geography": [
+        {
+          "name": "Netherlands India",
+          "scope": "region",
+          "label": "荷属东印度外海",
+          "coords": [
+            2.375,
+            101.5
+          ]
+        },
+        {
+          "name": "Malaya",
+          "scope": "region",
+          "label": "马来亚外海",
+          "coords": [
+            4.5,
+            99
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            2.375,
+            101.5
+          ],
+          [
+            2.675,
+            101
+          ],
+          [
+            3.4,
+            100.4
+          ],
+          [
+            4.5,
+            99
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR143-MALAYA-PARA-RUBBER-IMPORT1931",
+        "LR143-MALAYA-TIN-ORE-IMPORT1931",
+        "LR140-MALAYA-TRADE1931",
+        "LR140-MALAYA-SMELTING1932"
+      ],
+      "exploitation_mechanism": "区域原料供给汇入马来亚收购、加工与出口网络；矿权、胶园土地、冶炼设施及贸易资本影响收益分配，经济萧条期间矿工和胶园工人承受失业与遣返压力。",
+      "note": "1927—1931年马来亚每年均有来自荷属东印度的橡胶及锡矿石进口登记。1931年橡胶101,420吨、锡矿石20,987吨（原表 Tons）。进口货源汇入区域收购与加工网络，出口统计另含本地产出及转口。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1927,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-TIN-ORE-IMPORT1931",
+          "locator": "印50页 Table XVIII 上半表，Imports of Tin-ore，1927年 Netherlands India，Tons",
+          "endpoints": [
+            {
+              "name": "Netherlands India",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 27157,
+          "unit": "吨（锡矿石）"
+        },
+        {
+          "year": 1927,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER-IMPORT1931",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1927年 Netherlands India，Tons",
+          "endpoints": [
+            {
+              "name": "Netherlands India",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 157837,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-TIN-ORE-IMPORT1931",
+          "locator": "印50页 Table XVIII 上半表，Imports of Tin-ore，1928年 Netherlands India，Tons",
+          "endpoints": [
+            {
+              "name": "Netherlands India",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 28798,
+          "unit": "吨（锡矿石）"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER-IMPORT1931",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1928年 Netherlands India，Tons",
+          "endpoints": [
+            {
+              "name": "Netherlands India",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 126403,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-TIN-ORE-IMPORT1931",
+          "locator": "印50页 Table XVIII 上半表，Imports of Tin-ore，1929年 Netherlands India，Tons",
+          "endpoints": [
+            {
+              "name": "Netherlands India",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 29963,
+          "unit": "吨（锡矿石）"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER-IMPORT1931",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1929年 Netherlands India，Tons",
+          "endpoints": [
+            {
+              "name": "Netherlands India",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 134732,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-TIN-ORE-IMPORT1931",
+          "locator": "印50页 Table XVIII 上半表，Imports of Tin-ore，1930年 Netherlands India，Tons",
+          "endpoints": [
+            {
+              "name": "Netherlands India",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 26943,
+          "unit": "吨（锡矿石）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER-IMPORT1931",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1930年 Netherlands India，Tons",
+          "endpoints": [
+            {
+              "name": "Netherlands India",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 108830,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-TIN-ORE-IMPORT1931",
+          "locator": "印50页 Table XVIII 上半表，Imports of Tin-ore，1931年 Netherlands India，Tons",
+          "endpoints": [
+            {
+              "name": "Netherlands India",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 20987,
+          "unit": "吨（锡矿石）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER-IMPORT1931",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1931年 Netherlands India，Tons",
+          "endpoints": [
+            {
+              "name": "Netherlands India",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 101420,
+          "unit": "吨（橡胶）"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-5",
+          "year": 1927
+        },
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-10",
+          "year": 1931
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional import-origin rows; no named port, historical vessel positions, confirmed itinerary or intermediate calls. Offshore illustrative water-only corridor; original Tons retained. Import of ore is separate from smelted tin exports; no shipment-level pairing.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR143-BURMA-MALAYA",
+      "year": 1927,
+      "start_year": 1927,
+      "end_year": 1931,
+      "valid_years": [
+        1927,
+        1928,
+        1929,
+        1930,
+        1931
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "缅甸 → 马来亚橡胶与锡矿石贸易",
+      "date_label": "1927—1931年",
+      "coords": [
+        [
+          14.7,
+          96.1
+        ],
+        [
+          5.8,
+          98
+        ]
+      ],
+      "endpoint_labels": [
+        "缅甸外海",
+        "马来亚外海"
+      ],
+      "endpoint_confidence": "1931年海峡殖民地年报按来源地区记载马来亚进口橡胶与锡矿石，贸易统计未分列具体装卸港。",
+      "endpoint_geography": [
+        {
+          "name": "Burma",
+          "scope": "region",
+          "label": "缅甸外海",
+          "coords": [
+            14.7,
+            96.1
+          ]
+        },
+        {
+          "name": "Malaya",
+          "scope": "region",
+          "label": "马来亚外海",
+          "coords": [
+            5.8,
+            98
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            14.7,
+            96.1
+          ],
+          [
+            11.2,
+            97
+          ],
+          [
+            8.3,
+            97
+          ],
+          [
+            6.2,
+            96
+          ],
+          [
+            5.8,
+            98
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR143-MALAYA-PARA-RUBBER-IMPORT1931",
+        "LR143-MALAYA-TIN-ORE-IMPORT1931",
+        "LR140-MALAYA-TRADE1931",
+        "LR140-MALAYA-SMELTING1932"
+      ],
+      "exploitation_mechanism": "区域原料供给汇入马来亚收购、加工与出口网络；矿权、胶园土地、冶炼设施及贸易资本影响收益分配，经济萧条期间矿工和胶园工人承受失业与遣返压力。",
+      "note": "1927—1931年马来亚每年均有来自缅甸的橡胶及锡矿石进口登记。1931年橡胶2,237吨、锡矿石2,104吨（原表 Tons）。进口货源汇入区域收购与加工网络，出口统计另含本地产出及转口。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1927,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-TIN-ORE-IMPORT1931",
+          "locator": "印50页 Table XVIII 上半表，Imports of Tin-ore，1927年 Burma，Tons",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 2226,
+          "unit": "吨（锡矿石）"
+        },
+        {
+          "year": 1927,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER-IMPORT1931",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1927年 Burma，Tons",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 2625,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-TIN-ORE-IMPORT1931",
+          "locator": "印50页 Table XVIII 上半表，Imports of Tin-ore，1928年 Burma，Tons",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 2307,
+          "unit": "吨（锡矿石）"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER-IMPORT1931",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1928年 Burma，Tons",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 2053,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-TIN-ORE-IMPORT1931",
+          "locator": "印50页 Table XVIII 上半表，Imports of Tin-ore，1929年 Burma，Tons",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 2321,
+          "unit": "吨（锡矿石）"
+        },
+        {
+          "year": 1929,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER-IMPORT1931",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1929年 Burma，Tons",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 2543,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-TIN-ORE-IMPORT1931",
+          "locator": "印50页 Table XVIII 上半表，Imports of Tin-ore，1930年 Burma，Tons",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 1974,
+          "unit": "吨（锡矿石）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER-IMPORT1931",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1930年 Burma，Tons",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 2193,
+          "unit": "吨（橡胶）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-TIN-ORE-IMPORT1931",
+          "locator": "印50页 Table XVIII 上半表，Imports of Tin-ore，1931年 Burma，Tons",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 2104,
+          "unit": "吨（锡矿石）"
+        },
+        {
+          "year": 1931,
+          "kind": "trade_imports",
+          "source_id": "LR143-MALAYA-PARA-RUBBER-IMPORT1931",
+          "locator": "印48页 Table XVII，Imports of Para Rubber，1931年 Burma，Tons",
+          "endpoints": [
+            {
+              "name": "Burma",
+              "scope": "region"
+            },
+            {
+              "name": "Malaya",
+              "scope": "region"
+            }
+          ],
+          "value": 2237,
+          "unit": "吨（橡胶）"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-5",
+          "year": 1927
+        },
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-10",
+          "year": 1931
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional import-origin rows; no named port, historical vessel positions, confirmed itinerary or intermediate calls. Offshore illustrative water-only corridor; original Tons retained. Import of ore is separate from smelted tin exports; no shipment-level pairing.",
       "no_intermediate_stops_implied": true,
       "dash_only": true,
       "fill_authorized": false,
