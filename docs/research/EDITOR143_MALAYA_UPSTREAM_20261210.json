@@ -1,31 +1,19 @@
 {
   "baseline": "66ab4c8bdfeddbb10c1cb1f5922e0cf79ac7b142",
-  "status": "awaiting_original_images",
-  "map_eligible": false,
-  "old_route_count": 87,
-  "old_source_count": 277,
+  "status": "original_page_images_visually_verified",
+  "map_eligible": true,
   "original_catalog_blob": "45a6b82b39ddbdffd16d8c162ce8060f0182729b",
   "original_article_blob": "c6003f585ddda8c2d51ced26ee154d89077c7489",
-  "source": "Annual Report on the Social and Economic Progress of the People of the Straits Settlements, 1931, Colonial Reports—Annual No. 1599, HMSO 1932",
-  "pages": [
-    {
-      "printed": 31,
-      "pdf": 34,
-      "url": "https://seadelt.net/Asset/Source/Document_ID-407_No-01.pdf#page=34"
-    },
-    {
-      "printed": 48,
-      "pdf": 51,
-      "scope": "Imports of Para Rubber",
-      "url": "https://seadelt.net/Asset/Source/Document_ID-407_No-01.pdf#page=51"
-    },
-    {
-      "printed": 50,
-      "pdf": 53,
-      "scope": "Imports of Tin-ore (upper half)",
-      "url": "https://seadelt.net/Asset/Source/Document_ID-407_No-01.pdf#page=53"
-    }
+  "old_route_count": 87,
+  "old_source_count": 277,
+  "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+  "article_path": "data/stories/serial/e20-t019-malaya-rubber-tin-labour-1900-1942.json",
+  "sections": [
+    "t019-5",
+    "t019-10"
   ],
+  "source": "Annual Report on the Social and Economic Progress of the People of the Straits Settlements, 1931, Colonial Reports—Annual No. 1599, HMSO 1932",
+  "source_catalogue": "https://seadelt.net/Documents/?ID=407",
   "years": [
     1927,
     1928,
@@ -33,5 +21,406 @@
     1930,
     1931
   ],
-  "scope": "Netherlands India and Burma; Siam separately pending evidence for sea transport; raw sugar research remains frozen; no production changes until visual review"
+  "unit": "Tons (original column, not metric conversion)",
+  "value_unit": "Thousands $ (original table)",
+  "rows": [
+    {
+      "id": "LR143-DUTCH-EAST-INDIES-MALAYA",
+      "origin": "Netherlands India",
+      "cn": "荷属东印度",
+      "tin": [
+        27157,
+        28798,
+        29963,
+        26943,
+        20987
+      ],
+      "rubber": [
+        157837,
+        126403,
+        134732,
+        108830,
+        101420
+      ],
+      "tin_value_thousands": [
+        48684,
+        46652,
+        40191,
+        24060,
+        14957
+      ],
+      "rubber_value_thousands": [
+        139286,
+        69941,
+        62895,
+        31470,
+        14151
+      ]
+    },
+    {
+      "id": "LR143-BURMA-MALAYA",
+      "origin": "Burma",
+      "cn": "缅甸",
+      "tin": [
+        2226,
+        2307,
+        2321,
+        1974,
+        2104
+      ],
+      "rubber": [
+        2625,
+        2053,
+        2543,
+        2193,
+        2237
+      ],
+      "tin_value_thousands": [
+        3614,
+        3033,
+        2806,
+        1641,
+        1512
+      ],
+      "rubber_value_thousands": [
+        3505,
+        1816,
+        1821,
+        1007,
+        480
+      ]
+    }
+  ],
+  "column_audit": {
+    "rubber": [
+      [
+        "British North Borneo and Sarawak",
+        [
+          13869,
+          12995,
+          14098,
+          13045,
+          12975
+        ],
+        [
+          18373,
+          10133,
+          9876,
+          5197,
+          2593
+        ]
+      ],
+      [
+        "Burma",
+        [
+          2625,
+          2053,
+          2543,
+          2193,
+          2237
+        ],
+        [
+          3505,
+          1816,
+          1821,
+          1007,
+          480
+        ]
+      ],
+      [
+        "Netherlands India",
+        [
+          157837,
+          126403,
+          134732,
+          108830,
+          101420
+        ],
+        [
+          139286,
+          69941,
+          62895,
+          31470,
+          14151
+        ]
+      ],
+      [
+        "French Indo-China",
+        [
+          2249,
+          2893,
+          4393,
+          5361,
+          3764
+        ],
+        [
+          3204,
+          2574,
+          3225,
+          2162,
+          772
+        ]
+      ],
+      [
+        "Siam",
+        [
+          5471,
+          4818,
+          5024,
+          5461,
+          4146
+        ],
+        [
+          6026,
+          3269,
+          2916,
+          1819,
+          698
+        ]
+      ],
+      [
+        "Other Countries",
+        [
+          791,
+          625,
+          804,
+          972,
+          889
+        ],
+        [
+          1062,
+          485,
+          552,
+          383,
+          187
+        ]
+      ]
+    ],
+    "tin_ore": [
+      [
+        "Burma",
+        [
+          2226,
+          2307,
+          2321,
+          1974,
+          2104
+        ],
+        [
+          3614,
+          3033,
+          2806,
+          1641,
+          1512
+        ]
+      ],
+      [
+        "Union of South Africa",
+        [
+          1808,
+          1839,
+          1651,
+          1032,
+          578
+        ],
+        [
+          2911,
+          2225,
+          1777,
+          767,
+          351
+        ]
+      ],
+      [
+        "Netherlands India",
+        [
+          27157,
+          28798,
+          29963,
+          26943,
+          20987
+        ],
+        [
+          48684,
+          46652,
+          40191,
+          24060,
+          14957
+        ]
+      ],
+      [
+        "Siam",
+        [
+          10335,
+          10465,
+          13807,
+          15628,
+          17378
+        ],
+        [
+          17131,
+          14099,
+          17078,
+          13401,
+          12111
+        ]
+      ],
+      [
+        "Other Countries",
+        [
+          728,
+          980,
+          1043,
+          1590,
+          2516
+        ],
+        [
+          1022,
+          941,
+          962,
+          876,
+          1217
+        ]
+      ]
+    ],
+    "rubber_totals": [
+      [
+        182842,
+        149787,
+        161594,
+        135862,
+        125431
+      ],
+      [
+        171456,
+        88218,
+        81285,
+        42038,
+        18881
+      ]
+    ],
+    "tin_ore_totals": [
+      [
+        42254,
+        44389,
+        48785,
+        47167,
+        43563
+      ],
+      [
+        73362,
+        66950,
+        62814,
+        40745,
+        30148
+      ]
+    ],
+    "all_columns_reconciled": true,
+    "corrections": [
+      "Netherlands India 1929 Para Rubber quantity 134732, not indexed 131732",
+      "Burma 1931 Para Rubber value 480, not indexed 460",
+      "Union of South Africa ore value 1930 767 and 1931 351, not indexed 1767/1351"
+    ]
+  },
+  "siam": {
+    "map_eligible": false,
+    "years": [
+      1927,
+      1928,
+      1929,
+      1930,
+      1931
+    ],
+    "rubber": [
+      5471,
+      4818,
+      5024,
+      5461,
+      4146
+    ],
+    "rubber_value_thousands": [
+      6026,
+      3269,
+      2916,
+      1819,
+      698
+    ],
+    "tin_ore": [
+      10335,
+      10465,
+      13807,
+      15628,
+      17378
+    ],
+    "tin_ore_value_thousands": [
+      17131,
+      14099,
+      17078,
+      13401,
+      12111
+    ],
+    "review": "Annual source rows verify import but not annual sea versus rail/land split. Contemporary 1930 newspaper monthly foreign imports is not mode-separated; 1931-era US commercial report describes ore processing in Penang/Singapore; historical research describes shipping but does not isolate 1927–31 mode-specific annual quantity. Retain research, not a third production corridor.",
+    "source_urls": [
+      "https://eresources.nlb.gov.sg/newspapers/digitised/issue/singfreepressb19300704-1",
+      "https://digi.econbiz.de/viewer/fulltext/184718670X/8/",
+      "https://seadelt.net/Documents/?ID=595"
+    ]
+  },
+  "scan": {
+    "run_id": 48627009549,
+    "pdf_sha256": "43b7426e5dec42324e1b046c0a826098cf02f0c191ea4451a2b2d544dcade81f",
+    "pages": [
+      {
+        "printed": 31,
+        "pdf": 34,
+        "job_id": 149440351525,
+        "artifact_id": 16442744894,
+        "image_sha256": "14a3b3469953b13d4e132a25d884682bd13cf6a1b922680ddcc9f33060449552"
+      },
+      {
+        "printed": 48,
+        "pdf": 51,
+        "job_id": 149440350737,
+        "artifact_id": 16444013860,
+        "image_sha256": "b53738ab8c2509b40cd2c0c67da22779445fb151bfcf87f627028051435cd3a0"
+      },
+      {
+        "printed": 50,
+        "pdf": 53,
+        "job_id": 149440351702,
+        "artifact_id": 16445721344,
+        "image_sha256": "878fe8d5c23a11acf7d0aa730e075281c4d984554b8c4e8a1094f8978a42b4a4"
+      }
+    ],
+    "visual_verified": true,
+    "quantity_cells": 20,
+    "value_cells": 20,
+    "scope_verified": true
+  },
+  "catalog_path": "data/long-running-routes.json",
+  "article_file": "data/stories/serial/e20-t019-malaya-rubber-tin-labour-1900-1942.json",
+  "original_index_blob": "264f248a4f2b8b6b09decf41f7f7187f99c30feb",
+  "route_ids": [
+    "LR143-DUTCH-EAST-INDIES-MALAYA",
+    "LR143-BURMA-MALAYA"
+  ],
+  "preserved_ids": [
+    "LR140-MALAYA-UK",
+    "LR140-MALAYA-US",
+    "LR140-MALAYA-JAPAN",
+    "LR140-MALAYA-CONTINENTAL-EUROPE"
+  ],
+  "water_edges": 7,
+  "origin_entries": [
+    {
+      "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+      "year": 1912,
+      "event": "E20-T019-DREDGE"
+    },
+    {
+      "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+      "year": 1929,
+      "event": "E20-T019-SLUMP"
+    }
+  ]
 }
