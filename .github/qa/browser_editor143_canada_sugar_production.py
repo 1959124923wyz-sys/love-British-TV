@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Actual 81-route baseline versus 85-route candidate. Native desktop mouse/touch."""
 import json,os
+import malaya_additional_markets_browser_expectations as malaya_more
 from canada_sugar_browser_expectations import restore_article,checked_public_rows
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
@@ -189,7 +190,7 @@ with sync_playwright() as pw:
       print('PASS FOUR COEXISTENCE NATIVE CLICK',y,r['id'],hits[i],flush=True)
     print('PASS SAME VIEW FOUR DISTINCT NATIVE CLICKS',y,[r['id'] for r in routes],flush=True)
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=ctx.request.get(new+f['catalog_path']).json();live=malaya_more.restore_catalog(live_raw)
     assert len(oldcat['routes'])==81 and len(live['routes'])==85
     assert len(oldcat['sources'])==272 and len(live['sources'])==275
     assert live['routes']==oldcat['routes']+routes and live['sources']==oldcat['sources']+f['sources']
@@ -201,6 +202,7 @@ with sync_playwright() as pw:
       print('PASS unchanged baseline real story entry',a['story_id'],flush=True)
     load(base,1935);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()");load(new,1935);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
+    extra=malaya_more.checked_public_rows(after,live_raw);after=[q for q in after if q['route']['id'] not in extra]
     assert [q for q in after if q['route']['id'] not in ids]==before
     assert [q for q in after if q['route']['id'] in ids]==[{'year':r['year'],'mode':'rolling4','route':r} for r in sorted(routes,key=lambda r:r['year'])]
     for y in (1934,1935,1936,1937):

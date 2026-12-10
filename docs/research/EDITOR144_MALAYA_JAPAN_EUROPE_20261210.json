@@ -1,7 +1,7 @@
 {
   "baseline": "ccaf2a75f25bea3210139dadc28856121376e00e",
-  "status": "held_pending_original_image_visual_review",
-  "map_eligible": false,
+  "status": "original_page_images_visually_verified",
+  "map_eligible": true,
   "original_catalog_blob": "8fbe897660e8045d5765ad8a1a2801e53f478297",
   "original_article_blob": "9ebb729b8b26d75402059140f4ec123ad963ed24",
   "old_route_count": 85,
@@ -117,9 +117,40 @@
     2928,
     1925
   ],
-  "review_note": "Indexed transcription only; direct SEADELT PDF and screenshot requests failed. Do not promote until actual page images inspected. SEADELT catalogue's Internet Archive link b31411022 refers to 1936, not 1931, so not used. Preserve UK/US routes and all 85 baseline routes.",
+  "review_note": "Three original PDF page images retrieved and inspected in full; 20 quantity cells and 20 value cells agree with indexed transcription. Print 49 Table XVII and print 50 Table XVIII labels confirmed. Print 31 explicitly includes re-exports. SEADELT's catalogue Internet Archive link b31411022 refers to 1936, not used.",
   "proposed_text": [
     "1927—1931年，马来亚锡和橡胶的出口市场也包括日本和欧洲大陆。按年报分市场数量列，五年均有这两种商品输往两地的记录。出口统计包括转口及以进口矿石冶炼的锡；橡胶的另列乳胶总项不分配给任何市场。贸易区域不对应特定装卸港或矿园。",
     "市场货值的下降与数量并非总是同步。1930至1931年输日橡胶数量上升而货值下降，欧洲大陆两种商品数量和货值均下降。矿权、胶园土地、贸易与加工网络影响收益分配；经济萧条期间企业缩减用工，工人承受失业、遣返和生计中断压力。"
-  ]
+  ],
+  "scan": {
+    "run_id": 48597820731,
+    "pdf_sha256": "43b7426e5dec42324e1b046c0a826098cf02f0c191ea4451a2b2d544dcade81f",
+    "pages": [
+      {
+        "printed": 31,
+        "pdf": 34,
+        "job_id": 149335280664,
+        "artifact_id": 16429327338,
+        "image_sha256": "14a3b3469953b13d4e132a25d884682bd13cf6a1b922680ddcc9f33060449552"
+      },
+      {
+        "printed": 49,
+        "pdf": 52,
+        "job_id": 149335280793,
+        "artifact_id": 16428993289,
+        "image_sha256": "20887f71ead64371a713b1767ff505d8fa9b5ff11fab56cb9320384826a3f8d8"
+      },
+      {
+        "printed": 50,
+        "pdf": 53,
+        "job_id": 149335280104,
+        "artifact_id": 16427439759,
+        "image_sha256": "878fe8d5c23a11acf7d0aa730e075281c4d984554b8c4e8a1094f8978a42b4a4"
+      }
+    ],
+    "visual_verified": true,
+    "quantity_cells": 20,
+    "value_cells": 20,
+    "scope_verified": true
+  }
 }
