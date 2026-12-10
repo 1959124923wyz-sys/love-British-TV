@@ -1,0 +1,402 @@
+{
+  "baseline": "30e7d23f259d98c59c5f4a6e873d65c0bca22370",
+  "status": "original_page_images_visually_verified",
+  "catalog_path": "data/long-running-routes.json",
+  "article_file": "data/stories/serial/e20-t053-sierra-leone-tax-mining-labour-1900-1961.json",
+  "article_path": "data/stories/serial/e20-t053-sierra-leone-tax-mining-labour-1900-1961.json",
+  "original_catalog_blob": "456e67cf1695c413b953b864f7a08a3222f696ea",
+  "original_article_blob": "c1381d0b555c15096d6c25b57d672bb2b41fd231",
+  "original_index_blob": "264f248a4f2b8b6b09decf41f7f7187f99c30feb",
+  "story_id": "E20-T053-SIERRA-LEONE-TAX-MINING-LABOUR-1900-1961",
+  "route_ids": [
+    "LR123-SIERRA-LEONE-UK-IRON"
+  ],
+  "routes": [
+    {
+      "id": "LR123-SIERRA-LEONE-UK-IRON",
+      "year": 1958,
+      "start_year": 1958,
+      "end_year": 1960,
+      "valid_years": [
+        1958,
+        1959,
+        1960
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "塞拉利昂 → 英国铁矿贸易",
+      "date_label": "1958—1960年",
+      "coords": [
+        [
+          8.3,
+          -14.2
+        ],
+        [
+          50,
+          -7.5
+        ]
+      ],
+      "endpoint_labels": [
+        "塞拉利昂外海",
+        "英国外海"
+      ],
+      "endpoint_confidence": "英国钢铁联合会按发运国统计的英国铁矿进口记录列明塞拉利昂；两端均为区域外海。",
+      "endpoint_geography": [
+        {
+          "name": "Sierra Leone",
+          "scope": "region",
+          "label": "塞拉利昂外海",
+          "coords": [
+            8.3,
+            -14.2
+          ]
+        },
+        {
+          "name": "United Kingdom",
+          "scope": "region",
+          "label": "英国外海",
+          "coords": [
+            50,
+            -7.5
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            8.3,
+            -14.2
+          ],
+          [
+            11,
+            -17.5
+          ],
+          [
+            16,
+            -20.5
+          ],
+          [
+            24,
+            -22.5
+          ],
+          [
+            35,
+            -20
+          ],
+          [
+            45,
+            -13
+          ],
+          [
+            50,
+            -7.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR123-SIERRA-IRON-UNIDO",
+        "LR123-SIERRA-IRON-HANSARD1960",
+        "LR123-SIERRA-IRON-HANSARD1952",
+        "LR123-SIERRA-IRON-LABOUR",
+        "LR123-SIERRA-IRON-MCLEOD"
+      ],
+      "exploitation_mechanism": "英国企业的长期矿业特许、铁路及殖民发展贷款支撑原料外运；矿工通过罢工争取工资与工作条件，海外钢铁工业在冶炼、制钢与成品销售环节创造后续收益。",
+      "note": "1958、1959、1960年英国自塞拉利昂发运进口铁矿分别为728.1、761.6、737.5千英制标准吨。1959年1—9月进口510,336吨、到岸总货值2,250,765英镑；1960年同期565,744吨、2,509,798英镑。两期九个月数据另据英国议会，1951年出口往英国比例为54%。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1958,
+          "kind": "trade_imports",
+          "source_id": "LR123-SIERRA-IRON-UNIDO",
+          "locator": "印II-145页（PDF第148页），UK imports of iron ore and manganese ore 1958–1962，Sierra Leone，1958年全年铁矿进口，Country of Consignment",
+          "endpoints": [
+            {
+              "name": "Sierra Leone",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 728.1,
+          "unit": "千英制标准吨（铁矿石）"
+        },
+        {
+          "year": 1959,
+          "kind": "trade_imports",
+          "source_id": "LR123-SIERRA-IRON-UNIDO",
+          "locator": "印II-145页（PDF第148页），UK imports of iron ore and manganese ore 1958–1962，Sierra Leone，1959年全年铁矿进口，Country of Consignment",
+          "endpoints": [
+            {
+              "name": "Sierra Leone",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 761.6,
+          "unit": "千英制标准吨（铁矿石）"
+        },
+        {
+          "year": 1960,
+          "kind": "trade_imports",
+          "source_id": "LR123-SIERRA-IRON-UNIDO",
+          "locator": "印II-145页（PDF第148页），UK imports of iron ore and manganese ore 1958–1962，Sierra Leone，1960年全年铁矿进口，Country of Consignment",
+          "endpoints": [
+            {
+              "name": "Sierra Leone",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 737.5,
+          "unit": "千英制标准吨（铁矿石）"
+        }
+      ],
+      "related_event_ids": [
+        "E20-T053-IRON33",
+        "E20-T053-IRON38"
+      ],
+      "story_links": [
+        {
+          "story_id": "E20-T053-SIERRA-LEONE-TAX-MINING-LABOUR-1900-1961",
+          "section_id": "e20-t053-2",
+          "year": 1958
+        },
+        {
+          "story_id": "E20-T053-SIERRA-LEONE-TAX-MINING-LABOUR-1900-1961",
+          "section_id": "e20-t053-4",
+          "year": 1960
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional country-of-consignment import statistics; offshore regional cues and inferred water-only corridor, no named loading or unloading port, no historical vessel positions or intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR123-SIERRA-IRON-UNIDO",
+      "publisher": "联合国工业发展组织（UNIDO）",
+      "title": "Report on the Iron and Steel Industry, Section 2, p. II-145",
+      "url": "https://www.unido.org/publications/ot/9635842/pdf#page=148",
+      "access": "印II-145页（PDF第148页），已目视馆方原表，转载英国钢铁联合会 Statistical Handbook Vol.11 (1962)；按发运国统计英国全年铁矿进口，单位1000 British Standard Ton；铁矿与锰矿分列。",
+      "label": "联合国工业发展组织（UNIDO）｜Report on the Iron and Steel Industry, Section 2, p. II-145"
+    },
+    {
+      "id": "LR123-SIERRA-IRON-HANSARD1960",
+      "publisher": "英国议会",
+      "title": "Iron Ore, 5 December 1960, HC Deb vol.631 cc831–833",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1960/dec/05/iron-ore",
+      "access": "1959和1960年1—9月英国自塞拉利昂进口铁矿数量（Tons）及到岸总货值（£ c.i.f.），与全年序列分列。",
+      "label": "英国议会｜Iron Ore, 5 December 1960, HC Deb vol.631 cc831–833"
+    },
+    {
+      "id": "LR123-SIERRA-IRON-HANSARD1952",
+      "publisher": "英国议会",
+      "title": "Iron Ore, 26 November 1952, HC Deb vol.508 c49W",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/1952/nov/26/iron-ore",
+      "access": "第56—57问：1951年54%出口往英国；马兰帕99年特许、私营铁路及殖民发展基金贷款，1944年通科利利特许。",
+      "label": "英国议会｜Iron Ore, 26 November 1952, HC Deb vol.508 c49W"
+    },
+    {
+      "id": "LR123-SIERRA-IRON-LABOUR",
+      "publisher": "Cambridge University Press／African Studies Review",
+      "title": "Ibrahim Abdullah, Profit versus Social Reproduction: Labor Protests in the Sierra Leonean Iron-Ore Mines, 1933–38 (1992), pp.13–41",
+      "url": "https://doi.org/10.2307/525126",
+      "access": "出版社公开摘要：1935—1938年两次铁矿罢工，工资、工作条件与严苛纪律争议。",
+      "label": "Cambridge University Press／African Studies Review｜Ibrahim Abdullah, Profit versus Social Reproduction: Labor Protests in the Sierra Leonean Iron-Ore Mines, 1933–38 (1992), pp.13–41"
+    },
+    {
+      "id": "LR123-SIERRA-IRON-MCLEOD",
+      "publisher": "International Growth Centre",
+      "title": "Herbert P. M’cleod, Sustainable Development and Iron Ore Production in Sierra Leone: The Next Fifty Years (2012), pp.472–473",
+      "url": "https://www.theigc.org/sites/default/files/2012/03/Johnson-Ed.-2012-.pdf#page=482",
+      "access": "已目视印472—473页（PDF482—483），回溯DELCO、初步选矿、铁路和工人；表12.2为全目的地出口。",
+      "label": "International Growth Centre｜Herbert P. M’cleod, Sustainable Development and Iron Ore Production in Sierra Leone: The Next Fifty Years (2012), pp.472–473"
+    }
+  ],
+  "deltas": [
+    {
+      "section_id": "e20-t053-2",
+      "paragraphs": [
+        "马兰帕铁矿由在塞拉利昂注册的英国企业塞拉利昂开发公司（DELCO）经营。英国殖民大臣1952年在议会说明，矿山开发建立在战前议定的99年特许权之上，公司取得了有利条件，并得到私营铁路立法和殖民发展基金贷款的支持。1944年，公司又获通科利利矿床99年特许权，至1952年仍在研究开发方案。马兰帕的矿石经初步选矿后运往海外，铁路把矿区与出口运输体系连接起来。",
+        "当地工人承担采矿和运输体系中的劳动。历史学家易卜拉欣·阿卜杜拉的研究记载，1935至1938年间铁矿工人两次罢工，争取提高工资、改善工作条件及改变严苛的劳动纪律。矿权集中于企业，地方劳动者则通过集体行动争取报酬和生活条件。"
+      ],
+      "source_keys": [
+        "LR123-SIERRA-IRON-HANSARD1952",
+        "LR123-SIERRA-IRON-LABOUR",
+        "LR123-SIERRA-IRON-MCLEOD"
+      ]
+    },
+    {
+      "section_id": "e20-t053-4",
+      "paragraphs": [
+        "英国是塞拉利昂铁矿的重要市场。1952年英国议会公布，1951年塞拉利昂铁矿出口中有54%运往英国。英国钢铁联合会的统计显示，1958、1959及1960年英国自塞拉利昂发运进口的铁矿分别为728.1、761.6和737.5千英制标准吨。英国议会另公布，1959年1至9月进口510,336吨，到岸货值2,250,765英镑；1960年同期进口565,744吨，到岸货值2,509,798英镑。",
+        "矿石在塞拉利昂开采、选矿后外运，英国钢铁工业取得冶炼原料，并在炼铁、制钢和成品销售环节继续创造收益。矿区工资和当地财政收入属于开采环节的收益，矿企经营回报、海外加工增加值和到岸货值各有不同的统计口径。出口贸易的发展，使当地矿区就业及经济收入与海外钢铁市场的需求紧密相连。"
+      ],
+      "source_keys": [
+        "LR123-SIERRA-IRON-UNIDO",
+        "LR123-SIERRA-IRON-HANSARD1960",
+        "LR123-SIERRA-IRON-HANSARD1952",
+        "LR123-SIERRA-IRON-MCLEOD"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "EDITOR123-SIERRA-IRON-CONCESSION-LABOUR",
+      "section_id": "e20-t053-2",
+      "claim": "马兰帕铁矿企业矿权、铁路和贷款、1935—1938年铁矿劳工抗争。",
+      "source_keys": [
+        "LR123-SIERRA-IRON-HANSARD1952",
+        "LR123-SIERRA-IRON-LABOUR",
+        "LR123-SIERRA-IRON-MCLEOD"
+      ],
+      "verification_depth": "1952年11月26日议会答复全文；Abdullah（1992）出版社公开摘要；M’cleod印472—473页目视。"
+    },
+    {
+      "claim_id": "EDITOR123-SIERRA-IRON-UK-IMPORTS",
+      "section_id": "e20-t053-4",
+      "claim": "1958—1960年英国从塞拉利昂发运进口铁矿全年数量、1959与1960年前九个月进口量及CIF总货值；矿石出口与海外钢铁加工。",
+      "source_keys": [
+        "LR123-SIERRA-IRON-UNIDO",
+        "LR123-SIERRA-IRON-HANSARD1960",
+        "LR123-SIERRA-IRON-HANSARD1952",
+        "LR123-SIERRA-IRON-MCLEOD"
+      ],
+      "original_document_page": "UNIDO 印II-145页，PDF第148页；英国议会1960年12月5日 vol.631 cc831–833。",
+      "verification_depth": "UNIDO馆方重刊表已目视；同期议会电子表及1952年答复已核。全年数量、九个月量值及1951年目的地占比分列；M’cleod印472—473页目视；加工收益为产业链说明。"
+    }
+  ],
+  "article_sources": [
+    {
+      "id": "LR123-SIERRA-IRON-UNIDO",
+      "publisher": "联合国工业发展组织（UNIDO）",
+      "title": "Report on the Iron and Steel Industry, Section 2, p. II-145",
+      "url": "https://www.unido.org/publications/ot/9635842/pdf#page=148",
+      "access": "印II-145页（PDF第148页），已目视馆方原表，转载英国钢铁联合会 Statistical Handbook Vol.11 (1962)；按发运国统计英国全年铁矿进口，单位1000 British Standard Ton；铁矿与锰矿分列。",
+      "label": "联合国工业发展组织（UNIDO）｜Report on the Iron and Steel Industry, Section 2, p. II-145"
+    },
+    {
+      "id": "LR123-SIERRA-IRON-HANSARD1960",
+      "publisher": "英国议会",
+      "title": "Iron Ore, 5 December 1960, HC Deb vol.631 cc831–833",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1960/dec/05/iron-ore",
+      "access": "1959和1960年1—9月英国自塞拉利昂进口铁矿数量（Tons）及到岸总货值（£ c.i.f.），与全年序列分列。",
+      "label": "英国议会｜Iron Ore, 5 December 1960, HC Deb vol.631 cc831–833"
+    },
+    {
+      "id": "LR123-SIERRA-IRON-HANSARD1952",
+      "publisher": "英国议会",
+      "title": "Iron Ore, 26 November 1952, HC Deb vol.508 c49W",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/1952/nov/26/iron-ore",
+      "access": "第56—57问：1951年54%出口往英国；马兰帕99年特许、私营铁路及殖民发展基金贷款，1944年通科利利特许。",
+      "label": "英国议会｜Iron Ore, 26 November 1952, HC Deb vol.508 c49W"
+    },
+    {
+      "id": "LR123-SIERRA-IRON-LABOUR",
+      "publisher": "Cambridge University Press／African Studies Review",
+      "title": "Ibrahim Abdullah, Profit versus Social Reproduction: Labor Protests in the Sierra Leonean Iron-Ore Mines, 1933–38 (1992), pp.13–41",
+      "url": "https://doi.org/10.2307/525126",
+      "access": "出版社公开摘要：1935—1938年两次铁矿罢工，工资、工作条件与严苛纪律争议。",
+      "label": "Cambridge University Press／African Studies Review｜Ibrahim Abdullah, Profit versus Social Reproduction: Labor Protests in the Sierra Leonean Iron-Ore Mines, 1933–38 (1992), pp.13–41"
+    },
+    {
+      "id": "LR123-SIERRA-IRON-MCLEOD",
+      "publisher": "International Growth Centre",
+      "title": "Herbert P. M’cleod, Sustainable Development and Iron Ore Production in Sierra Leone: The Next Fifty Years (2012), pp.472–473",
+      "url": "https://www.theigc.org/sites/default/files/2012/03/Johnson-Ed.-2012-.pdf#page=482",
+      "access": "已目视印472—473页（PDF482—483），回溯DELCO、初步选矿、铁路和工人；表12.2为全目的地出口。",
+      "label": "International Growth Centre｜Herbert P. M’cleod, Sustainable Development and Iron Ore Production in Sierra Leone: The Next Fifty Years (2012), pp.472–473"
+    }
+  ],
+  "years": [
+    1958,
+    1959,
+    1960
+  ],
+  "unit": "千英制标准吨（铁矿石）",
+  "annual_values": [
+    728.1,
+    761.6,
+    737.5
+  ],
+  "nine_month_comparison": [
+    {
+      "year": 1959,
+      "period": "January–September",
+      "tons": 510336,
+      "cif_gbp": 2250765
+    },
+    {
+      "year": 1960,
+      "period": "January–September",
+      "tons": 565744,
+      "cif_gbp": 2509798
+    }
+  ],
+  "export_share": {
+    "year": 1951,
+    "percent": 54
+  },
+  "excluded": {
+    "canada1952": "64.8 thousand tons weekly average first quarter per original print; no multiplication",
+    "unit_value1964": "1955/57/60: 111/119/87 shillings per statute ton; no tonnage inferred",
+    "postcolonial": [
+      1961,
+      1962
+    ]
+  },
+  "scan": {
+    "url": "https://www.unido.org/publications/ot/9635842/pdf#page=148",
+    "printed": "II-145",
+    "pdf": 148,
+    "visual_verified": true,
+    "table_unit": "1000 British Standard Ton",
+    "geography": "Country of Consignment",
+    "source": "British Iron and Steel Federation, Statistical Handbook Vol.11 (1962); UNIDO reprint"
+  },
+  "old_route_count": 89,
+  "old_source_count": 279,
+  "preserved_ids": [
+    "LR143-DUTCH-EAST-INDIES-MALAYA",
+    "LR143-BURMA-MALAYA"
+  ],
+  "water_edges": 6,
+  "origin_entries": [
+    {
+      "year": 1933,
+      "event": "E20-T053-IRON33",
+      "section_id": "e20-t053-2",
+      "route_year": 1958
+    },
+    {
+      "year": 1938,
+      "event": "E20-T053-IRON38",
+      "section_id": "e20-t053-4",
+      "route_year": 1960
+    }
+  ],
+  "research_sha": "2c675ba893880855dfeacbff9d8f3c2617198323"
+}
