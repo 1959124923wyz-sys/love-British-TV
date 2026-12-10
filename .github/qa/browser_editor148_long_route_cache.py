@@ -41,9 +41,11 @@ assert len(json.loads(published_catalog)['routes'])==76
 assert old_html==broken_html and old_js!=new_js
 assert len(json.loads(old_catalog)['routes'])==75
 catalog=json.loads(new_catalog)
-assert len(catalog['routes'])==78
-assert catalog['routes'][:76]==json.loads(published_catalog)['routes']
-assert catalog['sources'][:len(json.loads(published_catalog)['sources'])]==json.loads(published_catalog)['sources']
+import east_africa_trade_browser_expectations as east
+frozen=east.restore_catalog(catalog)
+assert len(frozen['routes'])==78
+assert frozen['routes'][:76]==json.loads(published_catalog)['routes']
+assert frozen['sources'][:len(json.loads(published_catalog)['sources'])]==json.loads(published_catalog)['sources']
 expected={r['id'] for r in catalog['routes']}
 assert old_html.replace(OLD_URL[1:].encode(),b'js/long-route-contract.js?v=blob-0c254e80886f53c5da79bddeb8f4a690c718eba2')==published_html
 state={'phase':'before','requests':[]}
@@ -145,7 +147,7 @@ try:
         p.wait_for_function("()=>document.getElementById('workspace').dataset.atlasReady==='true'",timeout=90000)
         assert ids(p)==expected
         visible(p,bushire,True)
-        print('PASS same reader profile after new URL: all 78, original and new exact years, reload',flush=True)
+        print('PASS same reader profile after new URL: all '+str(len(expected))+', original and new exact years, reload',flush=True)
         ctx.close()
         # Public observation is diagnostic, not a release dependency: the live
         # site remains the pre-fix deployment and may be updated independently.

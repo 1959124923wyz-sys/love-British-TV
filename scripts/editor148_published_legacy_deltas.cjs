@@ -129,7 +129,7 @@ function restoreLater(path,oldRaw,actualRaw){
  const out=v.inverse(actualRaw,path);assert.equal(out,before,path+' exact approved inverse');
  return out;
 }
-function restore(path,oldRaw,actualRaw){return restoreLater(path,oldRaw,restore907(path,oldRaw,actualRaw));}
+function restore(path,oldRaw,actualRaw){const east=require('./east_africa_trade_release_expectations.cjs'),v=east.f.deltas.find(v=>v.path===path);if(v&&!JSON.parse(oldRaw).sources.some(s=>v.source_keys.includes(s.id)))actualRaw=fmt(east.restoreArticle(JSON.parse(actualRaw)));return restoreLater(path,oldRaw,restore907(path,oldRaw,actualRaw));}
 if(require.main===module){
  assert(ancestor(post907),'published #907 must be present');
  let passed=0,negative=0;
