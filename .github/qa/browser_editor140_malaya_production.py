@@ -8,6 +8,15 @@ f=json.loads(Path('.github/qa/editor140-malaya-evidence.json').read_text(encodin
 base='http://127.0.0.1:8766/';new='http://127.0.0.1:8765/';out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
 PIXEL="""([id,a,b])=>{const h=document.querySelector('#map [data-route-id="'+id+'"]'),rect=document.querySelector('#map').getBoundingClientRect(),m=window.__eighteenthSpatialHost.map,z=m.getZoom();if(!h||!h.getScreenCTM())return null;const x=m.project(a,z),y=m.project(b,z);for(const f of [.5,.4,.6,.3,.7,.2,.8]){const pos=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+pos.x),yy=Math.round(rect.top+pos.y);if(xx<=rect.left+8||xx>=rect.right-8||yy<=rect.top+8||yy>=rect.bottom-8||document.elementFromPoint(xx,yy)!==h)continue;const q=h.ownerSVGElement.createSVGPoint();q.x=xx;q.y=yy;if(h.isPointInStroke(q.matrixTransform(h.getScreenCTM().inverse())))return {x:xx,y:yy};}return null;}"""
 PAIR="""([id,expected,a,b])=>{const m=window.__eighteenthSpatialHost.map,h=document.querySelector('[data-route-id="'+id+'"]'),v=document.querySelector('[data-route-visual-id="'+id+'"]');if(!h||!v)return false;let hg,vg,layer;m.eachLayer(l=>{const e=l.getElement?.();if(e===h)hg=l.getLatLngs();if(e===v){vg=l.getLatLngs();layer=l;}});const arr=x=>x.map(y=>y.map(p=>[p.lat,p.lng]));if(!hg||!vg||!layer||JSON.stringify(arr(hg))!==JSON.stringify(expected)||JSON.stringify(arr(vg))!==JSON.stringify(expected)||h.getAttribute('d')!==v.getAttribute('d')||!v.getAttribute('stroke-dasharray')||layer.options.smoothFactor!==0)return false;const z=m.getZoom(),x=m.project(a,z),y=m.project(b,z),o=m.getPixelOrigin(),p=L.point((x.x+y.x)/2-o.x,(x.y+y.y)/2-o.y);let best=Infinity;for(const s of layer._parts||[])for(let i=1;i<s.length;i++)best=Math.min(best,L.LineUtil.pointToSegmentDistance(p,s[i-1],s[i]));return best<=2;}"""
+# This one historical edge is nearly parallel to a newly admitted route.
+# Retain the original fitBounds and every physical-edge assertion; only this
+# exact edge may use an ordinary closer camera when the original view has no
+# topmost hit. The published site is served separately from the original
+# Editor140 historical comparison base.
+published='http://127.0.0.1:8767/'
+TARGET='LR140-MALAYA-US'
+EDGE_A=[-7,75];EDGE_B=[-25,55]
+TRACE="""([id,a,b])=>{const m=window.__eighteenthSpatialHost.map,rect=m.getContainer().getBoundingClientRect(),z=m.getZoom(),x=m.project(a,z),y=m.project(b,z),h=document.querySelector('#map [data-route-id="'+id+'"]');return [.5,.4,.6,.3,.7,.2,.8].map(f=>{const q=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+q.x),yy=Math.round(rect.top+q.y),top=document.elementFromPoint(xx,yy),inside=xx>rect.left+8&&xx<rect.right-8&&yy>rect.top+8&&yy<rect.bottom-8;let stroke=false;if(h?.getScreenCTM()){const p=h.ownerSVGElement.createSVGPoint();p.x=xx;p.y=yy;stroke=h.isPointInStroke(p.matrixTransform(h.getScreenCTM().inverse()));}return {fraction:f,x:xx,y:yy,inside,stroke,top:top?.getAttribute('data-route-id')||null,tag:top?.tagName||null,stack:document.elementsFromPoint(xx,yy).map(e=>e.getAttribute('data-route-id')).filter(Boolean)};});}"""
 touch=os.environ['ATLAS_DEVICE']=='touch'
 with sync_playwright() as pw:
  b=pw.chromium.launch(headless=True,args=['--no-sandbox'])
@@ -34,6 +43,19 @@ with sync_playwright() as pw:
       settle()
       one=p.evaluate(PIXEL,[target,a,z]);p.wait_for_timeout(100);two=p.evaluate(PIXEL,[target,a,z])
       if one and one==two:return two
+    if target==TARGET and a==EDGE_A and z==EDGE_B:
+      # Keep the failed segment exactly the same. The standard map camera
+      # zooms in on its projected midpoint with all route layers still on.
+      original=frame()
+      assert p.locator('#toggleRoutes').is_checked()
+      for zoom in range(original['zoom']+1,10):
+        focus(original['center'],zoom)
+        p.wait_for_function(PAIR,arg=[target,geometry,a,z])
+        hit,trace=stable_edge(target,a,z)
+        print('OLD US EDGE NORMAL ZOOM',os.environ['ATLAS_DEVICE'],json.dumps(dict(before=original,after=frame(),samples=trace,hit=hit)),flush=True)
+        if hit:
+          assert_all_routes(live,1927)
+          return hit
     raise AssertionError((target,a,z,'topmost physical SVG pixel absent'))
  def pointer(q):
     p.touchscreen.tap(q['x'],q['y']) if touch else p.mouse.click(q['x'],q['y'])
@@ -47,10 +69,12 @@ with sync_playwright() as pw:
     rid=r['id'];selected(rid,y)
     assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==2
     detail=p.locator('#dossierBody details.source-details').filter(has=p.locator('summary',has_text='同期记录'))
+    detail.wait_for(state='visible')
     assert detail.count()==1
     if not detail.evaluate('e=>e.open'):
       e=detail.locator('summary');e.tap() if touch else e.click()
     assert detail.evaluate('e=>e.open')
+    p.wait_for_function("""records=>{const d=[...document.querySelectorAll('#dossierBody details.source-details')].find(e=>e.querySelector('summary')?.textContent.includes('同期记录'));if(!d?.open)return false;const rows=[...d.querySelectorAll('li')];return rows.length===records.length&&rows.every((e,i)=>{const o=records[i],t=e.innerText;return t.includes(o.year+'年 · '+o.value+' '+o.unit)&&t.includes(o.source_id)&&t.includes(o.locator)&&e.getClientRects().length>0&&getComputedStyle(e).visibility==='visible'})}""",arg=r['annual_records'])
     rows=detail.locator('li').all_text_contents()
     assert len(rows)==10 and all(str(o['year'])+'年 · '+str(o['value'])+' '+o['unit'] in row and o['source_id'] in row for o,row in zip(r['annual_records'],rows)),rows
     assert all(o['locator'] in row for o,row in zip(r['annual_records'],rows)),rows
@@ -62,6 +86,77 @@ with sync_playwright() as pw:
     click('.major-story-header [data-story-return]');selected(rid,y)
  def frame():
     return p.evaluate("()=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter(),s=m.getSize(),b=m.getContainer().getBoundingClientRect();return {year:atlasStoryBridge.currentYear(),center:[c.lat,c.lng],zoom:m.getZoom(),size:[s.x,s.y],rect:[b.x,b.y,b.width,b.height]};}")
+ def focus(center,zoom):
+    p.evaluate("([c,z])=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.setView(c,z,{animate:false});}",[center,zoom])
+    settle()
+ def stable_edge(rid,a,z):
+    for _ in range(30):
+      settle();fa=frame();one=p.evaluate(TRACE,[rid,a,z]);q=p.evaluate(PIXEL,[rid,a,z])
+      p.wait_for_timeout(100);settle();fb=frame();two=p.evaluate(TRACE,[rid,a,z]);v=p.evaluate(PIXEL,[rid,a,z])
+      if fa==fb and one==two and q==v:return v,two
+    raise AssertionError(('unstable native edge',rid,a,z,one,two))
+ def assert_all_routes(catalog,y):
+    assert p.locator('#toggleRoutes').is_checked()
+    active=[r['id'] for r in catalog['routes'] if y in r['valid_years']]
+    for rid in active:
+      assert p.locator(f'#map [data-route-id="{rid}"]').count()==1,(y,rid)
+      assert p.locator(f'#map [data-route-visual-id="{rid}"]').count()==1,(y,rid)
+      assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==2,(y,rid)
+    return active
+ def equal_frame(a,b):
+    assert all(a[k]==b[k] for k in ('year','zoom','size','rect')),(a,b)
+    assert p.evaluate("([a,b,z])=>{const m=window.__eighteenthSpatialHost.map;return m.project(a,z).distanceTo(m.project(b,z))<=1}",[a['center'],b['center'],a['zoom']]),(a,b)
+ def compare_failed_edge():
+    y=1927;r=next(r for r in routes if r['id']==TARGET)
+    assert (EDGE_A,EDGE_B) in list(zip(r['segments'][0],r['segments'][0][1:]))
+    old=ctx.request.get(published+'data/long-running-routes.json').json()
+    assert len(old['routes'])==90 and len(live['routes'])==93
+    assert old['routes']==live['routes'][:90] and old['sources']==live['sources'][:284]
+    load(new,y)
+    controls=('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear')
+    modes=[m for m in controls if p.locator('#'+m).get_attribute('aria-pressed')=='true']
+    assert len(modes)==1,modes
+    mode=modes[0]
+    def enter(url,catalog):
+      load(url,y);click('#'+mode);map_ready()
+      assert p.locator('#'+mode).get_attribute('aria-pressed')=='true'
+      active=assert_all_routes(catalog,y)
+      p.evaluate("([a,b])=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.fitBounds(L.latLngBounds([a,b]),{maxZoom:9,padding:[120,120],animate:false});}",[EDGE_A,EDGE_B])
+      p.wait_for_function(PAIR,arg=[TARGET,r['segments'],EDGE_A,EDGE_B])
+      settle()
+      return active
+    def sample(label,stage,active):
+      hit,trace=stable_edge(TARGET,EDGE_A,EDGE_B);fr=frame()
+      data=dict(mode=mode,active=active,frame=fr,hit=hit,samples=trace)
+      print('US EDGE COMPARISON',os.environ['ATLAS_DEVICE'],label,stage,json.dumps(data),flush=True)
+      p.screenshot(path=str(out/f'editor140-malaya-{os.environ["ATLAS_DEVICE"]}-us-edge-{label}-{stage}.png'))
+      return data
+    ba=enter(published,old);bf=sample('published','original-fit',ba)
+    ca=enter(new,live);cf=sample('candidate','original-fit',ca)
+    equal_frame(bf['frame'],cf['frame'])
+    assert set(ca)-set(ba)=={r['id'] for r in live['routes'][90:]} and set(ba)<=set(ca)
+    # Record the actual native hit stack before attributing any obscuration
+    # to the newly added South Africa corridor.
+    attempts=[cf];chosen=cf
+    if not cf['hit']:
+      for zoom in range(cf['frame']['zoom']+1,10):
+        focus(cf['frame']['center'],zoom)
+        p.wait_for_function(PAIR,arg=[TARGET,r['segments'],EDGE_A,EDGE_B])
+        candidate=sample('candidate','zoom-'+str(zoom),ca);attempts.append(candidate)
+        if candidate['hit']:
+          chosen=candidate;break
+    assert chosen['hit'],('no ordinary zoom makes exact old edge reachable',attempts)
+    assert_all_routes(live,y)
+    pointer(chosen['hit']);archive(r,y);story_return(r,y,'t019-5',True)
+    print('PASS CANDIDATE EXACT US EDGE NATIVE CLICK AND ARCHIVE',flush=True)
+    ba=enter(published,old)
+    focus(chosen['frame']['center'],chosen['frame']['zoom'])
+    p.wait_for_function(PAIR,arg=[TARGET,r['segments'],EDGE_A,EDGE_B])
+    bc=sample('published','matching-zoom',ba);equal_frame(bc['frame'],chosen['frame'])
+    assert bc['hit'],bc
+    pointer(bc['hit']);archive(r,y);story_return(r,y,'t019-5',True)
+    (out/f'editor140-malaya-{os.environ["ATLAS_DEVICE"]}-us-edge-comparison.json').write_text(json.dumps(dict(published_fit=bf,candidate_fit=cf,candidate_attempts=attempts,candidate_chosen=chosen,published_matching=bc),ensure_ascii=False,indent=2))
+    print('PASS PUBLISHED AND CANDIDATE EXACT US EDGE COMPARISON',flush=True)
  def simultaneous(active,y):
     map_ready()
     p.evaluate("pts=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.fitBounds(L.latLngBounds(pts),{padding:[100,100],animate:false,maxZoom:6});}",[pt for r in active for pt in r['segments'][0]])
@@ -112,6 +207,7 @@ with sync_playwright() as pw:
           rid=r['id'];expected=int(y in r['valid_years'])
           for attr in ('data-route-id','data-route-visual-id'):assert p.locator(f'#map [{attr}="{rid}"]').count()==expected,(y,mode,attr,rid)
           assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==expected*2
+    compare_failed_edge()
     coexist=[];logs=[]
     # Both trade batches share the same active years. Verify all six new routes
     # plus the exact published phosphate route in a single stable camera frame.
