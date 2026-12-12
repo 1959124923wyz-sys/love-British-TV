@@ -1,0 +1,70 @@
+name: Editor110 six long routes isolated combined catalog desktop
+on:
+  pull_request:
+    paths:
+      - '.github/qa/*editor110*'
+      - '.github/workflows/editor110-long-route-batch.yml'
+      - 'docs/research/EDITOR110_LONG_ROUTE_BATCH_20261207.md'
+permissions:
+  contents: read
+jobs:
+  exact-data-and-water:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: |
+          git diff --exit-code 034a56e0e5bbf421ff77403a67cfc5e93f5a6fe6 HEAD -- data app.js index.html css js scripts
+          node .github/qa/test_editor110_long_route_batch.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python3 .github/qa/audit_editor110_long_route_water.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor110-water
+          path: browser-smoke-results/editor110-batch-water.json
+          if-no-files-found: warn
+  actual-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [LR10, LR08, LR09, LR05, LR06, LR07]
+    env:
+      ATLAS_TARGET: ${{ matrix.route }}
+      ATLAS_DEVICE: mouse
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git diff --exit-code 034a56e0e5bbf421ff77403a67cfc5e93f5a6fe6 HEAD -- data app.js index.html css js scripts
+          node .github/qa/test_editor110_long_route_batch.cjs
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/editor110-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          python3 .github/qa/browser_editor110_long_route_batch.py
+          git diff --exit-code HEAD
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor110-desktop-${{ matrix.route }}
+          path: browser-smoke-results/editor110-batch-*
+          if-no-files-found: warn
