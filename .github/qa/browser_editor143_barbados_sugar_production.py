@@ -126,7 +126,8 @@ with sync_playwright() as pw:
     sec=next(x for x in expected['sections'] if x['id']==ss)
     sec['paragraphs']+=f['paragraphs'];sec['source_keys']+=f['source_keys']
     expected['sources']+=f['article_sources'];expected['topic_source_claims'].append(f['claim'])
-    assert ctx.request.get(new+f['article_file']).json()==expected
+    from new_england_caribbean_browser_expectations import restore_article as restore_ne_article
+    assert restore_ne_article(ctx.request.get(new+f['article_file']).json())==expected
     from zanzibar_browser_expectations import restore_manifest
     assert restore_manifest(ctx.request.get(new+'data/stories/serial/index.json').json())==ctx.request.get(base+'data/stories/serial/index.json').json()
     for y in (1767,1768,1769,1784,1785,1786):
