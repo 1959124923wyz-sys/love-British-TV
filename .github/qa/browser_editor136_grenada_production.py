@@ -61,8 +61,13 @@ with sync_playwright() as pw:
     old_catalog=ctx.request.get(base+'data/long-running-routes.json').json()
     assert south_rows(before,old_catalog)==set(south['route_ids'])
     assert south_rows(after,live)==set(south['route_ids'])
+    from australia_phosphate_browser_expectations import restore_article as restore_au, f as au
+    assert {t['path'] for t in south['articles']}=={t['path'] for t in au['articles']}=={'data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json','data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json'}
     for t in south['articles']:
-      assert ctx.request.get(new+t['path']).json()==ctx.request.get(base+t['path']).json()
+      # This baseline is the published South Island release, so retain every
+      # NZ paragraph, source and claim; reverse LR87 only, not South Island.
+      assert restore_au(ctx.request.get(new+t['path']).json())==ctx.request.get(base+t['path']).json(),t['path']
+      print('PASS EXACT ORIGINAL SOUTH ISLAND ARTICLE',t['path'],flush=True)
     assert ctx.request.get(new+'data/historical-routes-batch05.json').json()==ctx.request.get(base+'data/historical-routes-batch05.json').json()
     rio=json.loads(Path('.github/qa/editor136-rio-evidence.json').read_text())
     assert [x['route'] for x in after if x['route']['id'] in rio['route_ids']]==rio['routes']
