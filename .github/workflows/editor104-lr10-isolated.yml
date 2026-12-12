@@ -1,0 +1,78 @@
+name: Editor104 LR10 isolated dual-baseline pointer QA
+on:
+  push:
+    branches:
+      - 'editor104/lr10-release-ready-isolated-20261207'
+  pull_request:
+    paths:
+      - '.github/qa/editor104-lr10-candidate.json'
+      - '.github/qa/test_editor104_lr10.cjs'
+      - '.github/qa/browser_editor104_lr10.py'
+      - '.github/qa/audit_editor104_lr10_water.py'
+      - '.github/workflows/editor104-lr10-isolated.yml'
+      - 'docs/research/EDITOR104_LR10_RELEASE_READY_20261207.md'
+permissions:
+  contents: read
+jobs:
+  isolated-lr10:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        baseline: [main, editor107]
+        device: [mouse, touch]
+    env:
+      ATLAS_BASELINE: ${{ matrix.baseline }}
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Scope and exact independent worktree
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=24e140427fb115250cceb2bb9e703cad9b11a258
+          second=2672a0e784055ccb2cc11302508cd07b546fcce5
+          git diff --name-only "$base" HEAD | sort > /tmp/actual
+          printf '%s\n' .github/qa/editor104-lr10-candidate.json .github/qa/test_editor104_lr10.cjs .github/qa/browser_editor104_lr10.py .github/qa/audit_editor104_lr10_water.py .github/workflows/editor104-lr10-isolated.yml docs/research/EDITOR104_LR10_RELEASE_READY_20261207.md | sort > /tmp/expected
+          diff -u /tmp/expected /tmp/actual
+          git diff --exit-code "$base" HEAD -- data app.js js scripts
+          if [ "$ATLAS_BASELINE" = editor107 ]; then
+            git fetch --no-tags origin refs/pull/862/head
+            git cat-file -e "$second^{commit}"
+            base="$second"
+          fi
+          git worktree add --detach "$RUNNER_TEMP/lr10-baseline" "$base"
+          mkdir -p "$RUNNER_TEMP/lr10-baseline/.github/qa"
+          cp .github/qa/editor104-lr10-candidate.json .github/qa/*editor104_lr10* "$RUNNER_TEMP/lr10-baseline/.github/qa/"
+          cd "$RUNNER_TEMP/lr10-baseline"
+          git diff --exit-code HEAD
+          git rev-parse HEAD
+          node .github/qa/test_editor104_lr10.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the original two-mask and browser QA dependencies
+        run: |
+          python3 -m pip install --quiet playwright==1.51.0 basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python3 -m playwright install --with-deps chromium
+      - name: Water and actual dual-way reader journey on untouched baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/lr10-baseline"
+          python3 .github/qa/audit_editor104_lr10_water.py
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/editor104-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          python3 .github/qa/browser_editor104_lr10.py
+          git diff --exit-code HEAD
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor104-lr10-${{ matrix.baseline }}-${{ matrix.device }}
+          path: ${{ runner.temp }}/lr10-baseline/browser-smoke-results/editor104-lr10-*
+          if-no-files-found: warn
