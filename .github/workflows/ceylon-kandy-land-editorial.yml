@@ -32,7 +32,12 @@ jobs:
           prior=restore_article(revised[1])
           if prior!=revised[1]:
               assert prior==json.loads(subprocess.check_output(['git','show',tea['baseline']+':'+tea['article_file']]))
-              assert set(subprocess.check_output(['git','diff','--name-only',tea['baseline'],'HEAD','--','data','app.js','index.html','css','js'],text=True).splitlines())=={tea['catalog_path'],tea['article_file']}
+              from ceylon_island_markets_browser_expectations import editorial,restore_editorial
+              restore_editorial(revised[1],True)
+              # Keep the original #903 scope check at the historical published SHA.
+              assert set(subprocess.check_output(['git','diff','--name-only',tea['baseline'],'8c0d056f98eaaec7cbb7e603a584de5f397d71fa','--','data','app.js','index.html','css','js'],text=True).splitlines())=={tea['catalog_path'],tea['article_file']}
+              # Independently require the approved prose-only increment over the current fixed baseline.
+              assert set(subprocess.check_output(['git','diff','--name-only',editorial['baseline'],'HEAD','--','data','app.js','index.html','css','js'],text=True).splitlines())=={tea['article_file']}
               revised[1]=prior
           elif '.github/workflows/ceylon-kandy-land-editorial.yml' in changed:
               assert set(changed)==set(paths+['.github/workflows/ceylon-kandy-land-editorial.yml']),changed
