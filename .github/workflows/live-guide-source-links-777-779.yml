@@ -1,0 +1,143 @@
+name: Live Palawa and Gambia source link visitor audit
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/live-guide-source-links-777-779.yml'
+permissions:
+  contents: read
+jobs:
+  source-links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        topic: [palawa, gambia]
+    env:
+      TOPIC: ${{ matrix.topic }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ba6280e75f1485f88464abf9ab9b6beb89c205c6
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Click each added reference from live reader and record destination
+        run: |
+          python3 - <<'PY'
+          import os,json,re,time,urllib.request,hashlib
+          from pathlib import Path
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+          from selenium.common.exceptions import NoSuchElementException,StaleElementReferenceException,TimeoutException,WebDriverException
+          kind=os.environ['TOPIC'];out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
+          base='https://1959124923wyz-sys.github.io/love-British-TV/'
+          configs={
+              'palawa':('1846','E19-TAS-1846-WYBALENNA-PETITION','e19-t45-palawa-war-removal-remains-1803-1878.json','19C-T45-GUIDE-',4),
+              'gambia':('1929','E20-T054-UNION29','e20-t054-gambia-groundnut-tax-labour-1900-1965.json','E20-T054-POL-',7)
+          }
+          year,origin,file,prefix,count=configs[kind]
+          path='data/stories/serial/'+file
+          for p in (path,'data/stories/serial/index.json','js/history-stories.js'):
+              with urllib.request.urlopen(urllib.request.Request(base+p+'?verify=ba6280e7',headers={'Cache-Control':'no-cache'}),timeout=35) as response:
+                  actual=response.read();assert response.status==200
+              assert actual==Path(p).read_bytes(),p
+              print('PASS live bytes',p,hashlib.sha256(actual).hexdigest(),flush=True)
+          data=json.loads(Path(path).read_text());sources=[s for s in data['sources'] if s['id'].startswith(prefix)]
+          assert len(sources)==count
+          tokens={
+              'RIS':['early tasmania','moore','1804'],
+              'CAPE':['cape grim','1828'],
+              'LINE':['black line','1831','frankland'],
+              'PETITION':['petition to her majesty queen victoria','17 february 1846'],
+              'ASSEMBLY':['bathurst','kombo','1947'],
+              'PPP':['green uprising','protectorate','1962'],
+              'CONF61':['constitutional conference','bathurst','27th july'],
+              'REG63':['the gambia (elections)','protectorate','register'],
+              'AUT63':['constitution','4th october','internal self-government'],
+              'IND64':['gambia (independence)','18th february','conference'],
+              'DISPUTE63':['the gambia (constitution)','1961 register','court of appeal']
+          }
+          opts=Options()
+          for arg in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'):opts.add_argument(arg)
+          opts.set_capability('goog:loggingPrefs',{'performance':'ALL'})
+          driver=webdriver.Chrome(options=opts);driver.set_page_load_timeout(35);wait=WebDriverWait(driver,120);js=driver.execute_script
+          results=[]
+          def hit(selector):
+              def ready(_):
+                  try:
+                      el=driver.find_element(By.CSS_SELECTOR,selector)
+                      js("arguments[0].scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})",el)
+                      return el if el.is_enabled() and js("const b=arguments[0],r=b.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!h&&(h===b||b.contains(h))",el) else False
+                  except (NoSuchElementException,StaleElementReferenceException):return False
+              return wait.until(ready)
+          try:
+              driver.get(base+'?year='+year)
+              wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",origin))
+              assert 'review19c' not in driver.current_url and 'review20c' not in driver.current_url
+              hit('#eventList [data-eid="'+origin+'"]').click()
+              wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",origin))
+              entry=hit('#dossierBody [data-story-open="'+data['id']+'"]')
+              assert entry.get_attribute('data-story-source')==origin
+              entry.click()
+              wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,'.story-geography-guide'))==1)
+              hit('.major-story-article details.story-sources summary').click()
+              main=driver.current_window_handle
+              driver.save_screenshot(str(out/(kind+'-reader-sources.png')))
+              for s in sources:
+                  row={'id':s['id'],'expected_url':s['url']}
+                  try:
+                      link=hit('.major-story-article .source-link[href="'+s['url']+'"]')
+                      assert link.get_attribute('target')=='_blank' and link.text.strip()
+                      row['reader_href']=link.get_dom_attribute('href')
+                      assert row['reader_href']==s['url']
+                      old=set(driver.window_handles);driver.get_log('performance')
+                      link.click()
+                      WebDriverWait(driver,20).until(lambda _:len(set(driver.window_handles)-old)==1)
+                      tab=(set(driver.window_handles)-old).pop();driver.switch_to.window(tab)
+                      row['clicked_new_tab']=True
+                      try:
+                          WebDriverWait(driver,30).until(lambda _:driver.current_url not in ('about:blank','data:,') and js("return document.readyState") in ('interactive','complete'))
+                      except (TimeoutException,WebDriverException) as e:row['load_exception']=str(e)[:200]
+                      time.sleep(2)
+                      row['final_url']=driver.current_url;row['title']=driver.title
+                      body=js("return document.body?.innerText||''") or ''
+                      row['content_matches']=[t for t in tokens[s['id'].split('-')[-1]] if t in (body+' '+driver.title).lower()]
+                      row['body_sample']=body[:350]
+                      docs=[]
+                      for log in driver.get_log('performance'):
+                          msg=json.loads(log['message'])['message']
+                          if msg.get('method')=='Network.responseReceived' and msg['params'].get('type')=='Document':
+                              res=msg['params']['response'];docs.append({'url':res['url'],'status':res['status'],'mime':res.get('mimeType')})
+                      row['browser_documents']=docs[-8:]
+                      driver.save_screenshot(str(out/(s['id']+'.png')))
+                  except Exception as exc:row['browser_exception']=repr(exc)
+                  finally:
+                      for handle in list(driver.window_handles):
+                          if handle!=main:
+                              driver.switch_to.window(handle);driver.close()
+                      driver.switch_to.window(main)
+                  # Independent GET from runner: record, never equate access challenge with dead link.
+                  try:
+                      req=urllib.request.Request(s['url'],headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36'})
+                      with urllib.request.urlopen(req,timeout=25) as response:
+                          raw=response.read(2000000);row['http']={'status':response.status,'url':response.geturl(),'mime':response.headers.get('Content-Type'),'bytes_read':len(raw),'pdf_magic':raw.startswith(b'%PDF-')}
+                  except Exception as exc:row['http_exception']=repr(exc)
+                  results.append(row)
+                  print('SOURCE AUDIT',json.dumps(row,ensure_ascii=False),flush=True)
+              assert len(results)==count and all(x.get('clicked_new_tab') and x.get('reader_href')==x['expected_url'] for x in results),results
+              print('PASS all reader links clicked; classify external responses individually',kind,count,flush=True)
+          finally:
+              (out/(kind+'-source-link-audit.json')).write_text(json.dumps(results,ensure_ascii=False,indent=2))
+              driver.quit()
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.topic }}-source-link-visitor-evidence
+          path: browser-smoke-results/
+          if-no-files-found: ignore
