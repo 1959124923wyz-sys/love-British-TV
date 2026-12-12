@@ -45,14 +45,13 @@ try:
     assert normalize(prose['lead']['after']) in normalize(article.get_attribute('textContent'))
     for q in prose['sections']:
         sec=driver.find_element(By.ID,'story-section-'+q['id'])
-        actual=normalize(sec.get_attribute('textContent'));cursor=0
-        for text in q['after']['paragraphs']:
-            expected=normalize(re.sub(r'\[\[[^|]+\|([^\]]+)\]\]',r'\1',text))
-            pos=actual.find(expected,cursor)
-            assert pos>=0,(q['id'],expected,actual)
-            cursor=pos+len(expected)
-            for eid in re.findall(r'\[\[([^|]+)\|',text):
-                assert len(sec.find_elements(By.CSS_SELECTOR,'[data-story-event="'+eid+'"]'))==1
+        rows=js(r"""return (paragraphs=>paragraphs.map(p=>{const buttons=[...p.querySelectorAll('button[data-story-event]')].map(b=>{const label=b.title,id=b.dataset.storyEvent,ev=window.atlasStoryBridge.eventById(id),critical=/\d[\d,.]*\s*(?:名|人|艘|吨|镑|英镑|英里|亩|英亩|%|％)/.test(label),short=ev&&label.length>22&&!critical?(window.HistoryHeadlines?.eventTitle?.(ev)||ev.name||''):label;return {id,label,visible:b.textContent,expected:short};});const clone=p.cloneNode(true);for(const b of clone.querySelectorAll('button[data-story-event]'))b.replaceWith(document.createTextNode(b.title));return {text:clone.textContent,buttons};}))(Array.from(arguments[0].querySelectorAll(':scope > p')))""",sec)
+        assert len(rows)==len(q['after']['paragraphs'])
+        for row,text in zip(rows,q['after']['paragraphs']):
+            expected=re.sub(r'\[\[[^|]+\|([^\]]+)\]\]',r'\1',text)
+            assert row['text']==expected,(q['id'],expected,row)
+            assert [(b['id'],b['label']) for b in row['buttons']]==re.findall(r'\[\[([^|]+)\|([^\]]+)\]\]',text)
+            assert all(b['visible'] and b['visible']==b['expected'] for b in row['buttons']),row
     print('PASS revised Gambia lead and two sections through original 1929 public entry',flush=True)
     texts=driver.find_elements(By.CSS_SELECTOR,g+' .story-geography-text')
     assert len(texts)==2 and any('保护国' in t.text for t in texts) and all(not t.find_elements(By.CSS_SELECTOR,'button') for t in texts)

@@ -76,15 +76,13 @@ with sync_playwright() as pw:
     q=next(v for v in prose['sections'] if v['id']==ss)
     assert all(t in q['before']['paragraphs'] for t in x['paragraphs'])
     body=p.locator('#story-section-'+ss)
-    normalize=lambda text:re.sub(r'\s+','',text)
-    actual=normalize(body.inner_text());cursor=0
-    for text in q['after']['paragraphs']:
-      for eid,label in re.findall(r'\[\[([^|]+)\|([^\]]+)\]\]',text):
-        assert body.locator('[data-story-event="'+eid+'"]').count()==1
-      expected=normalize(re.sub(r'\[\[[^|]+\|([^\]]+)\]\]',r'\1',text))
-      pos=actual.find(expected,cursor)
-      assert pos>=0,(ss,expected,actual)
-      cursor=pos+len(expected)
+    rows=body.locator(':scope > p').evaluate_all(r"""paragraphs=>paragraphs.map(p=>{const buttons=[...p.querySelectorAll('button[data-story-event]')].map(b=>{const label=b.title,id=b.dataset.storyEvent,ev=window.atlasStoryBridge.eventById(id),critical=/\d[\d,.]*\s*(?:名|人|艘|吨|镑|英镑|英里|亩|英亩|%|％)/.test(label),short=ev&&label.length>22&&!critical?(window.HistoryHeadlines?.eventTitle?.(ev)||ev.name||''):label;return {id,label,visible:b.textContent,expected:short};});const clone=p.cloneNode(true);for(const b of clone.querySelectorAll('button[data-story-event]'))b.replaceWith(document.createTextNode(b.title));return {text:clone.textContent,buttons};})""")
+    assert len(rows)==len(q['after']['paragraphs'])
+    for row,text in zip(rows,q['after']['paragraphs']):
+      expected=re.sub(r'\[\[[^|]+\|([^\]]+)\]\]',r'\1',text)
+      assert row['text']==expected,(ss,expected,row)
+      assert [(b['id'],b['label']) for b in row['buttons']]==re.findall(r'\[\[([^|]+)\|([^\]]+)\]\]',text)
+      assert all(b['visible'] and b['visible']==b['expected'] for b in row['buttons']),row
  def archive(r,y):
     rid=r['id'];selected(rid,y)
     assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==2
