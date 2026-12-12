@@ -22,7 +22,8 @@ def restore_catalog(catalog):
     x['sources']=[s for s in x['sources'] if s['id'] not in source_ids]
     return x
 def restore_article(article):
-    x=copy.deepcopy(article)
+    from new_england_caribbean_browser_expectations import restore_article as restore_ne
+    x=restore_ne(article)
     if x['id']!='E6-T08':return x
     claim=dict(f['claim'],publication_approval=True)
     s=next(s for s in x['sections'] if s['id']==f['section_id'])

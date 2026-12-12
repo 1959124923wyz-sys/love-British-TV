@@ -99,9 +99,11 @@ with sync_playwright() as pw:
  try:
     from australia_phosphate_browser_expectations import restore_article,checked_public_rows
     oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
-    assert len(oldcat['routes'])==93 and len(live['routes'])==95
-    assert len(oldcat['sources'])==290 and len(live['sources'])==292
-    assert live['routes']==oldcat['routes']+f['routes'] and live['sources']==oldcat['sources']+f['sources']
+    import new_england_caribbean_browser_expectations as ne
+    live_prior=ne.restore_catalog(live)
+    assert len(oldcat['routes'])==93 and len(live_prior['routes'])==95
+    assert len(oldcat['sources'])==290 and len(live_prior['sources'])==292
+    assert live_prior['routes']==oldcat['routes']+f['routes'] and live_prior['sources']==oldcat['sources']+f['sources']
     assert ctx.request.get(new+f['legacy_path']).json()==ctx.request.get(base+f['legacy_path']).json()
     for t in f['articles']:assert restore_article(ctx.request.get(new+t['path']).json())==ctx.request.get(base+t['path']).json()
     for r in routes.values():
@@ -110,8 +112,9 @@ with sync_playwright() as pw:
     load(base,1929);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1929);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
-    assert checked_public_rows(after,live)==ids
-    assert [q for q in after if q['route']['id'] not in ids]==before
+    ne_ids=ne.checked_public_rows(after,live)
+    assert checked_public_rows(after,live)==ids|ne_ids
+    assert [q for q in after if q['route']['id'] not in ids|ne_ids]==before
     for y in (1928,1929,1930,1931):
       load(new,y)
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):

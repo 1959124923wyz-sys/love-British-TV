@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),vm=require('node:vm');
-const h=require('../../scripts/barbados_sugar_release_expectations.cjs'),c=require('../../js/long-route-contract.js'),f=h.f,get=p=>JSON.parse(fs.readFileSync(p,'utf8')),d=require('../../scripts/jamaica_sugar_release_expectations.cjs').restoreCatalog(get(f.catalog_path)),a=get(f.article_file),r=d.routes.find(q=>q.id===f.route.id);
+const h=require('../../scripts/barbados_sugar_release_expectations.cjs'),c=require('../../js/long-route-contract.js'),f=h.f,get=p=>JSON.parse(fs.readFileSync(p,'utf8')),d=require('../../scripts/jamaica_sugar_release_expectations.cjs').restoreCatalog(get(f.catalog_path)),a=require('../../scripts/new_england_caribbean_release_expectations.cjs').restoreArticle(get(f.article_file)),r=d.routes.find(q=>q.id===f.route.id);
 assert(h.assertCurrentIncrement());assert.deepEqual(r,f.route);assert.deepEqual(r.valid_years,[1768,1785]);assert.deepEqual(r.observations.map(o=>[o.year,o.vessel,o.source_id]),[[1768,'Brittannia','LR143-BB-1768'],[1785,'Pomona','LR143-BB-1785']]);
 assert.deepEqual(r.coords,[r.segments[0][0],r.segments[0].at(-1)]);assert.equal(r.segments[0].length,10);
 assert.deepEqual(r.story_links,[{story_id:'E6-T07-BARBADOS',section_id:'lasting-structure',year:1768}]);
