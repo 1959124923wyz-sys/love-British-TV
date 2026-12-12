@@ -2,6 +2,7 @@
 """Actual 68-route baseline and 70-route candidate on independent origins, no injected data."""
 import json,os,copy
 import burma_rice_browser_expectations as burma
+import newfoundland_round2_browser_expectations as nf
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
@@ -29,6 +30,9 @@ with sync_playwright() as pw:
  def section(st=sid,s=sec):
     p.locator(f'.major-story-article[data-story-id="{st}"]').wait_for(state='visible')
     p.wait_for_function("s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}",arg=s)
+    if st==sid and p.url.startswith(new) and nf.present(story):
+      body=p.locator('#story-section-'+s).inner_text()
+      assert all(v in body for v in nf.revised_paragraphs(s)),('revised article not rendered',s)
  def entry(url):
     e=f['origin_entry'];load(url,e['year'],'&story='+sid+'&event='+e['event'])
     p.locator(f'.major-story-article[data-story-id="{sid}"]').wait_for(state='visible')
@@ -75,7 +79,7 @@ with sync_playwright() as pw:
     assert live['routes']==oldcat['routes']+f['routes'] and live['sources']==oldcat['sources']+f['sources']
     oldstory=ctx.request.get(base+f['article_path']).json();story=ctx.request.get(new+f['article_path']).json()
     assert len(story['sections'])==len(oldstory['sections'])==16
-    restored=copy.deepcopy(story);s=next(s for s in restored['sections'] if s['id']==sec);delta=f['deltas'][0]
+    restored=copy.deepcopy(nf.restore_article(story));s=next(s for s in restored['sections'] if s['id']==sec);delta=f['deltas'][0]
     assert s['paragraphs'][-len(delta['paragraphs']):]==delta['paragraphs'];del s['paragraphs'][-len(delta['paragraphs']):]
     assert s['source_keys'][-len(delta['source_keys']):]==delta['source_keys'];del s['source_keys'][-len(delta['source_keys']):]
     assert restored['sources'][-len(f['article_sources']):]==f['article_sources'];del restored['sources'][-len(f['article_sources']):]
