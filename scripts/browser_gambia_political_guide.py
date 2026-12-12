@@ -1,5 +1,5 @@
 """Public desktop geography guide: actual entry, pointer/keyboard focus, archives and return."""
-import os,json,hashlib
+import os,json,hashlib,re
 from pathlib import Path
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -37,6 +37,23 @@ try:
     article=driver.find_element(By.CSS_SELECTOR,'.major-story-article')
     assert not article.find_elements(By.CSS_SELECTOR,'[data-public-preview="true"]')
     assert len(article.find_elements(By.CSS_SELECTOR,'.story-section'))==12
+    # Same real 1929 list/dossier entry, verify the revised reader prose before original politics checks.
+    raw=Path('.github/qa/editor133-gambia-prose.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='b242d0e04c68cbe3d4848acf3832e416599940af'
+    prose=json.loads(raw)
+    normalize=lambda text:re.sub(r'\s+','',text)
+    assert normalize(prose['lead']['after']) in normalize(article.get_attribute('textContent'))
+    for q in prose['sections']:
+        sec=driver.find_element(By.ID,'story-section-'+q['id'])
+        actual=normalize(sec.get_attribute('textContent'));cursor=0
+        for text in q['after']['paragraphs']:
+            expected=normalize(re.sub(r'\[\[[^|]+\|([^\]]+)\]\]',r'\1',text))
+            pos=actual.find(expected,cursor)
+            assert pos>=0,(q['id'],expected,actual)
+            cursor=pos+len(expected)
+            for eid in re.findall(r'\[\[([^|]+)\|',text):
+                assert len(sec.find_elements(By.CSS_SELECTOR,'[data-story-event="'+eid+'"]'))==1
+    print('PASS revised Gambia lead and two sections through original 1929 public entry',flush=True)
     texts=driver.find_elements(By.CSS_SELECTOR,g+' .story-geography-text')
     assert len(texts)==2 and any('保护国' in t.text for t in texts) and all(not t.find_elements(By.CSS_SELECTOR,'button') for t in texts)
     assert [e.get_attribute('data-story-index-event') for e in driver.find_elements(By.CSS_SELECTOR,g+' [data-story-index-event]')]==ids
