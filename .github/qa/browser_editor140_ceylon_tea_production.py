@@ -67,8 +67,12 @@ with sync_playwright() as pw:
  def section(ss):
     p.locator(f'.major-story-article[data-story-id="{sid}"]').wait_for(state='visible')
     p.wait_for_function("s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}",arg=ss)
-    x=next(v for v in f['deltas'] if v['section_id']==ss)
-    assert all(t in p.locator('#story-section-'+ss).inner_text() for t in x['paragraphs'])
+    from ceylon_island_markets_browser_expectations import editorial
+    import re
+    x=next(v for v in editorial['sections'] if v['id']==ss)
+    body=p.locator('#story-section-'+ss)
+    assert all(re.sub(r'\[\[([^|]+)\|([^\]]+)\]\]',r'\2',t) in body.inner_text() for t in x['after']),ss
+    assert body.locator('[data-story-event]').count()==1
  def archive(r,y):
     rid=r['id'];selected(rid,y)
     assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==2
@@ -131,6 +135,8 @@ with sync_playwright() as pw:
     assert [s for s in live['sources'] if s['id'] not in {q['id'] for q in f['sources']}]==oldcat['sources']
     article=ctx.request.get(new+f['article_file']).json()
     assert article==json.loads(Path(f['article_file']).read_text(encoding='utf8'))
+    from ceylon_island_markets_browser_expectations import restore_editorial
+    restore_editorial(article,True)
     assert restore_article(article)==ctx.request.get(base+f['article_file']).json()
     for oldfile in ('data/stories/serial/index.json','data/stories/serial/e19-ceylon-kandy-uva-resistance-1802-1818.json','data/stories/serial/e20-t010-ceylon-plantation-martial-law-1900-1948.json'):
       from zanzibar_browser_expectations import restore_manifest
@@ -172,7 +178,11 @@ with sync_playwright() as pw:
           logs.append(dict(route=rid,year=y,edge=i,pointer=q))
         p.screenshot(path=str(out/f'editor140-ceylon-tea-{os.environ["ATLAS_DEVICE"]}-{rid}-{y}.png'))
       for ss,origin,event in [('T18-3',1840,'E19-CEY-1840-CROWN-LANDS'),('T18-6',1848,'E19-CF-1848-WAGE-CASES')]:
-        load(new,origin,'&story='+sid+'&event='+event)
+        load(new,origin)
+        map_ready()
+        click('#eventList [data-eid="'+event+'"]')
+        p.wait_for_function("id=>atlasStoryBridge.selectedEventId()===id",arg=event)
+        click('#dossierBody [data-story-open="'+sid+'"]')
         p.locator(f'.major-story-article[data-story-id="{sid}"]').wait_for(state='visible')
         click('#story-section-'+ss+f' [data-long-route-jump="{rid}"]');selected(rid,1892)
         click('[data-story-back]');section(ss)
