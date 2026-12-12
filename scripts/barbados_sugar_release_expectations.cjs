@@ -26,7 +26,7 @@ function restoreArticle(d){
  return x;
 }
 function assertCurrentIncrement(){
- const d=jm.restoreCatalog(get(f.catalog_path)),a=get(f.article_file),before=old(f.catalog_path),prior=old(f.article_file);
+ const d=jm.restoreCatalog(get(f.catalog_path)),a=require('./new_england_caribbean_release_expectations.cjs').restoreArticle(get(f.article_file)),before=old(f.catalog_path),prior=old(f.article_file);
  assert.equal(hash(before),f.original_catalog_blob);assert.equal(hash(prior),f.original_article_blob);
  const baseline=JSON.parse(before),article=JSON.parse(prior);
  assert.deepEqual(d,{...baseline,sources:[...baseline.sources,...f.sources],routes:[...baseline.routes,f.route]});

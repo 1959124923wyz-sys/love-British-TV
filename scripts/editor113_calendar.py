@@ -480,4 +480,17 @@ def expected_approved_route_calendar(baseline):
                 if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     else:
         assert not any(s['id'] in {q['id'] for q in au['sources']} for s in live['sources'])
+    ne_raw=Path('.github/qa/editor139-new-england-caribbean-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(ne_raw)).encode()+b'\0'+ne_raw).hexdigest()=='30bfb455b077d694413bccd1d6492c3d009a5ad9'
+    ne=json.loads(ne_raw);active=[r for r in live['routes'] if r['id'] in ne['route_ids']]
+    if active:
+        assert active==ne['routes']
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in ne['sources']}]==ne['sources']
+        for route in active:
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    else:
+        assert not any(s['id'] in {q['id'] for q in ne['sources']} for s in live['sources'])
     return expected

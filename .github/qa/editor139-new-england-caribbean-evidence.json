@@ -1,0 +1,696 @@
+{
+  "baseline": "2309a09522679144247125b5998688140aa06453",
+  "original_catalog_blob": "aa9c5ab117617af58eb8ebb4038b028871d5c13b",
+  "original_route_count": 95,
+  "original_source_count": 292,
+  "catalog_path": "data/long-running-routes.json",
+  "route_ids": [
+    "LR41-BARBADOS-NEW-ENGLAND",
+    "LR42-NEW-ENGLAND-JAMAICA",
+    "LR43-JAMAICA-NEW-ENGLAND"
+  ],
+  "routes": [
+    {
+      "id": "LR41-BARBADOS-NEW-ENGLAND",
+      "year": 1661,
+      "start_year": 1661,
+      "end_year": 1674,
+      "valid_years": [
+        1661,
+        1674
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "糖货回运｜巴巴多斯 → 新英格兰",
+      "date_label": "1661、1674年（选定实运记录）",
+      "coords": [
+        [
+          13.07,
+          -59.8
+        ],
+        [
+          41.15,
+          -68.8
+        ]
+      ],
+      "endpoint_labels": [
+        "巴巴多斯外海",
+        "新英格兰外海"
+      ],
+      "endpoint_confidence": "跨年实际收货或完成航次的档案证据；外海锚点仅代表区域贸易方向。",
+      "endpoint_geography": [
+        {
+          "name": "Barbados",
+          "scope": "island",
+          "label": "巴巴多斯外海",
+          "coords": [
+            13.07,
+            -59.8
+          ]
+        },
+        {
+          "name": "New England",
+          "scope": "region",
+          "label": "新英格兰外海",
+          "coords": [
+            41.15,
+            -68.8
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            13.07,
+            -59.8
+          ],
+          [
+            13.65,
+            -59.9
+          ],
+          [
+            14.3,
+            -58.6
+          ],
+          [
+            21,
+            -54
+          ],
+          [
+            31,
+            -60
+          ],
+          [
+            38,
+            -64
+          ],
+          [
+            41.15,
+            -68.8
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR41-PYNCHON-CROW-1663",
+        "LR41-PYNCHON-ACCOUNT-1674"
+      ],
+      "exploitation_mechanism": "Pynchon家族通过跨岛贸易、船舶投资、供货及糖货回收经营；巴巴多斯糖园依赖被奴役者的甘蔗种植、收割和加工劳动。回款迟延、价格和债务也使商人面临损失。",
+      "note": "1663年Pynchon商函追述1661年3或4月随Hamlin收到一大桶糖及另一桶未注明内容的货物；1674年波士顿代理账本登记Sea Flower自巴巴多斯航次的糖货。1661年有实收而无明确登陆港；1674年账本所记为实际回航货物，数量未核定。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1661,
+          "kind": "trade_exports",
+          "source_id": "LR41-PYNCHON-CROW-1663",
+          "locator": "1663-05-08函追述1661年2月8日信及3或4月实收一hogshead糖；非1663年到港。",
+          "value": 1,
+          "unit": "hogshead（实收糖）",
+          "endpoints": [
+            {
+              "name": "Barbados",
+              "scope": "island"
+            },
+            {
+              "name": "New England",
+              "scope": "region"
+            }
+          ]
+        },
+        {
+          "year": 1674,
+          "kind": "trade_confirmed",
+          "source_id": "LR41-PYNCHON-ACCOUNT-1674",
+          "locator": "印134、139页[1674]，Sea Flower／John Harris，自巴巴多斯回航糖货；数量未核定。",
+          "value": null,
+          "unit": "已证实运，数量未核定",
+          "endpoints": [
+            {
+              "name": "Barbados",
+              "scope": "island"
+            },
+            {
+              "name": "New England",
+              "scope": "region"
+            }
+          ]
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E6-T07-BARBADOS",
+          "section_id": "lasting-structure",
+          "year": 1661
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Schematic regional offshore connection; not an actual ship track, berth, intermediate call or annual total. Jamaica north/south curves distinguish reciprocal regional directions without implying actual calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR42-NEW-ENGLAND-JAMAICA",
+      "year": 1686,
+      "start_year": 1686,
+      "end_year": 1688,
+      "valid_years": [
+        1686,
+        1687,
+        1688
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "供应贸易｜新英格兰 → 牙买加",
+      "date_label": "1686、1687、1688年（选定实运记录）",
+      "coords": [
+        [
+          40.8,
+          -70.8
+        ],
+        [
+          18.8,
+          -77.2
+        ]
+      ],
+      "endpoint_labels": [
+        "新英格兰外海",
+        "牙买加北侧外海"
+      ],
+      "endpoint_confidence": "跨年实际收货或完成航次的档案证据；外海锚点仅代表区域贸易方向。",
+      "endpoint_geography": [
+        {
+          "name": "New England",
+          "scope": "region",
+          "label": "新英格兰外海",
+          "coords": [
+            40.8,
+            -70.8
+          ]
+        },
+        {
+          "name": "Jamaica",
+          "scope": "island",
+          "label": "牙买加北侧外海",
+          "coords": [
+            18.8,
+            -77.2
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            40.8,
+            -70.8
+          ],
+          [
+            35,
+            -72
+          ],
+          [
+            28,
+            -72.5
+          ],
+          [
+            23,
+            -70.8
+          ],
+          [
+            22,
+            -70.5
+          ],
+          [
+            21,
+            -71.3
+          ],
+          [
+            20.4,
+            -73.7
+          ],
+          [
+            19.6,
+            -74.5
+          ],
+          [
+            18.8,
+            -77.2
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR42-43-KASAI-2009",
+        "LR42-43-TAYLOR-1687",
+        "LR42-43-PORT-ROYAL-CARGO"
+      ],
+      "exploitation_mechanism": "新英格兰商人、船主及木材、渔业和粮食供应者通过销售、运费及回运商品获利；牙买加种植园主和港口商人以糖货等收入维持经营。甘蔗种植、收割、压榨与煮糖依靠被奴役者的强制劳动，供应贸易为种植园提供食物、建筑和糖桶材料。",
+      "note": "Katherine号1686年4月19日、1687年6月11日、1688年7月23日抵牙买加；1687年8月19日Mary号载木材和鱼货抵皇家港。Taylor记当地从新英格兰等地取得食品和桶材；跨年航运图未逐船登记Katherine货种。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1686,
+          "kind": "port_arrivals",
+          "source_id": "LR42-43-KASAI-2009",
+          "locator": "印186页图4，1686-04-19，Katherine号波士顿至牙买加抵达。",
+          "value": 1,
+          "unit": "recorded_arrivals",
+          "endpoints": [
+            {
+              "name": "New England",
+              "scope": "region"
+            },
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            }
+          ]
+        },
+        {
+          "year": 1687,
+          "kind": "port_arrivals",
+          "source_id": "LR42-43-KASAI-2009",
+          "locator": "印186页图4，1687-04-22至06-11，Katherine号抵牙买加。",
+          "value": 1,
+          "unit": "recorded_arrivals",
+          "endpoints": [
+            {
+              "name": "New England",
+              "scope": "region"
+            },
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            }
+          ]
+        },
+        {
+          "year": 1687,
+          "kind": "port_arrivals",
+          "source_id": "LR42-43-TAYLOR-1687",
+          "locator": "印55页注9，CO142/13 fo.31，1687-08-19 Mary of Boston载木材、鱼货抵皇家港。",
+          "value": 1,
+          "unit": "recorded_arrivals",
+          "endpoints": [
+            {
+              "name": "New England",
+              "scope": "region"
+            },
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            }
+          ]
+        },
+        {
+          "year": 1688,
+          "kind": "port_arrivals",
+          "source_id": "LR42-43-KASAI-2009",
+          "locator": "印186页图4，1688-05-30至07-23，Katherine号抵牙买加。",
+          "value": 1,
+          "unit": "recorded_arrivals",
+          "endpoints": [
+            {
+              "name": "New England",
+              "scope": "region"
+            },
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            }
+          ]
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E6-T08",
+          "section_id": "law-1696",
+          "year": 1686
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Schematic regional offshore connection; not an actual ship track, berth, intermediate call or annual total. Jamaica north/south curves distinguish reciprocal regional directions without implying actual calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR43-JAMAICA-NEW-ENGLAND",
+      "year": 1686,
+      "start_year": 1686,
+      "end_year": 1688,
+      "valid_years": [
+        1686,
+        1688
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "糖货等贸易｜牙买加 → 新英格兰",
+      "date_label": "1686、1688年（选定实运记录）",
+      "coords": [
+        [
+          17.55,
+          -76.8
+        ],
+        [
+          41.3,
+          -69.5
+        ]
+      ],
+      "endpoint_labels": [
+        "牙买加南侧外海",
+        "新英格兰外海"
+      ],
+      "endpoint_confidence": "跨年实际收货或完成航次的档案证据；外海锚点仅代表区域贸易方向。",
+      "endpoint_geography": [
+        {
+          "name": "Jamaica",
+          "scope": "island",
+          "label": "牙买加南侧外海",
+          "coords": [
+            17.55,
+            -76.8
+          ]
+        },
+        {
+          "name": "New England",
+          "scope": "region",
+          "label": "新英格兰外海",
+          "coords": [
+            41.3,
+            -69.5
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            17.55,
+            -76.8
+          ],
+          [
+            18.2,
+            -75.5
+          ],
+          [
+            19.3,
+            -74.8
+          ],
+          [
+            20.5,
+            -73.8
+          ],
+          [
+            21,
+            -72.2
+          ],
+          [
+            21.8,
+            -70
+          ],
+          [
+            23,
+            -69
+          ],
+          [
+            28,
+            -66
+          ],
+          [
+            36,
+            -65
+          ],
+          [
+            41.3,
+            -69.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR42-43-KASAI-2009",
+        "LR42-43-TAYLOR-1687",
+        "LR42-43-PORT-ROYAL-CARGO",
+        "LR41-PYNCHON-ACCOUNT-1674"
+      ],
+      "exploitation_mechanism": "新英格兰商人、船主及木材、渔业和粮食供应者通过销售、运费及回运商品获利；牙买加种植园主和港口商人以糖货等收入维持经营。甘蔗种植、收割、压榨与煮糖依靠被奴役者的强制劳动，供应贸易为种植园提供食物、建筑和糖桶材料。",
+      "note": "Katherine号1686年6月15日自牙买加离开，8月9日抵波士顿；1688年8月11日离牙买加，9月24日抵波士顿。Taylor记新英格兰等商船换取糖、朗姆酒和染料木；James及Sara and Abigail的跨年贸易货种资料另证糖货出口。两次抵达记录只计实运，不为逐船糖量。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1686,
+          "kind": "port_arrivals",
+          "source_id": "LR42-43-KASAI-2009",
+          "locator": "印186页图4，1686-06-15至08-09，Katherine号牙买加至波士顿实际抵达。",
+          "value": 1,
+          "unit": "recorded_arrivals",
+          "endpoints": [
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            },
+            {
+              "name": "New England",
+              "scope": "region"
+            }
+          ]
+        },
+        {
+          "year": 1688,
+          "kind": "port_arrivals",
+          "source_id": "LR42-43-KASAI-2009",
+          "locator": "印186页图4，1688-08-11至09-24，Katherine号牙买加至波士顿实际抵达。",
+          "value": 1,
+          "unit": "recorded_arrivals",
+          "endpoints": [
+            {
+              "name": "Jamaica",
+              "scope": "island"
+            },
+            {
+              "name": "New England",
+              "scope": "region"
+            }
+          ]
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E6-T08",
+          "section_id": "law-1696",
+          "year": 1686
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Schematic regional offshore connection; not an actual ship track, berth, intermediate call or annual total. Jamaica north/south curves distinguish reciprocal regional directions without implying actual calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR41-PYNCHON-CROW-1663",
+      "publisher": "Colonial Society of Massachusetts",
+      "title": "John Pynchon to John Crow, Springfield, 8 May 1663, The Pynchon Papers, vol. 60",
+      "label": "Pynchon致Crow商函｜1661年收到糖货",
+      "url": "https://www.colonialsociety.org/node/1285",
+      "access": "1663-05-08函，追述1661年2月8日信随Hamlin于3或4月收到一hogshead糖及另一未注明内容的barrel。发信地Springfield，巴巴多斯贸易语境；1659欠款、1662货款及1663伦敦汇付指示不作到港。机构校订转录，未读原手稿。"
+    },
+    {
+      "id": "LR41-PYNCHON-ACCOUNT-1674",
+      "publisher": "Colonial Society of Massachusetts",
+      "title": "Account Book of John Pynchon, Jr., 1669–1674, pp. 68–69, 134, 139, 146",
+      "label": "Pynchon小账本｜Sea Flower糖货及牙买加航次",
+      "url": "https://www.colonialsociety.org/node/851",
+      "access": "编者引言：1669年起任波士顿代理；印134页[1674]载从巴巴多斯的Sea Flower、船长John Harris及糖货；139页[1674]第六次巴巴多斯回航。134页数量转录含歧义，未量化；146页朗姆酒无可独立确认年份。69页1673-08-29牙买加回航收益包含糖与货币，未当作具日到港货单。"
+    },
+    {
+      "id": "LR42-43-KASAI-2009",
+      "publisher": "Nagoya University Global COE",
+      "title": "Toshikazu Kasai, English Smuggling Activities in the Official and Private Documents, p.186 Fig.4",
+      "label": "Kasai｜Katherine号波士顿—牙买加实际航运图",
+      "url": "https://www.gcoe.lit.nagoya-u.ac.jp/result/pdf/3-1_%E7%AC%A0%E4%BA%95(E).pdf#page=18",
+      "access": "原印186页图4影像已目视；John Pullen, Katherine of Boston；据CO142/13及CO5/848航运簿。1686-04-19抵牙买加、06-15至08-09返波士顿；1687-04-22至06-11抵牙买加；1688-05-30至07-23抵牙买加、08-11至09-24返波士顿。虚线/问号日期不作确日；图不载这些航次逐船货种，原CO卷未独立读。"
+    },
+    {
+      "id": "LR42-43-TAYLOR-1687",
+      "publisher": "National Library of Jamaica / University of the West Indies Press",
+      "title": "John Taylor, Jamaica in 1687, ed. David Buisseret (2008), pp.55 n.9, 241–242",
+      "label": "Taylor｜1687皇家港供应货与糖货交换",
+      "url": "https://dokumen.pub/jamaica-in-1687-the-taylor-manuscript-at-the-national-library-jamaica-1nbsped-9789766401665.html",
+      "access": "印55页注9据TNA CO142/13 fo.31：Mary of Boston，Edward Henfeild，木材和鱼货，1687-08-19抵皇家港。印241–242页记新英格兰和纽约等地供应肉、鱼、面粉、豌豆、木板、桶板和桶箍，交换糖、朗姆酒、染料木；亦记奴隶贩运与赊账。读校订本数字化全文，原CO卷未阅；出版社：https://www.uwipress.com/9789766401665/jamaica-in-1687/"
+    },
+    {
+      "id": "LR42-43-PORT-ROYAL-CARGO",
+      "publisher": "Pawson & Buisseret (1975), cited in maritime archaeology thesis",
+      "title": "Port Royal, Jamaica, pp.74–75; An analysis of the Port Royal shipwreck and its role in the maritime history of seventeenth-century Port Royal, Jamaica, Appendix 2, printed pp.166–167",
+      "label": "皇家港贸易船货种｜James及Sara and Abigail跨年货运",
+      "url": "https://www.academia.edu/179017876/An_analysis_of_the_Port_Royal_shipwreck_and_its_role_in_the_maritime_history_of_seventeenth_century_Port_Royal_Jamaica",
+      "access": "论文附录2数字化文本转引Pawson & Buisseret：James 1687–1689五次新英格兰/牙买加贸易，进口木材、鱼、食品、马匹，出口含糖；Sara and Abigail 1686–1689四次，出口含糖及糖蜜。只作跨年货种背景，不把区间货物和次数归入具体年份；原书及论文影印未核。"
+    }
+  ],
+  "articles": [
+    {
+      "path": "data/stories/serial/e6-t07-barbados.json",
+      "story_id": "E6-T07-BARBADOS",
+      "original_blob": "d7cfe39a61e1db79df16fb4ccce6960f0c74542d",
+      "origin_entry": {
+        "year": 1692,
+        "event": "1690S-E016"
+      },
+      "article_sources": [
+        {
+          "id": "LR41-PYNCHON-CROW-1663",
+          "label": "Pynchon致Crow商函｜1661年收到糖货",
+          "url": "https://www.colonialsociety.org/node/1285",
+          "access": "1663-05-08函，追述1661年2月8日信随Hamlin于3或4月收到一hogshead糖及另一未注明内容的barrel。发信地Springfield，巴巴多斯贸易语境；1659欠款、1662货款及1663伦敦汇付指示不作到港。机构校订转录，未读原手稿。"
+        },
+        {
+          "id": "LR41-PYNCHON-ACCOUNT-1674",
+          "label": "Pynchon小账本｜Sea Flower糖货及牙买加航次",
+          "url": "https://www.colonialsociety.org/node/851",
+          "access": "编者引言：1669年起任波士顿代理；印134页[1674]载从巴巴多斯的Sea Flower、船长John Harris及糖货；139页[1674]第六次巴巴多斯回航。134页数量转录含歧义，未量化；146页朗姆酒无可独立确认年份。69页1673-08-29牙买加回航收益包含糖与货币，未当作具日到港货单。"
+        }
+      ],
+      "deltas": [
+        {
+          "section_id": "lasting-structure",
+          "source_keys": [
+            "LR41-PYNCHON-CROW-1663",
+            "LR41-PYNCHON-ACCOUNT-1674"
+          ],
+          "paragraphs": [
+            "新英格兰商人的经营也连接着巴巴多斯的糖园。1663年，居于斯普林菲尔德的John Pynchon写信给巴巴多斯的John Crow，追述1661年春随Giles Hamlin收到一大桶糖和另一桶货物，并催讨面粉、面包等货款。他抱怨回款迟缓、获利不足。1674年，其在波士顿任代理的儿子账本登记Sea Flower号由巴巴多斯带回的糖货。供货商、船主、代理商与糖园主通过这些交易取得货款或收入；糖园的甘蔗种植、收割、压榨和煮糖依靠被奴役者的强制劳动。"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "EDITOR139-LR41-BARBADOS-NEW-ENGLAND",
+          "section_id": "lasting-structure",
+          "source_keys": [
+            "LR41-PYNCHON-CROW-1663",
+            "LR41-PYNCHON-ACCOUNT-1674"
+          ],
+          "original_document_page": "Pynchon to Crow, 8 May 1663; Account Book of John Pynchon Jr., pp.134,139",
+          "verification_depth": "institutional_documentary_transcriptions_checked; original_manuscripts_not_seen",
+          "assertion_type": "recurring_documented_regional_trade_and_enslaved_plantation_labour",
+          "claim_summary": "1661年糖货实收、1674年巴巴多斯回航糖货；商人结算与奴役糖业。",
+          "conflicting_evidence_or_limits": "1661另一桶内容不明；1674数量未核定；不把1659欠账、1663汇伦敦意图或无年份朗姆酒计为实运；区域端点。",
+          "publication_approval": true
+        }
+      ]
+    },
+    {
+      "path": "data/stories/serial/e6-t08-jamaica-conquest-maroons.json",
+      "story_id": "E6-T08",
+      "original_blob": "2d51160aff41928d6bd4a629f7af05c908f5d6e1",
+      "origin_entry": {
+        "year": 1696,
+        "event": "1690S-E090"
+      },
+      "article_sources": [
+        {
+          "id": "LR41-PYNCHON-ACCOUNT-1674",
+          "label": "Pynchon小账本｜Sea Flower糖货及牙买加航次",
+          "url": "https://www.colonialsociety.org/node/851",
+          "access": "编者引言：1669年起任波士顿代理；印134页[1674]载从巴巴多斯的Sea Flower、船长John Harris及糖货；139页[1674]第六次巴巴多斯回航。134页数量转录含歧义，未量化；146页朗姆酒无可独立确认年份。69页1673-08-29牙买加回航收益包含糖与货币，未当作具日到港货单。"
+        },
+        {
+          "id": "LR42-43-KASAI-2009",
+          "label": "Kasai｜Katherine号波士顿—牙买加实际航运图",
+          "url": "https://www.gcoe.lit.nagoya-u.ac.jp/result/pdf/3-1_%E7%AC%A0%E4%BA%95(E).pdf#page=18",
+          "access": "原印186页图4影像已目视；John Pullen, Katherine of Boston；据CO142/13及CO5/848航运簿。1686-04-19抵牙买加、06-15至08-09返波士顿；1687-04-22至06-11抵牙买加；1688-05-30至07-23抵牙买加、08-11至09-24返波士顿。虚线/问号日期不作确日；图不载这些航次逐船货种，原CO卷未独立读。"
+        },
+        {
+          "id": "LR42-43-TAYLOR-1687",
+          "label": "Taylor｜1687皇家港供应货与糖货交换",
+          "url": "https://dokumen.pub/jamaica-in-1687-the-taylor-manuscript-at-the-national-library-jamaica-1nbsped-9789766401665.html",
+          "access": "印55页注9据TNA CO142/13 fo.31：Mary of Boston，Edward Henfeild，木材和鱼货，1687-08-19抵皇家港。印241–242页记新英格兰和纽约等地供应肉、鱼、面粉、豌豆、木板、桶板和桶箍，交换糖、朗姆酒、染料木；亦记奴隶贩运与赊账。读校订本数字化全文，原CO卷未阅；出版社：https://www.uwipress.com/9789766401665/jamaica-in-1687/"
+        },
+        {
+          "id": "LR42-43-PORT-ROYAL-CARGO",
+          "label": "皇家港贸易船货种｜James及Sara and Abigail跨年货运",
+          "url": "https://www.academia.edu/179017876/An_analysis_of_the_Port_Royal_shipwreck_and_its_role_in_the_maritime_history_of_seventeenth_century_Port_Royal_Jamaica",
+          "access": "论文附录2数字化文本转引Pawson & Buisseret：James 1687–1689五次新英格兰/牙买加贸易，进口木材、鱼、食品、马匹，出口含糖；Sara and Abigail 1686–1689四次，出口含糖及糖蜜。只作跨年货种背景，不把区间货物和次数归入具体年份；原书及论文影印未核。"
+        }
+      ],
+      "deltas": [
+        {
+          "section_id": "law-1696",
+          "source_keys": [
+            "LR42-43-KASAI-2009",
+            "LR42-43-TAYLOR-1687",
+            "LR42-43-PORT-ROYAL-CARGO",
+            "LR41-PYNCHON-ACCOUNT-1674"
+          ],
+          "paragraphs": [
+            "17世纪80年代，牙买加皇家港与新英格兰之间形成反复往来的供应和商品贸易。依据两地海关航运簿重建的Katherine号航次，1686、1687、1688年均有自波士顿抵牙买加的记录，1686和1688年还有返抵波士顿的确切日期。1687年8月19日，Mary of Boston号载木材与鱼货抵皇家港。John Taylor在同期描述中记载，新英格兰、纽约等地商船带来肉类、鱼、面粉、豌豆、木板和制桶材料，并换取糖、朗姆酒和染料木。",
+            "牙买加的糖、糖蜜与朗姆酒贸易使岛上的种植园生产和北美供应市场相互连接。商人和船主经销货物、取得运费及销售收入，种植园主获得粮食、建筑材料和糖桶所需木材。被奴役者在田间种植、收割甘蔗并承担压榨、煮糖等劳动，仍受到奴役法律及惩罚的约束；贸易收益由经营者掌握，逃亡和反抗则持续挑战这一秩序。"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "EDITOR139-LR42-LR43-JAMAICA-TRADE",
+          "section_id": "law-1696",
+          "source_keys": [
+            "LR42-43-KASAI-2009",
+            "LR42-43-TAYLOR-1687",
+            "LR42-43-PORT-ROYAL-CARGO",
+            "LR41-PYNCHON-ACCOUNT-1674"
+          ],
+          "original_document_page": "Kasai p.186 Fig.4, CO142/13 & CO5/848; Taylor pp.55 n.9, 241–242; Port Royal trade appendix 2; Pynchon p.69",
+          "verification_depth": "printed_voyage_figure_visually_checked; edited_primary_text_and_archival_footnote_checked; cargo_appendix_transcription_only",
+          "assertion_type": "recurring_documented_regional_trade_and_enslaved_plantation_labour",
+          "claim_summary": "1686、1687、1688年新英格兰至牙买加实到，1686、1688年返波士顿实到；供应和糖货贸易与奴役劳动。",
+          "conflicting_evidence_or_limits": "Katherine逐船货单未见；Mary 1687木材鱼货；跨年货种资料不归具体航次；1673收益结算不作到港；未证确日的1687返航不启用。计选定记录非全年总量；原CO卷未阅。",
+          "publication_approval": true
+        }
+      ]
+    }
+  ],
+  "held": [
+    "1659欠账和1663汇付指示，不作实际到港",
+    "1674糖数量未核定；无明确年份的朗姆酒不启用",
+    "1673牙买加回航收益不当作确切登陆日及逐船装货量",
+    "1687牙买加返波士顿抵达日未确，不启用；Katherine逐船货物缺原CO货单，保留实抵航次与独立货种背景"
+  ]
+}
