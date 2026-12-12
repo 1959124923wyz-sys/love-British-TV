@@ -57,6 +57,17 @@ with sync_playwright() as pw:
     p.wait_for_function("s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}",arg=section_id)
     if check_new:
       assert '1913—1917年' in p.locator('#story-section-'+section_id).inner_text()
+      assert_revised_section(section_id)
+ def assert_revised_section(section_id):
+    from east_africa_trade_browser_expectations import editorial
+    import re
+    v=next(q for q in editorial['sections'] if q['id']==section_id)
+    body=p.locator('#story-section-'+section_id)
+    for para in v['after']:
+      expected=re.sub(r'\[\[[^|]+\|([^\]]+)\]\]',r'\1',para)
+      # Compare the actual public reader copy, preserving the existing text policy.
+      expected=p.evaluate("s=>window.AtlasReaderCopy.narrative(s)",expected)
+      assert expected in body.inner_text(),(section_id,expected)
  def public_copy(text):
     assert all(x not in text for x in ('待独审','未取得','后续若取得','仍待账册','保护当局以紧急状态','本展把','不能把','尚未核查')),text
  def hover_copy(r,q,y):
@@ -115,8 +126,10 @@ with sync_playwright() as pw:
     before_topic=next(t for t in before_idx['topics'] if t['id']==sid)
     assert before_topic['public_preview'] and before_topic['publication_review']=='not_submitted'
     assert [t for t in after_idx['topics'] if t['id']!=sid]==[t for t in before_idx['topics'] if t['id']!=sid]
-    from east_africa_trade_browser_expectations import restore_article as eastrestore
-    approved=eastrestore(ctx.request.get(new+f['article_path']).json())
+    from east_africa_trade_browser_expectations import restore_article as eastrestore,restore_editorial,editorial
+    current=ctx.request.get(new+f['article_path']).json()
+    restore_editorial(current,True)
+    approved=eastrestore(current)
     prior=ctx.request.get(base+f['article_path']).json()
     assert approved['sections']==prior['sections'] and approved['sources']==prior['sources']
     assert next(t for t in after_idx['topics'] if t['id']==sid)==f['approved_topic']
@@ -139,6 +152,10 @@ with sync_playwright() as pw:
       public_copy(text)
       assert all(q in text for q in ('5月19日','防暴公告','非官方多数','1月12日','4月22日','25%','5,015 Tons'))
       assert reader.locator('[id^="story-section-e20-t048-"]').count()==12
+      if url==new:
+        assert p.evaluate("s=>window.AtlasReaderCopy.narrative(s)",editorial['lead']['after']) in text
+        for v in editorial['sections']:assert_revised_section(v['id'])
+        p.screenshot(path=str(out/f'editor146-{os.environ["ATLAS_DEVICE"]}-round2-original-entry.png'))
       return reader
     original_entry(base)
     for r in routes:assert p.locator('#story-section-'+ss+f' [data-long-route-jump="{r["id"]}"]').count()==0
