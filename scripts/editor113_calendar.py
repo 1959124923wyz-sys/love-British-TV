@@ -493,4 +493,17 @@ def expected_approved_route_calendar(baseline):
                 if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     else:
         assert not any(s['id'] in {q['id'] for q in ne['sources']} for s in live['sources'])
+    ind_raw=Path('.github/qa/editor125-lr26-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(ind_raw)).encode()+b'\0'+ind_raw).hexdigest()=='c1fe15240537cf9c2cfc92a6f7e53f6f258eb964'
+    ind=json.loads(ind_raw);active=[r for r in live['routes'] if r['id'] in ind['route_ids']]
+    if active:
+        assert active==ind['routes']
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in ind['sources']}]==ind['sources']
+        for route in active:
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    else:
+        assert not any(s['id'] in {q['id'] for q in ind['sources']} for s in live['sources'])
     return expected
