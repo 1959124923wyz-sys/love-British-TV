@@ -1,0 +1,76 @@
+name: Editor125 LR26 isolated nonproduction prevalidation
+on:
+  push:
+    branches: ['research/editor125-lr26-indigo-20261212']
+    paths:
+      - 'docs/research/editor125-lr26/**'
+      - '.github/workflows/editor125-lr26-isolated-preview.yml'
+permissions:
+  contents: read
+jobs:
+  exact-and-water:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply only in detached disposable worktree
+        run: |
+          git worktree add --detach /tmp/lr26-preview 2309a09522679144247125b5998688140aa06453
+          node docs/research/editor125-lr26/apply.cjs --check /tmp/lr26-preview
+          node docs/research/editor125-lr26/apply.cjs --apply /tmp/lr26-preview
+          node docs/research/editor125-lr26/apply.cjs --verify-applied /tmp/lr26-preview
+      - name: Both unchanged repository coast masks
+        run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          cd /tmp/lr26-preview
+          python "$GITHUB_WORKSPACE/docs/research/editor125-lr26/audit_water.py"
+          mkdir -p "$GITHUB_WORKSPACE/browser-smoke-results"
+          cp browser-smoke-results/editor125-lr26-water.json "$GITHUB_WORKSPACE/browser-smoke-results/"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor125-lr26-isolated-water
+          path: browser-smoke-results/editor125-lr26-water.json
+  real-desktop:
+    needs: exact-and-water
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Isolated baseline and preview HTTP servers
+        run: |
+          git worktree add --detach /tmp/lr26-base 2309a09522679144247125b5998688140aa06453
+          git worktree add --detach /tmp/lr26-preview 2309a09522679144247125b5998688140aa06453
+          node docs/research/editor125-lr26/apply.cjs --apply /tmp/lr26-preview
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/lr26-base >/tmp/lr26-base.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 --directory /tmp/lr26-preview >/tmp/lr26-preview.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python docs/research/editor125-lr26/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor125-lr26-isolated-${{ matrix.device }}
+          path: browser-smoke-results/editor125-lr26-*
