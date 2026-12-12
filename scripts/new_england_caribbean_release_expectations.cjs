@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),hash=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex'),fmt=x=>JSON.stringify(x,null,2)+'\n';
-const raw=read('.github/qa/editor139-new-england-caribbean-evidence.json');assert.equal(hash(raw),'30bfb455b077d694413bccd1d6492c3d009a5ad9');const f=JSON.parse(raw),ids=new Set(f.route_ids),src=new Set(f.sources.map(s=>s.id));
+const raw=read('.github/qa/editor139-new-england-caribbean-evidence.json');assert.equal(hash(raw),'05a7d4610e845134a7fd5cd65f10f65301fc3d6c');const f=JSON.parse(raw),ids=new Set(f.route_ids),src=new Set(f.sources.map(s=>s.id));
 const old=(p,sha=f.baseline)=>cp.execFileSync('git',['show',sha+':'+p],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024});
 function one(a,k,v){const m=a.map((x,i)=>[x,i]).filter(([x])=>x[k]===v[k]);assert.equal(m.length,1);assert.deepEqual(m[0][0],v);a.splice(m[0][1],1);}
 function block(a,b){const m=a.map((_,i)=>i).filter(i=>JSON.stringify(a.slice(i,i+b.length))===JSON.stringify(b));assert.equal(m.length,1);a.splice(m[0],b.length);}

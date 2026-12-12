@@ -14,7 +14,12 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - run: node .github/qa/test_editor139_new_england_caribbean_production.cjs
-      - run: node scripts/test_serial_story_contract.js && node scripts/test_editor7_jamaica_maroon_story.js
+      - run: |
+          node scripts/test_serial_story_contract.js
+          node scripts/test_editor7_jamaica_maroon_story.js
+          node .github/qa/test_editor143_barbados_sugar_production.cjs
+          node .github/qa/test_editor146_jamaica_sugar_production.cjs
+          node .github/qa/test_editor138_australia_phosphate_production.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

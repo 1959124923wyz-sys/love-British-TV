@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),vm=require('node:vm');
-const h=require('../../scripts/jamaica_sugar_release_expectations.cjs'),c=require('../../js/long-route-contract.js'),f=h.f,get=p=>JSON.parse(fs.readFileSync(p,'utf8')),d=require('../../scripts/zanzibar_release_expectations.cjs').restoreCatalog(get(f.catalog_path)),a=get(f.article_path);
+const h=require('../../scripts/jamaica_sugar_release_expectations.cjs'),c=require('../../js/long-route-contract.js'),f=h.f,get=p=>JSON.parse(fs.readFileSync(p,'utf8')),d=require('../../scripts/zanzibar_release_expectations.cjs').restoreCatalog(get(f.catalog_path)),a=require('../../scripts/new_england_caribbean_release_expectations.cjs').restoreArticle(get(f.article_path));
 assert(h.assertCurrentIncrement());
 
 // Final copy review: against the last fully green production candidate, only these four note leaves may change.

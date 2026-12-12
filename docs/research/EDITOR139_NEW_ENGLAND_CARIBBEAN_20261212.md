@@ -7,3 +7,5 @@
 - [Kasai｜Katherine号波士顿—牙买加实际航运图](https://www.gcoe.lit.nagoya-u.ac.jp/result/pdf/3-1_%E7%AC%A0%E4%BA%95(E).pdf#page=18)：原印186页图4影像已目视；John Pullen, Katherine of Boston；据CO142/13及CO5/848航运簿。1686-04-19抵牙买加、06-15至08-09返波士顿；1687-04-22至06-11抵牙买加；1688-05-30至07-23抵牙买加、08-11至09-24返波士顿。虚线/问号日期不作确日；图不载这些航次逐船货种，原CO卷未独立读。
 - [Taylor｜1687皇家港供应货与糖货交换](https://dokumen.pub/jamaica-in-1687-the-taylor-manuscript-at-the-national-library-jamaica-1nbsped-9789766401665.html)：印55页注9据TNA CO142/13 fo.31：Mary of Boston，Edward Henfeild，木材和鱼货，1687-08-19抵皇家港。印241–242页记新英格兰和纽约等地供应肉、鱼、面粉、豌豆、木板、桶板和桶箍，交换糖、朗姆酒、染料木；亦记奴隶贩运与赊账。读校订本数字化全文，原CO卷未阅；出版社：https://www.uwipress.com/9789766401665/jamaica-in-1687/
 - [皇家港贸易船货种｜James及Sara and Abigail跨年货运](https://www.academia.edu/179017876/An_analysis_of_the_Port_Royal_shipwreck_and_its_role_in_the_maritime_history_of_seventeenth_century_Port_Royal_Jamaica)：论文附录2数字化文本转引Pawson & Buisseret：James 1687–1689五次新英格兰/牙买加贸易，进口木材、鱼、食品、马匹，出口含糖；Sara and Abigail 1686–1689四次，出口含糖及糖蜜。只作跨年货种背景，不把区间货物和次数归入具体年份；原书及论文影印未核。
+
+复核限制：Mary of Boston仅确证船籍、木材鱼货和1687-08-19实际到皇家港；本航次起港未直接核见，保留货种旁证，不计单独方向性到港记录。LR42三年由Katherine的实际抵达独立支撑。

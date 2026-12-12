@@ -481,7 +481,7 @@ def expected_approved_route_calendar(baseline):
     else:
         assert not any(s['id'] in {q['id'] for q in au['sources']} for s in live['sources'])
     ne_raw=Path('.github/qa/editor139-new-england-caribbean-evidence.json').read_bytes()
-    assert hashlib.sha1(b'blob '+str(len(ne_raw)).encode()+b'\0'+ne_raw).hexdigest()=='30bfb455b077d694413bccd1d6492c3d009a5ad9'
+    assert hashlib.sha1(b'blob '+str(len(ne_raw)).encode()+b'\0'+ne_raw).hexdigest()=='05a7d4610e845134a7fd5cd65f10f65301fc3d6c'
     ne=json.loads(ne_raw);active=[r for r in live['routes'] if r['id'] in ne['route_ids']]
     if active:
         assert active==ne['routes']
