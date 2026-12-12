@@ -20,7 +20,8 @@ def checked_public_rows(rows,catalog):
 
 def restore_article(article):
     import copy
-    x=copy.deepcopy(article)
+    from australia_phosphate_browser_expectations import restore_article as au_restore
+    x=au_restore(article)
     t=next((t for t in f['articles'] if t['story_id']==x['id']),None)
     if t is None:return x
     def remove_one(items,key,value):
