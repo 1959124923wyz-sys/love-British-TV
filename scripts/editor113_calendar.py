@@ -506,4 +506,17 @@ def expected_approved_route_calendar(baseline):
                 if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     else:
         assert not any(s['id'] in {q['id'] for q in ind['sources']} for s in live['sources'])
+    tin_raw=Path('.github/qa/editor138-straits-tin-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(tin_raw)).encode()+b'\0'+tin_raw).hexdigest()=='19ca8aa1b6e1ac8abf6f94fb88e92d5c5825263b'
+    tin=json.loads(tin_raw);active=[r for r in live['routes'] if r['id'] in tin['route_ids']]
+    if active:
+        assert active==tin['routes']
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in tin['sources']}]==tin['sources']
+        for route in active:
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    else:
+        assert not any(s['id'] in {q['id'] for q in tin['sources']} for s in live['sources'])
     return expected
