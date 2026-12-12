@@ -1,0 +1,85 @@
+name: Editor125 LR26 indigo production candidate
+on:
+  pull_request:
+    paths:
+      - 'data/long-running-routes.json'
+      - 'data/stories/serial/e19-t17-bengal-indigo-assam-tea-coercion-1840-1882.json'
+      - '.github/qa/*editor125_lr26*'
+      - '.github/qa/editor125-lr26-evidence.json'
+      - 'scripts/lr26_indigo_release_expectations.cjs'
+      - '.github/workflows/editor125-lr26-indigo-production.yml'
+permissions:
+  contents: read
+jobs:
+  exact-and-water:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Original topic and exact historical route regressions first
+        run: |
+          node scripts/test_19c_t12_t13_t16_t17_t18.cjs
+          node .github/qa/test_editor139_new_england_caribbean_production.cjs
+          node scripts/lr10_release_expectations.cjs
+          node .github/qa/test_editor125_lr26_production.cjs
+          node scripts/test_serial_story_contract.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python .github/qa/audit_editor125_lr26_water.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor125-lr26-production-water
+          path: browser-smoke-results/editor125-lr26-water.json
+  real-desktop:
+    needs: exact-and-water
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Real baseline and fixed candidate HTTP servers
+        run: |
+          git worktree add --detach /tmp/lr26-base 92baf1b96c08182fd56ca7dc2bba8129e9075897
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/lr26-base >/tmp/lr26-base.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$PWD" >/tmp/lr26-preview.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          for port in 8765 8766; do curl --retry 10 --retry-connrefused --retry-delay 1 -fsS "http://127.0.0.1:$port/data/long-running-routes.json" > "/tmp/lr26-$port.json"; done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          f=json.loads(Path('.github/qa/editor125-lr26-evidence.json').read_text())
+          a=json.loads(Path('/tmp/lr26-8766.json').read_text());b=json.loads(Path('/tmp/lr26-8765.json').read_text())
+          assert len(a['routes'])==98 and b['routes']==a['routes']+f['routes']
+          assert len(a['sources'])==297 and b['sources']==a['sources']+f['sources']
+          print('PASS HTTP baseline 98 and candidate 101 exact routes and sources')
+          PY
+          python .github/qa/browser_editor125_lr26_production.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor125-lr26-production-${{ matrix.device }}
+          path: browser-smoke-results/editor125-lr26-*
