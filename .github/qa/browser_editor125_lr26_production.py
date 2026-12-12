@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Real HTTP browser: both directions, native mouse/touch, exact regional geometry and original catalog."""
-import json,os
+import json,os,hashlib,subprocess
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor125-lr26-evidence.json').read_text(encoding='utf8'));routes=f['routes'];ids=f['route_ids'];sid=f['story_id']
+copy_raw=Path('.github/qa/editor131-t17-copy.json').read_bytes()
+assert hashlib.sha1(b'blob '+str(len(copy_raw)).encode()+b'\0'+copy_raw).hexdigest()=='8be4151d0b1ec55792ccd1b4b61513d70dc6b755'
+copy_edit=json.loads(copy_raw)
 base='http://127.0.0.1:8766/';new='http://127.0.0.1:8765/';out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
 PIXEL="""([id,a,b])=>{const h=document.querySelector('#map [data-route-id="'+id+'"]'),rect=document.querySelector('#map').getBoundingClientRect(),m=window.__eighteenthSpatialHost.map,z=m.getZoom();if(!h||!h.getScreenCTM())return null;const x=m.project(a,z),y=m.project(b,z);for(const f of [.5,.4,.6,.3,.7,.2,.8]){const pos=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+pos.x),yy=Math.round(rect.top+pos.y);if(xx<=rect.left+8||xx>=rect.right-8||yy<=rect.top+8||yy>=rect.bottom-8||document.elementFromPoint(xx,yy)!==h)continue;const q=h.ownerSVGElement.createSVGPoint();q.x=xx;q.y=yy;if(h.isPointInStroke(q.matrixTransform(h.getScreenCTM().inverse())))return {x:xx,y:yy};}return null;}"""
 PAIR="""([id,expected,a,b])=>{const m=window.__eighteenthSpatialHost.map,h=document.querySelector('[data-route-id="'+id+'"]'),v=document.querySelector('[data-route-visual-id="'+id+'"]');if(!h||!v)return false;let hg,vg,layer;m.eachLayer(l=>{const e=l.getElement?.();if(e===h)hg=l.getLatLngs();if(e===v){vg=l.getLatLngs();layer=l;}});const arr=x=>x.map(y=>y.map(p=>[p.lat,p.lng]));if(!hg||!vg||!layer||JSON.stringify(arr(hg))!==JSON.stringify(expected)||JSON.stringify(arr(vg))!==JSON.stringify(expected)||h.getAttribute('d')!==v.getAttribute('d')||!v.getAttribute('stroke-dasharray')||layer.options.smoothFactor!==0)return false;const z=m.getZoom(),x=m.project(a,z),y=m.project(b,z),o=m.getPixelOrigin(),p=L.point((x.x+y.x)/2-o.x,(x.y+y.y)/2-o.y);let best=Infinity;for(const s of layer._parts||[])for(let i=1;i<s.length;i++)best=Math.min(best,L.LineUtil.pointToSegmentDistance(p,s[i-1],s[i]));return best<=2;}"""
@@ -76,6 +79,9 @@ with sync_playwright() as pw:
     p.wait_for_function("s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}",arg=ss)
     x=next(v for v in f['deltas'] if v['section_id']==ss)
     assert all(t in p.locator('#story-section-'+ss).inner_text() for t in x['paragraphs'])
+    edited=next(v for v in copy_edit['edits'] if v['section_id']==ss)
+    body=p.locator('#story-section-'+ss).inner_text()
+    assert all(t.split(']]',1)[-1] in body for t in edited['after']),('new prose missing',ss)
  def archive(r,y):
     rid=r['id'];selected(rid,y)
     assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==2
@@ -153,6 +159,11 @@ with sync_playwright() as pw:
     old=entry(y,event,base,ss)
     assert all(p.locator(f'#story-section-{ss} [data-long-route-jump="{rid}"]').count()==0 for rid in ids)
     now=entry(y,event,new,ss)
+    # Check all eight rewritten sections via the normal published article.
+    for edit in copy_edit['edits']:
+      sec=p.locator('#story-section-'+edit['section_id'])
+      body=sec.inner_text()
+      assert all(t.split(']]',1)[-1] in body for t in edit['after']),edit['section_id']
     assert all(old[k]==now[k] for k in ('story','selected','year','container','overflow','scroll','scrollable','sectionExists')),(old,now)
     assert old['scroll']==0 and now['scroll']==0,(old,now)
     rid=r['id']
@@ -187,6 +198,16 @@ with sync_playwright() as pw:
       sec=next(s for s in expected['sections'] if s['id']==delta['section_id'])
       sec['paragraphs']+=delta['paragraphs'];sec['source_keys']+=delta['source_keys']
     expected['sources']+=f['article_sources'];expected['topic_source_claims']+=f['claims']
+    # Retain the complete #925 comparison, then apply only the fixed reader-copy leaves.
+    published_raw=subprocess.check_output(['git','show',copy_edit['baseline']+':'+f['article_file']])
+    assert hashlib.sha1(b'blob '+str(len(published_raw)).encode()+b'\0'+published_raw).hexdigest()==copy_edit['original_blob']
+    assert expected==json.loads(published_raw)
+    assert expected['lead']==copy_edit['lead']['before']
+    expected['lead']=copy_edit['lead']['after']
+    for edit in copy_edit['edits']:
+      sec=next(s for s in expected['sections'] if s['id']==edit['section_id'])
+      assert sec['paragraphs'][:3]==edit['before']
+      sec['paragraphs'][:3]=edit['after']
     assert article==expected and len(article['sections'])==12
     for name in ('data/stories/serial/index.json','data/stories/serial/chronology-1850-1859.json','data/stories/serial/chronology-1860-1869.json'):
       assert ctx.request.get(base+name).json()==ctx.request.get(new+name).json()

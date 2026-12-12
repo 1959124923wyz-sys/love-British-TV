@@ -21,6 +21,7 @@ jobs:
           persist-credentials: false
       - name: Original topic and exact historical route regressions first
         run: |
+          node .github/qa/test_editor131_t17_copy.cjs
           node scripts/test_19c_t12_t13_t16_t17_t18.cjs
           node .github/qa/test_editor139_new_england_caribbean_production.cjs
           node scripts/lr10_release_expectations.cjs
