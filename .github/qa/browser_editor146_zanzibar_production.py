@@ -63,11 +63,32 @@ with sync_playwright() as pw:
     import re
     v=next(q for q in editorial['sections'] if q['id']==section_id)
     body=p.locator('#story-section-'+section_id)
+    # Freeze the two long-link display titles from the original chronology.
+    # history-stories.js renders labels >22 characters as eventHeadline(item),
+    # but retains the full source label in the button title and the exact event ID.
+    short_titles={'E20-T048-CLOVE34':'丁香商品分级政策','E20-T048-DEC37':'丁香法令通过'}
+    token=re.compile(r'\[\[([A-Za-z0-9-]+)\|([^\]\n]{1,90})\]\]')
+    expected_paragraphs=[]
     for para in v['after']:
-      expected=re.sub(r'\[\[[^|]+\|([^\]]+)\]\]',r'\1',para)
-      # Compare the actual public reader copy, preserving the existing text policy.
-      expected=p.evaluate("s=>window.AtlasReaderCopy.narrative(s)",expected)
-      assert expected in body.inner_text(),(section_id,expected)
+      rendered=p.evaluate("s=>window.AtlasReaderCopy.narrative(s)",para)
+      assert rendered, (section_id,para)
+      expected_paragraphs.append((rendered,token.sub(lambda m:short_titles.get(m[1],m[2]),rendered)))
+    paragraphs=body.locator(':scope > p')
+    assert paragraphs.count()==len(expected_paragraphs),(section_id,paragraphs.count(),len(expected_paragraphs))
+    for i,(rendered,expected) in enumerate(expected_paragraphs):
+      node=paragraphs.nth(i)
+      links=node.locator('button.story-event-link[data-story-event]')
+      expected_links=list(token.finditer(rendered))
+      assert links.count()==len(expected_links),(section_id,i)
+      for j,match in enumerate(expected_links):
+        eid,label=match.groups()
+        link=links.nth(j)
+        assert link.get_attribute('data-story-event')==eid,(section_id,eid)
+        assert link.get_attribute('title')==label,(section_id,eid,label)
+        assert link.is_visible() and link.inner_text()==short_titles.get(eid,label),(section_id,eid,link.inner_text())
+        if eid in short_titles:
+          print('PASS EXACT SHORT EVENT LABEL',section_id,eid,link.inner_text(),flush=True)
+      assert node.inner_text()==expected,(section_id,i,expected,node.inner_text())
  def public_copy(text):
     assert all(x not in text for x in ('待独审','未取得','后续若取得','仍待账册','保护当局以紧急状态','本展把','不能把','尚未核查')),text
  def hover_copy(r,q,y):
