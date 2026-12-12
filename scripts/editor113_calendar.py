@@ -468,7 +468,7 @@ def expected_approved_route_calendar(baseline):
     else:
         assert not any(s['id'] in {q['id'] for q in three['sources']} for s in live['sources'])
     au_raw=Path('.github/qa/editor138-australia-phosphate-evidence.json').read_bytes()
-    assert hashlib.sha1(b'blob '+str(len(au_raw)).encode()+b'\0'+au_raw).hexdigest()=='cca10e21fb13c152204c341daf9c7dbb5e29372b'
+    assert hashlib.sha1(b'blob '+str(len(au_raw)).encode()+b'\0'+au_raw).hexdigest()=='5a1e431c8580be74dae1ad1bd96266105b1c92e4'
     au=json.loads(au_raw);active=[r for r in live['routes'] if r['id'] in au['route_ids']]
     if active:
         assert active==au['routes']

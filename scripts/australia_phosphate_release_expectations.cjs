@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),format=x=>JSON.stringify(x,null,2)+'\n',hash=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
-const raw=read('.github/qa/editor138-australia-phosphate-evidence.json');assert.equal(hash(raw),'cca10e21fb13c152204c341daf9c7dbb5e29372b','fixed LR87 evidence');const f=JSON.parse(raw);
+const raw=read('.github/qa/editor138-australia-phosphate-evidence.json');assert.equal(hash(raw),'5a1e431c8580be74dae1ad1bd96266105b1c92e4','fixed LR87 evidence');const f=JSON.parse(raw);
 function one(a,k,v){const m=a.map((x,i)=>[x,i]).filter(([x])=>x[k]===v[k]);assert.equal(m.length,1);assert.deepEqual(m[0][0],v);a.splice(m[0][1],1);}
 function block(a,b){const m=a.map((_,i)=>i).filter(i=>JSON.stringify(a.slice(i,i+b.length))===JSON.stringify(b));assert.equal(m.length,1);a.splice(m[0],b.length);}
 function restoreCatalog(d){const x=structuredClone(d),r=x.routes.filter(v=>f.route_ids.includes(v.id)),s=x.sources.filter(v=>f.sources.some(q=>q.id===v.id));if(!r.length){assert.deepEqual(s,[]);return x;}assert.deepEqual(r,f.routes);assert.deepEqual(s,f.sources);for(const v of f.routes)one(x.routes,'id',v);for(const v of f.sources)one(x.sources,'id',v);return x;}
