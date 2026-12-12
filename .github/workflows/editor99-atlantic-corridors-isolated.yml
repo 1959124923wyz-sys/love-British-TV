@@ -1,0 +1,50 @@
+name: Editor99 Atlantic corridors isolated evidence and pointer QA
+on:
+  pull_request:
+    paths:
+      - '.github/qa/editor99-atlantic-corridors-candidate.json'
+      - '.github/qa/test_editor99_atlantic_corridors.cjs'
+      - '.github/qa/audit_editor99_atlantic_water.py'
+      - '.github/qa/browser_editor99_atlantic_corridors.py'
+      - '.github/workflows/editor99-atlantic-corridors-isolated.yml'
+      - 'docs/research/EDITOR94_LR05_LR07_ATLANTIC_ISOLATED_20261207.md'
+permissions:
+  contents: read
+jobs:
+  isolated-atlantic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Fail closed on production mutation; validate proposed catalog and append-only article projections
+        run: node .github/qa/test_editor99_atlantic_corridors.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the original two-mask and browser QA dependencies
+        run: |
+          python3 -m pip install --quiet playwright==1.51.0 basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python3 -m playwright install --with-deps chromium
+      - name: Check every continuous physical edge against the original independent masks
+        run: python3 .github/qa/audit_editor99_atlantic_water.py
+      - name: Actual candidate evidence in an isolated browser response; mouse and simulated desktop touch
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/editor99-atlantic-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          python3 .github/qa/browser_editor99_atlantic_corridors.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor99-atlantic-isolated-evidence-${{ matrix.device }}
+          path: browser-smoke-results/editor99-atlantic-*
+          if-no-files-found: warn
