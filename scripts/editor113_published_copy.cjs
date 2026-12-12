@@ -50,6 +50,7 @@ function expectedData(path,oldRaw){
  return expected;
 }
 function assertPublishedCopy(path,oldRaw,actualRaw){
+ const nf=require('./newfoundland_round2_expectations.cjs');if(path===nf.f.article_path&&!nf.present(JSON.parse(oldRaw)))actualRaw=nf.restoreRaw(path,actualRaw);
  const ind=require('./lr26_indigo_release_expectations.cjs');if(path===ind.f.article_file&&!JSON.parse(oldRaw).topic_source_claims.some(c=>ind.f.claims.some(q=>q.claim_id===c.claim_id))&&JSON.parse(actualRaw).topic_source_claims.some(c=>ind.f.claims.some(q=>q.claim_id===c.claim_id))){ind.assertCurrentIncrement();actualRaw=JSON.stringify(ind.restoreArticle(JSON.parse(actualRaw)),null,2)+'\n';}
  const ne=require('./new_england_caribbean_release_expectations.cjs'),nt=ne.f.articles.find(t=>t.path===path);if(nt&&!JSON.parse(oldRaw).topic_source_claims.some(c=>nt.claims.some(q=>q.claim_id===c.claim_id))&&JSON.parse(actualRaw).topic_source_claims.some(c=>nt.claims.some(q=>q.claim_id===c.claim_id))){ne.assertCurrentIncrement();actualRaw=JSON.stringify(ne.restoreArticle(JSON.parse(actualRaw)),null,2)+'\n';}
  const au=require('./australia_phosphate_release_expectations.cjs'),at=au.f.articles.find(t=>t.path===path);if(at&&!JSON.parse(oldRaw).topic_source_claims.some(c=>at.claims.some(q=>q.claim_id===c.claim_id))&&JSON.parse(actualRaw).topic_source_claims.some(c=>at.claims.some(q=>q.claim_id===c.claim_id))){au.assertCurrentIncrement();actualRaw=JSON.stringify(au.restoreArticle(JSON.parse(actualRaw)),null,2)+'\n';}

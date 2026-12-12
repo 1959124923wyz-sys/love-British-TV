@@ -2,6 +2,7 @@
 """Real disk-loaded candidate and baseline on separate HTTP origins; no response interception."""
 import json,os,traceback
 from pathlib import Path
+from newfoundland_round2_browser_expectations import expected_paragraphs
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 BASE=os.environ.get('ATLAS_URL','http://127.0.0.1:8765/')
@@ -134,7 +135,7 @@ def run(browser,touch):
     def section(d):
         p.wait_for_function("""s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}""",arg=d['section_id'])
         body=p.locator('#story-section-'+d['section_id']).inner_text()
-        assert all(para in body for para in d['append_paragraphs']), (name,d['route_id'],'proposed paragraphs missing')
+        assert all(para in body for para in expected_paragraphs(d,F['articles'].get(d['article_file']))), (name,d['route_id'],'proposed paragraphs missing')
     def open_story(rid,y):
         d=DELTAS[rid]
         click(f'[data-long-route-id="{rid}"][data-long-route-story="{d["story_id"]}"][data-long-route-section="{d["section_id"]}"]')
