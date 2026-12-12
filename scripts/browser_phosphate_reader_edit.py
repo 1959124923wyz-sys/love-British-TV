@@ -46,6 +46,20 @@ try:
  hit('#eventList [data-eid="'+origin+'"]').click();selected(origin)
  entry=hit('#dossierBody [data-story-open="'+topic+'"]')
  assert entry.get_attribute('data-story-source')==origin;entry.click();article_ready()
+ if mode=='candidate':
+  fixture=json.loads(Path('.github/qa/editor138-phosphate-reader-round2-evidence.json').read_text(encoding='utf8'))
+  t=next(t for t in fixture['articles'] if t['id']==topic)
+  for v in t['edits']:
+   if v['field']=='lead':
+    assert data['lead']==v['after']
+    el=driver.find_element(By.CSS_SELECTOR,'.major-story-article')
+   else:
+    s=next(s for s in data['sections'] if s['id']==v['section_id'])
+    assert s['paragraphs'][v['index']]==v['after']
+    el=driver.find_element(By.ID,'story-section-'+v['section_id'])
+   expected=re.sub(r'\[\[[^|]+\|([^\]]+)\]\]',r'\1',v['after'])
+   assert expected in el.get_attribute('textContent'),(topic,v['field'],v.get('section_id'))
+  print('PASS exact revised prose via original event entrance',topic,origin,flush=True)
  assert not driver.find_elements(By.CSS_SELECTOR,'.major-story-article [data-public-preview="true"]')
  assert js("return [...document.querySelectorAll('.story-section')].map(e=>e.id)")==['story-section-'+s['id'] for s in data['sections']]
  assert js("return [...document.querySelectorAll('.story-body [data-story-event]')].map(e=>e.dataset.storyEvent)")==expected_links
