@@ -1,0 +1,796 @@
+{
+  "baseline": "2309a09522679144247125b5998688140aa06453",
+  "research_sha": "b129e61fa24b699ab76ba12865180c2f208d1926",
+  "status": "isolated_nonproduction_apply_bundle",
+  "catalog_path": "data/long-running-routes.json",
+  "article_file": "data/stories/serial/e19-t17-bengal-indigo-assam-tea-coercion-1840-1882.json",
+  "story_id": "E19-T17-BENGAL-INDIGO-ASSAM-TEA-COERCION-1840-1882",
+  "original_catalog_blob": "aa9c5ab117617af58eb8ebb4038b028871d5c13b",
+  "original_article_blob": "0ebd7bed9a4b908638f505b498a24696f2b3e681",
+  "original_index_blob": "264f248a4f2b8b6b09decf41f7f7187f99c30feb",
+  "original_ne_blob": "e24ad7ac6bc76c15cb7293e13df9544bfaa41977",
+  "old_route_count": 95,
+  "old_source_count": 292,
+  "route_ids": [
+    "LR26",
+    "LR26-FR",
+    "LR26-HAMBURG"
+  ],
+  "routes": [
+    {
+      "id": "LR26",
+      "year": 1861,
+      "start_year": 1861,
+      "end_year": 1862,
+      "valid_years": [
+        1861,
+        1862
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "靛蓝外运｜加尔各答 → 英国",
+      "date_label": "海运出口记录：1860–61、1861–62财年（索引1861、1862年）",
+      "coords": [
+        [
+          20.5,
+          88.3
+        ],
+        [
+          49.8,
+          -7.8
+        ]
+      ],
+      "endpoint_labels": [
+        "加尔各答港区外海",
+        "英国西南外海"
+      ],
+      "endpoint_confidence": "同期加尔各答海运出口统计按目的地登记靛蓝货值，原表目的地为 United Kingdom。",
+      "segments": [
+        [
+          [
+            20.5,
+            88.3
+          ],
+          [
+            14,
+            86.5
+          ],
+          [
+            4,
+            84.8
+          ],
+          [
+            -6,
+            80
+          ],
+          [
+            -18,
+            68
+          ],
+          [
+            -30,
+            48
+          ],
+          [
+            -37.5,
+            31
+          ],
+          [
+            -38.5,
+            17
+          ],
+          [
+            -34,
+            3
+          ],
+          [
+            -22,
+            -14
+          ],
+          [
+            -8,
+            -24
+          ],
+          [
+            9,
+            -30
+          ],
+          [
+            26,
+            -28
+          ],
+          [
+            39,
+            -22
+          ],
+          [
+            47,
+            -13
+          ],
+          [
+            49.8,
+            -7.8
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR26-ANNALS-1862",
+        "LR26-ALDOUS",
+        "LR26-MUNRO",
+        "LR26-NCERT"
+      ],
+      "exploitation_mechanism": "孟加拉靛蓝厂主以预付款与种植契约取得原料；加尔各答代理商行组织信贷和出口，厂主、商行通过生产和贸易获利。耕户承担种植成本和履约压力，1859至1860年通过集体拒种、请愿与听证争取作物选择权。",
+      "note": "1860–61财年出口货值11,366,525卢比，1861–62财年7,857,788卢比。按出口财年结束年份索引；原表为海运出口货值，端点取英国外海参照。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T17-BENGAL-INDIGO-ASSAM-TEA-COERCION-1840-1882",
+          "section_id": "T17-4",
+          "year": 1861
+        },
+        {
+          "story_id": "E19-T17-BENGAL-INDIGO-ASSAM-TEA-COERCION-1840-1882",
+          "section_id": "T17-10",
+          "year": 1862
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Schematic pre-Suez water corridor via the Cape direction; offshore references for named archival destinations, no attributed individual ship or intermediate port.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Calcutta",
+          "scope": "port",
+          "label": "加尔各答港区外海",
+          "coords": [
+            20.5,
+            88.3
+          ]
+        },
+        {
+          "name": "United Kingdom",
+          "scope": "region",
+          "label": "英国西南外海",
+          "coords": [
+            49.8,
+            -7.8
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1861,
+          "kind": "trade_exports",
+          "source_id": "LR26-ANNALS-1862",
+          "locator": "印18页／PDF167，INDIGO，United Kingdom，1860–61财年（1861年索引），Rupees 11366525",
+          "endpoints": [
+            {
+              "name": "Calcutta",
+              "scope": "port"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 11366525,
+          "unit": "卢比（靛蓝出口货值）"
+        },
+        {
+          "year": 1862,
+          "kind": "trade_exports",
+          "source_id": "LR26-ANNALS-1862",
+          "locator": "印18页／PDF167，INDIGO，United Kingdom，1861–62财年（1862年索引），Rupees 7857788",
+          "endpoints": [
+            {
+              "name": "Calcutta",
+              "scope": "port"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 7857788,
+          "unit": "卢比（靛蓝出口货值）"
+        }
+      ]
+    },
+    {
+      "id": "LR26-FR",
+      "year": 1861,
+      "start_year": 1861,
+      "end_year": 1862,
+      "valid_years": [
+        1861,
+        1862
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "靛蓝外运｜加尔各答 → 法国",
+      "date_label": "海运出口记录：1860–61、1861–62财年（索引1861、1862年）",
+      "coords": [
+        [
+          20.35,
+          88.65
+        ],
+        [
+          46,
+          -4.8
+        ]
+      ],
+      "endpoint_labels": [
+        "加尔各答港区外海",
+        "法国大西洋外海"
+      ],
+      "endpoint_confidence": "同期加尔各答海运出口统计按目的地登记靛蓝货值，原表目的地为 France。",
+      "segments": [
+        [
+          [
+            20.35,
+            88.65
+          ],
+          [
+            14,
+            89.4
+          ],
+          [
+            4,
+            88.5
+          ],
+          [
+            -9,
+            86
+          ],
+          [
+            -22,
+            74
+          ],
+          [
+            -33,
+            54
+          ],
+          [
+            -41,
+            34
+          ],
+          [
+            -42,
+            18
+          ],
+          [
+            -38,
+            0
+          ],
+          [
+            -24,
+            -9
+          ],
+          [
+            -8,
+            -17
+          ],
+          [
+            9,
+            -21
+          ],
+          [
+            19,
+            -21
+          ],
+          [
+            28,
+            -20
+          ],
+          [
+            37,
+            -15
+          ],
+          [
+            43,
+            -11
+          ],
+          [
+            46,
+            -4.8
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR26-ANNALS-1862",
+        "LR26-ALDOUS",
+        "LR26-MUNRO",
+        "LR26-NCERT"
+      ],
+      "exploitation_mechanism": "孟加拉靛蓝厂主以预付款与种植契约取得原料；加尔各答代理商行组织信贷和出口，厂主、商行通过生产和贸易获利。耕户承担种植成本和履约压力，1859至1860年通过集体拒种、请愿与听证争取作物选择权。",
+      "note": "1860–61财年出口货值3,393,948卢比，1861–62财年2,585,851卢比。按出口财年结束年份索引；原表为海运出口货值，端点取法国外海参照。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T17-BENGAL-INDIGO-ASSAM-TEA-COERCION-1840-1882",
+          "section_id": "T17-4",
+          "year": 1861
+        },
+        {
+          "story_id": "E19-T17-BENGAL-INDIGO-ASSAM-TEA-COERCION-1840-1882",
+          "section_id": "T17-10",
+          "year": 1862
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Schematic pre-Suez water corridor via the Cape direction; offshore references for named archival destinations, no attributed individual ship or intermediate port.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Calcutta",
+          "scope": "port",
+          "label": "加尔各答港区外海",
+          "coords": [
+            20.35,
+            88.65
+          ]
+        },
+        {
+          "name": "France",
+          "scope": "region",
+          "label": "法国大西洋外海",
+          "coords": [
+            46,
+            -4.8
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1861,
+          "kind": "trade_exports",
+          "source_id": "LR26-ANNALS-1862",
+          "locator": "印18页／PDF167，INDIGO，France，1860–61财年（1861年索引），Rupees 3393948",
+          "endpoints": [
+            {
+              "name": "Calcutta",
+              "scope": "port"
+            },
+            {
+              "name": "France",
+              "scope": "region"
+            }
+          ],
+          "value": 3393948,
+          "unit": "卢比（靛蓝出口货值）"
+        },
+        {
+          "year": 1862,
+          "kind": "trade_exports",
+          "source_id": "LR26-ANNALS-1862",
+          "locator": "印18页／PDF167，INDIGO，France，1861–62财年（1862年索引），Rupees 2585851",
+          "endpoints": [
+            {
+              "name": "Calcutta",
+              "scope": "port"
+            },
+            {
+              "name": "France",
+              "scope": "region"
+            }
+          ],
+          "value": 2585851,
+          "unit": "卢比（靛蓝出口货值）"
+        }
+      ]
+    },
+    {
+      "id": "LR26-HAMBURG",
+      "year": 1861,
+      "start_year": 1861,
+      "end_year": 1862,
+      "valid_years": [
+        1861,
+        1862
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "靛蓝外运｜加尔各答 → 汉堡（自由市）",
+      "date_label": "海运出口记录：1860–61、1861–62财年（索引1861、1862年）",
+      "coords": [
+        [
+          20.2,
+          88.95
+        ],
+        [
+          54,
+          7.4
+        ]
+      ],
+      "endpoint_labels": [
+        "加尔各答港区外海",
+        "汉堡方向·北海及易北河口外海"
+      ],
+      "endpoint_confidence": "同期加尔各答海运出口统计按目的地登记靛蓝货值，原表目的地为 Hamburg。",
+      "segments": [
+        [
+          [
+            20.2,
+            88.95
+          ],
+          [
+            14,
+            91.3
+          ],
+          [
+            4,
+            91.8
+          ],
+          [
+            -10,
+            91
+          ],
+          [
+            -26,
+            79
+          ],
+          [
+            -37,
+            57
+          ],
+          [
+            -44,
+            35
+          ],
+          [
+            -45,
+            18
+          ],
+          [
+            -41,
+            0
+          ],
+          [
+            -29,
+            -14
+          ],
+          [
+            -14,
+            -29
+          ],
+          [
+            6,
+            -36
+          ],
+          [
+            25,
+            -36
+          ],
+          [
+            42,
+            -30
+          ],
+          [
+            54,
+            -18
+          ],
+          [
+            59.2,
+            -9
+          ],
+          [
+            61.5,
+            -4
+          ],
+          [
+            61.5,
+            0.5
+          ],
+          [
+            57,
+            4.2
+          ],
+          [
+            54,
+            7.4
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR26-ANNALS-1862",
+        "LR26-ALDOUS",
+        "LR26-MUNRO",
+        "LR26-NCERT"
+      ],
+      "exploitation_mechanism": "孟加拉靛蓝厂主以预付款与种植契约取得原料；加尔各答代理商行组织信贷和出口，厂主、商行通过生产和贸易获利。耕户承担种植成本和履约压力，1859至1860年通过集体拒种、请愿与听证争取作物选择权。",
+      "note": "1860–61财年出口货值60,480卢比，1861–62财年73,379卢比。按出口财年结束年份索引；原表为海运出口货值，端点取汉堡（自由市）外海参照。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T17-BENGAL-INDIGO-ASSAM-TEA-COERCION-1840-1882",
+          "section_id": "T17-4",
+          "year": 1861
+        },
+        {
+          "story_id": "E19-T17-BENGAL-INDIGO-ASSAM-TEA-COERCION-1840-1882",
+          "section_id": "T17-10",
+          "year": 1862
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Schematic pre-Suez water corridor via the Cape direction; offshore references for named archival destinations, no attributed individual ship or intermediate port.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Calcutta",
+          "scope": "port",
+          "label": "加尔各答港区外海",
+          "coords": [
+            20.2,
+            88.95
+          ]
+        },
+        {
+          "name": "Hamburg",
+          "scope": "port",
+          "label": "汉堡方向·北海及易北河口外海",
+          "coords": [
+            54,
+            7.4
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1861,
+          "kind": "trade_exports",
+          "source_id": "LR26-ANNALS-1862",
+          "locator": "印18页／PDF167，INDIGO，Hamburg，1860–61财年（1861年索引），Rupees 60480",
+          "endpoints": [
+            {
+              "name": "Calcutta",
+              "scope": "port"
+            },
+            {
+              "name": "Hamburg",
+              "scope": "port"
+            }
+          ],
+          "value": 60480,
+          "unit": "卢比（靛蓝出口货值）"
+        },
+        {
+          "year": 1862,
+          "kind": "trade_exports",
+          "source_id": "LR26-ANNALS-1862",
+          "locator": "印18页／PDF167，INDIGO，Hamburg，1861–62财年（1862年索引），Rupees 73379",
+          "endpoints": [
+            {
+              "name": "Calcutta",
+              "scope": "port"
+            },
+            {
+              "name": "Hamburg",
+              "scope": "port"
+            }
+          ],
+          "value": 73379,
+          "unit": "卢比（靛蓝出口货值）"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR26-ANNALS-1862",
+      "publisher": "Annals of Indian Administration／Digital Library of India",
+      "title": "Export of Cotton and Indigo from Calcutta, INDIGO, p.18",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File%3AAnnals_Of_Indian_Administration_Vol._6_(IA_in.ernet.dli.2015.38318).pdf&page=167",
+      "access": "印18页，PDF167，下半 INDIGO；1860–61、1861–62官方财年加尔各答海运出口货值，Rupees，分目的地。Dot 已目视复核；同表另见卷VII馆藏 dli.granth.117768 印18/PDF30。",
+      "label": "Annals of Indian Administration／Digital Library of India｜Export of Cotton and Indigo from Calcutta, INDIGO, p.18"
+    },
+    {
+      "id": "LR26-ALDOUS",
+      "publisher": "Michael Aldous",
+      "title": "From traders to planters",
+      "url": "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/183468635/ALDOUS_Traders_to_planters.pdf#page=3",
+      "access": "Business History，作者存档PDF2–3；代理行、信贷、欧洲纺织需求及出口组织。",
+      "label": "Michael Aldous｜From traders to planters"
+    },
+    {
+      "id": "LR26-MUNRO",
+      "publisher": "J. Forbes Munro",
+      "title": "East India merchants: Clyde to Calcutta, 1823–61",
+      "url": "https://doi.org/10.1017/9781846151132.003",
+      "access": "Maritime Enterprise and Empire，第一章出版社摘要；加尔各答代理行佣金、贸易与金融业务。",
+      "label": "J. Forbes Munro｜East India merchants: Clyde to Calcutta, 1823–61"
+    },
+    {
+      "id": "LR26-NCERT",
+      "publisher": "Indigo Commission／NCERT",
+      "title": "Our Pasts III: Ruling the Countryside",
+      "url": "https://www.ncert.nic.in/textbook/pdf/hess203.pdf#page=11",
+      "access": "印35–36/PDF10–11；原委员会证词第二卷第67页，Hadji Mulla 1860年6月5日具名证词；种植契约及抗争。",
+      "label": "Indigo Commission／NCERT｜Our Pasts III: Ruling the Countryside"
+    }
+  ],
+  "deltas": [
+    {
+      "section_id": "T17-4",
+      "paragraphs": [
+        "欧洲纺织业对蓝色染料的需求推动孟加拉靛蓝生产。靛蓝厂主向耕户发放预付款，借种植契约要求农户安排土地和劳力。耕户承担耕作成本，交付后所得价格偏低，反复领取预付款又使债务延续，种植靛蓝还与稻米等作物争夺耕地。加尔各答代理商行为厂主提供信贷，组织出口，并通过佣金、融资及货物买卖取得商业收益；欧洲厂主与出口网络相连，农户却受到低报酬和强制履约的双重压力。"
+      ],
+      "source_keys": [
+        "LR26-ALDOUS",
+        "LR26-MUNRO",
+        "19C-T17-B03-S02"
+      ]
+    },
+    {
+      "section_id": "T17-10",
+      "paragraphs": [
+        "加尔各答的海运贸易统计显示，1860–61与1861–62两个财年，输往英国的靛蓝货值分别为11,366,525及7,857,788卢比，输往法国为3,393,948及2,585,851卢比，输往汉堡为60,480及73,379卢比。英国是该表最大的出口市场，欧洲大陆商贸亦参与这一染料流通网络。英国和法国的出口货值下降，汉堡货值反而上升。上述货值记录的是各地出口贸易规模，厂主、商行及其他经办者的实际收益还取决于购料、加工、运输与融资成本。",
+        "1859至1860年孟加拉多地耕户拒绝继续种植靛蓝，并通过村庄集体行动、请愿和听证争取作物选择权。1860年6月5日，来自Chandpore的哈吉·穆拉向靛蓝委员会陈述，即使提高收购价格也不愿继续种植。委员会同年提交报告。随后两个财年的贸易统计仍记录加尔各答的靛蓝外运，染料出口网络在抗争后继续运作。"
+      ],
+      "source_keys": [
+        "LR26-ANNALS-1862",
+        "19C-T17-B03-S02",
+        "19C-T17-B03-S08"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "EDITOR125-LR26-INDIGO-COERCION",
+      "section_id": "T17-4",
+      "claim": "孟加拉靛蓝种植契约、预付款、耕户成本与加尔各答代理商行的信贷和出口组织。",
+      "source_keys": [
+        "LR26-ALDOUS",
+        "LR26-MUNRO",
+        "19C-T17-B03-S02",
+        "19C-T17-B03-S03"
+      ],
+      "verification_depth": "Aldous作者存档PDF2–3，Munro出版社第一章摘要，NCERT收录委员会证词，延用已审专题原来源。"
+    },
+    {
+      "claim_id": "EDITOR125-LR26-INDIGO-EXPORTS",
+      "section_id": "T17-10",
+      "claim": "1860–61、1861–62财年靛蓝从加尔各答海运出口英国、法国、汉堡的六项卢比货值；耕户拒种及委员会听证。",
+      "source_keys": [
+        "LR26-ANNALS-1862",
+        "19C-T17-B03-S02",
+        "19C-T17-B03-S08",
+        "19C-T17-B03-S03",
+        "19C-T17-B03-S04"
+      ],
+      "original_document_page": "Annals 印18页／PDF167 下半 INDIGO；Minutes of Evidence II p.67。",
+      "verification_depth": "Dot 已目视原表六格；主编125前次交叉核对多馆藏索引和逐行差额；既有委员会具名证词及请愿来源。"
+    }
+  ],
+  "article_sources": [
+    {
+      "id": "LR26-ANNALS-1862",
+      "publisher": "Annals of Indian Administration／Digital Library of India",
+      "title": "Export of Cotton and Indigo from Calcutta, INDIGO, p.18",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File%3AAnnals_Of_Indian_Administration_Vol._6_(IA_in.ernet.dli.2015.38318).pdf&page=167",
+      "access": "印18页，PDF167，下半 INDIGO；1860–61、1861–62官方财年加尔各答海运出口货值，Rupees，分目的地。Dot 已目视复核；同表另见卷VII馆藏 dli.granth.117768 印18/PDF30。",
+      "label": "Annals of Indian Administration／Digital Library of India｜Export of Cotton and Indigo from Calcutta, INDIGO, p.18"
+    },
+    {
+      "id": "LR26-ALDOUS",
+      "publisher": "Michael Aldous",
+      "title": "From traders to planters",
+      "url": "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/183468635/ALDOUS_Traders_to_planters.pdf#page=3",
+      "access": "Business History，作者存档PDF2–3；代理行、信贷、欧洲纺织需求及出口组织。",
+      "label": "Michael Aldous｜From traders to planters"
+    },
+    {
+      "id": "LR26-MUNRO",
+      "publisher": "J. Forbes Munro",
+      "title": "East India merchants: Clyde to Calcutta, 1823–61",
+      "url": "https://doi.org/10.1017/9781846151132.003",
+      "access": "Maritime Enterprise and Empire，第一章出版社摘要；加尔各答代理行佣金、贸易与金融业务。",
+      "label": "J. Forbes Munro｜East India merchants: Clyde to Calcutta, 1823–61"
+    }
+  ],
+  "years": [
+    1861,
+    1862
+  ],
+  "unit": "卢比（靛蓝出口货值）",
+  "annual_values": {
+    "LR26": [
+      11366525,
+      7857788
+    ],
+    "LR26-FR": [
+      3393948,
+      2585851
+    ],
+    "LR26-HAMBURG": [
+      60480,
+      73379
+    ]
+  },
+  "scan": {
+    "visual_verified_by": "Dot（用户本轮明确确认）",
+    "printed": 18,
+    "pdf": 167,
+    "heading": "INDIGO",
+    "table_unit": "Rupees",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File%3AAnnals_Of_Indian_Administration_Vol._6_(IA_in.ernet.dli.2015.38318).pdf&page=167",
+    "financial_years": [
+      "1860–61",
+      "1861–62"
+    ],
+    "origin": "Calcutta, sea exports"
+  },
+  "excluded": [
+    "America, North",
+    "Bremen"
+  ],
+  "water_edges": 50,
+  "origin_entries": [
+    {
+      "section_id": "T17-4",
+      "year": 1859,
+      "event": "E19-T17-1859-B03-E01",
+      "route_year": 1861
+    },
+    {
+      "section_id": "T17-10",
+      "year": 1860,
+      "event": "E19-T17-1860-B03-E07",
+      "route_year": 1862
+    }
+  ],
+  "preserved_active": {
+    "1861": [
+      "LR76-ST-HELENA-GRENADA",
+      "LR139-MADRAS-TRINIDAD"
+    ],
+    "1862": [
+      "LR76-ST-HELENA-GRENADA"
+    ]
+  }
+}
