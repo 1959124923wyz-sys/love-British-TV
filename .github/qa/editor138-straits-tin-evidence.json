@@ -1,0 +1,749 @@
+{
+  "baseline": "87b3bd71aa8c2d2b0338b211459690ad3885907b",
+  "catalog_path": "data/long-running-routes.json",
+  "original_catalog_blob": "c42c026f3da0d5087c82a5495eba6f60b1ec465d",
+  "original_route_count": 101,
+  "original_source_count": 301,
+  "article_file": "data/stories/serial/e20-t019-malaya-rubber-tin-labour-1900-1942.json",
+  "original_article_blob": "41ae7026219b61432b0878faadab24c54c701913",
+  "original_index_blob": "264f248a4f2b8b6b09decf41f7f7187f99c30feb",
+  "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+  "route_ids": [
+    "LR83-STRAITS-AUSTRALIA",
+    "LR83-STRAITS-INDIA",
+    "LR83-STRAITS-CHINA",
+    "LR83-STRAITS-PHILIPPINES"
+  ],
+  "routes": [
+    {
+      "id": "LR83-STRAITS-AUSTRALIA",
+      "year": 1937,
+      "start_year": 1937,
+      "end_year": 1938,
+      "valid_years": [
+        1937,
+        1938
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "海峡殖民地 → 澳大利亚精炼锡贸易",
+      "date_label": "1937—1938年",
+      "coords": [
+        [
+          5.5,
+          98
+        ],
+        [
+          -32,
+          114
+        ]
+      ],
+      "endpoint_labels": [
+        "海峡殖民地外海",
+        "澳大利亚外海"
+      ],
+      "endpoint_confidence": "同期《Mining in Malaya》按目的地列 Straits Tin 装运量，原表 Australia；槟城与新加坡合计装运，未分市场指定装卸港。",
+      "endpoint_geography": [
+        {
+          "name": "Straits Settlements",
+          "scope": "region",
+          "label": "海峡殖民地外海",
+          "coords": [
+            5.5,
+            98
+          ]
+        },
+        {
+          "name": "Australia",
+          "scope": "region",
+          "label": "澳大利亚外海",
+          "coords": [
+            -32,
+            114
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            5.5,
+            98
+          ],
+          [
+            5.7,
+            95
+          ],
+          [
+            1,
+            91.8
+          ],
+          [
+            -7,
+            94
+          ],
+          [
+            -17,
+            105
+          ],
+          [
+            -27,
+            110
+          ],
+          [
+            -32,
+            114
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR83-STRAITS-TIN1938",
+        "LR140-MALAYA-SMELTING1932"
+      ],
+      "exploitation_mechanism": "殖民矿权与土地特许支撑采锡，槟城、新加坡冶炼厂通过收购、冶炼和外销取得经营收入；矿工提供劳动，采矿淤泥及河道治理费用影响沿河居民与殖民财政。",
+      "note": "1937年40、1938年64 Tons Tin，原表为海峡精炼锡装运，含其他产区矿石的加工成果。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1937,
+          "kind": "trade_exports",
+          "source_id": "LR83-STRAITS-TIN1938",
+          "locator": "PDF第99页，Straits Tin shipped to destinations，1937年 Australia，Tons Tin",
+          "endpoints": [
+            {
+              "name": "Straits Settlements",
+              "scope": "region"
+            },
+            {
+              "name": "Australia",
+              "scope": "region"
+            }
+          ],
+          "value": 40,
+          "unit": "Tons Tin（精炼锡装运量）"
+        },
+        {
+          "year": 1938,
+          "kind": "trade_exports",
+          "source_id": "LR83-STRAITS-TIN1938",
+          "locator": "PDF第99页，Straits Tin shipped to destinations，1938年 Australia，Tons Tin",
+          "endpoints": [
+            {
+              "name": "Straits Settlements",
+              "scope": "region"
+            },
+            {
+              "name": "Australia",
+              "scope": "region"
+            }
+          ],
+          "value": 64,
+          "unit": "Tons Tin（精炼锡装运量）"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-5",
+          "year": 1937
+        },
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-7",
+          "year": 1938
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Original destination rows; regional offshore illustrative corridor, no attributed ports, vessel positions or intermediate calls. Tons Tin retained.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR83-STRAITS-INDIA",
+      "year": 1937,
+      "start_year": 1937,
+      "end_year": 1938,
+      "valid_years": [
+        1937,
+        1938
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "海峡殖民地 → 英属印度精炼锡贸易",
+      "date_label": "1937—1938年",
+      "coords": [
+        [
+          6,
+          98.4
+        ],
+        [
+          17,
+          85
+        ]
+      ],
+      "endpoint_labels": [
+        "海峡殖民地外海",
+        "英属印度外海"
+      ],
+      "endpoint_confidence": "同期《Mining in Malaya》按目的地列 Straits Tin 装运量，原表 India；槟城与新加坡合计装运，未分市场指定装卸港。",
+      "endpoint_geography": [
+        {
+          "name": "Straits Settlements",
+          "scope": "region",
+          "label": "海峡殖民地外海",
+          "coords": [
+            6,
+            98.4
+          ]
+        },
+        {
+          "name": "India",
+          "scope": "region",
+          "label": "英属印度外海",
+          "coords": [
+            17,
+            85
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            6,
+            98.4
+          ],
+          [
+            9,
+            94
+          ],
+          [
+            12,
+            90
+          ],
+          [
+            14,
+            86
+          ],
+          [
+            17,
+            85
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR83-STRAITS-TIN1938",
+        "LR140-MALAYA-SMELTING1932"
+      ],
+      "exploitation_mechanism": "殖民矿权与土地特许支撑采锡，槟城、新加坡冶炼厂通过收购、冶炼和外销取得经营收入；矿工提供劳动，采矿淤泥及河道治理费用影响沿河居民与殖民财政。",
+      "note": "1937年3,044、1938年2,641 Tons Tin，原表为海峡精炼锡装运，含其他产区矿石的加工成果。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1937,
+          "kind": "trade_exports",
+          "source_id": "LR83-STRAITS-TIN1938",
+          "locator": "PDF第99页，Straits Tin shipped to destinations，1937年 India，Tons Tin",
+          "endpoints": [
+            {
+              "name": "Straits Settlements",
+              "scope": "region"
+            },
+            {
+              "name": "India",
+              "scope": "region"
+            }
+          ],
+          "value": 3044,
+          "unit": "Tons Tin（精炼锡装运量）"
+        },
+        {
+          "year": 1938,
+          "kind": "trade_exports",
+          "source_id": "LR83-STRAITS-TIN1938",
+          "locator": "PDF第99页，Straits Tin shipped to destinations，1938年 India，Tons Tin",
+          "endpoints": [
+            {
+              "name": "Straits Settlements",
+              "scope": "region"
+            },
+            {
+              "name": "India",
+              "scope": "region"
+            }
+          ],
+          "value": 2641,
+          "unit": "Tons Tin（精炼锡装运量）"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-5",
+          "year": 1937
+        },
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-7",
+          "year": 1938
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Original destination rows; regional offshore illustrative corridor, no attributed ports, vessel positions or intermediate calls. Tons Tin retained.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR83-STRAITS-CHINA",
+      "year": 1937,
+      "start_year": 1937,
+      "end_year": 1938,
+      "valid_years": [
+        1937,
+        1938
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "海峡殖民地 → 中国精炼锡贸易",
+      "date_label": "1937—1938年",
+      "coords": [
+        [
+          2.6,
+          104.7
+        ],
+        [
+          21,
+          115.5
+        ]
+      ],
+      "endpoint_labels": [
+        "海峡殖民地外海",
+        "中国外海"
+      ],
+      "endpoint_confidence": "同期《Mining in Malaya》按目的地列 Straits Tin 装运量，原表 China；槟城与新加坡合计装运，未分市场指定装卸港。",
+      "endpoint_geography": [
+        {
+          "name": "Straits Settlements",
+          "scope": "region",
+          "label": "海峡殖民地外海",
+          "coords": [
+            2.6,
+            104.7
+          ]
+        },
+        {
+          "name": "China",
+          "scope": "region",
+          "label": "中国外海",
+          "coords": [
+            21,
+            115.5
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            2.6,
+            104.7
+          ],
+          [
+            7,
+            108.5
+          ],
+          [
+            13,
+            113.5
+          ],
+          [
+            18.5,
+            115
+          ],
+          [
+            21,
+            115.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR83-STRAITS-TIN1938",
+        "LR140-MALAYA-SMELTING1932"
+      ],
+      "exploitation_mechanism": "殖民矿权与土地特许支撑采锡，槟城、新加坡冶炼厂通过收购、冶炼和外销取得经营收入；矿工提供劳动，采矿淤泥及河道治理费用影响沿河居民与殖民财政。",
+      "note": "1937年407、1938年209 Tons Tin，原表为海峡精炼锡装运，含其他产区矿石的加工成果。原表中国与大连分列。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1937,
+          "kind": "trade_exports",
+          "source_id": "LR83-STRAITS-TIN1938",
+          "locator": "PDF第99页，Straits Tin shipped to destinations，1937年 China，Tons Tin",
+          "endpoints": [
+            {
+              "name": "Straits Settlements",
+              "scope": "region"
+            },
+            {
+              "name": "China",
+              "scope": "region"
+            }
+          ],
+          "value": 407,
+          "unit": "Tons Tin（精炼锡装运量）"
+        },
+        {
+          "year": 1938,
+          "kind": "trade_exports",
+          "source_id": "LR83-STRAITS-TIN1938",
+          "locator": "PDF第99页，Straits Tin shipped to destinations，1938年 China，Tons Tin",
+          "endpoints": [
+            {
+              "name": "Straits Settlements",
+              "scope": "region"
+            },
+            {
+              "name": "China",
+              "scope": "region"
+            }
+          ],
+          "value": 209,
+          "unit": "Tons Tin（精炼锡装运量）"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-5",
+          "year": 1937
+        },
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-7",
+          "year": 1938
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Original destination rows; regional offshore illustrative corridor, no attributed ports, vessel positions or intermediate calls. Tons Tin retained.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR83-STRAITS-PHILIPPINES",
+      "year": 1937,
+      "start_year": 1937,
+      "end_year": 1938,
+      "valid_years": [
+        1937,
+        1938
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "海峡殖民地 → 菲律宾精炼锡贸易",
+      "date_label": "1937—1938年",
+      "coords": [
+        [
+          3.2,
+          105.8
+        ],
+        [
+          15,
+          117.5
+        ]
+      ],
+      "endpoint_labels": [
+        "海峡殖民地外海",
+        "菲律宾外海"
+      ],
+      "endpoint_confidence": "同期《Mining in Malaya》按目的地列 Straits Tin 装运量，原表 Philippine Islands；槟城与新加坡合计装运，未分市场指定装卸港。",
+      "endpoint_geography": [
+        {
+          "name": "Straits Settlements",
+          "scope": "region",
+          "label": "海峡殖民地外海",
+          "coords": [
+            3.2,
+            105.8
+          ]
+        },
+        {
+          "name": "Philippine Islands",
+          "scope": "region",
+          "label": "菲律宾外海",
+          "coords": [
+            15,
+            117.5
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            3.2,
+            105.8
+          ],
+          [
+            7,
+            110
+          ],
+          [
+            11,
+            114
+          ],
+          [
+            15,
+            117.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR83-STRAITS-TIN1938",
+        "LR140-MALAYA-SMELTING1932"
+      ],
+      "exploitation_mechanism": "殖民矿权与土地特许支撑采锡，槟城、新加坡冶炼厂通过收购、冶炼和外销取得经营收入；矿工提供劳动，采矿淤泥及河道治理费用影响沿河居民与殖民财政。",
+      "note": "1937年33、1938年27 Tons Tin，原表为海峡精炼锡装运，含其他产区矿石的加工成果。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1937,
+          "kind": "trade_exports",
+          "source_id": "LR83-STRAITS-TIN1938",
+          "locator": "PDF第99页，Straits Tin shipped to destinations，1937年 Philippine Islands，Tons Tin",
+          "endpoints": [
+            {
+              "name": "Straits Settlements",
+              "scope": "region"
+            },
+            {
+              "name": "Philippine Islands",
+              "scope": "region"
+            }
+          ],
+          "value": 33,
+          "unit": "Tons Tin（精炼锡装运量）"
+        },
+        {
+          "year": 1938,
+          "kind": "trade_exports",
+          "source_id": "LR83-STRAITS-TIN1938",
+          "locator": "PDF第99页，Straits Tin shipped to destinations，1938年 Philippine Islands，Tons Tin",
+          "endpoints": [
+            {
+              "name": "Straits Settlements",
+              "scope": "region"
+            },
+            {
+              "name": "Philippine Islands",
+              "scope": "region"
+            }
+          ],
+          "value": 27,
+          "unit": "Tons Tin（精炼锡装运量）"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-5",
+          "year": 1937
+        },
+        {
+          "story_id": "E20-T019-MALAYA-RUBBER-TIN-LABOUR-1900-1942",
+          "section_id": "t019-7",
+          "year": 1938
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Original destination rows; regional offshore illustrative corridor, no attributed ports, vessel positions or intermediate calls. Tons Tin retained.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR83-STRAITS-TIN1938",
+      "publisher": "Malayan Information Agency / H. G. Harris, E. S. Willbourn; revised A. G. Macdonald and E. S. Willbourn",
+      "title": "Mining in Malaya (1940; revised September 1939), Straits Tin shipments, PDF p.99",
+      "url": "https://db.ipohworld.org/photo/pdf/7202_epyga140512.pdf#page=99",
+      "access": "PDF第99页原图目视核对1937、1938两列 Tons Tin，Australia 40/64、India 3,044/2,641、China 407/209、Philippine Islands 33/27；Dairen单列146/398。第98页进口锡矿与槟城、新加坡精炼锡装运合计分表，第96—97页冶炼、精炼与收购说明。"
+    }
+  ],
+  "article_sources": [
+    {
+      "id": "LR83-STRAITS-TIN1938",
+      "publisher": "Malayan Information Agency / H. G. Harris, E. S. Willbourn; revised A. G. Macdonald and E. S. Willbourn",
+      "title": "Mining in Malaya (1940; revised September 1939), Straits Tin shipments, PDF p.99",
+      "url": "https://db.ipohworld.org/photo/pdf/7202_epyga140512.pdf#page=99",
+      "access": "PDF第99页原图目视核对1937、1938两列 Tons Tin，Australia 40/64、India 3,044/2,641、China 407/209、Philippine Islands 33/27；Dairen单列146/398。第98页进口锡矿与槟城、新加坡精炼锡装运合计分表，第96—97页冶炼、精炼与收购说明。",
+      "label": "Malayan Information Agency / H. G. Harris, E. S. Willbourn; revised A. G. Macdonald and E. S. Willbourn｜Mining in Malaya (1940; revised September 1939), Straits Tin shipments, PDF p.99"
+    }
+  ],
+  "deltas": [
+    {
+      "section_id": "t019-5",
+      "source_keys": [
+        "LR83-STRAITS-TIN1938"
+      ],
+      "paragraphs": [
+        "1930年代后期，槟城和新加坡的冶炼企业继续收购马来各邦及海外矿石，经过冶炼和精炼出售锡锭。1940年出版的《Mining in Malaya》记载，1937、1938年海峡精炼锡运往澳大利亚40和64 Tons Tin，英属印度3,044和2,641，中国407和209，菲律宾33和27。原表中国与大连分别登记；这些数字是海峡精炼锡的分市场装运量。矿业经营者取得矿石销售收入，冶炼企业组织收购、加工和销售，海外市场获得工业原料。"
+      ]
+    },
+    {
+      "section_id": "t019-7",
+      "source_keys": [
+        "LR83-STRAITS-TIN1938"
+      ],
+      "paragraphs": [
+        "1937、1938年的精炼锡装运记录显示，海峡殖民地的冶炼与贸易网络在早期废料治理争议之后仍然连接多个海外市场。矿石出售及锡锭加工带来经营收入，采矿造成的淤泥、河道损害及其治理费用则是矿区和沿河社区面对的问题。精炼锡装运量涵盖不同产区的矿石；各地实际采矿造成的损害仍须依据当地记录分别考察。"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "LR83-STRAITS-TIN-1",
+      "section_id": "t019-5",
+      "claim": "1937、1938年四市场海峡精炼锡装运及收购、冶炼、销售环节。",
+      "source_keys": [
+        "LR83-STRAITS-TIN1938",
+        "LR140-MALAYA-SMELTING1932",
+        "E20-T019-SRC-TIN"
+      ],
+      "original_document_page": "Mining in Malaya PDF第96—99页（分市场表第99页）",
+      "verification_depth": "本组沿用原核结果，并于2026-12-12独立目视PDF第98、99页，逐格核四市场两年 Tons Tin；第96—97页冶炼、收购说明数字化原文；土地及废料沿用原专题研究。"
+    },
+    {
+      "claim_id": "LR83-STRAITS-TIN-2",
+      "section_id": "t019-7",
+      "claim": "海峡精炼锡市场与原有采矿废料、治理费用的关系；不以出口量推算矿区损害。",
+      "source_keys": [
+        "LR83-STRAITS-TIN1938",
+        "E20-T019-SRC-WASTE"
+      ],
+      "original_document_page": "Mining in Malaya PDF第96—99页（分市场表第99页）",
+      "verification_depth": "本组沿用原核结果，并于2026-12-12独立目视PDF第98、99页，逐格核四市场两年 Tons Tin；第96—97页冶炼、收购说明数字化原文；土地及废料沿用原专题研究。"
+    }
+  ],
+  "rows": [
+    {
+      "id": "LR83-STRAITS-AUSTRALIA",
+      "row": "Australia",
+      "values": [
+        40,
+        64
+      ]
+    },
+    {
+      "id": "LR83-STRAITS-INDIA",
+      "row": "India",
+      "values": [
+        3044,
+        2641
+      ]
+    },
+    {
+      "id": "LR83-STRAITS-CHINA",
+      "row": "China",
+      "values": [
+        407,
+        209
+      ]
+    },
+    {
+      "id": "LR83-STRAITS-PHILIPPINES",
+      "row": "Philippine Islands",
+      "values": [
+        33,
+        27
+      ]
+    }
+  ],
+  "years": [
+    1937,
+    1938
+  ],
+  "scan": {
+    "visual_verified": true,
+    "pdf_page": 99,
+    "unit": "Tons Tin",
+    "title": "Mining in Malaya",
+    "edition": 1940,
+    "china_dairen_separate": true,
+    "dairen": [
+      146,
+      398
+    ],
+    "australia_1933_1936": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "source_url": "https://db.ipohworld.org/photo/pdf/7202_epyga140512.pdf#page=99"
+  },
+  "water_edges": 17,
+  "origin_entries": [
+    {
+      "section_id": "t019-5",
+      "event": "E20-T019-DREDGE",
+      "year": 1912
+    },
+    {
+      "section_id": "t019-7",
+      "event": "E20-T019-MINECOM",
+      "year": 1919
+    }
+  ]
+}
