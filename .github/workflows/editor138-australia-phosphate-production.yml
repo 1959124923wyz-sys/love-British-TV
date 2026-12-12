@@ -1,0 +1,70 @@
+name: Editor138 Australia phosphate two-route production candidate
+on:
+  pull_request:
+    paths:
+      - 'data/long-running-routes.json'
+      - 'data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json'
+      - 'data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json'
+      - '.github/qa/editor138-australia-phosphate-evidence.json'
+      - '.github/qa/*editor138_australia_phosphate*'
+      - 'scripts/australia_phosphate_release_expectations.cjs'
+      - '.github/workflows/editor138-australia-phosphate-production.yml'
+permissions:
+  contents: read
+jobs:
+  exact-and-water:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: node .github/qa/test_editor138_australia_phosphate_production.cjs
+      - run: node scripts/test_phosphate_reader_edit.cjs && node scripts/test_serial_story_contract.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python .github/qa/audit_editor138_australia_phosphate_water.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor138-australia-phosphate-water
+          path: browser-smoke-results/editor138-australia-phosphate-water.json
+  real-desktop:
+    needs: exact-and-water
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git worktree add --detach /tmp/editor138-australia-baseline 508ab4f6abc6a027df99a2002e7b06ece8ce17f7
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/editor138-australia-baseline >/tmp/editor138-australia-base.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$PWD" >/tmp/editor138-australia-production.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          python .github/qa/browser_editor138_australia_phosphate_production.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor138-australia-${{ matrix.device }}
+          path: browser-smoke-results/editor138-australia-*
