@@ -14,8 +14,23 @@ def checked_public_rows(rows,catalog):
     routes=checked_routes(catalog)
     assert [x for x in rows if x['route']['id'] in f['route_ids']]==[{'year':r['year'],'mode':'rolling4','route':r} for r in routes]
     return {r['id'] for r in routes}
-def restore_article(article):
+editorial=json.loads(Path('.github/qa/editor142-ceylon-encyclopedia-delta.json').read_text(encoding='utf8'))
+def restore_editorial(article,required=False):
+    import subprocess
     x=copy.deepcopy(article)
+    if x['id']!=editorial['story_id']:return x
+    if not required and x['lead']==editorial['lead']['before']:return x
+    assert x['lead']==editorial['lead']['after']
+    x['lead']=editorial['lead']['before']
+    for v in editorial['sections']:
+        sections=[s for s in x['sections'] if s['id']==v['id']]
+        assert len(sections)==1 and sections[0]['paragraphs']==v['after'],v['id']
+        sections[0]['paragraphs']=copy.deepcopy(v['before'])
+    historical=json.loads(subprocess.check_output(['git','show',editorial['baseline']+':'+editorial['article_file']]))
+    assert x==historical,'only approved T18 prose delta'
+    return x
+def restore_article(article):
+    x=restore_editorial(article)
     if x['id']!=f['story_id']:return x
     ids={q['claim_id'] for q in f['claims']}
     active=[c for c in x['topic_source_claims'] if c.get('claim_id') in ids]
