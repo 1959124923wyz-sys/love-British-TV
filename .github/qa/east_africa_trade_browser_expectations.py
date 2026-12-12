@@ -20,8 +20,26 @@ def restore_catalog(catalog):
     checked_routes(catalog);x=canada.restore_catalog(catalog)
     x['routes']=[r for r in x['routes'] if r['id'] not in ids];x['sources']=[s for s in x['sources'] if s['id'] not in source_ids]
     return x
+editorial_raw=Path('.github/qa/editor142-zanzibar-encyclopedia-delta.json').read_bytes()
+assert hashlib.sha1(b'blob '+str(len(editorial_raw)).encode()+b'\0'+editorial_raw).hexdigest()=='20cacfa64d6ba178df4fea80a2c9f95443473209'
+editorial=json.loads(editorial_raw)
+def restore_editorial(article,required=False):
+    import subprocess
+    x=copy.deepcopy(article)
+    if x['id']!=editorial['story_id']:
+        assert not required
+        return x
+    if not required and x['lead']!=editorial['lead']['after']:return x
+    assert x['lead']==editorial['lead']['after']
+    x['lead']=editorial['lead']['before']
+    for v in editorial['sections']:
+        hits=[s for s in x['sections'] if s['id']==v['id']]
+        assert len(hits)==1 and hits[0]['paragraphs']==v['after'],v['id']
+        hits[0]['paragraphs']=copy.deepcopy(v['before'])
+    assert x==json.loads(subprocess.check_output(['git','show',editorial['baseline']+':'+editorial['article_file']]))
+    return x
 def restore_article(article):
-    x=copy.deepcopy(article);v=next((v for v in f['deltas'] if v['story_id']==x['id']),None)
+    x=restore_editorial(article);v=next((v for v in f['deltas'] if v['story_id']==x['id']),None)
     if v is None:return x
     s=next(s for s in x['sections'] if s['id']==v['section_id'])
     c=next(c for c in x['topic_source_claims'] if c['section_id']==v['section_id'])

@@ -94,7 +94,8 @@ with sync_playwright() as pw:
     assert live['routes']==oldcat['routes']+routes and live['sources']==oldcat['sources']+f['sources']
     assert ctx.request.get(base+'data/stories/serial/index.json').body()==ctx.request.get(new+'data/stories/serial/index.json').body()
     for v in f['deltas']:
-      oldstory=ctx.request.get(base+v['path']).json();story=ctx.request.get(new+v['path']).json();assert len(story['sections'])==len(oldstory['sections'])
+      from east_africa_trade_browser_expectations import restore_editorial
+      oldstory=ctx.request.get(base+v['path']).json();story=restore_editorial(ctx.request.get(new+v['path']).json());assert len(story['sections'])==len(oldstory['sections'])
       s=next(s for s in story['sections'] if s['id']==v['section_id'])
       for k in ('paragraphs','source_keys'):assert s[k][-len(v[k]):]==v[k];del s[k][-len(v[k]):]
       assert story['sources'][-len(v['article_sources']):]==v['article_sources'];del story['sources'][-len(v['article_sources']):]
