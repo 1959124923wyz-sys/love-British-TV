@@ -2132,6 +2132,20 @@
       "title": "The Scientist, the Governor, and the Planter: The Political Economy of Agricultural Knowledge in Indochina During the Creation of a ‘Science of Rubber,’ 1900–1940",
       "url": "https://www.tandfonline.com/doi/full/10.1215/s12280-009-9092-7",
       "access": "论文公开文本，殖民政府、种植园资本、橡胶技术与劳资冲突；不把特定企业与本表货物配对。"
+    },
+    {
+      "id": "LR87-AJHR1929-H29",
+      "publisher": "New Zealand Parliament / A. F. Ellis, British Phosphate Commission",
+      "title": "Department of Agriculture annual report 1928–29, AJHR 1929 I, H-29, p.12",
+      "url": "https://paperspast.natlib.govt.nz/parliamentary/AJHR1929-I.2.3.2.34/2",
+      "access": "印12页，1928年7月1日至1929年6月30日分岛分目的地磷矿装运表；提单口径，Australia—Tons列，Nauru 254,120，Ocean Island 180,275。"
+    },
+    {
+      "id": "LR87-AJHR1930-H29",
+      "publisher": "New Zealand Parliament / A. F. Ellis, British Phosphate Commission",
+      "title": "Department of Agriculture annual report 1929–30, AJHR 1930 I, H-29, p.11",
+      "url": "https://paperspast.natlib.govt.nz/parliamentary/appendix-to-the-journals-of-the-house-of-representatives/1930/I/3439",
+      "access": "印11页，1929年7月至1930年6月分岛分目的地磷矿装运表；提单口径，Australia—Tons列，Nauru 221,070，Ocean Island 156,003。"
     }
   ],
   "routes": [
@@ -20129,6 +20143,316 @@
       "exclude_from_area_aggregation": true,
       "position_is_historical_survey": false,
       "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR87-NAURU-AUSTRALIA",
+      "year": 1929,
+      "start_year": 1929,
+      "end_year": 1930,
+      "valid_years": [
+        1929,
+        1930
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "磷矿外运｜瑙鲁 → 澳大利亚",
+      "date_label": "1928—29、1929—30年度（结束年）",
+      "coords": [
+        [
+          -0.7,
+          166.5
+        ],
+        [
+          -24,
+          154.8
+        ]
+      ],
+      "endpoint_labels": [
+        "瑙鲁外海",
+        "澳大利亚东岸外海（区域方向）"
+      ],
+      "endpoint_confidence": "两份年度报告按岛及目的地国家分列提单装运量，澳大利亚为区域市场。",
+      "segments": [
+        [
+          [
+            -0.7,
+            166.5
+          ],
+          [
+            -5,
+            165.8
+          ],
+          [
+            -10,
+            165.2
+          ],
+          [
+            -14,
+            163.4
+          ],
+          [
+            -18,
+            160.8
+          ],
+          [
+            -21,
+            157.8
+          ],
+          [
+            -24,
+            154.8
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR87-AJHR1929-H29",
+        "LR87-AJHR1930-H29"
+      ],
+      "exploitation_mechanism": "英国、澳大利亚和新西兰共同经营，以共同离岸成本价优先供给农业；澳大利亚获得磷肥原料，瑙鲁居民承担采矿后土地退化与复垦负担。",
+      "note": "1928—29年度向澳大利亚装运254,120 tons；1929—30年度221,070 tons。统计期截至6月30日，按提单装运量计。",
+      "observations": [],
+      "related_event_ids": [
+        "E20-PHOS-FUND21"
+      ],
+      "story_links": [
+        {
+          "story_id": "E20-T084-NAURU-PHOSPHATE-1906-1994",
+          "section_id": "t084-3",
+          "year": 1929
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore references only; inferred water corridor; no port allocation, intermediate calls or vessel positions.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Nauru",
+          "scope": "island",
+          "label": "瑙鲁外海",
+          "coords": [
+            -0.7,
+            166.5
+          ]
+        },
+        {
+          "name": "Australia",
+          "scope": "region",
+          "label": "澳大利亚东岸外海（区域方向）",
+          "coords": [
+            -24,
+            154.8
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1929,
+          "kind": "trade_exports",
+          "source_id": "LR87-AJHR1929-H29",
+          "locator": "AJHR 1929 H-29 印12页，1928年7月至1929年6月（结束年1929），Nauru行 Australia—Tons全年数",
+          "endpoints": [
+            {
+              "name": "Nauru",
+              "scope": "island"
+            },
+            {
+              "name": "Australia",
+              "scope": "region"
+            }
+          ],
+          "value": 254120,
+          "unit": "tons（磷矿，提单装运量）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_exports",
+          "source_id": "LR87-AJHR1930-H29",
+          "locator": "AJHR 1930 H-29 印11页，1929年7月至1930年6月（结束年1930），Nauru行 Australia—Tons全年数",
+          "endpoints": [
+            {
+              "name": "Nauru",
+              "scope": "island"
+            },
+            {
+              "name": "Australia",
+              "scope": "region"
+            }
+          ],
+          "value": 221070,
+          "unit": "tons（磷矿，提单装运量）"
+        }
+      ]
+    },
+    {
+      "id": "LR87-BANABA-AUSTRALIA",
+      "year": 1929,
+      "start_year": 1929,
+      "end_year": 1930,
+      "valid_years": [
+        1929,
+        1930
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "磷矿外运｜巴纳巴 → 澳大利亚",
+      "date_label": "1928—29、1929—30年度（结束年）",
+      "coords": [
+        [
+          -0.9,
+          169.8
+        ],
+        [
+          -29,
+          157.5
+        ]
+      ],
+      "endpoint_labels": [
+        "巴纳巴（Ocean Island）外海",
+        "澳大利亚东岸外海（区域方向）"
+      ],
+      "endpoint_confidence": "两份年度报告按岛及目的地国家分列提单装运量，澳大利亚为区域市场。",
+      "segments": [
+        [
+          [
+            -0.9,
+            169.8
+          ],
+          [
+            -5,
+            168.9
+          ],
+          [
+            -10,
+            168.6
+          ],
+          [
+            -14,
+            171.4
+          ],
+          [
+            -20,
+            172.2
+          ],
+          [
+            -24,
+            169.8
+          ],
+          [
+            -27,
+            164.5
+          ],
+          [
+            -29,
+            157.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR87-AJHR1929-H29",
+        "LR87-AJHR1930-H29"
+      ],
+      "exploitation_mechanism": "三国委员经营英国殖民地巴纳巴矿业，向澳大利亚农业供应磷肥原料；开采持续占用岛民家族土地、栽培和居住空间。",
+      "note": "1928—29年度向澳大利亚装运180,275 tons；1929—30年度156,003 tons。统计期截至6月30日，按提单装运量计。",
+      "observations": [],
+      "related_event_ids": [
+        "E20-PHOS-BPC20"
+      ],
+      "story_links": [
+        {
+          "story_id": "E20-T083-BANABA-PHOSPHATE-1900-1997",
+          "section_id": "t083-2",
+          "year": 1929
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional offshore references only; inferred water corridor; no port allocation, intermediate calls or vessel positions.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Ocean Island",
+          "scope": "island",
+          "label": "巴纳巴（Ocean Island）外海",
+          "coords": [
+            -0.9,
+            169.8
+          ]
+        },
+        {
+          "name": "Australia",
+          "scope": "region",
+          "label": "澳大利亚东岸外海（区域方向）",
+          "coords": [
+            -29,
+            157.5
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1929,
+          "kind": "trade_exports",
+          "source_id": "LR87-AJHR1929-H29",
+          "locator": "AJHR 1929 H-29 印12页，1928年7月至1929年6月（结束年1929），Ocean Island行 Australia—Tons全年数",
+          "endpoints": [
+            {
+              "name": "Ocean Island",
+              "scope": "island"
+            },
+            {
+              "name": "Australia",
+              "scope": "region"
+            }
+          ],
+          "value": 180275,
+          "unit": "tons（磷矿，提单装运量）"
+        },
+        {
+          "year": 1930,
+          "kind": "trade_exports",
+          "source_id": "LR87-AJHR1930-H29",
+          "locator": "AJHR 1930 H-29 印11页，1929年7月至1930年6月（结束年1930），Ocean Island行 Australia—Tons全年数",
+          "endpoints": [
+            {
+              "name": "Ocean Island",
+              "scope": "island"
+            },
+            {
+              "name": "Australia",
+              "scope": "region"
+            }
+          ],
+          "value": 156003,
+          "unit": "tons（磷矿，提单装运量）"
+        }
+      ]
     }
   ]
 }
