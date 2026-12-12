@@ -2,7 +2,7 @@
 // Exact Straits Tin group 10 increment, with immutable original table evidence.
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),hash=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex'),fmt=x=>JSON.stringify(x,null,2)+'\n';
-const raw=read('.github/qa/editor138-straits-tin-evidence.json');assert.equal(hash(raw),'19ca8aa1b6e1ac8abf6f94fb88e92d5c5825263b');const f=JSON.parse(raw),baseline='87b3bd71aa8c2d2b0338b211459690ad3885907b',catalogBlob='c42c026f3da0d5087c82a5495eba6f60b1ec465d',ids=new Set(f.route_ids),src=new Set(f.sources.map(s=>s.id)),claimIds=new Set(f.claims.map(c=>c.claim_id));
+const raw=read('.github/qa/editor138-straits-tin-evidence.json');assert.equal(hash(raw),'19c78d444ac1aeeddfbf644cd8ad5cbb7003e7cb');const f=JSON.parse(raw),baseline='87b3bd71aa8c2d2b0338b211459690ad3885907b',catalogBlob='c42c026f3da0d5087c82a5495eba6f60b1ec465d',ids=new Set(f.route_ids),src=new Set(f.sources.map(s=>s.id)),claimIds=new Set(f.claims.map(c=>c.claim_id));
 const old=(p,sha=baseline)=>cp.execFileSync('git',['show',sha+':'+p],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024});
 function one(a,k,v){const m=a.map((x,i)=>[x,i]).filter(([x])=>x[k]===v[k]);assert.equal(m.length,1);assert.deepEqual(m[0][0],v);a.splice(m[0][1],1);}
 function block(a,b){const m=a.map((_,i)=>i).filter(i=>JSON.stringify(a.slice(i,i+b.length))===JSON.stringify(b));assert.equal(m.length,1);a.splice(m[0],b.length);}

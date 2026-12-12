@@ -2,7 +2,7 @@
 import json,hashlib,copy
 from pathlib import Path
 raw=Path('.github/qa/editor138-straits-tin-evidence.json').read_bytes()
-assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='19ca8aa1b6e1ac8abf6f94fb88e92d5c5825263b'
+assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='19c78d444ac1aeeddfbf644cd8ad5cbb7003e7cb'
 f=json.loads(raw);ids=set(f['route_ids']);source_ids={s['id'] for s in f['sources']}
 def checked_routes(catalog):
     r=[r for r in catalog['routes'] if r['id'] in ids];s=[s for s in catalog['sources'] if s['id'] in source_ids]
