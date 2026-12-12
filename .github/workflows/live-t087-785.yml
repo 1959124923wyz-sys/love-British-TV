@@ -1,0 +1,110 @@
+name: T087 785 live Pages independent visitor verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/live-t087-785.yml'
+permissions:
+  contents: read
+jobs:
+  visitor-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ATLAS_TEST_URL: https://1959124923wyz-sys.github.io/love-British-TV/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ba6280e75f1485f88464abf9ab9b6beb89c205c6
+          persist-credentials: false
+      - name: Compare public HTTP bytes with deployed main
+        run: |
+          python3 - <<'PY'
+          import pathlib,urllib.request,hashlib,time
+          base='https://1959124923wyz-sys.github.io/love-British-TV/'
+          paths=['index.html','app.js','js/history-stories.js','data/stories/serial/index.json','data/stories/serial/e20-t087-gilbert-ellice-relocation-phosphate-independence-1916-1979.json','data/stories/serial/chronology-1960-1969.json','data/stories/serial/chronology-1970-1979.json']
+          for p in paths:
+              expected=pathlib.Path(p).read_bytes()
+              for i in range(12):
+                  try:
+                      req=urllib.request.Request(base+('' if p=='index.html' else p)+'?verify=ba6280e75f1485f88464abf9ab9b6beb89c205c6',headers={'User-Agent':'Atlas release QA','Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req,timeout=25) as res:
+                          assert res.status==200 and res.geturl().startswith(base)
+                          actual=res.read()
+                      assert actual==expected,'content mismatch'
+                      print('PASS HTTP 200 exact bytes',p,hashlib.sha256(actual).hexdigest(),flush=True)
+                      break
+                  except Exception as exc:
+                      print('Attempt',i+1,p,repr(exc),flush=True);time.sleep(10)
+              else:raise SystemExit('LIVE SITE VERIFICATION FAILED '+p)
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet selenium==4.28.1
+      - name: Actual anonymous desktop Chrome map and reading path
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+          from selenium.common.exceptions import NoSuchElementException,StaleElementReferenceException
+          out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
+          opts=Options()
+          for a in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=1780,1020'):opts.add_argument(a)
+          driver=webdriver.Chrome(options=opts);wait=WebDriverWait(driver,120);js=driver.execute_script
+          topic='E20-T087-GILBERT-ELLICE-RELOCATION-PHOSPHATE-INDEPENDENCE-1916-1979'
+          origin='E20-T087-VOTE74';point='E20-T087-WAG64';g='.story-geography-guide'
+          def hit(selector):
+              def ready(_):
+                  try:
+                      el=driver.find_element(By.CSS_SELECTOR,selector)
+                      js("arguments[0].scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})",el)
+                      return el if el.is_enabled() and js("const b=arguments[0],r=b.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!h&&(h===b||b.contains(h))",el) else False
+                  except (NoSuchElementException,StaleElementReferenceException):return False
+              return wait.until(ready)
+          try:
+              driver.get('https://1959124923wyz-sys.github.io/love-British-TV/?year=1974&verify=ba6280e7')
+              wait.until(lambda _:js("return document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.HistoryStories?.isLinkedEvent({id:arguments[0]},'event')&&window.atlasStoryBridge?.activeHasEvent(arguments[0])",origin))
+              assert 'review20c' not in driver.current_url and 'review19c' not in driver.current_url
+              hit('#eventList [data-eid="'+origin+'"]').click()
+              wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",origin))
+              entry=hit('#dossierBody [data-story-open="'+topic+'"]')
+              assert entry.get_attribute('data-story-source')==origin
+              entry.click()
+              wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,g+' [data-story-index-event]'))==1)
+              article=driver.find_element(By.CSS_SELECTOR,'.major-story-article')
+              assert article.find_elements(By.CSS_SELECTOR,'[data-public-preview="true"]')
+              assert len(article.find_elements(By.CSS_SELECTOR,'.story-section'))==12
+              rows=driver.find_elements(By.CSS_SELECTOR,g+' .story-geography-text')
+              assert len(rows)==4 and all(not t.find_elements(By.CSS_SELECTOR,'button') for t in rows)
+              assert all(str(y) in row.text for y,row in zip((1974,1975,1978,1979),rows))
+              assert '3,799' in rows[0].text and '293' in rows[0].text
+              assert '巴纳巴' in rows[-1].text
+              print('PASS public visitor entry; 12 original sections, 4 text-only rows, 1 existing point and preview marker',flush=True)
+              driver.save_screenshot(str(out/'t087-guide-overview.png'))
+              hit(g+' [data-story-index-event="'+point+'"]').click()
+              wait.until(lambda _:js("return window.atlasStoryBridge.activeFocusId()===arguments[0]&&window.atlasStoryBridge.currentYear()===1963",point))
+              wait.until(lambda _:js("const e=window.atlasStoryBridge.eventById(arguments[0]),v=window.atlasReadViewport(),tol=2*360/(256*2**v.zoom);return Math.abs(v.center.lat-e.lat)<=tol&&Math.abs(((v.center.lng-e.lng)%360+540)%360-180)<=tol",point))
+              print('PASS 1963 Wagina focus and map center',js('return window.atlasReadViewport()'),flush=True)
+              driver.save_screenshot(str(out/'t087-guide-point.png'))
+              hit(g+' [data-story-open-event="'+point+'"]').click()
+              wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]",point))
+              driver.save_screenshot(str(out/'t087-guide-archive.png'))
+              hit('[data-story-back]').click()
+              wait.until(lambda _:len(driver.find_elements(By.CSS_SELECTOR,g+' [data-story-index-event]'))==1)
+              hit('.major-story-article [data-story-return]').click()
+              wait.until(lambda _:js("return window.atlasStoryBridge.selectedEventId()===arguments[0]&&window.atlasStoryBridge.currentYear()===1974",origin))
+              driver.save_screenshot(str(out/'t087-guide-return.png'))
+              print('PASS live ordinary visitor: retained public preview, 1 map point, 4 text rows, map focus, archive and original 1974 event return',flush=True)
+          except Exception:
+              driver.save_screenshot(str(out/'t087-guide-failure.png'));raise
+          finally:driver.quit()
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t087-785-live-visitor-screenshots
+          path: browser-smoke-results/t087-guide-*.png
+          if-no-files-found: ignore
