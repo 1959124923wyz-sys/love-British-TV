@@ -467,4 +467,17 @@ def expected_approved_route_calendar(baseline):
                 if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     else:
         assert not any(s['id'] in {q['id'] for q in three['sources']} for s in live['sources'])
+    au_raw=Path('.github/qa/editor138-australia-phosphate-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(au_raw)).encode()+b'\0'+au_raw).hexdigest()=='cca10e21fb13c152204c341daf9c7dbb5e29372b'
+    au=json.loads(au_raw);active=[r for r in live['routes'] if r['id'] in au['route_ids']]
+    if active:
+        assert active==au['routes']
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in au['sources']}]==au['sources']
+        for route in active:
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    else:
+        assert not any(s['id'] in {q['id'] for q in au['sources']} for s in live['sources'])
     return expected

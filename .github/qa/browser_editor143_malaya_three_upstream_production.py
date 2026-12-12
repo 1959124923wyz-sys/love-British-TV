@@ -2,6 +2,7 @@
 """Real HTTP browser: both directions, native mouse/touch, exact regional geometry and original catalog."""
 import json,os
 import malaya_three_upstream_browser_expectations as exact
+import australia_phosphate_browser_expectations as au
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
@@ -147,7 +148,7 @@ with sync_playwright() as pw:
     p.wait_for_function("y=>atlasStoryBridge.currentYear()===y",arg=y)
     print('PASS EVENT ENTRY SCROLL ROUTE RETURN REFRESH',os.environ['ATLAS_DEVICE'],rid,ss,event,json.dumps(dict(before=original,returned=returned,refreshed=refreshed),ensure_ascii=False),flush=True)
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=ctx.request.get(new+f['catalog_path']).json();live=au.restore_catalog(live_raw)
     assert len(oldcat['routes'])==90 and len(live['routes'])==93
     assert len(oldcat['sources'])==284 and len(live['sources'])==290
     assert exact.restore_catalog(live)==oldcat
@@ -157,6 +158,9 @@ with sync_playwright() as pw:
     load(base,1927);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1927);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
+    au_ids=au.checked_public_rows(after,live_raw)
+    assert exact.checked_public_rows(after,live_raw)==set(ids)|au_ids
+    after=[q for q in after if q['route']['id'] not in au_ids]
     assert exact.checked_public_rows(after,live)==set(ids)
     assert [q for q in after if q['route']['id'] not in ids]==before
     for y in range(1926,1933):

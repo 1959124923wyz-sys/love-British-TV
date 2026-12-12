@@ -110,8 +110,10 @@ with sync_playwright() as pw:
     y=1927;r=next(r for r in routes if r['id']==TARGET)
     assert (EDGE_A,EDGE_B) in list(zip(r['segments'][0],r['segments'][0][1:]))
     old=ctx.request.get(published+'data/long-running-routes.json').json()
-    assert len(old['routes'])==90 and len(live['routes'])==93
-    assert old['routes']==live['routes'][:90] and old['sources']==live['sources'][:284]
+    from australia_phosphate_browser_expectations import restore_catalog as restore_au_catalog
+    compared=restore_au_catalog(live)
+    assert len(old['routes'])==90 and len(compared['routes'])==93
+    assert old['routes']==compared['routes'][:90] and old['sources']==compared['sources'][:284]
     load(new,y)
     controls=('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear')
     modes=[m for m in controls if p.locator('#'+m).get_attribute('aria-pressed')=='true']
@@ -134,7 +136,7 @@ with sync_playwright() as pw:
     ba=enter(published,old);bf=sample('published','original-fit',ba)
     ca=enter(new,live);cf=sample('candidate','original-fit',ca)
     equal_frame(bf['frame'],cf['frame'])
-    assert set(ca)-set(ba)=={r['id'] for r in live['routes'][90:]} and set(ba)<=set(ca)
+    assert set(ca)-set(ba)=={r['id'] for r in live['routes'][90:] if y in r['valid_years']} and set(ba)<=set(ca)
     # Record the actual native hit stack before attributing any obscuration
     # to the newly added South Africa corridor.
     attempts=[cf];chosen=cf
@@ -196,9 +198,19 @@ with sync_playwright() as pw:
     assert [x for x in after if x['route']['id'] not in all_new]==before
     assert ctx.request.get(new+f['article_file']).json()==json.loads(Path(f['article_file']).read_text(encoding='utf8'))
     for oldfile in ('data/stories/serial/index.json','data/historical-routes-batch05.json','data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json','data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json'):
-      from zanzibar_browser_expectations import restore_manifest
+      from zanzibar_browser_expectations import restore_manifest, f as zanzibar
+      from australia_phosphate_browser_expectations import restore_article as restore_au
       actual=ctx.request.get(new+oldfile).json()
-      assert (restore_manifest(actual) if oldfile=='data/stories/serial/index.json' else actual)==ctx.request.get(base+oldfile).json()
+      expected=ctx.request.get(base+oldfile).json()
+      if oldfile=='data/stories/serial/index.json':
+        assert next(t for t in actual['topics'] if t['id']==zanzibar['story_id'])==zanzibar['approved_topic']
+        assert next(t for t in expected['topics'] if t['id']==zanzibar['story_id'])==zanzibar['prior_topic']
+        assert restore_manifest(actual)==expected,oldfile
+      elif oldfile in ('data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json','data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json'):
+        assert restore_au(actual)==expected,oldfile
+      else:
+        assert actual==expected,oldfile
+      print('PASS EXACT ORIGINAL FILE',oldfile,flush=True)
     for y in range(1926,1933):
       load(new,y)
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
