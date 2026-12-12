@@ -1,5 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),vm=require('node:vm'),h=require('../../scripts/mauritius_release_expectations.cjs'),c=require('../../js/long-route-contract.js');
+require('../../scripts/editor133_mauritius_prose_expectations.cjs').assertCurrent();
 const f=h.f,p='data/long-running-routes.json',a=f.article_file,get=p=>JSON.parse(fs.readFileSync(p,'utf8')),old=p=>JSON.parse(cp.execFileSync('git',['show',f.baseline+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024})),d=get(p),s=get(a),r=d.routes.find(x=>x.id===f.route.id);
 assert.deepEqual(h.restoreCatalog(d),old(p));assert.deepEqual(h.restoreArticle(s),old(a));assert.deepEqual(r,f.route);assert.deepEqual(r.valid_years,[1834,1843]);assert.deepEqual(r.observations.map(o=>[o.year,o.vessel]),[[1834,'Atlas'],[1843,'Emerald Isle']]);assert.deepEqual(r.coords,[r.segments[0][0],r.segments[0].at(-1)]);
 for(const mut of [q=>q.valid_years.push(1910),q=>q.valid_years.push(1842),q=>q.observations[1].vessel='Surada',q=>q.segments[0][2][0]+=.1,q=>q.story_links[1].year=1842,q=>q.publication_review='research_only']){const x=structuredClone(d);mut(x.routes.find(q=>q.id===r.id));assert.throws(()=>h.restoreCatalog(x));}
