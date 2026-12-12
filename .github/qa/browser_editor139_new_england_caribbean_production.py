@@ -102,6 +102,8 @@ with sync_playwright() as pw:
  try:
     from new_england_caribbean_browser_expectations import restore_article,checked_public_rows
     oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    import lr26_indigo_browser_expectations as indigo
+    live_raw=live;live=indigo.restore_catalog(live_raw)
     assert len(oldcat['routes'])==95 and len(live['routes'])==98
     assert len(oldcat['sources'])==292 and len(live['sources'])==297
     assert live['routes']==oldcat['routes']+f['routes'] and live['sources']==oldcat['sources']+f['sources']
@@ -113,6 +115,7 @@ with sync_playwright() as pw:
     load(base,1686);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1686);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
+    extra=indigo.checked_public_rows(after,live_raw);after=[q for q in after if q['route']['id'] not in extra]
     assert checked_public_rows(after,live)==ids
     assert [q for q in after if q['route']['id'] not in ids]==before
     for y in (1660,1661,1662,1673,1674,1675,1685,1686,1687,1688,1689):
