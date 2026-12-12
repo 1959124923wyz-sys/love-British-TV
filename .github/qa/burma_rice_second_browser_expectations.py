@@ -1,5 +1,6 @@
 """Exact second Burma rice evidence, independently validated before older comparisons."""
 import copy,hashlib,json
+import burma_rice_reader_copy_browser_expectations as reader_copy
 import east_africa_trade_browser_expectations as east
 from pathlib import Path
 raw=Path('.github/qa/editor128-burma-rice-second-evidence.json').read_bytes()
@@ -22,7 +23,7 @@ def restore_catalog(catalog):
     return x
 
 def restore_article(article):
-    x=copy.deepcopy(article)
+    x=reader_copy.restore_article(article)
     if x['id']!=f['story_id']:return x
     assert x['sources'][-len(f['article_sources']):]==f['article_sources'];del x['sources'][-len(f['article_sources']):]
     assert x['topic_source_claims'][-len(f['claims']):]==f['claims'];del x['topic_source_claims'][-len(f['claims']):]
