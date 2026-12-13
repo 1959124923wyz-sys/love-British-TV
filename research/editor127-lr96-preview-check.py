@@ -15,7 +15,12 @@ SID, SEC, EVENT = F['story_id'], F['section_id'], F['original_event']
 YEARS = F['preview_years']
 CAT = 'data/long-running-routes.json'
 CONTRACT = 'js/long-route-contract.js'
-AMOUNTS = ['54500','130071','62641','131186','54,500','130,071','62,641','131,186']
+# Read withheld numbers only from the separate evidence file; never embed them here.
+import re
+evidence=Path(__file__).with_name('editor127-lr96-falklands-trade-evidence.md').read_text(encoding='utf-8')
+amount_rows=re.findall(r'^\|[^|\n]*→[^|\n]*\|(\d+)\|(\d+)\|',evidence,re.M)
+assert len(amount_rows)==2
+AMOUNTS=[v for row in amount_rows for n in row for v in (n,format(int(n),','))]
 def dump(path,obj):
     path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 def fingerprint(b):
