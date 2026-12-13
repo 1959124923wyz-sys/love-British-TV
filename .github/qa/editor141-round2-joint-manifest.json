@@ -57,7 +57,7 @@
         {
           "path": "data/stories/serial/e20-t011-burma-rice-land-rebellion-1900-1937.json",
           "before": "0c88501b9c0499cbbe8f49163b7c453fdb19011f",
-          "after": "8abc7a325c270216fd73ca278dff4304f459d8ea"
+          "after": "456dbc0b8d3fa67732b46719ef8d8a5b1930c9fd"
         }
       ]
     },
@@ -101,7 +101,7 @@
         {
           "path": "data/long-running-routes.json",
           "before": "c42c026f3da0d5087c82a5495eba6f60b1ec465d",
-          "after": "12b51d0a5352a2564824cb516fd6bc9ee6f12c4d"
+          "after": "cba72c032a6cdf64e4862c71c1bb9696fc6963c3"
         },
         {
           "path": "data/stories/serial/e20-t019-malaya-rubber-tin-labour-1900-1942.json",
@@ -109,6 +109,36 @@
           "after": "9cee4df3f59ee744b85729c3dfdb846c28834d05"
         }
       ]
+    },
+    {
+      "pr": 936,
+      "sha": "45b3e8baa5a21434fcfae945adb06a43f6896a5a",
+      "production": [
+        {
+          "path": "data/stories/serial/e20-t053-sierra-leone-tax-mining-labour-1900-1961.json",
+          "before": "1138c76cae7044f0deacd0f46cddd85a7e57415b",
+          "after": "5ae4e69b16cfa2cf2dc44061fa6b6edbd234defa"
+        }
+      ]
     }
-  ]
+  ],
+  "approved_105": {
+    "sha": "8330249ee537c15e55709febabdfa178f1d889ac",
+    "manifest_blob": "af45032ed34b781bed6990d9a708983d4b84deea",
+    "catalog_blob": "12b51d0a5352a2564824cb516fd6bc9ee6f12c4d",
+    "rice_blob": "8abc7a325c270216fd73ca278dff4304f459d8ea"
+  },
+  "approved_103": {
+    "sha": "45b3e8baa5a21434fcfae945adb06a43f6896a5a",
+    "catalog_blob": "a762768bb75bee4c5653251464722e03e9e8f854"
+  },
+  "rice_correction": {
+    "path": "data/stories/serial/e20-t011-burma-rice-land-rebellion-1900-1937.json",
+    "section": "t011-2",
+    "paragraph_index": 2,
+    "before": "大萧条期间，亚洲各市场的需求变化并不一致。",
+    "after": "大萧条期间，缅甸对香港、荷属东印度和印度的稻米出口量均出现下降。",
+    "prior_blob": "8abc7a325c270216fd73ca278dff4304f459d8ea",
+    "corrected_blob": "456dbc0b8d3fa67732b46719ef8d8a5b1930c9fd"
+  }
 }
