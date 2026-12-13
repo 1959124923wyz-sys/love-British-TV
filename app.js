@@ -1137,8 +1137,8 @@ function renderSeventeenthColonialClaims(){
    const detailed=$('showDetailedClaimBoundaries').checked;
    // Overview mode avoids visually compounding uncertain paper claims into "more control".
    return {pane:'seventeenthColonialClaimsPane',color:shade,
-    weight:maxPaper?1.7:detailed?2.15:.85,
-    opacity:maxPaper?.69:detailed?.83:.22,
+    weight:maxPaper?1.7:detailed?2.15:1.5,
+    opacity:maxPaper?.69:detailed?.83:.65,
     dashArray:maxPaper?'4 10':detailed?'8 7':'3 9',lineCap:'round',
     fill:!maxPaper,fillColor:shade,
     fillOpacity:maxPaper?0:detailed?(p.display_class==='island'?.19:p.display_class==='conquest'?.17:.12):.055,
