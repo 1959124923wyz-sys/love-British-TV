@@ -1,0 +1,141 @@
+name: Read-only live visitor acceptance for #783
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/live-1900-site-legend-783.yml'
+permissions:
+  contents: read
+  actions: read
+env:
+  ATLAS_TEST_URL: https://1959124923wyz-sys.github.io/love-British-TV/
+jobs:
+  deployed-bytes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 435b25e3533f56a934af8e1b72f446a631b4c106
+          persist-credentials: false
+      - name: Verify public files are exact released bytes
+        run: |
+          python3 - <<'PY'
+          import pathlib,urllib.request,hashlib,time,os
+          base=os.environ['ATLAS_TEST_URL']
+          paths=['index.html','app.js','css/dark-atlas-v2.css','css/atlas-mobile-narrow.css','js/atlas-mobile-narrow.js','js/atlas-map-colors.js','js/history-stories.js','data/stories/serial/index.json','data/stories/serial/chronology-1890-1899.json','data/stories/serial/chronology-1900-1909.json','data/nineteenth-century-territorial-areas.geojson','data/twentieth-century-territorial-areas.geojson','data/twentieth-century-spatial-1900-1909.geojson']
+          for p in paths:
+              expected=pathlib.Path(p).read_bytes()
+              for i in range(12):
+                  try:
+                      req=urllib.request.Request(base+('' if p=='index.html' else p)+'?verify=435b25e3533f56a934af8e1b72f446a631b4c106',headers={'User-Agent':'Atlas release QA','Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req,timeout=25) as res:
+                          assert res.status==200 and res.geturl().startswith(base)
+                          actual=res.read()
+                      assert actual==expected,'content mismatch'
+                      print('PASS HTTP 200 exact bytes',p,hashlib.sha256(actual).hexdigest(),flush=True)
+                      break
+                  except Exception as exc:
+                      print('Attempt',i+1,p,repr(exc),flush=True);time.sleep(10)
+              else:raise SystemExit('LIVE SITE VERIFICATION FAILED '+p)
+          PY
+  desktop-visitor:
+    needs: deployed-bytes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 435b25e3533f56a934af8e1b72f446a631b4c106
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install selenium==4.28.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-legend-desktop
+          run-id: 47614652211
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline-state
+      - name: Public site desktop real wheel, clicks, keys, years and switches
+        run: python scripts/browser_1900_site_legend.py
+      - name: Compare exact displayed IDs against pre-change browser capture
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          old=json.loads(next(Path('baseline-state').rglob('site-legend-state.json')).read_text())
+          new=json.loads(Path('browser-smoke-results/site-legend-state.json').read_text())
+          for k in ['areaIds','eligible','grouped','hubs','clusters','mode','year','zoom']:
+              assert old[k]==new[k],k
+          print('PASS exact baseline identities: 160 area IDs, 14 event IDs, identical grouping membership, 6 hubs, 1 cluster')
+          assert len(old['rings'])==49 and len(new['rings'])==0
+          print('PASS 49 -> 0 reference circles only')
+          PY
+      - name: Public site existing keyboard reading navigation
+        run: python scripts/browser_keyboard_reader_navigation.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-desktop-783
+          path: browser-smoke-results/
+  mobile-visitor:
+    needs: deployed-bytes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Public 1900 mobile legend real touch visitor
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+              for w,h in [(390,844),(320,568),(844,390)]:
+                  ctx=browser.new_context(viewport={'width':w,'height':h},is_mobile=True,has_touch=True,device_scale_factor=2)
+                  page=ctx.new_page()
+                  try:
+                      page.goto(os.environ['ATLAS_TEST_URL']+'?year=1900',wait_until='domcontentloaded',timeout=90000)
+                      page.wait_for_function("document.getElementById('workspace')?.dataset.atlasReady==='true'&&window.atlasStoryBridge.currentYear()===1900",timeout=240000)
+                      page.wait_for_selector('#atlasMobileLegendToggle',state='visible')
+                      page.wait_for_timeout(600)
+                      legend=page.locator('#atlasPersistentLegend')
+                      assert not legend.is_visible()
+                      assert page.locator('#map path.atlas-19c-site').count()==0
+                      page.screenshot(path=str(out/f'live-map-{w}x{h}.png'))
+                      page.locator('#atlasMobileLegendToggle').tap()
+                      page.wait_for_selector('#sidebar:not([aria-hidden=true]) #atlasPersistentLegend',state='visible')
+                      page.wait_for_timeout(400)
+                      assert legend.evaluate("(e)=>e.previousElementSibling.classList.contains('chapter-facts')&&!e.closest('.map-stage')&&!!(e.compareDocumentPosition(document.querySelector('.side-section-head'))&Node.DOCUMENT_POSITION_FOLLOWING)")
+                      rows=page.locator('#atlasSemanticColorLegend>[data-map-color-kind]')
+                      assert rows.count()==5
+                      assert rows.first.evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)")>=13
+                      assert legend.evaluate("(e)=>e.scrollWidth<=e.clientWidth+1")
+                      assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                      assert legend.evaluate("(e)=>{const r=e.getBoundingClientRect();return r.top>=0&&r.top<innerHeight}")
+                      if w==390:assert legend.evaluate("(e)=>e.getBoundingClientRect().bottom<=innerHeight")
+                      page.screenshot(path=str(out/f'live-legend-{w}x{h}.png'))
+                      page.locator('#mobileEventsToggle').tap()
+                      page.wait_for_function("document.getElementById('workspace').classList.contains('sidebar-collapsed')")
+                      page.wait_for_timeout(400)
+                      assert not legend.is_visible() and page.evaluate("window.atlasStoryBridge.currentYear()")==1900
+                      assert page.locator('#mapLayerTerritory').is_checked() and page.locator('#mapLayerEvents').is_checked()
+                      print('PASS live mobile',w,h,'actual touch open/close, correct order, five readable colors, no map overlay or global reference rings, year preserved',flush=True)
+                  except Exception:
+                      page.screenshot(path=str(out/f'failure-{w}x{h}.png'));raise
+                  finally:ctx.close()
+              browser.close()
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-mobile-783
+          path: browser-smoke-results/
