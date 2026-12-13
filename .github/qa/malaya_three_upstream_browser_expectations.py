@@ -1,6 +1,7 @@
 """Exact Malaya three upstream imports increment for historical comparisons."""
 import copy,hashlib,json
 import australia_phosphate_browser_expectations as au
+import straits_tin_browser_expectations as tin
 from pathlib import Path
 raw=Path('.github/qa/editor143-malaya-three-upstream-evidence.json').read_bytes()
 assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='cd1041fd1a402d527f1cb46f8447e78e3da988bd'
@@ -21,7 +22,7 @@ def restore_catalog(catalog):
     x['routes']=[r for r in x['routes'] if r['id'] not in ids];x['sources']=[s for s in x['sources'] if s['id'] not in source_ids]
     return x
 def restore_article(article):
-    x=copy.deepcopy(article)
+    x=tin.restore_article(article)
     if x['id']!=f['story_id']:return x
     active=[s for s in x['sources'] if s['id'] in source_ids]
     claims=[c for c in x['topic_source_claims'] if c.get('claim_id') in claim_ids]

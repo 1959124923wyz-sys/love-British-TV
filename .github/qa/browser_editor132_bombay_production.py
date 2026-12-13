@@ -4,6 +4,7 @@ import json,os
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
+from editor133_mauritius_prose_browser import assert_section_copy
 f=json.loads(Path('.github/qa/editor132-bombay-evidence.json').read_text(encoding='utf8'));r=f['route'];rid=r['id'];d=f['deltas'];pts=r['segments'][0]
 base='http://127.0.0.1:8766/';new='http://127.0.0.1:8765/';out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
 PIXEL="""([id,a,b])=>{const h=document.querySelector('#map [data-route-id="'+id+'"]'),rect=document.querySelector('#map').getBoundingClientRect(),m=window.__eighteenthSpatialHost.map,z=m.getZoom();if(!h||!h.getScreenCTM())return null;const x=m.project(a,z),y=m.project(b,z);for(const f of [.5,.4,.6,.3,.7,.2,.8]){const pos=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+pos.x),yy=Math.round(rect.top+pos.y);if(xx<=rect.left+8||xx>=rect.right-8||yy<=rect.top+8||yy>=rect.bottom-8||document.elementFromPoint(xx,yy)!==h)continue;const q=h.ownerSVGElement.createSVGPoint();q.x=xx;q.y=yy;if(h.isPointInStroke(q.matrixTransform(h.getScreenCTM().inverse())))return {x:xx,y:yy};}return null;}"""
@@ -44,7 +45,7 @@ with sync_playwright() as pw:
     sid=r['story_links'][0]['story_id'];ss=x['section_id']
     p.locator(f'.major-story-article[data-story-id="{sid}"]').wait_for(state='visible')
     p.wait_for_function("s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}",arg=ss)
-    assert all(t in p.locator('#story-section-'+ss).inner_text() for t in x['paragraphs'])
+    assert_section_copy(p,ss,x['paragraphs'])
  def story_return(x,y):
     sid=r['story_links'][0]['story_id'];ss=x['section_id']
     click(f'[data-long-route-id="{rid}"][data-long-route-story="{sid}"][data-long-route-section="{ss}"]')
@@ -130,7 +131,7 @@ with sync_playwright() as pw:
         q=hit(i,y);story_return(x,y);logs.append({'year':y,'edge':i,'pointer':q})
       load(new,x['event_year'],'&story='+r['story_links'][0]['story_id']+'&event='+x['event'])
       p.locator(f'.major-story-article[data-story-id="{r["story_links"][0]["story_id"]}"]').wait_for(state='visible')
-      assert all(t in p.locator('#story-section-'+x['section_id']).inner_text() for t in x['paragraphs'])
+      assert_section_copy(p,x['section_id'],x['paragraphs'])
       # Original article links can start at the top of a long chapter; a physical
       # click scrolls to the actual existing section control, then return must
       # restore that exact section (and the route roundtrip above must too).
