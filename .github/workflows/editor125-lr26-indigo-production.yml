@@ -79,6 +79,13 @@ jobs:
           import sys
           sys.path.insert(0,str(Path('.github/qa').resolve()))
           import straits_tin_browser_expectations as tin
+          import sierra_palm_browser_expectations as palm
+          assert len(b['routes'])==107 and len(b['sources'])==311
+          assert palm.checked_routes(b)==palm.f['routes'] and len(palm.f['routes'])==2 and len(palm.f['sources'])==9
+          assert b['routes'][-2:]==palm.f['routes'] and b['sources'][-9:]==palm.f['sources']
+          b=palm.restore_catalog(b)
+          assert len(b['routes'])==105 and len(b['sources'])==302
+          print('PASS exact HTTP Sierra palm two-route/nine-source suffix and inverse')
           assert tin.f['route_ids']==['LR83-STRAITS-AUSTRALIA','LR83-STRAITS-INDIA','LR83-STRAITS-CHINA','LR83-STRAITS-PHILIPPINES']
           assert [s['id'] for s in tin.f['sources']]==['LR83-STRAITS-TIN1938']
           assert tin.checked_routes(b)==tin.f['routes']
@@ -87,6 +94,7 @@ jobs:
           print('PASS exact HTTP Straits Tin four-route/one-source suffix and inverse')
           assert len(a['routes'])==98 and b['routes']==a['routes']+f['routes']
           assert len(a['sources'])==297 and b['sources']==a['sources']+f['sources']
+          assert b=={**a,'routes':a['routes']+f['routes'],'sources':a['sources']+f['sources']}
           print('PASS HTTP baseline 98 and candidate 101 exact routes and sources')
           PY
           python .github/qa/browser_editor125_lr26_production.py
