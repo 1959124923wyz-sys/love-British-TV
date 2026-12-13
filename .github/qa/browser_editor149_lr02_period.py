@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""#942 LR02 production HTTP reader, no fixture responses or forced clicks."""
+import json, os, traceback, math
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+from playwright.sync_api import sync_playwright
+
+OUT=Path('browser-smoke-results'); OUT.mkdir(exist_ok=True)
+BASE=os.environ.get('ATLAS_URL','http://127.0.0.1:8765/')
+DEVICE=os.environ.get('ATLAS_DEVICE','mouse')
+TOUCH=DEVICE=='touch'
+DOC=json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8'))
+R={r['id']:r for r in DOC['routes'] if r['id'] in ('LR01','LR02')}
+S=R['LR02']['story_links'][0]['story_id']
+RESULT={'device':DEVICE,'playback':[],'physical':[],'screenshots':[],'failures':[]}
+FRAME="()=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter();return {year:atlasStoryBridge.currentYear(),lat:c.lat,lng:c.lng,zoom:m.getZoom()}}"
+PIXEL="""([id,a,b])=>{const h=document.querySelector('#map [data-route-id="'+id+'"]'),rect=document.querySelector('#map').getBoundingClientRect(),m=window.__eighteenthSpatialHost.map,z=m.getZoom();if(!h||!h.getScreenCTM())return null;const x=m.project(a,z),y=m.project(b,z);for(const f of [.5,.4,.6,.3,.7,.2,.8]){const pos=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+pos.x),yy=Math.round(rect.top+pos.y);if(xx<=rect.left+8||xx>=rect.right-8||yy<=rect.top+8||yy>=rect.bottom-8||document.elementFromPoint(xx,yy)!==h)continue;const q=h.ownerSVGElement.createSVGPoint();q.x=xx;q.y=yy;if(h.isPointInStroke(q.matrixTransform(h.getScreenCTM().inverse())))return {x:xx,y:yy};}return null;}"""
+CUE="""([id,i])=>{const e=document.querySelector('#map [data-long-route-endpoint="'+id+'"][data-endpoint-index="'+i+'"]');if(!e)return null;const b=e.getBoundingClientRect();for(const f of [.5,.3,.7])for(const g of [.5,.3,.7]){const x=b.x+b.width*f,y=b.y+b.height*g;if(document.elementFromPoint(x,y)===e)return {x,y};}return null;}"""
+def same(a,b):
+    # At most two projected screen pixels, including at ordinary close zoom.
+    eps=2*360/(256*2**a['zoom'])
+    assert a['year']==b['year'] and a['zoom']==b['zoom'] and abs(a['lat']-b['lat'])<=eps and abs(a['lng']-b['lng'])<=eps,(a,b)
+def run(browser):
+    ctx=browser.new_context(viewport={'width':1780,'height':1020},has_touch=TOUCH,is_mobile=False,record_video_dir=str(OUT),record_video_size={'width':1780,'height':1020})
+    p=ctx.new_page();p.set_default_timeout(20000)
+    p.on('console',lambda m:print('console',m.type,m.text,flush=True) if m.type in ('error','warning') else None)
+    p.on('pageerror',lambda e:print('pageerror',e,flush=True))
+    def click(s):
+        el=p.locator(s).first
+        el.tap() if TOUCH else el.click()
+    def point(q):
+        p.touchscreen.tap(q['x'],q['y']) if TOUCH else p.mouse.click(q['x'],q['y'])
+    def ready(y):
+        p.wait_for_function("y=>document.getElementById('workspace').dataset.atlasReady==='true'&&atlasStoryBridge.currentYear()===y",arg=y,timeout=120000)
+    def load(y,q=''):
+        p.goto(BASE+'?year='+str(y)+q,wait_until='domcontentloaded',timeout=120000);ready(y)
+        assert p.evaluate("matchMedia('(pointer:coarse)').matches")==TOUCH
+        assert p.locator('#mapLayerTerritory').is_checked() and p.locator('#mapLayerEvents').is_checked() and p.locator('#toggleRoutes').is_checked()
+    def settle():
+        p.wait_for_function("()=>!window.__eighteenthSpatialHost.map._animatingZoom&&!window.__eighteenthSpatialHost.map._panAnim?._inProgress")
+        p.wait_for_timeout(450)
+    def close():
+        if p.locator('#resetDossier').is_visible():click('#resetDossier')
+        settle()
+    def view(center,zoom):
+        p.evaluate("([center,zoom])=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.setView(center,zoom,{animate:false});}",[center,zoom]);settle()
+    def fit(a,b):
+        p.evaluate("([a,b])=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.fitBounds(L.latLngBounds([a,b]),{maxZoom:10,padding:[120,120],animate:false});}",[a,b]);settle()
+    def snap(name):
+        path=OUT/f'editor149-{DEVICE}-{name}.png';p.screenshot(path=str(path));RESULT['screenshots'].append(str(path))
+    def selection(y,r):
+        p.wait_for_function("([y,r])=>atlasStoryBridge.currentYear()===y&&atlasStoryBridge.selectedEventId()===r",arg=[y,r])
+        assert p.locator(f'#map [data-route-id="{r}"]').count()==1
+    def visible(y):
+        for rid,expected in [('LR01',1830<=y<=1832),('LR02',1831<=y<=1838)]:
+            for attr,count in [('data-route-id',1),('data-route-visual-id',1),('data-long-route-endpoint',2)]:
+                assert p.locator(f'#map [{attr}="{rid}"]').count()==count*int(expected),(y,rid,attr)
+    def archive(y):
+        body=p.locator('#dossierBody');text=body.inner_text()
+        assert '1831—1838年' in text and '东印度公司' in text and '通行税' in text and '清廷' in text
+        assert 'Good Success' not in text and 'Vansittart' not in text and '1,800箱' not in text and '71箱' not in text
+        assert ('无该年单独记录' in text)==(y<1837)
+        assert ('有同期运输记录' in text)==(y>=1837)
+        detail=body.locator('details').filter(has=body.locator('summary',has_text='跨年运输档案'))
+        assert detail.count()==1 and not detail.evaluate('e=>e.open')
+        click('#dossierBody details:has(summary:text-is("跨年运输档案")) summary')
+        text=detail.inner_text()
+        for expected in ('Good Success','Vansittart','1,800箱','71箱','1837','1838','15日和21日'):
+            assert expected in text,(y,expected,text)
+        click('#dossierBody details:has(summary:text-is("跨年运输档案")) summary')
+        assert not detail.evaluate('e=>e.open')
+    def roundtrip(y,r,reload_story=False):
+        settle();origin=p.evaluate(FRAME)
+        click(f'[data-long-route-id="{r}"][data-long-route-story="{S}"][data-long-route-section="finance"]')
+        def story():
+            p.locator(f'.major-story-article[data-story-id="{S}"]').wait_for(state='visible')
+            p.wait_for_function("()=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-finance')?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}")
+            params=parse_qs(urlparse(p.url).query)
+            assert params.get('route')==[r] and params.get('year')==[str(y)] and params.get('section')==['finance'],params
+        story()
+        if reload_story:p.reload(wait_until='domcontentloaded');ready(y);story()
+        click('.major-story-header [data-story-return]');selection(y,r);settle()
+        same(origin,p.evaluate(FRAME))
+        if r=='LR02':archive(y)
+    def case(name,fn):
+        try:fn();print('PASS',name,flush=True)
+        except Exception as e:
+            RESULT['failures'].append({'case':name,'error':str(e),'traceback':traceback.format_exc()});print('FAIL',name,traceback.format_exc(),flush=True)
+            try:snap('failure-'+name)
+            except Exception:pass
+    def playback():
+        load(1830);close();view([12,96],4);origin=p.evaluate(FRAME)
+        visible(1830);RESULT['playback'].append({'direction':'forward','year':1830,'frame':origin})
+        click('#playBtn')
+        for y in range(1831,1840):
+            ready(y);visible(y);f=p.evaluate(FRAME);same({**origin,'year':y},f);RESULT['playback'].append({'direction':'forward','year':y,'frame':f})
+        click('#playBtn');assert p.locator('#playBtn').get_attribute('aria-pressed')=='false'
+        # Original UI has no reverse autoplay: use its actual previous-year button.
+        RESULT['playback'].append({'direction':'reverse-step','year':1839,'frame':p.evaluate(FRAME)})
+        for y in range(1838,1829,-1):
+            click('#prevYear');ready(y);visible(y);f=p.evaluate(FRAME);same({**origin,'year':y},f);RESULT['playback'].append({'direction':'reverse-step','year':y,'frame':f});p.wait_for_timeout(850)
+    def first_screen(y):
+        load(y,'&route=LR02');selection(y,'LR02');view([12,96],4);snap(str(y)+'-first-screen');archive(y)
+        p.reload(wait_until='domcontentloaded');ready(y);selection(y,'LR02');archive(y)
+        roundtrip(y,'LR02',True)
+    def physical(y,r,kind):
+        load(y);close();visible(y)
+        assert p.locator('#mapLayerTerritory').is_checked() and p.locator('#mapLayerEvents').is_checked()
+        seg=R[r]['segments'][0]
+        if kind=='line':
+            a,b=seg[1:3];fit(a,b)
+            p.wait_for_function(PIXEL,arg=[r,a,b]);q=p.evaluate(PIXEL,[r,a,b]);assert q
+            point(q);selection(y,r)
+        elif kind=='west':
+            fit(*seg[:2]);q=p.evaluate(CUE,[r,0]);assert q,(y,r,'west cue not topmost')
+            point(q);selection(y,r)
+        else:
+            # Frozen segment geometry has an exactly coincident east cue.
+            # Verify the actual rendered cue bounds coincide, then use the existing
+            # collection chooser through a real pointer. Do not move either endpoint.
+            assert R['LR01']['segments'][-1][-1]==R['LR02']['segments'][-1][-1]
+            view(seg[-1],10)
+            locs=[p.locator(f'#map [data-long-route-endpoint="{k}"][data-endpoint-index="1"]') for k in ('LR01','LR02')]
+            boxes=[loc.bounding_box() for loc in locs]
+            assert all(boxes) and abs(boxes[0]['x']-boxes[1]['x'])<1 and abs(boxes[0]['y']-boxes[1]['y'])<1,boxes
+            q=p.evaluate(CUE,['LR02',1]) or p.evaluate(CUE,['LR01',1]);assert q
+            point(q)
+            for k in ('LR01','LR02'):assert p.locator(f'[data-route-choice="{k}"]').count()==1
+            snap(f'{y}-east-overlap-{r}')
+            click(f'[data-route-choice="{r}"]');selection(y,r)
+        roundtrip(y,r,kind=='east')
+        RESULT['physical'].append({'year':y,'route':r,'kind':kind,'pixel':q,'via_existing_overlap_chooser':kind=='east','view_restored':True})
+    try:
+        case('playback',playback)
+        for y in (1834,1837):case(f'first-screen-{y}',lambda y=y:first_screen(y))
+        def coexist():
+            load(1831);close();view([12,96],4);visible(1831);snap('1831-two-routes')
+            for y in (1830,1831,1832,1833,1834,1837,1838,1839):
+                load(y)
+                for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
+                    click('#'+mode);visible(y)
+        case('coexistence-and-modes',coexist)
+        for y in (1831,1832):
+            for r in ('LR01','LR02'):
+                for kind in ('line','west','east'):
+                    case(f'{y}-{r}-{kind}',lambda y=y,r=r,kind=kind:physical(y,r,kind))
+    finally:
+        video=p.video
+        ctx.close()
+        if video:
+            path=OUT/f'editor149-{DEVICE}-actual-map.webm'
+            video.save_as(str(path));RESULT['video']=str(path)
+        (OUT/f'editor149-{DEVICE}-results.json').write_text(json.dumps(RESULT,ensure_ascii=False,indent=2),encoding='utf-8')
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+    try:run(browser)
+    finally:browser.close()
+assert not RESULT['failures'],RESULT['failures']
+print('PASS #942 real map',DEVICE,flush=True)
