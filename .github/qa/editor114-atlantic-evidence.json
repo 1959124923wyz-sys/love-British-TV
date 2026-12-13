@@ -1,0 +1,2949 @@
+{
+  "schema": "editor110-isolated-long-route-batch-v1",
+  "status": "research_only_not_map_eligible",
+  "base_sha": "034a56e0e5bbf421ff77403a67cfc5e93f5a6fe6",
+  "baseline_catalog_blob": "6cdaaa958b6bd25bacaec0a2b869fe9827d7b78a",
+  "upstream": [
+    {
+      "pr": 863,
+      "sha": "3dedb74e631a9100f3dffc04b8db208681d2086e",
+      "path": ".github/qa/editor104-lr10-candidate.json",
+      "ids": [
+        "LR10"
+      ],
+      "successful_isolated_run": 47799365090,
+      "blob": "8ab686247655520bd6628d8798b5e9b4a34aa4b1"
+    },
+    {
+      "pr": 850,
+      "sha": "2846ceb954827e86a8f0c9a5d77c814177e14575",
+      "path": ".github/qa/editor94-atlantic-corridors-candidate.json",
+      "ids": [
+        "LR08",
+        "LR09"
+      ],
+      "successful_isolated_run": 47771298941,
+      "blob": "986e738aa1319feb2a19f2dd576fd5c30a1dea98"
+    },
+    {
+      "pr": 852,
+      "sha": "de0098b1726ce44cadb114d627ba0e7649cca014",
+      "path": ".github/qa/editor99-atlantic-corridors-candidate.json",
+      "ids": [
+        "LR05",
+        "LR06",
+        "LR07"
+      ],
+      "successful_isolated_run": 47780586068,
+      "blob": "aaaf25f73a6b4e658109e233d2b540fa39ac130e"
+    }
+  ],
+  "catalog": {
+    "schema": "atlas-long-running-routes-v1",
+    "scope": "route_dossiers_only",
+    "sources": [
+      {
+        "id": "LR10-SV-17258",
+        "publisher": "SlaveVoyages",
+        "title": "航次 17258｜Black Prince",
+        "label": "SlaveVoyages｜17258 Black Prince",
+        "url": "https://www.slavevoyages.org/voyage/17258",
+        "access": "购人地：Calabar；抵达：1750-10-15，St. Kitts, port unspecified。"
+      },
+      {
+        "id": "LR10-SV-17563",
+        "publisher": "SlaveVoyages",
+        "title": "航次 17563｜Royal Briton",
+        "label": "SlaveVoyages｜17563 Royal Briton",
+        "url": "https://www.slavevoyages.org/voyage/17563",
+        "access": "购人地：Anomabu; New Calabar；抵达：1764-11-12，St. Kitts, port unspecified；报道日期 1765-01-22。"
+      },
+      {
+        "id": "LR10-SV-17713",
+        "publisher": "SlaveVoyages",
+        "title": "航次 17713｜Venus",
+        "label": "SlaveVoyages｜17713 Venus",
+        "url": "https://www.slavevoyages.org/voyage/17713",
+        "access": "购人地：Calabar；抵达：1769-10-15，St. Kitts, port unspecified。"
+      },
+      {
+        "id": "LR10-BR95",
+        "publisher": "PortCities Bristol",
+        "title": "Venus｜Society of Merchant Venturers muster roll 95",
+        "label": "PortCities Bristol｜Venus Society of Merchant Venturers muster roll 95",
+        "url": "https://discoveringbristol.org.uk/browse/slavery/P780/",
+        "access": "Venus船员册95号，1768年起航，非洲与圣基茨航行。"
+      },
+      {
+        "id": "LR10-BR141",
+        "publisher": "PortCities Bristol",
+        "title": "Royal Briton｜Society of Merchant Venturers muster roll 141",
+        "label": "PortCities Bristol｜Royal Briton Society of Merchant Venturers muster roll 141",
+        "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll211",
+        "access": "Royal Briton船员册141号，1763年起航，Anamaboe与圣基茨。"
+      },
+      {
+        "id": "LR10-MM12-RB",
+        "publisher": "The Mariners’ Museum and Park",
+        "title": "Royal Briton｜Lloyd's List transcription p.12",
+        "label": "Mariners’ Museum｜Royal Briton Lloyd's List transcription p.12",
+        "url": "https://catalogs.marinersmuseum.org/media/Media/00001/slaveslloyd00635822369288688217.pdf#page=12",
+        "access": "1765年1月22日船讯报道Royal Briton自New Calabar抵圣基茨。"
+      },
+      {
+        "id": "LR10-BR180",
+        "publisher": "PortCities Bristol",
+        "title": "Kitty｜Society of Merchant Venturers muster roll 180",
+        "label": "PortCities Bristol｜Kitty Society of Merchant Venturers muster roll 180",
+        "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll351",
+        "access": "Kitty船员册180号，记录New Calabar至圣基茨。"
+      },
+      {
+        "id": "LR10-BR247",
+        "publisher": "PortCities Bristol",
+        "title": "Africa｜Society of Merchant Venturers muster roll 247",
+        "label": "PortCities Bristol｜Africa Society of Merchant Venturers muster roll 247",
+        "url": "https://www.discoveringbristol.org.uk/browse/slavery/mustor-roll52",
+        "access": "Africa船员册247号，记录New Calabar至圣基茨并出售被奴役者。"
+      },
+      {
+        "id": "LR10-MM11-C",
+        "publisher": "The Mariners’ Museum and Park",
+        "title": "Cato｜Lloyd's List transcription p.11",
+        "label": "Mariners’ Museum｜Cato Lloyd's List transcription p.11",
+        "url": "https://catalogs.marinersmuseum.org/media/Media/00001/slaveslloyd00635822369288688217.pdf#page=11",
+        "access": "1764年7月27日船讯报道Cato自Old Calabar抵圣基茨，随后驶往牙买加。"
+      },
+      {
+        "id": "LR10-MM11-M",
+        "publisher": "The Mariners’ Museum and Park",
+        "title": "Molly｜Lloyd's List transcription p.11",
+        "label": "Mariners’ Museum｜Molly Lloyd's List transcription p.11",
+        "url": "https://catalogs.marinersmuseum.org/media/Media/00001/slaveslloyd00635822369288688217.pdf#page=11",
+        "access": "1764年10月2日船讯报道Molly自Bonny抵圣基茨。"
+      },
+      {
+        "id": "LR10-SV-METHOD",
+        "publisher": "SlaveVoyages",
+        "title": "Trans-Atlantic Slave Trade methodology",
+        "label": "SlaveVoyages｜跨大西洋航次方法与地区",
+        "url": "https://legacy.slavevoyages.org/blog/methodology-trans-atlantic",
+        "access": "登船、抵岸与非洲地区分类。"
+      },
+      {
+        "id": "LR10-GEO-COAST",
+        "publisher": "NOAA NCEI",
+        "title": "Global Self-consistent, Hierarchical, High-resolution Geography Database",
+        "label": "NOAA NCEI｜海岸地理资料",
+        "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
+        "access": "现代海岸地理资料。"
+      },
+      {
+        "id": "LR10-GEO-ELEM",
+        "publisher": "GeoNames",
+        "title": "Elem Kalabari",
+        "label": "GeoNames｜Elem Kalabari",
+        "url": "https://www.geonames.org/2343495/elem-kalabari.html",
+        "access": "新卡拉巴尔现代地理资料。"
+      },
+      {
+        "id": "LR10-GEO-KITTS",
+        "publisher": "GeoNames",
+        "title": "Saint Kitts island",
+        "label": "GeoNames｜Saint Kitts island",
+        "url": "https://www.geonames.org/advanced-search.html?q=islands&startRow=4500",
+        "access": "圣基茨岛现代地理资料。"
+      },
+      {
+        "id": "LR08-SV-9688",
+        "publisher": "SlaveVoyages",
+        "title": "航次 9688｜Prosperous",
+        "label": "SlaveVoyages｜9688 Prosperous",
+        "url": "https://www.slavevoyages.org/voyage/9688",
+        "access": "购人地：Cape Coast Castle；抵达：1675-11-01，Barbados, unspecified。"
+      },
+      {
+        "id": "LR08-SV-20001",
+        "publisher": "SlaveVoyages",
+        "title": "航次 20001｜Mary",
+        "label": "SlaveVoyages｜20001 Mary",
+        "url": "https://www.slavevoyages.org/voyage/20001",
+        "access": "购人地：Cape Coast Castle；抵达：1680-01-03，Barbados, unspecified。"
+      },
+      {
+        "id": "LR08-SV-21505",
+        "publisher": "SlaveVoyages",
+        "title": "航次 21505｜Restore/Prosper",
+        "label": "SlaveVoyages｜21505 Restore/Prosper",
+        "url": "https://www.slavevoyages.org/voyage/21505",
+        "access": "购人地：Gold Coast, unspecified；抵达：1697-11-13，Barbados, unspecified。"
+      },
+      {
+        "id": "LR08-SV-16002",
+        "publisher": "SlaveVoyages",
+        "title": "航次 16002｜Betty of Exon",
+        "label": "SlaveVoyages｜16002 Betty of Exon",
+        "url": "https://www.slavevoyages.org/voyage/16002",
+        "access": "购人地：Gold Coast, unspecified；抵达：1698-11-15，Barbados, unspecified。"
+      },
+      {
+        "id": "LR08-SV-20356",
+        "publisher": "SlaveVoyages",
+        "title": "航次 20356｜Marseille Merchant",
+        "label": "SlaveVoyages｜20356 Marseille Merchant",
+        "url": "https://www.slavevoyages.org/voyage/20356",
+        "access": "购人地：Gold Coast, unspecified；抵达：1708-11-15，Barbados, unspecified。"
+      },
+      {
+        "id": "LR08-SV-9764",
+        "publisher": "SlaveVoyages",
+        "title": "航次 9764｜Elizabeth",
+        "label": "SlaveVoyages｜9764 Elizabeth",
+        "url": "https://www.slavevoyages.org/voyage/9764",
+        "access": "购人地：Cape Coast Castle；抵达：1708-11-13，Barbados, unspecified；另有登陆地 Nevis。"
+      },
+      {
+        "id": "LR08-SV-78901",
+        "publisher": "SlaveVoyages",
+        "title": "航次 78901｜Good Hope Gally",
+        "label": "SlaveVoyages｜78901 Good Hope Gally",
+        "url": "https://www.slavevoyages.org/voyage/78901",
+        "access": "购人地：Gold Coast, unspecified；抵达：1714-10-26，Barbados, unspecified。"
+      },
+      {
+        "id": "LR08-MM12-Q",
+        "publisher": "The Mariners’ Museum and Park",
+        "title": "Quebec｜Lloyd's List transcription p.12",
+        "label": "Mariners’ Museum｜Quebec Lloyd's List transcription p.12",
+        "url": "https://catalogs.marinersmuseum.org/media/Media/00001/slaveslloyd00635822369288688217.pdf#page=12",
+        "access": "1764年12月21日船讯报道Quebec号自Anamaboe抵巴巴多斯。"
+      },
+      {
+        "id": "LR08-SV-METHOD",
+        "publisher": "SlaveVoyages",
+        "title": "Trans-Atlantic Slave Trade methodology",
+        "label": "SlaveVoyages｜跨大西洋航次方法与地区",
+        "url": "https://legacy.slavevoyages.org/blog/methodology-trans-atlantic",
+        "access": "登船、抵岸与非洲地区分类。"
+      },
+      {
+        "id": "LR08-GEO-COAST",
+        "publisher": "NOAA NCEI",
+        "title": "Global Self-consistent, Hierarchical, High-resolution Geography Database",
+        "label": "NOAA NCEI｜海岸地理资料",
+        "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
+        "access": "现代海岸地理资料。"
+      },
+      {
+        "id": "LR09-SV-20188",
+        "publisher": "SlaveVoyages",
+        "title": "航次 20188｜Samuel and Margaret",
+        "label": "SlaveVoyages｜20188 Samuel and Margaret",
+        "url": "https://www.slavevoyages.org/voyage/20188",
+        "access": "购人地：New Calabar；抵达：1700-07-09，Jamaica, unspecified。"
+      },
+      {
+        "id": "LR09-SV-21183",
+        "publisher": "SlaveVoyages",
+        "title": "航次 21183｜Dolphin",
+        "label": "SlaveVoyages｜21183 Dolphin",
+        "url": "https://www.slavevoyages.org/voyage/21183",
+        "access": "购人地：Calabar；抵达：1705-11-07，Jamaica, unspecified。"
+      },
+      {
+        "id": "LR09-SV-90128",
+        "publisher": "SlaveVoyages",
+        "title": "航次 90128｜Pardoe",
+        "label": "SlaveVoyages｜90128 Pardoe",
+        "url": "https://www.slavevoyages.org/voyage/90128",
+        "access": "购人地：Calabar；抵达：1744-11-16，Kingston。"
+      },
+      {
+        "id": "LR09-SV-80405",
+        "publisher": "SlaveVoyages",
+        "title": "航次 80405｜Bacchus",
+        "label": "SlaveVoyages｜80405 Bacchus",
+        "url": "https://www.slavevoyages.org/voyage/80405",
+        "access": "购人地：Calabar；抵达：1800-04-27，Montego Bay。"
+      },
+      {
+        "id": "LR09-BR48",
+        "publisher": "PortCities Bristol",
+        "title": "Indian Queen｜Society of Merchant Venturers muster roll 48",
+        "label": "PortCities Bristol｜Indian Queen Society of Merchant Venturers muster roll 48",
+        "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll491",
+        "access": "Indian Queen船员册，记录Old Calabar贸易与牙买加出售。"
+      },
+      {
+        "id": "LR09-BR19",
+        "publisher": "PortCities Bristol",
+        "title": "King David｜Society of Merchant Venturers muster roll 19",
+        "label": "PortCities Bristol｜King David Society of Merchant Venturers muster roll 19",
+        "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll308",
+        "access": "King David船员册，记录Old Calabar贸易与牙买加出售。"
+      },
+      {
+        "id": "LR09-BR203",
+        "publisher": "PortCities Bristol",
+        "title": "Levant｜Society of Merchant Venturers muster roll 203",
+        "label": "PortCities Bristol｜Levant Society of Merchant Venturers muster roll 203",
+        "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll234",
+        "access": "Levant船员册，记录New Calabar贸易与牙买加出售。"
+      },
+      {
+        "id": "LR09-SV-METHOD",
+        "publisher": "SlaveVoyages",
+        "title": "Trans-Atlantic Slave Trade methodology",
+        "label": "SlaveVoyages｜跨大西洋航次方法与地区",
+        "url": "https://legacy.slavevoyages.org/blog/methodology-trans-atlantic",
+        "access": "登船、抵岸与非洲地区分类。"
+      },
+      {
+        "id": "LR09-GEO-COAST",
+        "publisher": "NOAA NCEI",
+        "title": "Global Self-consistent, Hierarchical, High-resolution Geography Database",
+        "label": "NOAA NCEI｜海岸地理资料",
+        "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
+        "access": "现代海岸地理资料。"
+      },
+      {
+        "id": "LR08-GEO-CAPECOAST",
+        "publisher": "GeoNames",
+        "title": "Cape Coast",
+        "label": "GeoNames｜Cape Coast",
+        "url": "https://www.geonames.org/2302357/cape-coast.html",
+        "access": "海岸角现代地理资料。"
+      },
+      {
+        "id": "LR08-GEO-BARBADOS",
+        "publisher": "GeoNames",
+        "title": "Barbados",
+        "label": "GeoNames｜Barbados",
+        "url": "https://www.geonames.org/3374084",
+        "access": "巴巴多斯岛现代地理资料。"
+      },
+      {
+        "id": "LR09-GEO-ELEM",
+        "publisher": "GeoNames",
+        "title": "Elem Kalabari",
+        "label": "GeoNames｜Elem Kalabari",
+        "url": "https://www.geonames.org/2343495/elem-kalabari.html",
+        "access": "新卡拉巴尔现代地理资料。"
+      },
+      {
+        "id": "LR09-GEO-JAMAICA",
+        "publisher": "GeoNames",
+        "title": "Jamaica island",
+        "label": "GeoNames｜Jamaica island",
+        "url": "https://www.geonames.org/3489941/jamaica.html",
+        "access": "牙买加岛现代地理资料。"
+      },
+      {
+        "id": "LR05-SV-17258",
+        "publisher": "SlaveVoyages",
+        "title": "航次 17258｜Black Prince",
+        "url": "https://www.slavevoyages.org/voyage/17258",
+        "access": "出航 1750-03-13；购人地 Calabar；抵达 1750-10-15 St. Kitts, port unspecified；出航港 IMP，原档卷待对读。",
+        "label": "SlaveVoyages｜航次 17258｜Black Prince"
+      },
+      {
+        "id": "LR05-SV-17713",
+        "publisher": "SlaveVoyages",
+        "title": "航次 17713｜Venus",
+        "url": "https://www.slavevoyages.org/voyage/17713",
+        "access": "出航 1768-10-17；购人地 Calabar；抵达 1769-10-15 St. Kitts, port unspecified；出航港 IMP，原档卷待对读。",
+        "label": "SlaveVoyages｜航次 17713｜Venus"
+      },
+      {
+        "id": "LR05-BR95",
+        "publisher": "PortCities Bristol",
+        "title": "Venus｜Society of Merchant Venturers muster roll 95",
+        "url": "https://discoveringbristol.org.uk/browse/slavery/P780/",
+        "access": "Bristol–Africa–St Kitts–Bristol; African port unspecified; institutional_catalogue_text",
+        "label": "PortCities Bristol｜Venus｜Society of Merchant Venturers muster roll 95"
+      },
+      {
+        "id": "LR05-BR247",
+        "publisher": "PortCities Bristol",
+        "title": "Africa｜Society of Merchant Venturers muster roll 247",
+        "url": "https://www.discoveringbristol.org.uk/browse/slavery/mustor-roll52",
+        "access": "Bristol to New Calabar then sale on St Kitts; exact dates unknown; institutional_catalogue_text",
+        "label": "PortCities Bristol｜Africa｜Society of Merchant Venturers muster roll 247"
+      },
+      {
+        "id": "LR05-BR180",
+        "publisher": "PortCities Bristol",
+        "title": "Kitty｜Society of Merchant Venturers muster roll 180",
+        "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll351",
+        "access": "Bristol to New Calabar then St Kitts; exact landing date unknown; institutional_catalogue_text",
+        "label": "PortCities Bristol｜Kitty｜Society of Merchant Venturers muster roll 180"
+      },
+      {
+        "id": "LR05-GEO-COAST",
+        "publisher": "NOAA NCEI",
+        "title": "GSHHS shoreline",
+        "label": "NOAA NCEI｜海岸资料",
+        "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
+        "access": "Modern geographic water mask; no historical tracks."
+      },
+      {
+        "id": "LR06-SV-90128",
+        "publisher": "SlaveVoyages",
+        "title": "航次 90128｜Pardoe",
+        "url": "https://www.slavevoyages.org/voyage/90128",
+        "access": "出航 1744；购人地 Calabar；抵达 1744-11-16 Kingston；出航港 IMP，原档卷待对读。",
+        "label": "SlaveVoyages｜航次 90128｜Pardoe"
+      },
+      {
+        "id": "LR06-SV-80405",
+        "publisher": "SlaveVoyages",
+        "title": "航次 80405｜Bacchus",
+        "url": "https://www.slavevoyages.org/voyage/80405",
+        "access": "出航 1799-09-07；购人地 Calabar；抵达 1800-04-27 Montego Bay；出航港 IMP，原档卷待对读。",
+        "label": "SlaveVoyages｜航次 80405｜Bacchus"
+      },
+      {
+        "id": "LR06-NMAAHC-FOX",
+        "publisher": "Smithsonian NMAAHC",
+        "title": "Fox｜2012.5.1; transcription project 27039",
+        "url": "https://nmaahc.si.edu/object/nmaahc_2012.5.1",
+        "access": "Liverpool, Cameroon coast, Dominica; not Jamaica; catalogue and public transcription",
+        "label": "Smithsonian NMAAHC｜Fox｜2012.5.1; transcription project 27039"
+      },
+      {
+        "id": "LR06-RMG-MOLLY",
+        "publisher": "Royal Museums Greenwich",
+        "title": "Molly｜AML/Y/2",
+        "url": "https://www.rmg.co.uk/collections/archive/rmgc-object-466064",
+        "access": "Bonny account; departure and American landing unresolved; institutional_catalogue_text",
+        "label": "Royal Museums Greenwich｜Molly｜AML/Y/2"
+      },
+      {
+        "id": "LR06-HUNT",
+        "publisher": "The Huntington",
+        "title": "William Davenport & Co. account book, HM 82854",
+        "url": "https://www.huntington.org/collections/lib-msshm-82854",
+        "access": "1777–1784 multi-voyage account book catalogue; Liverpool, Old Calabar and other ports; individual folios not inspected.",
+        "label": "The Huntington｜William Davenport & Co. account book, HM 82854"
+      },
+      {
+        "id": "LR06-GEO-COAST",
+        "publisher": "NOAA NCEI",
+        "title": "GSHHS shoreline",
+        "label": "NOAA NCEI｜海岸资料",
+        "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
+        "access": "Modern geographic water mask; no historical tracks."
+      },
+      {
+        "id": "LR07-SV-20356",
+        "publisher": "SlaveVoyages",
+        "title": "航次 20356｜Marseille Merchant",
+        "url": "https://www.slavevoyages.org/voyage/20356",
+        "access": "出航 1708-01-15；购人地 Gold Coast, unspecified；抵达 1708-11-15 Barbados, unspecified；出航港 IMP，原档卷待对读。",
+        "label": "SlaveVoyages｜航次 20356｜Marseille Merchant"
+      },
+      {
+        "id": "LR07-SV-78901",
+        "publisher": "SlaveVoyages",
+        "title": "航次 78901｜Good Hope Gally",
+        "url": "https://www.slavevoyages.org/voyage/78901",
+        "access": "出航 1714-02-14；购人地 Gold Coast, unspecified；抵达 1714-10-26 Barbados, unspecified；出航港 IMP，原档卷待对读。",
+        "label": "SlaveVoyages｜航次 78901｜Good Hope Gally"
+      },
+      {
+        "id": "LR07-RMG1708",
+        "publisher": "Royal Museums Greenwich",
+        "title": "Report on the Royal African Company, AML/A/5",
+        "url": "https://www.rmg.co.uk/collections/archive/rmgc-object-510597",
+        "access": "1708 institutional report catalogue, petition copy and covering letter; no vessel identification.",
+        "label": "Royal Museums Greenwich｜Report on the Royal African Company, AML/A/5"
+      },
+      {
+        "id": "LR07-TNA",
+        "publisher": "The National Archives",
+        "title": "British transatlantic slave trade records",
+        "url": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/british-transatlantic-slave-trade-records/",
+        "access": "T70 company records; 1698–1713 duty and company infrastructure.",
+        "label": "The National Archives｜British transatlantic slave trade records"
+      },
+      {
+        "id": "LR07-GEO-COAST",
+        "publisher": "NOAA NCEI",
+        "title": "GSHHS shoreline",
+        "label": "NOAA NCEI｜海岸资料",
+        "url": "https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html",
+        "access": "Modern geographic water mask; no historical tracks."
+      },
+      {
+        "id": "LR06-DAV-BADGER-1776",
+        "publisher": "Maritime Archives & Library / The National Archives Discovery",
+        "title": "D/DAV/10/1/1–3｜Badger, Peter Potter, 1776–1777",
+        "url": "https://discovery.nationalarchives.gov.uk/download/GB%200136%20D-DAV",
+        "access": "馆藏目录内船长书信转录：1776-10-15、1776-11-22在Cameroons；1777-06-11后续书信。原件影像未阅。",
+        "label": "Davenport档案｜Badger号船长书信转录"
+      }
+    ],
+    "routes": [
+      {
+        "id": "LR10",
+        "route_scope": "long-running",
+        "publication_review": "not_submitted",
+        "category": "voyage",
+        "travel_mode": "sea",
+        "route_kind": "documented-endpoints-connection",
+        "dash_only": true,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "position_is_historical_survey": false,
+        "historical_control_boundary_verified": false,
+        "no_intermediate_stops_implied": true,
+        "geometry_status": "continuous_inferred_trade_corridor",
+        "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+        "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+        "cartographic_note": "Modern offshore regional cue endpoints and continuous inferred sea-only geometry; no historical ship position, intermediate stop, direction at a bend, specific island port or historical navigation channel asserted. GSHHS intermediate and repository Natural Earth 110m independently gate every edge.",
+        "name": "跨大西洋奴隶贩运走廊｜比夫拉湾 → 圣基茨",
+        "date_label": "有据抵达年份：1750、1764、1769年",
+        "note": "Black Prince号1750年10月15日、Venus号1769年10月15日从Calabar贸易区抵圣基茨。Royal Briton号于1763年起航，曾在黄金海岸Anomabu和比夫拉湾New Calabar交易，1764年11月12日抵圣基茨；1765年1月22日《劳合船讯》报道其自New Calabar抵岛。Bristol船员册还记录Kitty与Africa两艘船在New Calabar和圣基茨之间的贩运关系。",
+        "exploitation_mechanism": "布里斯托尔商人通过西非地方贸易与船运把被奴役者运往圣基茨种植园。殖民土地剥夺与种植园经济的扩张相互联系，被奴役者面对强制劳动、转卖与惩罚，也以逃亡及跨岛互助争取自由。",
+        "endpoint_confidence": "历史购人及抵达区域有多船证据；外海图形锚点是现代区域参考，岛内港口未细分者不赋泊位，非洲购人地并非人的出生地。",
+        "endpoint_labels": [
+          "比夫拉湾外海",
+          "圣基茨岛外海"
+        ],
+        "year": 1750,
+        "start_year": 1750,
+        "end_year": 1769,
+        "valid_years": [
+          1750,
+          1764,
+          1769
+        ],
+        "coords": [
+          [
+            3.7,
+            7.1
+          ],
+          [
+            17.45,
+            -62.45
+          ]
+        ],
+        "segments": [
+          [
+            [
+              3.7,
+              7.1
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              2.6,
+              -1
+            ],
+            [
+              3,
+              -8
+            ],
+            [
+              6,
+              -20
+            ],
+            [
+              11,
+              -40
+            ],
+            [
+              15,
+              -53
+            ],
+            [
+              17.5,
+              -60
+            ],
+            [
+              17.45,
+              -62.45
+            ]
+          ]
+        ],
+        "gap_notes": [],
+        "source_ids": [
+          "LR10-SV-17258",
+          "LR10-SV-17563",
+          "LR10-SV-17713",
+          "LR10-BR95",
+          "LR10-BR141",
+          "LR10-MM12-RB",
+          "LR10-BR180",
+          "LR10-BR247",
+          "LR10-MM11-C",
+          "LR10-MM11-M",
+          "LR10-SV-METHOD",
+          "LR10-GEO-COAST",
+          "LR10-GEO-ELEM",
+          "LR10-GEO-KITTS"
+        ],
+        "observations": [
+          {
+            "year": 1750,
+            "vessel": "Black Prince",
+            "source_id": "LR10-SV-17258",
+            "locator": "SV 17258｜Calabar → St. Kitts, port unspecified；1750-10-15抵达；起航 1750-03-13"
+          },
+          {
+            "year": 1764,
+            "vessel": "Royal Briton",
+            "source_id": "LR10-SV-17563",
+            "locator": "SV 17563｜Anomabu; New Calabar → St. Kitts, port unspecified；1764-11-12抵达；起航 1763-11-10；1765-01-22报道"
+          },
+          {
+            "year": 1769,
+            "vessel": "Venus",
+            "source_id": "LR10-SV-17713",
+            "locator": "SV 17713｜Calabar → St. Kitts, port unspecified；1769-10-15抵达；起航 1768-10-17"
+          }
+        ],
+        "related_event_ids": [],
+        "story_links": [
+          {
+            "story_id": "E6-T07-LEEWARD",
+            "section_id": "law-and-resistance",
+            "year": 1764
+          }
+        ]
+      },
+      {
+        "id": "LR08",
+        "route_scope": "long-running",
+        "publication_review": "not_submitted",
+        "category": "voyage",
+        "travel_mode": "sea",
+        "route_kind": "documented-endpoints-connection",
+        "dash_only": true,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "position_is_historical_survey": false,
+        "historical_control_boundary_verified": false,
+        "no_intermediate_stops_implied": true,
+        "geometry_status": "continuous_inferred_trade_corridor",
+        "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+        "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+        "cartographic_note": "Modern offshore regional cue endpoints and continuous inferred sea-only geometry; no historical ship position, intermediate stop, direction at a bend, specific island port or historical navigation channel asserted. GSHHS intermediate and repository Natural Earth 110m independently gate every edge.",
+        "name": "跨大西洋奴隶贩运走廊｜黄金海岸 → 巴巴多斯",
+        "date_label": "有据抵达年份：1675、1680、1697、1698、1708、1714年",
+        "note": "英格兰及后来的英国商人、皇家非洲公司把黄金海岸被俘和被交易的非洲人强制运往巴巴多斯。Prosperous号于1675年、Mary号于1680年从海岸角堡一带运送被奴役者抵岛；1697、1698、1708与1714年的其他航次显示这一跨海贸易关系反复出现。1708年Elizabeth号首先抵达巴巴多斯，随后还有尼维斯的登陆记录。1764年12月21日的船讯记载Quebec号自Anamaboe抵巴巴多斯。",
+        "exploitation_mechanism": "黄金海岸的堡垒与非洲地方商业网络、英商的资本及船运和巴巴多斯糖业形成强制人口迁运链。种植园主借奴役法限制人的自由和劳动，被奴役者承受离乡、家庭分离、转卖及强制劳动，同时以逃亡和互助争取自由。",
+        "endpoint_confidence": "历史购人及抵达区域有多船证据；外海图形锚点是现代区域参考，岛内港口未细分者不赋泊位，非洲购人地并非人的出生地。",
+        "endpoint_labels": [
+          "黄金海岸外海",
+          "巴巴多斯岛外海"
+        ],
+        "year": 1675,
+        "start_year": 1675,
+        "end_year": 1714,
+        "valid_years": [
+          1675,
+          1680,
+          1697,
+          1698,
+          1708,
+          1714
+        ],
+        "coords": [
+          [
+            4.8,
+            -1.3
+          ],
+          [
+            13.2,
+            -59.25
+          ]
+        ],
+        "segments": [
+          [
+            [
+              4.8,
+              -1.3
+            ],
+            [
+              3.5,
+              -5
+            ],
+            [
+              4,
+              -15
+            ],
+            [
+              7,
+              -30
+            ],
+            [
+              10,
+              -45
+            ],
+            [
+              12.8,
+              -55
+            ],
+            [
+              13.2,
+              -59.25
+            ]
+          ]
+        ],
+        "gap_notes": [],
+        "source_ids": [
+          "LR08-SV-9688",
+          "LR08-SV-20001",
+          "LR08-SV-21505",
+          "LR08-SV-16002",
+          "LR08-SV-20356",
+          "LR08-SV-9764",
+          "LR08-SV-78901",
+          "LR08-MM12-Q",
+          "LR08-SV-METHOD",
+          "LR08-GEO-COAST",
+          "LR08-GEO-CAPECOAST",
+          "LR08-GEO-BARBADOS"
+        ],
+        "observations": [
+          {
+            "year": 1675,
+            "vessel": "Prosperous",
+            "source_id": "LR08-SV-9688",
+            "locator": "SV 9688｜Cape Coast Castle → Barbados, unspecified；1675-11-01抵达；起航 1674-11"
+          },
+          {
+            "year": 1680,
+            "vessel": "Mary",
+            "source_id": "LR08-SV-20001",
+            "locator": "SV 20001｜Cape Coast Castle → Barbados, unspecified；1680-01-03抵达；起航 1679-05-06"
+          },
+          {
+            "year": 1697,
+            "vessel": "Restore/Prosper",
+            "source_id": "LR08-SV-21505",
+            "locator": "SV 21505｜Gold Coast, unspecified → Barbados, unspecified；1697-11-13抵达；起航 1696-11-29"
+          },
+          {
+            "year": 1698,
+            "vessel": "Betty of Exon",
+            "source_id": "LR08-SV-16002",
+            "locator": "SV 16002｜Gold Coast, unspecified → Barbados, unspecified；1698-11-15抵达；起航 1698-02-10"
+          },
+          {
+            "year": 1708,
+            "vessel": "Marseille Merchant",
+            "source_id": "LR08-SV-20356",
+            "locator": "SV 20356｜Gold Coast, unspecified → Barbados, unspecified；1708-11-15抵达；起航 1708-01-15"
+          },
+          {
+            "year": 1708,
+            "vessel": "Elizabeth",
+            "source_id": "LR08-SV-9764",
+            "locator": "SV 9764｜Cape Coast Castle → Barbados, unspecified；1708-11-13抵达；另有登陆地 Nevis"
+          },
+          {
+            "year": 1714,
+            "vessel": "Good Hope Gally",
+            "source_id": "LR08-SV-78901",
+            "locator": "SV 78901｜Gold Coast, unspecified → Barbados, unspecified；1714-10-26抵达；起航 1714-02-14"
+          }
+        ],
+        "related_event_ids": [],
+        "story_links": [
+          {
+            "story_id": "E6-T07-BARBADOS",
+            "section_id": "lasting-structure",
+            "year": 1680
+          }
+        ]
+      },
+      {
+        "id": "LR09",
+        "route_scope": "long-running",
+        "publication_review": "not_submitted",
+        "category": "voyage",
+        "travel_mode": "sea",
+        "route_kind": "documented-endpoints-connection",
+        "dash_only": true,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "position_is_historical_survey": false,
+        "historical_control_boundary_verified": false,
+        "no_intermediate_stops_implied": true,
+        "geometry_status": "continuous_inferred_trade_corridor",
+        "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+        "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+        "cartographic_note": "Modern offshore regional cue endpoints and continuous inferred sea-only geometry; no historical ship position, intermediate stop, direction at a bend, specific island port or historical navigation channel asserted. GSHHS intermediate and repository Natural Earth 110m independently gate every edge.",
+        "name": "跨大西洋奴隶贩运走廊｜比夫拉湾 → 牙买加",
+        "date_label": "有据抵达年份：1700、1705、1744、1800年",
+        "note": "1699年出航的Samuel and Margaret号于1700年7月9日抵牙买加，购人地记为New Calabar；Dolphin号于1705年、Pardoe号于1744年、Bacchus号于1800年由卡拉巴尔贸易区抵牙买加。Pardoe的首次登陆地为Kingston，Bacchus为Montego Bay。布里斯托尔馆藏的Indian Queen、King David与Levant也记录了卡拉巴尔地区向牙买加强制迁运与出售被奴役者的贸易。",
+        "exploitation_mechanism": "英国商人通过沿海交易和跨洋贩运向牙买加种植园提供被奴役的劳动力。殖民法律与庄园强制劳动相互支撑；岛内马龙社群和逃亡者持续争取自主。Old Calabar、New Calabar及其他比夫拉湾贸易区各有地方社会与商业关系。",
+        "endpoint_confidence": "历史购人及抵达区域有多船证据；外海图形锚点是现代区域参考，岛内港口未细分者不赋泊位，非洲购人地并非人的出生地。",
+        "endpoint_labels": [
+          "比夫拉湾外海",
+          "牙买加岛外海"
+        ],
+        "year": 1700,
+        "start_year": 1700,
+        "end_year": 1800,
+        "valid_years": [
+          1700,
+          1705,
+          1744,
+          1800
+        ],
+        "coords": [
+          [
+            3.7,
+            7.1
+          ],
+          [
+            17.55,
+            -76.8
+          ]
+        ],
+        "segments": [
+          [
+            [
+              3.7,
+              7.1
+            ],
+            [
+              3.1,
+              4
+            ],
+            [
+              2.8,
+              -1
+            ],
+            [
+              3.4,
+              -8
+            ],
+            [
+              5,
+              -20
+            ],
+            [
+              9,
+              -40
+            ],
+            [
+              12,
+              -55
+            ],
+            [
+              14,
+              -60
+            ],
+            [
+              15,
+              -63
+            ],
+            [
+              16,
+              -68
+            ],
+            [
+              17,
+              -73
+            ],
+            [
+              17.55,
+              -76.8
+            ]
+          ]
+        ],
+        "gap_notes": [],
+        "source_ids": [
+          "LR09-SV-20188",
+          "LR09-SV-21183",
+          "LR09-SV-90128",
+          "LR09-SV-80405",
+          "LR09-BR48",
+          "LR09-BR19",
+          "LR09-BR203",
+          "LR09-SV-METHOD",
+          "LR09-GEO-COAST",
+          "LR09-GEO-ELEM",
+          "LR09-GEO-JAMAICA"
+        ],
+        "observations": [
+          {
+            "year": 1700,
+            "vessel": "Samuel and Margaret",
+            "source_id": "LR09-SV-20188",
+            "locator": "SV 20188｜New Calabar → Jamaica, unspecified；1700-07-09抵达；起航 1699-11-29"
+          },
+          {
+            "year": 1705,
+            "vessel": "Dolphin",
+            "source_id": "LR09-SV-21183",
+            "locator": "SV 21183｜Calabar → Jamaica, unspecified；1705-11-07抵达；起航 1704-11-12"
+          },
+          {
+            "year": 1744,
+            "vessel": "Pardoe",
+            "source_id": "LR09-SV-90128",
+            "locator": "SV 90128｜Calabar → Kingston；1744-11-16抵达；起航 1744"
+          },
+          {
+            "year": 1800,
+            "vessel": "Bacchus",
+            "source_id": "LR09-SV-80405",
+            "locator": "SV 80405｜Calabar → Montego Bay；1800-04-27抵达；起航 1799-09-07"
+          }
+        ],
+        "related_event_ids": [],
+        "story_links": [
+          {
+            "story_id": "E6-T08",
+            "section_id": "law-1696",
+            "year": 1700
+          }
+        ]
+      },
+      {
+        "id": "LR05",
+        "route_scope": "long-running",
+        "publication_review": "not_submitted",
+        "category": "voyage",
+        "travel_mode": "sea",
+        "route_kind": "documented-endpoints-connection",
+        "dash_only": true,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "position_is_historical_survey": false,
+        "historical_control_boundary_verified": false,
+        "no_intermediate_stops_implied": true,
+        "geometry_status": "continuous_inferred_trade_corridor",
+        "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+        "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+        "cartographic_note": "Continuous inferred water-only geometry using offshore regional cues; no observed ship position, intermediate call or historically surveyed channel. Independent local GSHHS and Natural Earth country lowres precheck: zero overlap. Repository masks separately required. Separate regional offshore display cue for the combined candidate; original evidence regions and all observations unchanged.",
+        "name": "跨大西洋奴隶贩运走廊｜布里斯托尔 → 比夫拉湾",
+        "date_label": "有据出航年份：1750、1768年",
+        "note": "Black Prince号1750年3月13日自布里斯托尔出航，Venus号1768年10月17日出航。两艘船均有卡拉巴尔购人与圣基茨登陆记录。1774年Africa号自布里斯托尔至新卡拉巴尔，随后将被奴役者运往圣基茨出售；Kitty号也有同类馆藏记录。",
+        "exploitation_mechanism": "1698年开放非洲贸易后，布里斯托尔商人通过船舶投资、货物交换和沿海交易参与人口贩运。非洲地方商人与政治权威掌握各自的贸易关系，被俘和被出售的人则遭受强制迁离、家庭分离及跨海奴役。",
+        "endpoint_confidence": "出航港及非洲购人区域见多船记录；出航港为数据库IMP字段，具体海域锚点为现代外海参考。",
+        "endpoint_labels": [
+          "布里斯托尔湾",
+          "比夫拉湾"
+        ],
+        "year": 1750,
+        "start_year": 1750,
+        "end_year": 1768,
+        "valid_years": [
+          1750,
+          1768
+        ],
+        "coords": [
+          [
+            51.35,
+            -4.6
+          ],
+          [
+            3.6,
+            6.5
+          ]
+        ],
+        "segments": [
+          [
+            [
+              51.35,
+              -4.6
+            ],
+            [
+              51.35,
+              -5.6
+            ],
+            [
+              50,
+              -7.4
+            ],
+            [
+              46,
+              -11
+            ],
+            [
+              39,
+              -15
+            ],
+            [
+              30,
+              -19
+            ],
+            [
+              20,
+              -21
+            ],
+            [
+              12,
+              -19
+            ],
+            [
+              5,
+              -13
+            ],
+            [
+              2,
+              -5
+            ],
+            [
+              2.5,
+              3.5
+            ],
+            [
+              3.6,
+              6.5
+            ]
+          ]
+        ],
+        "gap_notes": [],
+        "source_ids": [
+          "LR05-SV-17258",
+          "LR05-SV-17713",
+          "LR05-BR95",
+          "LR05-BR247",
+          "LR05-BR180",
+          "LR05-GEO-COAST"
+        ],
+        "observations": [
+          {
+            "year": 1750,
+            "vessel": "Black Prince",
+            "source_id": "LR05-SV-17258",
+            "locator": "SV 17258｜出航 1750-03-13；购人地 Calabar；抵达 1750-10-15 St. Kitts, port unspecified"
+          },
+          {
+            "year": 1768,
+            "vessel": "Venus",
+            "source_id": "LR05-SV-17713",
+            "locator": "SV 17713｜出航 1768-10-17；购人地 Calabar；抵达 1769-10-15 St. Kitts, port unspecified"
+          }
+        ],
+        "related_event_ids": [],
+        "story_links": [
+          {
+            "story_id": "E6-T13",
+            "section_id": "1698",
+            "year": 1750
+          }
+        ]
+      },
+      {
+        "id": "LR06",
+        "route_scope": "long-running",
+        "publication_review": "not_submitted",
+        "category": "voyage",
+        "travel_mode": "sea",
+        "route_kind": "documented-endpoints-connection",
+        "dash_only": true,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "position_is_historical_survey": false,
+        "historical_control_boundary_verified": false,
+        "no_intermediate_stops_implied": true,
+        "geometry_status": "continuous_inferred_trade_corridor",
+        "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+        "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+        "cartographic_note": "Continuous inferred water-only geometry using offshore regional cues; no observed ship position, intermediate call or historically surveyed channel. Independent local GSHHS and Natural Earth country lowres precheck: zero overlap. Repository masks separately required.",
+        "name": "跨大西洋奴隶贩运走廊｜利物浦 → 比夫拉湾",
+        "date_label": "有据出航年份：1744、1776、1799年",
+        "note": "Pardoe号于1744年自利物浦出航，在卡拉巴尔贸易后于11月16日抵达金斯敦。Bacchus号于1799年9月7日出航，在卡拉巴尔购人，1800年4月27日抵达蒙特哥贝。Huntington馆藏的William Davenport公司1777—1784年账簿还记录利物浦、老卡拉巴尔等地之间的贸易。 1776年Badger号船长Peter Potter的书信记载自利物浦出航及同年在Cameroons的实际交易。",
+        "exploitation_mechanism": "利物浦商人组织航船、资本、货物和销售网络，依靠比夫拉湾沿岸的贸易伙伴取得被奴役者并运往美洲。沿岸商人与被迫出售的人利益各异，强制离乡与种植园劳动将贸易成本转嫁给被贩运者。",
+        "endpoint_confidence": "出航港及非洲购人区域见多船记录；Pardoe、Bacchus出航港为数据库IMP字段，Badger出航港和实际非洲在场见船长书信转录；具体海域锚点为现代外海参考。",
+        "endpoint_labels": [
+          "利物浦湾",
+          "比夫拉湾"
+        ],
+        "year": 1744,
+        "start_year": 1744,
+        "end_year": 1799,
+        "valid_years": [
+          1744,
+          1776,
+          1799
+        ],
+        "coords": [
+          [
+            53.6,
+            -3.7
+          ],
+          [
+            3.6,
+            7.4
+          ]
+        ],
+        "segments": [
+          [
+            [
+              53.6,
+              -3.7
+            ],
+            [
+              53.7,
+              -5
+            ],
+            [
+              52.1,
+              -5.8
+            ],
+            [
+              50.2,
+              -8
+            ],
+            [
+              45,
+              -12
+            ],
+            [
+              38,
+              -16
+            ],
+            [
+              29,
+              -20
+            ],
+            [
+              19,
+              -22
+            ],
+            [
+              11,
+              -20
+            ],
+            [
+              4,
+              -14
+            ],
+            [
+              1,
+              -6
+            ],
+            [
+              1.7,
+              3.5
+            ],
+            [
+              3.6,
+              7.4
+            ]
+          ]
+        ],
+        "gap_notes": [],
+        "source_ids": [
+          "LR06-SV-90128",
+          "LR06-SV-80405",
+          "LR06-NMAAHC-FOX",
+          "LR06-RMG-MOLLY",
+          "LR06-HUNT",
+          "LR06-GEO-COAST",
+          "LR06-DAV-BADGER-1776"
+        ],
+        "observations": [
+          {
+            "year": 1744,
+            "vessel": "Pardoe",
+            "source_id": "LR06-SV-90128",
+            "locator": "SV 90128｜出航 1744；购人地 Calabar；抵达 1744-11-16 Kingston"
+          },
+          {
+            "year": 1776,
+            "vessel": "Badger",
+            "source_id": "LR06-DAV-BADGER-1776",
+            "locator": "D/DAV/10/1/1–3｜1776自利物浦出航；1776-10-15在Cameroons报告实际交易；非洲首次抵达日未定；1777美洲航段"
+          },
+          {
+            "year": 1799,
+            "vessel": "Bacchus",
+            "source_id": "LR06-SV-80405",
+            "locator": "SV 80405｜出航 1799-09-07；购人地 Calabar；抵达 1800-04-27 Montego Bay"
+          }
+        ],
+        "related_event_ids": [],
+        "story_links": [
+          {
+            "story_id": "E6-T11-VOYAGES",
+            "section_id": "coasts",
+            "year": 1744
+          }
+        ]
+      },
+      {
+        "id": "LR07",
+        "route_scope": "long-running",
+        "publication_review": "not_submitted",
+        "category": "voyage",
+        "travel_mode": "sea",
+        "route_kind": "documented-endpoints-connection",
+        "dash_only": true,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "position_is_historical_survey": false,
+        "historical_control_boundary_verified": false,
+        "no_intermediate_stops_implied": true,
+        "geometry_status": "continuous_inferred_trade_corridor",
+        "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+        "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+        "cartographic_note": "Continuous inferred water-only geometry using offshore regional cues; no observed ship position, intermediate call or historically surveyed channel. Independent local GSHHS and Natural Earth country lowres precheck: zero overlap. Repository masks separately required. Separate regional offshore display cue for the combined candidate; original evidence regions and all observations unchanged.",
+        "name": "跨大西洋奴隶贩运走廊｜伦敦 → 黄金海岸",
+        "date_label": "有据出航年份：1708、1714年",
+        "note": "Marseille Merchant号1708年1月15日从伦敦出航，9月7日离开非洲；Good Hope Gally号1714年2月14日出航，4月22日有登船日期记录。两艘船的购人区域均记为黄金海岸，此后均抵达巴巴多斯。1708年贸易与种植园委员会关于皇家非洲公司的报告现藏格林尼治国家海事博物馆。",
+        "exploitation_mechanism": "伦敦商业资本与沿岸堡垒、地方贸易伙伴及美洲买主相连。英国商人通过货物交换取得被奴役者，地方政治权威参与商路与贸易条件的谈判，遭俘和被出售的人被迫脱离亲属与原有生活。",
+        "endpoint_confidence": "出航港及非洲购人区域见多船记录；出航港为数据库IMP字段，具体海域锚点为现代外海参考。",
+        "endpoint_labels": [
+          "泰晤士河口外海",
+          "黄金海岸外海"
+        ],
+        "year": 1708,
+        "start_year": 1708,
+        "end_year": 1714,
+        "valid_years": [
+          1708,
+          1714
+        ],
+        "coords": [
+          [
+            51.55,
+            1.8
+          ],
+          [
+            4.6,
+            -1.9
+          ]
+        ],
+        "segments": [
+          [
+            [
+              51.55,
+              1.8
+            ],
+            [
+              51.05,
+              1.65
+            ],
+            [
+              50.6,
+              0.5
+            ],
+            [
+              50.1,
+              -2
+            ],
+            [
+              49.7,
+              -4.5
+            ],
+            [
+              48.7,
+              -6.5
+            ],
+            [
+              45,
+              -10
+            ],
+            [
+              38,
+              -14
+            ],
+            [
+              29,
+              -21
+            ],
+            [
+              19,
+              -22
+            ],
+            [
+              11,
+              -18
+            ],
+            [
+              5,
+              -12
+            ],
+            [
+              3,
+              -5.5
+            ],
+            [
+              4.6,
+              -1.9
+            ]
+          ]
+        ],
+        "gap_notes": [],
+        "source_ids": [
+          "LR07-SV-20356",
+          "LR07-SV-78901",
+          "LR07-RMG1708",
+          "LR07-TNA",
+          "LR07-GEO-COAST"
+        ],
+        "observations": [
+          {
+            "year": 1708,
+            "vessel": "Marseille Merchant",
+            "source_id": "LR07-SV-20356",
+            "locator": "SV 20356｜出航 1708-01-15；购人地 Gold Coast, unspecified；离非洲 1708-09-07；抵达 1708-11-15 Barbados, unspecified"
+          },
+          {
+            "year": 1714,
+            "vessel": "Good Hope Gally",
+            "source_id": "LR07-SV-78901",
+            "locator": "SV 78901｜出航 1714-02-14；购人地 Gold Coast, unspecified；离非洲 1714-09-02；登船日期 1714-04-22；抵达 1714-10-26 Barbados, unspecified"
+          }
+        ],
+        "related_event_ids": [],
+        "story_links": [
+          {
+            "story_id": "E6-T13",
+            "section_id": "local-rulers",
+            "year": 1708
+          }
+        ]
+      }
+    ]
+  },
+  "article_deltas": [
+    {
+      "route_id": "LR10",
+      "story_id": "E6-T07-LEEWARD",
+      "article_file": "data/stories/serial/e6-t07-leeward-kalinago-colonial-wars.json",
+      "section_id": "law-and-resistance",
+      "append_paragraphs": [
+        "进入18世纪后，圣基茨的种植园奴役制度延续。Black Prince号于1750年10月15日、Venus号于1769年10月15日抵达圣基茨，两船的购人地均记为Calabar。Royal Briton号1763年11月10日从布里斯托尔启航，先后在黄金海岸Anomabu和比夫拉湾New Calabar购入被奴役者，1764年11月12日抵岛。1765年1月22日《劳合船讯》报道该船从New Calabar抵圣基茨。",
+        "布里斯托尔船员册还记载Kitty号和Africa号经New Calabar前往圣基茨的贩运活动。非洲沿岸的人口买卖与加勒比种植园相连，奴役者通过土地占有、强制劳动与法律管制维持生产。此前17世纪背风群岛的法律已将被奴役者纳入财产和刑罚制度，而逃亡、互助与跨岛移动是被奴役者争取自由的方式。"
+      ],
+      "append_sources": [
+        {
+          "id": "LR10-SV-17258",
+          "label": "SlaveVoyages｜17258 Black Prince",
+          "url": "https://www.slavevoyages.org/voyage/17258",
+          "access": "购人地：Calabar；抵达：1750-10-15，St. Kitts, port unspecified。"
+        },
+        {
+          "id": "LR10-SV-17563",
+          "label": "SlaveVoyages｜17563 Royal Briton",
+          "url": "https://www.slavevoyages.org/voyage/17563",
+          "access": "购人地：Anomabu; New Calabar；抵达：1764-11-12，St. Kitts, port unspecified；报道日期 1765-01-22。"
+        },
+        {
+          "id": "LR10-SV-17713",
+          "label": "SlaveVoyages｜17713 Venus",
+          "url": "https://www.slavevoyages.org/voyage/17713",
+          "access": "购人地：Calabar；抵达：1769-10-15，St. Kitts, port unspecified。"
+        },
+        {
+          "id": "LR10-BR95",
+          "label": "PortCities Bristol｜Venus Society of Merchant Venturers muster roll 95",
+          "url": "https://discoveringbristol.org.uk/browse/slavery/P780/",
+          "access": "Venus船员册95号，1768年起航，非洲与圣基茨航行。"
+        },
+        {
+          "id": "LR10-BR141",
+          "label": "PortCities Bristol｜Royal Briton Society of Merchant Venturers muster roll 141",
+          "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll211",
+          "access": "Royal Briton船员册141号，1763年起航，Anamaboe与圣基茨。"
+        },
+        {
+          "id": "LR10-MM12-RB",
+          "label": "Mariners’ Museum｜Royal Briton Lloyd's List transcription p.12",
+          "url": "https://catalogs.marinersmuseum.org/media/Media/00001/slaveslloyd00635822369288688217.pdf#page=12",
+          "access": "1765年1月22日船讯报道Royal Briton自New Calabar抵圣基茨。"
+        },
+        {
+          "id": "LR10-BR180",
+          "label": "PortCities Bristol｜Kitty Society of Merchant Venturers muster roll 180",
+          "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll351",
+          "access": "Kitty船员册180号，记录New Calabar至圣基茨。"
+        },
+        {
+          "id": "LR10-BR247",
+          "label": "PortCities Bristol｜Africa Society of Merchant Venturers muster roll 247",
+          "url": "https://www.discoveringbristol.org.uk/browse/slavery/mustor-roll52",
+          "access": "Africa船员册247号，记录New Calabar至圣基茨并出售被奴役者。"
+        },
+        {
+          "id": "LR10-MM11-C",
+          "label": "Mariners’ Museum｜Cato Lloyd's List transcription p.11",
+          "url": "https://catalogs.marinersmuseum.org/media/Media/00001/slaveslloyd00635822369288688217.pdf#page=11",
+          "access": "1764年7月27日船讯报道Cato自Old Calabar抵圣基茨，随后驶往牙买加。"
+        },
+        {
+          "id": "LR10-MM11-M",
+          "label": "Mariners’ Museum｜Molly Lloyd's List transcription p.11",
+          "url": "https://catalogs.marinersmuseum.org/media/Media/00001/slaveslloyd00635822369288688217.pdf#page=11",
+          "access": "1764年10月2日船讯报道Molly自Bonny抵圣基茨。"
+        }
+      ],
+      "append_source_keys": [
+        "LR10-SV-17258",
+        "LR10-SV-17563",
+        "LR10-SV-17713",
+        "LR10-BR95",
+        "LR10-BR141",
+        "LR10-MM12-RB",
+        "LR10-BR180",
+        "LR10-BR247",
+        "LR10-MM11-C",
+        "LR10-MM11-M"
+      ],
+      "append_claim": {
+        "claim_id": "EDITOR104-LR10-FOLLOWUP",
+        "section_id": "law-and-resistance",
+        "source_keys": [
+          "LR10-SV-17258",
+          "LR10-SV-17563",
+          "LR10-SV-17713",
+          "LR10-BR95",
+          "LR10-BR141",
+          "LR10-MM12-RB",
+          "LR10-BR180",
+          "LR10-BR247",
+          "LR10-MM11-C",
+          "LR10-MM11-M"
+        ],
+        "original_document_page": "SlaveVoyages individual records and linked institutional evidence: 17258, 17563, 17713; BR95, BR141, MM12-RB, BR180, BR247, MM11-C, MM11-M",
+        "verification_depth": "individual_database_records_and_institutional_catalogues_checked; original manuscript folios not all read",
+        "assertion_type": "recurring_forced_migration_and_later_institutional_context",
+        "claim_summary": "跨大西洋奴隶贩运走廊｜比夫拉湾 → 圣基茨，按实际抵达年记录，后续航次作制度延续。",
+        "conflicting_evidence_or_limits": "三条SV记录三抵达年。Royal Briton同一航次SV17563、BR141目录、Mariners Museum印页12转录截图互证，1764登陆与1765报道分列；Anomabu/New Calabar混合购人，不能把整船归比夫拉湾。Venus BR95只互证航期与目的岛，非洲点靠SV。Kitty/Africa未定登陆日期；Africa旧R02保留，不算第二次船。未定Basseterre。",
+        "publication_approval": false
+      },
+      "ordinary_story_year": 1694,
+      "ordinary_story_event": "1690S-E022",
+      "baseline_blob": "62e62bda0ddd5614c6e346bb6ae9a6f62dbcfcce"
+    },
+    {
+      "route_id": "LR08",
+      "story_id": "E6-T07-BARBADOS",
+      "article_file": "data/stories/serial/e6-t07-barbados.json",
+      "baseline_blob": "bd36edf7db2e5652fa520b25683f5aa219c22729",
+      "section_id": "lasting-structure",
+      "append_paragraphs": [
+        "皇家非洲公司投资的Prosperous号于1675年11月1日、Mary号于1680年1月3日抵达巴巴多斯，两艘船的购人地均记作黄金海岸的海岸角堡。欧洲商人的沿岸交易、跨洋贩运和岛上糖业由此形成相互联系的强制劳动供应链。",
+        "1692年之后，这一贸易关系继续存在。Restore/Prosper、Betty of Exon分别在1697、1698年抵岛；1708年Marseille Merchant与Elizabeth、1714年Good Hope Gally也有黄金海岸购人与巴巴多斯首次抵达记录，Elizabeth随后还有尼维斯的登陆记录。1764年12月21日《劳合船讯》报道Quebec号自Anamaboe抵巴巴多斯。这些后续记录揭示了17世纪形成的种植园制度与长期跨洋贩运的联系。"
+      ],
+      "append_sources": [
+        {
+          "id": "LR08-SV-9688",
+          "label": "SlaveVoyages｜9688 Prosperous",
+          "url": "https://www.slavevoyages.org/voyage/9688",
+          "access": "购人地：Cape Coast Castle；抵达：1675-11-01，Barbados, unspecified。"
+        },
+        {
+          "id": "LR08-SV-20001",
+          "label": "SlaveVoyages｜20001 Mary",
+          "url": "https://www.slavevoyages.org/voyage/20001",
+          "access": "购人地：Cape Coast Castle；抵达：1680-01-03，Barbados, unspecified。"
+        },
+        {
+          "id": "LR08-SV-21505",
+          "label": "SlaveVoyages｜21505 Restore/Prosper",
+          "url": "https://www.slavevoyages.org/voyage/21505",
+          "access": "购人地：Gold Coast, unspecified；抵达：1697-11-13，Barbados, unspecified。"
+        },
+        {
+          "id": "LR08-SV-16002",
+          "label": "SlaveVoyages｜16002 Betty of Exon",
+          "url": "https://www.slavevoyages.org/voyage/16002",
+          "access": "购人地：Gold Coast, unspecified；抵达：1698-11-15，Barbados, unspecified。"
+        },
+        {
+          "id": "LR08-SV-20356",
+          "label": "SlaveVoyages｜20356 Marseille Merchant",
+          "url": "https://www.slavevoyages.org/voyage/20356",
+          "access": "购人地：Gold Coast, unspecified；抵达：1708-11-15，Barbados, unspecified。"
+        },
+        {
+          "id": "LR08-SV-9764",
+          "label": "SlaveVoyages｜9764 Elizabeth",
+          "url": "https://www.slavevoyages.org/voyage/9764",
+          "access": "购人地：Cape Coast Castle；抵达：1708-11-13，Barbados, unspecified；另有登陆地 Nevis。"
+        },
+        {
+          "id": "LR08-SV-78901",
+          "label": "SlaveVoyages｜78901 Good Hope Gally",
+          "url": "https://www.slavevoyages.org/voyage/78901",
+          "access": "购人地：Gold Coast, unspecified；抵达：1714-10-26，Barbados, unspecified。"
+        },
+        {
+          "id": "LR08-MM12-Q",
+          "label": "Mariners’ Museum｜Quebec Lloyd's List transcription p.12",
+          "url": "https://catalogs.marinersmuseum.org/media/Media/00001/slaveslloyd00635822369288688217.pdf#page=12",
+          "access": "1764年12月21日船讯报道Quebec号自Anamaboe抵巴巴多斯。"
+        }
+      ],
+      "append_source_keys": [
+        "LR08-SV-9688",
+        "LR08-SV-20001",
+        "LR08-SV-21505",
+        "LR08-SV-16002",
+        "LR08-SV-20356",
+        "LR08-SV-9764",
+        "LR08-SV-78901",
+        "LR08-MM12-Q"
+      ],
+      "append_claim": {
+        "claim_id": "EDITOR94-LR08-FOLLOWUP",
+        "section_id": "lasting-structure",
+        "source_keys": [
+          "LR08-SV-9688",
+          "LR08-SV-20001",
+          "LR08-SV-21505",
+          "LR08-SV-16002",
+          "LR08-SV-20356",
+          "LR08-SV-9764",
+          "LR08-SV-78901",
+          "LR08-MM12-Q"
+        ],
+        "original_document_page": "SlaveVoyages individual records and linked institutional evidence: 9688, 20001, 21505, 16002, 20356, 9764, 78901; MM12-Q",
+        "verification_depth": "individual_database_records_and_institutional_catalogues_checked; original manuscript folios not all read",
+        "assertion_type": "recurring_forced_migration_and_later_institutional_context",
+        "claim_summary": "跨大西洋奴隶贩运走廊｜黄金海岸 → 巴巴多斯，按实际抵达年记录，后续航次作制度延续。",
+        "conflicting_evidence_or_limits": "七个SV航次跨六个确切抵达年。Quebec报讯仅作独立关系佐证，未配SV ID且报告日期不是确切抵达日期，1764不加入地图年份。Elizabeth多登陆地，不能将整船人数归为巴巴多斯。原CO/T70账簿逐船卷页待追。",
+        "publication_approval": false
+      },
+      "ordinary_story_year": 1692,
+      "ordinary_story_event": "1690S-E016",
+      "upstream_baseline_blob": "df62876ff582ed353308a380f208d3bfc19a0142"
+    },
+    {
+      "route_id": "LR09",
+      "story_id": "E6-T08",
+      "article_file": "data/stories/serial/e6-t08-jamaica-conquest-maroons.json",
+      "baseline_blob": "52c5c4cd1c32d3e2ce9850e6f4ff013a0568d4a2",
+      "section_id": "law-1696",
+      "append_paragraphs": [
+        "1696年奴役治理法颁布后，英国商人继续从非洲海岸向牙买加输入被奴役者。Samuel and Margaret号1699年出航，1700年7月9日抵岛，购人地为New Calabar；Dolphin号1704年出航，1705年11月7日抵牙买加。1744年Pardoe号抵Kingston，1799年出航的Bacchus号于1800年4月27日抵Montego Bay，三艘后者的购人地均记作Calabar。",
+        "布里斯托尔船员册保存的Indian Queen、King David和Levant航次也记录了Old Calabar或New Calabar的贸易以及在牙买加出售被奴役者的活动。跨海贩运为种植园扩张提供强制劳动力，奴役法又限制被迫迁来的人离开庄园。逃亡者、马龙社群及其他岛内居民有各自的历史和行动。"
+      ],
+      "append_sources": [
+        {
+          "id": "LR09-SV-20188",
+          "label": "SlaveVoyages｜20188 Samuel and Margaret",
+          "url": "https://www.slavevoyages.org/voyage/20188",
+          "access": "购人地：New Calabar；抵达：1700-07-09，Jamaica, unspecified。"
+        },
+        {
+          "id": "LR09-SV-21183",
+          "label": "SlaveVoyages｜21183 Dolphin",
+          "url": "https://www.slavevoyages.org/voyage/21183",
+          "access": "购人地：Calabar；抵达：1705-11-07，Jamaica, unspecified。"
+        },
+        {
+          "id": "LR09-SV-90128",
+          "label": "SlaveVoyages｜90128 Pardoe",
+          "url": "https://www.slavevoyages.org/voyage/90128",
+          "access": "购人地：Calabar；抵达：1744-11-16，Kingston。"
+        },
+        {
+          "id": "LR09-SV-80405",
+          "label": "SlaveVoyages｜80405 Bacchus",
+          "url": "https://www.slavevoyages.org/voyage/80405",
+          "access": "购人地：Calabar；抵达：1800-04-27，Montego Bay。"
+        },
+        {
+          "id": "LR09-BR48",
+          "label": "PortCities Bristol｜Indian Queen Society of Merchant Venturers muster roll 48",
+          "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll491",
+          "access": "Indian Queen船员册，记录Old Calabar贸易与牙买加出售。"
+        },
+        {
+          "id": "LR09-BR19",
+          "label": "PortCities Bristol｜King David Society of Merchant Venturers muster roll 19",
+          "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll308",
+          "access": "King David船员册，记录Old Calabar贸易与牙买加出售。"
+        },
+        {
+          "id": "LR09-BR203",
+          "label": "PortCities Bristol｜Levant Society of Merchant Venturers muster roll 203",
+          "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll234",
+          "access": "Levant船员册，记录New Calabar贸易与牙买加出售。"
+        }
+      ],
+      "append_source_keys": [
+        "LR09-SV-20188",
+        "LR09-SV-21183",
+        "LR09-SV-90128",
+        "LR09-SV-80405",
+        "LR09-BR48",
+        "LR09-BR19",
+        "LR09-BR203"
+      ],
+      "append_claim": {
+        "claim_id": "EDITOR94-LR09-FOLLOWUP",
+        "section_id": "law-1696",
+        "source_keys": [
+          "LR09-SV-20188",
+          "LR09-SV-21183",
+          "LR09-SV-90128",
+          "LR09-SV-80405",
+          "LR09-BR48",
+          "LR09-BR19",
+          "LR09-BR203"
+        ],
+        "original_document_page": "SlaveVoyages individual records and linked institutional evidence: 20188, 21183, 90128, 80405; BR48, BR19, BR203",
+        "verification_depth": "individual_database_records_and_institutional_catalogues_checked; original manuscript folios not all read",
+        "assertion_type": "recurring_forced_migration_and_later_institutional_context",
+        "claim_summary": "跨大西洋奴隶贩运走廊｜比夫拉湾 → 牙买加，按实际抵达年记录，后续航次作制度延续。",
+        "conflicting_evidence_or_limits": "四个SV ID四个抵达年；Bacchus1799起航、1800抵达。Bristol三册独立支持关系，单件日期/集合账期不作登陆日；未匹配SV ID。Lyme IMP-only排除；Cato/Surprize赴Jamaica未证抵达不纳入；马龙身份不从航次推定。",
+        "publication_approval": false
+      },
+      "ordinary_story_year": 1696,
+      "ordinary_story_event": "1690S-E090",
+      "upstream_baseline_blob": "8c20fc901eed7ab47976b4c32549bd7da263ee68"
+    },
+    {
+      "route_id": "LR05",
+      "story_id": "E6-T13",
+      "article_file": "data/stories/serial/e6-t13-royal-african-company.json",
+      "baseline_blob": "b0621e13f013380d07ac8d7b5fa50a27403529f5",
+      "section_id": "1698",
+      "append_paragraphs": [
+        "十八世纪，布里斯托尔的商人继续参与比夫拉湾人口贩运。Black Prince号于1750年3月13日出航，Venus号于1768年10月17日出航；两艘船的购人地均记作Calabar，随后抵达圣基茨。布里斯托尔商人协会保存的Venus船员册还记录了该船的非洲及圣基茨航行。",
+        "该协会所藏1774年Africa号船员册记载了布里斯托尔至New Calabar的航行，以及在圣基茨出售被奴役者的后续行程。开放贸易使更多港口的商人进入人口买卖市场，沿海地方商业网络与加勒比种植园的需求由英国商船相连，被交易的人承担了强制离乡的代价。"
+      ],
+      "append_sources": [
+        {
+          "id": "LR05-SV-17258",
+          "label": "SlaveVoyages｜航次 17258｜Black Prince",
+          "url": "https://www.slavevoyages.org/voyage/17258",
+          "access": "出航 1750-03-13；购人地 Calabar；抵达 1750-10-15 St. Kitts, port unspecified；出航港 IMP，原档卷待对读。"
+        },
+        {
+          "id": "LR05-SV-17713",
+          "label": "SlaveVoyages｜航次 17713｜Venus",
+          "url": "https://www.slavevoyages.org/voyage/17713",
+          "access": "出航 1768-10-17；购人地 Calabar；抵达 1769-10-15 St. Kitts, port unspecified；出航港 IMP，原档卷待对读。"
+        },
+        {
+          "id": "LR05-BR95",
+          "label": "PortCities Bristol｜Venus｜Society of Merchant Venturers muster roll 95",
+          "url": "https://discoveringbristol.org.uk/browse/slavery/P780/",
+          "access": "Bristol–Africa–St Kitts–Bristol; African port unspecified; institutional_catalogue_text"
+        },
+        {
+          "id": "LR05-BR247",
+          "label": "PortCities Bristol｜Africa｜Society of Merchant Venturers muster roll 247",
+          "url": "https://www.discoveringbristol.org.uk/browse/slavery/mustor-roll52",
+          "access": "Bristol to New Calabar then sale on St Kitts; exact dates unknown; institutional_catalogue_text"
+        }
+      ],
+      "append_source_keys": [
+        "LR05-SV-17258",
+        "LR05-SV-17713",
+        "LR05-BR95",
+        "LR05-BR247"
+      ],
+      "append_claim": {
+        "claim_id": "EDITOR99-LR05-FOLLOWUP",
+        "section_id": "1698",
+        "source_keys": [
+          "LR05-SV-17258",
+          "LR05-SV-17713",
+          "LR05-BR95",
+          "LR05-BR247"
+        ],
+        "original_document_page": "SV 17258, 17713; institutional records in source keys",
+        "verification_depth": "indexed individual database records; independent catalogue crosscheck; original folios pending",
+        "assertion_type": "recurring_outbound_slave_trade_and_institutional_context",
+        "claim_summary": "布里斯托尔 → 比夫拉湾：离散出航年及制度延续。",
+        "conflicting_evidence_or_limits": "SV origin IMP; individual pages indexed, not full original folios. Venus catalogue independently confirms Bristol/Africa/St Kitts but not Calabar. Royal Briton mixed Anomabu/New Calabar excluded from direct-year set. Africa 1774 and Kitty 1766 corroborate independently but remain separate archive-only evidence; existing single voyage unchanged.",
+        "publication_approval": false
+      },
+      "ordinary_story_year": 1698,
+      "ordinary_story_event": "1690S-E057",
+      "upstream_baseline_blob": "b0621e13f013380d07ac8d7b5fa50a27403529f5"
+    },
+    {
+      "route_id": "LR06",
+      "story_id": "E6-T11-VOYAGES",
+      "article_file": "data/stories/serial/e6-t11-atlantic-slave-voyages-quant-resistance.json",
+      "baseline_blob": "0856e32778b2668b8b22b98336e0ee0f2b063a1b",
+      "section_id": "coasts",
+      "append_paragraphs": [
+        "十八世纪的利物浦商人进一步发展了比夫拉湾的奴隶贸易。Pardoe号于1744年出航，购人地记为Calabar，11月16日抵达牙买加金斯敦；Bacchus号于1799年9月7日出航，次年4月27日抵蒙特哥贝。其购人地同样记为Calabar。",
+        "William Davenport公司1777—1784年的航次账簿保存了利物浦、老卡拉巴尔及其他非洲和加勒比地点的贸易记录。商人的投资、沿海交易与美洲销售构成持续的人口贩运网络；地方政治领袖、中间商和遭俘者在这套网络中处于不同的权力位置。",
+        "1776年，Badger号船长Peter Potter在喀麦隆河地区写给William Davenport公司的书信，回述了自利物浦出航的经历，并报告实际进行的人口买卖。11月的后续书信显示，当地商人曾集体暂停交易并要求提高支付条件；被贩运者则处于这套强制交易的另一端。"
+      ],
+      "append_sources": [
+        {
+          "id": "LR06-SV-90128",
+          "label": "SlaveVoyages｜航次 90128｜Pardoe",
+          "url": "https://www.slavevoyages.org/voyage/90128",
+          "access": "出航 1744；购人地 Calabar；抵达 1744-11-16 Kingston；出航港 IMP，原档卷待对读。"
+        },
+        {
+          "id": "LR06-SV-80405",
+          "label": "SlaveVoyages｜航次 80405｜Bacchus",
+          "url": "https://www.slavevoyages.org/voyage/80405",
+          "access": "出航 1799-09-07；购人地 Calabar；抵达 1800-04-27 Montego Bay；出航港 IMP，原档卷待对读。"
+        },
+        {
+          "id": "LR06-HUNT",
+          "label": "The Huntington｜William Davenport & Co. account book, HM 82854",
+          "url": "https://www.huntington.org/collections/lib-msshm-82854",
+          "access": "1777–1784 multi-voyage account book catalogue; Liverpool, Old Calabar and other ports; individual folios not inspected."
+        },
+        {
+          "id": "LR06-DAV-BADGER-1776",
+          "label": "Davenport档案｜Badger号船长书信转录",
+          "url": "https://discovery.nationalarchives.gov.uk/download/GB%200136%20D-DAV",
+          "access": "馆藏目录内船长书信转录：1776-10-15、1776-11-22在Cameroons；1777-06-11后续书信。原件影像未阅。"
+        }
+      ],
+      "append_source_keys": [
+        "LR06-SV-90128",
+        "LR06-SV-80405",
+        "LR06-HUNT",
+        "LR06-DAV-BADGER-1776"
+      ],
+      "append_claim": {
+        "claim_id": "EDITOR99-LR06-FOLLOWUP",
+        "section_id": "coasts",
+        "source_keys": [
+          "LR06-SV-90128",
+          "LR06-SV-80405",
+          "LR06-HUNT",
+          "LR06-DAV-BADGER-1776"
+        ],
+        "original_document_page": "SV 90128, 80405; institutional records in source keys; D/DAV/10/1/1–3 catalogue appendix transcription",
+        "verification_depth": "indexed individual database records; independent catalogue crosscheck; original folios pending; Badger contemporary letter transcription, original images not inspected",
+        "assertion_type": "recurring_outbound_slave_trade_and_institutional_context",
+        "claim_summary": "利物浦 → 比夫拉湾：离散出航年及制度延续。",
+        "conflicting_evidence_or_limits": "SV origin IMP; Pardoe and Bacchus same-vessel original folios not read. Huntington HM 82854 catalogue is multi-voyage corroboration, not attribution to either ship. Fox Cameroon/Dominica distinct; Molly 1759 Bonny account not matched; Badger 1776 added as independent candidate observation, not same-voyage corroboration of the two SV records; exact African arrival day and SV ID unresolved. Other candidates held.",
+        "publication_approval": false
+      },
+      "ordinary_story_year": 1672,
+      "ordinary_story_event": "1670S-E007",
+      "upstream_baseline_blob": "5c06caca1e383eb13c84eb9d9c6f8f2abf5728a0"
+    },
+    {
+      "route_id": "LR07",
+      "story_id": "E6-T13",
+      "article_file": "data/stories/serial/e6-t13-royal-african-company.json",
+      "baseline_blob": "b0621e13f013380d07ac8d7b5fa50a27403529f5",
+      "section_id": "local-rulers",
+      "append_paragraphs": [
+        "黄金海岸与伦敦的贸易关系延续到十八世纪。Marseille Merchant号1708年1月15日出航，9月7日离开非洲；Good Hope Gally号1714年2月14日出航，4月22日有登船日期记录。两艘船均有黄金海岸购人与巴巴多斯登陆记录。",
+        "格林尼治国家海事博物馆收藏的1708年贸易与种植园委员会报告及皇家非洲公司向安妮女王的请愿副本，反映公司在贸易制度变动后仍向政府寻求支持。伦敦资本、黄金海岸地方贸易与加勒比种植园持续相连，被迫出售的人承担了人口买卖的代价。"
+      ],
+      "append_sources": [
+        {
+          "id": "LR07-SV-20356",
+          "label": "SlaveVoyages｜航次 20356｜Marseille Merchant",
+          "url": "https://www.slavevoyages.org/voyage/20356",
+          "access": "出航 1708-01-15；购人地 Gold Coast, unspecified；抵达 1708-11-15 Barbados, unspecified；出航港 IMP，原档卷待对读。"
+        },
+        {
+          "id": "LR07-SV-78901",
+          "label": "SlaveVoyages｜航次 78901｜Good Hope Gally",
+          "url": "https://www.slavevoyages.org/voyage/78901",
+          "access": "出航 1714-02-14；购人地 Gold Coast, unspecified；抵达 1714-10-26 Barbados, unspecified；出航港 IMP，原档卷待对读。"
+        },
+        {
+          "id": "LR07-RMG1708",
+          "label": "Royal Museums Greenwich｜Report on the Royal African Company, AML/A/5",
+          "url": "https://www.rmg.co.uk/collections/archive/rmgc-object-510597",
+          "access": "1708 institutional report catalogue, petition copy and covering letter; no vessel identification."
+        },
+        {
+          "id": "LR07-TNA",
+          "label": "The National Archives｜British transatlantic slave trade records",
+          "url": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/british-transatlantic-slave-trade-records/",
+          "access": "T70 company records; 1698–1713 duty and company infrastructure."
+        }
+      ],
+      "append_source_keys": [
+        "LR07-SV-20356",
+        "LR07-SV-78901",
+        "LR07-RMG1708",
+        "LR07-TNA"
+      ],
+      "append_claim": {
+        "claim_id": "EDITOR99-LR07-FOLLOWUP",
+        "section_id": "local-rulers",
+        "source_keys": [
+          "LR07-SV-20356",
+          "LR07-SV-78901",
+          "LR07-RMG1708",
+          "LR07-TNA"
+        ],
+        "original_document_page": "SV 20356, 78901; institutional records in source keys",
+        "verification_depth": "indexed individual database records; independent catalogue crosscheck; original folios pending",
+        "assertion_type": "recurring_outbound_slave_trade_and_institutional_context",
+        "claim_summary": "伦敦 → 黄金海岸：离散出航年及制度延续。",
+        "conflicting_evidence_or_limits": "SV origin IMP; original CO/T70/Chancery folios pending. RMG AML/A/5 1708 is institutional context, not a ship log. Restore/Prosper 1696 departed, 1697 Barbados arrival; African activity year unknown, excluded from displayed years.",
+        "publication_approval": false
+      },
+      "ordinary_story_year": 1672,
+      "ordinary_story_event": "1670S-E007",
+      "upstream_baseline_blob": "b0621e13f013380d07ac8d7b5fa50a27403529f5"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "id": "LR10",
+      "priority": "first_for_independent_review",
+      "research_window": [
+        1700,
+        1807
+      ],
+      "year_semantics": "actual dated first American arrival + recorded first landing place; discrete observations, no continuous operating years",
+      "voyage_records": [
+        {
+          "voyage_id": 17258,
+          "ship": "Black Prince",
+          "record_url": "https://www.slavevoyages.org/voyage/17258",
+          "departure_date_or_year": "1750-03-13",
+          "embarkation_place_recorded": "Calabar",
+          "first_landing_date": "1750-10-15",
+          "first_landing_place_recorded": "St. Kitts, port unspecified",
+          "source_series_as_listed": [
+            "Bristol trade compilation",
+            "Lloyd's List"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "Bristol"
+        },
+        {
+          "voyage_id": 17563,
+          "ship": "Royal Briton",
+          "record_url": "https://www.slavevoyages.org/voyage/17563",
+          "departure_date_or_year": "1763-11-10",
+          "embarkation_place_recorded": "Anomabu; New Calabar",
+          "first_landing_date": "1764-11-12",
+          "first_landing_place_recorded": "St. Kitts, port unspecified",
+          "source_series_as_listed": [
+            "Bristol trade compilation",
+            "Lloyd's List"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "Bristol",
+          "archive_ids": [
+            "BR141",
+            "MM12-RB"
+          ],
+          "mixed_embarkation": true,
+          "report_date": "1765-01-22"
+        },
+        {
+          "voyage_id": 17713,
+          "ship": "Venus",
+          "record_url": "https://www.slavevoyages.org/voyage/17713",
+          "departure_date_or_year": "1768-10-17",
+          "embarkation_place_recorded": "Calabar",
+          "first_landing_date": "1769-10-15",
+          "first_landing_place_recorded": "St. Kitts, port unspecified",
+          "source_series_as_listed": [
+            "Bristol trade compilation",
+            "Lloyd's List"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "Bristol",
+          "archive_ids": [
+            "BR95"
+          ]
+        }
+      ],
+      "archive_records": [
+        {
+          "id": "BR95",
+          "ship": "Venus",
+          "url": "https://discoveringbristol.org.uk/browse/slavery/P780/",
+          "archive_reference": "Society of Merchant Venturers muster roll 95",
+          "date_or_coverage": "1768-10",
+          "claim": "Bristol–Africa–St Kitts–Bristol; African port unspecified",
+          "access": "institutional_catalogue_text",
+          "matched_voyage_id": 17713
+        },
+        {
+          "id": "BR141",
+          "ship": "Royal Briton",
+          "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll211",
+          "archive_reference": "Society of Merchant Venturers muster roll 141",
+          "date_or_coverage": "1763–64",
+          "claim": "Anamaboe and St Kitts; catalogue does not establish second purchase port",
+          "access": "institutional_catalogue_text",
+          "matched_voyage_id": 17563
+        },
+        {
+          "id": "MM12-RB",
+          "ship": "Royal Briton",
+          "url": "https://catalogs.marinersmuseum.org/media/Media/00001/slaveslloyd00635822369288688217.pdf#page=12",
+          "archive_reference": "Lloyd's List transcription p.12",
+          "date_or_coverage": "1765-01-22 report",
+          "claim": "New Calabar to St Kitts arrived; late Watkins",
+          "access": "museum transcription page image read",
+          "matched_voyage_id": 17563
+        },
+        {
+          "id": "BR180",
+          "ship": "Kitty",
+          "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll351",
+          "archive_reference": "Society of Merchant Venturers muster roll 180",
+          "date_or_coverage": "1766 item",
+          "claim": "Bristol to New Calabar then St Kitts; exact landing date unknown",
+          "access": "institutional_catalogue_text",
+          "matched_voyage_id": null
+        },
+        {
+          "id": "BR247",
+          "ship": "Africa",
+          "url": "https://www.discoveringbristol.org.uk/browse/slavery/mustor-roll52",
+          "archive_reference": "Society of Merchant Venturers muster roll 247",
+          "date_or_coverage": "1774–75 account period",
+          "claim": "Bristol to New Calabar then sale on St Kitts; exact dates unknown",
+          "access": "institutional_catalogue_text",
+          "matched_voyage_id": null
+        },
+        {
+          "id": "MM11-C",
+          "ship": "Cato",
+          "url": "https://catalogs.marinersmuseum.org/media/Media/00001/slaveslloyd00635822369288688217.pdf#page=11",
+          "archive_reference": "Lloyd's List transcription p.11",
+          "date_or_coverage": "1764-07-27 report",
+          "claim": "Old Calabar to St Kitts arrival; left 13 June for Jamaica (arrival not proved)",
+          "access": "museum transcription page image read",
+          "matched_voyage_id": null
+        },
+        {
+          "id": "MM11-M",
+          "ship": "Molly",
+          "url": "https://catalogs.marinersmuseum.org/media/Media/00001/slaveslloyd00635822369288688217.pdf#page=11",
+          "archive_reference": "Lloyd's List transcription p.11",
+          "date_or_coverage": "1764-10-02 report",
+          "claim": "Bonny to St Kitts arrival; Jenkins; not 1759 Molly",
+          "access": "museum transcription page image read",
+          "matched_voyage_id": null
+        }
+      ],
+      "remaining": "三条SV记录三抵达年。Royal Briton同一航次SV17563、BR141目录、Mariners Museum印页12转录截图互证，1764登陆与1765报道分列；Anomabu/New Calabar混合购人，不能把整船归比夫拉湾。Venus BR95只互证航期与目的岛，非洲点靠SV。Kitty/Africa未定登陆日期；Africa旧R02保留，不算第二次船。未定Basseterre。",
+      "anchor_rationale": {
+        "from": "比夫拉湾外海，依据SV购人地和区域分类；[3.7,7.1]为现代外海区域图形锚点",
+        "to": "圣基茨岛外海，依据SV第一登陆地岛域；[17.45,-62.45]为现代外海区域图形锚点，非岛内港口"
+      },
+      "local_gshhs_edge_overlap_m": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "local_natural_earth_edge_crossings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modern_place_references": [
+        {
+          "source_id": "LR10-GEO-ELEM",
+          "reference": [
+            4.57032,
+            6.97427
+          ],
+          "url": "https://www.geonames.org/2343495/elem-kalabari.html"
+        },
+        {
+          "source_id": "LR10-GEO-KITTS",
+          "reference": [
+            17.33653,
+            -62.75769
+          ],
+          "url": "https://www.geonames.org/advanced-search.html?q=islands&startRow=4500"
+        }
+      ],
+      "independent_review": "See #857 fixed 49e95e6; no additional ship/year or unverified count. Kitty 1767 clue remains research."
+    },
+    {
+      "id": "LR08",
+      "priority": "ready_for_independent_review_original_folios_pending",
+      "research_window": [
+        1672,
+        1807
+      ],
+      "year_semantics": "actual dated first American arrival + recorded first landing place; discrete observations, no continuous operating years",
+      "voyage_records": [
+        {
+          "voyage_id": 9688,
+          "ship": "Prosperous",
+          "record_url": "https://www.slavevoyages.org/voyage/9688",
+          "departure_date_or_year": "1674-11",
+          "embarkation_place_recorded": "Cape Coast Castle",
+          "first_landing_date": "1675-11-01",
+          "first_landing_place_recorded": "Barbados, unspecified",
+          "source_series_as_listed": [
+            "CO",
+            "T70"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio"
+        },
+        {
+          "voyage_id": 20001,
+          "ship": "Mary",
+          "record_url": "https://www.slavevoyages.org/voyage/20001",
+          "departure_date_or_year": "1679-05-06",
+          "embarkation_place_recorded": "Cape Coast Castle",
+          "first_landing_date": "1680-01-03",
+          "first_landing_place_recorded": "Barbados, unspecified",
+          "source_series_as_listed": [
+            "CO",
+            "T70"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "departure_from_africa": "1679-11-01"
+        },
+        {
+          "voyage_id": 21505,
+          "ship": "Restore/Prosper",
+          "record_url": "https://www.slavevoyages.org/voyage/21505",
+          "departure_date_or_year": "1696-11-29",
+          "embarkation_place_recorded": "Gold Coast, unspecified",
+          "first_landing_date": "1697-11-13",
+          "first_landing_place_recorded": "Barbados, unspecified",
+          "source_series_as_listed": [
+            "CO",
+            "The English in West Africa 1691–1699",
+            "Tattersfield"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "London",
+          "african_arrival_year": null
+        },
+        {
+          "voyage_id": 16002,
+          "ship": "Betty of Exon",
+          "record_url": "https://www.slavevoyages.org/voyage/16002",
+          "departure_date_or_year": "1698-02-10",
+          "embarkation_place_recorded": "Gold Coast, unspecified",
+          "first_landing_date": "1698-11-15",
+          "first_landing_place_recorded": "Barbados, unspecified",
+          "source_series_as_listed": [
+            "CO",
+            "RAC",
+            "The English in West Africa 1691–1699",
+            "Tattersfield"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio"
+        },
+        {
+          "voyage_id": 20356,
+          "ship": "Marseille Merchant",
+          "record_url": "https://www.slavevoyages.org/voyage/20356",
+          "departure_date_or_year": "1708-01-15",
+          "embarkation_place_recorded": "Gold Coast, unspecified",
+          "first_landing_date": "1708-11-15",
+          "first_landing_place_recorded": "Barbados, unspecified",
+          "source_series_as_listed": [
+            "CO",
+            "T70"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "London",
+          "departure_from_africa": "1708-09-07"
+        },
+        {
+          "voyage_id": 9764,
+          "ship": "Elizabeth",
+          "record_url": "https://www.slavevoyages.org/voyage/9764",
+          "departure_date_or_year": null,
+          "embarkation_place_recorded": "Cape Coast Castle",
+          "first_landing_date": "1708-11-13",
+          "first_landing_place_recorded": "Barbados, unspecified",
+          "source_series_as_listed": [
+            "CO",
+            "T70"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "other_landing": "Nevis",
+          "departure_from_africa": "1708-09-07"
+        },
+        {
+          "voyage_id": 78901,
+          "ship": "Good Hope Gally",
+          "record_url": "https://www.slavevoyages.org/voyage/78901",
+          "departure_date_or_year": "1714-02-14",
+          "embarkation_place_recorded": "Gold Coast, unspecified",
+          "first_landing_date": "1714-10-26",
+          "first_landing_place_recorded": "Barbados, unspecified",
+          "source_series_as_listed": [
+            "Chancery",
+            "CO",
+            "RAC",
+            "South Sea Company minutes"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "London",
+          "embarkation_date": "1714-04-22",
+          "departure_from_africa": "1714-09-02"
+        }
+      ],
+      "archive_records": [
+        {
+          "id": "MM12-Q",
+          "ship": "Quebec",
+          "url": "https://catalogs.marinersmuseum.org/media/Media/00001/slaveslloyd00635822369288688217.pdf#page=12",
+          "archive_reference": "Lloyd's List transcription p.12",
+          "date_or_coverage": "1764-12-21 report",
+          "claim": "Anamaboe to Barbados arrival, earlier intended Jamaica",
+          "access": "museum transcription page image read",
+          "matched_voyage_id": null
+        }
+      ],
+      "remaining": "七个SV航次跨六个确切抵达年。Quebec报讯仅作独立关系佐证，未配SV ID且报告日期不是确切抵达日期，1764不加入地图年份。Elizabeth多登陆地，不能将整船人数归为巴巴多斯。原CO/T70账簿逐船卷页待追。",
+      "anchor_rationale": {
+        "from": "黄金海岸外海，依据SV购人地和区域分类；[4.8,-1.3]为现代外海区域图形锚点",
+        "to": "巴巴多斯岛外海，依据SV第一登陆地岛域；[13.2,-59.25]为现代外海区域图形锚点，非岛内港口"
+      },
+      "local_gshhs_edge_overlap_m": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "local_natural_earth_edge_crossings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modern_place_references": [
+        {
+          "source_id": "LR08-GEO-CAPECOAST",
+          "reference": [
+            5.10535,
+            -1.2466
+          ],
+          "url": "https://www.geonames.org/2302357/cape-coast.html"
+        },
+        {
+          "source_id": "LR08-GEO-BARBADOS",
+          "reference": [
+            13.16453,
+            -59.55165
+          ],
+          "url": "https://www.geonames.org/3374084"
+        }
+      ]
+    },
+    {
+      "id": "LR09",
+      "priority": "ready_for_independent_review_original_folios_pending",
+      "research_window": [
+        1700,
+        1807
+      ],
+      "year_semantics": "actual dated first American arrival + recorded first landing place; discrete observations, no continuous operating years",
+      "voyage_records": [
+        {
+          "voyage_id": 20188,
+          "ship": "Samuel and Margaret",
+          "record_url": "https://www.slavevoyages.org/voyage/20188",
+          "departure_date_or_year": "1699-11-29",
+          "embarkation_place_recorded": "New Calabar",
+          "first_landing_date": "1700-07-09",
+          "first_landing_place_recorded": "Jamaica, unspecified",
+          "source_series_as_listed": [
+            "CO",
+            "T70",
+            "Donnan",
+            "PCC"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "London"
+        },
+        {
+          "voyage_id": 21183,
+          "ship": "Dolphin",
+          "record_url": "https://www.slavevoyages.org/voyage/21183",
+          "departure_date_or_year": "1704-11-12",
+          "embarkation_place_recorded": "Calabar",
+          "first_landing_date": "1705-11-07",
+          "first_landing_place_recorded": "Jamaica, unspecified",
+          "source_series_as_listed": [
+            "Colonial State Papers",
+            "T70",
+            "Rylands"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "London"
+        },
+        {
+          "voyage_id": 90128,
+          "ship": "Pardoe",
+          "record_url": "https://www.slavevoyages.org/voyage/90128",
+          "departure_date_or_year": "1744",
+          "embarkation_place_recorded": "Calabar",
+          "first_landing_date": "1744-11-16",
+          "first_landing_place_recorded": "Kingston",
+          "source_series_as_listed": [
+            "CO",
+            "ESRC Liverpool Trade Shipping",
+            "Rylands",
+            "Daily Gazeteer"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "Liverpool"
+        },
+        {
+          "voyage_id": 80405,
+          "ship": "Bacchus",
+          "record_url": "https://www.slavevoyages.org/voyage/80405",
+          "departure_date_or_year": "1799-09-07",
+          "embarkation_place_recorded": "Calabar",
+          "first_landing_date": "1800-04-27",
+          "first_landing_place_recorded": "Montego Bay",
+          "source_series_as_listed": [
+            "BT",
+            "LR",
+            "Liverpool Registers",
+            "PP",
+            "Royal Gazette",
+            "Lloyd's List"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "Liverpool"
+        }
+      ],
+      "archive_records": [
+        {
+          "id": "BR48",
+          "ship": "Indian Queen",
+          "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll491",
+          "archive_reference": "Society of Merchant Venturers muster roll 48",
+          "date_or_coverage": "1752 item; 1753–54 account collection",
+          "claim": "Old Calabar then sale in Jamaica",
+          "access": "institutional_catalogue_text",
+          "matched_voyage_id": null
+        },
+        {
+          "id": "BR19",
+          "ship": "King David",
+          "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll308",
+          "archive_reference": "Society of Merchant Venturers muster roll 19",
+          "date_or_coverage": "1764 item; 1766–67 account collection",
+          "claim": "Bristol to Old Calabar then sale in Jamaica",
+          "access": "institutional_catalogue_text",
+          "matched_voyage_id": null
+        },
+        {
+          "id": "BR203",
+          "ship": "Levant",
+          "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll234",
+          "archive_reference": "Society of Merchant Venturers muster roll 203",
+          "date_or_coverage": "1792 item; 1793–94 account collection",
+          "claim": "New Calabar then sale in Jamaica",
+          "access": "institutional_catalogue_text",
+          "matched_voyage_id": null
+        }
+      ],
+      "remaining": "四个SV ID四个抵达年；Bacchus1799起航、1800抵达。Bristol三册独立支持关系，单件日期/集合账期不作登陆日；未匹配SV ID。Lyme IMP-only排除；Cato/Surprize赴Jamaica未证抵达不纳入；马龙身份不从航次推定。",
+      "anchor_rationale": {
+        "from": "比夫拉湾外海，依据SV购人地和区域分类；[3.7,7.1]为现代外海区域图形锚点",
+        "to": "牙买加岛外海，依据SV第一登陆地岛域；[17.55,-76.8]为现代外海区域图形锚点，非岛内港口"
+      },
+      "local_gshhs_edge_overlap_m": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "local_natural_earth_edge_crossings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modern_place_references": [
+        {
+          "source_id": "LR09-GEO-ELEM",
+          "reference": [
+            4.57032,
+            6.97427
+          ],
+          "url": "https://www.geonames.org/2343495/elem-kalabari.html"
+        },
+        {
+          "source_id": "LR09-GEO-JAMAICA",
+          "reference": [
+            18.17717,
+            -77.37122
+          ],
+          "url": "https://www.geonames.org/3489941/jamaica.html"
+        }
+      ]
+    },
+    {
+      "id": "LR05",
+      "year_semantics": "departure_year_of_verified_expedition_not_african_arrival",
+      "voyage_records": [
+        {
+          "voyage_id": 17258,
+          "ship": "Black Prince",
+          "record_url": "https://www.slavevoyages.org/voyage/17258",
+          "departure_date_or_year": "1750-03-13",
+          "embarkation_place_recorded": "Calabar",
+          "first_landing_date": "1750-10-15",
+          "first_landing_place_recorded": "St. Kitts, port unspecified",
+          "source_series_as_listed": [
+            "Bristol trade compilation",
+            "Lloyd's List"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "Bristol"
+        },
+        {
+          "voyage_id": 17713,
+          "ship": "Venus",
+          "record_url": "https://www.slavevoyages.org/voyage/17713",
+          "departure_date_or_year": "1768-10-17",
+          "embarkation_place_recorded": "Calabar",
+          "first_landing_date": "1769-10-15",
+          "first_landing_place_recorded": "St. Kitts, port unspecified",
+          "source_series_as_listed": [
+            "Bristol trade compilation",
+            "Lloyd's List"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "Bristol",
+          "archive_ids": [
+            "BR95"
+          ]
+        }
+      ],
+      "excluded_voyage_records": [
+        {
+          "voyage_id": 17563,
+          "ship": "Royal Briton",
+          "record_url": "https://www.slavevoyages.org/voyage/17563",
+          "departure_date_or_year": "1763-11-10",
+          "embarkation_place_recorded": "Anomabu; New Calabar",
+          "first_landing_date": "1764-11-12",
+          "first_landing_place_recorded": "St. Kitts, port unspecified",
+          "source_series_as_listed": [
+            "Bristol trade compilation",
+            "Lloyd's List"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "Bristol",
+          "archive_ids": [
+            "BR141",
+            "MM12-RB"
+          ],
+          "mixed_embarkation": true,
+          "report_date": "1765-01-22"
+        }
+      ],
+      "archive_records": [
+        {
+          "id": "BR95",
+          "ship": "Venus",
+          "url": "https://discoveringbristol.org.uk/browse/slavery/P780/",
+          "archive_reference": "Society of Merchant Venturers muster roll 95",
+          "date_or_coverage": "1768-10",
+          "claim": "Bristol–Africa–St Kitts–Bristol; African port unspecified",
+          "access": "institutional_catalogue_text",
+          "matched_voyage_id": 17713
+        },
+        {
+          "id": "BR247",
+          "ship": "Africa",
+          "url": "https://www.discoveringbristol.org.uk/browse/slavery/mustor-roll52",
+          "archive_reference": "Society of Merchant Venturers muster roll 247",
+          "date_or_coverage": "1774–75 account period",
+          "claim": "Bristol to New Calabar then sale on St Kitts; exact dates unknown",
+          "access": "institutional_catalogue_text",
+          "matched_voyage_id": null
+        },
+        {
+          "id": "BR180",
+          "ship": "Kitty",
+          "url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll351",
+          "archive_reference": "Society of Merchant Venturers muster roll 180",
+          "date_or_coverage": "1766 item",
+          "claim": "Bristol to New Calabar then St Kitts; exact landing date unknown",
+          "access": "institutional_catalogue_text",
+          "matched_voyage_id": null
+        }
+      ],
+      "additional_catalogues": [],
+      "limits": "SV origin IMP; individual pages indexed, not full original folios. Venus catalogue independently confirms Bristol/Africa/St Kitts but not Calabar. Royal Briton mixed Anomabu/New Calabar excluded from direct-year set. Africa 1774 and Kitty 1766 corroborate independently but remain separate archive-only evidence; existing single voyage unchanged."
+    },
+    {
+      "id": "LR06",
+      "year_semantics": "departure_year_of_verified_expedition_not_african_arrival",
+      "voyage_records": [
+        {
+          "voyage_id": 90128,
+          "ship": "Pardoe",
+          "record_url": "https://www.slavevoyages.org/voyage/90128",
+          "departure_date_or_year": "1744",
+          "embarkation_place_recorded": "Calabar",
+          "first_landing_date": "1744-11-16",
+          "first_landing_place_recorded": "Kingston",
+          "source_series_as_listed": [
+            "CO",
+            "ESRC Liverpool Trade Shipping",
+            "Rylands",
+            "Daily Gazeteer"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "Liverpool"
+        },
+        {
+          "voyage_id": 80405,
+          "ship": "Bacchus",
+          "record_url": "https://www.slavevoyages.org/voyage/80405",
+          "departure_date_or_year": "1799-09-07",
+          "embarkation_place_recorded": "Calabar",
+          "first_landing_date": "1800-04-27",
+          "first_landing_place_recorded": "Montego Bay",
+          "source_series_as_listed": [
+            "BT",
+            "LR",
+            "Liverpool Registers",
+            "PP",
+            "Royal Gazette",
+            "Lloyd's List"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "Liverpool"
+        }
+      ],
+      "excluded_voyage_records": [],
+      "archive_records": [
+        {
+          "id": "NMAAHC-FOX",
+          "ship": "Fox",
+          "url": "https://nmaahc.si.edu/object/nmaahc_2012.5.1",
+          "archive_reference": "2012.5.1; transcription project 27039",
+          "date_or_coverage": "1774–75",
+          "claim": "Liverpool, Cameroon coast, Dominica; not Jamaica",
+          "access": "catalogue and public transcription",
+          "matched_voyage_id": null
+        },
+        {
+          "id": "RMG-MOLLY",
+          "ship": "Molly",
+          "url": "https://www.rmg.co.uk/collections/archive/rmgc-object-466064",
+          "archive_reference": "AML/Y/2",
+          "date_or_coverage": "1759-02-01 to 04-27",
+          "claim": "Bonny account; departure and American landing unresolved",
+          "access": "institutional_catalogue_text",
+          "matched_voyage_id": null
+        }
+      ],
+      "additional_catalogues": [
+        {
+          "id": "HUNT",
+          "publisher": "The Huntington",
+          "title": "William Davenport & Co. account book, HM 82854",
+          "url": "https://www.huntington.org/collections/lib-msshm-82854",
+          "access": "1777–1784 multi-voyage account book catalogue; Liverpool, Old Calabar and other ports; individual folios not inspected."
+        }
+      ],
+      "limits": "SV origin IMP; Pardoe and Bacchus same-vessel original folios not read. Huntington HM 82854 catalogue is multi-voyage corroboration, not attribution to either ship. Fox Cameroon/Dominica distinct; Molly 1759 Bonny account not matched; no added years."
+    },
+    {
+      "id": "LR07",
+      "year_semantics": "departure_year_of_verified_expedition_not_african_arrival",
+      "voyage_records": [
+        {
+          "voyage_id": 20356,
+          "ship": "Marseille Merchant",
+          "record_url": "https://www.slavevoyages.org/voyage/20356",
+          "departure_date_or_year": "1708-01-15",
+          "embarkation_place_recorded": "Gold Coast, unspecified",
+          "first_landing_date": "1708-11-15",
+          "first_landing_place_recorded": "Barbados, unspecified",
+          "source_series_as_listed": [
+            "CO",
+            "T70"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "London",
+          "departure_from_africa": "1708-09-07"
+        },
+        {
+          "voyage_id": 78901,
+          "ship": "Good Hope Gally",
+          "record_url": "https://www.slavevoyages.org/voyage/78901",
+          "departure_date_or_year": "1714-02-14",
+          "embarkation_place_recorded": "Gold Coast, unspecified",
+          "first_landing_date": "1714-10-26",
+          "first_landing_place_recorded": "Barbados, unspecified",
+          "source_series_as_listed": [
+            "Chancery",
+            "CO",
+            "RAC",
+            "South Sea Company minutes"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "London",
+          "embarkation_date": "1714-04-22",
+          "departure_from_africa": "1714-09-02"
+        }
+      ],
+      "excluded_voyage_records": [
+        {
+          "voyage_id": 21505,
+          "ship": "Restore/Prosper",
+          "record_url": "https://www.slavevoyages.org/voyage/21505",
+          "departure_date_or_year": "1696-11-29",
+          "embarkation_place_recorded": "Gold Coast, unspecified",
+          "first_landing_date": "1697-11-13",
+          "first_landing_place_recorded": "Barbados, unspecified",
+          "source_series_as_listed": [
+            "CO",
+            "The English in West Africa 1691–1699",
+            "Tattersfield"
+          ],
+          "access": "indexed_individual_record_text; not original archival folio",
+          "origin_imp": "London",
+          "african_arrival_year": null
+        }
+      ],
+      "archive_records": [],
+      "additional_catalogues": [
+        {
+          "id": "RMG1708",
+          "publisher": "Royal Museums Greenwich",
+          "title": "Report on the Royal African Company, AML/A/5",
+          "url": "https://www.rmg.co.uk/collections/archive/rmgc-object-510597",
+          "access": "1708 institutional report catalogue, petition copy and covering letter; no vessel identification."
+        },
+        {
+          "id": "TNA",
+          "publisher": "The National Archives",
+          "title": "British transatlantic slave trade records",
+          "url": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/british-transatlantic-slave-trade-records/",
+          "access": "T70 company records; 1698–1713 duty and company infrastructure."
+        }
+      ],
+      "limits": "SV origin IMP; original CO/T70/Chancery folios pending. RMG AML/A/5 1708 is institutional context, not a ship log. Restore/Prosper 1696 departed, 1697 Barbados arrival; African activity year unknown, excluded from displayed years."
+    }
+  ],
+  "upstream_LR10_review_sha": "49e95e603000890b7bb3424cfde4cafd44155ce9",
+  "upstream_LR05_07_followup": {
+    "schema": "editor99-archive-evidence-followup-v1",
+    "base_candidate_sha": "d461cb38df5bec0a28d67910b3fc97be0fd990ca",
+    "approval": false,
+    "year_semantics": "exact departure year, never inferred from wage-book coverage or American landing; African presence by date separate from arrival day",
+    "core_recheck": [
+      {
+        "route_id": "LR05",
+        "ship": "Black Prince",
+        "voyage_id": 17258,
+        "source": "https://www.slavevoyages.org/voyage/17258",
+        "access": "indexed voyage record; prior candidate fields retained",
+        "original_image_read": false,
+        "departure_year": 1750,
+        "african_arrival_year": 1750,
+        "matching": "William Miller; Bristol IMP; Bristol registration 1749; departure 1750-03-13; actual first purchase Calabar; St Kitts 1750-10-15; Africa presence bounded in 1750; 1762 Black Prince distinct; original Lloyd's List not read",
+        "african_arrival_day": null,
+        "african_arrival_year_basis": "bounded by actual purchase and same-year departure/landing, not separately dated arrival"
+      },
+      {
+        "route_id": "LR05",
+        "ship": "Venus",
+        "voyage_id": 17713,
+        "source": "https://www.slavevoyages.org/voyage/17713",
+        "access": "indexed voyage record plus Bristol museum catalogue",
+        "original_image_read": false,
+        "departure_year": 1768,
+        "african_arrival_year": null,
+        "matching": "George Merrick; departure 1768-10-17; actual purchase Calabar; St Kitts 1769-10-15; Bristol catalogue roll 118 / BR95 confirms 1768 Bristol-Africa-St Kitts-Bristol, not named African port",
+        "catalogue_url": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll118"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "Pardoe",
+        "voyage_id": 90128,
+        "source": "https://www.slavevoyages.org/voyage/90128",
+        "access": "indexed voyage record",
+        "original_image_read": false,
+        "departure_year": 1744,
+        "african_arrival_year": 1744,
+        "matching": "Thomas Fryer; Liverpool IMP; actual Calabar purchase; Kingston 1744-11-16; no independent same-voyage folio",
+        "african_arrival_day": null,
+        "african_arrival_year_basis": "bounded by same-year departure, actual purchase and American landing; not dated arrival"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "Bacchus",
+        "voyage_id": 80405,
+        "source": "https://www.slavevoyages.org/voyage/80405",
+        "access": "indexed voyage record",
+        "original_image_read": false,
+        "departure_year": 1799,
+        "african_arrival_year": null,
+        "matching": "Liverpool IMP; departure 1799-09-07; actual Calabar purchase; Montego Bay 1800-04-27; no independent same-voyage folio"
+      },
+      {
+        "route_id": "LR07",
+        "ship": "Marseille Merchant",
+        "voyage_id": 20356,
+        "source": "https://www.slavevoyages.org/voyage/20356",
+        "access": "indexed voyage record",
+        "original_image_read": false,
+        "departure_year": 1708,
+        "african_arrival_year": 1708,
+        "african_arrival_day": null,
+        "matching": "John Foster; London IMP; 1708-01-15 departure; actual Gold Coast purchase; Africa departure 1708-09-07; Barbados 1708-11-15; year bounded within 1708, arrival day unavailable; CO/T70 folios not read",
+        "african_arrival_year_basis": "bounded by recorded departure and Africa activity, not dated arrival"
+      },
+      {
+        "route_id": "LR07",
+        "ship": "Good Hope Gally",
+        "voyage_id": 78901,
+        "source": "https://www.slavevoyages.org/voyage/78901",
+        "access": "indexed voyage record",
+        "original_image_read": false,
+        "departure_year": 1714,
+        "african_arrival_year": 1714,
+        "african_arrival_day": null,
+        "matching": "Walter Cronker; London IMP; 1714-02-14 departure; first embarkation 1714-04-22, not arrival; Africa departure 1714-09-02; Barbados 1714-10-26; year bounded within 1714; original folios not read",
+        "african_arrival_year_basis": "bounded by recorded departure and Africa activity, not dated arrival"
+      }
+    ],
+    "additional_observation": {
+      "route_id": "LR06",
+      "ship": "Badger",
+      "captain": "Peter Potter",
+      "expedition_key": "Badger|Peter Potter|1776",
+      "voyage_id": null,
+      "source_id": "LR06-DAV-BADGER-1776",
+      "source": "https://discovery.nationalarchives.gov.uk/download/GB%200136%20D-DAV",
+      "archive_refs": [
+        "D/DAV/10/1/1",
+        "D/DAV/10/1/2",
+        "D/DAV/10/1/3"
+      ],
+      "access": "archive catalogue appendix transcription of contemporary letters; manuscript image not inspected",
+      "original_image_read": false,
+      "departure_port": "Liverpool",
+      "departure_year": 1776,
+      "departure_day": null,
+      "departure_evidence": "15 Oct 1776 letter retrospectively records being 33 days out of Liverpool on 10 June",
+      "african_region": "Cameroons",
+      "african_arrival_year": 1776,
+      "african_arrival_day": null,
+      "african_presence_by": "1776-10-15",
+      "african_presence_evidence": "same letter dated Cameroons, reports actual trade; 22 Nov letter confirms continuing transactions and local bargaining",
+      "cape_arrival_reported": "1776-07-09",
+      "cape_limit": "letter says the Cape; do not assign this day to Cameroon river entrance",
+      "africa_departure": "1777-03-15",
+      "american_landing_year": 1777,
+      "american_first_landing_date": null,
+      "american_landing_evidence": "11 Jun 1777 letter reports St Thomas stop, later Barbados and Dominica; first disembarkation not coded",
+      "status": "isolated_overlay_candidate_not_approved",
+      "publication_approval": false,
+      "does_not_match": [
+        90128,
+        80405
+      ]
+    },
+    "held_candidates": [
+      {
+        "route_id": "LR06",
+        "ship": "Dreadnought",
+        "captain": "John Cooper",
+        "source": "https://discovery.nationalarchives.gov.uk/download/GB%200136%20D-DAV#page=9",
+        "archive_ref": "D/DAV/3/2",
+        "access": "catalogue description",
+        "original_image_read": false,
+        "coverage": "1776-02-15 to 1776-12-05",
+        "departure_year": null,
+        "african_arrival_year": null,
+        "claim": "Liverpool–Old Calabar–St Croix; first pages of wage book missing; coverage is not departure or arrival date",
+        "status": "hold_catalogue_only"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "Chesterfield",
+        "source": "https://discovery.nationalarchives.gov.uk/download/GB%200136%20D-DAV",
+        "archive_ref": "D/DAV early investment entry / DX/169 reference",
+        "access": "catalogue description",
+        "original_image_read": false,
+        "coverage": "July 1757",
+        "departure_year": null,
+        "african_arrival_year": null,
+        "claim": "investment in intended voyage only; no proof of execution from this entry; separate 1751 Chesterfield scholarly account not interchangeable",
+        "status": "hold_planned"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "Fox",
+        "source": "https://nmaahc.si.edu/object/nmaahc_2012.5.1",
+        "archive_ref": "2012.5.1; Smithsonian transcription project 27039",
+        "access": "museum description and public transcription pages",
+        "original_image_read": false,
+        "departure_year": 1774,
+        "african_arrival_year": null,
+        "claim": "museum identifies Liverpool departure 8 March 1774, Cameroons embarkation, Dominica, Liverpool return 22 Feb 1775; no exact African arrival date; do not merge earlier 1772–73 ledger entry or assign Jamaica",
+        "status": "hold_independent_text_candidate"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "King George",
+        "source": "https://discovery.nationalarchives.gov.uk/download/GB%200136%20D-DAV",
+        "archive_ref": "D/DAV/2/5",
+        "database_url": "https://www.slavevoyages.org/voyage/92017",
+        "voyage_id": 92017,
+        "access": "catalogue description plus indexed voyage record",
+        "original_image_read": false,
+        "departure_year": 1773,
+        "african_arrival_year": null,
+        "claim": "1773 outfitting for Old Calabar and sale account for 81; SV records Liverpool IMP 1773-08-23, actual Calabar purchase, Barbados 1774-11-10, 81 landed; same-voyage identification supported by matching ship/year/count; source dependence possible, not original-folio verification",
+        "status": "hold_correlated_candidate"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "Swift",
+        "source": "https://discovery.nationalarchives.gov.uk/download/GB%200136%20D-DAV",
+        "archive_ref": "D/DAV/11/2/5",
+        "access": "catalogue description",
+        "original_image_read": false,
+        "coverage": "1776-12-23 to 1777-06-21",
+        "departure_year": null,
+        "african_arrival_year": null,
+        "claim": "letters include Old Calabar; no exact Liverpool departure; cargo transfer to Hector not proof of own departure",
+        "status": "hold"
+      },
+      {
+        "route_id": "LR05",
+        "ship": "Africa",
+        "source": "https://www.discoveringbristol.org.uk/browse/slavery/mustor-roll52",
+        "archive_ref": "Bristol museum Africa 1774 voyage catalogue",
+        "access": "catalogue description",
+        "original_image_read": false,
+        "departure_year": 1774,
+        "african_arrival_year": null,
+        "claim": "Bristol–New Calabar–St Kitts; existing single voyage R02-1774-1775-AFRICA-NEW-CALABAR-ST-KITTS preserved; not a new long-route observation this round",
+        "status": "hold_existing_route"
+      },
+      {
+        "route_id": "LR05",
+        "ship": "Kitty",
+        "source": "https://www.discoveringbristol.org.uk/browse/slavery/muster-roll351",
+        "archive_ref": "Bristol museum Kitty 1766 voyage catalogue",
+        "access": "catalogue description",
+        "original_image_read": false,
+        "departure_year": null,
+        "african_arrival_year": null,
+        "claim": "Bristol–New Calabar–St Kitts; catalogue year not precise departure or arrival",
+        "status": "hold"
+      },
+      {
+        "route_id": "LR05",
+        "ship": "Indian Queen",
+        "source": "https://www.discoveringbristol.org.uk/browse/slavery/mustor-roll1",
+        "archive_ref": "Bristol museum Indian Queen muster roll 182 (1769–71)",
+        "access": "catalogue description",
+        "original_image_read": false,
+        "departure_year": null,
+        "african_arrival_year": null,
+        "claim": "Old Calabar actual crew death/runaway; separate 1767 roll 140; do not collapse identities",
+        "status": "hold"
+      },
+      {
+        "route_id": "LR07",
+        "ship": "Francis/Frances & Harriot",
+        "source": "https://www.cambridge.org/core/journals/history-in-africa/article/abs/journal-of-an-african-slaver-17891792-and-the-gold-coast-slave-trade-of-william-collow/53CBB79EE9E593C78F5C1CAC8D7B1217",
+        "archive_refs": [
+          "T70/1560",
+          "T70/1564 pt 1",
+          "Lloyd's List 1791-03-08"
+        ],
+        "access": "Behrendt scholarly article footnotes 8, 11; cited original documents not inspected",
+        "original_image_read": false,
+        "departure_year": 1791,
+        "african_arrival_year": 1791,
+        "claim": "London 7 March, Cape Coast Castle 15 June, letter at Anomabu 9 Dec; John Clark then John Gordon; SV identity not established",
+        "status": "hold_scholarly_same_voyage_candidate"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "Chesterfield",
+        "captain": "William Earle",
+        "source": "https://www.cambridge.org/core/books/abs/earles-of-liverpool/slave-ship-captain/07C596D806E8B80129CD28B66698FC60",
+        "access": "Peter Earle, The Earles of Liverpool, ch. 3 pp.45–66, public summary; contemporary letter quoted; no original image",
+        "original_image_read": false,
+        "departure_year": 1751,
+        "african_arrival_year": 1751,
+        "african_arrival_day": "1751-07-23",
+        "claim": "Mersey departure approximately two months before recorded arrival at Old Calabar; captain's letter reports actual trade; entirely distinct from 1757 investment entry. No verified individual SV ID.",
+        "status": "hold_scholarly_same_voyage_candidate"
+      },
+      {
+        "route_id": "LR05",
+        "ship": "Duke of York",
+        "captain": "James Bivins",
+        "source": "https://www.historians.org/presidential-address/james-h-sweet/",
+        "access": "James H. Sweet, AHA presidential address, footnotes 8, 13, 16–18, 21; cited depositions and TSTD, not original documents",
+        "original_image_read": false,
+        "departure_year": null,
+        "african_arrival_year": null,
+        "african_presence_by": "1767-08-17",
+        "claim": "Bristol ship at Old Calabar in August 1767, TSTD 17668 cited by scholar; individual record not verified in this round. Separate from Indian Queen 17671, Concord 17643 and Nancy 17679; do not treat event year as departure.",
+        "status": "hold_scholarly_presence_only"
+      },
+      {
+        "route_id": "LR06",
+        "ship": "Firm",
+        "captain": "James Briggs",
+        "source": "https://www.historians.org/presidential-address/james-h-sweet/",
+        "access": "James H. Sweet, AHA address footnotes 8–9, 15; TSTD record quoted and crew testimony cited",
+        "original_image_read": false,
+        "departure_year": 1767,
+        "african_arrival_year": 1767,
+        "african_arrival_day": "1767-07-27",
+        "claim": "Scholar reports Liverpool departure 27 May and Calabar arrival 27 July; TSTD 91376 cited but individual record not verified; not present in cited accounts of August massacre",
+        "status": "hold_scholarly_same_voyage_candidate"
+      }
+    ],
+    "negative_rules": [
+      "same ship name alone is not identity",
+      "planned investment and wage-book coverage are not executed departure",
+      "American landing does not determine African arrival",
+      "archive catalogue and transcription are not inspected original image",
+      "one ship cannot validate another",
+      "unverified SV ID remains null",
+      "no geometry or production mutation",
+      "historian-cited TSTD ID is a lead, not an independently read individual record"
+    ]
+  },
+  "geometry_adjustments": [
+    {
+      "id": "LR05",
+      "old_end": [
+        3.7,
+        7.1
+      ],
+      "new_end": [
+        3.6,
+        6.5
+      ],
+      "reason": "1750 shares original Bight offshore cue with LR10; separate inferred offshore display markers within the same region, no new historical port or stop."
+    },
+    {
+      "id": "LR07",
+      "old_end": [
+        4.8,
+        -1.3
+      ],
+      "new_end": [
+        4.6,
+        -1.9
+      ],
+      "old_penultimate": [
+        3.5,
+        -5
+      ],
+      "new_penultimate": [
+        3,
+        -5.5
+      ],
+      "reason": "1708/1714 shares exact last edge and endpoint with LR08; separate inferred offshore display geometry in same Gold Coast region, no new historical port or stop."
+    }
+  ],
+  "held": [
+    {
+      "id": "LR02",
+      "status": "hold_no_approved_geometry",
+      "upstream_pr": 839,
+      "upstream_sha": "051ef9d109db405108a03aeebf3c0471bfd19820",
+      "reason": "Macroscopic Malwa–Bombay–China trade confirmed; two named vessels across distinct years with same-voyage cargo and actual arrival not established. Keep out of map/reader fixture.",
+      "leads": [
+        {
+          "year": 1831,
+          "vessel": "Hormajee Bomanjee",
+          "source": "H. B. Morse, Chronicles IV, printed pp.269–270",
+          "url": "https://www.macaudata.mo/showbook?bno=b001705",
+          "verified": "Compilation says passenger William K. Lester arrived from Bombay on the ship and transferred at Lintin; opium was seized from the separate boat. Ship cargo not established.",
+          "status": "hold"
+        },
+        {
+          "year": 1835,
+          "vessel": "Lord Lowther",
+          "source": "Bombay Gazette, 19 Dec 1835, printed p.604, second column",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/The_Bombay_Gazette%2C_19_December_1835_%28IA_dli.granth.30629%29.pdf#page=2",
+          "verified": "Digitized original page read: ship arrived in China from Bombay, report separately discusses market and expected Water Witch cargo; no Lord Lowther opium manifest.",
+          "status": "hold"
+        },
+        {
+          "year": 1838,
+          "vessel": "Dona Pascoa",
+          "source": "Bombay Courier, 26 Feb 1839, printed p.115, second column, Canton General Price Current Jan 1",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Bombay_Courier%2C_26_February_1839_%28IA_dli.granth.3218%29.pdf#page=3",
+          "verified": "Digitized page read: latest Bombay news carried by ship, separate aggregate Lintin deliveries table. No same-voyage cargo.",
+          "status": "hold"
+        },
+        {
+          "year": 1839,
+          "vessel": "Allawelie",
+          "source": "Bombay Courier, 12 Nov 1839, printed p.415, shipping intelligence",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Bombay_Courier%2C_12_November_1839_%28IA_dli.granth.3309%29.pdf#page=3",
+          "verified": "Digitized page read: arrival from Bombay and Singapore reported; no cargo statement, crisis period distinct.",
+          "status": "hold"
+        }
+      ],
+      "context": [
+        {
+          "source": "Peter Thilly, Bombay (Mumbai), Bodies and Structures",
+          "url": "https://scalar.chass.ncsu.edu/bodies-and-structures-2/bombay-mumbai-the-coastal-opium-trade.3",
+          "fact": "Malwa auction/export and Jardine 13 March 1838 correspondence with Jejeebhoy; no named vessel."
+        },
+        {
+          "source": "PR #839",
+          "url": "https://github.com/1959124923wyz-sys/love-British-TV/pull/839",
+          "fact": "Jamesina 1831 freight advertisement is intention; George IV 1837 multiport report lacks cargo; Bombay/Daman aggregate data cannot establish ship arrival."
+        }
+      ]
+    }
+  ]
+}

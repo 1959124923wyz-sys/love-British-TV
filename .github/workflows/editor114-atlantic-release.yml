@@ -1,0 +1,80 @@
+name: Editor114 staged Atlantic release preparation
+on:
+  pull_request:
+    paths:
+      - '.github/qa/*editor114*'
+      - '.github/workflows/editor114-atlantic-release.yml'
+      - 'docs/research/EDITOR114_ATLANTIC_RELEASE_20261207.md'
+permissions:
+  contents: read
+jobs:
+  exact-patches-and-water:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: |
+          git diff --exit-code a54ebe7836158b0f5648410ec7fd6170f917e4ba HEAD -- data app.js index.html css js scripts
+          node .github/qa/test_editor114_atlantic_all.cjs
+          for routes in LR10 LR08 LR09 LR05 LR06 LR07 LR08,LR09 LR05,LR06,LR07 LR10,LR08,LR09,LR05,LR06,LR07; do
+            ATLAS_ROUTES="$routes" node .github/qa/prepare_editor114_atlantic.cjs
+          done
+          git diff --exit-code HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python3 .github/qa/audit_editor114_atlantic_water.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor114-draft-patches-and-water-NOT-APPROVED
+          path: browser-smoke-results/editor114-*
+          if-no-files-found: warn
+  desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {target: LR10, routes: LR10}
+          - {target: LR08, routes: 'LR08,LR09'}
+          - {target: LR09, routes: 'LR08,LR09'}
+          - {target: LR05, routes: 'LR05,LR06,LR07'}
+          - {target: LR06, routes: 'LR05,LR06,LR07'}
+          - {target: LR07, routes: 'LR05,LR06,LR07'}
+          - {target: LR10, routes: 'LR10,LR08,LR09,LR05,LR06,LR07'}
+    env:
+      ATLAS_TARGET: ${{ matrix.target }}
+      ATLAS_ROUTES: ${{ matrix.routes }}
+      ATLAS_DEVICE: mouse
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/editor114-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          python3 .github/qa/browser_editor114_atlantic.py
+          git diff --exit-code HEAD
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor114-desktop-${{ matrix.target }}-${{ strategy.job-index }}
+          path: browser-smoke-results/editor114-*
+          if-no-files-found: warn
