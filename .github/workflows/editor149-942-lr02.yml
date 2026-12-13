@@ -1,0 +1,66 @@
+name: Editor149 942 LR02 real map relay
+on:
+  push:
+    branches: ['editor149/942-lr02-relay']
+  pull_request:
+    branches: [main]
+    paths: ['.github/qa/browser_editor149_lr02_period.py', '.github/workflows/editor149-942-lr02.yml']
+permissions:
+  contents: read
+jobs:
+  exact-period-regression:
+    if: github.event_name == 'push' || github.head_ref == 'editor149/942-lr02-relay'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          git rev-parse HEAD
+          node --check app.js
+          node .github/qa/editor130-942-periods.cjs
+  actual-map:
+    if: github.event_name == 'push' || github.head_ref == 'editor149/942-lr02-relay'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+      ATLAS_URL: http://127.0.0.1:8765/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Real production reader (no intercept)
+        run: |
+          mkdir -p browser-smoke-results
+          git rev-parse HEAD | tee browser-smoke-results/editor149-sha.txt
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$PWD" >browser-smoke-results/editor149-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8765/index.html >/dev/null && curl -fsS http://127.0.0.1:8765/data/long-running-routes.json >/dev/null; then break; fi
+            if ! kill -0 "$server"; then cat browser-smoke-results/editor149-server.log; exit 1; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8765/index.html >/dev/null
+          python -u .github/qa/browser_editor149_lr02_period.py 2>&1 | tee browser-smoke-results/editor149-browser.log
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor149-lr02-${{ matrix.device }}-actual-map
+          path: browser-smoke-results/
+          if-no-files-found: warn
