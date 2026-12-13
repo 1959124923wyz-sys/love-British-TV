@@ -978,7 +978,8 @@ function renderPoints(){
      // selection on the non-overlapping portions unchanged.
      const pair=[
       ['ch9-Essex-1574-Tyrone-Lifford','uls1574-essex-tyrone-lifford-scorch-direction'],
-      ['ch9-Essex-1575-Carrick-Rathlin','uls1575-drake-carrickfergus-rathlin-assault']
+      ['ch9-Essex-1575-Carrick-Rathlin','uls1575-drake-carrickfergus-rathlin-assault'],
+      ['LR01','LR02']
      ].find(ids=>ids.includes(r.id));
      const otherId=pair?.find(id=>id!==r.id);
      const other=otherId&&routeHits.get(otherId)?.getElement();
@@ -1004,7 +1005,23 @@ function renderPoints(){
     const cue=L.circleMarker(position,{renderer:voyageRenderer,pane:'voyagePane',radius:5,color:baseColor,weight:1.5,opacity:.92,fill:true,fillColor:baseColor,fillOpacity:.16,bubblingMouseEvents:false,interactive:true});
     cue.on('add',()=>{const el=cue.getElement();el?.setAttribute('data-long-route-endpoint',r.id);el?.setAttribute('data-endpoint-index',String(i));});
     cue.bindTooltip(hoverCard(r.endpoint_labels[i]+' · '+readerCopy.routeTitle(r.name,r.id),'长期殖民航线',null,true),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]});
-    cue.on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);openDossier(r,'route');});
+    cue.on('click',e=>{
+     if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);
+     // LR01's registered regional coordinate differs by .25°, but its original
+     // drawn eastern segment endpoint is identical to LR02's. Do not move either
+     // geometry: reuse the existing overlap collection only at a coincident cue.
+     if(r.id==='LR01'||r.id==='LR02'){
+      const alternate=mapRoutes.find(q=>q.id===(r.id==='LR01'?'LR02':'LR01'));
+      if(alternate){
+       const alternateEnds=[alternate.segments[0][0],alternate.segments.at(-1).at(-1)];
+       if(alternateEnds.some(q=>q[0]===position[0]&&q[1]===position[1])){
+        stopPlay();cancelMapFocus(true);selected='';selectedItemYear=null;
+        openCollection([r,alternate].map(item=>({item,type:'route'})),'重叠路线 · 选择历史档案');return;
+       }
+      }
+     }
+     openDossier(r,'route');
+    });
     cue.addTo(groups.routes);
    });
   }
