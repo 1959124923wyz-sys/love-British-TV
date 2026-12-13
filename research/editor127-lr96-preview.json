@@ -1,0 +1,359 @@
+{
+  "schema": "editor127-isolated-preview-v1",
+  "base": "87b3bd71aa8c2d2b0338b211459690ad3885907b",
+  "release_authorized": false,
+  "source_research_sha": "5c0106b9eefa2203b52656a5495aaff88f6dd4c3",
+  "story_file": "data/stories/serial/e19-t08-falklands-guiana-boundary-1832-1899.json",
+  "story_id": "E19-T08-FALKLANDS-GUIANA-BOUNDARY-1832-1899",
+  "section_id": "T08-4",
+  "original_event": "E19-T08-1833-A11-E05",
+  "preview_years": [
+    1894,
+    1896
+  ],
+  "excluded_years": [
+    1895
+  ],
+  "sources": [
+    {
+      "id": "LR96-REPORT-1894",
+      "publisher": "Jane Cameron National Archives",
+      "title": "Falkland Islands: Colonial Annual Report 1894, Imports and Exports",
+      "url": "https://nationalarchives.gov.fk/jdownloads/Colonial%20Annual%20Reports/1887%20to%201910.pdf#page=56",
+      "access": "PDF56，英国分国贸易栏；数字化表已读，原图待补。",
+      "label": "1894年度报告·分国贸易"
+    },
+    {
+      "id": "LR96-REPORT-1896",
+      "publisher": "Jane Cameron National Archives",
+      "title": "Falkland Islands: Colonial Annual Report 1896, No.206 C.—8650-4",
+      "url": "https://nationalarchives.gov.fk/jdownloads/Colonial%20Annual%20Reports/1887%20to%201910.pdf#page=81",
+      "access": "印14/PDF81，三年分国表及同页出口正文；数字化表已读，原图待补。",
+      "label": "1896年度报告·印14页"
+    },
+    {
+      "id": "LR96-REPORT-1898",
+      "publisher": "Jane Cameron National Archives",
+      "title": "Falkland Islands: Colonial Annual Report 1898, No.263 C.—9046-31",
+      "url": "https://nationalarchives.gov.fk/jdownloads/Colonial%20Annual%20Reports/1887%20to%201910.pdf#page=108",
+      "access": "印9/PDF108，1896回顾分国栏；同期报告异文见独立研究，原图待补。",
+      "label": "1898年度报告·印9页"
+    }
+  ],
+  "routes": [
+    {
+      "id": "LR96-UK-FALKLANDS",
+      "year": 1894,
+      "start_year": 1894,
+      "end_year": 1896,
+      "valid_years": [
+        1894,
+        1896
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "英国 → 福克兰群岛／马尔维纳斯群岛贸易",
+      "date_label": "1894、1896年（贸易联系示意）",
+      "coords": [
+        [
+          49.5,
+          -8
+        ],
+        [
+          -51,
+          -55
+        ]
+      ],
+      "endpoint_labels": [
+        "英国西南方向外海（国家区域参照）",
+        "福克兰群岛／马尔维纳斯群岛东北外海（群岛区域参照）"
+      ],
+      "endpoint_confidence": "同期分国贸易记录支持区域之间的联系；外海点仅用于示意，不代表具体港口或船位。",
+      "segments": [
+        [
+          [
+            49.5,
+            -8
+          ],
+          [
+            42,
+            -16
+          ],
+          [
+            28,
+            -21
+          ],
+          [
+            10,
+            -20
+          ],
+          [
+            -10,
+            -24
+          ],
+          [
+            -28,
+            -30
+          ],
+          [
+            -42,
+            -42
+          ],
+          [
+            -51,
+            -55
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR96-REPORT-1894",
+        "LR96-REPORT-1896",
+        "LR96-REPORT-1898"
+      ],
+      "exploitation_mechanism": "牧场经营者与贸易运输商依托海外市场获得收入，居民的生活物资及牧场生产用品受外部供应条件影响。",
+      "note": "1894、1896年度分国贸易记录。贸易往来使用区域端点，不复原船舶航迹、船籍或停靠。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T08-FALKLANDS-GUIANA-BOUNDARY-1832-1899",
+          "section_id": "T08-4",
+          "year": 1894
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Isolated geometry proposal only; independent coast-mask and native reader acceptance required; no intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "United Kingdom",
+          "scope": "region",
+          "label": "英国西南方向外海（国家区域参照）",
+          "coords": [
+            49.5,
+            -8
+          ]
+        },
+        {
+          "name": "Falkland Islands / Islas Malvinas",
+          "scope": "island",
+          "label": "福克兰群岛／马尔维纳斯群岛东北外海（群岛区域参照）",
+          "coords": [
+            -51,
+            -55
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1894,
+          "kind": "trade_confirmed",
+          "source_id": "LR96-REPORT-1894",
+          "locator": "1894年，PDF56，United Kingdom分国栏",
+          "endpoints": [
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            },
+            {
+              "name": "Falkland Islands / Islas Malvinas",
+              "scope": "island"
+            }
+          ],
+          "value": null,
+          "unit": "已证实运，数量未核定"
+        },
+        {
+          "year": 1896,
+          "kind": "trade_confirmed",
+          "source_id": "LR96-REPORT-1898",
+          "locator": "1896年，1898年度No.263印9/PDF108回顾分国栏；同期No.206印14/PDF81",
+          "endpoints": [
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            },
+            {
+              "name": "Falkland Islands / Islas Malvinas",
+              "scope": "island"
+            }
+          ],
+          "value": null,
+          "unit": "已证实运，数量未核定"
+        }
+      ]
+    },
+    {
+      "id": "LR96-FALKLANDS-UK",
+      "year": 1894,
+      "start_year": 1894,
+      "end_year": 1896,
+      "valid_years": [
+        1894,
+        1896
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "福克兰群岛／马尔维纳斯群岛 → 英国贸易",
+      "date_label": "1894、1896年（贸易联系示意）",
+      "coords": [
+        [
+          -51,
+          -55
+        ],
+        [
+          49.5,
+          -8
+        ]
+      ],
+      "endpoint_labels": [
+        "福克兰群岛／马尔维纳斯群岛东北外海（群岛区域参照）",
+        "英国西南方向外海（国家区域参照）"
+      ],
+      "endpoint_confidence": "同期分国贸易记录支持区域之间的联系；外海点仅用于示意，不代表具体港口或船位。",
+      "segments": [
+        [
+          [
+            -51,
+            -55
+          ],
+          [
+            -42,
+            -46
+          ],
+          [
+            -28,
+            -36
+          ],
+          [
+            -10,
+            -33
+          ],
+          [
+            10,
+            -34
+          ],
+          [
+            28,
+            -34
+          ],
+          [
+            42,
+            -34
+          ],
+          [
+            49.5,
+            -8
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR96-REPORT-1894",
+        "LR96-REPORT-1896",
+        "LR96-REPORT-1898"
+      ],
+      "exploitation_mechanism": "牧场经营者与贸易运输商依托海外市场获得收入，居民的生活物资及牧场生产用品受外部供应条件影响。",
+      "note": "1894、1896年度分国贸易记录。贸易往来使用区域端点，不复原船舶航迹、船籍或停靠。",
+      "observations": [],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E19-T08-FALKLANDS-GUIANA-BOUNDARY-1832-1899",
+          "section_id": "T08-4",
+          "year": 1894
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Isolated geometry proposal only; independent coast-mask and native reader acceptance required; no intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false,
+      "evidence_kind": "annual_directional_records",
+      "endpoint_geography": [
+        {
+          "name": "Falkland Islands / Islas Malvinas",
+          "scope": "island",
+          "label": "福克兰群岛／马尔维纳斯群岛东北外海（群岛区域参照）",
+          "coords": [
+            -51,
+            -55
+          ]
+        },
+        {
+          "name": "United Kingdom",
+          "scope": "region",
+          "label": "英国西南方向外海（国家区域参照）",
+          "coords": [
+            49.5,
+            -8
+          ]
+        }
+      ],
+      "annual_records": [
+        {
+          "year": 1894,
+          "kind": "trade_confirmed",
+          "source_id": "LR96-REPORT-1894",
+          "locator": "1894年，PDF56，United Kingdom分国栏",
+          "endpoints": [
+            {
+              "name": "Falkland Islands / Islas Malvinas",
+              "scope": "island"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": null,
+          "unit": "已证实运，数量未核定"
+        },
+        {
+          "year": 1896,
+          "kind": "trade_confirmed",
+          "source_id": "LR96-REPORT-1898",
+          "locator": "1896年，1898年度No.263印9/PDF108回顾分国栏；同期No.206印14/PDF81",
+          "endpoints": [
+            {
+              "name": "Falkland Islands / Islas Malvinas",
+              "scope": "island"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": null,
+          "unit": "已证实运，数量未核定"
+        }
+      ]
+    }
+  ],
+  "geometry_verified": false,
+  "preview_only_reason": "Routes use existing renderer shape but only null annual trade values; production contract deliberately rejects all-qualitative records. Temporary localhost-only preview harness must scope the exception to these exact IDs. No production permission is implied."
+}
