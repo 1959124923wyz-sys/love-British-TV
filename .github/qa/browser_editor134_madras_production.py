@@ -2,6 +2,7 @@
 """Real HTTP production candidate and unchanged baseline; physical SVG click/tap, no interception."""
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor134-madras-evidence.json').read_text(encoding='utf8'));r=f['route'];rid=r['id'];d=f['deltas'];pts=r['segments'][0]
@@ -61,9 +62,9 @@ with sync_playwright() as pw:
     before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1834)
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
-    after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     from rio_browser_expectations import checked_public_rows
-    rio_ids=checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    rio_ids=checked_public_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))
     assert [x for x in after if x['route']['id'] not in ({rid}|rio_ids)]==before
     assert [x['route'] for x in after if x['route']['id']==rid]==[r]
     assert ctx.request.get(new+'data/long-running-routes.json').json()==json.loads(Path('data/long-running-routes.json').read_text(encoding='utf8'))

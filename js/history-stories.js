@@ -245,7 +245,10 @@
  }
  function sectionRouteMarkup(article,section){
   if(!publicShareStories.has(article.id)||storyMeta.get(article.id)?.public_preview)return '';
-  const choices=(window.atlasStoryBridge?.longRoutesForStory?.(article.id)||[]).flatMap(r=>r.story_links.filter(l=>l.story_id===article.id&&l.section_id===section.id).map(l=>routeChoice(r,r.operating_periods&&window.atlasStoryBridge.longRoute(r.id,window.atlasStoryBridge.currentYear())?window.atlasStoryBridge.currentYear():l.year))).join('');
+  const bridge=window.atlasStoryBridge,year=bridge?.currentYear?.();
+  const routes=bridge?.longRoutesForStory?.(article.id)||[];
+  const bombayFinance=section.id==='finance'&&routes.some(r=>r.id==='LR02'&&r.operating_periods&&r.story_links.some(l=>l.story_id===article.id&&l.section_id===section.id))&&bridge.longRoute('LR02',year);
+  const choices=routes.flatMap(r=>r.story_links.filter(l=>l.story_id===article.id&&l.section_id===section.id).map(l=>routeChoice(r,(r.operating_periods||(bombayFinance&&r.id==='LR01'))&&bridge.longRoute(r.id,year)?year:l.year))).join('');
   return choices?'<div class="major-story-entry" aria-label="相关长期殖民航线"><span class="major-story-eyebrow">相关长期殖民航线'+((window.atlasStoryBridge?.longRoutesForStory?.(article.id)||[]).some(r=>r.operating_periods)?'':' · 实证年份')+'</span>'+choices+'</div>':'';
  }
  function clearRouteAddress(){
@@ -261,6 +264,19 @@
   if(typ!=='route'||!window.atlasStoryBridge?.longRoute?.(item.id,year))return;
   const url=new URL(window.location.href);
   url.searchParams.set('year',String(year));url.searchParams.set('route',item.id);
+  replaceStoryAddress(url);
+ }
+ // A retained period archive remains at the new map year. Do not rebuild the
+ // dossier or lose its return-to-reading state; replace only its share address.
+ function onLR02YearChanged(item){
+  clearStoryShare();
+  const y=window.atlasStoryBridge?.currentYear?.();
+  if(!Number.isInteger(y))return;
+  if(item&&routeOrigin?.id==='LR02')routeOrigin={...routeOrigin,year:y};
+  const url=new URL(window.location.href);
+  for(const key of ['story','event','route','section'])url.searchParams.delete(key);
+  url.searchParams.set('year',String(y));
+  if(item?.id==='LR02')url.searchParams.set('route',item.id);
   replaceStoryAddress(url);
  }
  function jumpLongRoute(el,keyboard){
@@ -622,7 +638,7 @@
   try{
    let story=storyCache.get(id);
    if(!story){const res=await fetch(meta.file,{cache:'no-store'});if(!res.ok)throw new Error('article not available');story=await res.json();if(story.id!==id)throw new Error('article identifier mismatch');storyCache.set(id,story);}
-   if(resume||fromRoute){
+   if(resume||fromRoute||(restore&&readingAnchor?.kind==='data-long-route-jump')){
     // The existing desktop grid changes width during dossier opening. Wait for
     // its finite transition before measuring the restored section.
     container.getBoundingClientRect();
@@ -879,6 +895,6 @@
    }
   }catch(err){ /* Reading library is optional; the entire original atlas keeps working. */ }
  }
- window.HistoryStories={eventLinkMarkup:linkMarkupForEvent,longRouteDossierMarkup,isLinkedEvent:isLinkedEvent,onEventOpened:(item,typ)=>{onEventOpened(item,typ);if(!returnStoryId){clearStoryShare();installRouteAddress(item,typ);}},onReset:()=>{onReset();clearStoryShare();clearRouteAddress();},onPanelHidden:onPanelHidden,onYearChanged:onYearChanged,openStory:openStory};
+ window.HistoryStories={eventLinkMarkup:linkMarkupForEvent,longRouteDossierMarkup,isLinkedEvent:isLinkedEvent,onEventOpened:(item,typ)=>{onEventOpened(item,typ);if(!returnStoryId){clearStoryShare();installRouteAddress(item,typ);}},onReset:()=>{onReset();clearStoryShare();clearRouteAddress();},onPanelHidden:onPanelHidden,onYearChanged:onYearChanged,onLR02YearChanged,openStory:openStory};
  init().then(restoreSharedStory).catch(()=>{});
 })();

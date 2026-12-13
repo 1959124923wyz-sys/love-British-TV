@@ -2,6 +2,7 @@
 """Production release candidate: actual static files, real native pointer events; no network interception."""
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor146-jamaica-sugar-evidence.json').read_text(encoding='utf8'))
@@ -98,15 +99,15 @@ with sync_playwright() as pw:
     click('.major-story-header [data-story-return]');selected(rid,y)
  try:
     load(base,1754);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1754);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1754);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     from zanzibar_browser_expectations import checked_public_rows as zrows,restore_catalog as zrestore,restore_manifest as zmanifest
-    zid=zrows(after,ctx.request.get(new+f['catalog_path']).json())
+    zid=zrows(after,restore_lr02_catalog(ctx.request.get(new+f['catalog_path']).json()))
     after=[x for x in after if x['route']['id'] not in zid]
     assert [x for x in after if x['route']['id'] not in ids]==before
     assert {x['route']['id'] for x in after if x['route']['id'] in ids}==ids
     oldcat=ctx.request.get(base+f['catalog_path']).json()
-    live=zrestore(ctx.request.get(new+f['catalog_path']).json())
+    live=zrestore(restore_lr02_catalog(ctx.request.get(new+f['catalog_path']).json()))
     assert [r for r in live['routes'] if r['id'] not in ids]==oldcat['routes']
     assert [s for s in live['sources'] if s['id'] not in {q['id'] for q in f['sources']}]==oldcat['sources']
     assert [r for r in live['routes'] if r['id'] in ids]==[{**r,'publication_review':'approved'} for r in routes]

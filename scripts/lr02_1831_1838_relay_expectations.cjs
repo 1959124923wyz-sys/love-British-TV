@@ -7,14 +7,10 @@ const evidenceRaw=read('.github/qa/editor149-lr02-period-increment.json');
 assert.equal(hash(evidenceRaw),'3b47b9fe41b283c2f37d732b5a555d6cba2c67d2','fixed LR02 approved increment evidence');
 const f=JSON.parse(evidenceRaw),ids=new Set(f.source_ids);
 assert.equal(f.route_id,'LR02');assert.deepEqual(f.source_ids,f.operating_periods[0].source_ids);
-const baselineRaw=cp.execFileSync('git',['show',f.base_sha+':'+catalogPath],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024});
-assert.equal(hash(baselineRaw),f.base_catalog_blob,'fixed pre-relay catalog');
-const baseline=JSON.parse(baselineRaw),baseRoute=baseline.routes.find(r=>r.id===f.route_id);
-assert.deepEqual(baseRoute,f.original_route,'exact original LR02');
-const expected=structuredClone(baseline),idx=expected.routes.findIndex(r=>r.id===f.route_id);
-assert(idx>=0);expected.routes[idx]=f.incremented_route;expected.sources.push(...f.sources);
-assert.deepEqual(expected.routes[idx].source_ids,[...baseRoute.source_ids,...f.source_ids]);
-assert.deepEqual(expected.routes[idx].operating_periods,f.operating_periods);
+// A frozen inverse validates the original blob even on a shallow checkout.
+ // Do not require a historical Git object merely to import this per-route helper.
+ assert.deepEqual(f.incremented_route.source_ids,[...f.original_route.source_ids,...f.source_ids]);
+ assert.deepEqual(f.incremented_route.operating_periods,f.operating_periods);
 function restoreCatalog(doc){
  const x=structuredClone(doc),matches=x.routes.filter(r=>r.id===f.route_id),i=x.routes.findIndex(r=>r.id===f.route_id);
  assert(matches.length<=1,'unique LR02 route');
@@ -38,7 +34,10 @@ function restoreCatalog(doc){
 }
 function assertCurrentCandidateCatalog(doc=JSON.parse(read(catalogPath))){
  const restored=restoreCatalog(doc);
- assert.deepEqual(restored,baseline,'inverse LR02 must restore exact 0d9a068 catalog');
+ assert.equal(hash(format(restored)),f.base_catalog_blob,'inverse LR02 must restore exact 0d9a068 catalog');
+ const expected=structuredClone(restored),idx=expected.routes.findIndex(r=>r.id===f.route_id);
+ assert(idx>=0);assert.deepEqual(expected.routes[idx],f.original_route);
+ expected.routes[idx]=f.incremented_route;expected.sources.push(...f.sources);
  assert.deepEqual(doc,expected,'full candidate equals original plus only the exact LR02 increment');
  assert.equal(hash(format(doc)),f.candidate_catalog_blob,'fixed candidate catalog blob');
  return true;
@@ -51,9 +50,9 @@ function restoreAuditRoute(route){
 // Exact reader-code compatibility: no unreviewed byte may be normalized.
 const readerBase='87b3bd71aa8c2d2b0338b211459690ad3885907b';
 const readerBlobs={
- 'app.js':['e1964ce91aa1f8a2f35e6dc28eee4036c1bbf22e','6b473e6c02d795e6b730333fa13adda1ef7ee551'],
- 'index.html':['d7e914db1cf00fb0e97d8dc169122c53013fa2df','efdbb2561e6a48266eefa8da14ad449c9a04fa7d'],
- 'js/history-stories.js':['55d565199a343c43c14b09e10450dea7e40aa248','9351e15e361146a6835e2a9eb2fc28b0fabff688'],
+ 'app.js':['e1964ce91aa1f8a2f35e6dc28eee4036c1bbf22e','02dcae63b804372c071da2dd6568717086a21a35'],
+ 'index.html':['d7e914db1cf00fb0e97d8dc169122c53013fa2df','435fbec3903cb3fd2844bee2fbc7fdfc9915e651'],
+ 'js/history-stories.js':['55d565199a343c43c14b09e10450dea7e40aa248','012da4c703684d7e5d84d33a58ab9dd97343795e'],
  'js/long-route-contract.js':['2e51cbf68f362658081179b61ae891895e0cf1cb','c3f1c44519525714e9a01d6f704e6dab6693e842']
 };
 const gitRaw=(ref,p)=>cp.execFileSync('git',['show',ref+':'+p],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024});

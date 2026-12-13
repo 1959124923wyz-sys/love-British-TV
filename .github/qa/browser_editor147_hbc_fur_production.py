@@ -3,6 +3,7 @@
 import json,os
 import bengal_jute_browser_expectations as jute
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor147-hbc-fur-evidence.json').read_text(encoding='utf8'))
@@ -72,7 +73,7 @@ with sync_playwright() as pw:
     p.reload(wait_until='domcontentloaded');section(s)
     click('.major-story-header [data-story-return]');selected(rid,y)
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=ctx.request.get(new+f['catalog_path']).json();live=jute.restore_catalog(live_raw)
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=restore_lr02_catalog(ctx.request.get(new+f['catalog_path']).json());live=jute.restore_catalog(live_raw)
     assert len(oldcat['routes'])==65 and len(live['routes'])==66
     assert [q for q in live['routes'] if q['id']!=rid]==oldcat['routes']
     assert [q for q in live['sources'] if q['id'] not in {s['id'] for s in f['sources']}]==oldcat['sources']
@@ -82,7 +83,7 @@ with sync_playwright() as pw:
       entry(base,e);assert p.locator(f'#story-section-{e["section"]} [data-long-route-jump="{rid}"]').count()==0
       click('.major-story-header [data-story-return]');selected(e['event'],e['year']);print('PASS BASE ORIGINAL ENTRY',e,flush=True)
     load(base,1669);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1669);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1669);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     jid=jute.checked_public_rows(after,live_raw)
     assert [q for q in after if q['route']['id']!=rid and q['route']['id'] not in jid]==before

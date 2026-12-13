@@ -2,6 +2,7 @@
 """Actual public LR04 data only; no fixture response, no JS click."""
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, candidate as verify_lr02_candidate
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 
@@ -75,7 +76,7 @@ def run(browser,touch,R):
         assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
         catalog=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog().map(x=>x.route.id)")
         lr02=json.loads(Path('.github/qa/editor123-lr02-fixed-evidence.json').read_text(encoding='utf-8'))['route']
-        published=[r for r in json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8'))['routes'] if r['id']=='LR02']
+        published=[r for r in restore_lr02_catalog(verify_lr02_candidate())['routes'] if r['id']=='LR02']
         assert published in ([],[lr02])
         assert ID in catalog and not any(x.startswith('LR03') or (x.startswith('LR02') and x!='LR02') for x in catalog)
         assert catalog.count('LR02')==len(published)

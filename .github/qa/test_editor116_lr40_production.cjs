@@ -9,7 +9,7 @@ const fetcher=async p=>({ok:true,json:async()=>get(p)});
  for(const p of ['app.js','js/long-route-contract.js','.github/qa/editor115-lr40-candidate.json','.github/qa/test_editor115_lr40.cjs']){
   assert.equal(p==='js/long-route-contract.js'?require('../../scripts/logwood_release_expectations.cjs').restoreContract(read(p)):p==='app.js'?require('../../scripts/burma_rice_second_release_expectations.cjs').restoreCode(p,read(p)):read(p),cp.execFileSync('git',['show',up+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}),p+' exact upstream');
  }
- const result=await prepare({baselineContract:baseline.exports,contract:c,production,fixture:f,fetcher,oldApp:old('app.js'),app:read('app.js'),readerCopy:require('../../js/atlas-reader-copy.js'),baselineArticle:JSON.parse(old(d.article_file)),manifest:get('data/stories/serial/index.json')});
+ const result=await prepare({baselineContract:baseline.exports,contract:c,production,fixture:f,fetcher,oldApp:old('app.js'),app:require('../../scripts/burma_rice_second_release_expectations.cjs').restoreCode('app.js',read('app.js')),readerCopy:require('../../js/atlas-reader-copy.js'),baselineArticle:JSON.parse(old(d.article_file)),manifest:get('data/stories/serial/index.json')});
  const lr02=require('../../scripts/lr02_release_expectations.cjs');
  const priorLive=['LR39','LR37'].reduce((v,id)=>h.removeCatalogDelta(v,id),lr02.restoreCatalog(live));
  const priorArticle=h.removeArticleDelta(require('../../scripts/barbados_sugar_release_expectations.cjs').restoreArticle(article),h.registry().all.find(x=>x.route.id==='LR39').delta);

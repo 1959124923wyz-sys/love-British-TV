@@ -2,6 +2,7 @@
 """Actual 95-route baseline and 98-route candidate, desktop mouse/simulated touch, no injected data."""
 import json,os,copy
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor139-new-england-caribbean-evidence.json').read_text(encoding='utf8'))
@@ -101,7 +102,7 @@ with sync_playwright() as pw:
     print('PASS SAME VIEW DISTINCT NATIVE CLICKS',y,[r['id'] for r in rs],flush=True)
  try:
     from new_england_caribbean_browser_expectations import restore_article,checked_public_rows
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live=restore_lr02_catalog(ctx.request.get(new+f['catalog_path']).json())
     import lr26_indigo_browser_expectations as indigo
     live_raw=live;live=indigo.restore_catalog(live_raw)
     assert len(oldcat['routes'])==95 and len(live['routes'])==98
@@ -113,7 +114,7 @@ with sync_playwright() as pw:
       entry(base,r);assert p.locator(f'[data-long-route-jump="{r["id"]}"]').count()==0;return_event(r)
       entry(new,r);return_event(r)
     load(base,1686);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1686);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1686);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     extra=indigo.checked_public_rows(after,live_raw);after=[q for q in after if q['route']['id'] not in extra]
     assert checked_public_rows(after,live)==ids

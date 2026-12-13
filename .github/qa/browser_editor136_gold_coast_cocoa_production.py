@@ -1,5 +1,6 @@
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor136-gold-coast-cocoa-evidence.json').read_text())
@@ -49,10 +50,10 @@ with sync_playwright() as pw:
     return q
  try:
     load(base,1929);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1929);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1929);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     from gold_coast_cocoa_browser_expectations import checked_public_rows
-    live=ctx.request.get(new+'data/long-running-routes.json').json()
+    live=restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json())
     assert checked_public_rows(after,live)==set(ids)
     from joint_898_browser_expectations import checked_public_rows as joint_rows
     all_new=joint_rows(after,live)

@@ -388,17 +388,21 @@ const isLR02Period=r=>r?.id==='LR02'&&!!r.operating_periods;
 const LR02_READER_TITLE='孟买 → 中国南部沿海｜鸦片贸易',LR02_READER_STAGE='19世纪30年代 · 战前扩张';
 const routeReaderTitle=r=>isLR02Period(r)?LR02_READER_TITLE:readerCopy.routeTitle(r.name,r.id);
 const routeReaderDate=r=>isLR02Period(r)?LR02_READER_STAGE:readerCopy.routeDateLabel(r.date_label||'持续状态');
+function periodRouteStatus(item,y){
+ const recorded=window.AtlasLongRoutes.exactYear(item,y);
+ return y+'年 · '+(recorded?'有同期运输记录':item._operating_period?'经营期内，无该年单独记录；数量及船次未核定。':'经营时期待复核');
+}
 function periodRouteDetails(item,recurring){
  if(!recurring)return '';
  if(!item.operating_periods)return '';
- const y=year,p=item._operating_period,recorded=window.AtlasLongRoutes.exactYear(item,y);
+ const y=year;
  const original=longRouteById(item.id);
  const periodText=item.operating_periods.map(q=>q.start_year+'—'+q.end_year+'年'+(q.boundary_precision==='approximate'?'（约期）':'')+' · '+q.boundary_note+' · '+q.locator+' · '+q.source_ids.join('、')).join('；');
  const records=original.annual_records||original.observations||[];
  const rows=records.map(o=>'<li>'+escapeHTML(o.year+'年 · '+(o.vessel||(o.kind==='trade_confirmed'?o.unit:o.value+(o.kind==='port_arrivals'?'条到港记录':' '+o.unit)))+' · '+o.locator+' · '+o.source_id)+'</li>').join('');
  const periodSources=item.operating_periods.flatMap(q=>q.source_ids).filter((id,i,a)=>a.indexOf(id)===i).map(id=>({id,source:sourcesById.get(id)})).filter(v=>v.source);
  const sourceNotes=periodSources.map(({id,source})=>'<li>'+escapeHTML(id+' · '+source.title+' · '+source.access)+'</li>').join('');
- const status='<p>'+escapeHTML(y+'年 · '+(recorded?'有同期运输记录':p?'经营期内，无该年单独记录；数量及船次未核定。':'经营时期待复核'))+'</p>';
+ const status='<p'+(isLR02Period(item)?' data-lr02-year-status="1"':'')+'>'+escapeHTML(periodRouteStatus(item,y))+'</p>';
  return (isLR02Period(item)?'':status)+
   '<details class="source-details"><summary>跨年运输档案</summary><div class="research-body">'+(isLR02Period(item)?status:'')+'<p>有记录的年份：'+escapeHTML(original.valid_years.join('、'))+'</p><p>'+escapeHTML(original.note)+'</p><ul>'+rows+'</ul></div></details>'+
   '<details class="source-details"><summary>经营时期与考证</summary><div class="research-body"><p>'+escapeHTML(periodText)+'</p><p>'+escapeHTML(original.exploitation_mechanism)+'</p><p>'+escapeHTML(original.endpoint_labels.join(' → '))+'</p><ul>'+sourceNotes+'</ul></div></details>';
@@ -2758,10 +2762,14 @@ function setYear(v){
   $('jumpYear').value=year;$('yearRange').value=year;
   timelineStatus(next+'年的事件暂未加载，地图仍显示'+year+'年。');return false;
  }
+ // Only the reviewed LR02 period may retain its archive while the year changes.
+ // Its narrative, cross-year rows and geometry are fixed; update only the dated
+ // status in the existing open/closed details, without resetting reader scroll.
+ const lr02YearChange=next!==year&&selected==='LR02'&&isLR02Period(longRouteById(selected));
+ const retainedLR02=lr02YearChange?longRouteAt('LR02',next):null;
  if(next!==year){cancelMapFocus();window.HistoryStories?.onYearChanged?.();
-  // A new timeline frame invalidates the dated route dossier/share; it can
-  // be selected anew only when that year is eligible for display.
-  if(longRouteById(selected))resetDossier();
+  if(retainedLR02)selectedItemYear=next;
+  else if(longRouteById(selected))resetDossier();
  }
  const zoomCap=next>=1700?streetZoom:regionalZoom;
  if(map.getMaxZoom()!==zoomCap)map.setMaxZoom(zoomCap);
@@ -2775,6 +2783,13 @@ function setYear(v){
   }
   if(atlas&&chosen!==atlas)$('showFullChapterArchive').checked=false;
   year=next;atlas=chosen;
+  if(lr02YearChange){
+   if(retainedLR02){
+    const status=$('dossierBody').querySelector('[data-lr02-year-status]');
+    if(status)status.textContent=periodRouteStatus(retainedLR02,year);
+   }
+   window.HistoryStories?.onLR02YearChanged?.(retainedLR02);
+  }
   updateDossierMapAction();
   $('bigYear').textContent=year;$('timeYear').textContent=year;
   const decadeTotal=atlas.events.length;
@@ -2828,6 +2843,7 @@ function setYear(v){
  if(atlas&&chosen!==atlas)$('showFullChapterArchive').checked=false;
  const changedYear=year!==next;
  year=next;atlas=chosen;
+ if(lr02YearChange)window.HistoryStories?.onLR02YearChanged?.(null);
  updateDossierMapAction();
  $('bigYear').textContent=year;$('timeYear').textContent=year;
  const first=year<1500,second=year>=1500&&year<1510,third=year>=1510&&year<1520,fourth=year>=1520&&year<1530,fifth=year>=1530&&year<1540,sixth=year>=1540&&year<1550,seventh=year>=1550&&year<1560,eighth=year>=1560&&year<1570,ninth=year>=1570&&year<1580,tenth=year>=1580&&year<1590,eleventh=year>=1590;

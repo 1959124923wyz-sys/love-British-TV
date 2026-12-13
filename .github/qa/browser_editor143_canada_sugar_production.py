@@ -4,6 +4,7 @@ import json,os
 import malaya_additional_markets_browser_expectations as malaya_more
 from canada_sugar_browser_expectations import restore_article,checked_public_rows
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor143-canada-sugar-evidence.json').read_text(encoding='utf8'))
@@ -190,7 +191,7 @@ with sync_playwright() as pw:
       print('PASS FOUR COEXISTENCE NATIVE CLICK',y,r['id'],hits[i],flush=True)
     print('PASS SAME VIEW FOUR DISTINCT NATIVE CLICKS',y,[r['id'] for r in routes],flush=True)
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=ctx.request.get(new+f['catalog_path']).json();live=malaya_more.restore_catalog(live_raw)
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=restore_lr02_catalog(ctx.request.get(new+f['catalog_path']).json());live=malaya_more.restore_catalog(live_raw)
     assert len(oldcat['routes'])==81 and len(live['routes'])==85
     assert len(oldcat['sources'])==272 and len(live['sources'])==275
     assert live['routes']==oldcat['routes']+routes and live['sources']==oldcat['sources']+f['sources']
@@ -200,7 +201,7 @@ with sync_playwright() as pw:
       assert restore_article(story)==oldstory
       entry(base,a['story_id']);assert all(p.locator(f'[data-long-route-jump="{rid}"]').count()==0 for rid in ids);return_event(a['story_id'])
       print('PASS unchanged baseline real story entry',a['story_id'],flush=True)
-    load(base,1935);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()");load(new,1935);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(base,1935);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()");load(new,1935);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     extra=malaya_more.checked_public_rows(after,live_raw);after=[q for q in after if q['route']['id'] not in extra]
     assert [q for q in after if q['route']['id'] not in ids]==before

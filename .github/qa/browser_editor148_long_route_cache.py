@@ -31,10 +31,17 @@ new_app=(ROOT/APP).read_bytes()
 def blob(data):return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
 PUBLISHED_URL='/'+JS+'?v=blob-'+blob(published_js)
 APP_OLD_URL='/'+re.search(rb'<script src="(app\.js\?v=[^"]+)"',published_html)[1].decode()
-APP_NEW_URL=APP_OLD_URL+'-blob-'+blob(new_app)
+APP_NEW_URL='/'+re.search(rb'<script src="(app\.js\?v=[^"]+)"',new_html)[1].decode()
+HISTORY='js/history-stories.js'
+old_history=git(PUBLISHED,HISTORY)
+new_history=(ROOT/HISTORY).read_bytes()
+HISTORY_OLD_URL='/'+re.search(rb'<script src="(js/history-stories\.js\?v=[^"]+)"',published_html)[1].decode()
+HISTORY_NEW_URL='/'+re.search(rb'<script src="(js/history-stories\.js\?v=[^"]+)"',new_html)[1].decode()
+assert APP_NEW_URL.endswith('-blob-'+blob(new_app)) and HISTORY_NEW_URL.endswith('-blob-'+blob(new_history))
 assert old_app!=new_app and published_js!=new_js
 assert blob(published_html)=='0d1e6015ab7efa9d9bc9cf5e0033dbb4c0ad8961'
-assert published_html.replace(PUBLISHED_URL[1:].encode(),(JS+'?v=blob-'+blob(new_js)).encode()).replace(APP_OLD_URL[1:].encode(),APP_NEW_URL[1:].encode())==new_html
+assert published_html.replace(PUBLISHED_URL[1:].encode(),(JS+'?v=blob-'+blob(new_js)).encode()).replace(APP_OLD_URL[1:].encode(),APP_NEW_URL[1:].encode()).replace(HISTORY_OLD_URL[1:].encode(),HISTORY_NEW_URL[1:].encode())==new_html
+subprocess.check_call(['node','-e',"require('./scripts/lr02_1831_1838_relay_expectations.cjs').assertReaderCode()"],cwd=ROOT)
 assert len(json.loads(published_catalog)['routes'])==76
 # Cache emulation is at the HTTP origin only; never intercept Playwright requests,
 # disable browser caching or inject route data into the application.
@@ -42,7 +49,8 @@ assert old_html==broken_html and old_js!=new_js
 assert len(json.loads(old_catalog)['routes'])==75
 catalog=json.loads(new_catalog)
 import east_africa_trade_browser_expectations as east
-frozen=east.restore_catalog(catalog)
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog
+frozen=east.restore_catalog(restore_lr02_catalog(catalog))
 assert len(frozen['routes'])==78
 assert frozen['routes'][:76]==json.loads(published_catalog)['routes']
 assert frozen['sources'][:len(json.loads(published_catalog)['sources'])]==json.loads(published_catalog)['sources']
@@ -69,6 +77,11 @@ class Handler(SimpleHTTPRequestHandler):
             state['requests'].append((state['phase'],self.path))
         elif path=='/'+APP:
             data=old_app if self.path==APP_OLD_URL else new_app
+            kind='application/javascript; charset=utf-8'
+            cache='public, max-age=86400, immutable'
+            state['requests'].append((state['phase'],self.path))
+        elif path=='/'+HISTORY:
+            data=old_history if self.path==HISTORY_OLD_URL else new_history
             kind='application/javascript; charset=utf-8'
             cache='public, max-age=86400, immutable'
             state['requests'].append((state['phase'],self.path))
@@ -142,6 +155,7 @@ try:
             snapshot(p,'fixed',y)
         assert len(warnings)==6,warnings
         assert any(phase=='fixed' and path==APP_NEW_URL for phase,path in state['requests']),state
+        assert any(phase=='fixed' and path==HISTORY_NEW_URL for phase,path in state['requests']),state
         assert any(phase=='fixed' and path.startswith('/'+JS+'?v=blob-') for phase,path in state['requests']),state
         p.reload(wait_until='domcontentloaded',timeout=90000)
         p.wait_for_function("()=>document.getElementById('workspace').dataset.atlasReady==='true'",timeout=90000)

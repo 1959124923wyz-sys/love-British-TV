@@ -4,6 +4,7 @@ import json,os,copy
 import bushire_bombay_browser_expectations as gulf
 import burma_rice_second_browser_expectations as second
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor128-burma-rice-evidence.json').read_text(encoding='utf8'))
@@ -92,7 +93,7 @@ with sync_playwright() as pw:
       if r['id'] in ids:archive(r,y)
     print('PASS SAME VIEW DISTINCT NATIVE CLICKS',y,[r['id'] for r in rs],flush=True)
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=ctx.request.get(new+f['catalog_path']).json();live=gulf.restore_catalog(live_raw)
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=restore_lr02_catalog(ctx.request.get(new+f['catalog_path']).json());live=gulf.restore_catalog(live_raw)
     assert len(oldcat['routes'])==70 and len(live['routes'])==74
     assert live['routes']==oldcat['routes']+f['routes'] and live['sources']==oldcat['sources']+f['sources']
     oldstory=ctx.request.get(base+f['article_path']).json();story=second.restore_article(ctx.request.get(new+f['article_path']).json())
@@ -109,7 +110,7 @@ with sync_playwright() as pw:
     print('PASS ORIGINAL BASE T011 EVENT -> ARTICLE -> EVENT',flush=True)
     entry(new);return_event()
     load(base,1936);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1936);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1936);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     gulf_ids=gulf.checked_public_rows(after,live_raw);after=[q for q in after if q['route']['id'] not in gulf_ids]
     assert [q for q in after if q['route']['id'] not in ids]==before

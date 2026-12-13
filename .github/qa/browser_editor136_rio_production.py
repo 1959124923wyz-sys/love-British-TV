@@ -1,5 +1,6 @@
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor136-rio-evidence.json').read_text())
@@ -49,22 +50,22 @@ with sync_playwright() as pw:
     return q
  try:
     load(base,1844);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1844);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1844);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     from nauru_browser_expectations import checked_public_rows as nauru_rows
-    nau_ids=nauru_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    nau_ids=nauru_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))
     from banaba_browser_expectations import checked_public_rows as banaba_rows
-    banaba_ids=banaba_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    banaba_ids=banaba_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))
     from grenada_browser_expectations import checked_public_rows as grenada_rows
-    grenada_ids=grenada_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    grenada_ids=grenada_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))
     from joint_898_browser_expectations import checked_public_rows as car_rows
-    car_ids=car_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    car_ids=car_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))
     assert [x for x in after if x['route']['id'] not in (set(ids)|nau_ids|banaba_ids|grenada_ids|car_ids)]==before
     mad=json.loads(Path('.github/qa/editor134-madras-evidence.json').read_text())['route']
     assert [x['route'] for x in before if x['route']['id']==mad['id']]==[mad]
     assert [x['route'] for x in after if x['route']['id']==mad['id']]==[mad]
     from rio_browser_expectations import checked_public_rows
-    assert checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())==(set(ids)|nau_ids|banaba_ids|grenada_ids|car_ids)
+    assert checked_public_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))==(set(ids)|nau_ids|banaba_ids|grenada_ids|car_ids)
     for y in (1841,1842,1843,1844,1845,1847,1848,1849,1850,1852,1853):
       load(new,y)
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):

@@ -3,6 +3,7 @@
 import json,os
 import canada_sugar_browser_expectations as canada
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor144-east-africa-evidence.json').read_text(encoding='utf8'))
@@ -89,7 +90,7 @@ with sync_playwright() as pw:
       pointer(hits[i]);archive(r,y)
     print('PASS SAME VIEW DISTINCT NATIVE CLICKS',y,[r['id'] for r in rs],flush=True)
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=ctx.request.get(new+f['catalog_path']).json();live=canada.restore_catalog(live_raw)
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=restore_lr02_catalog(ctx.request.get(new+f['catalog_path']).json());live=canada.restore_catalog(live_raw)
     assert len(oldcat['routes'])==78 and len(live['routes'])==81
     assert live['routes']==oldcat['routes']+routes and live['sources']==oldcat['sources']+f['sources']
     assert ctx.request.get(base+'data/stories/serial/index.json').body()==ctx.request.get(new+'data/stories/serial/index.json').body()
@@ -100,7 +101,7 @@ with sync_playwright() as pw:
       assert story['sources'][-len(v['article_sources']):]==v['article_sources'];del story['sources'][-len(v['article_sources']):]
       claim=next(c for c in story['topic_source_claims'] if c['section_id']==v['section_id']);assert claim==v['claim'];story['topic_source_claims'][story['topic_source_claims'].index(claim)]=v['prior_claim'];assert story==oldstory
       entry(base,v['story_id']);assert all(p.locator(f'[data-long-route-jump="{rid}"]').count()==0 for rid in ids);return_event(v['story_id'])
-    load(base,1935);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()");load(new,1935);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(base,1935);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()");load(new,1935);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     canada_ids=canada.checked_public_rows(after,live_raw);after=[q for q in after if q['route']['id'] not in canada_ids]
     assert [q for q in after if q['route']['id'] not in ids]==before

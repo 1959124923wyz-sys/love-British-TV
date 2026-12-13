@@ -105,6 +105,62 @@ def run(browser):
         click('.major-story-header [data-story-return]');selection(y,r);settle()
         same(origin,p.evaluate(FRAME))
         if r=='LR02':archive(y)
+    def finance_reader(y):
+        # Actual route card -> finance article, then actively choose its own
+        # inline route action (both choices independently at 1831/32).
+        load(y,'&route=LR02');selection(y,'LR02')
+        click(f'[data-long-route-id="LR02"][data-long-route-story="{S}"][data-long-route-section="finance"]')
+        p.locator(f'.major-story-article[data-story-id="{S}"]').wait_for(state='visible')
+        for rid in (('LR01','LR02') if y in (1831,1832) else ('LR02',)):
+            entry=p.locator(f'#story-section-finance [data-long-route-jump="{rid}"]')
+            assert entry.count()==1 and entry.get_attribute('data-long-route-year')==str(y),(y,rid)
+            entry.scroll_into_view_if_needed();settle()
+            before=p.evaluate("""rid=>{const b=document.getElementById('dossierBody'),s=document.getElementById('story-section-finance'),e=s.querySelector('[data-long-route-jump="'+rid+'"]');return {scroll:b.scrollTop,offset:e.getBoundingClientRect().top-b.getBoundingClientRect().top,year:atlasStoryBridge.currentYear()}}""",rid)
+            snap(f'{y}-{rid}-finance-before')
+            entry.tap() if TOUCH else entry.click()
+            selection(y,rid)
+            assert p.locator('[data-story-back]').count()==1
+            if rid=='LR02':
+                # Return button is added to this dossier; original card assertions
+                # still apply to its two narrative paragraphs and frozen evidence.
+                archive(y)
+            snap(f'{y}-{rid}-finance-card')
+            click('[data-story-back]')
+            p.locator(f'.major-story-article[data-story-id="{S}"]').wait_for(state='visible')
+            settle()
+            after=p.evaluate("""rid=>{const b=document.getElementById('dossierBody'),s=document.getElementById('story-section-finance'),e=s.querySelector('[data-long-route-jump="'+rid+'"]');return {scroll:b.scrollTop,offset:e.getBoundingClientRect().top-b.getBoundingClientRect().top,year:atlasStoryBridge.currentYear()}}""",rid)
+            assert before['year']==after['year']==y and abs(before['offset']-after['offset'])<=2 and abs(before['scroll']-after['scroll'])<=2,(y,rid,before,after)
+            snap(f'{y}-{rid}-finance-return')
+            RESULT.setdefault('finance_reader',[]).append({'year':y,'route':rid,'before':before,'after':after})
+    def retained_archive(years):
+        load(years[0],'&route=LR02');selection(years[0],'LR02');view([12,96],4)
+        detail=p.locator('#dossierBody details:has(> summary:text-is("跨年运输档案"))')
+        assert not detail.evaluate('e=>e.open')
+        click('#dossierBody details:has(summary:text-is("跨年运输档案")) summary')
+        original_rows=[str(o['year'])+'年 · '+o['vessel']+' · '+o['locator']+' · '+o['source_id'] for o in R['LR02']['observations']]
+        origin=p.evaluate(FRAME)
+        for i,y in enumerate(years):
+            if i:
+                prev=years[i-1];assert abs(y-prev)==1
+                click('#nextYear' if y>prev else '#prevYear');ready(y);settle()
+            visible(y);same({**origin,'year':y},p.evaluate(FRAME))
+            assert p.locator('#jumpYear').input_value()==str(y)
+            assert p.locator('#bigYear').inner_text()==str(y)
+            params=parse_qs(urlparse(p.url).query)
+            assert params.get('year')==[str(y)],params
+            if 1831<=y<=1838:
+                selection(y,'LR02')
+                assert params.get('route')==['LR02'] and detail.count()==1 and detail.evaluate('e=>e.open')
+                expected=str(y)+'年 · '+('有同期运输记录' if y in (1837,1838) else '经营期内，无该年单独记录；数量及船次未核定。')
+                assert detail.locator('[data-lr02-year-status]').inner_text()==expected
+                assert detail.locator('li').all_inner_texts()==original_rows
+                assert p.locator('#dossierBody > p').all_inner_texts()==R['LR02']['operating_periods'][0]['narrative'].split('\n\n')
+            else:
+                assert p.evaluate('atlasStoryBridge.selectedEventId()')!='LR02' and 'route' not in params
+                assert detail.count()==0
+                assert p.locator('#map [data-route-id="LR01"]').count()==int(y==1830)
+            snap(f'archive-sequence-{years[0]}-{i}-{y}')
+            RESULT.setdefault('archive_sequence',[]).append({'start':years[0],'step':i,'year':y,'retained':1831<=y<=1838,'url':params})
     def case(name,fn):
         try:fn();print('PASS',name,flush=True)
         except Exception as e:
@@ -172,6 +228,9 @@ def run(browser):
         RESULT['physical'].append({'year':y,'route':r,'kind':kind,'pixel':q,'via_existing_overlap_chooser':kind=='east','view_restored':True})
     try:
         case('playback',playback)
+        for y in (1834,1831,1832):case(f'finance-reader-{y}',lambda y=y:finance_reader(y))
+        for years in ([1834,1835,1836,1837,1836,1835,1834],[1838,1839],[1831,1830]):
+            case('retained-archive-'+str(years[0]),lambda years=years:retained_archive(years))
         for y in (1834,1837):case(f'first-screen-{y}',lambda y=y:first_screen(y))
         def coexist():
             load(1831);close();view([12,96],4);visible(1831);snap('1831-two-routes')

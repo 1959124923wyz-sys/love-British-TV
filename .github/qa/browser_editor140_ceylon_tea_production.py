@@ -2,6 +2,7 @@
 """Real HTTP browser: both directions, native mouse/touch, exact regional geometry and original catalog."""
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor140-ceylon-tea-evidence.json').read_text(encoding='utf8'));routes=f['routes'];ids=f['route_ids'];sid=routes[0]['story_links'][0]['story_id']
@@ -112,9 +113,9 @@ with sync_playwright() as pw:
 
  try:
     load(base,1892);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1892);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1892);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     from ceylon_tea_browser_expectations import checked_public_rows, restore_article
-    live=ctx.request.get(new+'data/long-running-routes.json').json()
+    live=restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json())
     from barbados_sugar_browser_expectations import checked_public_rows as bb_rows, restore_catalog
     bb_ids=bb_rows(after,live)
     after=[x for x in after if x['route']['id'] not in bb_ids]

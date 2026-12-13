@@ -2,6 +2,7 @@
 """Production release candidate: actual static files, real native pointer events; no network interception."""
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor145-bengal-jute-evidence.json').read_text(encoding='utf8'))
@@ -106,10 +107,10 @@ with sync_playwright() as pw:
     click('.major-story-header [data-story-return]');selected(rid,y)
  try:
     load(base,1888);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1888);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1888);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     import hbc_fur_browser_expectations as hbc
-    live_raw=ctx.request.get(new+f['catalog_path']).json()
+    live_raw=restore_lr02_catalog(ctx.request.get(new+f['catalog_path']).json())
     hids=hbc.checked_public_rows(after,live_raw)
     after=[x for x in after if x['route']['id'] not in hids]
     assert [x for x in after if x['route']['id'] not in ids]==before

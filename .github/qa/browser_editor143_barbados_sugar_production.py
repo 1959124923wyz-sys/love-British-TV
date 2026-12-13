@@ -2,6 +2,7 @@
 """Real HTTP browser: both directions, native mouse/touch, exact regional geometry and original catalog."""
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 f=json.loads(Path('.github/qa/editor143-barbados-sugar-evidence.json').read_text(encoding='utf8'));r=f['route'];rid=r['id'];sid=r['story_links'][0]['story_id'];ss=f['section_id']
@@ -112,9 +113,9 @@ with sync_playwright() as pw:
     raise AssertionError((y,'simultaneous topmost pixels absent',one,two))
  try:
     load(base,1768);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1768);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1768);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
-    old=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    old=ctx.request.get(base+f['catalog_path']).json();live=restore_lr02_catalog(ctx.request.get(new+f['catalog_path']).json())
     from jamaica_sugar_browser_expectations import checked_public_rows,restore_catalog
     jmids=checked_public_rows(after,live);after=[x for x in after if x['route']['id'] not in jmids];live=restore_catalog(live)
     assert len(old['routes'])==50 and len(old['sources'])==213

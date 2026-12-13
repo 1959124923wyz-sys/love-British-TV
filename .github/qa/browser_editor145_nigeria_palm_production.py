@@ -2,6 +2,7 @@
 """Production release candidate: actual static files, real native pointer events; no network interception."""
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor145-nigeria-palm-evidence.json').read_text(encoding='utf8'))
@@ -106,14 +107,14 @@ with sync_playwright() as pw:
     click('.major-story-header [data-story-return]');selected(rid,y)
  try:
     load(base,1931);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1931);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1931);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     from bombay_cotton_browser_expectations import checked_public_rows as cottonrows,restore_catalog as cottonrestore
-    cid=cottonrows(after,ctx.request.get(new+f['catalog_path']).json())
+    cid=cottonrows(after,restore_lr02_catalog(ctx.request.get(new+f['catalog_path']).json()))
     after=[x for x in after if x['route']['id'] not in cid]
     assert [x for x in after if x['route']['id'] not in ids]==before
     assert {x['route']['id'] for x in after if x['route']['id'] in ids}==ids
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=cottonrestore(ctx.request.get(new+f['catalog_path']).json())
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live=cottonrestore(restore_lr02_catalog(ctx.request.get(new+f['catalog_path']).json()))
     assert len(oldcat['routes'])==59 and len(live['routes'])==63
     assert [r for r in live['routes'] if r['id'] not in ids]==oldcat['routes']
     assert [s for s in live['sources'] if s['id'] not in {q['id'] for q in f['sources']}]==oldcat['sources']
