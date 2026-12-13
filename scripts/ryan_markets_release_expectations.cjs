@@ -11,6 +11,7 @@ function articlePaths(){const d=JSON.parse(fs.readFileSync(path.resolve(__dirnam
 // Only the reviewed Ryan increment may leave an older exact path comparison.
 const root=path.resolve(__dirname,'..'),format=x=>JSON.stringify(x,null,2)+'\n',blobHash=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
 function validateScopeIncrement(before,actualRaw,catalog){
+ catalog=require('./editor129_939_copy_expectations.cjs').restoreCatalog(catalog);
  assert.equal(blobHash(before),f.original_article_blob,'Ryan historical article blob');
  const original=JSON.parse(before),actual=JSON.parse(actualRaw),expected=structuredClone(original);
  assert.equal(original.id,f.story_id);
