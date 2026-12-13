@@ -48,4 +48,41 @@ function restoreAuditRoute(route){
  assert.deepEqual(route,expectedProjection,'LR02 public audit row must be the exact approved 1831 projection');
  return structuredClone(f.original_route);
 }
-module.exports={f,hash,format,restoreCatalog,assertCurrentCandidateCatalog,restoreAuditRoute};
+// Exact reader-code compatibility: no unreviewed byte may be normalized.
+const readerBase='87b3bd71aa8c2d2b0338b211459690ad3885907b';
+const readerBlobs={
+ 'app.js':['e1964ce91aa1f8a2f35e6dc28eee4036c1bbf22e','6b473e6c02d795e6b730333fa13adda1ef7ee551'],
+ 'index.html':['d7e914db1cf00fb0e97d8dc169122c53013fa2df','efdbb2561e6a48266eefa8da14ad449c9a04fa7d'],
+ 'js/history-stories.js':['55d565199a343c43c14b09e10450dea7e40aa248','9351e15e361146a6835e2a9eb2fc28b0fabff688'],
+ 'js/long-route-contract.js':['2e51cbf68f362658081179b61ae891895e0cf1cb','c3f1c44519525714e9a01d6f704e6dab6693e842']
+};
+const gitRaw=(ref,p)=>cp.execFileSync('git',['show',ref+':'+p],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024});
+function restoreReaderCode(p,raw){
+ const spec=readerBlobs[p];if(!spec||hash(raw)!==spec[1])return raw;
+ const old=gitRaw(readerBase,p);assert.equal(hash(old),spec[0],p+' exact pre-period reader blob');return old;
+}
+function assertReaderCode(){
+ for(const [p,[oldBlob,newBlob]] of Object.entries(readerBlobs)){
+  const raw=read(p);assert.equal(hash(raw),newBlob,p+' exact approved reader blob');
+  assert.equal(hash(restoreReaderCode(p,raw)),oldBlob,p+' exact reader inverse');
+ }
+ require('./long_route_asset_version.cjs').assertVersion(read('index.html'),read('js/long-route-contract.js'));
+}
+function checkReaderScope(changed,baseline){
+ const live=JSON.parse(read(catalogPath));
+ if(!live.routes.some(r=>r.id===f.route_id&&r.operating_periods))return;
+ assertCurrentCandidateCatalog(live);assertReaderCode();
+ for(const [p,[oldBlob]] of Object.entries(readerBlobs)){
+  if(!changed.includes(p))continue;
+  assert.equal(changed.filter(x=>x===p).length,1,p+' unique scope');
+  if(cp.spawnSync('git',['cat-file','-e',baseline+':'+p],{cwd:root}).status!==0)continue;
+  // Retain every older code delta for the original caller to check.
+  if(hash(gitRaw(baseline,p))===oldBlob)changed.splice(changed.indexOf(p),1);
+ }
+}
+function expectedVisibleYear(r,y){
+ if(r.id!==f.route_id||!r.operating_periods)return r.valid_years.includes(y);
+ assert.deepEqual(r,f.incremented_route,'exact approved LR02 display period');
+ return y>=1831&&y<=1838;
+}
+module.exports={f,hash,format,restoreCatalog,assertCurrentCandidateCatalog,restoreAuditRoute,restoreReaderCode,assertReaderCode,checkReaderScope,expectedVisibleYear,readerBlobs};

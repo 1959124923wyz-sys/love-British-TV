@@ -5,7 +5,8 @@ const p='data/long-running-routes.json',doc=JSON.parse(fs.readFileSync(p,'utf8')
 const base=JSON.parse(cp.execFileSync('git',['show',h.f.base_sha+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}));
 assert(h.assertCurrentCandidateCatalog(doc));assert.deepEqual(h.restoreCatalog(doc),base);
 assert.deepEqual(h.restoreCatalog(base),base);
-assert(ind.assertCurrentIncrement());
+assert(ind.assertCurrentIncrement());h.assertReaderCode();
+for(const p of Object.keys(h.readerBlobs)){const raw=fs.readFileSync(p,'utf8');assert.notEqual(h.restoreReaderCode(p,raw+' '),h.restoreReaderCode(p,raw),p+' unapproved code cannot be normalized');}
 for(const mutate of [
  x=>x.routes.find(r=>r.id==='LR02').operating_periods[0].start_year--,
  x=>x.routes.find(r=>r.id==='LR02').operating_periods[0].narrative+='tampered',

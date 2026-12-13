@@ -30,6 +30,11 @@ jobs:
           node .github/qa/test_editor132_bombay_production.cjs || result=1
           node scripts/test_historical_routes_batch05.cjs || result=1
           node .github/qa/test_editor128_ryan_scope.cjs || result=1
+          node .github/qa/test_editor128_ryan_markets_production.cjs || result=1
+          node .github/qa/test_editor123_lr02_production.cjs || result=1
+          node .github/qa/test_editor138_australia_phosphate_production.cjs || result=1
+          python3 -m py_compile scripts/editor149_lr02_period_expectations.py scripts/editor148_fixed_calendar.py scripts/browser_public_route_release_gate.py .github/qa/browser_lr01_joint.py .github/qa/browser_editor123_lr02_production.py || result=1
+          python3 -c 'from scripts.editor149_lr02_period_expectations import verify_live; print("Python exact catalog",len(verify_live()["routes"]))' || result=1
           exit "$result"
   actual-map:
     if: github.event_name == 'push' || github.head_ref == 'editor149/942-lr02-relay'

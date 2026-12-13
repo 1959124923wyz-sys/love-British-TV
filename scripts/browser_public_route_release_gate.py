@@ -32,8 +32,10 @@ OVERLAP_GROUPS=(
     ('ch9-Essex-1575-Carrick-Rathlin','uls1575-drake-carrickfergus-rathlin-assault'),
 )
 OVERLAP_IDS={rid for group in OVERLAP_GROUPS for rid in group}
-def overlap_group(rid):
-    return next(group for group in OVERLAP_GROUPS if rid in group)
+def overlap_group(rid,year=None):
+    if rid in ('LR01','LR02') and year in (1831,1832):
+        return ('LR01','LR02')
+    return next((group for group in OVERLAP_GROUPS if rid in group),None)
 
 # Check actual Leaflet layer objects and their actual clipped SVG d. The
 # expectation comes from the separately enumerated on-disk route inventory.
@@ -196,7 +198,7 @@ def run(browser,mobile):
             # Both options must be reachable by actual mouse/touch selection.
             choices=p.locator('#dossierBody button.cluster-entry[data-route-choice]')
             choices.first.wait_for(state='visible')
-            assert sorted(choices.evaluate_all("els=>els.map(e=>e.dataset.routeChoice)"))==sorted(overlap_group(rid)),(device,rid,'shared menu does not expose both original routes')
+            assert sorted(choices.evaluate_all("els=>els.map(e=>e.dataset.routeChoice)"))==sorted(overlap_group(rid,p.evaluate('atlasStoryBridge.currentYear()'))),(device,rid,'shared menu does not expose both original routes')
             assert all(choices.nth(i).is_visible() for i in range(2))
             click(f'#dossierBody button[data-route-choice="{rid}"]')
         p.wait_for_function("id=>atlasStoryBridge.selectedEventId()===id",arg=rid)
@@ -295,17 +297,18 @@ def run(browser,mobile):
             # Real pointer selection; vary view and zoom to avoid unrelated
             # marker overlap rather than bypassing the actual hit target.
             clicked=None
+            shared_group=overlap_group(rid,entry['year'])
             for aa,bb in edges[:10]:
                 zz=zoom_for(aa,bb)
                 for qz in sorted({zz,min(15,zz+2),min(17,zz+4)}):
                     view(aa,bb,qz);assert_pair(rid,g,(aa,bb))
-                    q=p.evaluate(SHARED_PIXEL_JS,list(overlap_group(rid))) if rid in OVERLAP_IDS else p.evaluate(PIXEL_JS,rid)
+                    q=p.evaluate(SHARED_PIXEL_JS,list(shared_group)) if shared_group else p.evaluate(PIXEL_JS,rid)
                     if q:
                         select_pixel(rid,q,row);clicked={**q,'zoom':p.evaluate('atlasReadViewport().zoom')};break
                 if clicked:break
             assert clicked,(device,rid,'no real direct pointer or verified shared stroke at any reviewed view')
-            if rid in OVERLAP_IDS:
-                assert clicked.get('shared') and clicked.get('top') in overlap_group(rid),(device,rid,'overlap menu was not exercised')
+            if shared_group:
+                assert clicked.get('shared') and clicked.get('top') in shared_group,(device,rid,'overlap menu was not exercised')
                 print('PUBLIC_ROUTE_SHARED_POINTER',device,rid,clicked,flush=True)
             if known_wrap(row,segments(g)):
                 for lon in (-179,179):
