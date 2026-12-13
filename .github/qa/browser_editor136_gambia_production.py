@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Real HTTP browser: both directions, native mouse/touch, exact regional geometry and original catalog."""
-import json,os
+import json,os,hashlib,re
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor136-gambia-evidence.json').read_text(encoding='utf8'));routes=f['routes'];ids=f['route_ids'];sid=routes[0]['story_links'][0]['story_id']
+prose_raw=Path('.github/qa/editor133-gambia-prose.json').read_bytes()
+assert hashlib.sha1(b'blob '+str(len(prose_raw)).encode()+b'\0'+prose_raw).hexdigest()=='b242d0e04c68cbe3d4848acf3832e416599940af'
+prose=json.loads(prose_raw)
+article_raw=Path(prose['path']).read_bytes()
+assert hashlib.sha1(b'blob '+str(len(article_raw)).encode()+b'\0'+article_raw).hexdigest()==prose['after_blob']
 base='http://127.0.0.1:8766/';new='http://127.0.0.1:8765/';out=Path('browser-smoke-results');out.mkdir(exist_ok=True)
 PIXEL="""([id,a,b])=>{const h=document.querySelector('#map [data-route-id="'+id+'"]'),rect=document.querySelector('#map').getBoundingClientRect(),m=window.__eighteenthSpatialHost.map,z=m.getZoom();if(!h||!h.getScreenCTM())return null;const x=m.project(a,z),y=m.project(b,z);for(const f of [.5,.4,.6,.3,.7,.2,.8]){const pos=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+pos.x),yy=Math.round(rect.top+pos.y);if(xx<=rect.left+8||xx>=rect.right-8||yy<=rect.top+8||yy>=rect.bottom-8||document.elementFromPoint(xx,yy)!==h)continue;const q=h.ownerSVGElement.createSVGPoint();q.x=xx;q.y=yy;if(h.isPointInStroke(q.matrixTransform(h.getScreenCTM().inverse())))return {x:xx,y:yy};}return null;}"""
 PAIR="""([id,expected,a,b])=>{const m=window.__eighteenthSpatialHost.map,h=document.querySelector('[data-route-id="'+id+'"]'),v=document.querySelector('[data-route-visual-id="'+id+'"]');if(!h||!v)return false;let hg,vg,layer;m.eachLayer(l=>{const e=l.getElement?.();if(e===h)hg=l.getLatLngs();if(e===v){vg=l.getLatLngs();layer=l;}});const arr=x=>x.map(y=>y.map(p=>[p.lat,p.lng]));if(!hg||!vg||!layer||JSON.stringify(arr(hg))!==JSON.stringify(expected)||JSON.stringify(arr(vg))!==JSON.stringify(expected)||h.getAttribute('d')!==v.getAttribute('d')||!v.getAttribute('stroke-dasharray')||layer.options.smoothFactor!==0)return false;const z=m.getZoom(),x=m.project(a,z),y=m.project(b,z),o=m.getPixelOrigin(),p=L.point((x.x+y.x)/2-o.x,(x.y+y.y)/2-o.y);let best=Infinity;for(const s of layer._parts||[])for(let i=1;i<s.length;i++)best=Math.min(best,L.LineUtil.pointToSegmentDistance(p,s[i-1],s[i]));return best<=2;}"""
@@ -68,7 +73,16 @@ with sync_playwright() as pw:
     p.locator(f'.major-story-article[data-story-id="{sid}"]').wait_for(state='visible')
     p.wait_for_function("s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}",arg=ss)
     x=next(v for v in f['deltas'] if v['section_id']==ss)
-    assert all(t in p.locator('#story-section-'+ss).inner_text() for t in x['paragraphs'])
+    q=next(v for v in prose['sections'] if v['id']==ss)
+    assert all(t in q['before']['paragraphs'] for t in x['paragraphs'])
+    body=p.locator('#story-section-'+ss)
+    rows=body.locator(':scope > p').evaluate_all(r"""paragraphs=>paragraphs.map(p=>{const buttons=[...p.querySelectorAll('button[data-story-event]')].map(b=>{const label=b.title,id=b.dataset.storyEvent,ev=window.atlasStoryBridge.eventById(id),critical=/\d[\d,.]*\s*(?:名|人|艘|吨|镑|英镑|英里|亩|英亩|%|％)/.test(label),short=ev&&label.length>22&&!critical?(window.HistoryHeadlines?.eventTitle?.(ev)||ev.name||''):label;return {id,label,visible:b.textContent,expected:short};});const clone=p.cloneNode(true);for(const b of clone.querySelectorAll('button[data-story-event]'))b.replaceWith(document.createTextNode(b.title));return {text:clone.textContent,buttons};})""")
+    assert len(rows)==len(q['after']['paragraphs'])
+    for row,text in zip(rows,q['after']['paragraphs']):
+      expected=re.sub(r'\[\[[^|]+\|([^\]]+)\]\]',r'\1',text)
+      assert row['text']==expected,(ss,expected,row)
+      assert [(b['id'],b['label']) for b in row['buttons']]==re.findall(r'\[\[([^|]+)\|([^\]]+)\]\]',text)
+      assert all(b['visible'] and b['visible']==b['expected'] for b in row['buttons']),row
  def archive(r,y):
     rid=r['id'];selected(rid,y)
     assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==2

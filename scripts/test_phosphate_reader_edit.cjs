@@ -1,6 +1,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const base='92cc950b6d5fdcddef1ca8e5f1852504e2c6e5aa';
 const load=p=>JSON.parse(fs.readFileSync(p,'utf8')),old=p=>JSON.parse(execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024}));
+require('./phosphate_reader_round2_expectations.cjs').assertCurrent();
 const paths=['data/stories/serial/e20-t083-banaba-phosphate-1900-1997.json','data/stories/serial/e20-t084-nauru-phosphate-1906-1994.json'];
 const own=new Set([...paths,'scripts/test_phosphate_reader_edit.cjs','scripts/browser_phosphate_reader_edit.py','.github/workflows/phosphate-reader-edit.yml']);
 const editor97=require('./editor97_exact_copy.cjs'),release='622c76b7a562f7ef13a332515e6e98ace94c413f',isolated='a3e4e55e9c66ddd2e491cb2d3ae05b9b68218908',takeover='9459586dab8b274e7c15155bc329fb4346f6a4ec';

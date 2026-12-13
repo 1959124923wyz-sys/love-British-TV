@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Actual 70-route baseline and 74-route candidate, desktop mouse/simulated touch, no injected data."""
 import json,os,copy
+import burma_rice_reader_copy_browser_expectations as reader_copy
 import bushire_bombay_browser_expectations as gulf
 import burma_rice_second_browser_expectations as second
 from pathlib import Path
@@ -31,7 +32,7 @@ with sync_playwright() as pw:
  def section(s,check=True):
     p.locator(f'.major-story-article[data-story-id="{sid}"]').wait_for(state='visible')
     p.wait_for_function("s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}",arg=s)
-    if check:
+    if check and not reader_copy.assert_section(p,s):
       for para in next(v for v in f['deltas'] if v['section_id']==s)['paragraphs']:
         assert para in p.locator('#story-section-'+s).inner_text(),s
  def entry(url):
