@@ -387,13 +387,15 @@ function periodRouteDetails(item,recurring){
  if(!recurring)return '';
  if(!item.operating_periods)return '<p>经营时期：待复核（按有记录的年份显示）</p>';
  const y=year,p=item._operating_period,recorded=window.AtlasLongRoutes.exactYear(item,y);
+ const original=longRouteById(item.id);
  const periodText=item.operating_periods.map(q=>q.start_year+'—'+q.end_year+'年'+(q.boundary_precision==='approximate'?'（约期）':'')+' · '+q.boundary_note+' · '+q.locator+' · '+q.source_ids.join('、')).join('；');
- const records=window.AtlasLongRoutes.currentEvidence(item,y);
- const rows=records.map(o=>'<li>'+escapeHTML(o.year+'年 · '+(o.vessel|| (o.kind==='trade_confirmed'?o.unit:o.value+(o.kind==='port_arrivals'?'条到港记录':' '+o.unit)))+' · '+readerCopy.routeLocator(o.locator)+' · '+o.source_id)+'</li>').join('');
- return '<p>经营时期：'+escapeHTML(periodText)+'</p><p>'+escapeHTML(item.endpoint_labels.join(' → '))+'</p><p>有记录的年份：'+escapeHTML(item.valid_years.join('、'))+'</p>'+
-  '<p>'+escapeHTML(y+'年 · '+(recorded?'有同期运输记录':p?'经营期内，未有该年单独记录；数量及船次未核定。':'经营时期待复核'))+'</p>'+
-  (rows?'<details class="source-details" open><summary>本年记录</summary><div class="research-body"><ul>'+rows+'</ul></div></details>':'')+
-  '<p>'+escapeHTML(item.exploitation_mechanism)+'</p>';
+ const records=original.annual_records||original.observations||[];
+ const rows=records.map(o=>'<li>'+escapeHTML(o.year+'年 · '+(o.vessel||(o.kind==='trade_confirmed'?o.unit:o.value+(o.kind==='port_arrivals'?'条到港记录':' '+o.unit)))+' · '+o.locator+' · '+o.source_id)+'</li>').join('');
+ const periodSources=item.operating_periods.flatMap(q=>q.source_ids).filter((id,i,a)=>a.indexOf(id)===i).map(id=>({id,source:sourcesById.get(id)})).filter(v=>v.source);
+ const sourceNotes=periodSources.map(({id,source})=>'<li>'+escapeHTML(id+' · '+source.title+' · '+source.access)+'</li>').join('');
+ return '<p>'+escapeHTML(y+'年 · '+(recorded?'有同期运输记录':p?'经营期内，无该年单独记录；数量及船次未核定。':'经营时期待复核'))+'</p>'+
+  '<details class="source-details"><summary>跨年运输档案</summary><div class="research-body"><p>有记录的年份：'+escapeHTML(original.valid_years.join('、'))+'</p><p>'+escapeHTML(original.note)+'</p><ul>'+rows+'</ul></div></details>'+
+  '<details class="source-details"><summary>经营时期与考证</summary><div class="research-body"><p>'+escapeHTML(periodText)+'</p><p>'+escapeHTML(original.exploitation_mechanism)+'</p><p>'+escapeHTML(original.endpoint_labels.join(' → '))+'</p><ul>'+sourceNotes+'</ul></div></details>';
 }
 function openDossier(item,typ){
  if(!item)return;
@@ -401,7 +403,7 @@ function openDossier(item,typ){
  const candidate=typ==='candidate',route=typ==='route',place=typ==='place';
  selected=item.id;
  selectedItemYear=typ==='route'&&item.operating_periods?year:(typ==='event'||typ==='route')&&Number.isFinite(Number(item.year))?Number(item.year):null;
- const date=place?'历史政治关系':candidate?'1497年':route?readerCopy.routeDateLabel(item.date_label||item.year+'年'):item.date_label;
+ const date=place?'历史政治关系':candidate?'1497年':route?(item._operating_period?item._operating_period.start_year+'—'+item._operating_period.end_year+'年（经营时期）':readerCopy.routeDateLabel(item.date_label||item.year+'年')):item.date_label;
  const caption=place?'地理与政治':candidate?'候选登陆地点':route?(item.route_scope==='long-running'?'长期殖民航线':({land:'陆路',river:'水路'}[item.travel_mode]||'航海')):(item.category==='political'&&Number(item.year)>=1800?'政治与行政':categoryName[item.category]||'历史事件');
  const description=candidate?item.note:item.description;
  const fullTitle=route?readerCopy.routeTitle(item.name,item.id):readerCopy.publicTitle(item.name);
@@ -417,7 +419,7 @@ function openDossier(item,typ){
    '<small data-locate-note hidden></small></div>':'';
  $('dossierBody').innerHTML='<div class="dossier-kicker">'+escapeHTML(caption)+' · '+escapeHTML(date)+'</div><h2>'+escapeHTML(displayTitle)+'</h2>'+
   (displayTitle!==fullTitle?'<details class="atlas-complete-title"><summary>完整事件名称</summary><p>'+escapeHTML(fullTitle)+'</p></details>':'')+
-  (displayDescription?'<p>'+escapeHTML(displayDescription)+'</p>':'')+representativeNote+
+  (route&&item._operating_period?item._operating_period.narrative.split(/\n\s*\n/).map(t=>'<p>'+escapeHTML(t)+'</p>').join(''):(displayDescription?'<p>'+escapeHTML(displayDescription)+'</p>':''))+representativeNote+
   recurringDetails+periodRouteDetails(item,recurring)+((route&&item.story_entry_event_id&&window.atlasStoryBridge?.eventById(item.story_entry_event_id))?window.HistoryStories?.eventLinkMarkup?.(window.atlasStoryBridge.eventById(item.story_entry_event_id),'event')||'':window.HistoryStories?.eventLinkMarkup?.(item,typ)||'')+(window.HistoryStories?.longRouteDossierMarkup?.(item,typ)||'')+locateAction+
   (showEventSources?listSources(item.source_ids,item):'');
  openPanel('dossier',true);
