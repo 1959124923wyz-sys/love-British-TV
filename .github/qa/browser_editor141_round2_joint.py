@@ -18,6 +18,7 @@ cases=[
  ('T054',1900,'E20-T054-TRADE00','e20-t054-1','LR136-GAMBIA-UK'),
  ('T17',1859,'E19-T17-1859-B03-E01','T17-4','LR26'),
  ('T019',1912,'E20-T019-DREDGE','t019-5','LR83-STRAITS-AUSTRALIA'),
+ ('T053',1939,'E20-T053-TAX39','e20-t053-1','LR142-SIERRA-PALM-UK'),
 ]
 def normalized(s):return re.sub(r'\s+','',re.sub(r'\[\[[^|]+\|([^\]]+)\]\]',r'\1',s))
 def show_name(s):return s.replace('/','-')
@@ -47,7 +48,7 @@ with sync_playwright() as pw:
         routes={r['id']:r for r in cat['routes']}
         article_paths=[e['path'] for e in joint.entries if e['path'].startswith('data/stories/serial/')]
         docs={json.loads(Path(path).read_bytes())['id']:path for path in article_paths}
-        assert len(docs)==10 and len(routes)==105
+        assert len(docs)==11 and len(routes)==107
         assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
         for label,y,eid,ss,rid in cases:
             r=routes[rid];link=next(l for l in r['story_links'] if l['section_id']==ss);sid=link['story_id']
@@ -66,6 +67,12 @@ with sync_playwright() as pw:
             assert target is not None,(label,ss,'no rendered revised paragraph')
             target.scroll_into_view_if_needed()
             article_image=screenshot(label+'-article')
+            if label=='T011':
+                rc=joint.f['rice_correction'];corrected=p.locator('#story-section-'+rc['section']+' p').filter(has_text=rc['after']);assert corrected.count()==1
+                corrected.scroll_into_view_if_needed();assert rc['before'] not in corrected.inner_text()
+                expected=next(s for s in doc['sections'] if s['id']==rc['section'])['paragraphs'][rc['paragraph_index']]
+                assert normalized(corrected.inner_text())==normalized(expected)
+                screenshot('T011-2-approved-correction')
             btn=section.locator('[data-long-route-jump="'+rid+'"]');assert btn.count()==1
             assert btn.get_attribute('data-long-route-year')==str(link['year'])
             click(btn);selected(rid,link['year'])
@@ -80,7 +87,7 @@ with sync_playwright() as pw:
             proof.append({'topic':sid,'origin':eid,'year':y,'section':ss,'route':rid,'route_year':link['year'],'article_image':article_image,'map_image':map_image})
             print('PASS JOINT PUBLIC EVENT / REVISED ARTICLE / MAP / RETURN',device,label,eid,rid,flush=True)
         (out/(device+'-proof.json')).write_text(json.dumps(proof,ensure_ascii=False,indent=2),encoding='utf8')
-        print('PASS ten actual reader entries and map screenshots',device,flush=True)
+        print('PASS eleven actual reader entries and map screenshots',device,flush=True)
     except Exception:
         screenshot('failure');raise
     finally:

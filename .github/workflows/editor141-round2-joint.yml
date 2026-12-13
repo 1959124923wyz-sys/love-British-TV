@@ -1,4 +1,4 @@
-name: Editor141 Round 2 joint 105-route exact and desktop proof
+name: Editor141 Round 2 joint 107-route exact and desktop proof
 on:
   pull_request:
     paths:
@@ -17,7 +17,7 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - name: Validate nine pinned increments and original exact comparisons
+      - name: Validate ten pinned increments and original exact comparisons
         run: |
           node .github/qa/test_editor141_round2_joint.cjs
           node .github/qa/test_editor139_ceylon_island_markets_production.cjs
@@ -35,6 +35,7 @@ jobs:
           node .github/qa/test_editor131_t17_copy.cjs
           node .github/qa/test_editor125_lr26_production.cjs
           node .github/qa/test_editor138_straits_tin_production.cjs
+          node .github/qa/test_editor142_sierra_palm_kernels_production.cjs
           node scripts/test_serial_story_contract.js
       - uses: actions/setup-python@v5
         with:
@@ -43,11 +44,14 @@ jobs:
         run: |
           pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
           python .github/qa/audit_editor138_straits_tin_water.py
+          python .github/qa/audit_editor142_sierra_palm_kernels_water.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: editor141-joint-water
-          path: browser-smoke-results/editor138-straits-tin-water.json
+          path: |
+            browser-smoke-results/editor138-straits-tin-water.json
+            browser-smoke-results/editor142-sierra-palm-kernels-water.json
   desktop-proof:
     needs: exact-joint
     runs-on: ubuntu-24.04

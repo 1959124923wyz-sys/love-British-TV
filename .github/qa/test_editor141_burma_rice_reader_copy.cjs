@@ -15,7 +15,8 @@ const s=a.sections.find(s=>s.id===f.section),sourceKeys=new Set(a.sources.map(x=
 assert.deepEqual(s.paragraphs,f.after);
 for(const r of routes){assert(r.story_links.some(l=>l.story_id===a.id&&l.section_id===f.section&&l.year===r.year));for(const o of r.annual_records)assert(sourceKeys.has(o.source_id));}
 assert.deepEqual(a.sources,b.sources);assert.deepEqual(a.topic_source_claims,b.topic_source_claims);
-assert.deepEqual(a.sections.filter(s=>s.id!==f.section),b.sections.filter(s=>s.id!==f.section));
+assert.deepEqual(h.restoreCorrection(a).sections.filter(s=>s.id!==f.section),b.sections.filter(s=>s.id!==f.section));
+const rc=h.rc;const corrected=a.sections.find(s=>s.id===rc.section).paragraphs[rc.paragraph_index];const prior=b.sections.find(s=>s.id===rc.section).paragraphs[rc.paragraph_index];assert.equal(corrected,prior.replace(rc.before,rc.after));assert(corrected.startsWith(rc.after));
 const links=d=>d.sections.flatMap(s=>s.paragraphs.flatMap(p=>p.match(/\[\[[^|]+\|[^\]]+\]\]/g)||[]));assert.deepEqual(links(a),links(b));
 const body=s.paragraphs.join('\n');for(const token of ['印度','英国','香港','荷属东印度','海峡殖民地','锡兰','1913—14','1917—18','1916—17','280,922 tons','288,552 tons','164,589 tons','1925—26','102,000 tons','77,000 tons','抵押止赎','佃农','Chettiar'])assert(body.includes(token),token);
 let n=0;
