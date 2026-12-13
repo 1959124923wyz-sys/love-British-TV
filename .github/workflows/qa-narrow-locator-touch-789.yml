@@ -1,0 +1,41 @@
+name: Public mobile narrow locator touch audit 789
+on:
+  pull_request:
+    paths: ['.github/workflows/qa-narrow-locator-touch-789.yml','scripts/qa_narrow_locator_touch_789.py']
+permissions:
+  contents: read
+jobs:
+  live-touch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.58.0
+          python -m playwright install chromium
+      - name: Verify public site release bytes
+        run: |
+          python3 - <<'PY'
+          import urllib.request,hashlib
+          from pathlib import Path
+          root='https://1959124923wyz-sys.github.io/love-British-TV/'
+          for p in ['index.html','app.js','js/atlas-area-readability.js','css/atlas-area-readability.css']:
+              with urllib.request.urlopen(root+p+'?audit=narrow789',timeout=30) as f:
+                  assert f.status==200
+                  b=f.read()
+              assert b==Path(p).read_bytes(),p
+              print('EXACT LIVE',p,hashlib.sha256(b).hexdigest(),flush=True)
+          PY
+      - name: Real public narrow touch selection
+        run: python3 scripts/qa_narrow_locator_touch_789.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narrow-locator-touch-evidence
+          path: browser-smoke-results/
+          if-no-files-found: ignore
