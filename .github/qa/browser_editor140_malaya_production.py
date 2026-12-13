@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Real HTTP browser: both directions, native mouse/touch, exact regional geometry and original catalog."""
-import json,os
+import hashlib,json,os
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
@@ -20,6 +20,8 @@ COCOA_US='LR30-GOLD-COAST-USA'
 JOINT_1928=['LR138-NAURU-PORT-CHALMERS','LR140-MALAYA-UK','LR140-MALAYA-US',COCOA_UK,COCOA_US,'LR31-GOLD-COAST-GERMANY','LR32-GOLD-COAST-NETHERLANDS']
 FORMAL_1928=JOINT_1928+['LR140-MALAYA-JAPAN','LR140-MALAYA-CONTINENTAL-EUROPE','LR143-DUTCH-EAST-INDIES-MALAYA','LR143-BURMA-MALAYA','LR143-BORNEO-SARAWAK-MALAYA','LR143-FRENCH-INDOCHINA-MALAYA','LR143-SOUTH-AFRICA-MALAYA']
 PALM_1928=['LR142-SIERRA-PALM-UK','LR142-SIERRA-PALM-GERMANY']
+SINGLE_1928=['B05-1926-STROMA-BANABA-AUCKLAND','B05-1926-STRATHLORNE-NAURU-PORT-CHALMERS']
+B05_BLOB='bbb8d6bb3ac26018d5f059fddc3452c438f4a63e'
 TARGET='LR140-MALAYA-US'
 EDGE_A=[-7,75];EDGE_B=[-25,55]
 TRACE="""([id,a,b])=>{const m=window.__eighteenthSpatialHost.map,rect=m.getContainer().getBoundingClientRect(),z=m.getZoom(),x=m.project(a,z),y=m.project(b,z),h=document.querySelector('#map [data-route-id="'+id+'"]');return [.5,.4,.6,.3,.7,.2,.8].map(f=>{const q=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+q.x),yy=Math.round(rect.top+q.y),top=document.elementFromPoint(xx,yy),inside=xx>rect.left+8&&xx<rect.right-8&&yy>rect.top+8&&yy<rect.bottom-8;let stroke=false;if(h?.getScreenCTM()){const p=h.ownerSVGElement.createSVGPoint();p.x=xx;p.y=yy;stroke=h.isPointInStroke(p.matrixTransform(h.getScreenCTM().inverse()));}return {fraction:f,x:xx,y:yy,inside,stroke,top:top?.getAttribute('data-route-id')||null,tag:top?.tagName||null,stack:document.elementsFromPoint(xx,yy).map(e=>e.getAttribute('data-route-id')).filter(Boolean)};});}"""
@@ -196,6 +198,28 @@ with sync_playwright() as pw:
     assert passed,(y,'simultaneous topmost pixels absent',hits,fr)
     if common_camera is not None:equal_frame(common_camera,fr)
     return hits,fr
+ def assert_joint_1928_inventory(catalog,expected_long):
+    # The long-route catalog excludes the two 1926 voyage dossiers, but
+    # the 1925–1928 rolling event window and real rendered SVG include both.
+    # Do not filter the rendered inventory: compare the whole ordered list.
+    assert expected_long in (FORMAL_1928,FORMAL_1928+PALM_1928)
+    expected_full=SINGLE_1928+expected_long
+    present=assert_all_routes(catalog,1928)
+    window=p.evaluate('atlasStoryBridge.activeEventWindow()')
+    drawn=p.locator('#map [data-route-id]').evaluate_all("els=>els.map(e=>e.getAttribute('data-route-id'))")
+    visual=p.locator('#map [data-route-visual-id]').evaluate_all("els=>els.map(e=>e.getAttribute('data-route-visual-id'))")
+    assert window['mode']=='rolling4' and window['from']==1925 and window['to']==1928,window
+    assert p.locator('#showRollingFourYears').get_attribute('aria-pressed')=='true'
+    assert present==expected_long,(present,expected_long)
+    assert len(present)==(14 if expected_long==FORMAL_1928 else 16)
+    assert window['routeIds']==drawn==visual==expected_full,(window,drawn,visual,expected_full)
+    assert len(drawn)==(16 if expected_long==FORMAL_1928 else 18)
+    for rid in SINGLE_1928:
+      assert p.locator(f'#map [data-route-id="{rid}"]').count()==1
+      assert p.locator(f'#map [data-route-visual-id="{rid}"]').count()==1
+      assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==0
+    print('PASS COCOA FULL ACTIVE INVENTORY',os.environ['ATLAS_DEVICE'],p.url,1928,'showRollingFourYears',json.dumps(dict(expected_long=expected_long,expected_single=SINGLE_1928,expected_full=expected_full,catalog=present,window=window,drawn=drawn,visual=visual)),flush=True)
+    return present
  def compare_cocoa_joint(active,y):
     # This is the immediately preceding published 101-route site, not the
     # older 90-route reference used by compare_failed_edge().
@@ -211,6 +235,18 @@ with sync_playwright() as pw:
     assert [r['id'] for r in official['routes'] if y in r['valid_years']]==FORMAL_1928
     assert [r['id'] for r in live['routes'] if y in r['valid_years']]==FORMAL_1928+PALM_1928
     assert [r for r in official['routes'] if r['id'] in JOINT_1928]==active
+    # Freeze complete single-voyage records, their sources and their order
+    # from the actual published file, not merely the two visible IDs.
+    b05path='data/historical-routes-batch05.json'
+    b05_old=ctx.request.get(palm_formal+b05path);b05_new=ctx.request.get(new+b05path)
+    assert b05_old.ok and b05_new.ok
+    b05raw=b05_old.body()
+    assert hashlib.sha1(b'blob '+str(len(b05raw)).encode()+b'\0'+b05raw).hexdigest()==B05_BLOB
+    assert b05_new.body()==b05raw
+    single=b05_old.json()['routes']
+    assert [r['id'] for r in single]==SINGLE_1928
+    assert all(r['year']==r['start_year']==r['end_year']==1926 and r['valid_years']==[1926] for r in single)
+    print('PASS EXACT TWO PUBLISHED SINGLE VOYAGES AND SOURCES',SINGLE_1928,B05_BLOB,flush=True)
     targets=[(JOINT_1928.index(rid),next(r for r in active if r['id']==rid)) for rid in (COCOA_UK,COCOA_US)]
     traces=[]
     load(new,y)
@@ -222,14 +258,8 @@ with sync_playwright() as pw:
     def enter(url,catalog):
       load(url,y);click('#'+mode);map_ready()
       assert p.locator('#'+mode).get_attribute('aria-pressed')=='true'
-      present=assert_all_routes(catalog,y)
       expected=FORMAL_1928 if url==palm_formal else FORMAL_1928+PALM_1928
-      window=p.evaluate('atlasStoryBridge.activeEventWindow()')
-      drawn=p.locator('#map [data-route-id]').evaluate_all("els=>els.map(e=>e.getAttribute('data-route-id'))")
-      print('COCOA FULL ACTIVE INVENTORY',os.environ['ATLAS_DEVICE'],url,y,mode,json.dumps(dict(expected=expected,catalog=present,window=window,drawn=drawn)),flush=True)
-      assert present==expected and window['routeIds']==expected and drawn==expected,(url,y,mode,present,window,drawn,expected)
-      assert window['mode']=='rolling4' and window['from']==1925 and window['to']==y,window
-      return present
+      return assert_joint_1928_inventory(catalog,expected)
     def sample(url,catalog,label,stage,camera=None):
       present=enter(url,catalog)
       if camera is None:original_joint_fit(active)
@@ -242,10 +272,11 @@ with sync_playwright() as pw:
           hit,trace=stable_edge(rid,a,z)
           edge_traces.append(dict(id=rid,slot=slot,edge=[a,z],hit=hit,samples=trace))
       assert frame()==fr and joint_pixels(active)==hits
+      assert assert_joint_1928_inventory(catalog,present)==present
       # Keep blocker identities separate for the actual fourth and fifth
       # routes; the prior fourth missing pixel cannot be assigned to the US.
       blockers={rid:sorted({q['top'] for e in edge_traces if e['id']==rid for q in e['samples'] if q['inside'] and q['stroke'] and q['top'] and q['top']!=rid}) for rid in (COCOA_UK,COCOA_US)}
-      data=dict(site=label,stage=stage,mode=mode,active=present,frame=fr,hits=hits,all_seven=passed,blockers=blockers,edges=edge_traces)
+      data=dict(site=label,stage=stage,mode=mode,active=present,single=SINGLE_1928,full=SINGLE_1928+present,frame=fr,hits=hits,all_seven=passed,blockers=blockers,edges=edge_traces)
       traces.append(data)
       print('COCOA JOINT COMPARISON',os.environ['ATLAS_DEVICE'],json.dumps(data,ensure_ascii=False),flush=True)
       p.screenshot(path=str(out/f'editor140-malaya-{os.environ["ATLAS_DEVICE"]}-cocoa-{label}-{stage}.png'))
@@ -255,6 +286,8 @@ with sync_playwright() as pw:
     equal_frame(original['frame'],candidate['frame'])
     assert original['active']==FORMAL_1928 and candidate['active']==FORMAL_1928+PALM_1928
     assert candidate['active']==original['active']+[r['id'] for r in palm['routes'] if y in r['valid_years']]
+    assert original['single']==candidate['single']==SINGLE_1928
+    assert original['full']==SINGLE_1928+FORMAL_1928 and candidate['full']==original['full']+PALM_1928
     # Keep the original fit if it still passes. Otherwise normal zoom/pan
     # only: both pages use the same camera and retain every active layer.
     # At z3 the 1520px desktop map can span the Atlantic and western Pacific
@@ -287,7 +320,7 @@ with sync_playwright() as pw:
       for url,catalog,label,data in ((palm_formal,official,'published',matching),(new,live,'candidate',chosen)):
         enter(url,catalog);hits,fr=simultaneous(active,y,chosen['frame'])
         equal_frame(fr,data['frame']);assert hits==data['hits']
-        assert_all_routes(catalog,y)
+        assert assert_joint_1928_inventory(catalog,data['active'])==data['active']
         pointer(hits[slot]);selected(rid,y)
         assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==2
         p.locator('#dossierBody h2').wait_for(state='visible')
@@ -349,6 +382,7 @@ with sync_playwright() as pw:
       for i,r in enumerate(active):
         hits,fr=simultaneous(active,y,common_camera)
         assert_all_routes(live,y)
+        if y==1928:assert_joint_1928_inventory(live,FORMAL_1928+PALM_1928)
         for other in active:
           assert p.locator(f'#map [data-route-id="{other["id"]}"]').count()==1
           assert p.locator(f'#map [data-long-route-endpoint="{other["id"]}"]').count()==2
