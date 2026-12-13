@@ -385,7 +385,7 @@ function focusKeyboardDossier(){
 }
 function periodRouteDetails(item,recurring){
  if(!recurring)return '';
- if(!item.operating_periods)return '<p>经营时期：待复核（按有记录的年份显示）</p>';
+ if(!item.operating_periods)return '';
  const y=year,p=item._operating_period,recorded=window.AtlasLongRoutes.exactYear(item,y);
  const original=longRouteById(item.id);
  const periodText=item.operating_periods.map(q=>q.start_year+'—'+q.end_year+'年'+(q.boundary_precision==='approximate'?'（约期）':'')+' · '+q.boundary_note+' · '+q.locator+' · '+q.source_ids.join('、')).join('；');
