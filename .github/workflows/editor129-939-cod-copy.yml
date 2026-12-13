@@ -1,0 +1,67 @@
+name: Editor129 #939 cod route reporting sample
+on:
+  pull_request:
+    paths:
+      - 'data/long-running-routes.json'
+      - '.github/qa/*939*'
+      - 'scripts/editor129_939_copy_expectations.cjs'
+      - '.github/workflows/editor129-939-cod-copy.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: node .github/qa/test_editor129_939_cod_copy.cjs
+      - run: node .github/qa/test_long_route_contract.cjs
+  desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [LR38-LISBON, LR38-BRITISH-WEST-INDIES]
+        device: [mouse, touch]
+    env:
+      ATLAS_TARGET: ${{ matrix.route }}
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          git worktree add --detach /tmp/atlas-939-before 87b3bd71aa8c2d2b0338b211459690ad3885907b
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/atlas-939-before >/tmp/atlas-939-old.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$PWD" >/tmp/atlas-939-new.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          for port in 8766 8765; do
+            for n in $(seq 1 30); do
+              if curl --fail --silent --output /dev/null "http://127.0.0.1:$port/data/long-running-routes.json"; then break; fi
+              sleep 1
+            done
+            curl --fail --silent --output /dev/null "http://127.0.0.1:$port/data/long-running-routes.json"
+          done
+          python .github/qa/browser_editor129_939_cod_copy.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor129-939-${{ matrix.route }}-${{ matrix.device }}
+          path: |
+            browser-smoke-results/editor129-939-*
+            /tmp/atlas-939-old.log
+            /tmp/atlas-939-new.log

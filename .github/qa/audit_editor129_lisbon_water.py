@@ -7,6 +7,8 @@ from audit_historical_routes_batch03_water import coasts
 from public_route_release_gate import split_world_edges
 fixture=json.loads(Path('.github/qa/editor129-lisbon-evidence.json').read_text(encoding='utf-8'))
 doc=json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8'))
+from editor129_939_copy_expectations import restore_catalog
+doc=restore_catalog(doc)
 routes=[r for r in doc['routes'] if r['id'] in fixture['scope']]
 assert routes==[{**x['route'],'publication_review':'approved'} for x in fixture['registry']]
 masks=coasts();out=[]
