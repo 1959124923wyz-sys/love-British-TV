@@ -259,7 +259,7 @@ def compare(before,after):
 with sync_playwright() as pw:
  browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
  try:
-  for touch in (False,True):
+  for touch in ((os.environ['ATLAS_DEVICE']=='touch',) if os.environ.get('ATLAS_DEVICE') in ('mouse','touch') else (False,True)):
    before=run(browser,BASE,'baseline',touch)
    after=run(browser,NEW,'candidate',touch)
    compare(before,after)
