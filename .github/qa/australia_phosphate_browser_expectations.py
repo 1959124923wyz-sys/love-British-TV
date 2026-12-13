@@ -22,6 +22,23 @@ def restore_catalog(catalog):
     return x
 def restore_article(article):
     x=copy.deepcopy(article)
+    # Undo only the fixed reader-only changes, before the original LR87 inverse.
+    prose_raw=Path('.github/qa/editor138-phosphate-reader-round2-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(prose_raw)).encode()+b'\0'+prose_raw).hexdigest()=='e90c51b52a13dd6a50e73643da9fe5193c710e0d'
+    prose=next((t for t in json.loads(prose_raw)['articles'] if t['id']==x['id']),None)
+    if prose:
+        slots=[]
+        for v in prose['edits']:
+            if v['field']=='lead': slots.append((x,'lead',v))
+            else:
+                assert v['field']=='paragraph'
+                s=[s for s in x['sections'] if s['id']==v['section_id']]
+                assert len(s)==1
+                slots.append((s[0]['paragraphs'],v['index'],v))
+        if any(o[k]==v['after'] for o,k,v in slots):
+            for o,k,v in slots:
+                assert o[k]==v['after']
+                o[k]=v['before']
     t=next((t for t in f['articles'] if t['story_id']==x['id']),None)
     if t is None:return x
     active=any(c.get('claim_id') in {q['claim_id'] for q in t['claims']} for c in x['topic_source_claims'])

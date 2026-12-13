@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process'),vm=require('node:vm'),h=require('../../scripts/gambia_release_expectations.cjs'),c=require('../../js/long-route-contract.js');
 const f=h.f,get=p=>JSON.parse(fs.readFileSync(p,'utf8')),d=get(f.catalog_path),a=get(f.article_file);
+require('../../scripts/editor133_gambia_prose_expectations.cjs').assertCurrent();
 assert(h.assertCurrentIncrement());
 // Terminal reader copy: exact original candidate evidence, with only the one
 // visible Chinese paragraph space removed. All other fields are unchanged.

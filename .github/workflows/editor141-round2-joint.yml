@@ -1,0 +1,87 @@
+name: Editor141 Round 2 joint 107-route exact and desktop proof
+on:
+  pull_request:
+    paths:
+      - '.github/qa/editor141-round2-joint-manifest.json'
+      - '.github/qa/*editor141*round2*joint*'
+      - 'scripts/editor141_round2_joint_expectations.cjs'
+      - '.github/workflows/editor141-round2-joint.yml'
+permissions:
+  contents: read
+jobs:
+  exact-joint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Validate ten pinned increments and original exact comparisons
+        run: |
+          node .github/qa/test_editor141_round2_joint.cjs
+          node .github/qa/test_editor139_ceylon_island_markets_production.cjs
+          node .github/qa/test_editor140_ceylon_tea_production.cjs
+          node .github/qa/test_editor131_mauritius_production.cjs
+          node scripts/test_phosphate_reader_edit.cjs
+          node .github/qa/test_editor146_zanzibar_article.cjs
+          node .github/qa/test_editor146_zanzibar_production.cjs
+          node .github/qa/test_editor144_east_africa_production.cjs
+          node .github/qa/test_editor141_burma_rice_reader_copy.cjs
+          node .github/qa/test_editor128_burma_rice_production.cjs
+          node .github/qa/test_editor128_burma_rice_second_production.cjs
+          node .github/qa/test_editor130_newfoundland_round2.cjs
+          node .github/qa/test_editor136_gambia_production.cjs
+          node .github/qa/test_editor131_t17_copy.cjs
+          node .github/qa/test_editor125_lr26_production.cjs
+          node .github/qa/test_editor138_straits_tin_production.cjs
+          node .github/qa/test_editor142_sierra_palm_kernels_production.cjs
+          node scripts/test_serial_story_contract.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Original two coastline masks, no changed exceptions
+        run: |
+          pip install --quiet basemap-data==2.0.0 numpy==2.3.5 shapely==2.1.2 pyproj==3.7.2
+          python .github/qa/audit_editor138_straits_tin_water.py
+          python .github/qa/audit_editor142_sierra_palm_kernels_water.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor141-joint-water
+          path: |
+            browser-smoke-results/editor138-straits-tin-water.json
+            browser-smoke-results/editor142-sierra-palm-kernels-water.json
+  desktop-proof:
+    needs: exact-joint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/editor141-joint.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do if curl --fail --silent http://127.0.0.1:8765/data/long-running-routes.json >/dev/null; then break; fi; sleep 1; done
+          python .github/qa/browser_editor141_round2_joint.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor141-joint-desktop-${{ matrix.device }}
+          path: browser-smoke-results/editor141-round2-joint/**

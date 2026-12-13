@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Actual 76-route baseline and 78-route candidate, desktop mouse/simulated touch, no injected data."""
 import json,os,copy
+import burma_rice_reader_copy_browser_expectations as reader_copy
 import east_africa_trade_browser_expectations as east
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
@@ -30,7 +31,7 @@ with sync_playwright() as pw:
  def section(s,check=True):
     p.locator(f'.major-story-article[data-story-id="{sid}"]').wait_for(state='visible')
     p.wait_for_function("s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}",arg=s)
-    if check:
+    if check and not reader_copy.assert_section(p,s):
       for para in next(v for v in f['deltas'] if v['section_id']==s)['paragraphs']:
         assert para in p.locator('#story-section-'+s).inner_text(),s
  def entry(url):
@@ -97,7 +98,7 @@ with sync_playwright() as pw:
     assert len(oldcat['routes'])==76 and len(live['routes'])==78
     assert live['routes']==oldcat['routes']+f['routes'] and live['sources']==oldcat['sources']+f['sources']
     oldstory=ctx.request.get(base+f['article_path']).json();story=ctx.request.get(new+f['article_path']).json()
-    restored=copy.deepcopy(story);assert len(restored['sections'])==15
+    restored=reader_copy.restore_article(story);assert len(restored['sections'])==15
     for delta in f['deltas']:
       s=next(s for s in restored['sections'] if s['id']==delta['section_id'])
       for k in ('paragraphs','source_keys'):
@@ -143,6 +144,9 @@ with sync_playwright() as pw:
       load(new,r['year']);hit(r,r['year'],0);archive(r,r['year'])
       click(f'[data-long-route-id="{r["id"]}"][data-long-route-story="{sid}"][data-long-route-section="t011-1"]')
       section('t011-1');click('.major-story-header [data-story-return]');selected(r['id'],r['year'])
+      entry(new);click(f'#story-section-t011-1 [data-long-route-jump="{r["id"]}"]');archive(r,r['year'])
+      click('[data-story-back]');section('t011-1');return_event()
+      print('PASS REVISED T011-1 ORIGINAL EVENT -> ROUTE -> ARTICLE -> EVENT',r['id'],flush=True)
     print('PASS all six Burma markets',os.environ['ATLAS_DEVICE'],flush=True)
  finally:
     ctx.close();b.close()

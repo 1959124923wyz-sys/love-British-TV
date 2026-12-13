@@ -506,4 +506,30 @@ def expected_approved_route_calendar(baseline):
                 if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
     else:
         assert not any(s['id'] in {q['id'] for q in ind['sources']} for s in live['sources'])
+    tin_raw=Path('.github/qa/editor138-straits-tin-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(tin_raw)).encode()+b'\0'+tin_raw).hexdigest()=='19c78d444ac1aeeddfbf644cd8ad5cbb7003e7cb'
+    tin=json.loads(tin_raw);active=[r for r in live['routes'] if r['id'] in tin['route_ids']]
+    if active:
+        assert active==tin['routes']
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in tin['sources']}]==tin['sources']
+        for route in active:
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    else:
+        assert not any(s['id'] in {q['id'] for q in tin['sources']} for s in live['sources'])
+    palm2_raw=Path('.github/qa/editor142-sierra-palm-kernels-evidence.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(palm2_raw)).encode()+b'\0'+palm2_raw).hexdigest()=='1b96265c862e7f807494574fd5c836cdc39ab202'
+    palm2=json.loads(palm2_raw);active=[r for r in live['routes'] if r['id'] in palm2['route_ids']]
+    if active:
+        assert active==palm2['routes']
+        assert [s for s in live['sources'] if s['id'] in {q['id'] for q in palm2['sources']}]==palm2['sources']
+        for route in active:
+            for key,snapshot in expected.items():
+                year=int(key.rsplit('-',1)[-1])
+                assert route['id'] not in snapshot['oldRoutes']
+                if year in route['valid_years']:snapshot['oldRoutes'].append(route['id'])
+    else:
+        assert not any(s['id'] in {q['id'] for q in palm2['sources']} for s in live['sources'])
     return expected
