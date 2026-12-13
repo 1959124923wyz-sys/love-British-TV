@@ -4,7 +4,7 @@ on:
     branches: ['editor149/942-lr02-relay']
   pull_request:
     branches: [main]
-    paths: ['.github/qa/browser_editor149_lr02_period.py', '.github/workflows/editor149-942-lr02.yml']
+    paths: ['.github/qa/browser_editor149_lr02_period.py', '.github/qa/browser_editor149_legacy_card_compare.py', '.github/qa/browser_editor132_bombay_production.py', '.github/qa/test_editor132_bombay_production.cjs', '.github/qa/test_editor128_ryan_scope.cjs', '.github/qa/editor149-lr02-period-increment.json', '.github/qa/editor130-942-periods.cjs', '.github/workflows/editor149-942-lr02.yml', 'app.js', 'scripts/lr02_1831_1838_relay_expectations.cjs', 'scripts/bombay_release_expectations.cjs', 'scripts/australia_phosphate_release_expectations.cjs', 'scripts/ryan_markets_release_expectations.cjs', 'scripts/test_historical_routes_batch05.cjs']
 permissions:
   contents: read
 jobs:
@@ -20,7 +20,14 @@ jobs:
       - run: |
           git rev-parse HEAD
           node --check app.js
+          node --check scripts/lr02_1831_1838_relay_expectations.cjs
+          node --check scripts/bombay_release_expectations.cjs
+          node --check scripts/australia_phosphate_release_expectations.cjs
+          node --check scripts/ryan_markets_release_expectations.cjs
           node .github/qa/editor130-942-periods.cjs
+          node .github/qa/test_editor132_bombay_production.cjs
+          node scripts/test_historical_routes_batch05.cjs
+          node .github/qa/test_editor128_ryan_scope.cjs
   actual-map:
     if: github.event_name == 'push' || github.head_ref == 'editor149/942-lr02-relay'
     runs-on: ubuntu-24.04
@@ -47,16 +54,24 @@ jobs:
         run: |
           mkdir -p browser-smoke-results
           git rev-parse HEAD | tee browser-smoke-results/editor149-sha.txt
+          git worktree add --detach /tmp/mauritius-baseline 280894afc2854e0ca26bb39dd7b6119c6eed6cb8
+          git worktree add --detach /tmp/legacy-card-baseline 796fc277ac96c0a25c3178e7a2c97983fa9f0a62
           python -m http.server 8765 --bind 127.0.0.1 --directory "$PWD" >browser-smoke-results/editor149-server.log 2>&1 &
-          server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
+          candidate=$!
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/mauritius-baseline >browser-smoke-results/editor132-baseline.log 2>&1 &
+          mauritius=$!
+          python -m http.server 8767 --bind 127.0.0.1 --directory /tmp/legacy-card-baseline >browser-smoke-results/editor149-original.log 2>&1 &
+          original=$!
+          trap 'kill "$candidate" "$mauritius" "$original" 2>/dev/null || true' EXIT
           for i in $(seq 1 60); do
-            if curl -fsS http://127.0.0.1:8765/index.html >/dev/null && curl -fsS http://127.0.0.1:8765/data/long-running-routes.json >/dev/null; then break; fi
-            if ! kill -0 "$server"; then cat browser-smoke-results/editor149-server.log; exit 1; fi
+            if curl -fsS http://127.0.0.1:8765/index.html >/dev/null && curl -fsS http://127.0.0.1:8766/index.html >/dev/null && curl -fsS http://127.0.0.1:8767/index.html >/dev/null; then break; fi
+            if ! kill -0 "$candidate" || ! kill -0 "$mauritius" || ! kill -0 "$original"; then cat browser-smoke-results/editor149-server.log browser-smoke-results/editor132-baseline.log browser-smoke-results/editor149-original.log; exit 1; fi
             sleep 1
           done
-          curl -fsS http://127.0.0.1:8765/index.html >/dev/null
+          curl -fsS http://127.0.0.1:8765/data/long-running-routes.json >/dev/null
           python -u .github/qa/browser_editor149_lr02_period.py 2>&1 | tee browser-smoke-results/editor149-browser.log
+          python -u .github/qa/browser_editor132_bombay_production.py 2>&1 | tee browser-smoke-results/editor132-bombay-browser.log
+          ATLAS_BASE_URL=http://127.0.0.1:8767/ ATLAS_NEW_URL=http://127.0.0.1:8765/ python -u .github/qa/browser_editor149_legacy_card_compare.py 2>&1 | tee browser-smoke-results/editor149-legacy-card.log
         shell: bash
       - uses: actions/upload-artifact@v4
         if: always()
