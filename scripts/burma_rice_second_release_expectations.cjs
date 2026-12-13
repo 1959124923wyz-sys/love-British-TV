@@ -9,7 +9,26 @@ function restoreArticle(d){const x=structuredClone(d);if(x.id!==f.story_id)retur
 function validateScopeIncrement(before,actualRaw,catalog){assert.equal(blobHash(before),f.original_article_blob,'frozen original T011 second batch article');const original=JSON.parse(before),expected=structuredClone(original);assert.equal(original.id,f.story_id);for(const v of f.deltas){assert.equal(expected.sections.filter(q=>q.id===v.section_id).length,1);const s=expected.sections.find(q=>q.id===v.section_id);s.paragraphs.push(...v.paragraphs);s.source_keys.push(...v.source_keys);}expected.sources.push(...f.article_sources);expected.topic_source_claims.push(...f.claims);assert.equal(actualRaw,format(expected),'T011 second batch exact append-only bytes');assert.equal(format(restoreArticle(JSON.parse(actualRaw))),before,'T011 second batch exact inverse');assert.deepEqual(catalog.routes.filter(r=>f.route_ids.includes(r.id)),f.routes);assert.deepEqual(catalog.sources.filter(s=>f.sources.some(q=>q.id===s.id)),f.sources);restoreCatalog(catalog);}
 const codePaths=[['app.js','original_app_blob','reviewed_app_blob'],['js/long-route-contract.js','original_contract_blob','reviewed_contract_blob'],['index.html','original_index_blob','reviewed_index_blob']];
 function prior(p){return cp.execFileSync('git',['show',f.baseline+':'+p],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024});}
+// #941: reverse exactly the reviewed two-line outline delta and its app asset token.
+// Both byte identities are fixed; all older Burma/Honduras assertions still apply.
+const outlineBase='87b3bd71aa8c2d2b0338b211459690ad3885907b';
+const outlineBlobs={
+ 'app.js':['e1964ce91aa1f8a2f35e6dc28eee4036c1bbf22e','184859c9ad8a1885d546944711f6731c187472ed'],
+ 'index.html':['d7e914db1cf00fb0e97d8dc169122c53013fa2df','b9be41a779d22042cd98c0bfe7e0bd133b3142f5']
+};
+function restoreOutline(p,raw){
+ const pair=outlineBlobs[p];if(!pair||blobHash(raw)!==pair[1])return raw;
+ const before=cp.execFileSync('git',['show',outlineBase+':'+p],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024});
+ assert.equal(blobHash(before),pair[0]);
+ const [a,b]=p==='app.js'?[
+ 'weight:maxPaper?1.7:detailed?2.15:.85,\n    opacity:maxPaper?.69:detailed?.83:.22,',
+ 'weight:maxPaper?1.7:detailed?2.15:1.5,\n    opacity:maxPaper?.69:detailed?.83:.65,'
+ ]:['reader98-r2-blob-'+outlineBlobs['app.js'][0],'reader98-r2-blob-'+outlineBlobs['app.js'][1]];
+ assert.equal(before.split(a).length,2);assert.equal(raw,before.replace(a,b),'#941 exact reviewed outline delta');
+ return before;
+}
 function restoreCode(p,raw){
+ raw=restoreOutline(p,raw);
  const spec=codePaths.find(x=>x[0]===p);assert(spec);
  const [_,oldKey,newKey]=spec;
  // A different input is not silently exempted; callers retain their old exact checks.
@@ -17,9 +36,12 @@ function restoreCode(p,raw){
  const before=prior(p);assert.equal(blobHash(before),f[oldKey]);return before;
 }
 function validateCode(){
- for(const [p,oldKey,newKey] of codePaths){const before=prior(p),live=read(p);assert.equal(blobHash(before),f[oldKey]);assert.equal(blobHash(live),f[newKey]);assert.equal(restoreCode(p,live),before);}
- const contract=read('js/long-route-contract.js'),html=read('index.html');
- for(const p of ['js/long-route-contract.js','app.js'])assert.equal(Array.from(html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi),m=>m[1]).filter(u=>u.split('?')[0]===p)[0],p==='app.js'?Array.from(prior('index.html').matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi),m=>m[1]).find(u=>u.split('?')[0]===p)+'-blob-'+blobHash(read(p)):p+'?v=blob-'+blobHash(read(p)));
+ const actualApp=read('app.js'),actualHtml=read('index.html');
+ const appChanged=blobHash(actualApp)===outlineBlobs['app.js'][1],htmlChanged=blobHash(actualHtml)===outlineBlobs['index.html'][1];
+ assert.equal(appChanged,htmlChanged,'#941 exact paired asset token and app bytes');
+ for(const [p,oldKey,newKey] of codePaths){const before=prior(p),raw=read(p),live=restoreOutline(p,raw);assert.equal(blobHash(before),f[oldKey]);assert.equal(blobHash(live),f[newKey]);assert.equal(restoreCode(p,raw),before);}
+ const contract=read('js/long-route-contract.js'),html=restoreOutline('index.html',actualHtml);
+ for(const p of ['js/long-route-contract.js','app.js'])assert.equal(Array.from(html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi),m=>m[1]).filter(u=>u.split('?')[0]===p)[0],p==='app.js'?Array.from(prior('index.html').matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi),m=>m[1]).find(u=>u.split('?')[0]===p)+'-blob-'+blobHash(restoreOutline(p,read(p))):p+'?v=blob-'+blobHash(read(p)));
  assert(contract.includes("o.kind==='trade_imports'")&&contract.includes("o.kind==='trade_confirmed'"));
 }
 function checkScope(changed,baseline){require('./east_africa_trade_release_expectations.cjs').checkScope(changed,baseline);
