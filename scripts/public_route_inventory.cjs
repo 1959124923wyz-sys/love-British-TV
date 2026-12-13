@@ -14,6 +14,25 @@ const stable=o=>Array.isArray(o)?o.map(stable):o&&typeof o==='object'?Object.fro
 const digest=o=>crypto.createHash('sha256').update(JSON.stringify(stable(o))).digest('hex');
 const routeKey=r=>JSON.stringify([r.id,r.coords,r.segments||null,r.source_ids||[]]);
 const paths=ref=>(ref?cmd('ls-tree','-r','--name-only',ref,'data'):cmd('ls-files','--cached','--others','--exclude-standard','data')).trim().split('\n').filter(p=>p.endsWith('.json'));
+const repairFixture=JSON.parse(fs.readFileSync('docs/research/EDITOR109_GEOGRAPHY_REPAIRS.json','utf8'));
+function staticInventory(ref){
+ const files=(ref?cmd('ls-tree','-r','--name-only',ref,'data'):cmd('ls-files','--cached','--others','--exclude-standard','data')).trim().split('\n').filter(p=>p.endsWith('.geojson'));
+ const rows=[];
+ for(const path of [...new Set(files)].sort()){
+  const d=JSON.parse(ref?cmd('show',ref+':'+path):fs.readFileSync(path,'utf8'));
+  for(const [i,f] of (d.features||[]).entries()){
+   if(!['LineString','MultiLineString'].includes(f.geometry?.type))continue;
+   const p=f.properties||{},id=String(f.id??p.id??i);
+   const endpoints=!ref&&geo.relationshipEndpointsFor(f),sea=!ref&&geo.staticSeaRepairFor(f);
+   const role=endpoints?'relationship-endpoints':sea?'sea':'legacy';
+   const flip=a=>a.map(([lon,lat])=>[lat,lon]);
+   const geometry=endpoints?flip(endpoints):sea?sea.after:f.geometry.type==='LineString'?flip(f.geometry.coordinates):f.geometry.coordinates.map(flip);
+   const route_like=!!p.route_kind||/航线|航次|海运|船运|船队|囚运|maritime|voyage|shipping|sea[-_ ]|transport|endpoints|commercial.*sequence|trade.*sequence/i.test([p.name,p.display_kind,p.zone_type,p.label_type].join(' '));
+   rows.push({path,id,role,route_like,geometry,fingerprint:digest(f),source_urls:p.source_urls||[],year:p.start_year??null});
+  }
+ }
+ return rows;
+}
 function inventory(ref){
  const files=[],sources=new Map(),sourceURLs=new Map(),rows=[];
  for(const p of [...new Set(paths(ref))].sort()){
@@ -41,7 +60,7 @@ function inventory(ref){
    const approved=fixture[r.id];
    const reviewed=approved&&approved.path===p&&JSON.stringify(r.segments)===JSON.stringify(approved.before)&&JSON.stringify(r.source_ids)===JSON.stringify(approved.source_ids);
    const existingGap=gaps[r.id]||null;
-   rows.push({path:p,id:r.id,route:r,key,fingerprint,geometry,source_refs,source_urls_by_id,route_only:d.scope==='route_dossiers_only',reviewed:!!reviewed,existing_gap:existingGap,display_note:ref?String(r.note||''):geo.routeDisplayNote(r)});
+   rows.push({path:p,id:r.id,route:r,key,fingerprint,geometry,source_refs,source_urls_by_id,route_only:d.scope==='route_dossiers_only',reviewed:!!reviewed,reviewed_geography:!ref&&geo.geographicRepairFor(r)?.path===p?(geo.geographicRepairFor(r).mode||'sea'):null,existing_gap:existingGap,display_note:ref?String(r.note||''):geo.routeDisplayNote(r)});
   }
  }
  return rows;
@@ -56,8 +75,18 @@ if(require.main===module){
   const rows=after.filter(r=>r.id===id&&r.path===e.path);
   if(rows.length!==1||!rows[0].reviewed||JSON.stringify(rows[0].geometry)!==JSON.stringify(e.after))throw Error('Seven reviewed geometries must remain exact: '+id);
  }
+ const static_before=staticInventory(repairFixture.base),static_after=staticInventory(null);
+ for(const [id,e] of Object.entries(repairFixture.routes)){
+  const rows=after.filter(r=>r.id===id&&r.path===e.path);
+  if(rows.length!==1||rows[0].reviewed_geography!==e.mode||JSON.stringify(rows[0].geometry)!==JSON.stringify(e.geometry))throw Error('Reviewed route geometry or evidence drift: '+id);
+ }
+ for(const [id,e] of Object.entries(repairFixture.static)){
+  const rows=static_after.filter(r=>r.id===id&&r.path===e.path);
+  if(rows.length!==1||rows[0].role!==e.role||JSON.stringify(rows[0].geometry)!==JSON.stringify(e.geometry))throw Error('Reviewed static geometry or evidence drift: '+id);
+ }
+ console.log('DISCOVERED_STATIC_LINES',static_after.length,'route-like',static_after.filter(r=>r.route_like).length,'reviewed',static_after.filter(r=>r.role!=='legacy').length);
  fs.mkdirSync('browser-smoke-results',{recursive:true});
- fs.writeFileSync('browser-smoke-results/public-route-inventory-input.json',JSON.stringify({legacy,before,after}));
+ fs.writeFileSync('browser-smoke-results/public-route-inventory-input.json',JSON.stringify({legacy,before,after,static_before,static_after}));
  console.log('DISCOVERED_ROUTE_RECORDS',after.length,'unique IDs',new Set(after.map(r=>r.id)).size,'source files',new Set(after.map(r=>r.path)).size);
 }
 module.exports={inventory,routeKey,digest};

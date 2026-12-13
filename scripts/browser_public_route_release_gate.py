@@ -61,13 +61,24 @@ MIDPOINT_JS="""([id,a,b])=>{
   return Number.isFinite(best)?best:null;
 }"""
 PIXEL_JS="""id=>{
-  const hit=[...document.querySelectorAll('#map .atlas-voyage-hit')].find(e=>e.getAttribute('data-route-id')===id);
+  const paths=[...document.querySelectorAll('#map .atlas-voyage-hit')],hit=paths.find(e=>e.getAttribute('data-route-id')===id);
   if(!hit)return null;
   const rect=document.getElementById('map').getBoundingClientRect(),m=hit.getScreenCTM(),len=hit.getTotalLength();
   if(!m||!len)return null;
+  const geometries=new Map();window.__eighteenthSpatialHost.map.eachLayer(l=>{const e=l.getElement?.();if(e?.isConnected&&e.dataset.routeId)geometries.set(e,l.getLatLngs());});
+  const keys=g=>{const parts=Array.isArray(g?.[0])?g:[g],out=new Set();
+    for(const s of parts)for(let i=1;i<(s?.length||0);i++)out.add([JSON.stringify([s[i-1].lat,s[i-1].lng]),JSON.stringify([s[i].lat,s[i].lng])].sort().join('|'));return out;};
+  const edges=new Map(paths.map(e=>[e,keys(geometries.get(e))]));
+  const pairs=[['ch9-Essex-1574-Tyrone-Lifford','uls1574-essex-tyrone-lifford-scorch-direction'],['ch9-Essex-1575-Carrick-Rathlin','uls1575-drake-carrickfergus-rathlin-assault']];
+  const compatible=(a,b)=>pairs.some(p=>p.includes(a.dataset.routeId)&&p.includes(b.dataset.routeId))||[...edges.get(a)].some(k=>edges.get(b).has(k));
   for(const f of [.5,.45,.55,.4,.6,.35,.65,.3,.7,.25,.75,.2,.8,.15,.85,.1,.9,.05,.95]){
     const pt=hit.getPointAtLength(len*f).matrixTransform(m),x=Math.round(pt.x),y=Math.round(pt.y);
-    if(x>rect.left+10&&x<rect.right-10&&y>rect.top+10&&y<rect.bottom-10&&document.elementFromPoint(x,y)===hit)return {x,y};
+    if(x<=rect.left+10||x>=rect.right-10||y<=rect.top+10||y>=rect.bottom-10)continue;
+    const top=document.elementFromPoint(x,y);if(!paths.includes(top))continue;
+    const choices=[top,...paths.filter(e=>e!==top&&compatible(top,e)&&e.getScreenCTM()&&(()=>{const q=e.ownerSVGElement.createSVGPoint();q.x=x;q.y=y;return e.isPointInStroke(q.matrixTransform(e.getScreenCTM().inverse()));})())].map(e=>e.dataset.routeId);
+    if(!choices.includes(id))continue;
+    if(choices.length>1)return {x,y,shared:true,top:top.dataset.routeId,choices};
+    if(top===hit)return {x,y};
   }return null;
 }"""
 
@@ -196,8 +207,9 @@ def run(browser,mobile):
             # Both options must be reachable by actual mouse/touch selection.
             choices=p.locator('#dossierBody button.cluster-entry[data-route-choice]')
             choices.first.wait_for(state='visible')
-            assert sorted(choices.evaluate_all("els=>els.map(e=>e.dataset.routeChoice)"))==sorted(overlap_group(rid)),(device,rid,'shared menu does not expose both original routes')
-            assert all(choices.nth(i).is_visible() for i in range(2))
+            expected=q.get('choices') or list(overlap_group(rid))
+            assert sorted(choices.evaluate_all("els=>els.map(e=>e.dataset.routeChoice)"))==sorted(expected),(device,rid,'shared menu does not expose every intersected archival route',expected)
+            assert all(choices.nth(i).is_visible() for i in range(len(expected)))
             click(f'#dossierBody button[data-route-choice="{rid}"]')
         p.wait_for_function("id=>atlasStoryBridge.selectedEventId()===id",arg=rid)
         p.locator('#dossierBody h2').wait_for(state='visible')
