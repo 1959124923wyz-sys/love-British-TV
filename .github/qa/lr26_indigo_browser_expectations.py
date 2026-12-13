@@ -1,5 +1,6 @@
 """Exact LR26 evidence registration. No generic filtering."""
 import json,hashlib,copy
+from editor129_939_copy_expectations import restore_catalog as restore_939
 from pathlib import Path
 raw=Path('.github/qa/editor125-lr26-evidence.json').read_bytes()
 assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='c1fe15240537cf9c2cfc92a6f7e53f6f258eb964'
@@ -16,6 +17,6 @@ def checked_public_rows(rows,catalog):
     assert [x for x in rows if x['route']['id'] in ids]==[{'year':v['year'],'mode':'rolling4','route':v} for v in r]
     return {v['id'] for v in r}
 def restore_catalog(catalog):
-    checked_routes(catalog);x=copy.deepcopy(catalog)
+    checked_routes(catalog);x=restore_939(catalog)
     x['routes']=[r for r in x['routes'] if r['id'] not in ids];x['sources']=[s for s in x['sources'] if s['id'] not in source_ids]
     return x

@@ -130,7 +130,7 @@ with sync_playwright() as pw:
       results.append({'phase':phase,'year':year,'frame':frame,'line_pointer':q,'endpoints':ends,'details':True,'roundtrip_refresh':True})
       if phase=='after':
         for y in r['valid_years']:
-          load(url,y);main_hit(r,y,'after')
+          if y!=year:load(url,y);main_hit(r,y,'after')
         # Real original article entry, then existing section jump and return.
         l=r['story_links'][0];load(url,1699,'&story='+l['story_id']+'&event=1690S-E103')
         p.locator(f'.major-story-article[data-story-id="{l["story_id"]}"]').wait_for(state='visible')
