@@ -23,7 +23,7 @@ STATE="""id=>{
  const q=window.__historicOverlapHost.visibleAreaFeatures().find(x=>x.group==='colonialClaims'&&x.feature.id===id&&x.layer.getElement?.()?.classList.contains('atlas-17c-expansive-claim'));
  if(!q)return null;
  const e=q.layer.getElement(),s=getComputedStyle(e),b=e.getBoundingClientRect();
- return {feature:q.feature,weight:parseFloat(s.strokeWidth),opacity:parseFloat(s.strokeOpacity),dash:s.strokeDasharray,stroke:s.stroke,fill:s.fill,fillOpacity:parseFloat(s.fillOpacity),display:s.display,visibility:s.visibility,pointer:s.pointerEvents,pane:getComputedStyle(e.closest('.leaflet-pane')).zIndex,d:e.getAttribute('d'),bbox:[b.x,b.y,b.width,b.height],layerWeight:q.layer.options.weight,layerOpacity:q.layer.options.opacity,layerDash:q.layer.options.dashArray};
+ return {feature:q.feature,weight:parseFloat(s.strokeWidth),opacity:parseFloat(s.strokeOpacity),dash:s.strokeDasharray,stroke:s.stroke,fill:s.fill,fillOpacity:parseFloat(s.fillOpacity),display:s.display,visibility:s.visibility,pointer:s.pointerEvents,pane:getComputedStyle(e.closest('.leaflet-pane')).zIndex,d:e.getAttribute('d'),bbox:[b.x,b.y,b.width,b.height],layerWeight:q.layer.options.weight,layerOpacity:q.layer.options.opacity,layerDash:q.layer.options.dashArray,layerFillOpacity:q.layer.options.fillOpacity,density:['wide','regional','local'].find(k=>document.getElementById('map').classList.contains('atlas-density-'+k)),hovered:e.matches(':hover'),strokeAttr:e.getAttribute('stroke'),opacityAttr:e.getAttribute('stroke-opacity'),fillOpacityAttr:e.getAttribute('fill-opacity'),dashAttr:e.getAttribute('stroke-dasharray')};
 }"""
 HIT="""([id,overlap])=>{
  const m=window.__historicOverlapHost.map,records=window.__historicOverlapHost.visibleAreaFeatures();
@@ -107,13 +107,32 @@ def run(browser,origin,version,touch):
   x=p.evaluate(STATE,rid);assert x and x['feature']==FEATURES[rid],(rid,x)
   assert x['display']!='none' and x['visibility']=='visible' and x['pointer']!='none'
   return x
+ def paint_contract(rid,x,hover=False):
+  # Atlas52 !important density paint is the real SVG contract, independent
+  # of Leaflet's presentation attributes. CSS and semantic palette remain fixed.
+  z=p.evaluate("()=>window.__historicOverlapHost.map.getZoom()")
+  density='wide' if z<=4 else 'regional' if z<=6 else 'local'
+  assert x['density']==density and x['hovered']==hover,(rid,x,z,hover)
+  expected_opacity,expected_fill=({'wide':(.94,.08),'regional':(.72,.04),'local':(1,.14)} if hover else
+      {'wide':(.44,.016),'regional':(.72,.04),'local':(x['layerOpacity'],.055)})[density]
+  assert abs(x['opacity']-expected_opacity)<.002 and abs(x['fillOpacity']-expected_fill)<.002,(rid,x,density,hover)
+  assert abs(x['weight']-x['layerWeight'])<.002,(rid,x)
+  assert x['dash']==('6px, 6px' if hover else '3px, 9px'),(rid,x)
+  # Check actual paint and unchanged semantic family, not just a nonempty colour.
+  color=p.evaluate("k=>window.AtlasMapColors.resolve(k)",FEATURES[rid]['properties']['display_class'])
+  rgb=tuple(int(color[i:i+2],16) for i in (1,3,5))
+  css='rgb(%d, %d, %d)'%rgb
+  assert x['stroke']==x['fill']==css and x['strokeAttr'].lower()==color.lower(),(rid,x,css)
+  assert x['pane']=='418' and x['pointer']=='auto' and x['d'],(rid,x)
+  return x
  def base_style(rid):
+  p.wait_for_timeout(180) # existing .12s CSS transition
   x=state(rid)
   assert x['layerWeight']==(0.85 if version=='baseline' else 1.5),(rid,x)
   assert x['layerOpacity']==(0.22 if version=='baseline' else 0.65),(rid,x)
-  assert x['layerDash']=='3 9' and x['dash'] not in ('none','') and abs(x['fillOpacity']-.055)<.002,(rid,x)
-  assert abs(x['weight']-x['layerWeight'])<.02 and abs(x['opacity']-x['layerOpacity'])<.02,(rid,x)
-  return x
+  assert x['layerDash']=='3 9' and x['layerFillOpacity']==.055,(rid,x)
+  assert x['dashAttr']=='3 9' and float(x['opacityAttr'])==x['layerOpacity'] and float(x['fillOpacityAttr'])==.055,(rid,x)
+  return paint_contract(rid,x)
  def current_claims(y,giant=False):
   rows=p.evaluate(ROWS);actual={x['id'] for x in rows};want=expected(y,giant)
   assert len(actual)==len(rows) and actual==want,(y,sorted(want-actual),sorted(actual-want))
@@ -151,8 +170,11 @@ def run(browser,origin,version,touch):
     q=p.evaluate(HIT,[rid,[]]);assert q,(version,device,label,rid,'no topmost actual map pixel')
     if not touch:
      p.mouse.move(q['x'],q['y'])
-     p.wait_for_function("""id=>{const r=window.__historicOverlapHost.visibleAreaFeatures().find(x=>x.feature.id===id&&x.group==='colonialClaims'),e=r?.layer.getElement?.();return e&&Math.abs(parseFloat(getComputedStyle(e).strokeOpacity)-1)<.02&&r.layer.options.weight===2.8&&document.querySelector('.leaflet-tooltip.atlas-hover')}""",arg=rid)
-     h=state(rid);assert h['layerWeight']==2.8 and h['layerOpacity']==1 and h['layerDash']=='6 6'
+     p.wait_for_function("""id=>{const r=window.__historicOverlapHost.visibleAreaFeatures().find(x=>x.feature.id===id&&x.group==='colonialClaims'),e=r?.layer.getElement?.();return e&&e.matches(':hover')&&r.layer.options.weight===2.8&&document.querySelector('.leaflet-tooltip.atlas-hover')}""",arg=rid)
+     p.wait_for_timeout(180)
+     h=state(rid);assert h['layerWeight']==2.8 and h['layerOpacity']==1 and h['layerDash']=='6 6' and h['layerFillOpacity']==.14
+     assert h['dashAttr']=='6 6' and float(h['opacityAttr'])==1 and float(h['fillOpacityAttr'])==.14,(rid,h)
+     paint_contract(rid,h,True)
      assert h['d']==info[rid]['d'],('hover changed geometry',rid)
      assert p.locator('.leaflet-tooltip.atlas-hover:visible').count()>=1
      report['hover'][label+'-'+rid]=h;snap('1629-'+label+'-'+rid+'-hover')
@@ -238,7 +260,9 @@ def compare(before,after):
   assert b['frame']==a['frame'],(label,b['frame'],a['frame'])
   for rid in IDS:
    x,y=b['states'][rid],a['states'][rid]
-   assert all(x[k]==y[k] for k in ('feature','stroke','dash','fill','fillOpacity','d','pane','pointer')), (label,rid,x,y)
+   assert all(x[k]==y[k] for k in ('feature','stroke','strokeAttr','dash','dashAttr','fill','fillOpacity','layerFillOpacity','fillOpacityAttr','d','pane','pointer','density','opacity','hovered')), (label,rid,x,y)
+   assert (x['weight'],y['weight'])==(.85,1.5),(label,rid,x,y)
+   print('ACTUAL_COMPUTED_PAINT',after['device'],label,rid,'stroke',x['stroke'],'density',x['density'],'weight',x['weight'],'->',y['weight'],'opacity',x['opacity'],'->',y['opacity'],'fill',x['fillOpacity'],'->',y['fillOpacity'],flush=True)
    common=set(b['samples'][rid])&set(a['samples'][rid])
    # Actual screenshot pixels, not a simulated SVG or nominal opacity.
    # Compare distance from the unchanged semantic blue stroke RGB.
@@ -249,6 +273,9 @@ def compare(before,after):
    new=sum(dist(a['samples'][rid][k]) for k in common)/len(common)
    print('ACTUAL_SCREENSHOT_STROKE',after['device'],label,rid,'common pixels',len(common),'mean distance to stroke RGB',round(old,3),'->',round(new,3),flush=True)
    assert new<old,(label,rid,old,new)
+ for k,x in before['hover'].items():
+  y=after['hover'][k]
+  assert all(x[n]==y[n] for n in ('feature','d','weight','opacity','stroke','fill','fillOpacity','dash','density','hovered','layerWeight','layerOpacity','layerDash','layerFillOpacity')), (k,x,y)
  for section in ('years',):
   assert before[section]==after[section],section
  for k,v in before['selected'].items():
