@@ -28,5 +28,42 @@ function catalogBeforeTin(text){
  assert.equal(fmt(require('./straits_tin_release_expectations.cjs').restoreCatalog(JSON.parse(text))),before);
  return before;
 }
-module.exports={f,entries,assertJoint,scopeFor,catalogBeforeTin};
+
+// The original scope test can still see every earlier route append. Remove
+// only a pure second-round editorial leaf/path when its original comparison
+// revision already contains the EXACT pre-edit article.
+function stripEditorialScope(changed,baseline){
+ const editorial=entries.filter(e=>e.pr!==934&&changed.includes(e.path));
+ if(!editorial.length)return;
+ assertJoint();
+ for(const e of editorial){
+  if(cp.spawnSync('git',['cat-file','-e',baseline+':'+e.path]).status!==0)continue;
+  const before=git('show',baseline+':'+e.path);
+  if(blob(before)!==e.before)continue;
+  assert.equal(changed.filter(p=>p===e.path).length,1);
+  assert.equal(restoreEditorialRaw(e.path,before,raw(e.path)),before);
+  changed.splice(changed.indexOf(e.path),1);
+ }
+}
+function restoreEditorialRaw(path,oldRaw,actualRaw){
+ const e=entries.find(x=>x.path===path&&x.pr!==934);
+ if(!e||oldRaw===actualRaw||blob(actualRaw)!==e.after)return actualRaw;
+ assert.equal(blob(raw(path)),e.after,path+' exact live approved editorial bytes');
+ const before=git('show',f.base+':'+path);assert.equal(blob(before),e.before);
+ // Independently verify the exact reviewed inverse, not just a path allowlist.
+ const d=JSON.parse(actualRaw);
+ const inverse={
+  927:()=>require('./ceylon_island_markets_release_expectations.cjs').restoreEditorial(d,true),
+  929:()=>require('./editor133_mauritius_prose_expectations.cjs').restoreArticle(d),
+  930:()=>require('./phosphate_reader_round2_expectations.cjs').restoreArticle(d),
+  933:()=>require('./east_africa_trade_release_expectations.cjs').restoreEditorial(d,true),
+  928:()=>require('./burma_rice_reader_copy_expectations.cjs').restoreArticle(d),
+  931:()=>require('./newfoundland_round2_expectations.cjs').restoreArticle(d),
+  932:()=>require('./editor133_gambia_prose_expectations.cjs').restoreArticle(d),
+  926:()=>require('./editor131_t17_copy_expectations.cjs').restore(d)
+ }[e.pr];
+ assert(inverse);const restored=fmt(inverse());assert.equal(restored,before,path+' exact reviewed editorial inverse');return restored;
+}
+
+module.exports={f,entries,assertJoint,scopeFor,catalogBeforeTin,stripEditorialScope,restoreEditorialRaw};
 if(require.main===module){assertJoint();console.log('PASS exact joint fixed nine PRs / ten articles / 105 routes / 302 sources, all old objects and production scope');}
