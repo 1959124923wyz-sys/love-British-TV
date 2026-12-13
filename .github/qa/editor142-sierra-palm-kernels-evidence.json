@@ -1,0 +1,606 @@
+{
+  "baseline": "87b3bd71aa8c2d2b0338b211459690ad3885907b",
+  "catalog_path": "data/long-running-routes.json",
+  "article_file": "data/stories/serial/e20-t053-sierra-leone-tax-mining-labour-1900-1961.json",
+  "article_path": "data/stories/serial/e20-t053-sierra-leone-tax-mining-labour-1900-1961.json",
+  "original_catalog_blob": "c42c026f3da0d5087c82a5495eba6f60b1ec465d",
+  "original_article_blob": "1138c76cae7044f0deacd0f46cddd85a7e57415b",
+  "original_index_blob": "264f248a4f2b8b6b09decf41f7f7187f99c30feb",
+  "old_route_count": 101,
+  "old_source_count": 301,
+  "story_id": "E20-T053-SIERRA-LEONE-TAX-MINING-LABOUR-1900-1961",
+  "route_ids": [
+    "LR142-SIERRA-PALM-UK",
+    "LR142-SIERRA-PALM-GERMANY"
+  ],
+  "routes": [
+    {
+      "id": "LR142-SIERRA-PALM-UK",
+      "year": 1926,
+      "start_year": 1926,
+      "end_year": 1928,
+      "valid_years": [
+        1926,
+        1927,
+        1928
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "塞拉利昂 → 英国棕榈仁贸易",
+      "date_label": "1926—1928年",
+      "coords": [
+        [
+          8.6,
+          -14.7
+        ],
+        [
+          50,
+          -8.5
+        ]
+      ],
+      "endpoint_labels": [
+        "塞拉利昂外海",
+        "英国外海"
+      ],
+      "endpoint_confidence": "塞拉利昂殖民地Blue Book按目的地区统计棕榈仁出口；两端均为区域外海参照。",
+      "endpoint_geography": [
+        {
+          "name": "Sierra Leone",
+          "scope": "region",
+          "label": "塞拉利昂外海",
+          "coords": [
+            8.6,
+            -14.7
+          ]
+        },
+        {
+          "name": "United Kingdom",
+          "scope": "region",
+          "label": "英国外海",
+          "coords": [
+            50,
+            -8.5
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            8.6,
+            -14.7
+          ],
+          [
+            12,
+            -19
+          ],
+          [
+            20,
+            -25
+          ],
+          [
+            30,
+            -25.5
+          ],
+          [
+            41,
+            -19
+          ],
+          [
+            48,
+            -12
+          ],
+          [
+            50,
+            -8.5
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR142-SIERRA-PALM-BLUE1927",
+        "LR142-SIERRA-PALM-BLUE1928",
+        "LR142-SIERRA-PALM-HANSARD1928",
+        "LR142-SIERRA-PALM-DUTY1923",
+        "LR142-SIERRA-PALM-TRADE1923",
+        "LR142-SIERRA-PALM-PROCESS1922",
+        "LR142-SIERRA-PALM-LOCAL",
+        "LR142-SIERRA-PALM-ISAAC",
+        "LR142-SIERRA-PALM-OILS"
+      ],
+      "exploitation_mechanism": "当地农户生产棕榈仁，商人经收购、集货和外销取得交易收益，殖民政府征收出口税，海外油脂工业取得加工原料。",
+      "note": "1926、1927、1928年，塞拉利昂输往英国的棕榈仁分别为36,487、27,664、25,345 tons。当地生产、商人收购和海外加工由出口贸易连接。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1926,
+          "kind": "trade_exports",
+          "source_id": "LR142-SIERRA-PALM-BLUE1927",
+          "locator": "1926年，Blue Book 1927，印309页（PDF322页），United Kingdom / Palm kernels / tons",
+          "endpoints": [
+            {
+              "name": "Sierra Leone",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 36487,
+          "unit": "tons"
+        },
+        {
+          "year": 1927,
+          "kind": "trade_exports",
+          "source_id": "LR142-SIERRA-PALM-BLUE1927",
+          "locator": "1927年，Blue Book 1927，印309页（PDF322页），United Kingdom / Palm kernels / tons",
+          "endpoints": [
+            {
+              "name": "Sierra Leone",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 27664,
+          "unit": "tons"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_exports",
+          "source_id": "LR142-SIERRA-PALM-BLUE1928",
+          "locator": "1928年，Blue Book 1928，印312页（PDF313页），United Kingdom / Palm kernels / tons",
+          "endpoints": [
+            {
+              "name": "Sierra Leone",
+              "scope": "region"
+            },
+            {
+              "name": "United Kingdom",
+              "scope": "region"
+            }
+          ],
+          "value": 25345,
+          "unit": "tons"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T053-SIERRA-LEONE-TAX-MINING-LABOUR-1900-1961",
+          "section_id": "e20-t053-1",
+          "year": 1926
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional export destination statistics; schematic offshore regional cues and water-only corridor, no named ports, individual voyages, vessel positions or intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    },
+    {
+      "id": "LR142-SIERRA-PALM-GERMANY",
+      "year": 1926,
+      "start_year": 1926,
+      "end_year": 1928,
+      "valid_years": [
+        1926,
+        1927,
+        1928
+      ],
+      "route_scope": "long-running",
+      "publication_review": "approved",
+      "category": "voyage",
+      "travel_mode": "sea",
+      "route_kind": "documented-endpoints-connection",
+      "name": "塞拉利昂 → 德国棕榈仁贸易",
+      "date_label": "1926—1928年",
+      "coords": [
+        [
+          8.35,
+          -14.5
+        ],
+        [
+          54.9,
+          6.7
+        ]
+      ],
+      "endpoint_labels": [
+        "塞拉利昂外海",
+        "德国外海"
+      ],
+      "endpoint_confidence": "塞拉利昂殖民地Blue Book按目的地区统计棕榈仁出口；两端均为区域外海参照。",
+      "endpoint_geography": [
+        {
+          "name": "Sierra Leone",
+          "scope": "region",
+          "label": "塞拉利昂外海",
+          "coords": [
+            8.35,
+            -14.5
+          ]
+        },
+        {
+          "name": "Germany",
+          "scope": "region",
+          "label": "德国外海",
+          "coords": [
+            54.9,
+            6.7
+          ]
+        }
+      ],
+      "segments": [
+        [
+          [
+            8.35,
+            -14.5
+          ],
+          [
+            10.5,
+            -20
+          ],
+          [
+            19,
+            -30
+          ],
+          [
+            33,
+            -34
+          ],
+          [
+            46,
+            -30
+          ],
+          [
+            54,
+            -16
+          ],
+          [
+            59,
+            -9
+          ],
+          [
+            60.2,
+            -4.4
+          ],
+          [
+            59.5,
+            -0.5
+          ],
+          [
+            57.1,
+            3
+          ],
+          [
+            54.9,
+            6.7
+          ]
+        ]
+      ],
+      "gap_notes": [],
+      "source_ids": [
+        "LR142-SIERRA-PALM-BLUE1927",
+        "LR142-SIERRA-PALM-BLUE1928",
+        "LR142-SIERRA-PALM-HANSARD1928",
+        "LR142-SIERRA-PALM-DUTY1923",
+        "LR142-SIERRA-PALM-TRADE1923",
+        "LR142-SIERRA-PALM-PROCESS1922",
+        "LR142-SIERRA-PALM-LOCAL",
+        "LR142-SIERRA-PALM-ISAAC",
+        "LR142-SIERRA-PALM-OILS"
+      ],
+      "exploitation_mechanism": "当地农户生产棕榈仁，商人经收购、集货和外销取得交易收益，殖民政府征收出口税，海外油脂工业取得加工原料。",
+      "note": "1926、1927、1928年，塞拉利昂输往德国的棕榈仁分别为28,111、37,314、40,377 tons。当地生产、商人收购和海外加工由出口贸易连接。",
+      "observations": [],
+      "evidence_kind": "annual_directional_records",
+      "annual_records": [
+        {
+          "year": 1926,
+          "kind": "trade_exports",
+          "source_id": "LR142-SIERRA-PALM-BLUE1927",
+          "locator": "1926年，Blue Book 1927，印311页（PDF324页），Germany / Palm kernels / tons",
+          "endpoints": [
+            {
+              "name": "Sierra Leone",
+              "scope": "region"
+            },
+            {
+              "name": "Germany",
+              "scope": "region"
+            }
+          ],
+          "value": 28111,
+          "unit": "tons"
+        },
+        {
+          "year": 1927,
+          "kind": "trade_exports",
+          "source_id": "LR142-SIERRA-PALM-BLUE1927",
+          "locator": "1927年，Blue Book 1927，印311页（PDF324页），Germany / Palm kernels / tons",
+          "endpoints": [
+            {
+              "name": "Sierra Leone",
+              "scope": "region"
+            },
+            {
+              "name": "Germany",
+              "scope": "region"
+            }
+          ],
+          "value": 37314,
+          "unit": "tons"
+        },
+        {
+          "year": 1928,
+          "kind": "trade_exports",
+          "source_id": "LR142-SIERRA-PALM-BLUE1928",
+          "locator": "1928年，Blue Book 1928，印314页（PDF315页），Germany / Palm kernels / tons",
+          "endpoints": [
+            {
+              "name": "Sierra Leone",
+              "scope": "region"
+            },
+            {
+              "name": "Germany",
+              "scope": "region"
+            }
+          ],
+          "value": 40377,
+          "unit": "tons"
+        }
+      ],
+      "related_event_ids": [],
+      "story_links": [
+        {
+          "story_id": "E20-T053-SIERRA-LEONE-TAX-MINING-LABOUR-1900-1961",
+          "section_id": "e20-t053-1",
+          "year": 1926
+        }
+      ],
+      "geometry_status": "continuous_inferred_trade_corridor",
+      "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+      "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+      "cartographic_note": "Regional export destination statistics; schematic offshore regional cues and water-only corridor, no named ports, individual voyages, vessel positions or intermediate calls.",
+      "no_intermediate_stops_implied": true,
+      "dash_only": true,
+      "fill_authorized": false,
+      "territorial_claim": false,
+      "area_sqkm": null,
+      "exclude_from_area_aggregation": true,
+      "position_is_historical_survey": false,
+      "historical_control_boundary_verified": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR142-SIERRA-PALM-BLUE1927",
+      "publisher": "Sierra Leone Colonial Government",
+      "title": "Blue Book of Sierra Leone, 1927",
+      "url": "https://archive.org/download/blue-book-sierra-leone-1927/BlueBookSierraLeone1927.pdf#page=322",
+      "access": "英国印309页（PDF322），德国印311页（PDF324）；Palm kernels，1926、1927年目的地出口，原单位 tons。沿用离线核验。",
+      "label": "Sierra Leone Colonial Government｜Blue Book of Sierra Leone, 1927"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-BLUE1928",
+      "publisher": "Sierra Leone Colonial Government",
+      "title": "Blue Book of Sierra Leone, 1928",
+      "url": "https://archive.org/download/blue-book-sierra-leone-1928/BlueBookSierraLeone1928.pdf#page=313",
+      "access": "英国印312页（PDF313），德国印314页（PDF315）；Palm kernels，1928年目的地出口，原单位 tons。沿用离线核验。",
+      "label": "Sierra Leone Colonial Government｜Blue Book of Sierra Leone, 1928"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-HANSARD1928",
+      "publisher": "英国议会",
+      "title": "Palm Kernels, Sierra Leone, 26 November 1928, HC Deb vol.223 cc59–60W",
+      "url": "https://hansard.parliament.uk/commons/1928-11-26/debates/011ea747-b1d3-46c7-aca9-cae0e29d4fe9/PalmKernelsSierraLeone",
+      "access": "同期官方电子表，1920—1927年 To Great Britain (U.K.) / To Germany，Tons；1920德国栏横杠，1926—1927与Blue Book数值对读。",
+      "label": "英国议会｜Palm Kernels, Sierra Leone, 26 November 1928, HC Deb vol.223 cc59–60W"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-DUTY1923",
+      "publisher": "英国议会",
+      "title": "West African Colonies (Export Duties), 23 March 1923",
+      "url": "https://hansard.parliament.uk/Commons/1923-03-23/debates/2d6019f4-e1b2-4b8f-b6be-be53f04abbcb/WestAfricanColonies%28ExportDuties%29",
+      "access": "1923年3月答复，塞拉利昂当时棕榈仁出口税每吨£1；只适用于答复时点，不据出口量倒算税收。",
+      "label": "英国议会｜West African Colonies (Export Duties), 23 March 1923"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-TRADE1923",
+      "publisher": "英国议会",
+      "title": "Trade and Taxation, British West Africa, 19 March 1923",
+      "url": "https://hansard.parliament.uk/commons/1923-03-19/debates/67b509ec-7db3-4a55-b706-894395787f5b/TradeAndTaxationBritishWestAfrica",
+      "access": "1918年1月1日始征；1921年2—8月暂停棕榈仁税；9月恢复。",
+      "label": "英国议会｜Trade and Taxation, British West Africa, 19 March 1923"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-PROCESS1922",
+      "publisher": "英国议会",
+      "title": "West African Trade and Taxation, 10 May 1922",
+      "url": "https://api.parliament.uk/historic-hansard/lords/1922/may/10/west-african-trade-and-taxation",
+      "access": "西非果肉与果核加工、当地妇女儿童破壳取仁、海外压榨与油饼；地区产业背景。",
+      "label": "英国议会｜West African Trade and Taxation, 10 May 1922"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-LOCAL",
+      "publisher": "University of Münster",
+      "title": "Kɔɔ-Mende region historical study",
+      "url": "https://noah.nrw/ulbmshsnoah/download/pdf/4297769#page=266",
+      "access": "印249页（PDF266），主编123已目视：棕榈仁铁路运输，1920年代Kailahun、Pendembu欧洲贸易店。",
+      "label": "University of Münster｜Kɔɔ-Mende region historical study"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-ISAAC",
+      "publisher": "IIED／Barry L. Isaac",
+      "title": "Price, Competition and Profits among Hawkers and Shopkeepers in Pendembu, Sierra Leone (1981), summary",
+      "url": "https://www.iied.org/sites/default/files/pdfs/migrate/7013IIED.pdf#page=28",
+      "access": "印24页（PDF28）摘要，主编123已目视：1920—30年代收购与集货、铁路与商人网络。",
+      "label": "IIED／Barry L. Isaac｜Price, Competition and Profits among Hawkers and Shopkeepers in Pendembu, Sierra Leone (1981), summary"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-OILS",
+      "publisher": "United States Tariff Commission",
+      "title": "Production and Transportation Costs of Certain Oils, Senate Document 72",
+      "url": "https://www.finance.senate.gov/wp-content/uploads/media/doc/72SPrtSDoc72.pdf#page=112",
+      "access": "印94—95页表68—70，原研究电子表复核：全目的地出口与全球进口分别统计；海外油脂加工背景。",
+      "label": "United States Tariff Commission｜Production and Transportation Costs of Certain Oils, Senate Document 72"
+    }
+  ],
+  "article_sources": [
+    {
+      "id": "LR142-SIERRA-PALM-BLUE1927",
+      "publisher": "Sierra Leone Colonial Government",
+      "title": "Blue Book of Sierra Leone, 1927",
+      "url": "https://archive.org/download/blue-book-sierra-leone-1927/BlueBookSierraLeone1927.pdf#page=322",
+      "access": "英国印309页（PDF322），德国印311页（PDF324）；Palm kernels，1926、1927年目的地出口，原单位 tons。沿用离线核验。",
+      "label": "Sierra Leone Colonial Government｜Blue Book of Sierra Leone, 1927"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-BLUE1928",
+      "publisher": "Sierra Leone Colonial Government",
+      "title": "Blue Book of Sierra Leone, 1928",
+      "url": "https://archive.org/download/blue-book-sierra-leone-1928/BlueBookSierraLeone1928.pdf#page=313",
+      "access": "英国印312页（PDF313），德国印314页（PDF315）；Palm kernels，1928年目的地出口，原单位 tons。沿用离线核验。",
+      "label": "Sierra Leone Colonial Government｜Blue Book of Sierra Leone, 1928"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-HANSARD1928",
+      "publisher": "英国议会",
+      "title": "Palm Kernels, Sierra Leone, 26 November 1928, HC Deb vol.223 cc59–60W",
+      "url": "https://hansard.parliament.uk/commons/1928-11-26/debates/011ea747-b1d3-46c7-aca9-cae0e29d4fe9/PalmKernelsSierraLeone",
+      "access": "同期官方电子表，1920—1927年 To Great Britain (U.K.) / To Germany，Tons；1920德国栏横杠，1926—1927与Blue Book数值对读。",
+      "label": "英国议会｜Palm Kernels, Sierra Leone, 26 November 1928, HC Deb vol.223 cc59–60W"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-DUTY1923",
+      "publisher": "英国议会",
+      "title": "West African Colonies (Export Duties), 23 March 1923",
+      "url": "https://hansard.parliament.uk/Commons/1923-03-23/debates/2d6019f4-e1b2-4b8f-b6be-be53f04abbcb/WestAfricanColonies%28ExportDuties%29",
+      "access": "1923年3月答复，塞拉利昂当时棕榈仁出口税每吨£1；只适用于答复时点，不据出口量倒算税收。",
+      "label": "英国议会｜West African Colonies (Export Duties), 23 March 1923"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-TRADE1923",
+      "publisher": "英国议会",
+      "title": "Trade and Taxation, British West Africa, 19 March 1923",
+      "url": "https://hansard.parliament.uk/commons/1923-03-19/debates/67b509ec-7db3-4a55-b706-894395787f5b/TradeAndTaxationBritishWestAfrica",
+      "access": "1918年1月1日始征；1921年2—8月暂停棕榈仁税；9月恢复。",
+      "label": "英国议会｜Trade and Taxation, British West Africa, 19 March 1923"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-PROCESS1922",
+      "publisher": "英国议会",
+      "title": "West African Trade and Taxation, 10 May 1922",
+      "url": "https://api.parliament.uk/historic-hansard/lords/1922/may/10/west-african-trade-and-taxation",
+      "access": "西非果肉与果核加工、当地妇女儿童破壳取仁、海外压榨与油饼；地区产业背景。",
+      "label": "英国议会｜West African Trade and Taxation, 10 May 1922"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-LOCAL",
+      "publisher": "University of Münster",
+      "title": "Kɔɔ-Mende region historical study",
+      "url": "https://noah.nrw/ulbmshsnoah/download/pdf/4297769#page=266",
+      "access": "印249页（PDF266），主编123已目视：棕榈仁铁路运输，1920年代Kailahun、Pendembu欧洲贸易店。",
+      "label": "University of Münster｜Kɔɔ-Mende region historical study"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-ISAAC",
+      "publisher": "IIED／Barry L. Isaac",
+      "title": "Price, Competition and Profits among Hawkers and Shopkeepers in Pendembu, Sierra Leone (1981), summary",
+      "url": "https://www.iied.org/sites/default/files/pdfs/migrate/7013IIED.pdf#page=28",
+      "access": "印24页（PDF28）摘要，主编123已目视：1920—30年代收购与集货、铁路与商人网络。",
+      "label": "IIED／Barry L. Isaac｜Price, Competition and Profits among Hawkers and Shopkeepers in Pendembu, Sierra Leone (1981), summary"
+    },
+    {
+      "id": "LR142-SIERRA-PALM-OILS",
+      "publisher": "United States Tariff Commission",
+      "title": "Production and Transportation Costs of Certain Oils, Senate Document 72",
+      "url": "https://www.finance.senate.gov/wp-content/uploads/media/doc/72SPrtSDoc72.pdf#page=112",
+      "access": "印94—95页表68—70，原研究电子表复核：全目的地出口与全球进口分别统计；海外油脂加工背景。",
+      "label": "United States Tariff Commission｜Production and Transportation Costs of Certain Oils, Senate Document 72"
+    }
+  ],
+  "deltas": [
+    {
+      "section_id": "e20-t053-1",
+      "paragraphs": [
+        "内陆保护国的农业生产也与沿海殖民地的出口经济相连。当地农户采收油棕果实，分离果肉与果核，再破壳取得棕榈仁；1922年英国议会关于西非贸易的讨论记载妇女和儿童参与破壳劳动。铁路连接产区与贸易集散地，20世纪20年代欧洲商业公司在凯拉洪和彭登布等内陆城镇设立商店，非洲商人也参与收购和集货。农户出售棕榈仁取得现金收入，出口商组织收购、运输及海外销售。",
+        "第一次世界大战后，塞拉利昂棕榈仁的欧洲市场发生变化。1928年英国议会公布的出口表显示，1920年输往英国50,424 Tons，德国栏为空缺；1925年输往英国54,814 Tons、德国7,994 Tons。1927及1928年塞拉利昂殖民地Blue Book所列1926、1927、1928年输往英国的棕榈仁分别为36,487、27,664、25,345 tons，输往德国为28,111、37,314、40,377 tons。英国与德国的油脂工业将棕榈仁压榨为棕榈仁油和油饼，供食品、制皂和牲畜饲料等行业使用。",
+        "棕榈仁出口税与上述房屋税分别征收。殖民政府自1918年起对棕榈仁和棕榈油征收出口税，1921年2至8月棕榈仁税曾暂停。1923年3月英国议会答复称，塞拉利昂棕榈仁当时的出口税为每吨1英镑。农户销售收入受海外价格与收购条件影响，出口商从交易中取得收益，殖民政府通过出口税取得财政收入，欧洲加工企业则在压榨和制成品销售中取得后续收益。"
+      ],
+      "source_keys": [
+        "LR142-SIERRA-PALM-BLUE1927",
+        "LR142-SIERRA-PALM-BLUE1928",
+        "LR142-SIERRA-PALM-HANSARD1928",
+        "LR142-SIERRA-PALM-DUTY1923",
+        "LR142-SIERRA-PALM-TRADE1923",
+        "LR142-SIERRA-PALM-PROCESS1922",
+        "LR142-SIERRA-PALM-LOCAL",
+        "LR142-SIERRA-PALM-ISAAC",
+        "LR142-SIERRA-PALM-OILS"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "EDITOR142-SIERRA-PALM-TRADE-TAX",
+      "section_id": "e20-t053-1",
+      "claim": "当地油棕生产与收购、棕榈仁出口英国和德国、1923年当期出口税与海外加工产业链。",
+      "source_keys": [
+        "LR142-SIERRA-PALM-BLUE1927",
+        "LR142-SIERRA-PALM-BLUE1928",
+        "LR142-SIERRA-PALM-HANSARD1928",
+        "LR142-SIERRA-PALM-DUTY1923",
+        "LR142-SIERRA-PALM-TRADE1923",
+        "LR142-SIERRA-PALM-PROCESS1922",
+        "LR142-SIERRA-PALM-LOCAL",
+        "LR142-SIERRA-PALM-ISAAC",
+        "LR142-SIERRA-PALM-OILS"
+      ],
+      "verification_depth": "复用主编123研究固定5a7d5a2ec702d07b6b2c4a0d99da85df5bd7e972及离线核验包；1926—1928年Blue Book目的地数据，1926—1927与1928 Hansard电子表对读；1920—1925仅为原研究电子表背景，未入图。税率只取1923年答复当期。",
+      "original_document_page": "1927 Blue Book 印309、311页（PDF322、324）；1928 Blue Book 印312、314页（PDF313、315）；HC vol.223 cc59–60W；1923-03-23议会答复。"
+    }
+  ],
+  "years": [
+    1926,
+    1927,
+    1928
+  ],
+  "water_edges": 16,
+  "protected_existing_route": "LR123-SIERRA-LEONE-UK-IRON",
+  "origin_entries": [
+    {
+      "year": 1939,
+      "event": "E20-T053-TAX39",
+      "section_id": "e20-t053-1",
+      "route_year": 1926
+    }
+  ],
+  "research_sha": "5a7d5a2ec702d07b6b2c4a0d99da85df5bd7e972",
+  "preflight_library_id": "libfile_1ccfef322e64819190cac2b2c5ebeafe",
+  "excluded": {
+    "germany1920": "dash, not zero",
+    "earlier_years": "1920—1925 electronic Hansard research only; production limited to six Blue Book observations in supplied preflight"
+  },
+  "coast_preflight": {
+    "masks": [
+      "GSHHS-intermediate",
+      "Natural-Earth-110m"
+    ],
+    "edges": 16,
+    "overlap_m": 0
+  }
+}
