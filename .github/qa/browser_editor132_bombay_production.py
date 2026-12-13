@@ -54,9 +54,29 @@ with sync_playwright() as pw:
     load(base,1834,'&route='+rid)
     assert not p.locator(f'#map [data-route-id="{rid}"]').count()
     before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    base_catalog=ctx.request.get(base+'data/long-running-routes.json').json()
     load(new,1834)
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    candidate_catalog=ctx.request.get(new+'data/long-running-routes.json').json()
+    # LR02's four-source, 1831–1838 operating-period increment is an approved
+    # exact delta. Compare it separately; all other original audit rows remain frozen.
+    old_lr02=next(x for x in base_catalog['routes'] if x['id']=='LR02')
+    new_lr02=next(x for x in candidate_catalog['routes'] if x['id']=='LR02')
+    old_rows=[x for x in before if x['route']['id']=='LR02']
+    new_rows=[x for x in after if x['route']['id']=='LR02']
+    assert len(old_rows)==len(new_rows)==1,(len(old_rows),len(new_rows))
+    assert old_rows[0]['year']==1837 and old_rows[0]['mode']=='rolling4'
+    assert old_rows[0]['route']==old_lr02
+    period=new_lr02['operating_periods'][0]
+    expected_projection={**new_lr02,'_operating_period':period,'_display_year':1831,
+                         'date_label':'1831年 · 经营时期','note':period['narrative']}
+    assert new_rows[0]=={'year':1831,'mode':'rolling4','route':expected_projection}
+    lr02_ids={'LR02-PERIOD-FAROOQUI','LR02-PERIOD-GUPTA','LR02-PERIOD-ZHENG-5','LR02-PERIOD-ZHENG-6'}
+    assert [x['id'] for x in candidate_catalog['sources'] if x['id'] in lr02_ids]==[
+        'LR02-PERIOD-FAROOQUI','LR02-PERIOD-GUPTA','LR02-PERIOD-ZHENG-5','LR02-PERIOD-ZHENG-6']
+    assert period['start_year']==1831 and period['end_year']==1838
+    assert new_lr02['valid_years']==[1837,1838]
     import hashlib
     raw=Path('.github/qa/editor134-madras-evidence.json').read_bytes()
     assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='9398bc728fa6cbc46a3aae48d0d19901f758a96d'
@@ -67,7 +87,7 @@ with sync_playwright() as pw:
       assert [s for s in ctx.request.get(new+'data/long-running-routes.json').json()['sources'] if s['id'] in {q['id'] for q in mad['sources']}]==mad['sources']
     from rio_browser_expectations import checked_public_rows
     rio_ids=checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
-    assert [x for x in after if x['route']['id'] not in ({rid,mid}|rio_ids)]==before
+    assert [x for x in after if x['route']['id'] not in ({rid,mid,'LR02'}|rio_ids)]==[x for x in before if x['route']['id']!='LR02']
     assert [x['route'] for x in after if x['route']['id']==rid]==[r]
     assert ctx.request.get(new+'data/long-running-routes.json').json()==json.loads(Path('data/long-running-routes.json').read_text(encoding='utf8'))
     assert ctx.request.get(new+f['article_file']).json()==json.loads(Path(f['article_file']).read_text(encoding='utf8'))
