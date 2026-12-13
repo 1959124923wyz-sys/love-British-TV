@@ -228,7 +228,7 @@
   return r?.story_links.find(l=>l.story_id===story&&l.section_id===section)||null;
  }
  function routeChoice(r,year){
-  return '<button type="button" class="major-story-enter" data-long-route-jump="'+esc(r.id)+'" data-long-route-year="'+esc(year)+'"><span>'+esc(window.AtlasReaderCopy.routeTitle(r.name,r.id))+' · '+year+'年</span><span aria-hidden="true">›</span></button>';
+  return '<button type="button" class="major-story-enter" data-long-route-jump="'+esc(r.id)+'" data-long-route-year="'+esc(year)+'"><span>'+esc(r.id==='LR02'&&r.operating_periods?'孟买 → 中国南部沿海｜鸦片贸易 · 19世纪30年代 · 战前扩张':window.AtlasReaderCopy.routeTitle(r.name,r.id)+' · '+year+'年')+'</span><span aria-hidden="true">›</span></button>';
  }
  function longRouteDossierMarkup(item,typ){
   const bridge=window.atlasStoryBridge;
@@ -240,13 +240,16 @@
    return choices?'<section class="major-story-entry" data-long-route-links="1" aria-label="相关重大历史专题"><span class="major-story-eyebrow">相关重大历史专题</span>'+choices+'</section>':'';
   }
   if(typ!=='event')return '';
-  const choices=(bridge?.longRoutesForEvent?.(item.id)||[]).map(r=>routeChoice(r,r.valid_years.includes(bridge.currentYear())?bridge.currentYear():r.story_links[0].year)).join('');
+  const choices=(bridge?.longRoutesForEvent?.(item.id)||[]).map(r=>routeChoice(r,bridge.longRoute(r.id,bridge.currentYear())?bridge.currentYear():r.story_links[0].year)).join('');
   return choices?'<section class="major-story-entry" data-long-route-links="1" aria-label="相关长期殖民航线"><span class="major-story-eyebrow">相关长期殖民航线</span>'+choices+'</section>':'';
  }
  function sectionRouteMarkup(article,section){
   if(!publicShareStories.has(article.id)||storyMeta.get(article.id)?.public_preview)return '';
-  const choices=(window.atlasStoryBridge?.longRoutesForStory?.(article.id)||[]).flatMap(r=>r.story_links.filter(l=>l.story_id===article.id&&l.section_id===section.id).map(l=>routeChoice(r,l.year))).join('');
-  return choices?'<div class="major-story-entry" aria-label="相关长期殖民航线"><span class="major-story-eyebrow">相关长期殖民航线 · 实证年份</span>'+choices+'</div>':'';
+  const bridge=window.atlasStoryBridge,year=bridge?.currentYear?.();
+  const routes=bridge?.longRoutesForStory?.(article.id)||[];
+  const bombayFinance=section.id==='finance'&&routes.some(r=>r.id==='LR02'&&r.operating_periods&&r.story_links.some(l=>l.story_id===article.id&&l.section_id===section.id))&&bridge.longRoute('LR02',year);
+  const choices=routes.flatMap(r=>r.story_links.filter(l=>l.story_id===article.id&&l.section_id===section.id).map(l=>routeChoice(r,(r.operating_periods||(bombayFinance&&r.id==='LR01'))&&bridge.longRoute(r.id,year)?year:l.year))).join('');
+  return choices?'<div class="major-story-entry" aria-label="相关长期殖民航线"><span class="major-story-eyebrow">相关长期殖民航线'+((window.atlasStoryBridge?.longRoutesForStory?.(article.id)||[]).some(r=>r.operating_periods)?'':' · 实证年份')+'</span>'+choices+'</div>':'';
  }
  function clearRouteAddress(){
   const url=new URL(window.location.href);
@@ -263,6 +266,19 @@
   url.searchParams.set('year',String(year));url.searchParams.set('route',item.id);
   replaceStoryAddress(url);
  }
+ // A retained period archive remains at the new map year. Do not rebuild the
+ // dossier or lose its return-to-reading state; replace only its share address.
+ function onLR02YearChanged(item){
+  clearStoryShare();
+  const y=window.atlasStoryBridge?.currentYear?.();
+  if(!Number.isInteger(y))return;
+  if(item&&routeOrigin?.id==='LR02')routeOrigin={...routeOrigin,year:y};
+  const url=new URL(window.location.href);
+  for(const key of ['story','event','route','section'])url.searchParams.delete(key);
+  url.searchParams.set('year',String(y));
+  if(item?.id==='LR02')url.searchParams.set('route',item.id);
+  replaceStoryAddress(url);
+ }
  function jumpLongRoute(el,keyboard){
   const bridge=window.atlasStoryBridge,id=el.dataset.longRouteJump,year=Number(el.dataset.longRouteYear);
   if(!bridge?.longRoute?.(id,year))return;
@@ -275,7 +291,7 @@
   }
   if(!bridge.focusLongRoute(id,year)){
    returnStoryId=null;returnRouteId=null;
-   showNavigationStatus('该航线的实证年份尚未加载。');return;
+   showNavigationStatus('该航线的对应年份尚未加载。');return;
   }
   if(keyboard)focusKeyboardReader(activeBody().querySelector('[data-story-back]')||activeBody().querySelector('h2'));
  }
@@ -622,7 +638,7 @@
   try{
    let story=storyCache.get(id);
    if(!story){const res=await fetch(meta.file,{cache:'no-store'});if(!res.ok)throw new Error('article not available');story=await res.json();if(story.id!==id)throw new Error('article identifier mismatch');storyCache.set(id,story);}
-   if(resume||fromRoute){
+   if(resume||fromRoute||(restore&&readingAnchor?.kind==='data-long-route-jump')){
     // The existing desktop grid changes width during dossier opening. Wait for
     // its finite transition before measuring the restored section.
     container.getBoundingClientRect();
@@ -725,7 +741,7 @@
   const returningStoryId=lastStoryId;
   if(routeOrigin){
    const origin=routeOrigin;
-   if(!window.atlasStoryBridge?.focusLongRoute?.(origin.id,origin.year,origin)){showNavigationStatus('原航线的实证年份尚未加载。');return;}
+   if(!window.atlasStoryBridge?.focusLongRoute?.(origin.id,origin.year,origin)){showNavigationStatus('原航线的对应年份尚未加载。');return;}
    if(keyboard)focusKeyboardReader(activeBody().querySelector('h2'));
    return;
   }
@@ -879,6 +895,6 @@
    }
   }catch(err){ /* Reading library is optional; the entire original atlas keeps working. */ }
  }
- window.HistoryStories={eventLinkMarkup:linkMarkupForEvent,longRouteDossierMarkup,isLinkedEvent:isLinkedEvent,onEventOpened:(item,typ)=>{onEventOpened(item,typ);if(!returnStoryId){clearStoryShare();installRouteAddress(item,typ);}},onReset:()=>{onReset();clearStoryShare();clearRouteAddress();},onPanelHidden:onPanelHidden,onYearChanged:onYearChanged,openStory:openStory};
+ window.HistoryStories={eventLinkMarkup:linkMarkupForEvent,longRouteDossierMarkup,isLinkedEvent:isLinkedEvent,onEventOpened:(item,typ)=>{onEventOpened(item,typ);if(!returnStoryId){clearStoryShare();installRouteAddress(item,typ);}},onReset:()=>{onReset();clearStoryShare();clearRouteAddress();},onPanelHidden:onPanelHidden,onYearChanged:onYearChanged,onLR02YearChanged,openStory:openStory};
  init().then(restoreSharedStory).catch(()=>{});
 })();

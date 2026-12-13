@@ -2,6 +2,7 @@
 """Real HTTP production candidate and unchanged baseline; physical SVG click/tap, no interception."""
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor138-south-phosphate-evidence.json').read_text(encoding='utf8'));routes=f['routes'];ids=f['route_ids']
@@ -83,18 +84,18 @@ with sync_playwright() as pw:
     raise AssertionError((y,'simultaneous topmost pixels absent',one,two))
  try:
     load(base,1925);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1925);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1925);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     from south_phosphate_browser_expectations import checked_public_rows
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
-    assert checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())==set(ids)
+    assert checked_public_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))==set(ids)
     from grenada_browser_expectations import checked_public_rows as grenada_rows
-    grenada_ids=grenada_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    grenada_ids=grenada_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))
     from joint_898_browser_expectations import checked_public_rows as car_rows
-    car_ids=car_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    car_ids=car_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))
     assert [x for x in after if x['route']['id'] not in (set(ids)|grenada_ids|car_ids)]==before
     from banaba_browser_expectations import checked_public_rows as banaba_rows
     assert banaba_rows(before,ctx.request.get(base+'data/long-running-routes.json').json())=={ban['route']['id']}
-    assert banaba_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())=={ban['route']['id']}
+    assert banaba_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))=={ban['route']['id']}
     assert ctx.request.get(new+'data/historical-routes-batch05.json').json()==ctx.request.get(base+'data/historical-routes-batch05.json').json()
     for t in f['articles']:assert ctx.request.get(new+t['path']).json()==json.loads(Path(t['path']).read_text(encoding='utf8'))
     for y in (1924,1925,1926,1927,1928,1929,1930,1931,1933,1934,1935,1936):

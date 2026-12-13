@@ -2,6 +2,7 @@
 """Real disk-loaded candidate and baseline on separate HTTP origins; no response interception."""
 import json,os,traceback
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows, visible_candidate as lr02_visible, candidate as verify_lr02_candidate
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 BASE=os.environ.get('ATLAS_URL','http://127.0.0.1:8765/')
@@ -20,6 +21,9 @@ RESULTS=[]
 FAILURES=[]
 d=DELTAS[TARGET]
 F={'catalog':json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8')),'articles':{d['article_file']:json.loads(Path(d['article_file']).read_text(encoding='utf-8'))}}
+RAW_CATALOG=F['catalog']
+assert RAW_CATALOG==verify_lr02_candidate()
+F['catalog']=restore_lr02_catalog(RAW_CATALOG)
 # Exact separately fixed Lisbon increment; original baselines never contained it.
 import hashlib
 _lisbon_raw=Path('.github/qa/editor129-lisbon-evidence.json').read_bytes()
@@ -344,12 +348,12 @@ def run(browser,touch):
         assert 'LR01' in old_frames[1832] and {'LR04-MADRAS','LR04-CALCUTTA'}<=set(old_frames[1860])
         current='actual candidate HTTP files'
         active_base=BASE
-        for path,expected in [('data/long-running-routes.json',F['catalog']),*F['articles'].items()]:
+        for path,expected in [('data/long-running-routes.json',RAW_CATALOG),*F['articles'].items()]:
             response=ctx.request.get(BASE+path)
             assert response.status==200 and response.json()==expected,path
         load(1764)
         assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
-        actual=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+        actual=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
         cat={x['route']['id'] for x in actual}
         assert set(ROUTES)<=cat and OLD_IDS<=cat and not (ALL_IDS-PUBLISHED)&cat
         assert [x for x in actual if x['route']['id'] not in ROUTES]==old_catalog,'old public route catalog changed'
@@ -362,13 +366,21 @@ def run(browser,touch):
         load(1764)
         for y,expected in old_frames.items():
             jump(y);click('#showYearEventsOnly');actual=old_snapshot()
-            added=sorted(rid for rid,r in ROUTES.items() if y in r['valid_years'])
-            assert sorted(actual)==sorted(expected+added),(name,y,expected,added,actual)
+            added=sorted(rid for rid,r in ROUTES.items() if lr02_visible(r,y))
+            assert sorted(actual)==sorted(expected+added+(['LR02'] if 'LR02' in OLD_IDS and 1831<=y<=1836 else [])),(name,y,expected,added,actual)
         for old in LIVE['routes']:
             y=old['valid_years'][0];rid=old['id'];link=old['story_links'][0]
             load(y,'&route='+rid)
             p.wait_for_function("id=>atlasStoryBridge.selectedEventId()===id",arg=rid)
-            assert named_markup(rid)==old_markup[rid],('old named dossier changed',rid)
+            if rid=='LR02':
+                # The approved reader changed its heading/summary, never its frozen records.
+                archive=p.locator('#dossierBody details:has(> summary:text-is("跨年运输档案"))')
+                assert archive.count()==1
+                archive.locator('summary').tap() if touch else archive.locator('summary').click()
+                assert archive.locator('li').all_inner_texts()==[str(o['year'])+'年 · '+o['vessel']+' · '+o['locator']+' · '+o['source_id'] for o in old['observations']]
+                assert p.locator('#dossierBody h2').inner_text()=='孟买 → 中国南部沿海｜鸦片贸易'
+                assert p.locator('#dossierBody > p').all_inner_texts()==next(q for q in RAW_CATALOG['routes'] if q['id']=='LR02')['operating_periods'][0]['narrative'].split('\n\n')
+            else:assert named_markup(rid)==old_markup[rid],('old named dossier changed',rid)
             click(f'[data-long-route-id="{rid}"][data-long-route-story="{link["story_id"]}"][data-long-route-section="{link["section_id"]}"]')
             p.locator(f'.major-story-article[data-story-id="{link["story_id"]}"]').wait_for(state='visible')
             click('.major-story-header [data-story-return]')
@@ -378,7 +390,7 @@ def run(browser,touch):
             current='year '+str(y);jump(y)
             for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
                 click('#'+mode)
-                expected={rid for rid,r in ROUTES.items() if y in r['valid_years']}
+                expected={rid for rid,r in ROUTES.items() if lr02_visible(r,y)}
                 for attr in ('data-route-id','data-route-visual-id'):
                     actual=set(p.locator(f'#map [{attr}]').evaluate_all("(els,attr)=>els.map(e=>e.getAttribute(attr))",attr))&set(ROUTES)
                     assert actual==expected,(name,y,mode,attr,actual,expected)

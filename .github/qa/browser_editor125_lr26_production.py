@@ -2,6 +2,7 @@
 """Real HTTP browser: both directions, native mouse/touch, exact regional geometry and original catalog."""
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as lr02_catalog,restore_public_rows as lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor125-lr26-evidence.json').read_text(encoding='utf8'));routes=f['routes'];ids=f['route_ids'];sid=f['story_id']
@@ -175,7 +176,7 @@ with sync_playwright() as pw:
     p.wait_for_function("y=>atlasStoryBridge.currentYear()===y",arg=y)
     print('PASS EVENT ENTRY SCROLL ROUTE RETURN REFRESH',os.environ['ATLAS_DEVICE'],rid,ss,event,json.dumps(dict(before=original,returned=returned,refreshed=refreshed),ensure_ascii=False),flush=True)
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live=lr02_catalog(ctx.request.get(new+f['catalog_path']).json())
     assert len(oldcat['routes'])==98 and len(live['routes'])==101
     assert len(oldcat['sources'])==297 and len(live['sources'])==301
     assert live['routes']==oldcat['routes']+routes
@@ -191,7 +192,7 @@ with sync_playwright() as pw:
     for name in ('data/stories/serial/index.json','data/stories/serial/chronology-1850-1859.json','data/stories/serial/chronology-1860-1869.json'):
       assert ctx.request.get(base+name).json()==ctx.request.get(new+name).json()
     load(base,1861);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1861);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1861);after=lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     assert [q for q in after if q['route']['id'] not in ids]==before
     assert [q['route'] for q in after if q['route']['id'] in ids]==routes

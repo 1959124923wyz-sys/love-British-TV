@@ -193,16 +193,20 @@ function syncMobileEventsButton(){
  button.textContent=open?'✕ 关闭事件':'☰ 事件';
 }
 syncMobileEventsButton();
-let panelResizeTimer=null;
-function syncPanels(){
+let panelResizeTimer=null,panelResizePreserveCenter=false;
+function finishPanelResize(){
+ if(panelResizeTimer!==null){clearTimeout(panelResizeTimer);panelResizeTimer=null;}
+ const preserveCenter=panelResizePreserveCenter;
+ panelResizePreserveCenter=false;
+ map.invalidateSize({pan:preserveCenter});
+}
+function syncPanels(preserveCenter=false){
  if(panelResizeTimer!==null)clearTimeout(panelResizeTimer);
- panelResizeTimer=setTimeout(()=>{panelResizeTimer=null;map.invalidateSize({pan:false});},250);
+ panelResizePreserveCenter=preserveCenter;
+ panelResizeTimer=setTimeout(finishPanelResize,250);
 }
 workspace.addEventListener('transitionend',event=>{
- if(event.target===workspace&&event.propertyName==='grid-template-columns'){
-  if(panelResizeTimer!==null){clearTimeout(panelResizeTimer);panelResizeTimer=null;}
-  map.invalidateSize({pan:false});
- }
+ if(event.target===workspace&&event.propertyName==='grid-template-columns')finishPanelResize();
 });
 function openPanel(which,preserveReading=false){
  cancelEventListClick();
@@ -314,7 +318,7 @@ let activeClusterKey=null,expandedPinned=false,clusterCloseTimer=null;
 let focusedEventId=null,focusRequestToken=0;
 // Independent approved recurring corridors; no test switch or fallback geometry.
 let longRoutes=[];
-const longRouteAt=(id,y)=>longRoutes.find(r=>r.id===id&&window.AtlasLongRoutes?.exactYear(r,y))||null;
+const longRouteAt=(id,y)=>window.AtlasLongRoutes?.routeAt(longRoutes.find(r=>r.id===id),y)||null;
 const longRouteById=id=>longRoutes.find(r=>r.id===id)||null;
 // Invalidate deferred pan and its settling callback before another user action.
 function cancelMapFocus(redraw=false,stopMotion=true){
@@ -383,30 +387,54 @@ function focusKeyboardDossier(){
  body.scrollTop=0;
  heading.focus({preventScroll:true});
 }
+// Only LR02 has an approved macro-history reader treatment.
+const isLR02Period=r=>r?.id==='LR02'&&!!r.operating_periods;
+const LR02_READER_TITLE='孟买 → 中国南部沿海｜鸦片贸易',LR02_READER_STAGE='19世纪30年代 · 战前扩张';
+const routeReaderTitle=r=>isLR02Period(r)?LR02_READER_TITLE:readerCopy.routeTitle(r.name,r.id);
+const routeReaderDate=r=>isLR02Period(r)?LR02_READER_STAGE:readerCopy.routeDateLabel(r.date_label||'持续状态');
+function periodRouteStatus(item,y){
+ const recorded=window.AtlasLongRoutes.exactYear(item,y);
+ return y+'年 · '+(recorded?'有同期运输记录':item._operating_period?'经营期内，无该年单独记录；数量及船次未核定。':'经营时期待复核');
+}
+function periodRouteDetails(item,recurring){
+ if(!recurring)return '';
+ if(!item.operating_periods)return '';
+ const y=year;
+ const original=longRouteById(item.id);
+ const periodText=item.operating_periods.map(q=>q.start_year+'—'+q.end_year+'年'+(q.boundary_precision==='approximate'?'（约期）':'')+' · '+q.boundary_note+' · '+q.locator+' · '+q.source_ids.join('、')).join('；');
+ const records=original.annual_records||original.observations||[];
+ const rows=records.map(o=>'<li>'+escapeHTML(o.year+'年 · '+(o.vessel||(o.kind==='trade_confirmed'?o.unit:o.value+(o.kind==='port_arrivals'?'条到港记录':' '+o.unit)))+' · '+o.locator+' · '+o.source_id)+'</li>').join('');
+ const periodSources=item.operating_periods.flatMap(q=>q.source_ids).filter((id,i,a)=>a.indexOf(id)===i).map(id=>({id,source:sourcesById.get(id)})).filter(v=>v.source);
+ const sourceNotes=periodSources.map(({id,source})=>'<li>'+escapeHTML(id+' · '+source.title+' · '+source.access)+'</li>').join('');
+ const status='<p'+(isLR02Period(item)?' data-lr02-year-status="1"':'')+'>'+escapeHTML(periodRouteStatus(item,y))+'</p>';
+ return (isLR02Period(item)?'':status)+
+  '<details class="source-details"><summary>跨年运输档案</summary><div class="research-body">'+(isLR02Period(item)?status:'')+'<p>有记录的年份：'+escapeHTML(original.valid_years.join('、'))+'</p><p>'+escapeHTML(original.note)+'</p><ul>'+rows+'</ul></div></details>'+
+  '<details class="source-details"><summary>经营时期与考证</summary><div class="research-body"><p>'+escapeHTML(periodText)+'</p><p>'+escapeHTML(original.exploitation_mechanism)+'</p><p>'+escapeHTML(original.endpoint_labels.join(' → '))+'</p><ul>'+sourceNotes+'</ul></div></details>';
+}
 function openDossier(item,typ){
  if(!item)return;
  stopPlay();cancelMapFocus(true);
  const candidate=typ==='candidate',route=typ==='route',place=typ==='place';
  selected=item.id;
- selectedItemYear=(typ==='event'||typ==='route')&&Number.isFinite(Number(item.year))?Number(item.year):null;
- const date=place?'历史政治关系':candidate?'1497年':route?readerCopy.routeDateLabel(item.date_label||item.year+'年'):item.date_label;
+ selectedItemYear=typ==='route'&&item.operating_periods?year:(typ==='event'||typ==='route')&&Number.isFinite(Number(item.year))?Number(item.year):null;
+ const date=place?'历史政治关系':candidate?'1497年':route?(isLR02Period(item)?LR02_READER_STAGE:item._operating_period?item._operating_period.start_year+'—'+item._operating_period.end_year+'年（经营时期）':readerCopy.routeDateLabel(item.date_label||item.year+'年')):item.date_label;
  const caption=place?'地理与政治':candidate?'候选登陆地点':route?(item.route_scope==='long-running'?'长期殖民航线':({land:'陆路',river:'水路'}[item.travel_mode]||'航海')):(item.category==='political'&&Number(item.year)>=1800?'政治与行政':categoryName[item.category]||'历史事件');
  const description=candidate?item.note:item.description;
- const fullTitle=route?readerCopy.routeTitle(item.name,item.id):readerCopy.publicTitle(item.name);
+ const fullTitle=route?routeReaderTitle(item):readerCopy.publicTitle(item.name);
  const displayTitle=route?fullTitle:conciseEventTitle(item);
  const displayDescription=route?readerCopy.routeNarrative(item):readerCopy.clean(description);
  const storyChild=typ==='event'&&Boolean(window.HistoryStories?.isLinkedEvent?.(item,typ)); const representativeNote='';
  const showEventSources=!storyChild||item.year>=1800||item.show_dossier_sources===true;
  const recurring=item.route_scope==='long-running'&&longRouteById(item.id);
  const corridor=recurring&&item.geometry_status==='continuous_inferred_trade_corridor';
- const recurringDetails=recurring?(corridor?'':'<p>实证年份：'+escapeHTML(item.valid_years.join('、'))+'</p><p>'+escapeHTML(item.endpoint_labels.join(' → '))+'</p>')+'<p>'+escapeHTML(item.exploitation_mechanism)+'</p>'+(item.evidence_kind==='annual_directional_records'?'<details class="source-details"><summary>同期记录</summary><div class="research-body"><ul>'+item.annual_records.map(o=>'<li>'+escapeHTML(o.year+'年 · '+(o.kind==='trade_confirmed'?o.unit:o.value+(o.kind==='port_arrivals'?'条到港记录':' '+o.unit))+' · '+readerCopy.routeLocator(o.locator)+' · '+o.source_id)+'</li>').join('')+'</ul></div></details>':'<details class="source-details"><summary>跨年多船记录</summary><div class="research-body"><ul>'+item.observations.map(o=>'<li>'+escapeHTML(o.year+'年 · '+o.vessel+' · '+readerCopy.routeLocator(o.locator)+' · '+o.source_id)+'</li>').join('')+'</ul></div></details>'):'';
+ const recurringDetails=recurring&&!item.operating_periods?(corridor?'':'<p>实证年份：'+escapeHTML(item.valid_years.join('、'))+'</p><p>'+escapeHTML(item.endpoint_labels.join(' → '))+'</p>')+'<p>'+escapeHTML(item.exploitation_mechanism)+'</p>'+(item.evidence_kind==='annual_directional_records'?'<details class="source-details"><summary>同期记录</summary><div class="research-body"><ul>'+item.annual_records.map(o=>'<li>'+escapeHTML(o.year+'年 · '+(o.kind==='trade_confirmed'?o.unit:o.value+(o.kind==='port_arrivals'?'条到港记录':' '+o.unit))+' · '+readerCopy.routeLocator(o.locator)+' · '+o.source_id)+'</li>').join('')+'</ul></div></details>':'<details class="source-details"><summary>跨年多船记录</summary><div class="research-body"><ul>'+item.observations.map(o=>'<li>'+escapeHTML(o.year+'年 · '+o.vessel+' · '+readerCopy.routeLocator(o.locator)+' · '+o.source_id)+'</li>').join('')+'</ul></div></details>'):'';
  const locateAction=typ==='event'?
    '<div class="dossier-map-action"><button type="button" data-locate-event="'+escapeHTML(item.id)+'">在地图上定位</button>'+
    '<small data-locate-note hidden></small></div>':'';
- $('dossierBody').innerHTML='<div class="dossier-kicker">'+escapeHTML(caption)+' · '+escapeHTML(date)+'</div><h2>'+escapeHTML(displayTitle)+'</h2>'+
+ $('dossierBody').innerHTML='<div class="dossier-kicker">'+(route&&isLR02Period(item)?escapeHTML(date):escapeHTML(caption)+' · '+escapeHTML(date))+'</div><h2>'+escapeHTML(displayTitle)+'</h2>'+
   (displayTitle!==fullTitle?'<details class="atlas-complete-title"><summary>完整事件名称</summary><p>'+escapeHTML(fullTitle)+'</p></details>':'')+
-  (displayDescription?'<p>'+escapeHTML(displayDescription)+'</p>':'')+representativeNote+
-  recurringDetails+((route&&item.story_entry_event_id&&window.atlasStoryBridge?.eventById(item.story_entry_event_id))?window.HistoryStories?.eventLinkMarkup?.(window.atlasStoryBridge.eventById(item.story_entry_event_id),'event')||'':window.HistoryStories?.eventLinkMarkup?.(item,typ)||'')+(window.HistoryStories?.longRouteDossierMarkup?.(item,typ)||'')+locateAction+
+  (route&&item._operating_period?item._operating_period.narrative.split(/\n\s*\n/).map(t=>'<p>'+escapeHTML(t)+'</p>').join(''):(displayDescription?'<p>'+escapeHTML(displayDescription)+'</p>':''))+representativeNote+
+  recurringDetails+periodRouteDetails(item,recurring)+((route&&item.story_entry_event_id&&window.atlasStoryBridge?.eventById(item.story_entry_event_id))?window.HistoryStories?.eventLinkMarkup?.(window.atlasStoryBridge.eventById(item.story_entry_event_id),'event')||'':window.HistoryStories?.eventLinkMarkup?.(item,typ)||'')+(window.HistoryStories?.longRouteDossierMarkup?.(item,typ)||'')+locateAction+
   (showEventSources?listSources(item.source_ids,item):'');
  openPanel('dossier',true);
  window.HistoryStories?.onEventOpened?.(item,typ);
@@ -529,12 +557,11 @@ function openTerritoryDossier(feature,kind='historic'){
 function openCollection(items,title){
  if(!items.length)return;
  const choices=items.slice().sort((a,b)=>Number(b.item.significance?.level||1)-Number(a.item.significance?.level||1)||Number(a.item.year||0)-Number(b.item.year||0));
- $('dossierBody').innerHTML='<div class="dossier-kicker">同一地区的历史记录</div><h2>'+escapeHTML(title||'附近事件')+'</h2><div class="cluster-list">'+choices.map((x,i)=>'<button type="button" class="cluster-entry" data-record="'+i+'"'+(x.type==='route'?' data-route-choice="'+escapeHTML(x.item.id)+'"':'')+'><span class="cluster-entry-icon">'+svgIcon(x.item,'atlas-list-icon')+'</span><span><small>'+escapeHTML(x.type==='route'?readerCopy.routeDateLabel(x.item.date_label||'持续状态'):(x.item.date_label||'持续状态'))+'</small><strong>'+escapeHTML(x.type==='route'?readerCopy.routeTitle(x.item.name,x.item.id):conciseEventTitle(x.item))+'</strong></span><span class="cluster-entry-arrow">›</span></button>').join('')+'</div>';
+ $('dossierBody').innerHTML='<div class="dossier-kicker">同一地区的历史记录</div><h2>'+escapeHTML(title||'附近事件')+'</h2><div class="cluster-list">'+choices.map((x,i)=>'<button type="button" class="cluster-entry" data-record="'+i+'"'+(x.type==='route'?' data-route-choice="'+escapeHTML(x.item.id)+'"':'')+'><span class="cluster-entry-icon">'+svgIcon(x.item,'atlas-list-icon')+'</span><span><small>'+escapeHTML(x.type==='route'?routeReaderDate(x.item):(x.item.date_label||'持续状态'))+'</small><strong>'+escapeHTML(x.type==='route'?routeReaderTitle(x.item):conciseEventTitle(x.item))+'</strong></span><span class="cluster-entry-arrow">›</span></button>').join('')+'</div>';
  openPanel('dossier');
  $('dossierBody').querySelectorAll('.cluster-entry').forEach(btn=>btn.addEventListener('click',()=>{const x=choices[Number(btn.dataset.record)];openDossier(x.item,x.type)}));
 }
-function resetDossier(){
- const event=arguments[0];
+function resetDossier(event,preserveCenter=false){
  const keyboard=!isCompactMap()&&event?.detail===0;
  const prior=selected||keyboardEventListOrigin;
  keyboardEventListOrigin=null;
@@ -543,7 +570,7 @@ function resetDossier(){
  document.querySelectorAll('.event-item').forEach(n=>n.classList.remove('selected'));
  workspace.classList.add('dossier-collapsed');
  if(!isCompactMap())workspace.classList.remove('sidebar-collapsed');
- syncMobileEventsButton();syncPanels();if(atlas)renderPoints();
+ syncMobileEventsButton();syncPanels(preserveCenter);if(atlas)renderPoints();
  if(keyboard){
   const rows=Array.from($('eventList').querySelectorAll('[data-eid]'));
   const target=rows.find(n=>n.dataset.eid===prior)||rows[0]||
@@ -794,9 +821,9 @@ function publicMapRoutesAtYear(atYear,dataset,mode){
  const routes=(atYear>=1600?seventeenthRoutesForWindow(atYear,mode):(dataset?.routes||[])).filter(r=>!(drakeCircumnavigation&&
   atYear>=1577&&atYear<=1580&&drakeCircumnavigation.duplicate_old_route_ids.includes(r.id)));
  if(drakeCircumnavigation&&atYear>=1577&&atYear<=1580)routes.push(...drakeCircumnavigation.routes);
- // Recurring routes are explicitly observed years, never the rolling event window.
- routes.push(...longRoutes.filter(r=>window.AtlasLongRoutes.exactYear(r,atYear)));
- return routes.filter(r=>Array.isArray(r.coords)&&r.coords.length>=2&&(atYear>=1600||
+ // Recurring visibility is independent of the rolling event window and factual years.
+ routes.push(...longRoutes.map(r=>window.AtlasLongRoutes.routeAt(r,atYear)).filter(Boolean));
+ return routes.filter(r=>Array.isArray(r.coords)&&r.coords.length>=2&&(r.route_scope==='long-running'?window.AtlasLongRoutes.visibleYear(r,atYear):atYear>=1600||
   (occurredByYear(r,atYear)&&(!Array.isArray(r.valid_years)||r.valid_years.includes(atYear)))));
 }
 function routeAuditCatalog(){
@@ -952,7 +979,7 @@ function renderPoints(){
   const hitLine=L.polyline(routeGeometry,{renderer:voyageRenderer,pane:'voyagePane',smoothFactor:routeSmooth,
    color:baseColor,weight:22,opacity:.025,interactive:true,bubblingMouseEvents:false,
    className:'atlas-voyage-hit'})
-   .bindTooltip(hoverCard(r.route_scope==='long-running'?(year+'年 · '+readerCopy.routeTitle(r.name,r.id)):year>=1600?(Number(r.start_year??r.year)+'年 · '+readerCopy.routeTitle(r.name,r.id)):readerCopy.routeTitle(r.name,r.id),readerCopy.routeNarrative(r),null,true),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]})
+   .bindTooltip(hoverCard(isLR02Period(r)?routeReaderTitle(r):r.route_scope==='long-running'?(year+'年 · '+readerCopy.routeTitle(r.name,r.id)):year>=1600?(Number(r.start_year??r.year)+'年 · '+readerCopy.routeTitle(r.name,r.id)):readerCopy.routeTitle(r.name,r.id),isLR02Period(r)?LR02_READER_STAGE:readerCopy.routeNarrative(r),null,true),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]})
    .on('mouseover',()=>line.setStyle({weight:coastal?5.6:schematic?3.2:4}))
    .on('mouseout',()=>line.setStyle({weight:style.weight}))
    .on('click',e=>{
@@ -964,7 +991,8 @@ function renderPoints(){
      // selection on the non-overlapping portions unchanged.
      const pair=[
       ['ch9-Essex-1574-Tyrone-Lifford','uls1574-essex-tyrone-lifford-scorch-direction'],
-      ['ch9-Essex-1575-Carrick-Rathlin','uls1575-drake-carrickfergus-rathlin-assault']
+      ['ch9-Essex-1575-Carrick-Rathlin','uls1575-drake-carrickfergus-rathlin-assault'],
+      ['LR01','LR02']
      ].find(ids=>ids.includes(r.id));
      const otherId=pair?.find(id=>id!==r.id);
      const other=otherId&&routeHits.get(otherId)?.getElement();
@@ -989,8 +1017,24 @@ function renderPoints(){
    ends.forEach((position,i)=>{
     const cue=L.circleMarker(position,{renderer:voyageRenderer,pane:'voyagePane',radius:5,color:baseColor,weight:1.5,opacity:.92,fill:true,fillColor:baseColor,fillOpacity:.16,bubblingMouseEvents:false,interactive:true});
     cue.on('add',()=>{const el=cue.getElement();el?.setAttribute('data-long-route-endpoint',r.id);el?.setAttribute('data-endpoint-index',String(i));});
-    cue.bindTooltip(hoverCard(r.endpoint_labels[i]+' · '+readerCopy.routeTitle(r.name,r.id),'长期殖民航线',null,true),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]});
-    cue.on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);openDossier(r,'route');});
+    cue.bindTooltip(hoverCard(r.endpoint_labels[i]+' · '+routeReaderTitle(r),isLR02Period(r)?LR02_READER_STAGE:'长期殖民航线',null,true),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]});
+    cue.on('click',e=>{
+     if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);
+     // LR01's registered regional coordinate differs by .25°, but its original
+     // drawn eastern segment endpoint is identical to LR02's. Do not move either
+     // geometry: reuse the existing overlap collection only at a coincident cue.
+     if(r.id==='LR01'||r.id==='LR02'){
+      const alternate=mapRoutes.find(q=>q.id===(r.id==='LR01'?'LR02':'LR01'));
+      if(alternate){
+       const alternateEnds=[alternate.segments[0][0],alternate.segments.at(-1).at(-1)];
+       if(alternateEnds.some(q=>q[0]===position[0]&&q[1]===position[1])){
+        stopPlay();cancelMapFocus(true);selected='';selectedItemYear=null;
+        openCollection([r,alternate].map(item=>({item,type:'route'})),'重叠路线 · 选择历史档案');return;
+       }
+      }
+     }
+     openDossier(r,'route');
+    });
     cue.addTo(groups.routes);
    });
   }
@@ -2721,10 +2765,14 @@ function setYear(v){
   $('jumpYear').value=year;$('yearRange').value=year;
   timelineStatus(next+'年的事件暂未加载，地图仍显示'+year+'年。');return false;
  }
+ // Only the reviewed LR02 period may retain its archive while the year changes.
+ // Its narrative, cross-year rows and geometry are fixed; update only the dated
+ // status in the existing open/closed details, without resetting reader scroll.
+ const lr02YearChange=next!==year&&selected==='LR02'&&isLR02Period(longRouteById(selected));
+ const retainedLR02=lr02YearChange?longRouteAt('LR02',next):null;
  if(next!==year){cancelMapFocus();window.HistoryStories?.onYearChanged?.();
-  // A new timeline frame invalidates the dated route dossier/share; it can
-  // be selected anew only when that year is itself evidenced.
-  if(longRouteById(selected))resetDossier();
+  if(retainedLR02)selectedItemYear=next;
+  else if(longRouteById(selected))resetDossier(undefined,lr02YearChange);
  }
  const zoomCap=next>=1700?streetZoom:regionalZoom;
  if(map.getMaxZoom()!==zoomCap)map.setMaxZoom(zoomCap);
@@ -2738,6 +2786,13 @@ function setYear(v){
   }
   if(atlas&&chosen!==atlas)$('showFullChapterArchive').checked=false;
   year=next;atlas=chosen;
+  if(lr02YearChange){
+   if(retainedLR02){
+    const status=$('dossierBody').querySelector('[data-lr02-year-status]');
+    if(status)status.textContent=periodRouteStatus(retainedLR02,year);
+   }
+   window.HistoryStories?.onLR02YearChanged?.(retainedLR02);
+  }
   updateDossierMapAction();
   $('bigYear').textContent=year;$('timeYear').textContent=year;
   const decadeTotal=atlas.events.length;
@@ -2791,6 +2846,7 @@ function setYear(v){
  if(atlas&&chosen!==atlas)$('showFullChapterArchive').checked=false;
  const changedYear=year!==next;
  year=next;atlas=chosen;
+ if(lr02YearChange)window.HistoryStories?.onLR02YearChanged?.(null);
  updateDossierMapAction();
  $('bigYear').textContent=year;$('timeYear').textContent=year;
  const first=year<1500,second=year>=1500&&year<1510,third=year>=1510&&year<1520,fourth=year>=1520&&year<1530,fifth=year>=1530&&year<1540,sixth=year>=1540&&year<1550,seventh=year>=1550&&year<1560,eighth=year>=1560&&year<1570,ninth=year>=1570&&year<1580,tenth=year>=1580&&year<1590,eleventh=year>=1590;
@@ -5452,7 +5508,7 @@ async function boot(){
   }
   await loadKingdomBoundaries();
   workspace.dataset.atlasReady='true';
-  // Route-only refresh is subject to the same exact-year catalog as the map.
+  // Route-only refresh uses the same operating-period eligibility as the map.
   if(!reviewParams.has('story')&&reviewParams.getAll('route').length===1&&reviewParams.getAll('year').length===1&&year===initialYear&&longRouteAt(reviewParams.get('route'),year))focusLongRoute(reviewParams.get('route'),year);
  }catch(e){
   $('eventList').innerHTML='<div class="loading">无法读取历史资料，请刷新页面或查看 GitHub 原始数据。</div>';
@@ -5635,7 +5691,7 @@ window.atlasStoryBridge={
  activeEventWindow:()=>year>=1600?{
   from:seventeenthEventWindowStart(year),to:year,mode:eventWindowMode17c,
   ids:seventeenthEventsForWindow(year).map(e=>e.id),
-  routeIds:seventeenthRoutesForWindow(year).map(r=>r.id).concat(longRoutes.filter(r=>window.AtlasLongRoutes.exactYear(r,year)).map(r=>r.id))
+  routeIds:seventeenthRoutesForWindow(year).map(r=>r.id).concat(longRoutes.filter(r=>window.AtlasLongRoutes.visibleYear(r,year)).map(r=>r.id))
  }:null,
  activeFocusId:()=>focusedEventId,
  selectedEventId:()=>selected,

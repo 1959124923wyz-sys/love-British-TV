@@ -2,6 +2,7 @@
 """Real HTTP production candidate and unchanged baseline; physical SVG click/tap, no interception."""
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor138-nauru-evidence.json').read_text(encoding='utf8'));r=f['route'];rid=r['id'];d=f['deltas'];pts=r['segments'][0]
@@ -59,11 +60,11 @@ with sync_playwright() as pw:
     click('.major-story-header [data-story-return]');selected(rid,y)
  try:
     load(base,1925);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1925);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1925);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     from nauru_browser_expectations import checked_public_rows
     from south_phosphate_browser_expectations import checked_public_rows as south_rows
-    cat=ctx.request.get(new+'data/long-running-routes.json').json()
+    cat=restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json())
     south_ids=south_rows(after,cat)
     assert checked_public_rows(after,cat)=={rid}|south_ids
     from banaba_browser_expectations import checked_public_rows as banaba_rows

@@ -1,0 +1,125 @@
+name: Editor149 942 LR02 real map relay
+on:
+  push:
+    branches: ['editor149/942-lr02-relay']
+  pull_request:
+    branches: [main]
+    paths: ['.github/qa/browser_editor149_lr02_period.py', '.github/qa/browser_editor149_legacy_card_compare.py', '.github/qa/browser_editor132_bombay_production.py', '.github/qa/test_editor132_bombay_production.cjs', '.github/qa/test_editor128_ryan_scope.cjs', '.github/qa/editor149-lr02-period-increment.json', '.github/qa/editor130-942-periods.cjs', '.github/workflows/editor149-942-lr02.yml', 'app.js', 'scripts/lr02_1831_1838_relay_expectations.cjs', 'scripts/bombay_release_expectations.cjs', 'scripts/australia_phosphate_release_expectations.cjs', 'scripts/ryan_markets_release_expectations.cjs', 'scripts/test_historical_routes_batch05.cjs', 'scripts/lr26_indigo_release_expectations.cjs', '.github/qa/test_editor149_exact_inverse.cjs', 'index.html', 'js/history-stories.js', 'data/long-running-routes.json']
+permissions:
+  contents: read
+jobs:
+  exact-period-regression:
+    if: github.event_name == 'push' || github.head_ref == 'editor149/942-lr02-relay'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          git rev-parse HEAD
+          node --check app.js
+          node --check scripts/lr02_1831_1838_relay_expectations.cjs
+          node --check scripts/bombay_release_expectations.cjs
+          node --check scripts/australia_phosphate_release_expectations.cjs
+          node --check scripts/ryan_markets_release_expectations.cjs
+          result=0
+          node .github/qa/editor130-942-periods.cjs || result=1
+          node .github/qa/test_editor149_exact_inverse.cjs || result=1
+          node .github/qa/test_editor132_bombay_production.cjs || result=1
+          node scripts/test_historical_routes_batch05.cjs || result=1
+          node .github/qa/test_editor128_ryan_scope.cjs || result=1
+          node .github/qa/test_editor128_ryan_markets_production.cjs || result=1
+          node .github/qa/test_editor123_lr02_production.cjs || result=1
+          node .github/qa/test_editor138_australia_phosphate_production.cjs || result=1
+          python3 -m py_compile scripts/editor149_lr02_period_expectations.py scripts/editor148_fixed_calendar.py scripts/browser_public_route_release_gate.py .github/qa/browser_lr01_joint.py .github/qa/browser_editor123_lr02_production.py || result=1
+          python3 -c 'from scripts.editor149_lr02_period_expectations import verify_live; print("Python exact catalog",len(verify_live()["routes"]))' || result=1
+          exit "$result"
+  actual-map:
+    if: github.event_name == 'push' || github.head_ref == 'editor149/942-lr02-relay'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+      ATLAS_URL: http://127.0.0.1:8765/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install --quiet playwright==1.51.0
+          python -m playwright install chromium
+          # Probe the runner's existing libraries; only install missing dependencies.
+          # If necessary disable the unrelated Microsoft feed that returned 403,
+          # not Ubuntu APT signature verification.
+          if ! python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(headless=True); b.close(); p.stop()'; then
+            sudo python3 - <<'PY'
+          from pathlib import Path
+          import re
+          target='https://packages.microsoft.com/ubuntu/24.04/prod'
+          for f in Path('/etc/apt/sources.list.d').iterdir():
+              if f.suffix not in ('.list','.sources') or not f.is_file(): continue
+              s=f.read_text()
+              if target not in s: continue
+              if f.suffix=='.list':
+                  t='\n'.join('# '+line if target in line and not line.lstrip().startswith('#') else line for line in s.split('\n'))
+              else:
+                  blocks=s.split('\n\n')
+                  for i,b in enumerate(blocks):
+                      if target in b:
+                          assert not re.search(r'https?://(?!packages\.microsoft\.com)',b),f
+                          blocks[i]=re.sub(r'^Enabled:.*$', 'Enabled: no', b, flags=re.M) if re.search(r'^Enabled:',b,re.M) else b.rstrip()+'\nEnabled: no'
+                  t='\n\n'.join(blocks)
+              if t!=s: f.write_text(t); print('Disabled only Microsoft 403 feed in',f)
+          PY
+            python -m playwright install-deps chromium
+            python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(headless=True); b.close(); p.stop()'
+          fi
+      - name: Real production reader (no intercept)
+        run: |
+          mkdir -p browser-smoke-results
+          git rev-parse HEAD | tee browser-smoke-results/editor149-sha.txt
+          for sha in 280894afc2854e0ca26bb39dd7b6119c6eed6cb8 87b3bd71aa8c2d2b0338b211459690ad3885907b; do
+            git cat-file -e "$sha^{commit}" || git fetch --no-tags origin "$sha"
+            git cat-file -e "$sha^{commit}"
+          done
+          git worktree add --detach /tmp/mauritius-baseline 280894afc2854e0ca26bb39dd7b6119c6eed6cb8
+          git worktree add --detach /tmp/legacy-card-baseline 87b3bd71aa8c2d2b0338b211459690ad3885907b
+          test "$(git -C /tmp/mauritius-baseline rev-parse HEAD)" = 280894afc2854e0ca26bb39dd7b6119c6eed6cb8
+          test "$(git -C /tmp/legacy-card-baseline rev-parse HEAD)" = 87b3bd71aa8c2d2b0338b211459690ad3885907b
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$PWD" >browser-smoke-results/editor149-server.log 2>&1 &
+          candidate=$!
+          python -m http.server 8766 --bind 127.0.0.1 --directory /tmp/mauritius-baseline >browser-smoke-results/editor132-baseline.log 2>&1 &
+          mauritius=$!
+          python -m http.server 8767 --bind 127.0.0.1 --directory /tmp/legacy-card-baseline >browser-smoke-results/editor149-original.log 2>&1 &
+          original=$!
+          trap 'kill "$candidate" "$mauritius" "$original" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8765/index.html >/dev/null && curl -fsS http://127.0.0.1:8766/index.html >/dev/null && curl -fsS http://127.0.0.1:8767/index.html >/dev/null; then break; fi
+            if ! kill -0 "$candidate" || ! kill -0 "$mauritius" || ! kill -0 "$original"; then cat browser-smoke-results/editor149-server.log browser-smoke-results/editor132-baseline.log browser-smoke-results/editor149-original.log; exit 1; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8765/data/long-running-routes.json >/dev/null
+          set -o pipefail
+          result=0
+          python -u .github/qa/browser_editor149_lr02_period.py 2>&1 | tee browser-smoke-results/editor149-browser.log || result=1
+          ATLAS_BASE_URL=http://127.0.0.1:8767/ ATLAS_NEW_URL=http://127.0.0.1:8765/ python -u .github/qa/browser_editor149_legacy_card_compare.py 2>&1 | tee browser-smoke-results/editor149-legacy-card.log || result=1
+          python -u .github/qa/browser_editor132_bombay_production.py 2>&1 | tee browser-smoke-results/editor132-bombay-browser.log || result=1
+          exit "$result"
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor149-lr02-${{ matrix.device }}-actual-map
+          path: browser-smoke-results/
+          if-no-files-found: warn

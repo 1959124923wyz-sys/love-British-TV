@@ -2,6 +2,7 @@
 """Production release candidate: actual static files, real native pointer events; no network interception."""
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor145-bombay-cotton-evidence.json').read_text(encoding='utf8'))
@@ -106,11 +107,11 @@ with sync_playwright() as pw:
     click('.major-story-header [data-story-return]');selected(rid,y)
  try:
     load(base,1863);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1863);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1863);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     from bengal_jute_browser_expectations import checked_public_rows as juterows,restore_catalog as juterestore
     import hbc_fur_browser_expectations as hbc
-    live_raw=ctx.request.get(new+f['catalog_path']).json()
+    live_raw=restore_lr02_catalog(ctx.request.get(new+f['catalog_path']).json())
     jid=juterows(after,live_raw)|hbc.checked_public_rows(after,live_raw)
     after=[x for x in after if x['route']['id'] not in jid]
     assert [x for x in after if x['route']['id'] not in ids]==before

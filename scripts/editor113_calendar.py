@@ -77,7 +77,8 @@ def expected_approved_route_calendar(baseline):
     keys=('desktop1780x1020-1764','touch390x844-1764')
     assert all(k in expected for k in keys), 'Missing audited 1764 snapshots'
     fixed=json.loads(subprocess.check_output(['git','show','f21ace17123b9d94864e117f8b7a69fc5d909a45:data/long-running-routes.json']))
-    live=json.loads(open('data/long-running-routes.json',encoding='utf-8').read())
+    from editor149_lr02_period_expectations import restore_catalog
+    live=restore_catalog(json.loads(open('data/long-running-routes.json',encoding='utf-8').read()))
     original=[r for r in fixed['routes'] if r['id']=='LR10']
     actual=[r for r in live['routes'] if r['id']=='LR10']
     assert len(original)==1 and actual==original

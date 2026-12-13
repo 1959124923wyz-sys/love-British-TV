@@ -2,6 +2,7 @@
 """Actual 93-route baseline and 95-route candidate, desktop mouse/simulated touch, no injected data."""
 import json,os,copy
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor138-australia-phosphate-evidence.json').read_text(encoding='utf8'))
@@ -98,7 +99,7 @@ with sync_playwright() as pw:
     print('PASS SAME VIEW DISTINCT NATIVE CLICKS',y,[r['id'] for r in rs],flush=True)
  try:
     from australia_phosphate_browser_expectations import restore_article,checked_public_rows
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live=restore_lr02_catalog(ctx.request.get(new+f['catalog_path']).json())
     import new_england_caribbean_browser_expectations as ne
     live_prior=ne.restore_catalog(live)
     assert len(oldcat['routes'])==93 and len(live_prior['routes'])==95
@@ -110,7 +111,7 @@ with sync_playwright() as pw:
       entry(base,r);assert p.locator(f'[data-long-route-jump="{r["id"]}"]').count()==0;return_event(r)
       entry(new,r);return_event(r)
     load(base,1929);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1929);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1929);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     ne_ids=ne.checked_public_rows(after,live)
     assert checked_public_rows(after,live)==ids|ne_ids

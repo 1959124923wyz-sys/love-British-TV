@@ -2,6 +2,7 @@
 """Real HTTP production candidate and unchanged baseline; physical SVG click/tap, no interception."""
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 from caribbean_browser_expectations import checked_public_rows,check_negative_controls
@@ -47,16 +48,16 @@ with sync_playwright() as pw:
  try:
     ids={r['id'] for r in f['routes']}
     load(base,1845);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1845);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1845);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     from joint_898_browser_expectations import checked_public_rows as joint_rows
-    all_new=joint_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    all_new=joint_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))
     from gambia_browser_expectations import checked_public_rows as gambia_rows
-    gambia_ids=gambia_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    gambia_ids=gambia_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))
     from ceylon_tea_browser_expectations import checked_public_rows as ceylon_rows
-    ceylon_ids=ceylon_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    ceylon_ids=ceylon_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))
     from barbados_sugar_browser_expectations import checked_public_rows as bb_rows
-    bb_ids=bb_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    bb_ids=bb_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))
     assert len(all_new-gambia_ids-ceylon_ids-bb_ids)==10 and (gambia_ids|ceylon_ids|bb_ids)<=all_new and ids<=all_new-gambia_ids-ceylon_ids-bb_ids
     assert [x for x in after if x['route']['id'] not in all_new]==before
     from australia_phosphate_browser_expectations import restore_article as restore_au, f as au
@@ -72,10 +73,10 @@ with sync_playwright() as pw:
     from grenada_browser_expectations import checked_public_rows as grenada_rows
     from south_phosphate_browser_expectations import checked_public_rows as south_rows
     prior_catalog=ctx.request.get(base+'data/long-running-routes.json').json()
-    current_catalog=ctx.request.get(new+'data/long-running-routes.json').json()
+    current_catalog=restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json())
     assert grenada_rows(before,prior_catalog)==grenada_rows(after,current_catalog)=={'LR75-SIERRA-LEONE-GRENADA','LR76-ST-HELENA-GRENADA'}
     assert south_rows(before,prior_catalog)==south_rows(after,current_catalog)=={'LR138-NAURU-LYTTELTON','LR138-NAURU-PORT-CHALMERS','LR138-BANABA-LYTTELTON'}
-    catalog=ctx.request.get(new+'data/long-running-routes.json').json()
+    catalog=restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json())
     observed=[x for x in after if x['route']['id'] in ids]
     (out/f'editor139-caribbean-{os.environ["ATLAS_DEVICE"]}-actual-catalog.json').write_text(json.dumps(observed,ensure_ascii=False,indent=2))
     print('ACTUAL PUBLIC ROWS',[(x['route']['id'],x['year'],x['mode']) for x in observed],flush=True)

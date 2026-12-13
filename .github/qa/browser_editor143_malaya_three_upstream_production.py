@@ -4,6 +4,7 @@ import json,os
 import malaya_three_upstream_browser_expectations as exact
 import australia_phosphate_browser_expectations as au
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor143-malaya-three-upstream-evidence.json').read_text(encoding='utf8'));routes=f['routes'];ids=f['route_ids'];sid=f['story_id']
@@ -148,7 +149,7 @@ with sync_playwright() as pw:
     p.wait_for_function("y=>atlasStoryBridge.currentYear()===y",arg=y)
     print('PASS EVENT ENTRY SCROLL ROUTE RETURN REFRESH',os.environ['ATLAS_DEVICE'],rid,ss,event,json.dumps(dict(before=original,returned=returned,refreshed=refreshed),ensure_ascii=False),flush=True)
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=ctx.request.get(new+f['catalog_path']).json();live=au.restore_catalog(live_raw)
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=restore_lr02_catalog(ctx.request.get(new+f['catalog_path']).json());live=au.restore_catalog(live_raw)
     assert len(oldcat['routes'])==90 and len(live['routes'])==93
     assert len(oldcat['sources'])==284 and len(live['sources'])==290
     assert exact.restore_catalog(live)==oldcat
@@ -156,7 +157,7 @@ with sync_playwright() as pw:
     assert exact.restore_article(article)==oldarticle
     active=[next(r for r in live['routes'] if r['id']==rid) for rid in f['preserved_ids']]+routes
     load(base,1927);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1927);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1927);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     au_ids=au.checked_public_rows(after,live_raw)
     assert exact.checked_public_rows(after,live_raw)==set(ids)|au_ids

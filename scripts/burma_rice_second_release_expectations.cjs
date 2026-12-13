@@ -10,6 +10,7 @@ function validateScopeIncrement(before,actualRaw,catalog){assert.equal(blobHash(
 const codePaths=[['app.js','original_app_blob','reviewed_app_blob'],['js/long-route-contract.js','original_contract_blob','reviewed_contract_blob'],['index.html','original_index_blob','reviewed_index_blob']];
 function prior(p){return cp.execFileSync('git',['show',f.baseline+':'+p],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024});}
 function restoreCode(p,raw){
+ raw=require('./lr02_1831_1838_relay_expectations.cjs').restoreReaderCode(p,raw);
  const spec=codePaths.find(x=>x[0]===p);assert(spec);
  const [_,oldKey,newKey]=spec;
  // A different input is not silently exempted; callers retain their old exact checks.
@@ -17,9 +18,11 @@ function restoreCode(p,raw){
  const before=prior(p);assert.equal(blobHash(before),f[oldKey]);return before;
 }
 function validateCode(){
- for(const [p,oldKey,newKey] of codePaths){const before=prior(p),live=read(p);assert.equal(blobHash(before),f[oldKey]);assert.equal(blobHash(live),f[newKey]);assert.equal(restoreCode(p,live),before);}
- const contract=read('js/long-route-contract.js'),html=read('index.html');
- for(const p of ['js/long-route-contract.js','app.js'])assert.equal(Array.from(html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi),m=>m[1]).filter(u=>u.split('?')[0]===p)[0],p==='app.js'?Array.from(prior('index.html').matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi),m=>m[1]).find(u=>u.split('?')[0]===p)+'-blob-'+blobHash(read(p)):p+'?v=blob-'+blobHash(read(p)));
+ const relay=require('./lr02_1831_1838_relay_expectations.cjs');
+ const raw=JSON.parse(read(f.catalog_path));if(raw.routes.some(r=>r.id==='LR02'&&r.operating_periods))relay.assertReaderCode();
+ for(const [p,oldKey,newKey] of codePaths){const before=prior(p),live=relay.restoreReaderCode(p,read(p));assert.equal(blobHash(before),f[oldKey]);assert.equal(blobHash(live),f[newKey]);assert.equal(restoreCode(p,live),before);}
+ const contract=relay.restoreReaderCode('js/long-route-contract.js',read('js/long-route-contract.js')),html=relay.restoreReaderCode('index.html',read('index.html'));
+ for(const p of ['js/long-route-contract.js','app.js'])assert.equal(Array.from(html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi),m=>m[1]).filter(u=>u.split('?')[0]===p)[0],p==='app.js'?Array.from(prior('index.html').matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi),m=>m[1]).find(u=>u.split('?')[0]===p)+'-blob-'+blobHash(relay.restoreReaderCode(p,read(p))):p+'?v=blob-'+blobHash(relay.restoreReaderCode(p,read(p))));
  assert(contract.includes("o.kind==='trade_imports'")&&contract.includes("o.kind==='trade_confirmed'"));
 }
 function checkScope(changed,baseline){require('./east_africa_trade_release_expectations.cjs').checkScope(changed,baseline);

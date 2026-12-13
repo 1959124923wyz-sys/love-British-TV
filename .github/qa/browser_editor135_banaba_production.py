@@ -2,6 +2,7 @@
 """Real HTTP production candidate and unchanged baseline; physical SVG click/tap, no interception."""
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor135-banaba-evidence.json').read_text(encoding='utf8'));r=f['route'];rid=r['id'];d=f['deltas'];pts=r['segments'][0]
@@ -96,20 +97,20 @@ with sync_playwright() as pw:
     click('.major-story-header [data-story-return]');selected(rid,y)
  try:
     load(base,1926);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1926);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1926);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     from banaba_browser_expectations import checked_public_rows
-    assert checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())=={rid}
+    assert checked_public_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))=={rid}
     from south_phosphate_browser_expectations import checked_public_rows as south_rows, restore_article, f as south
-    south_ids=south_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    south_ids=south_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))
     from grenada_browser_expectations import checked_public_rows as grenada_rows
-    grenada_ids=grenada_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    grenada_ids=grenada_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))
     from joint_898_browser_expectations import checked_public_rows as car_rows
-    car_ids=car_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())
+    car_ids=car_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))
     assert [x for x in after if x['route']['id'] not in ({rid}|south_ids|grenada_ids|car_ids)]==before
     from nauru_browser_expectations import checked_public_rows as nauru_rows, f as nau
     assert nauru_rows(before,ctx.request.get(base+'data/long-running-routes.json').json())=={nau['route']['id']}
-    assert nauru_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())=={nau['route']['id']}|south_ids
+    assert nauru_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))=={nau['route']['id']}|south_ids
     assert restore_article(ctx.request.get(new+nau['article_file']).json())==ctx.request.get(base+nau['article_file']).json()
     assert [x for x in before if x['route']['id']==oldid]==[x for x in after if x['route']['id']==oldid] and any(x['route']['id']==oldid for x in before)
     assert ctx.request.get(new+'data/historical-routes-batch05.json').json()==ctx.request.get(base+'data/historical-routes-batch05.json').json()

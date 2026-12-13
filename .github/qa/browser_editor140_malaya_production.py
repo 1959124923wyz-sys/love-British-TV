@@ -2,6 +2,7 @@
 """Real HTTP browser: both directions, native mouse/touch, exact regional geometry and original catalog."""
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor140-malaya-evidence.json').read_text(encoding='utf8'));routes=f['routes'];ids=f['route_ids'];sid=f['story_id']
@@ -181,12 +182,12 @@ with sync_playwright() as pw:
 
  try:
     load(base,1927);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1927);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1927);after=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     from malaya_browser_expectations import checked_public_rows
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
-    assert checked_public_rows(after,ctx.request.get(new+'data/long-running-routes.json').json())==set(ids)
+    assert checked_public_rows(after,restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json()))==set(ids)
     from joint_898_browser_expectations import checked_public_rows as joint_rows
-    live=ctx.request.get(new+'data/long-running-routes.json').json()
+    live=restore_lr02_catalog(ctx.request.get(new+'data/long-running-routes.json').json())
     all_new=joint_rows(after,live)
     from gambia_browser_expectations import checked_public_rows as gambia_rows
     gambia_ids=gambia_rows(after,live)

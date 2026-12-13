@@ -2,6 +2,7 @@
 """Real disk-loaded candidate and baseline on separate HTTP origins; no response interception."""
 import json,os,traceback
 from pathlib import Path
+from lr02_period_browser_compat import restore_catalog as restore_lr02_catalog, restore_public_rows as restore_lr02_public_rows, visible_candidate as lr02_visible, candidate as verify_lr02_candidate
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 BASE=os.environ.get('ATLAS_URL','http://127.0.0.1:8765/')
@@ -25,6 +26,9 @@ RESULTS=[]
 FAILURES=[]
 d=DELTAS[TARGET]
 F={'catalog':json.loads(Path('data/long-running-routes.json').read_text(encoding='utf-8')),'articles':{d['article_file']:json.loads(Path(d['article_file']).read_text(encoding='utf-8'))}}
+RAW_CATALOG=F['catalog']
+assert RAW_CATALOG==verify_lr02_candidate()
+F['catalog']=restore_lr02_catalog(RAW_CATALOG)
 # LR02 is a separately fixed increment absent from this historical baseline.
 LR02=json.loads(Path('.github/qa/editor123-lr02-fixed-evidence.json').read_text(encoding='utf-8'))
 lr02_rows=[r for r in F['catalog']['routes'] if r['id']=='LR02']
@@ -278,12 +282,12 @@ def run(browser,touch):
         (OUT/f'{PREFIX}-{name}-baseline-calendar.json').write_text(json.dumps(old_calendar,ensure_ascii=False,indent=2),encoding='utf-8')
         current='actual candidate HTTP files'
         active_base=BASE
-        for path,expected in [('data/long-running-routes.json',F['catalog']),*F['articles'].items()]:
+        for path,expected in [('data/long-running-routes.json',RAW_CATALOG),*F['articles'].items()]:
             response=ctx.request.get(BASE+path)
             assert response.status==200 and response.json()==expected,path
         load(1764)
         assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
-        actual=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+        actual=restore_lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
         cat={x['route']['id'] for x in actual}
         assert set(ROUTES)<=cat and OLD_IDS<=cat and not (ALL_IDS-PUBLISHED)&cat
         assert [x for x in actual if x['route']['id'] not in ROUTES]==old_catalog,'old public route catalog changed'
@@ -296,8 +300,8 @@ def run(browser,touch):
         load(1764)
         for y,expected in old_frames.items():
             jump(y);click('#showYearEventsOnly');actual=old_snapshot()
-            added=sorted(rid for rid,r in ROUTES.items() if y in r['valid_years'])
-            assert sorted(actual)==sorted(expected+added),(name,y,expected,added,actual)
+            added=sorted(rid for rid,r in ROUTES.items() if lr02_visible(r,y))
+            assert sorted(actual)==sorted(expected+added+(['LR02'] if 'LR02' in OLD_IDS and 1831<=y<=1836 else [])),(name,y,expected,added,actual)
         current='exact LR40 calendar delta'
         actual_calendar=calendar_frames()
         (OUT/f'{PREFIX}-{name}-candidate-calendar.json').write_text(json.dumps(actual_calendar,ensure_ascii=False,indent=2),encoding='utf-8')
@@ -316,7 +320,7 @@ def run(browser,touch):
         for key,old in old_calendar.items():
             year=int(key.split('-')[0])
             assert not SELECTED.intersection(old['routeIds']),(name,key,old)
-            added=[rid for rid,r in ROUTES.items() if year in r['valid_years']]
+            added=[rid for rid,r in ROUTES.items() if lr02_visible(r,year)]
             expected={**old,'routeIds':old['routeIds']+added}
             if T048_ACTIVE:
                 expected['rows']=expected_t048_rows(key,old['rows'])
@@ -346,7 +350,7 @@ def run(browser,touch):
             current='year '+str(y);jump(y)
             for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
                 click('#'+mode)
-                expected={rid for rid,r in ROUTES.items() if y in r['valid_years']}
+                expected={rid for rid,r in ROUTES.items() if lr02_visible(r,y)}
                 for attr in ('data-route-id','data-route-visual-id'):
                     actual=set(p.locator(f'#map [{attr}]').evaluate_all("(els,attr)=>els.map(e=>e.getAttribute(attr))",attr))&set(ROUTES)
                     assert actual==expected,(name,y,mode,attr,actual,expected)

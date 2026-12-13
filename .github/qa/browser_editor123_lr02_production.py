@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Real HTTP desktop mouse / desktop touch; no response interception."""
-import json,os
+import json,os,sys
 from pathlib import Path
+sys.path.insert(0,str(Path('scripts').resolve()))
+from editor149_lr02_period_expectations import verify_live,verify_public_row,expected_visible
 from playwright.sync_api import sync_playwright
 E=json.loads(Path('.github/qa/editor123-lr02-fixed-evidence.json').read_text(encoding='utf-8'))
 R=E['route']; S=R['story_links'][0]['story_id']; P=R['segments'][0]
@@ -108,13 +110,18 @@ with sync_playwright() as pw:
         added.update(checked_public_rows(cat,ctx.request.get('http://127.0.0.1:8765/data/long-running-routes.json').json()))
         assert old==[x for x in cat if x['route']['id'] not in added]
         assert sum(x['route']['id']=='LR02' for x in cat)==1
+        live=verify_live()
+        assert ctx.request.get('http://127.0.0.1:8765/data/long-running-routes.json').json()==live
+        approved=next(r for r in live['routes'] if r['id']=='LR02')
+        verify_public_row(cat)
+        assert approved['valid_years']==R['valid_years']==[1837,1838]
         assert p.evaluate("matchMedia('(pointer:coarse)').matches")==TOUCH
-        for y in (1836,1837,1838,1839,1840):
+        for y in range(1830,1841):
             load(y)
             for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
                 click('#'+mode)
                 for attr,n in [('data-route-id',1),('data-route-visual-id',1),('data-long-route-endpoint',2)]:
-                    assert p.locator(f'#map [{attr}="LR02"]').count()==n*int(y in (1837,1838)),(y,mode,attr)
+                    assert p.locator(f'#map [{attr}="LR02"]').count()==n*int(expected_visible(approved,y)),(y,mode,attr)
         for y in (1837,1838):
             load(y)
             for i in sorted({0,(len(P)-2)//2,len(P)-2}):hit(i,y)

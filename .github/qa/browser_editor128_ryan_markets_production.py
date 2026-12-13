@@ -3,6 +3,7 @@
 import json,os,copy
 import burma_rice_browser_expectations as burma
 from pathlib import Path
+from lr02_period_browser_compat import restore_public_rows as lr02_public_rows,restore_catalog as lr02_catalog
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor128-ryan-markets-evidence.json').read_text(encoding='utf8'))
@@ -70,7 +71,7 @@ with sync_playwright() as pw:
     if refresh:p.reload(wait_until='domcontentloaded');section()
     click('.major-story-header [data-story-return]');selected(rid,y)
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=ctx.request.get(new+f['catalog_path']).json();live=burma.restore_catalog(live_raw)
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=lr02_catalog(ctx.request.get(new+f['catalog_path']).json());live=burma.restore_catalog(live_raw)
     assert len(oldcat['routes'])==68 and len(live['routes'])==70
     assert live['routes']==oldcat['routes']+f['routes'] and live['sources']==oldcat['sources']+f['sources']
     oldstory=ctx.request.get(base+f['article_path']).json();story=ctx.request.get(new+f['article_path']).json()
@@ -84,7 +85,7 @@ with sync_playwright() as pw:
     entry(base);assert all(p.locator(f'[data-long-route-jump="{rid}"]').count()==0 for rid in ids)
     print('PASS BASE ORIGINAL STORY ENTRY',flush=True)
     load(base,1807);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
-    load(new,1807);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    load(new,1807);after=lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     burma_ids=burma.checked_public_rows(after,live_raw);after=[q for q in after if q['route']['id'] not in burma_ids]
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
     assert [q for q in after if q['route']['id'] not in ids]==before

@@ -2,6 +2,7 @@
 """Real HTTP production candidate and unchanged baseline; physical SVG click/tap, no interception."""
 import json,os
 from pathlib import Path
+from lr02_period_browser_compat import restore_public_rows as lr02_public_rows
 from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 f=json.loads(Path('.github/qa/editor131-mauritius-evidence.json').read_text(encoding='utf8'));r=f['route'];rid=r['id'];d=f['deltas'];pts=r['segments'][0]
@@ -56,7 +57,7 @@ with sync_playwright() as pw:
     before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1834)
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
-    after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
+    after=lr02_public_rows(p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()"))
     import hashlib
     raw=Path('.github/qa/editor132-bombay-evidence.json').read_bytes()
     assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='711f033a4f82f9f3248b1a2a90a1f9cf626c6834'
