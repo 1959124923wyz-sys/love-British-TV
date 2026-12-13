@@ -15,7 +15,11 @@ PAIR="""([id,expected,a,b])=>{const m=window.__eighteenthSpatialHost.map,h=docum
 # Editor140 historical comparison base.
 published='http://127.0.0.1:8767/'
 palm_formal='http://127.0.0.1:8768/'
+COCOA_UK='LR29-GOLD-COAST-UK'
 COCOA_US='LR30-GOLD-COAST-USA'
+JOINT_1928=['LR138-NAURU-PORT-CHALMERS','LR140-MALAYA-UK','LR140-MALAYA-US',COCOA_UK,COCOA_US,'LR31-GOLD-COAST-GERMANY','LR32-GOLD-COAST-NETHERLANDS']
+FORMAL_1928=JOINT_1928+['LR140-MALAYA-JAPAN','LR140-MALAYA-CONTINENTAL-EUROPE','LR143-DUTCH-EAST-INDIES-MALAYA','LR143-BURMA-MALAYA','LR143-BORNEO-SARAWAK-MALAYA','LR143-FRENCH-INDOCHINA-MALAYA','LR143-SOUTH-AFRICA-MALAYA']
+PALM_1928=['LR142-SIERRA-PALM-UK','LR142-SIERRA-PALM-GERMANY']
 TARGET='LR140-MALAYA-US'
 EDGE_A=[-7,75];EDGE_B=[-25,55]
 TRACE="""([id,a,b])=>{const m=window.__eighteenthSpatialHost.map,rect=m.getContainer().getBoundingClientRect(),z=m.getZoom(),x=m.project(a,z),y=m.project(b,z),h=document.querySelector('#map [data-route-id="'+id+'"]');return [.5,.4,.6,.3,.7,.2,.8].map(f=>{const q=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+q.x),yy=Math.round(rect.top+q.y),top=document.elementFromPoint(xx,yy),inside=xx>rect.left+8&&xx<rect.right-8&&yy>rect.top+8&&yy<rect.bottom-8;let stroke=false;if(h?.getScreenCTM()){const p=h.ownerSVGElement.createSVGPoint();p.x=xx;p.y=yy;stroke=h.isPointInStroke(p.matrixTransform(h.getScreenCTM().inverse()));}return {fraction:f,x:xx,y:yy,inside,stroke,top:top?.getAttribute('data-route-id')||null,tag:top?.tagName||null,stack:document.elementsFromPoint(xx,yy).map(e=>e.getAttribute('data-route-id')).filter(Boolean)};});}"""
@@ -196,23 +200,35 @@ with sync_playwright() as pw:
     # This is the immediately preceding published 101-route site, not the
     # older 90-route reference used by compare_failed_edge().
     from sierra_palm_browser_expectations import restore_catalog as palmrestore,checked_routes as palmchecked,f as palm
-    assert y==1928 and len(active)==7 and active[3]['id']==COCOA_US
+    actual_joint=[q['id'] for q in active]
+    print('COCOA FIXED JOINT ORDER',y,actual_joint,flush=True)
+    assert y==1928 and actual_joint==JOINT_1928,(y,actual_joint,JOINT_1928)
     official=ctx.request.get(palm_formal+'data/long-running-routes.json').json()
     assert len(official['routes'])==101 and len(official['sources'])==301
     assert palmchecked(live)==palm['routes'] and palmrestore(live)==official
     assert len(palm['routes'])==2 and len(palm['sources'])==9
-    assert [r for r in official['routes'] if r['id'] in {q['id'] for q in active}]==active
-    target=active[3];slot=3;traces=[]
+    assert [r['id'] for r in palm['routes']]==PALM_1928
+    assert [r['id'] for r in official['routes'] if y in r['valid_years']]==FORMAL_1928
+    assert [r['id'] for r in live['routes'] if y in r['valid_years']]==FORMAL_1928+PALM_1928
+    assert [r for r in official['routes'] if r['id'] in JOINT_1928]==active
+    targets=[(JOINT_1928.index(rid),next(r for r in active if r['id']==rid)) for rid in (COCOA_UK,COCOA_US)]
+    traces=[]
     load(new,y)
     controls=('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear')
     modes=[m for m in controls if p.locator('#'+m).get_attribute('aria-pressed')=='true']
     assert len(modes)==1,modes
     mode=modes[0]
+    assert mode=='showRollingFourYears',(y,modes)
     def enter(url,catalog):
       load(url,y);click('#'+mode);map_ready()
       assert p.locator('#'+mode).get_attribute('aria-pressed')=='true'
       present=assert_all_routes(catalog,y)
-      assert {r['id'] for r in active}<=set(present)
+      expected=FORMAL_1928 if url==palm_formal else FORMAL_1928+PALM_1928
+      window=p.evaluate('atlasStoryBridge.activeEventWindow()')
+      drawn=p.locator('#map [data-route-id]').evaluate_all("els=>els.map(e=>e.getAttribute('data-route-id'))")
+      print('COCOA FULL ACTIVE INVENTORY',os.environ['ATLAS_DEVICE'],url,y,mode,json.dumps(dict(expected=expected,catalog=present,window=window,drawn=drawn)),flush=True)
+      assert present==expected and window['routeIds']==expected and drawn==expected,(url,y,mode,present,window,drawn,expected)
+      assert window['mode']=='rolling4' and window['from']==1925 and window['to']==y,window
       return present
     def sample(url,catalog,label,stage,camera=None):
       present=enter(url,catalog)
@@ -220,22 +236,25 @@ with sync_playwright() as pw:
       else:focus(camera['center'],camera['zoom'])
       hits,fr,passed=stable_joint(active,y,12)
       edge_traces=[]
-      for a,z in zip(target['segments'][0],target['segments'][0][1:]):
-        hit,trace=stable_edge(COCOA_US,a,z)
-        edge_traces.append(dict(edge=[a,z],hit=hit,samples=trace))
+      for slot,target in targets:
+        rid=target['id']
+        for a,z in zip(target['segments'][0],target['segments'][0][1:]):
+          hit,trace=stable_edge(rid,a,z)
+          edge_traces.append(dict(id=rid,slot=slot,edge=[a,z],hit=hit,samples=trace))
       assert frame()==fr and joint_pixels(active)==hits
-      # Record only actual sampled topmost elements on the original stroke.
-      blockers=sorted({q['top'] for e in edge_traces for q in e['samples'] if q['inside'] and q['stroke'] and q['top'] and q['top']!=COCOA_US})
+      # Keep blocker identities separate for the actual fourth and fifth
+      # routes; the prior fourth missing pixel cannot be assigned to the US.
+      blockers={rid:sorted({q['top'] for e in edge_traces if e['id']==rid for q in e['samples'] if q['inside'] and q['stroke'] and q['top'] and q['top']!=rid}) for rid in (COCOA_UK,COCOA_US)}
       data=dict(site=label,stage=stage,mode=mode,active=present,frame=fr,hits=hits,all_seven=passed,blockers=blockers,edges=edge_traces)
       traces.append(data)
       print('COCOA JOINT COMPARISON',os.environ['ATLAS_DEVICE'],json.dumps(data,ensure_ascii=False),flush=True)
       p.screenshot(path=str(out/f'editor140-malaya-{os.environ["ATLAS_DEVICE"]}-cocoa-{label}-{stage}.png'))
       return data
     original=sample(palm_formal,official,'published','original-fit')
-    candidate=sample(new,live,'candidate','original-fit',original['frame'])
+    candidate=sample(new,live,'candidate','original-fit')
     equal_frame(original['frame'],candidate['frame'])
-    assert set(candidate['active'])-set(original['active'])=={r['id'] for r in palm['routes'] if y in r['valid_years']}
-    assert set(original['active'])<=set(candidate['active'])
+    assert original['active']==FORMAL_1928 and candidate['active']==FORMAL_1928+PALM_1928
+    assert candidate['active']==original['active']+[r['id'] for r in palm['routes'] if y in r['valid_years']]
     # Keep the original fit if it still passes. Otherwise normal zoom/pan
     # only: both pages use the same camera and retain every active layer.
     # At z3 the 1520px desktop map can span the Atlantic and western Pacific
@@ -259,20 +278,22 @@ with sync_playwright() as pw:
         if paired['all_seven']:
           chosen=probe;matching=paired;break
     report=out/f'editor140-malaya-{os.environ["ATLAS_DEVICE"]}-cocoa-joint-comparison.json'
-    report.write_text(json.dumps(dict(target=COCOA_US,original=original,candidate=candidate,attempts=traces,chosen=chosen,matching=matching),ensure_ascii=False,indent=2))
+    report.write_text(json.dumps(dict(targets=[COCOA_UK,COCOA_US],joint_order=JOINT_1928,original=original,candidate=candidate,attempts=traces,chosen=chosen,matching=matching),ensure_ascii=False,indent=2))
     assert chosen and matching,('no ordinary common camera exposes all seven in both sites',[(x['site'],x['stage'],x['frame'],x['hits'],x['blockers']) for x in traces])
     # Native hit of the precise old cocoa route on both actual sites, with
     # the same successful full seven-route view and all other lines enabled.
-    dossiers=[]
-    for url,catalog,label,data in ((palm_formal,official,'published',matching),(new,live,'candidate',chosen)):
-      enter(url,catalog);hits,fr=simultaneous(active,y,chosen['frame'])
-      equal_frame(fr,data['frame']);assert hits==data['hits']
-      assert_all_routes(catalog,y)
-      pointer(hits[slot]);selected(COCOA_US,y)
-      assert p.locator(f'#map [data-long-route-endpoint="{COCOA_US}"]').count()==2
-      dossiers.append(p.locator('#dossierBody').inner_text())
-      print('PASS EXACT OLD COCOA NATIVE HIT',os.environ['ATLAS_DEVICE'],label,y,COCOA_US,hits[slot],flush=True)
-    assert dossiers[0]==dossiers[1] and dossiers[0].strip()
+    for slot,target in targets:
+      rid=target['id'];dossiers=[]
+      for url,catalog,label,data in ((palm_formal,official,'published',matching),(new,live,'candidate',chosen)):
+        enter(url,catalog);hits,fr=simultaneous(active,y,chosen['frame'])
+        equal_frame(fr,data['frame']);assert hits==data['hits']
+        assert_all_routes(catalog,y)
+        pointer(hits[slot]);selected(rid,y)
+        assert p.locator(f'#map [data-long-route-endpoint="{rid}"]').count()==2
+        p.locator('#dossierBody h2').wait_for(state='visible')
+        dossiers.append(p.locator('#dossierBody').inner_text())
+        print('PASS EXACT OLD COCOA NATIVE HIT',os.environ['ATLAS_DEVICE'],label,y,rid,hits[slot],flush=True)
+      assert dossiers[0]==dossiers[1] and dossiers[0].strip(),rid
     return chosen['frame']
 
  try:
