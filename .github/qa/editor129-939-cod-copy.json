@@ -1,0 +1,1065 @@
+{
+  "issue": 939,
+  "baseline": "87b3bd71aa8c2d2b0338b211459690ad3885907b",
+  "catalog_path": "data/long-running-routes.json",
+  "route_ids": [
+    "LR38-LISBON",
+    "LR38-BRITISH-WEST-INDIES"
+  ],
+  "entries": [
+    {
+      "id": "LR38-LISBON",
+      "before": {
+        "id": "LR38-LISBON",
+        "year": 1793,
+        "start_year": 1793,
+        "end_year": 1834,
+        "valid_years": [
+          1793,
+          1820,
+          1834
+        ],
+        "route_scope": "long-running",
+        "publication_review": "approved",
+        "category": "voyage",
+        "travel_mode": "sea",
+        "route_kind": "documented-endpoints-connection",
+        "name": "纽芬兰 → 里斯本鳕鱼贸易",
+        "date_label": "1793、1820、1834年（到港实证年份）",
+        "coords": [
+          [
+            47.1,
+            -52
+          ],
+          [
+            38.55,
+            -9.55
+          ]
+        ],
+        "endpoint_labels": [
+          "纽芬兰东部外海（岛屿渔业区参照）",
+          "里斯本外海（港口参照）"
+        ],
+        "endpoint_confidence": "里斯本港税账记载来自纽芬兰的鳕鱼船。起点为岛屿渔业区，终点为里斯本港；两端采用外海地理参照，具体装货港、海上船位和途中停靠未详。",
+        "segments": [
+          [
+            [
+              47.1,
+              -52
+            ],
+            [
+              46,
+              -45
+            ],
+            [
+              44,
+              -36
+            ],
+            [
+              42,
+              -25
+            ],
+            [
+              40,
+              -15
+            ],
+            [
+              38.55,
+              -10.4
+            ],
+            [
+              38.55,
+              -9.55
+            ]
+          ]
+        ],
+        "gap_notes": [],
+        "source_ids": [
+          "LR38-LISBON-1793",
+          "LR38-LISBON-1820",
+          "LR38-LISBON-1834",
+          "LR38-LISBON-MUN"
+        ],
+        "exploitation_mechanism": "纽芬兰捕捞和岸上盐干加工形成面向葡萄牙消费者的商品供给，远洋商人从鱼货买卖及运输获益；盐是加工和保存鱼货所需物资。沿岸生产设施与定居扩张延续了对原住民生计空间的挤压。",
+        "note": "里斯本港账已见1793年12月6日两艘英国鳕鱼船、1820年9月13日及16日各一艘、1834年3月Ringwood一艘，均来自纽芬兰。1820年16日船拟装盐返原地；1834年Ringwood出港栏记载盐货和纽芬兰目的地。这些进出港记录呈现了鳕鱼销售与盐货供给的联系。",
+        "observations": [],
+        "related_event_ids": [],
+        "story_links": [
+          {
+            "story_id": "E6-T10-NEWFOUNDLAND",
+            "section_id": "act-1699",
+            "year": 1793
+          }
+        ],
+        "geometry_status": "continuous_inferred_trade_corridor",
+        "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+        "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+        "cartographic_note": "Inferred water-only regional connection, not a reconstructed voyage or historical port coordinates; no intermediate calls.",
+        "no_intermediate_stops_implied": true,
+        "dash_only": true,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "position_is_historical_survey": false,
+        "historical_control_boundary_verified": false,
+        "evidence_kind": "annual_directional_records",
+        "endpoint_geography": [
+          {
+            "name": "Newfoundland",
+            "scope": "island",
+            "label": "纽芬兰东部外海（岛屿渔业区参照）",
+            "coords": [
+              47.1,
+              -52
+            ]
+          },
+          {
+            "name": "Lisbon",
+            "scope": "port",
+            "label": "里斯本外海（港口参照）",
+            "coords": [
+              38.55,
+              -9.55
+            ]
+          }
+        ],
+        "annual_records": [
+          {
+            "year": 1793,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LISBON-1793",
+            "locator": "1793年12月6日；Martins印4页注8，AML 003/025 pp.50–55；两艘英国船，纽芬兰鳕鱼到港记录下限",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Lisbon",
+                "scope": "port"
+              }
+            ],
+            "value": 2,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1820,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LISBON-1820",
+            "locator": "1820年9月13、16日；Martins印5页注10，AML 003/053 pp.65v–67；各一艘英国船，纽芬兰鳕鱼到港记录下限",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Lisbon",
+                "scope": "port"
+              }
+            ],
+            "value": 2,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1834,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LISBON-1834",
+            "locator": "1834年3月；Martins印15页图7，AML 002/01 f.10v，第203行Ringwood；原账纽芬兰鳕鱼到港记录下限",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Lisbon",
+                "scope": "port"
+              }
+            ],
+            "value": 1,
+            "unit": "recorded_arrivals"
+          }
+        ]
+      },
+      "after": {
+        "id": "LR38-LISBON",
+        "year": 1793,
+        "start_year": 1793,
+        "end_year": 1834,
+        "valid_years": [
+          1793,
+          1820,
+          1834
+        ],
+        "route_scope": "long-running",
+        "publication_review": "approved",
+        "category": "voyage",
+        "travel_mode": "sea",
+        "route_kind": "documented-endpoints-connection",
+        "name": "纽芬兰 → 里斯本鳕鱼贸易",
+        "date_label": "1793、1820、1834年",
+        "coords": [
+          [
+            47.1,
+            -52
+          ],
+          [
+            38.55,
+            -9.55
+          ]
+        ],
+        "endpoint_labels": [
+          "纽芬兰东部外海（岛屿渔业区参照）",
+          "里斯本外海（港口参照）"
+        ],
+        "endpoint_confidence": "里斯本港税账记载来自纽芬兰的鳕鱼船。起点为岛屿渔业区，终点为里斯本港；两端采用外海地理参照，具体装货港、海上船位和途中停靠未详。",
+        "segments": [
+          [
+            [
+              47.1,
+              -52
+            ],
+            [
+              46,
+              -45
+            ],
+            [
+              44,
+              -36
+            ],
+            [
+              42,
+              -25
+            ],
+            [
+              40,
+              -15
+            ],
+            [
+              38.55,
+              -10.4
+            ],
+            [
+              38.55,
+              -9.55
+            ]
+          ]
+        ],
+        "gap_notes": [],
+        "source_ids": [
+          "LR38-LISBON-1793",
+          "LR38-LISBON-1820",
+          "LR38-LISBON-1834",
+          "LR38-LISBON-MUN",
+          "LR38-LISBON-MARKET",
+          "LR38-LISBON-TRUCK",
+          "LR38-LISBON-BEOTHUK"
+        ],
+        "exploitation_mechanism": "在纽芬兰渔业扩张的过程中，欧洲定居者占用沿岸资源，贝奥图克人越来越难取得鲑鱼、海豹等食物。18世纪初，定居者在岛东北的圣母湾设立捕鲑站。贝奥图克人曾取走渔网、袭击部分定居者，但捕鲑站依然存在，他们后来退往内陆的埃克斯普洛伊茨河一带。",
+        "note": "纽芬兰渔民将鳕鱼盐腌、晒干，商人再把鱼运到里斯本，供应葡萄牙食品市场。19世纪初，纽芬兰许多渔民春天向商人赊取口粮和渔具，秋天交出盐干鳕鱼抵账。有些商人抬高赊销物资的价格，又压低收鱼价，渔民忙完一个渔季，欠下的债反而可能更多。",
+        "observations": [],
+        "related_event_ids": [],
+        "story_links": [
+          {
+            "story_id": "E6-T10-NEWFOUNDLAND",
+            "section_id": "act-1699",
+            "year": 1793
+          }
+        ],
+        "geometry_status": "continuous_inferred_trade_corridor",
+        "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+        "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+        "cartographic_note": "Inferred water-only regional connection, not a reconstructed voyage or historical port coordinates; no intermediate calls.",
+        "no_intermediate_stops_implied": true,
+        "dash_only": true,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "position_is_historical_survey": false,
+        "historical_control_boundary_verified": false,
+        "evidence_kind": "annual_directional_records",
+        "endpoint_geography": [
+          {
+            "name": "Newfoundland",
+            "scope": "island",
+            "label": "纽芬兰东部外海（岛屿渔业区参照）",
+            "coords": [
+              47.1,
+              -52
+            ]
+          },
+          {
+            "name": "Lisbon",
+            "scope": "port",
+            "label": "里斯本外海（港口参照）",
+            "coords": [
+              38.55,
+              -9.55
+            ]
+          }
+        ],
+        "annual_records": [
+          {
+            "year": 1793,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LISBON-1793",
+            "locator": "1793年12月6日；Martins印4页注8，AML 003/025 pp.50–55；两艘英国船，纽芬兰鳕鱼到港记录下限",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Lisbon",
+                "scope": "port"
+              }
+            ],
+            "value": 2,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1820,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LISBON-1820",
+            "locator": "1820年9月13、16日；Martins印5页注10，AML 003/053 pp.65v–67；各一艘英国船，纽芬兰鳕鱼到港记录下限；16日船拟装盐返纽芬兰，返抵情况不详",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Lisbon",
+                "scope": "port"
+              }
+            ],
+            "value": 2,
+            "unit": "recorded_arrivals"
+          },
+          {
+            "year": 1834,
+            "kind": "port_arrivals",
+            "source_id": "LR38-LISBON-1834",
+            "locator": "1834年3月；Martins印15页图7，AML 002/01 f.10v，第203行Ringwood；原账纽芬兰鳕鱼到港记录下限；英国旗；4月10日出港栏登记盐货、目的地纽芬兰，返抵情况不详；入港手稿日期与图注存在异文，采用3月",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "Lisbon",
+                "scope": "port"
+              }
+            ],
+            "value": 1,
+            "unit": "recorded_arrivals"
+          }
+        ]
+      },
+      "added_sources": [
+        {
+          "id": "LR38-LISBON-MARKET",
+          "publisher": "Newfoundland and Labrador Heritage / Memorial University",
+          "title": "The English Fishery and Trade in the 18th Century",
+          "url": "https://www.heritage.nf.ca/articles/exploration/18th-century-fishery.php",
+          "access": "十八世纪英格兰西南部渔业商人、葡萄牙和西班牙销路、供给贸易。机构研究；行业背景，非具名船货的买卖账。"
+        },
+        {
+          "id": "LR38-LISBON-TRUCK",
+          "publisher": "Newfoundland and Labrador Heritage / Memorial University",
+          "title": "The Truck System (2007)",
+          "url": "https://www.heritage.nf.ca/articles/economy/truck-system.php",
+          "access": "十九世纪初定居渔业赊销制度；春季赊取补给、季末交鱼，商人掌握两端定价；可提供困难时期信用，也可能加深债务。此为行业制度研究，不是里斯本船货的债务凭证。"
+        },
+        {
+          "id": "LR38-LISBON-BEOTHUK",
+          "publisher": "Newfoundland and Labrador Heritage / Memorial University",
+          "title": "Disappearance of the Beothuk",
+          "url": "https://www.heritage.nf.ca/articles/indigenous/beothuk-disappearance.php",
+          "access": "欧洲定居扩张限制鲑鱼、海豹等海岸食物；十八世纪初Notre Dame Bay捕鲑站、贝奥图克取网和袭击部分定居者、后退至Exploits River。区域历史背景，非某艘船的行为。"
+        }
+      ]
+    },
+    {
+      "id": "LR38-BRITISH-WEST-INDIES",
+      "before": {
+        "id": "LR38-BRITISH-WEST-INDIES",
+        "year": 1797,
+        "start_year": 1797,
+        "end_year": 1812,
+        "valid_years": [
+          1797,
+          1803,
+          1804,
+          1805,
+          1806,
+          1807,
+          1808,
+          1809,
+          1810,
+          1811,
+          1812
+        ],
+        "route_scope": "long-running",
+        "publication_review": "approved",
+        "category": "voyage",
+        "travel_mode": "sea",
+        "route_kind": "documented-endpoints-connection",
+        "name": "盐鳕鱼贸易｜纽芬兰 → 英属西印度群岛",
+        "date_label": "1797、1803–1812年（出口记录）",
+        "coords": [
+          [
+            47.5,
+            -52.1
+          ],
+          [
+            17,
+            -57.5
+          ]
+        ],
+        "endpoint_labels": [
+          "纽芬兰东部外海（岛屿渔业区参照）",
+          "英属西印度群岛贸易区东侧外海（区域参照）"
+        ],
+        "endpoint_confidence": "年度贸易报告汇编列示英属西印度群岛区域出口，涵盖多个殖民地。",
+        "segments": [
+          [
+            [
+              47.5,
+              -52.1
+            ],
+            [
+              43,
+              -53
+            ],
+            [
+              35,
+              -54
+            ],
+            [
+              28,
+              -55
+            ],
+            [
+              22,
+              -56
+            ],
+            [
+              17,
+              -57.5
+            ]
+          ]
+        ],
+        "gap_notes": [],
+        "source_ids": [
+          "LR38-RYAN-TABLE-III",
+          "LR38-RYAN-WAR-MARKETS",
+          "LR38-MUN-WEST-INDIES"
+        ],
+        "exploitation_mechanism": "纽芬兰渔商向加勒比糖园销售廉价耐储盐鱼，种植园主以外购食物维持被奴役者的劳动；战争和贸易限制改变供应商的市场份额。",
+        "note": "1797年出口35,008 quintals；1806年100,936，1811年152,184，1812年91,864。1810年151,869的统计缺少五个港区；1801年合计含美国，1813年起区域名称改为西印度群岛。",
+        "observations": [],
+        "related_event_ids": [],
+        "story_links": [
+          {
+            "story_id": "E6-T10-NEWFOUNDLAND",
+            "section_id": "act-1699",
+            "year": 1797
+          }
+        ],
+        "geometry_status": "continuous_inferred_trade_corridor",
+        "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+        "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+        "cartographic_note": "Water-only schematic offshore market direction, no actual vessel track or intermediate calls.",
+        "no_intermediate_stops_implied": true,
+        "dash_only": true,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "position_is_historical_survey": false,
+        "historical_control_boundary_verified": false,
+        "evidence_kind": "annual_directional_records",
+        "endpoint_geography": [
+          {
+            "name": "Newfoundland",
+            "scope": "island",
+            "label": "纽芬兰东部外海（岛屿渔业区参照）",
+            "coords": [
+              47.5,
+              -52.1
+            ]
+          },
+          {
+            "name": "British West Indies",
+            "scope": "region",
+            "label": "英属西印度群岛贸易区东侧外海（区域参照）",
+            "coords": [
+              17,
+              -57.5
+            ]
+          }
+        ],
+        "annual_records": [
+          {
+            "year": 1797,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1797年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 35008,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1803,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1803年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 64248,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1804,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1804年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 41590,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1805,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1805年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 81488,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1806,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1806年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 100936,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1807,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1807年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 103418,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1808,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1808年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 115677,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1809,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1809年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 133359,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1810,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1810年，Ryan印47页 Table III，British West Indies出口列；注5：Bonavista、Conception Bay、Fortune Bay、Burin、Bay of Bulls缺项",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 151869,
+            "unit": "quintals（出口，部分港区缺项）"
+          },
+          {
+            "year": 1811,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1811年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 152184,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1812,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1812年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 91864,
+            "unit": "quintals（出口）"
+          }
+        ]
+      },
+      "after": {
+        "id": "LR38-BRITISH-WEST-INDIES",
+        "year": 1797,
+        "start_year": 1797,
+        "end_year": 1812,
+        "valid_years": [
+          1797,
+          1803,
+          1804,
+          1805,
+          1806,
+          1807,
+          1808,
+          1809,
+          1810,
+          1811,
+          1812
+        ],
+        "route_scope": "long-running",
+        "publication_review": "approved",
+        "category": "voyage",
+        "travel_mode": "sea",
+        "route_kind": "documented-endpoints-connection",
+        "name": "盐鳕鱼贸易｜纽芬兰 → 英属西印度群岛",
+        "date_label": "1797、1803–1812年（出口记录）",
+        "coords": [
+          [
+            47.5,
+            -52.1
+          ],
+          [
+            17,
+            -57.5
+          ]
+        ],
+        "endpoint_labels": [
+          "纽芬兰东部外海（岛屿渔业区参照）",
+          "英属西印度群岛贸易区东侧外海（区域参照）"
+        ],
+        "endpoint_confidence": "年度贸易报告汇编列示英属西印度群岛区域出口，涵盖多个殖民地。",
+        "segments": [
+          [
+            [
+              47.5,
+              -52.1
+            ],
+            [
+              43,
+              -53
+            ],
+            [
+              35,
+              -54
+            ],
+            [
+              28,
+              -55
+            ],
+            [
+              22,
+              -56
+            ],
+            [
+              17,
+              -57.5
+            ]
+          ]
+        ],
+        "gap_notes": [],
+        "source_ids": [
+          "LR38-RYAN-TABLE-III",
+          "LR38-RYAN-WAR-MARKETS",
+          "LR38-MUN-WEST-INDIES",
+          "LR38-WEST-INDIES-CANDOW"
+        ],
+        "exploitation_mechanism": "被奴役者的劳动和口粮都受到种植园管理者控制。巴巴多斯部分糖园在甘蔗收割期削减口粮，劳动者靠甘蔗和蔗汁补充热量；到了备耕季，繁重劳动与食物不足仍同时存在。当地牛顿（Newton）种植园自1805年起的盐鳕鱼采购账簿，留下了这种供给制度的具体记录。",
+        "note": "加勒比糖园需要廉价、耐储存的食物来供养被奴役的劳动者，纽芬兰商人因此获得盐鳕鱼销路。19世纪初，英国限制巴巴多斯、圣文森特和格林纳达从美国购鱼，为纽芬兰鱼货打开更多市场。糖园主借助外购口粮维持强制劳动，从蔗糖生产中取得收入。",
+        "observations": [],
+        "related_event_ids": [],
+        "story_links": [
+          {
+            "story_id": "E6-T10-NEWFOUNDLAND",
+            "section_id": "act-1699",
+            "year": 1797
+          }
+        ],
+        "geometry_status": "continuous_inferred_trade_corridor",
+        "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+        "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+        "cartographic_note": "Water-only schematic offshore market direction, no actual vessel track or intermediate calls.",
+        "no_intermediate_stops_implied": true,
+        "dash_only": true,
+        "fill_authorized": false,
+        "territorial_claim": false,
+        "area_sqkm": null,
+        "exclude_from_area_aggregation": true,
+        "position_is_historical_survey": false,
+        "historical_control_boundary_verified": false,
+        "evidence_kind": "annual_directional_records",
+        "endpoint_geography": [
+          {
+            "name": "Newfoundland",
+            "scope": "island",
+            "label": "纽芬兰东部外海（岛屿渔业区参照）",
+            "coords": [
+              47.5,
+              -52.1
+            ]
+          },
+          {
+            "name": "British West Indies",
+            "scope": "region",
+            "label": "英属西印度群岛贸易区东侧外海（区域参照）",
+            "coords": [
+              17,
+              -57.5
+            ]
+          }
+        ],
+        "annual_records": [
+          {
+            "year": 1797,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1797年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 35008,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1803,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1803年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 64248,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1804,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1804年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 41590,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1805,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1805年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 81488,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1806,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1806年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 100936,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1807,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1807年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 103418,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1808,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1808年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 115677,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1809,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1809年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 133359,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1810,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1810年，Ryan印47页 Table III，British West Indies出口列；注5：Bonavista、Conception Bay、Fortune Bay、Burin、Bay of Bulls缺项",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 151869,
+            "unit": "quintals（出口，部分港区缺项）"
+          },
+          {
+            "year": 1811,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1811年，Ryan印47页 Table III，British West Indies出口列",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 152184,
+            "unit": "quintals（出口）"
+          },
+          {
+            "year": 1812,
+            "kind": "trade_exports",
+            "source_id": "LR38-RYAN-TABLE-III",
+            "locator": "1812年，Ryan印47页 Table III，British West Indies出口列；原表1801年合计含美国，1813年起区域名称改为西印度群岛",
+            "endpoints": [
+              {
+                "name": "Newfoundland",
+                "scope": "island"
+              },
+              {
+                "name": "British West Indies",
+                "scope": "region"
+              }
+            ],
+            "value": 91864,
+            "unit": "quintals（出口）"
+          }
+        ]
+      },
+      "added_sources": [
+        {
+          "id": "LR38-WEST-INDIES-CANDOW",
+          "publisher": "Journal of Caribbean History",
+          "title": "James E. Candow, A Reassessment of the Provision of Food to Enslaved Persons, with Special Reference to Salted Cod in Barbados (2009), 43(2), pp.265–281",
+          "url": "https://www.researchgate.net/publication/359538527_A_Reassessment_of_the_Provision_of_Food_to_Enslaved_Persons_with_Special_Reference_to_Salted_Cod_in_Barbados",
+          "access": "作者公开全文，印265–266页进口鱼来源与用途，268页收割期口粮削减、备耕期营养困境，271–274页图1–3依据Barbados Museum and Historical Society, Newton Plantation Accounts Ledger 1805–1844研究1805–1837购鱼。具体庄园采购及配给研究，未见原账影像；多地供应，不把纽芬兰区域出口直接认作Newton收货。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR38-LISBON-MARKET",
+      "publisher": "Newfoundland and Labrador Heritage / Memorial University",
+      "title": "The English Fishery and Trade in the 18th Century",
+      "url": "https://www.heritage.nf.ca/articles/exploration/18th-century-fishery.php",
+      "access": "十八世纪英格兰西南部渔业商人、葡萄牙和西班牙销路、供给贸易。机构研究；行业背景，非具名船货的买卖账。"
+    },
+    {
+      "id": "LR38-LISBON-TRUCK",
+      "publisher": "Newfoundland and Labrador Heritage / Memorial University",
+      "title": "The Truck System (2007)",
+      "url": "https://www.heritage.nf.ca/articles/economy/truck-system.php",
+      "access": "十九世纪初定居渔业赊销制度；春季赊取补给、季末交鱼，商人掌握两端定价；可提供困难时期信用，也可能加深债务。此为行业制度研究，不是里斯本船货的债务凭证。"
+    },
+    {
+      "id": "LR38-LISBON-BEOTHUK",
+      "publisher": "Newfoundland and Labrador Heritage / Memorial University",
+      "title": "Disappearance of the Beothuk",
+      "url": "https://www.heritage.nf.ca/articles/indigenous/beothuk-disappearance.php",
+      "access": "欧洲定居扩张限制鲑鱼、海豹等海岸食物；十八世纪初Notre Dame Bay捕鲑站、贝奥图克取网和袭击部分定居者、后退至Exploits River。区域历史背景，非某艘船的行为。"
+    },
+    {
+      "id": "LR38-WEST-INDIES-CANDOW",
+      "publisher": "Journal of Caribbean History",
+      "title": "James E. Candow, A Reassessment of the Provision of Food to Enslaved Persons, with Special Reference to Salted Cod in Barbados (2009), 43(2), pp.265–281",
+      "url": "https://www.researchgate.net/publication/359538527_A_Reassessment_of_the_Provision_of_Food_to_Enslaved_Persons_with_Special_Reference_to_Salted_Cod_in_Barbados",
+      "access": "作者公开全文，印265–266页进口鱼来源与用途，268页收割期口粮削减、备耕期营养困境，271–274页图1–3依据Barbados Museum and Historical Society, Newton Plantation Accounts Ledger 1805–1844研究1805–1837购鱼。具体庄园采购及配给研究，未见原账影像；多地供应，不把纽芬兰区域出口直接认作Newton收货。"
+    }
+  ]
+}
