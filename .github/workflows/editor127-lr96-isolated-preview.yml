@@ -11,13 +11,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      SCRIPT_SHA: e6d8feb47966d41b4c4bb668b10ed6ffc76e7a8e
+      SCRIPT_SHA: 4b1fcbf5670ec27e4d7a1a97f9c495db4f99c2e0
       BASE_SHA: 87b3bd71aa8c2d2b0338b211459690ad3885907b
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: e6d8feb47966d41b4c4bb668b10ed6ffc76e7a8e
+          ref: 4b1fcbf5670ec27e4d7a1a97f9c495db4f99c2e0
           fetch-depth: 0
           persist-credentials: false
       - name: Confirm fixed inputs and no deployment
