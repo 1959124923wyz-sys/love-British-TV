@@ -1,0 +1,473 @@
+{
+  "base_sha": "0d9a068df8d5bebba157d23c06db60273480e5c1",
+  "base_catalog_blob": "c42c026f3da0d5087c82a5495eba6f60b1ec465d",
+  "candidate_sha": "5700a3148ef4176e73951510d94d58d2eae61063",
+  "candidate_catalog_blob": "5dff06dc9bfbb766d92669387b2c922855a9aa5d",
+  "route_id": "LR02",
+  "source_ids": [
+    "LR02-PERIOD-FAROOQUI",
+    "LR02-PERIOD-GUPTA",
+    "LR02-PERIOD-ZHENG-5",
+    "LR02-PERIOD-ZHENG-6"
+  ],
+  "original_route": {
+    "id": "LR02",
+    "year": 1837,
+    "start_year": 1837,
+    "end_year": 1838,
+    "valid_years": [
+      1837,
+      1838
+    ],
+    "route_scope": "long-running",
+    "publication_review": "approved",
+    "category": "voyage",
+    "travel_mode": "sea",
+    "route_kind": "documented-endpoints-connection",
+    "name": "孟买→中国南部沿海鸦片贸易",
+    "date_label": "有据自然年：1837、1838年",
+    "coords": [
+      [
+        18.8,
+        72.4
+      ],
+      [
+        22,
+        113.7
+      ]
+    ],
+    "endpoint_labels": [
+      "孟买外海",
+      "中国南部沿海（珠江口邻近外海区域）"
+    ],
+    "endpoint_confidence": "孟买启运与中国一侧记录相互匹配；1837澳门船讯、1838怡和收货及申报伶仃洋，外海端点只作区域地理参照；具体卸货泊位不详。",
+    "segments": [
+      [
+        [
+          18.8,
+          72.4
+        ],
+        [
+          15,
+          72.8
+        ],
+        [
+          10,
+          74.5
+        ],
+        [
+          7,
+          75.8
+        ],
+        [
+          5,
+          78
+        ],
+        [
+          5,
+          81
+        ],
+        [
+          6,
+          93.5
+        ],
+        [
+          6.2,
+          96
+        ],
+        [
+          5.8,
+          98
+        ],
+        [
+          4.5,
+          99
+        ],
+        [
+          3.4,
+          100.4
+        ],
+        [
+          2.675,
+          101
+        ],
+        [
+          2.375,
+          101.5
+        ],
+        [
+          2.05,
+          102
+        ],
+        [
+          1.475,
+          102.8
+        ],
+        [
+          1.3,
+          103.2
+        ],
+        [
+          1.175,
+          103.5
+        ],
+        [
+          1.14,
+          103.65
+        ],
+        [
+          1.175,
+          103.8
+        ],
+        [
+          1.25,
+          104
+        ],
+        [
+          1.25,
+          104.2
+        ],
+        [
+          1.3,
+          104.4
+        ],
+        [
+          1.6,
+          104.7
+        ],
+        [
+          3,
+          105.6
+        ],
+        [
+          6,
+          106.5
+        ],
+        [
+          13,
+          113
+        ],
+        [
+          21.9,
+          113.7
+        ],
+        [
+          22,
+          113.7
+        ]
+      ]
+    ],
+    "gap_notes": [],
+    "source_ids": [
+      "LR02-MACAU-1837",
+      "LR02-BC-1837",
+      "LR02-PARL-1838",
+      "LR01-GEO-PEARL",
+      "LR01-GEO-COAST"
+    ],
+    "exploitation_mechanism": "马尔瓦产区的印度土邦、印度商人及欧洲私人商行形成采购与海外贸易网络；东印度公司1831年起经孟买出口征收通行税，中国沿海分销与清廷禁烟相互冲突。两艘具名船的货物口径不同，不能由装运量推算实际交付。",
+    "note": "1837年，澳门报纸《O Macaista Imparcial》5月25日转载4月1日孟买商业行情，记Good Success号（W. Durant）已载1,800箱鸦片离孟买赴华。澳门5月船讯又记同一船名及船长自孟买到达，15日和21日两种记载并存。1,800箱为报载装运量，鸦片品种和实际交付量未见确证。 1838年7月7日孟买发票记Remington & Co.在Vansittart号（McQueen船长）装运71箱马尔瓦鸦片，申报目的地为伶仃洋，收货方为广州怡和洋行。怡和的索赔材料记同年9月4日从该船收到71箱。这两年具名船的装运与中国一侧记录体现了孟买和中国南部沿海之间反复经营的鸦片贸易。1838年的申报目的地和1837年的澳门船讯分别说明贸易联系的地理范围，两船的具体卸货泊位均不详。",
+    "observations": [
+      {
+        "year": 1837,
+        "vessel": "Good Success（W. Durant）",
+        "source_id": "LR02-MACAU-1837",
+        "locator": "1837年5月25日转载Bombay P.C. 4月1日：已载1,800箱鸦片赴华；5月15日p.392、22日p.400及25日澳门船讯同船同船长自孟买到，15/21日异文；品种及卸货量未证。"
+      },
+      {
+        "year": 1838,
+        "vessel": "Vansittart（McQueen）",
+        "source_id": "LR02-PARL-1838",
+        "locator": "1840议会报告印刷p.185：1838-07-07孟买发票、1838-09-04怡和同船收货，71箱马尔瓦；Lintin为申报目的地。"
+      }
+    ],
+    "related_event_ids": [
+      "E19-OP-1839-CALCUTTA-AUCTIONS",
+      "E19-OP-1839-CANTON-SURRENDER"
+    ],
+    "story_links": [
+      {
+        "story_id": "E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS",
+        "section_id": "finance",
+        "year": 1838
+      }
+    ],
+    "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+    "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+    "geometry_status": "continuous_inferred_trade_corridor",
+    "no_intermediate_stops_implied": true,
+    "dash_only": true,
+    "fill_authorized": false,
+    "territorial_claim": false,
+    "area_sqkm": null,
+    "exclude_from_area_aggregation": true,
+    "position_is_historical_survey": false,
+    "historical_control_boundary_verified": false,
+    "cartographic_note": "区域间连续浅虚线为现代地理水域示意。折点、海峡和外海参考点不是历史船位、经停地、航海日志或精确泊位。中国端点仅珠江口邻近外海区域。"
+  },
+  "incremented_route": {
+    "id": "LR02",
+    "year": 1837,
+    "start_year": 1837,
+    "end_year": 1838,
+    "valid_years": [
+      1837,
+      1838
+    ],
+    "route_scope": "long-running",
+    "publication_review": "approved",
+    "category": "voyage",
+    "travel_mode": "sea",
+    "route_kind": "documented-endpoints-connection",
+    "name": "孟买→中国南部沿海鸦片贸易",
+    "date_label": "有据自然年：1837、1838年",
+    "coords": [
+      [
+        18.8,
+        72.4
+      ],
+      [
+        22,
+        113.7
+      ]
+    ],
+    "endpoint_labels": [
+      "孟买外海",
+      "中国南部沿海（珠江口邻近外海区域）"
+    ],
+    "endpoint_confidence": "孟买启运与中国一侧记录相互匹配；1837澳门船讯、1838怡和收货及申报伶仃洋，外海端点只作区域地理参照；具体卸货泊位不详。",
+    "segments": [
+      [
+        [
+          18.8,
+          72.4
+        ],
+        [
+          15,
+          72.8
+        ],
+        [
+          10,
+          74.5
+        ],
+        [
+          7,
+          75.8
+        ],
+        [
+          5,
+          78
+        ],
+        [
+          5,
+          81
+        ],
+        [
+          6,
+          93.5
+        ],
+        [
+          6.2,
+          96
+        ],
+        [
+          5.8,
+          98
+        ],
+        [
+          4.5,
+          99
+        ],
+        [
+          3.4,
+          100.4
+        ],
+        [
+          2.675,
+          101
+        ],
+        [
+          2.375,
+          101.5
+        ],
+        [
+          2.05,
+          102
+        ],
+        [
+          1.475,
+          102.8
+        ],
+        [
+          1.3,
+          103.2
+        ],
+        [
+          1.175,
+          103.5
+        ],
+        [
+          1.14,
+          103.65
+        ],
+        [
+          1.175,
+          103.8
+        ],
+        [
+          1.25,
+          104
+        ],
+        [
+          1.25,
+          104.2
+        ],
+        [
+          1.3,
+          104.4
+        ],
+        [
+          1.6,
+          104.7
+        ],
+        [
+          3,
+          105.6
+        ],
+        [
+          6,
+          106.5
+        ],
+        [
+          13,
+          113
+        ],
+        [
+          21.9,
+          113.7
+        ],
+        [
+          22,
+          113.7
+        ]
+      ]
+    ],
+    "gap_notes": [],
+    "source_ids": [
+      "LR02-MACAU-1837",
+      "LR02-BC-1837",
+      "LR02-PARL-1838",
+      "LR01-GEO-PEARL",
+      "LR01-GEO-COAST",
+      "LR02-PERIOD-FAROOQUI",
+      "LR02-PERIOD-GUPTA",
+      "LR02-PERIOD-ZHENG-5",
+      "LR02-PERIOD-ZHENG-6"
+    ],
+    "exploitation_mechanism": "马尔瓦产区的印度土邦、印度商人及欧洲私人商行形成采购与海外贸易网络；东印度公司1831年起经孟买出口征收通行税，中国沿海分销与清廷禁烟相互冲突。两艘具名船的货物口径不同，不能由装运量推算实际交付。",
+    "note": "1837年，澳门报纸《O Macaista Imparcial》5月25日转载4月1日孟买商业行情，记Good Success号（W. Durant）已载1,800箱鸦片离孟买赴华。澳门5月船讯又记同一船名及船长自孟买到达，15日和21日两种记载并存。1,800箱为报载装运量，鸦片品种和实际交付量未见确证。 1838年7月7日孟买发票记Remington & Co.在Vansittart号（McQueen船长）装运71箱马尔瓦鸦片，申报目的地为伶仃洋，收货方为广州怡和洋行。怡和的索赔材料记同年9月4日从该船收到71箱。这两年具名船的装运与中国一侧记录体现了孟买和中国南部沿海之间反复经营的鸦片贸易。1838年的申报目的地和1837年的澳门船讯分别说明贸易联系的地理范围，两船的具体卸货泊位均不详。",
+    "observations": [
+      {
+        "year": 1837,
+        "vessel": "Good Success（W. Durant）",
+        "source_id": "LR02-MACAU-1837",
+        "locator": "1837年5月25日转载Bombay P.C. 4月1日：已载1,800箱鸦片赴华；5月15日p.392、22日p.400及25日澳门船讯同船同船长自孟买到，15/21日异文；品种及卸货量未证。"
+      },
+      {
+        "year": 1838,
+        "vessel": "Vansittart（McQueen）",
+        "source_id": "LR02-PARL-1838",
+        "locator": "1840议会报告印刷p.185：1838-07-07孟买发票、1838-09-04怡和同船收货，71箱马尔瓦；Lintin为申报目的地。"
+      }
+    ],
+    "related_event_ids": [
+      "E19-OP-1839-CALCUTTA-AUCTIONS",
+      "E19-OP-1839-CANTON-SURRENDER"
+    ],
+    "story_links": [
+      {
+        "story_id": "E19-T26-OPIUM-WARS-CHINA-TREATY-PORTS",
+        "section_id": "finance",
+        "year": 1838
+      }
+    ],
+    "certainty": "documented_recurring_endpoint_relationship_inferred_corridor_geometry",
+    "geometry_precision": "inferred_continuous_water_only_corridor_between_documented_endpoint_regions_not_ship_positions",
+    "geometry_status": "continuous_inferred_trade_corridor",
+    "no_intermediate_stops_implied": true,
+    "dash_only": true,
+    "fill_authorized": false,
+    "territorial_claim": false,
+    "area_sqkm": null,
+    "exclude_from_area_aggregation": true,
+    "position_is_historical_survey": false,
+    "historical_control_boundary_verified": false,
+    "cartographic_note": "区域间连续浅虚线为现代地理水域示意。折点、海峡和外海参考点不是历史船位、经停地、航海日志或精确泊位。中国端点仅珠江口邻近外海区域。",
+    "operating_periods": [
+      {
+        "start_year": 1831,
+        "end_year": 1838,
+        "boundary_precision": "year",
+        "boundary_note": "战前扩张展示段：1831为通行税制度转折，1838为本次预览截点，均非航线开航或终运年。经营关系依据研究，不推定每年有确证船次；期外年份待核。",
+        "source_ids": [
+          "LR02-PERIOD-FAROOQUI",
+          "LR02-PERIOD-GUPTA",
+          "LR02-PERIOD-ZHENG-5",
+          "LR02-PERIOD-ZHENG-6"
+        ],
+        "locator": "Farooqui 印55–56（PDF 4–5）；Gupta 手稿印3（PDF 4）注12–15；郑扬文第5章印71–86、第6章印87–100（出版社摘要及页范围）；1837/1838原始具名船档见下。",
+        "narrative": "1831—1838年是孟买向华南沿海外运马尔瓦鸦片的战前扩张阶段。东印度公司放弃对马尔瓦鸦片的直接垄断尝试，改向经孟买出口的印度和英国私商征收通行税，使这项贸易为殖民财政提供收入。印度商人及怡和等英国商行通过采购、运销和海上运输获利。\n\n鸦片通过华南沿海的走私网络流入清朝市场。战前中国城市的鸦片消费风潮不断扩散，吸食问题加剧，清廷试图遏制走私与消费。孟买贸易是这一跨区域鸦片供应体系的一部分。"
+      }
+    ]
+  },
+  "operating_periods": [
+    {
+      "start_year": 1831,
+      "end_year": 1838,
+      "boundary_precision": "year",
+      "boundary_note": "战前扩张展示段：1831为通行税制度转折，1838为本次预览截点，均非航线开航或终运年。经营关系依据研究，不推定每年有确证船次；期外年份待核。",
+      "source_ids": [
+        "LR02-PERIOD-FAROOQUI",
+        "LR02-PERIOD-GUPTA",
+        "LR02-PERIOD-ZHENG-5",
+        "LR02-PERIOD-ZHENG-6"
+      ],
+      "locator": "Farooqui 印55–56（PDF 4–5）；Gupta 手稿印3（PDF 4）注12–15；郑扬文第5章印71–86、第6章印87–100（出版社摘要及页范围）；1837/1838原始具名船档见下。",
+      "narrative": "1831—1838年是孟买向华南沿海外运马尔瓦鸦片的战前扩张阶段。东印度公司放弃对马尔瓦鸦片的直接垄断尝试，改向经孟买出口的印度和英国私商征收通行税，使这项贸易为殖民财政提供收入。印度商人及怡和等英国商行通过采购、运销和海上运输获利。\n\n鸦片通过华南沿海的走私网络流入清朝市场。战前中国城市的鸦片消费风潮不断扩散，吸食问题加剧，清廷试图遏制走私与消费。孟买贸易是这一跨区域鸦片供应体系的一部分。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "LR02-PERIOD-FAROOQUI",
+      "publisher": "Amar Farooqui／Almanack 14 (2016)",
+      "title": "The Global Career of Indian Opium and Local Destinies, pp. 55–56",
+      "url": "https://www.scielo.br/j/alm/a/BJ8KKLVMZk9zBYwDXNKbbXc/?format=pdf&lang=en#page=4",
+      "access": "主编149实读印55–56原刊影像（PDF第4–5页）。1821孟买拍卖、1830后停止拍卖、1831允许印英私商缴通行税经孟买出口；1834对华贸易独占权结束后私商增加；广州走私与清廷禁烟。所引1834/35至1838/39箱数为孟加拉和马尔瓦合计，不作为本线逐年货量。达曼替代运输不计孟买出港。",
+      "label": "Amar Farooqui／Almanack 14 (2016)｜The Global Career of Indian Opium and Local Destinies, pp. 55–56"
+    },
+    {
+      "id": "LR02-PERIOD-GUPTA",
+      "publisher": "Devyani Gupta／Literature & History 29(1), 2020",
+      "title": "‘Black Mail’: Networks of opium and postal exchange in nineteenth-century India, pp. 78–96",
+      "url": "https://eprints.whiterose.ac.uk/152281/1/Gupta%20Paper%2C%20Sept%20%2719.pdf#page=4",
+      "access": "主编149实读作者手稿印3（PDF第4页）及注12–15。1831通行税制度推动孟买马尔瓦鸦片贸易；帕西商人吉吉博伊与广州怡和等合作以增加利润，快船在一季内可多次往返孟买和广州。证经营网络，非逐年船次、定期班表或准确泊位。",
+      "label": "Devyani Gupta／Literature & History 29(1), 2020｜‘Black Mail’: Networks of opium and postal exchange in nineteenth-century India, pp. 78–96"
+    },
+    {
+      "id": "LR02-PERIOD-ZHENG-5",
+      "publisher": "Zheng Yangwen／Cambridge University Press",
+      "title": "The Social Life of Opium in China (2005), ch. 5 Taste-making and trendsetting, pp. 71–86",
+      "url": "https://doi.org/10.1017/CBO9780511819575.006",
+      "access": "主编149核出版社公开章节摘要与印刷页范围，未取得完整章节。1834贸易转折、鸦片消费和中国城市消费文化发展；属全中国社会背景，不据此分摊本线规模或独立归因。",
+      "label": "Zheng Yangwen／Cambridge University Press｜The Social Life of Opium in China (2005), ch. 5 Taste-making and trendsetting, pp. 71–86"
+    },
+    {
+      "id": "LR02-PERIOD-ZHENG-6",
+      "publisher": "Zheng Yangwen／Cambridge University Press",
+      "title": "The Social Life of Opium in China (2005), ch. 6 The political redefinition of opium consumption, pp. 87–100",
+      "url": "https://doi.org/10.1017/CBO9780511819575.007",
+      "access": "主编149核出版社公开章节摘要与印刷页范围，未取得完整章节。战前吸食风潮、政治争议及1834后英国私人贸易；清廷禁烟与英国武力干预另见Farooqui印55–56。",
+      "label": "Zheng Yangwen／Cambridge University Press｜The Social Life of Opium in China (2005), ch. 6 The political redefinition of opium consumption, pp. 87–100"
+    }
+  ]
+}
