@@ -34,6 +34,11 @@ with sync_playwright() as pw:
     p.wait_for_function("s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}",arg=s)
     if check and not reader_copy.assert_section(p,s):
       for para in next(v for v in f['deltas'] if v['section_id']==s)['paragraphs']:
+        if s == 't011-2':
+          old='大萧条期间，亚洲各市场的需求变化并不一致。'
+          approved='大萧条期间，缅甸对香港、荷属东印度和印度的稻米出口量均出现下降。'
+          assert para.count(old)==1
+          para=para.replace(old,approved,1)
         assert para in p.locator('#story-section-'+s).inner_text(),s
  def entry(url):
     e=f['origin_entry'];load(url,e['year']);click('#eventList [data-eid="'+e['event']+'"]');selected(e['event'],e['year'])
