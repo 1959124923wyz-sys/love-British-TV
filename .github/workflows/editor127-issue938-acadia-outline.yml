@@ -1,0 +1,83 @@
+name: Editor127 issue938 Acadia native claim outlines
+on:
+  push:
+    branches: [fix/editor127-938-acadia-claim-outline]
+    paths:
+      - 'app.js'
+      - 'index.html'
+      - '.github/qa/browser_editor127_issue938_claim_outline.py'
+      - '.github/workflows/editor127-issue938-acadia-outline.yml'
+permissions:
+  contents: read
+jobs:
+  exact-scope:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact change and old source guards
+        run: |
+          python3 - <<'PY'
+          import subprocess,pathlib
+          base='87b3bd71aa8c2d2b0338b211459690ad3885907b'
+          read=lambda p: pathlib.Path(p).read_bytes()
+          old=lambda p: subprocess.check_output(['git','show',base+':'+p])
+          before=old('app.js')
+          a=b'weight:maxPaper?1.7:detailed?2.15:.85,\n    opacity:maxPaper?.69:detailed?.83:.22,'
+          b=b'weight:maxPaper?1.7:detailed?2.15:1.5,\n    opacity:maxPaper?.69:detailed?.83:.65,'
+          assert before.count(a)==1 and read('app.js')==before.replace(a,b)
+          import hashlib
+          h=lambda x:hashlib.sha1(b'blob '+str(len(x)).encode()+b'\0'+x).hexdigest().encode()
+          assert read('index.html')==old('index.html').replace(b'reader98-r2-blob-'+h(before),b'reader98-r2-blob-'+h(read('app.js')))
+          paths=set(subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines())
+          assert paths=={'app.js','index.html','.github/qa/browser_editor127_issue938_claim_outline.py','.github/workflows/editor127-issue938-acadia-outline.yml'},paths
+          print('PASS exact outline-only change; every old geometry/source/story/route/style sheet byte preserved')
+          PY
+          node --check app.js
+          node scripts/test_editor23_expansive_17c_claims.js
+          node scripts/test_historic_overlap_1497_1699.js
+  real-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mouse, touch]
+    env:
+      ATLAS_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --quiet playwright==1.51.0 Pillow==11.3.0
+          python -m playwright install --with-deps chromium
+      - name: Real original and candidate localhost maps
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p browser-smoke-results/issue938
+          git worktree add --detach "$RUNNER_TEMP/issue938-baseline" 87b3bd71aa8c2d2b0338b211459690ad3885907b
+          python -m http.server 8766 --bind 127.0.0.1 --directory "$RUNNER_TEMP/issue938-baseline" >browser-smoke-results/issue938/baseline-http.log 2>&1 &
+          old=$!
+          python -m http.server 8765 --bind 127.0.0.1 >browser-smoke-results/issue938/candidate-http.log 2>&1 &
+          new=$!
+          trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
+          curl --retry 15 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+          curl --retry 15 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          python .github/qa/browser_editor127_issue938_claim_outline.py 2>&1 | tee browser-smoke-results/issue938/execution.log
+      - name: Preserve actual screenshots, computed SVG state and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: issue938-paired-${{ matrix.device }}
+          path: browser-smoke-results/issue938/
+          if-no-files-found: error
