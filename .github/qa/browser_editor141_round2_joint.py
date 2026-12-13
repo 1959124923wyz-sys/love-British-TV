@@ -67,12 +67,15 @@ with sync_playwright() as pw:
             assert target is not None,(label,ss,'no rendered revised paragraph')
             target.scroll_into_view_if_needed()
             article_image=screenshot(label+'-article')
-            if label=='T011':
-                rc=joint.f['rice_correction'];corrected=p.locator('#story-section-'+rc['section']+' p').filter(has_text=rc['after']);assert corrected.count()==1
+            correction_image=None
+            if label in ('T011','E6-T10'):
+                rc=joint.f['rice_correction' if label=='T011' else 'newfoundland_correction'];corrected=p.locator('#story-section-'+rc['section']+' p').filter(has_text=rc['after']);assert corrected.count()==1
                 corrected.scroll_into_view_if_needed();assert rc['before'] not in corrected.inner_text()
                 expected=next(s for s in doc['sections'] if s['id']==rc['section'])['paragraphs'][rc['paragraph_index']]
                 assert normalized(corrected.inner_text())==normalized(expected)
-                screenshot('T011-2-approved-correction')
+                assert corrected.inner_text().startswith(rc['after'])
+                correction_image=screenshot('T011-2-approved-correction' if label=='T011' else 'E6-T10-act-1699-approved-correction')
+                print('PASS EXACT APPROVED CORRECTION RENDERED',device,label,rc['section'],rc['after'],correction_image,flush=True)
             btn=section.locator('[data-long-route-jump="'+rid+'"]');assert btn.count()==1
             assert btn.get_attribute('data-long-route-year')==str(link['year'])
             click(btn);selected(rid,link['year'])
@@ -85,6 +88,7 @@ with sync_playwright() as pw:
             assert all(normalized(q) in normalized(section.inner_text()) for q in changed)
             click('.major-story-header [data-story-return]');selected(eid,y)
             proof.append({'topic':sid,'origin':eid,'year':y,'section':ss,'route':rid,'route_year':link['year'],'article_image':article_image,'map_image':map_image})
+            if correction_image:proof[-1]['correction_image']=correction_image
             print('PASS JOINT PUBLIC EVENT / REVISED ARTICLE / MAP / RETURN',device,label,eid,rid,flush=True)
         (out/(device+'-proof.json')).write_text(json.dumps(proof,ensure_ascii=False,indent=2),encoding='utf8')
         print('PASS eleven actual reader entries and map screenshots',device,flush=True)

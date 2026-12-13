@@ -2,7 +2,7 @@
 import copy,hashlib,json
 from pathlib import Path
 raw=Path('.github/qa/editor130-newfoundland-revision.json').read_bytes()
-assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='0ba8de491f9dcffc2a9565b4eb0b388abc2bfefd'
+assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='87b1a33db7498d9acfdfc8938a8af3fc53449cc6'
 f=json.loads(raw)
 ids={s['id'] for s in f['added_sources']}
 claim=f['added_claim']

@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const raw=fs.readFileSync(path.resolve(__dirname,'../.github/qa/editor130-newfoundland-revision.json'),'utf8');
 const fmt=x=>JSON.stringify(x,null,2)+'\n';
 const hash=x=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(x)+'\0').update(x).digest('hex');
-assert.equal(hash(raw),'0ba8de491f9dcffc2a9565b4eb0b388abc2bfefd','fixed second-round Newfoundland evidence');
+assert.equal(hash(raw),'87b1a33db7498d9acfdfc8938a8af3fc53449cc6','fixed second-round Newfoundland evidence');
 const f=JSON.parse(raw),ids=new Set(f.added_sources.map(x=>x.id)),claim=f.added_claim;
 const changedText=f.sections.flatMap(s=>s.after.filter((p,i)=>p!==s.before[i]));
 function present(a){

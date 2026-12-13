@@ -34,5 +34,12 @@ for(const mutate of [
  x=>x.sections.reverse()
 ]){const bad=structuredClone(live);mutate(bad);assert.throws(()=>h.restoreArticle(bad));}
 assert.throws(()=>h.restoreRaw(f.article_path,raw+' '));
+const nc=require('../../scripts/editor141_round2_joint_expectations.cjs').f.newfoundland_correction;
+const approved=sec(live,nc.section).paragraphs[nc.paragraph_index],prior=cp.execFileSync('git',['show','8330249ee537c15e55709febabdfa178f1d889ac:'+f.article_path],{encoding:'utf8'});
+assert(approved.startsWith(nc.after+'西班牙、葡萄牙和意大利'));
+assert.equal(raw.replace(nc.after,nc.before),prior);
+for(const mutate of [x=>sec(x,nc.section).paragraphs[nc.paragraph_index]=approved.replace(nc.after,nc.before),x=>sec(x,nc.section).paragraphs[nc.paragraph_index]=approved+'UNREVIEWED']){
+ const bad=structuredClone(live);mutate(bad);assert.throws(()=>h.restoreArticle(bad));
+}
 const c=require('../../js/long-route-contract.js');c.validate(catalog);
-(async()=>{await c.verifySections(catalog,async p=>({ok:true,json:async()=>get(p)}));console.log('PASS Editor130 R2 exact 11 paragraph edits, 3 new sources and 1 synthesis claim, all original 16 anchors, 101 routes byte identical, 12 mutation negatives');})().catch(e=>{console.error(e);process.exitCode=1;});
+(async()=>{await c.verifySections(catalog,async p=>({ok:true,json:async()=>get(p)}));console.log('PASS Editor130 R2 exact 11 paragraph edits, 3 new sources and 1 synthesis claim, all original 16 anchors, 101 routes byte identical, 14 mutation negatives');})().catch(e=>{console.error(e);process.exitCode=1;});

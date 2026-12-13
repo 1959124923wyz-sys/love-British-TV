@@ -68,7 +68,7 @@
         {
           "path": "data/stories/serial/e6-t10-newfoundland-beothuk-fisheries.json",
           "before": "13e4d7c4f375214a201825789e34218324556bad",
-          "after": "0ff416dd40bc7eaec1c5590aa1161a12208642ea"
+          "after": "491032994d3f8ea345d63f3459f0d888fbd0d9c8"
         }
       ]
     },
@@ -140,5 +140,17 @@
     "after": "大萧条期间，缅甸对香港、荷属东印度和印度的稻米出口量均出现下降。",
     "prior_blob": "8abc7a325c270216fd73ca278dff4304f459d8ea",
     "corrected_blob": "456dbc0b8d3fa67732b46719ef8d8a5b1930c9fd"
+  },
+  "newfoundland_correction": {
+    "path": "data/stories/serial/e6-t10-newfoundland-beothuk-fisheries.json",
+    "section": "act-1699",
+    "paragraph_index": 3,
+    "before": "1699年法律所处理的渔业秩序，后来支撑起一个跨大西洋的商品网络。",
+    "after": "纽芬兰出产的盐干鳕鱼通过跨大西洋贸易销往欧洲和加勒比地区。",
+    "prior_blob": "0ff416dd40bc7eaec1c5590aa1161a12208642ea",
+    "corrected_blob": "491032994d3f8ea345d63f3459f0d888fbd0d9c8",
+    "fixture_path": ".github/qa/editor130-newfoundland-revision.json",
+    "prior_fixture_blob": "0ba8de491f9dcffc2a9565b4eb0b388abc2bfefd",
+    "corrected_fixture_blob": "87b1a33db7498d9acfdfc8938a8af3fc53449cc6"
   }
 }

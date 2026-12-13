@@ -3,7 +3,7 @@ import hashlib,json,subprocess
 from pathlib import Path
 def blob(raw):return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
 raw=Path('.github/qa/editor141-round2-joint-manifest.json').read_bytes()
-assert blob(raw)=='5bb3e1d8792297693d455f529a45150509934952'
+assert blob(raw)=='08c035762573bd7024814300a20c1b5fbdbb8a94'
 f=json.loads(raw);entries=[dict(p,pr=g['pr']) for g in f['groups'] for p in g['production']]
 paths=sorted(p['path'] for p in entries)
 def git(*args):return subprocess.check_output(['git',*args])
@@ -16,6 +16,26 @@ def assert_joint():
     rc=f['rice_correction'];prior=git('show',f['approved_105']['sha']+':'+rc['path'])
     assert blob(prior)==rc['prior_blob'] and prior.count(rc['before'].encode())==1
     assert Path(rc['path']).read_bytes()==prior.replace(rc['before'].encode(),rc['after'].encode())
+    nc=f['newfoundland_correction']
+    assert nc['path']=='data/stories/serial/e6-t10-newfoundland-beothuk-fisheries.json' and nc['section']=='act-1699' and nc['paragraph_index']==3
+    old_nf=git('show',f['approved_105']['sha']+':'+nc['path']);new_nf=Path(nc['path']).read_bytes()
+    old_fix=git('show',f['approved_105']['sha']+':'+nc['fixture_path']);new_fix=Path(nc['fixture_path']).read_bytes()
+    old_sentence=nc['before'].encode();new_sentence=nc['after'].encode()
+    for before,after,h0,h1 in ((old_nf,new_nf,nc['prior_blob'],nc['corrected_blob']),(old_fix,new_fix,nc['prior_fixture_blob'],nc['corrected_fixture_blob'])):
+        assert blob(before)==h0 and blob(after)==h1
+        assert before.count(old_sentence)==1 and after.count(new_sentence)==1
+        assert new_sentence not in before and old_sentence not in after
+        assert after==before.replace(old_sentence,new_sentence,1) and before==after.replace(new_sentence,old_sentence,1)
+    p0=next(s for s in json.loads(old_nf)['sections'] if s['id']==nc['section'])['paragraphs'][nc['paragraph_index']]
+    p1=next(s for s in json.loads(new_nf)['sections'] if s['id']==nc['section'])['paragraphs'][nc['paragraph_index']]
+    assert p0.startswith(nc['before']+'西班牙、葡萄牙和意大利') and p1==nc['after']+p0[len(nc['before']):]
+    assert next(s for s in json.loads(old_fix)['sections'] if s['id']==nc['section'])['after'][nc['paragraph_index']]==p0
+    assert next(s for s in json.loads(new_fix)['sections'] if s['id']==nc['section'])['after'][nc['paragraph_index']]==p1
+    prior_manifest_raw=git('show',f['approved_105']['sha']+':.github/qa/editor141-round2-joint-manifest.json')
+    assert blob(prior_manifest_raw)==f['approved_105']['manifest_blob']
+    prior_nf=next(g for g in json.loads(prior_manifest_raw)['groups'] if g['pr']==931)['production'][0]
+    current_nf=next(e for e in entries if e['pr']==931)
+    assert prior_nf['path']==current_nf['path']==nc['path'] and prior_nf['after']==nc['prior_blob'] and current_nf['after']==nc['corrected_blob']
 def scope_for(pr,changed):
     assert_joint()
     assert sorted(changed)==paths

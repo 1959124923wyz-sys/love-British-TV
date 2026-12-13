@@ -14,6 +14,11 @@ for(const e of j.entries.filter(e=>e.pr!==934)){
  negatives++;
 }
 const rc=j.f.rice_correction;const rice=fs.readFileSync(rc.path,'utf8');assert.equal(rice.split(rc.after).length,2);assert(!rice.includes(rc.before));assert.notEqual(j.restoreEditorialRaw(rc.path,'',rice.replace(rc.after,rc.before)),cp.execFileSync('git',['show',j.f.base+':'+rc.path],{encoding:'utf8'}));negatives++;
+const nc=j.f.newfoundland_correction,nf=fs.readFileSync(nc.path,'utf8');
+assert.equal(nf.split(nc.after).length,2);assert(!nf.includes(nc.before));
+const nfPrior=cp.execFileSync('git',['show',j.f.approved_105.sha+':'+nc.path],{encoding:'utf8'});
+assert.equal(nf.replace(nc.after,nc.before),nfPrior);
+assert.notEqual(j.restoreEditorialRaw(nc.path,'',nfPrior),cp.execFileSync('git',['show',j.f.base+':'+nc.path],{encoding:'utf8'}));negatives++;
 const mixed=[...paths,'data/unreviewed.json'];
 j.stripEditorialScope(mixed,j.f.base);
 assert.deepEqual(mixed,[...j.entries.filter(e=>e.pr===934).map(e=>e.path),'data/unreviewed.json']);

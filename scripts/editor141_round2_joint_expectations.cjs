@@ -4,7 +4,7 @@
 const fs=require('node:fs'),cp=require('node:child_process'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const raw=p=>fs.readFileSync(p,'utf8'),git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024}),blob=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex'),fmt=x=>JSON.stringify(x,null,2)+'\n';
 const manifestRaw=raw('.github/qa/editor141-round2-joint-manifest.json');
-assert.equal(blob(manifestRaw),'5bb3e1d8792297693d455f529a45150509934952');
+assert.equal(blob(manifestRaw),'08c035762573bd7024814300a20c1b5fbdbb8a94');
 const f=JSON.parse(manifestRaw),entries=f.groups.flatMap(g=>g.production.map(p=>({...p,pr:g.pr}))),cat='data/long-running-routes.json',paths=entries.map(x=>x.path).sort();
 function assertJoint(){
  assert.deepEqual(f.groups.map(g=>g.pr),[927,929,930,933,928,931,932,926,934,936]);
@@ -23,11 +23,29 @@ function assertJoint(){
  const prev=JSON.parse(priorManifest);
  for(const e of prev.groups.flatMap(g=>g.production)){
    assert.equal(blob(git('show',f.approved_105.sha+':'+e.path)),e.after);
-   if(e.path!==cat&&e.path!==f.rice_correction.path)assert.equal(blob(raw(e.path)),e.after);
+   if(e.path!==cat&&e.path!==f.rice_correction.path&&e.path!==f.newfoundland_correction.path)assert.equal(blob(raw(e.path)),e.after);
  }
  const rc=f.rice_correction,oldRice=git('show',f.approved_105.sha+':'+rc.path);
  assert.equal(blob(oldRice),rc.prior_blob);assert.equal(oldRice.split(rc.before).length,2);
  assert.equal(raw(rc.path),oldRice.replace(rc.before,rc.after));assert.equal(blob(raw(rc.path)),rc.corrected_blob);
+ const nc=f.newfoundland_correction;
+ assert.equal(nc.path,'data/stories/serial/e6-t10-newfoundland-beothuk-fisheries.json');assert.equal(nc.section,'act-1699');assert.equal(nc.paragraph_index,3);
+ const originalNF=prev.groups.find(g=>g.pr===931).production[0],currentNF=entries.find(e=>e.pr===931);
+ assert.equal(originalNF.path,nc.path);assert.equal(originalNF.after,nc.prior_blob);assert.equal(currentNF.after,nc.corrected_blob);
+ const oldNF=git('show',f.approved_105.sha+':'+nc.path),newNF=raw(nc.path);
+ assert.equal(blob(oldNF),nc.prior_blob);assert.equal(blob(newNF),nc.corrected_blob);
+ assert.equal(oldNF.split(nc.before).length,2);assert.equal(newNF.split(nc.after).length,2);
+ assert(!oldNF.includes(nc.after)&&!newNF.includes(nc.before));
+ assert.equal(newNF,oldNF.replace(nc.before,nc.after));assert.equal(newNF.replace(nc.after,nc.before),oldNF);
+ const p0=JSON.parse(oldNF).sections.find(s=>s.id===nc.section).paragraphs[nc.paragraph_index];
+ const p1=JSON.parse(newNF).sections.find(s=>s.id===nc.section).paragraphs[nc.paragraph_index];
+ assert(p0.startsWith(nc.before+'西班牙、葡萄牙和意大利'));assert.equal(p1,nc.after+p0.slice(nc.before.length));
+ const oldFix=git('show',f.approved_105.sha+':'+nc.fixture_path),newFix=raw(nc.fixture_path);
+ assert.equal(blob(oldFix),nc.prior_fixture_blob);assert.equal(blob(newFix),nc.corrected_fixture_blob);
+ assert.equal(oldFix.split(nc.before).length,2);assert.equal(newFix.split(nc.after).length,2);
+ assert.equal(newFix,oldFix.replace(nc.before,nc.after));assert.equal(newFix.replace(nc.after,nc.before),oldFix);
+ assert.equal(JSON.parse(oldFix).sections.find(s=>s.id===nc.section).after[nc.paragraph_index],p0);
+ assert.equal(JSON.parse(newFix).sections.find(s=>s.id===nc.section).after[nc.paragraph_index],p1);
  const palmEntry=entries.find(e=>e.pr===936);
  assert.equal(blob(git('show',f.approved_103.sha+':'+palmEntry.path)),palmEntry.after);
  return true;
