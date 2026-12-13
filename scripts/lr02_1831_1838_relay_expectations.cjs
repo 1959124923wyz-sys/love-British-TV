@@ -50,8 +50,8 @@ function restoreAuditRoute(route){
 // Exact reader-code compatibility: no unreviewed byte may be normalized.
 const readerBase='87b3bd71aa8c2d2b0338b211459690ad3885907b';
 const readerBlobs={
- 'app.js':['e1964ce91aa1f8a2f35e6dc28eee4036c1bbf22e','02dcae63b804372c071da2dd6568717086a21a35'],
- 'index.html':['d7e914db1cf00fb0e97d8dc169122c53013fa2df','435fbec3903cb3fd2844bee2fbc7fdfc9915e651'],
+ 'app.js':['e1964ce91aa1f8a2f35e6dc28eee4036c1bbf22e','68dd981af3d81be670ab0ae50ed61a3743fe1cf5'],
+ 'index.html':['d7e914db1cf00fb0e97d8dc169122c53013fa2df','c2bdae71ab6729fd33591e4ab18dab0f07484dfc'],
  'js/history-stories.js':['55d565199a343c43c14b09e10450dea7e40aa248','012da4c703684d7e5d84d33a58ab9dd97343795e'],
  'js/long-route-contract.js':['2e51cbf68f362658081179b61ae891895e0cf1cb','c3f1c44519525714e9a01d6f704e6dab6693e842']
 };

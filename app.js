@@ -193,16 +193,20 @@ function syncMobileEventsButton(){
  button.textContent=open?'✕ 关闭事件':'☰ 事件';
 }
 syncMobileEventsButton();
-let panelResizeTimer=null;
-function syncPanels(){
+let panelResizeTimer=null,panelResizePreserveCenter=false;
+function finishPanelResize(){
+ if(panelResizeTimer!==null){clearTimeout(panelResizeTimer);panelResizeTimer=null;}
+ const preserveCenter=panelResizePreserveCenter;
+ panelResizePreserveCenter=false;
+ map.invalidateSize({pan:preserveCenter});
+}
+function syncPanels(preserveCenter=false){
  if(panelResizeTimer!==null)clearTimeout(panelResizeTimer);
- panelResizeTimer=setTimeout(()=>{panelResizeTimer=null;map.invalidateSize({pan:false});},250);
+ panelResizePreserveCenter=preserveCenter;
+ panelResizeTimer=setTimeout(finishPanelResize,250);
 }
 workspace.addEventListener('transitionend',event=>{
- if(event.target===workspace&&event.propertyName==='grid-template-columns'){
-  if(panelResizeTimer!==null){clearTimeout(panelResizeTimer);panelResizeTimer=null;}
-  map.invalidateSize({pan:false});
- }
+ if(event.target===workspace&&event.propertyName==='grid-template-columns')finishPanelResize();
 });
 function openPanel(which,preserveReading=false){
  cancelEventListClick();
@@ -557,8 +561,7 @@ function openCollection(items,title){
  openPanel('dossier');
  $('dossierBody').querySelectorAll('.cluster-entry').forEach(btn=>btn.addEventListener('click',()=>{const x=choices[Number(btn.dataset.record)];openDossier(x.item,x.type)}));
 }
-function resetDossier(){
- const event=arguments[0];
+function resetDossier(event,preserveCenter=false){
  const keyboard=!isCompactMap()&&event?.detail===0;
  const prior=selected||keyboardEventListOrigin;
  keyboardEventListOrigin=null;
@@ -567,7 +570,7 @@ function resetDossier(){
  document.querySelectorAll('.event-item').forEach(n=>n.classList.remove('selected'));
  workspace.classList.add('dossier-collapsed');
  if(!isCompactMap())workspace.classList.remove('sidebar-collapsed');
- syncMobileEventsButton();syncPanels();if(atlas)renderPoints();
+ syncMobileEventsButton();syncPanels(preserveCenter);if(atlas)renderPoints();
  if(keyboard){
   const rows=Array.from($('eventList').querySelectorAll('[data-eid]'));
   const target=rows.find(n=>n.dataset.eid===prior)||rows[0]||
@@ -2769,7 +2772,7 @@ function setYear(v){
  const retainedLR02=lr02YearChange?longRouteAt('LR02',next):null;
  if(next!==year){cancelMapFocus();window.HistoryStories?.onYearChanged?.();
   if(retainedLR02)selectedItemYear=next;
-  else if(longRouteById(selected))resetDossier();
+  else if(longRouteById(selected))resetDossier(undefined,lr02YearChange);
  }
  const zoomCap=next>=1700?streetZoom:regionalZoom;
  if(map.getMaxZoom()!==zoomCap)map.setMaxZoom(zoomCap);
