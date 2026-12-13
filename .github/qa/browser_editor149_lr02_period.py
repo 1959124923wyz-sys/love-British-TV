@@ -61,7 +61,7 @@ def run(browser):
         assert 'Good Success' not in text and 'Vansittart' not in text and '1,800箱' not in text and '71箱' not in text
         assert ('无该年单独记录' in text)==(y<1837)
         assert ('有同期运输记录' in text)==(y>=1837)
-        detail=body.locator('details').filter(has=body.locator('summary',has_text='跨年运输档案'))
+        detail=body.locator('details:has(> summary:text-is("跨年运输档案"))')
         assert detail.count()==1 and not detail.evaluate('e=>e.open')
         click('#dossierBody details:has(summary:text-is("跨年运输档案")) summary')
         text=detail.inner_text()
