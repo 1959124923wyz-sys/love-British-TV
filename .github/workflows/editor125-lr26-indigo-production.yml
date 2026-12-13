@@ -69,13 +69,21 @@ jobs:
           trap 'kill "$old" "$new" 2>/dev/null || true' EXIT
           for port in 8765 8766; do curl --retry 10 --retry-connrefused --retry-delay 1 -fsS "http://127.0.0.1:$port/data/long-running-routes.json" > "/tmp/lr26-$port.json"; done
           python - <<'PY'
-          import json
+          import json,sys
           from pathlib import Path
+          sys.path.insert(0,'.github/qa')
+          import sierra_palm_browser_expectations as palm
           f=json.loads(Path('.github/qa/editor125-lr26-evidence.json').read_text())
-          a=json.loads(Path('/tmp/lr26-8766.json').read_text());b=json.loads(Path('/tmp/lr26-8765.json').read_text())
+          a=json.loads(Path('/tmp/lr26-8766.json').read_text());live=json.loads(Path('/tmp/lr26-8765.json').read_text())
+          assert len(palm.f['routes'])==2 and len(palm.f['sources'])==9
+          assert palm.checked_routes(live)==palm.f['routes']
+          assert [s for s in live['sources'] if s['id'] in palm.source_ids]==palm.f['sources']
+          assert len(live['routes'])==103 and len(live['sources'])==310
+          b=palm.restore_catalog(live)
           assert len(a['routes'])==98 and b['routes']==a['routes']+f['routes']
           assert len(a['sources'])==297 and b['sources']==a['sources']+f['sources']
-          print('PASS HTTP baseline 98 and candidate 101 exact routes and sources')
+          assert b=={**a,'routes':a['routes']+f['routes'],'sources':a['sources']+f['sources']}
+          print('PASS HTTP exact Sierra palm 2 routes + 9 sources; original 98 + 3 LR26 routes and 297 + 4 sources unchanged')
           PY
           python .github/qa/browser_editor125_lr26_production.py
       - uses: actions/upload-artifact@v4

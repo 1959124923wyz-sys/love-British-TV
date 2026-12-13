@@ -60,7 +60,11 @@ jobs:
           git worktree add --detach /tmp/malaya-published 315494448c40e5b2937500dc0fa457661138d54d
           python -m http.server 8767 --bind 127.0.0.1 --directory /tmp/malaya-published >/tmp/malaya-published.log 2>&1 &
           published=$!
-          trap 'kill "$old" "$new" "$published" 2>/dev/null || true' EXIT
+          git worktree add --detach /tmp/malaya-palm-formal 87b3bd71aa8c2d2b0338b211459690ad3885907b
+          python -m http.server 8768 --bind 127.0.0.1 --directory /tmp/malaya-palm-formal >/tmp/malaya-palm-formal.log 2>&1 &
+          formal=$!
+          trap 'kill "$old" "$new" "$published" "$formal" 2>/dev/null || true' EXIT
+          for port in 8765 8766 8767 8768; do curl --retry 10 --retry-connrefused --retry-delay 1 -fsS "http://127.0.0.1:$port/data/long-running-routes.json" >/dev/null; done
           python .github/qa/browser_editor140_malaya_production.py
       - uses: actions/upload-artifact@v4
         if: always()

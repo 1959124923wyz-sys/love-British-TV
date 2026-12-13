@@ -14,6 +14,8 @@ PAIR="""([id,expected,a,b])=>{const m=window.__eighteenthSpatialHost.map,h=docum
 # topmost hit. The published site is served separately from the original
 # Editor140 historical comparison base.
 published='http://127.0.0.1:8767/'
+palm_formal='http://127.0.0.1:8768/'
+COCOA_US='LR30-GOLD-COAST-USA'
 TARGET='LR140-MALAYA-US'
 EDGE_A=[-7,75];EDGE_B=[-25,55]
 TRACE="""([id,a,b])=>{const m=window.__eighteenthSpatialHost.map,rect=m.getContainer().getBoundingClientRect(),z=m.getZoom(),x=m.project(a,z),y=m.project(b,z),h=document.querySelector('#map [data-route-id="'+id+'"]');return [.5,.4,.6,.3,.7,.2,.8].map(f=>{const q=m.latLngToContainerPoint(m.unproject([x.x+(y.x-x.x)*f,x.y+(y.y-x.y)*f],z)),xx=Math.round(rect.left+q.x),yy=Math.round(rect.top+q.y),top=document.elementFromPoint(xx,yy),inside=xx>rect.left+8&&xx<rect.right-8&&yy>rect.top+8&&yy<rect.bottom-8;let stroke=false;if(h?.getScreenCTM()){const p=h.ownerSVGElement.createSVGPoint();p.x=xx;p.y=yy;stroke=h.isPointInStroke(p.matrixTransform(h.getScreenCTM().inverse()));}return {fraction:f,x:xx,y:yy,inside,stroke,top:top?.getAttribute('data-route-id')||null,tag:top?.tagName||null,stack:document.elementsFromPoint(xx,yy).map(e=>e.getAttribute('data-route-id')).filter(Boolean)};});}"""
@@ -159,25 +161,119 @@ with sync_playwright() as pw:
     pointer(bc['hit']);archive(r,y);story_return(r,y,'t019-5',True)
     (out/f'editor140-malaya-{os.environ["ATLAS_DEVICE"]}-us-edge-comparison.json').write_text(json.dumps(dict(published_fit=bf,candidate_fit=cf,candidate_attempts=attempts,candidate_chosen=chosen,published_matching=bc),ensure_ascii=False,indent=2))
     print('PASS PUBLISHED AND CANDIDATE EXACT US EDGE COMPARISON',flush=True)
- def simultaneous(active,y):
-    map_ready()
+ def original_joint_fit(active):
     p.evaluate("pts=>{const m=window.__eighteenthSpatialHost.map;m.invalidateSize({pan:false});m.fitBounds(L.latLngBounds(pts),{padding:[100,100],animate:false,maxZoom:6});}",[pt for r in active for pt in r['segments'][0]])
-    def pixels():
-      hits=[]
-      for r in active:
+ def joint_pixels(active):
+    hits=[]
+    for r in active:
+      found=None
+      for a,z in reversed(list(zip(r['segments'][0],r['segments'][0][1:]))):
+        found=p.evaluate(PIXEL,[r['id'],a,z])
+        if found and p.evaluate(PAIR,[r['id'],r['segments'],a,z]):break
         found=None
-        for a,z in reversed(list(zip(r['segments'][0],r['segments'][0][1:]))):
-          found=p.evaluate(PIXEL,[r['id'],a,z])
-          if found and p.evaluate(PAIR,[r['id'],r['segments'],a,z]):break
-          found=None
-        hits.append(found)
-      return hits
-    for _ in range(60):
-      settle();one=pixels();fa=frame();p.wait_for_timeout(100);two=pixels();fb=frame()
-      if all(one) and one==two and len({(q['x'],q['y']) for q in two})==len(active) and fa==fb and fa['year']==y:
-        assert pixels()==two and frame()==fb
-        return two,fb
-    raise AssertionError((y,'simultaneous topmost pixels absent',one,two))
+      hits.append(found)
+    return hits
+ def stable_joint(active,y,attempts=60):
+    for _ in range(attempts):
+      settle();one=joint_pixels(active);fa=frame();p.wait_for_timeout(100);two=joint_pixels(active);fb=frame()
+      if one==two and fa==fb and fa['year']==y:
+        assert joint_pixels(active)==two and frame()==fb
+        if all(one) and len({(q['x'],q['y']) for q in two})==len(active):return two,fb,True
+        # The original gate still requires every independent hit. Return a
+        # stable failure only to the diagnostic camera comparison, never to
+        # a native click as though it were a successful seven-route view.
+        if attempts<60:return two,fb,False
+    return two,fb,False
+ def simultaneous(active,y,common_camera=None):
+    map_ready()
+    if common_camera is None:original_joint_fit(active)
+    else:focus(common_camera['center'],common_camera['zoom'])
+    hits,fr,passed=stable_joint(active,y)
+    assert passed,(y,'simultaneous topmost pixels absent',hits,fr)
+    if common_camera is not None:equal_frame(common_camera,fr)
+    return hits,fr
+ def compare_cocoa_joint(active,y):
+    # This is the immediately preceding published 101-route site, not the
+    # older 90-route reference used by compare_failed_edge().
+    from sierra_palm_browser_expectations import restore_catalog as palmrestore,checked_routes as palmchecked,f as palm
+    assert y==1928 and len(active)==7 and active[3]['id']==COCOA_US
+    official=ctx.request.get(palm_formal+'data/long-running-routes.json').json()
+    assert len(official['routes'])==101 and len(official['sources'])==301
+    assert palmchecked(live)==palm['routes'] and palmrestore(live)==official
+    assert len(palm['routes'])==2 and len(palm['sources'])==9
+    assert [r for r in official['routes'] if r['id'] in {q['id'] for q in active}]==active
+    target=active[3];slot=3;traces=[]
+    load(new,y)
+    controls=('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear')
+    modes=[m for m in controls if p.locator('#'+m).get_attribute('aria-pressed')=='true']
+    assert len(modes)==1,modes
+    mode=modes[0]
+    def enter(url,catalog):
+      load(url,y);click('#'+mode);map_ready()
+      assert p.locator('#'+mode).get_attribute('aria-pressed')=='true'
+      present=assert_all_routes(catalog,y)
+      assert {r['id'] for r in active}<=set(present)
+      return present
+    def sample(url,catalog,label,stage,camera=None):
+      present=enter(url,catalog)
+      if camera is None:original_joint_fit(active)
+      else:focus(camera['center'],camera['zoom'])
+      hits,fr,passed=stable_joint(active,y,12)
+      edge_traces=[]
+      for a,z in zip(target['segments'][0],target['segments'][0][1:]):
+        hit,trace=stable_edge(COCOA_US,a,z)
+        edge_traces.append(dict(edge=[a,z],hit=hit,samples=trace))
+      assert frame()==fr and joint_pixels(active)==hits
+      # Record only actual sampled topmost elements on the original stroke.
+      blockers=sorted({q['top'] for e in edge_traces for q in e['samples'] if q['inside'] and q['stroke'] and q['top'] and q['top']!=COCOA_US})
+      data=dict(site=label,stage=stage,mode=mode,active=present,frame=fr,hits=hits,all_seven=passed,blockers=blockers,edges=edge_traces)
+      traces.append(data)
+      print('COCOA JOINT COMPARISON',os.environ['ATLAS_DEVICE'],json.dumps(data,ensure_ascii=False),flush=True)
+      p.screenshot(path=str(out/f'editor140-malaya-{os.environ["ATLAS_DEVICE"]}-cocoa-{label}-{stage}.png'))
+      return data
+    original=sample(palm_formal,official,'published','original-fit')
+    candidate=sample(new,live,'candidate','original-fit',original['frame'])
+    equal_frame(original['frame'],candidate['frame'])
+    assert set(candidate['active'])-set(original['active'])=={r['id'] for r in palm['routes'] if y in r['valid_years']}
+    assert set(original['active'])<=set(candidate['active'])
+    # Keep the original fit if it still passes. Otherwise normal zoom/pan
+    # only: both pages use the same camera and retain every active layer.
+    # At z3 the 1520px desktop map can span the Atlantic and western Pacific
+    # in one frame; the exact seven topmost pixels still must all be distinct.
+    chosen=None;matching=None
+    if candidate['all_seven'] and original['all_seven']:
+      chosen=candidate;matching=original
+    else:
+      start=original['frame'];cap=p.evaluate("()=>window.__eighteenthSpatialHost.map.getMaxZoom()")
+      cameras=[(start['center'],min(cap,start['zoom']+1)),([5,50],3),([10,48],3),([0,48],3),([15,45],3),([5,38],3),([10,55],3),([5,48],4)]
+      seen=set()
+      for i,(center,zoom) in enumerate(cameras):
+        if zoom<start['zoom'] or zoom>cap:continue
+        key=(tuple(center),zoom)
+        if key in seen:continue
+        seen.add(key)
+        probe=sample(new,live,'candidate','normal-'+str(i),dict(center=center,zoom=zoom))
+        if not probe['all_seven']:continue
+        paired=sample(palm_formal,official,'published','normal-'+str(i),probe['frame'])
+        equal_frame(probe['frame'],paired['frame'])
+        if paired['all_seven']:
+          chosen=probe;matching=paired;break
+    report=out/f'editor140-malaya-{os.environ["ATLAS_DEVICE"]}-cocoa-joint-comparison.json'
+    report.write_text(json.dumps(dict(target=COCOA_US,original=original,candidate=candidate,attempts=traces,chosen=chosen,matching=matching),ensure_ascii=False,indent=2))
+    assert chosen and matching,('no ordinary common camera exposes all seven in both sites',[(x['site'],x['stage'],x['frame'],x['hits'],x['blockers']) for x in traces])
+    # Native hit of the precise old cocoa route on both actual sites, with
+    # the same successful full seven-route view and all other lines enabled.
+    dossiers=[]
+    for url,catalog,label,data in ((palm_formal,official,'published',matching),(new,live,'candidate',chosen)):
+      enter(url,catalog);hits,fr=simultaneous(active,y,chosen['frame'])
+      equal_frame(fr,data['frame']);assert hits==data['hits']
+      assert_all_routes(catalog,y)
+      pointer(hits[slot]);selected(COCOA_US,y)
+      assert p.locator(f'#map [data-long-route-endpoint="{COCOA_US}"]').count()==2
+      dossiers.append(p.locator('#dossierBody').inner_text())
+      print('PASS EXACT OLD COCOA NATIVE HIT',os.environ['ATLAS_DEVICE'],label,y,COCOA_US,hits[slot],flush=True)
+    assert dossiers[0]==dossiers[1] and dossiers[0].strip()
+    return chosen['frame']
 
  try:
     load(base,1927);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
@@ -227,9 +323,11 @@ with sync_playwright() as pw:
     for y,old_id in ((1928,'LR138-NAURU-PORT-CHALMERS'),(1930,'LR138-BANABA-LYTTELTON')):
       active=[r for r in live['routes'] if r['id'] in set(ids)|{'LR29-GOLD-COAST-UK','LR30-GOLD-COAST-USA','LR31-GOLD-COAST-GERMANY','LR32-GOLD-COAST-NETHERLANDS',old_id}]
       assert len(active)==7 and all(y in r['valid_years'] for r in active)
+      common_camera=compare_cocoa_joint(active,y) if y==1928 else None
       load(new,y)
       for i,r in enumerate(active):
-        hits,fr=simultaneous(active,y)
+        hits,fr=simultaneous(active,y,common_camera)
+        assert_all_routes(live,y)
         for other in active:
           assert p.locator(f'#map [data-route-id="{other["id"]}"]').count()==1
           assert p.locator(f'#map [data-long-route-endpoint="{other["id"]}"]').count()==2
