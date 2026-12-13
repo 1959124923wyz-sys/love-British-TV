@@ -240,13 +240,13 @@
    return choices?'<section class="major-story-entry" data-long-route-links="1" aria-label="相关重大历史专题"><span class="major-story-eyebrow">相关重大历史专题</span>'+choices+'</section>':'';
   }
   if(typ!=='event')return '';
-  const choices=(bridge?.longRoutesForEvent?.(item.id)||[]).map(r=>routeChoice(r,r.valid_years.includes(bridge.currentYear())?bridge.currentYear():r.story_links[0].year)).join('');
+  const choices=(bridge?.longRoutesForEvent?.(item.id)||[]).map(r=>routeChoice(r,bridge.longRoute(r.id,bridge.currentYear())?bridge.currentYear():r.story_links[0].year)).join('');
   return choices?'<section class="major-story-entry" data-long-route-links="1" aria-label="相关长期殖民航线"><span class="major-story-eyebrow">相关长期殖民航线</span>'+choices+'</section>':'';
  }
  function sectionRouteMarkup(article,section){
   if(!publicShareStories.has(article.id)||storyMeta.get(article.id)?.public_preview)return '';
-  const choices=(window.atlasStoryBridge?.longRoutesForStory?.(article.id)||[]).flatMap(r=>r.story_links.filter(l=>l.story_id===article.id&&l.section_id===section.id).map(l=>routeChoice(r,l.year))).join('');
-  return choices?'<div class="major-story-entry" aria-label="相关长期殖民航线"><span class="major-story-eyebrow">相关长期殖民航线 · 实证年份</span>'+choices+'</div>':'';
+  const choices=(window.atlasStoryBridge?.longRoutesForStory?.(article.id)||[]).flatMap(r=>r.story_links.filter(l=>l.story_id===article.id&&l.section_id===section.id).map(l=>routeChoice(r,r.operating_periods&&window.atlasStoryBridge.longRoute(r.id,window.atlasStoryBridge.currentYear())?window.atlasStoryBridge.currentYear():l.year))).join('');
+  return choices?'<div class="major-story-entry" aria-label="相关长期殖民航线"><span class="major-story-eyebrow">相关长期殖民航线 · '+((window.atlasStoryBridge?.longRoutesForStory?.(article.id)||[]).some(r=>r.operating_periods)?'可见年份':'实证年份')+'</span>'+choices+'</div>':'';
  }
  function clearRouteAddress(){
   const url=new URL(window.location.href);
@@ -275,7 +275,7 @@
   }
   if(!bridge.focusLongRoute(id,year)){
    returnStoryId=null;returnRouteId=null;
-   showNavigationStatus('该航线的实证年份尚未加载。');return;
+   showNavigationStatus('该航线的对应年份尚未加载。');return;
   }
   if(keyboard)focusKeyboardReader(activeBody().querySelector('[data-story-back]')||activeBody().querySelector('h2'));
  }
@@ -725,7 +725,7 @@
   const returningStoryId=lastStoryId;
   if(routeOrigin){
    const origin=routeOrigin;
-   if(!window.atlasStoryBridge?.focusLongRoute?.(origin.id,origin.year,origin)){showNavigationStatus('原航线的实证年份尚未加载。');return;}
+   if(!window.atlasStoryBridge?.focusLongRoute?.(origin.id,origin.year,origin)){showNavigationStatus('原航线的对应年份尚未加载。');return;}
    if(keyboard)focusKeyboardReader(activeBody().querySelector('h2'));
    return;
   }

@@ -14,8 +14,24 @@
  const uniq=a=>Array.isArray(a)&&new Set(a).size===a.length;
  const check=(ok,message)=>{if(!ok)throw new Error('Long route contract: '+message);};
  const exactYear=(r,y)=>yr(y)&&r?.valid_years?.includes(y)===true;
+ // Operating periods are independently sourced display windows, not evidence years.
+ // Absence of a period is unresolved, not a claim of inactivity.
+ const periodAt=(r,y)=>yr(y)?r?.operating_periods?.find(p=>p.start_year<=y&&y<=p.end_year)||null:null;
+ const visibleYear=(r,y)=>exactYear(r,y)||!!periodAt(r,y);
+ function routeAt(r,y){
+  if(!visibleYear(r,y))return null;
+  if(!r.operating_periods)return r;
+  const p=periodAt(r,y),recorded=exactYear(r,y);
+  // A dated display projection never modifies the archived evidence arrays.
+  return {...r,...(p?.geometry||{}),_operating_period:p,_display_year:y,
+   date_label:y+'年 · '+(recorded?'有记录的年份':'经营时期'),
+   note:p?p.narrative:'该年保存有实际运输记录；相应经营时期仍待复核。'};
+ }
+ function currentEvidence(r,y){
+  return (r?.annual_records||r?.observations||[]).filter(o=>o.year===y);
+ }
  // Alternative evidence for recurring directional shipping without individual hull names.
- // Exact observation years remain the only calendar keys; ranges are never expanded.
+ // Exact observation years remain the only evidence keys; operating periods do not expand them.
  const annualEvidenceKind='annual_directional_records';
  const keys=(o,allowed)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===allowed.length&&Object.keys(o).every(k=>allowed.includes(k));
  const geographicScope=g=>keys(g,['name','scope'])&&text(g.name)&&['port','island','region'].includes(g.scope);
@@ -36,6 +52,25 @@
   }
   check(r.valid_years.every(y=>r.annual_records.some(o=>o.year===y)),'annual record for each exact year '+name);
   if(r.annual_records.some(o=>o.kind==='trade_confirmed'))check(r.annual_records.some(o=>o.kind==='trade_exports'&&Number.isFinite(o.value)&&o.value>0),'qualitative shipment requires independent quantitative trade year '+name);
+ }
+ function validateOperatingPeriods(r,name,hasYear){
+  if(r.operating_periods===undefined)return;
+  check(Array.isArray(r.operating_periods)&&r.operating_periods.length>0,'operating periods '+name);
+  let previous=null;
+  for(const p of r.operating_periods){
+   const fields=['start_year','end_year','boundary_precision','boundary_note','source_ids','locator','narrative'];
+   check(keys(p,p?.geometry===undefined?fields:fields.concat('geometry'))&&yr(p.start_year)&&yr(p.end_year)&&p.start_year<=p.end_year&&(!previous||p.start_year>previous.end_year),'ordered non-overlapping operating periods '+name);
+   check(['year','approximate'].includes(p.boundary_precision)&&text(p.boundary_note)&&text(p.locator)&&text(p.narrative)&&uniq(p.source_ids)&&p.source_ids.length>0&&p.source_ids.every(s=>r.source_ids.includes(s)),'period provenance and boundary qualification '+name);
+   for(let y=p.start_year;y<=p.end_year;y++)check(hasYear(y),'unavailable operating year '+name+y);
+   if(p.geometry!==undefined){
+    const g=p.geometry,fields=['coords','segments','endpoint_labels'];
+    check(keys(g,fields)&&Array.isArray(g.coords)&&g.coords.length===2&&g.coords.every(point)&&!eq(g.coords[0],g.coords[1])&&Array.isArray(g.endpoint_labels)&&g.endpoint_labels.length===2&&g.endpoint_labels.every(text),'period endpoint references '+name);
+    check(Array.isArray(g.segments)&&g.segments.length===1&&g.segments[0].length>=2&&g.segments[0].every(point)&&g.segments[0].slice(1).every((q,i)=>!eq(q,g.segments[0][i])&&Math.abs(q[1]-g.segments[0][i][1])<=180)&&eq(g.coords,[g.segments[0][0],g.segments[0].at(-1)]),'period continuous schematic geometry '+name);
+    // A changed geographical pair cannot silently reinterpret an old factual record.
+    if(r.valid_years.some(y=>p.start_year<=y&&y<=p.end_year))check(eq(g.coords,r.coords)&&eq(g.segments,r.segments)&&eq(g.endpoint_labels,r.endpoint_labels),'period geometry contradicts registered observation '+name);
+   }
+   previous=p;
+  }
  }
  function validate(doc,{routeIds=new Set(),sourceIds=new Set(),hasYear=()=>true,hasEvent=()=>true}={}){
   check(doc?.schema===schema&&doc.scope==='route_dossiers_only'&&Array.isArray(doc.sources)&&Array.isArray(doc.routes),'schema');
@@ -61,6 +96,7 @@
     check(r.evidence_kind===undefined&&r.annual_records===undefined&&r.endpoint_geography===undefined,'unknown or mixed evidence format '+name);
    check(Array.isArray(r.observations)&&r.observations.every(o=>exactYear(r,o.year)&&text(o.vessel)&&text(o.locator)&&r.source_ids.includes(o.source_id))&&new Set(r.observations.map(o=>o.vessel.trim().toLowerCase())).size>=2&&r.valid_years.every(y=>r.observations.some(o=>o.year===y)),'multi-vessel cross-year evidence '+name);
    }
+   validateOperatingPeriods(r,name,hasYear);
    const gaps=r.gap_notes||[];
    check(Array.isArray(gaps),'gap notes '+name);
    const expected=[];
@@ -109,5 +145,5 @@
   }
   return doc;
  }
- return Object.freeze({schema,validate,verifySections,exactYear});
+ return Object.freeze({schema,validate,verifySections,exactYear,periodAt,visibleYear,routeAt,currentEvidence});
 });
