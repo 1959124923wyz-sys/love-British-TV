@@ -135,12 +135,74 @@ PAIR = """([id,g])=>{
 FRAME = """()=>{const m=window.__eighteenthSpatialHost.map,c=m.getCenter(),s=m.getSize(),r=m.getContainer().getBoundingClientRect();return {year:atlasStoryBridge.currentYear(),center:[c.lat,c.lng],zoom:m.getZoom(),size:[s.x,s.y],rect:[r.x,r.y,r.width,r.height]};}"""
 SETTLED = """()=>{const m=window.__eighteenthSpatialHost.map,w=document.getElementById('workspace'),c=m.getContainer(),s=m.getSize();return !m._animatingZoom&&!m._panAnim?._inProgress&&!w.getAnimations({subtree:true}).some(a=>a.transitionProperty==='grid-template-columns'&&a.playState==='running')&&s.x===c.clientWidth&&s.y===c.clientHeight;}"""
 
-def browser_check(root,out,original):
+def catalog_check(baseline, candidate, original, device, out):
+    # The real bridge enumerates ALL route types, with one row per geometry/source
+    # identity (not necessarily per ID). Compare exact ordered old rows, not a
+    # subset of IDs; separately freeze the long-running objects and their count.
+    from collections import Counter
+    def descriptor(row):
+        r=row['route']
+        return dict(id=r['id'],category=r.get('category'),scope=r.get('route_scope'),
+                    kind=r.get('route_kind'),travel_mode=r.get('travel_mode'),
+                    year=row['year'],mode=row['mode'])
+    def descs(rows):
+        return [descriptor(row) for row in rows]
+    def key(row):
+        return json.dumps(row,ensure_ascii=False,sort_keys=True,separators=(',',':'))
+    def difference(a,b):
+        # Multiset comparison retains duplicate IDs/geometry variants.
+        remaining=Counter(key(row) for row in b)
+        result=[]
+        for row in a:
+            k=key(row)
+            if remaining[k]:remaining[k]-=1
+            else:result.append(descriptor(row))
+        return result
+    def long(rows):
+        return [row for row in rows if row['route'].get('route_scope')=='long-running']
+    old_ids={r['id'] for r in original['routes']}
+    expected_ids=old_ids|set(IDS)
+    old_long=long(baseline);new_long=long(candidate)
+    base_ids={row['route']['id'] for row in old_long}
+    candidate_ids={row['route']['id'] for row in new_long}
+    full_candidate_ids={row['route']['id'] for row in candidate}
+    old_candidate=[row for row in candidate if row['route']['id'] not in IDS]
+    added=[row for row in candidate if row['route']['id'] in IDS]
+    baseline_legacy=[row for row in baseline if row['route'].get('route_scope')!='long-running']
+    candidate_legacy=[row for row in candidate if row['route'].get('route_scope')!='long-running']
+    diagnostics=dict(device=device,baseline_count=len(baseline),candidate_count=len(candidate),
+        baseline_long_count=len(old_long),candidate_long_count=len(new_long),
+        baseline_legacy_count=len(baseline_legacy),candidate_legacy_count=len(candidate_legacy),
+        original_assertion_missing=sorted(expected_ids-full_candidate_ids),
+        original_assertion_extra=descs([row for row in candidate if row['route']['id'] not in expected_ids]),
+        baseline_long_missing=sorted(old_ids-base_ids),baseline_long_extra=sorted(base_ids-old_ids),
+        candidate_long_missing=sorted(expected_ids-candidate_ids),candidate_long_extra=sorted(candidate_ids-expected_ids),
+        missing_old_rows=difference(baseline,old_candidate),extra_old_rows=difference(old_candidate,baseline),
+        missing_legacy_rows=difference(baseline_legacy,candidate_legacy),
+        extra_legacy_rows=difference(candidate_legacy,baseline_legacy),
+        added_rows=descs(added))
+    dump(out/f'{device}-catalog-diff.json',diagnostics)
+    print('LR96_CATALOG_DIFF',json.dumps(diagnostics,ensure_ascii=False),flush=True)
+    assert len(old_long)==len(old_ids)==101 and base_ids==old_ids,diagnostics
+    assert len(new_long)==len(expected_ids)==103 and candidate_ids==expected_ids,diagnostics
+    # Full long-running route objects must match on-disk evidence exactly.
+    assert {row['route']['id']:row['route'] for row in old_long}=={r['id']:r for r in original['routes']},diagnostics
+    assert {row['route']['id']:row['route'] for row in new_long}=={r['id']:r for r in original['routes']+F['routes']},diagnostics
+    assert len(added)==2 and {row['route']['id'] for row in added}==set(IDS),diagnostics
+    assert all(row['year']==1894 and row['mode']=='rolling4' for row in added),diagnostics
+    assert old_candidate==baseline,diagnostics
+    assert candidate_legacy==baseline_legacy,diagnostics
+    print('PASS LR96_CATALOG exact 101 old + 2 new long-running; every old route row/type/order preserved',device,flush=True)
+
+def browser_check(root,baseline_root,out,original):
     from playwright.sync_api import sync_playwright
     # Bind only to loopback. No public or external deployment.
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     url=f'http://127.0.0.1:{server.server_port}/'
+    baseline_server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(baseline_root)))
+    threading.Thread(target=baseline_server.serve_forever,daemon=True).start()
+    baseline_url=f'http://127.0.0.1:{baseline_server.server_port}/'
     results=[]
     try:
       with sync_playwright() as pw:
@@ -154,8 +216,8 @@ def browser_check(root,out,original):
                 l=p.locator(selector)
                 assert l.count()==1,(device,selector,l.count())
                 l.tap() if touch else l.click()
-            def load(y,params=''):
-                p.goto(url+'?year='+str(y)+params,wait_until='domcontentloaded',timeout=120000)
+            def load(y,params='',origin=url):
+                p.goto(origin+'?year='+str(y)+params,wait_until='domcontentloaded',timeout=120000)
                 p.wait_for_function("y=>document.getElementById('workspace')?.dataset.atlasReady==='true'&&atlasStoryBridge.currentYear()===y",arg=y,timeout=120000)
             def settle():
                 p.wait_for_function(SETTLED)
@@ -195,10 +257,13 @@ def browser_check(root,out,original):
                 if require_visible:
                     p.wait_for_function("s=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-'+s)?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}",arg=SEC)
             try:
+                load(1894,origin=baseline_url)
+                assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
+                baseline_cat=p.evaluate('atlasStoryBridge.publicRouteAuditCatalog()')
                 load(1894)
                 assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
                 cat=p.evaluate('atlasStoryBridge.publicRouteAuditCatalog()')
-                assert {x['route']['id'] for x in cat}=={r['id'] for r in original['routes']}|set(IDS)
+                catalog_check(baseline_cat,cat,original,device,out)
                 for y in (1893,1894,1895,1896,1897):
                     load(y)
                     for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
@@ -263,6 +328,7 @@ def browser_check(root,out,original):
             browser.close()
     finally:
         server.shutdown();server.server_close()
+        baseline_server.shutdown();baseline_server.server_close()
     return results
 
 def main():
@@ -274,12 +340,15 @@ def main():
     report={'base':F['base'],'preview_only':True,'release_authorized':False,'status':'INCOMPLETE'}
     try:
         with tempfile.TemporaryDirectory(prefix='lr96-local-only-') as d:
-            root=Path(d)
+            root=Path(d)/'candidate'
+            baseline_root=Path(d)/'baseline'
+            root.mkdir();baseline_root.mkdir()
             archive(a.repo,root)
+            archive(a.repo,baseline_root)
             old,article_hash=prepare(root)
             report['original_article_sha256']=article_hash
             report['water']=coast_check(root)
-            report['browser']=browser_check(root,a.out,old)
+            report['browser']=browser_check(root,baseline_root,a.out,old)
             assert fingerprint((root/F['story_file']).read_bytes())==article_hash
             report['status']='PASS_ISOLATED_TECHNICAL_PREVIEW_NOT_PUBLICATION'
     finally:
