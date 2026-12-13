@@ -228,7 +228,7 @@
   return r?.story_links.find(l=>l.story_id===story&&l.section_id===section)||null;
  }
  function routeChoice(r,year){
-  return '<button type="button" class="major-story-enter" data-long-route-jump="'+esc(r.id)+'" data-long-route-year="'+esc(year)+'"><span>'+esc(window.AtlasReaderCopy.routeTitle(r.name,r.id))+' · '+year+'年</span><span aria-hidden="true">›</span></button>';
+  return '<button type="button" class="major-story-enter" data-long-route-jump="'+esc(r.id)+'" data-long-route-year="'+esc(year)+'"><span>'+esc(r.id==='LR02'&&r.operating_periods?'孟买 → 中国南部沿海｜鸦片贸易 · 19世纪30年代 · 战前扩张':window.AtlasReaderCopy.routeTitle(r.name,r.id)+' · '+year+'年')+'</span><span aria-hidden="true">›</span></button>';
  }
  function longRouteDossierMarkup(item,typ){
   const bridge=window.atlasStoryBridge;
@@ -246,7 +246,7 @@
  function sectionRouteMarkup(article,section){
   if(!publicShareStories.has(article.id)||storyMeta.get(article.id)?.public_preview)return '';
   const choices=(window.atlasStoryBridge?.longRoutesForStory?.(article.id)||[]).flatMap(r=>r.story_links.filter(l=>l.story_id===article.id&&l.section_id===section.id).map(l=>routeChoice(r,r.operating_periods&&window.atlasStoryBridge.longRoute(r.id,window.atlasStoryBridge.currentYear())?window.atlasStoryBridge.currentYear():l.year))).join('');
-  return choices?'<div class="major-story-entry" aria-label="相关长期殖民航线"><span class="major-story-eyebrow">相关长期殖民航线 · '+((window.atlasStoryBridge?.longRoutesForStory?.(article.id)||[]).some(r=>r.operating_periods)?'可见年份':'实证年份')+'</span>'+choices+'</div>':'';
+  return choices?'<div class="major-story-entry" aria-label="相关长期殖民航线"><span class="major-story-eyebrow">相关长期殖民航线'+((window.atlasStoryBridge?.longRoutesForStory?.(article.id)||[]).some(r=>r.operating_periods)?'':' · 实证年份')+'</span>'+choices+'</div>':'';
  }
  function clearRouteAddress(){
   const url=new URL(window.location.href);

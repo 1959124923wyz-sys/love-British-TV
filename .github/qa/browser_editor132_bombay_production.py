@@ -61,8 +61,14 @@ with sync_playwright() as pw:
     candidate_catalog=ctx.request.get(new+'data/long-running-routes.json').json()
     # LR02's four-source, 1831–1838 operating-period increment is an approved
     # exact delta. Compare it separately; all other original audit rows remain frozen.
+    import hashlib
+    lr02_raw=Path('.github/qa/editor149-lr02-period-increment.json').read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(lr02_raw)).encode()+b'\0'+lr02_raw).hexdigest()=='3b47b9fe41b283c2f37d732b5a555d6cba2c67d2'
+    lr02_fixture=json.loads(lr02_raw)
     old_lr02=next(x for x in base_catalog['routes'] if x['id']=='LR02')
     new_lr02=next(x for x in candidate_catalog['routes'] if x['id']=='LR02')
+    assert old_lr02==lr02_fixture['original_route'] and new_lr02==lr02_fixture['incremented_route']
+    assert [x for x in candidate_catalog['sources'] if x['id'] in lr02_fixture['source_ids']]==lr02_fixture['sources']
     old_rows=[x for x in before if x['route']['id']=='LR02']
     new_rows=[x for x in after if x['route']['id']=='LR02']
     assert len(old_rows)==len(new_rows)==1,(len(old_rows),len(new_rows))

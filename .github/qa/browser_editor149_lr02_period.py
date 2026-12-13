@@ -57,24 +57,47 @@ def run(browser):
                 assert p.locator(f'#map [{attr}="{rid}"]').count()==count*int(expected),(y,rid,attr)
     def archive(y):
         body=p.locator('#dossierBody');text=body.inner_text()
-        assert '1831—1838年' in text and '东印度公司' in text and '通行税' in text and '清廷' in text
-        assert 'Good Success' not in text and 'Vansittart' not in text and '1,800箱' not in text and '71箱' not in text
-        assert ('无该年单独记录' in text)==(y<1837)
-        assert ('有同期运输记录' in text)==(y>=1837)
+        assert body.locator('h2').inner_text()=='孟买 → 中国南部沿海｜鸦片贸易'
+        assert body.locator('.dossier-kicker').inner_text()=='19世纪30年代 · 战前扩张'
+        assert body.locator(':scope > p').all_inner_texts()==R['LR02']['operating_periods'][0]['narrative'].split('\n\n')
+        for old in ('1831—1838年','1837年','1838年','Good Success','Vansittart','1,800箱','71箱','无该年单独记录','有同期运输记录','经营时期：待复核','经营时期待复核'):
+            assert old not in text,(y,old,text)
         detail=body.locator('details:has(> summary:text-is("跨年运输档案"))')
         assert detail.count()==1 and not detail.evaluate('e=>e.open')
         click('#dossierBody details:has(summary:text-is("跨年运输档案")) summary')
         text=detail.inner_text()
+        assert ('无该年单独记录' in text)==(y<1837)
+        assert ('有同期运输记录' in text)==(y>=1837)
         for expected in ('Good Success','Vansittart','1,800箱','71箱','1837','1838','15日和21日'):
             assert expected in text,(y,expected,text)
+        assert detail.locator('li').all_inner_texts()==[str(o['year'])+'年 · '+o['vessel']+' · '+o['locator']+' · '+o['source_id'] for o in R['LR02']['observations']]
+        snap(f'{y}-expanded-archive')
         click('#dossierBody details:has(summary:text-is("跨年运输档案")) summary')
         assert not detail.evaluate('e=>e.open')
+        period=body.locator('details:has(> summary:text-is("经营时期与考证"))')
+        assert period.count()==1 and not period.evaluate('e=>e.open')
+        click('#dossierBody details:has(summary:text-is("经营时期与考证")) summary')
+        assert '1831—1838年' in period.inner_text()
+        for sid in R['LR02']['operating_periods'][0]['source_ids']:
+            assert sid in period.inner_text()
+        click('#dossierBody details:has(summary:text-is("经营时期与考证")) summary')
+        sources=body.locator('details').filter(has=p.locator('summary',has_text='历史文献与详细考证'))
+        assert sources.count()==1 and not sources.evaluate('e=>e.open')
+        sources.locator('summary').tap() if TOUCH else sources.locator('summary').click()
+        expected_links=[next(s['url'] for s in DOC['sources'] if s['id']==sid) for sid in R['LR02']['source_ids']]
+        assert sources.locator('a.source-link').evaluate_all('es=>es.map(e=>e.getAttribute("href"))')==expected_links
+        sources.locator('summary').tap() if TOUCH else sources.locator('summary').click()
+        assert not sources.evaluate('e=>e.open')
     def roundtrip(y,r,reload_story=False):
         settle();origin=p.evaluate(FRAME)
         click(f'[data-long-route-id="{r}"][data-long-route-story="{S}"][data-long-route-section="finance"]')
         def story():
             p.locator(f'.major-story-article[data-story-id="{S}"]').wait_for(state='visible')
             p.wait_for_function("()=>{const b=document.getElementById('dossierBody').getBoundingClientRect(),e=document.getElementById('story-section-finance')?.getBoundingClientRect();return e&&e.top<=b.bottom&&e.bottom>b.top;}")
+            if r=='LR02':
+                entry=p.locator('#story-section-finance [data-long-route-jump="LR02"]')
+                assert entry.count()==1 and '孟买 → 中国南部沿海｜鸦片贸易 · 19世纪30年代 · 战前扩张' in entry.inner_text()
+                assert entry.get_attribute('data-long-route-year')==str(y)
             params=parse_qs(urlparse(p.url).query)
             assert params.get('route')==[r] and params.get('year')==[str(y)] and params.get('section')==['finance'],params
         story()
@@ -110,9 +133,21 @@ def run(browser):
         if kind=='line':
             a,b=seg[1:3];fit(a,b)
             p.wait_for_function(PIXEL,arg=[r,a,b]);q=p.evaluate(PIXEL,[r,a,b]);assert q
+            if r=='LR02' and not TOUCH:
+                p.mouse.move(q['x'],q['y'])
+                tip=p.locator('.atlas-hover').filter(has_text='孟买 → 中国南部沿海｜鸦片贸易')
+                tip.wait_for(state='visible')
+                assert '19世纪30年代 · 战前扩张' in tip.inner_text() and 'Good Success' not in tip.inner_text()
+                snap(f'{y}-lr02-line-hover')
             point(q);selection(y,r)
         elif kind=='west':
             fit(*seg[:2]);q=p.evaluate(CUE,[r,0]);assert q,(y,r,'west cue not topmost')
+            if r=='LR02' and not TOUCH:
+                p.mouse.move(q['x'],q['y'])
+                tip=p.locator('.atlas-hover').filter(has_text='孟买 → 中国南部沿海｜鸦片贸易')
+                tip.wait_for(state='visible')
+                assert '19世纪30年代 · 战前扩张' in tip.inner_text()
+                snap(f'{y}-lr02-west-hover')
             point(q);selection(y,r)
         else:
             # Frozen segment geometry has an exactly coincident east cue.
@@ -126,9 +161,14 @@ def run(browser):
             q=p.evaluate(CUE,['LR02',1]) or p.evaluate(CUE,['LR01',1]);assert q
             point(q)
             for k in ('LR01','LR02'):assert p.locator(f'[data-route-choice="{k}"]').count()==1
+            entry=p.locator('[data-route-choice="LR02"]')
+            assert entry.locator('strong').inner_text()=='孟买 → 中国南部沿海｜鸦片贸易'
+            assert entry.locator('small').inner_text()=='19世纪30年代 · 战前扩张'
             snap(f'{y}-east-overlap-{r}')
             click(f'[data-route-choice="{r}"]');selection(y,r)
+        snap(f'{y}-{r}-{kind}-actual-card')
         roundtrip(y,r,kind=='east')
+        snap(f'{y}-{r}-{kind}-returned')
         RESULT['physical'].append({'year':y,'route':r,'kind':kind,'pixel':q,'via_existing_overlap_chooser':kind=='east','view_restored':True})
     try:
         case('playback',playback)

@@ -383,6 +383,11 @@ function focusKeyboardDossier(){
  body.scrollTop=0;
  heading.focus({preventScroll:true});
 }
+// Only LR02 has an approved macro-history reader treatment.
+const isLR02Period=r=>r?.id==='LR02'&&!!r.operating_periods;
+const LR02_READER_TITLE='孟买 → 中国南部沿海｜鸦片贸易',LR02_READER_STAGE='19世纪30年代 · 战前扩张';
+const routeReaderTitle=r=>isLR02Period(r)?LR02_READER_TITLE:readerCopy.routeTitle(r.name,r.id);
+const routeReaderDate=r=>isLR02Period(r)?LR02_READER_STAGE:readerCopy.routeDateLabel(r.date_label||'持续状态');
 function periodRouteDetails(item,recurring){
  if(!recurring)return '';
  if(!item.operating_periods)return '';
@@ -393,8 +398,9 @@ function periodRouteDetails(item,recurring){
  const rows=records.map(o=>'<li>'+escapeHTML(o.year+'年 · '+(o.vessel||(o.kind==='trade_confirmed'?o.unit:o.value+(o.kind==='port_arrivals'?'条到港记录':' '+o.unit)))+' · '+o.locator+' · '+o.source_id)+'</li>').join('');
  const periodSources=item.operating_periods.flatMap(q=>q.source_ids).filter((id,i,a)=>a.indexOf(id)===i).map(id=>({id,source:sourcesById.get(id)})).filter(v=>v.source);
  const sourceNotes=periodSources.map(({id,source})=>'<li>'+escapeHTML(id+' · '+source.title+' · '+source.access)+'</li>').join('');
- return '<p>'+escapeHTML(y+'年 · '+(recorded?'有同期运输记录':p?'经营期内，无该年单独记录；数量及船次未核定。':'经营时期待复核'))+'</p>'+
-  '<details class="source-details"><summary>跨年运输档案</summary><div class="research-body"><p>有记录的年份：'+escapeHTML(original.valid_years.join('、'))+'</p><p>'+escapeHTML(original.note)+'</p><ul>'+rows+'</ul></div></details>'+
+ const status='<p>'+escapeHTML(y+'年 · '+(recorded?'有同期运输记录':p?'经营期内，无该年单独记录；数量及船次未核定。':'经营时期待复核'))+'</p>';
+ return (isLR02Period(item)?'':status)+
+  '<details class="source-details"><summary>跨年运输档案</summary><div class="research-body">'+(isLR02Period(item)?status:'')+'<p>有记录的年份：'+escapeHTML(original.valid_years.join('、'))+'</p><p>'+escapeHTML(original.note)+'</p><ul>'+rows+'</ul></div></details>'+
   '<details class="source-details"><summary>经营时期与考证</summary><div class="research-body"><p>'+escapeHTML(periodText)+'</p><p>'+escapeHTML(original.exploitation_mechanism)+'</p><p>'+escapeHTML(original.endpoint_labels.join(' → '))+'</p><ul>'+sourceNotes+'</ul></div></details>';
 }
 function openDossier(item,typ){
@@ -403,10 +409,10 @@ function openDossier(item,typ){
  const candidate=typ==='candidate',route=typ==='route',place=typ==='place';
  selected=item.id;
  selectedItemYear=typ==='route'&&item.operating_periods?year:(typ==='event'||typ==='route')&&Number.isFinite(Number(item.year))?Number(item.year):null;
- const date=place?'历史政治关系':candidate?'1497年':route?(item._operating_period?item._operating_period.start_year+'—'+item._operating_period.end_year+'年（经营时期）':readerCopy.routeDateLabel(item.date_label||item.year+'年')):item.date_label;
+ const date=place?'历史政治关系':candidate?'1497年':route?(isLR02Period(item)?LR02_READER_STAGE:item._operating_period?item._operating_period.start_year+'—'+item._operating_period.end_year+'年（经营时期）':readerCopy.routeDateLabel(item.date_label||item.year+'年')):item.date_label;
  const caption=place?'地理与政治':candidate?'候选登陆地点':route?(item.route_scope==='long-running'?'长期殖民航线':({land:'陆路',river:'水路'}[item.travel_mode]||'航海')):(item.category==='political'&&Number(item.year)>=1800?'政治与行政':categoryName[item.category]||'历史事件');
  const description=candidate?item.note:item.description;
- const fullTitle=route?readerCopy.routeTitle(item.name,item.id):readerCopy.publicTitle(item.name);
+ const fullTitle=route?routeReaderTitle(item):readerCopy.publicTitle(item.name);
  const displayTitle=route?fullTitle:conciseEventTitle(item);
  const displayDescription=route?readerCopy.routeNarrative(item):readerCopy.clean(description);
  const storyChild=typ==='event'&&Boolean(window.HistoryStories?.isLinkedEvent?.(item,typ)); const representativeNote='';
@@ -417,7 +423,7 @@ function openDossier(item,typ){
  const locateAction=typ==='event'?
    '<div class="dossier-map-action"><button type="button" data-locate-event="'+escapeHTML(item.id)+'">在地图上定位</button>'+
    '<small data-locate-note hidden></small></div>':'';
- $('dossierBody').innerHTML='<div class="dossier-kicker">'+escapeHTML(caption)+' · '+escapeHTML(date)+'</div><h2>'+escapeHTML(displayTitle)+'</h2>'+
+ $('dossierBody').innerHTML='<div class="dossier-kicker">'+(route&&isLR02Period(item)?escapeHTML(date):escapeHTML(caption)+' · '+escapeHTML(date))+'</div><h2>'+escapeHTML(displayTitle)+'</h2>'+
   (displayTitle!==fullTitle?'<details class="atlas-complete-title"><summary>完整事件名称</summary><p>'+escapeHTML(fullTitle)+'</p></details>':'')+
   (route&&item._operating_period?item._operating_period.narrative.split(/\n\s*\n/).map(t=>'<p>'+escapeHTML(t)+'</p>').join(''):(displayDescription?'<p>'+escapeHTML(displayDescription)+'</p>':''))+representativeNote+
   recurringDetails+periodRouteDetails(item,recurring)+((route&&item.story_entry_event_id&&window.atlasStoryBridge?.eventById(item.story_entry_event_id))?window.HistoryStories?.eventLinkMarkup?.(window.atlasStoryBridge.eventById(item.story_entry_event_id),'event')||'':window.HistoryStories?.eventLinkMarkup?.(item,typ)||'')+(window.HistoryStories?.longRouteDossierMarkup?.(item,typ)||'')+locateAction+
@@ -543,7 +549,7 @@ function openTerritoryDossier(feature,kind='historic'){
 function openCollection(items,title){
  if(!items.length)return;
  const choices=items.slice().sort((a,b)=>Number(b.item.significance?.level||1)-Number(a.item.significance?.level||1)||Number(a.item.year||0)-Number(b.item.year||0));
- $('dossierBody').innerHTML='<div class="dossier-kicker">同一地区的历史记录</div><h2>'+escapeHTML(title||'附近事件')+'</h2><div class="cluster-list">'+choices.map((x,i)=>'<button type="button" class="cluster-entry" data-record="'+i+'"'+(x.type==='route'?' data-route-choice="'+escapeHTML(x.item.id)+'"':'')+'><span class="cluster-entry-icon">'+svgIcon(x.item,'atlas-list-icon')+'</span><span><small>'+escapeHTML(x.type==='route'?readerCopy.routeDateLabel(x.item.date_label||'持续状态'):(x.item.date_label||'持续状态'))+'</small><strong>'+escapeHTML(x.type==='route'?readerCopy.routeTitle(x.item.name,x.item.id):conciseEventTitle(x.item))+'</strong></span><span class="cluster-entry-arrow">›</span></button>').join('')+'</div>';
+ $('dossierBody').innerHTML='<div class="dossier-kicker">同一地区的历史记录</div><h2>'+escapeHTML(title||'附近事件')+'</h2><div class="cluster-list">'+choices.map((x,i)=>'<button type="button" class="cluster-entry" data-record="'+i+'"'+(x.type==='route'?' data-route-choice="'+escapeHTML(x.item.id)+'"':'')+'><span class="cluster-entry-icon">'+svgIcon(x.item,'atlas-list-icon')+'</span><span><small>'+escapeHTML(x.type==='route'?routeReaderDate(x.item):(x.item.date_label||'持续状态'))+'</small><strong>'+escapeHTML(x.type==='route'?routeReaderTitle(x.item):conciseEventTitle(x.item))+'</strong></span><span class="cluster-entry-arrow">›</span></button>').join('')+'</div>';
  openPanel('dossier');
  $('dossierBody').querySelectorAll('.cluster-entry').forEach(btn=>btn.addEventListener('click',()=>{const x=choices[Number(btn.dataset.record)];openDossier(x.item,x.type)}));
 }
@@ -966,7 +972,7 @@ function renderPoints(){
   const hitLine=L.polyline(routeGeometry,{renderer:voyageRenderer,pane:'voyagePane',smoothFactor:routeSmooth,
    color:baseColor,weight:22,opacity:.025,interactive:true,bubblingMouseEvents:false,
    className:'atlas-voyage-hit'})
-   .bindTooltip(hoverCard(r.route_scope==='long-running'?(year+'年 · '+readerCopy.routeTitle(r.name,r.id)):year>=1600?(Number(r.start_year??r.year)+'年 · '+readerCopy.routeTitle(r.name,r.id)):readerCopy.routeTitle(r.name,r.id),readerCopy.routeNarrative(r),null,true),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]})
+   .bindTooltip(hoverCard(isLR02Period(r)?routeReaderTitle(r):r.route_scope==='long-running'?(year+'年 · '+readerCopy.routeTitle(r.name,r.id)):year>=1600?(Number(r.start_year??r.year)+'年 · '+readerCopy.routeTitle(r.name,r.id)):readerCopy.routeTitle(r.name,r.id),isLR02Period(r)?LR02_READER_STAGE:readerCopy.routeNarrative(r),null,true),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]})
    .on('mouseover',()=>line.setStyle({weight:coastal?5.6:schematic?3.2:4}))
    .on('mouseout',()=>line.setStyle({weight:style.weight}))
    .on('click',e=>{
@@ -1004,7 +1010,7 @@ function renderPoints(){
    ends.forEach((position,i)=>{
     const cue=L.circleMarker(position,{renderer:voyageRenderer,pane:'voyagePane',radius:5,color:baseColor,weight:1.5,opacity:.92,fill:true,fillColor:baseColor,fillOpacity:.16,bubblingMouseEvents:false,interactive:true});
     cue.on('add',()=>{const el=cue.getElement();el?.setAttribute('data-long-route-endpoint',r.id);el?.setAttribute('data-endpoint-index',String(i));});
-    cue.bindTooltip(hoverCard(r.endpoint_labels[i]+' · '+readerCopy.routeTitle(r.name,r.id),'长期殖民航线',null,true),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]});
+    cue.bindTooltip(hoverCard(r.endpoint_labels[i]+' · '+routeReaderTitle(r),isLR02Period(r)?LR02_READER_STAGE:'长期殖民航线',null,true),{sticky:true,direction:'auto',pane:'eventTooltipPane',className:'atlas-hover',offset:[12,0]});
     cue.on('click',e=>{
      if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);
      // LR01's registered regional coordinate differs by .25°, but its original
