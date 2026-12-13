@@ -24,7 +24,34 @@ for(const [ref,count] of [[base,101],[joint,107]]){
  for(let y=1497;y<=1999;y++)for(const mode of ['year','rolling4','decade'])assert.equal(JSON.stringify(a(y,{},mode)),JSON.stringify(b(y,{},mode)),ref+' '+y+' '+mode);
  console.log('PASS unchanged all '+count+' routes, all 503 years and 3 windows',ref);
 }
-assert.equal(fs.readFileSync(path,'utf8'),read(base,path),'production catalog unchanged');
+// Exact inverse of the approved LR02 delta, then retain every original fixture/negative.
+const actual=JSON.parse(fs.readFileSync(path,'utf8')),frozen=JSON.parse(read(base,path));
+const ids149=['LR02-PERIOD-FAROOQUI','LR02-PERIOD-GUPTA','LR02-PERIOD-ZHENG-5','LR02-PERIOD-ZHENG-6'];
+const lr02=actual.routes.find(r=>r.id==='LR02');
+assert.equal(actual.routes.length,101);assert.equal(actual.sources.length,305);
+assert.deepEqual(actual.sources.slice(-4).map(s=>s.id),ids149);
+assert.deepEqual(lr02.valid_years,[1837,1838]);assert.equal(lr02.operating_periods.length,1);
+assert.deepEqual([lr02.operating_periods[0].start_year,lr02.operating_periods[0].end_year],[1831,1838]);
+assert.deepEqual(lr02.operating_periods[0].source_ids,ids149);
+assert.equal(lr02.operating_periods[0].narrative.split(/\n\s*\n/).length,2);
+const inverse=structuredClone(actual);inverse.sources=inverse.sources.filter(s=>!ids149.includes(s.id));
+const inverted=inverse.routes.find(r=>r.id==='LR02');delete inverted.operating_periods;
+inverted.source_ids=inverted.source_ids.filter(s=>!ids149.includes(s));assert.deepEqual(inverse,frozen);
+c.validate(actual);
+for(const ref of [base,joint]){
+ const original=JSON.parse(read(ref,path)),modified=structuredClone(original);
+ modified.routes=modified.routes.map(r=>r.id==='LR02'?lr02:r);modified.sources.push(...actual.sources.slice(-4));
+ c.validate(modified);
+ const before=selector(oldApp,original.routes,oldC),after=selector(app,modified.routes,c);
+ for(let y=1497;y<=1999;y++)for(const mode of ['year','rolling4','decade']){
+  const a=before(y,{},mode),b=after(y,{},mode);
+  assert.equal(JSON.stringify(a.filter(r=>r.id!=='LR02')),JSON.stringify(b.filter(r=>r.id!=='LR02')),ref+' untouched '+y+' '+mode);
+  assert.equal(b.some(r=>r.id==='LR02'),y>=1831&&y<=1838,ref+' LR02 '+y+' '+mode);
+  assert.equal(a.some(r=>r.id==='LR02'),[1837,1838].includes(y));
+  assert.equal(c.currentEvidence(lr02,y).length,[1837,1838].includes(y)?1:0);
+ }
+}
+console.log('PASS LR02 exact inverse and 101/107 route catalogs, 1509 year/window combinations each; no adjacent-year evidence');
 c.validate(fixture);
 const a=selector(oldApp,fixture.routes,oldC),b=selector(app,fixture.routes,c);
 const ids=(select,y,mode)=>Array.from(select(y,{},mode),r=>r.id);
