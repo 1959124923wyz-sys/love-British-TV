@@ -19,7 +19,7 @@
         {
           "path": "data/stories/serial/e19-t03-indian-indenture-plantation-labour-1834-1899.json",
           "before": "bf1583cbcd497639899c5fb6a5de356165ab664d",
-          "after": "bf55f1ae648b54b5a9c00c76dead843ca0169dd5"
+          "after": "4a444362e99afabebbf3ab5afde31bc1a28b9922"
         }
       ]
     },
@@ -152,5 +152,21 @@
     "fixture_path": ".github/qa/editor130-newfoundland-revision.json",
     "prior_fixture_blob": "0ba8de491f9dcffc2a9565b4eb0b388abc2bfefd",
     "corrected_fixture_blob": "87b1a33db7498d9acfdfc8938a8af3fc53449cc6"
+  },
+  "mauritius_correction": {
+    "path": "data/stories/serial/e19-t03-indian-indenture-plantation-labour-1834-1899.json",
+    "section": "T03-18",
+    "insert_paragraph_index": 1,
+    "insert": "1844年，路易港的一座米仓曾被临时用来接收契约劳工。",
+    "delete_paragraph_index": 3,
+    "delete": "旧海关时期的登陆记录与后建移民站分别见证跨洋招募网络的两个阶段。",
+    "source_id": "LR11-MU-PORT",
+    "source_url": "https://aapravasi.govmu.org/aapravasi/?page_id=821",
+    "source_before": "馆方介绍1826–1843旧海关入境设施；1849移民站为后期设施；仅作路易港地理历史参照。",
+    "source_after": "馆方介绍1826–1843旧海关入境设施；1849移民站为后期设施；仅作路易港地理历史参照。Rice Store 一节记载：毗邻现今阿普拉瓦西加特世界遗产的米仓于1844年临时接收契约劳工，当时移民接收站尚未建成。",
+    "prior_blob": "bf55f1ae648b54b5a9c00c76dead843ca0169dd5",
+    "corrected_blob": "4a444362e99afabebbf3ab5afde31bc1a28b9922",
+    "fixture_path": ".github/qa/editor133-mauritius-prose.json",
+    "fixture_blob": "dbd1075f2df44401ae278857013dff157d67f2c8"
   }
 }

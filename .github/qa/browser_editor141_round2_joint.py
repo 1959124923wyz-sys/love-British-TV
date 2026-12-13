@@ -68,6 +68,19 @@ with sync_playwright() as pw:
             target.scroll_into_view_if_needed()
             article_image=screenshot(label+'-article')
             correction_image=None
+            if label=='T03':
+                mc=joint.f['mauritius_correction'];corrected_section=p.locator('#story-section-'+mc['section'])
+                import editor133_mauritius_prose_browser as mu
+                mu.assert_section_copy(p,mc['section'])
+                corrected=corrected_section.locator('p').filter(has_text=mc['insert']);assert corrected.count()==1
+                corrected.scroll_into_view_if_needed()
+                expected=next(s for s in doc['sections'] if s['id']==mc['section'])['paragraphs'][mc['insert_paragraph_index']]
+                assert normalized(corrected.inner_text())==normalized(expected) and corrected.inner_text().startswith(mc['insert'])
+                assert corrected.locator('[data-story-event="E19-T03-1849-PORTLOUIS-DEPOT"]').count()==1
+                assert mc['delete'] not in corrected_section.inner_text()
+                assert next(s for s in doc['sources'] if s['id']==mc['source_id'])['access']==mc['source_after']
+                correction_image=screenshot('T03-18-approved-correction')
+                print('PASS EXACT APPROVED CORRECTION RENDERED',device,label,mc['section'],mc['insert'],correction_image,flush=True)
             if label in ('T011','E6-T10'):
                 rc=joint.f['rice_correction' if label=='T011' else 'newfoundland_correction'];corrected=p.locator('#story-section-'+rc['section']+' p').filter(has_text=rc['after']);assert corrected.count()==1
                 corrected.scroll_into_view_if_needed();assert rc['before'] not in corrected.inner_text()

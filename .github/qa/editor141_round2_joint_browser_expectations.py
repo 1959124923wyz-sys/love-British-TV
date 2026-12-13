@@ -3,7 +3,7 @@ import hashlib,json,subprocess
 from pathlib import Path
 def blob(raw):return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
 raw=Path('.github/qa/editor141-round2-joint-manifest.json').read_bytes()
-assert blob(raw)=='08c035762573bd7024814300a20c1b5fbdbb8a94'
+assert blob(raw)=='13826cc7511f822dd65320f31b46690aa6059ec4'
 f=json.loads(raw);entries=[dict(p,pr=g['pr']) for g in f['groups'] for p in g['production']]
 paths=sorted(p['path'] for p in entries)
 def git(*args):return subprocess.check_output(['git',*args])
@@ -36,6 +36,22 @@ def assert_joint():
     prior_nf=next(g for g in json.loads(prior_manifest_raw)['groups'] if g['pr']==931)['production'][0]
     current_nf=next(e for e in entries if e['pr']==931)
     assert prior_nf['path']==current_nf['path']==nc['path'] and prior_nf['after']==nc['prior_blob'] and current_nf['after']==nc['corrected_blob']
+    import editor133_mauritius_prose_browser as mu
+    mc=f['mauritius_correction'];old_mu=git('show',f['approved_105']['sha']+':'+mc['path']);new_mu=Path(mc['path']).read_bytes()
+    assert blob(old_mu)==mc['prior_blob'] and blob(new_mu)==mc['corrected_blob']
+    assert mu.serialize(mu.restore_correction(json.loads(new_mu)))==old_mu
+    fixture=git('show',f['approved_105']['sha']+':'+mc['fixture_path'])
+    assert blob(fixture)==mc['fixture_blob'] and Path(mc['fixture_path']).read_bytes()==fixture
+    original_mu=next(g for g in json.loads(prior_manifest_raw)['groups'] if g['pr']==929)['production'][0]
+    current_mu=next(e for e in entries if e['pr']==929)
+    assert original_mu['path']==current_mu['path']==mc['path'] and original_mu['after']==mc['prior_blob'] and current_mu['after']==mc['corrected_blob']
+    a,b=json.loads(old_mu),json.loads(new_mu)
+    old_sec=next(s for s in a['sections'] if s['id']==mc['section']);new_sec=next(s for s in b['sections'] if s['id']==mc['section'])
+    assert new_sec['paragraphs'][1]==mc['insert']+old_sec['paragraphs'][1]
+    assert old_sec['paragraphs'][3].endswith(mc['delete']) and new_sec['paragraphs'][3]==old_sec['paragraphs'][3][:-len(mc['delete'])]
+    assert new_sec['source_keys']==old_sec['source_keys']+[mc['source_id']]
+    assert len(a['sources'])==len(b['sources'])==66
+    assert b['sources']==[dict(s,access=mc['source_after']) if s['id']==mc['source_id'] else s for s in a['sources']]
 def scope_for(pr,changed):
     assert_joint()
     assert sorted(changed)==paths

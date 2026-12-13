@@ -4,7 +4,7 @@
 const fs=require('node:fs'),cp=require('node:child_process'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const raw=p=>fs.readFileSync(p,'utf8'),git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024}),blob=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex'),fmt=x=>JSON.stringify(x,null,2)+'\n';
 const manifestRaw=raw('.github/qa/editor141-round2-joint-manifest.json');
-assert.equal(blob(manifestRaw),'08c035762573bd7024814300a20c1b5fbdbb8a94');
+assert.equal(blob(manifestRaw),'13826cc7511f822dd65320f31b46690aa6059ec4');
 const f=JSON.parse(manifestRaw),entries=f.groups.flatMap(g=>g.production.map(p=>({...p,pr:g.pr}))),cat='data/long-running-routes.json',paths=entries.map(x=>x.path).sort();
 function assertJoint(){
  assert.deepEqual(f.groups.map(g=>g.pr),[927,929,930,933,928,931,932,926,934,936]);
@@ -23,7 +23,7 @@ function assertJoint(){
  const prev=JSON.parse(priorManifest);
  for(const e of prev.groups.flatMap(g=>g.production)){
    assert.equal(blob(git('show',f.approved_105.sha+':'+e.path)),e.after);
-   if(e.path!==cat&&e.path!==f.rice_correction.path&&e.path!==f.newfoundland_correction.path)assert.equal(blob(raw(e.path)),e.after);
+   if(e.path!==cat&&e.path!==f.rice_correction.path&&e.path!==f.newfoundland_correction.path&&e.path!==f.mauritius_correction.path)assert.equal(blob(raw(e.path)),e.after);
  }
  const rc=f.rice_correction,oldRice=git('show',f.approved_105.sha+':'+rc.path);
  assert.equal(blob(oldRice),rc.prior_blob);assert.equal(oldRice.split(rc.before).length,2);
@@ -46,6 +46,21 @@ function assertJoint(){
  assert.equal(newFix,oldFix.replace(nc.before,nc.after));assert.equal(newFix.replace(nc.after,nc.before),oldFix);
  assert.equal(JSON.parse(oldFix).sections.find(s=>s.id===nc.section).after[nc.paragraph_index],p0);
  assert.equal(JSON.parse(newFix).sections.find(s=>s.id===nc.section).after[nc.paragraph_index],p1);
+ const mc=f.mauritius_correction,mu=require('./editor133_mauritius_prose_expectations.cjs');
+ const originalMU=prev.groups.find(g=>g.pr===929).production[0],currentMU=entries.find(e=>e.pr===929);
+ assert.equal(originalMU.path,mc.path);assert.equal(originalMU.after,mc.prior_blob);assert.equal(currentMU.after,mc.corrected_blob);
+ const oldMU=git('show',f.approved_105.sha+':'+mc.path),newMU=raw(mc.path);
+ assert.equal(blob(oldMU),mc.prior_blob);assert.equal(blob(newMU),mc.corrected_blob);
+ assert.equal(fmt(mu.restoreCorrection(JSON.parse(newMU))),oldMU);
+ assert.equal(fmt(mu.restoreArticle(JSON.parse(newMU))),git('show',f.base+':'+mc.path));
+ const oldMUFixture=git('show',f.approved_105.sha+':'+mc.fixture_path);
+ assert.equal(blob(oldMUFixture),mc.fixture_blob);assert.equal(raw(mc.fixture_path),oldMUFixture);
+ const oldSection=JSON.parse(oldMU).sections.find(s=>s.id===mc.section),newSection=JSON.parse(newMU).sections.find(s=>s.id===mc.section);
+ assert.equal(newSection.paragraphs[1],mc.insert+oldSection.paragraphs[1]);assert(oldSection.paragraphs[3].endsWith(mc.delete));assert.equal(newSection.paragraphs[3],oldSection.paragraphs[3].slice(0,-mc.delete.length));
+ assert.deepEqual(newSection.source_keys,[...oldSection.source_keys,mc.source_id]);
+ const oldSources=JSON.parse(oldMU).sources,newSources=JSON.parse(newMU).sources;
+ assert.equal(newSources.length,oldSources.length);assert.equal(newSources.length,66);
+ assert.deepEqual(newSources,oldSources.map(s=>s.id===mc.source_id?{...s,access:mc.source_after}:s));
  const palmEntry=entries.find(e=>e.pr===936);
  assert.equal(blob(git('show',f.approved_103.sha+':'+palmEntry.path)),palmEntry.after);
  return true;
