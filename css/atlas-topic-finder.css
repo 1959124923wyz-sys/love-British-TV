@@ -1,0 +1,32 @@
+/* Only the new reader entry and its native dialog. No map or reader layout changes. */
+.head-actions.atlas-topic-actions{display:flex;align-items:center;gap:6px;flex:none}
+#atlasTopicFinderOpen{font:inherit;font-size:12px;white-space:nowrap;min-height:32px;padding:5px 10px;border:1px solid #405973;border-radius:6px;background:#11273c;color:#e2eaf4;cursor:pointer}
+#atlasTopicFinder{box-sizing:border-box;width:min(560px,calc(100% - 24px));max-height:calc(100% - 32px);padding:18px;border:1px solid #405973;border-radius:9px;background:#101f30;color:#e6edf6;box-shadow:0 16px 42px #0009;overflow:auto}
+#atlasTopicFinder::backdrop{background:#06101dbb}
+#atlasTopicFinder .atlas-topic-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}
+#atlasTopicFinder h2{font-size:18px;margin:0;color:#f0d1ad}
+#atlasTopicFinder button,#atlasTopicFinder input{font:inherit;box-sizing:border-box;color:#e6edf6;border:1px solid #405973;border-radius:6px;background:#172c43}
+#atlasTopicFinder button{cursor:pointer;min-height:36px;padding:7px 10px}
+#atlasTopicFinderClose{font-size:20px!important;width:36px;flex:none}
+#atlasTopicFinder .atlas-topic-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,102px) auto;align-items:end;gap:9px}
+#atlasTopicFinder label{display:grid;gap:5px;font-size:12px;min-width:0;color:#b8c8da}
+#atlasTopicFinder input{width:100%;min-height:38px;padding:7px 9px;font-size:14px}
+#atlasTopicFinder input::placeholder{color:#a2b3c4}
+#atlasTopicFinder button:disabled{opacity:.55;cursor:wait}
+#atlasTopicStatus{font-size:13px;color:#bdcbd9;margin:13px 0;min-height:1.5em}
+#atlasTopicResults{display:grid;gap:7px}
+#atlasTopicFinder .atlas-topic-result{display:grid;gap:4px;text-align:left;width:100%;overflow-wrap:anywhere;padding:10px 12px}
+#atlasTopicFinder .atlas-topic-result strong{font-size:14px;color:#f0d1ad}
+#atlasTopicFinder .atlas-topic-result span,#atlasTopicFinder .atlas-topic-result small{font-size:12px;color:#c2cfdd}
+#atlasTopicFinderOpen:hover,#atlasTopicFinder button:hover{background:#25415e}
+#atlasTopicFinderOpen:focus-visible,#atlasTopicFinder :is(button,input):focus-visible{outline:2px solid #f1be88;outline-offset:2px}
+@media(max-width:680px){
+ .head-actions.atlas-topic-actions{gap:3px}
+ #atlasTopicFinderOpen{font-size:11px;padding:4px 5px;min-height:44px}
+ #atlasTopicFinder{padding:12px;width:calc(100% - 16px)}
+ #atlasTopicFinder .atlas-topic-fields{grid-template-columns:minmax(0,1fr) minmax(0,96px)}
+ #atlasTopicSearch{grid-column:1/-1}
+ #atlasTopicFinder button,#atlasTopicFinder input{min-height:44px}
+ #atlasTopicFinder input{font-size:16px}
+ #atlasTopicFinderClose{width:44px}
+}
