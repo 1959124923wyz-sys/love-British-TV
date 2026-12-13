@@ -175,7 +175,9 @@ with sync_playwright() as pw:
     p.wait_for_function("y=>atlasStoryBridge.currentYear()===y",arg=y)
     print('PASS EVENT ENTRY SCROLL ROUTE RETURN REFRESH',os.environ['ATLAS_DEVICE'],rid,ss,event,json.dumps(dict(before=original,returned=returned,refreshed=refreshed),ensure_ascii=False),flush=True)
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    oldcat=ctx.request.get(base+f['catalog_path']).json();live_raw=ctx.request.get(new+f['catalog_path']).json()
+    import sierra_palm_browser_expectations as palm
+    live=palm.restore_catalog(live_raw)
     assert len(oldcat['routes'])==98 and len(live['routes'])==101
     assert len(oldcat['sources'])==297 and len(live['sources'])==301
     assert live['routes']==oldcat['routes']+routes
@@ -193,6 +195,7 @@ with sync_playwright() as pw:
     load(base,1861);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1861);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
+    extra=palm.checked_public_rows(after,live_raw);after=[q for q in after if q['route']['id'] not in extra]
     assert [q for q in after if q['route']['id'] not in ids]==before
     assert [q['route'] for q in after if q['route']['id'] in ids]==routes
     modes={'showYearEventsOnly':'year','showRollingFourYears':'rolling4','showDecadeEventsToYear':'decade'}

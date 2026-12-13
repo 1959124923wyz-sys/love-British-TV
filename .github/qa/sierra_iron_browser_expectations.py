@@ -21,7 +21,7 @@ def restore_catalog(catalog):
     x['routes']=[r for r in x['routes'] if r['id'] not in ids];x['sources']=[s for s in x['sources'] if s['id'] not in source_ids]
     return x
 def restore_article(article):
-    x=three.restore_article(article)
+    x=three.restore_article(__import__('sierra_palm_browser_expectations').restore_article(article))
     if x['id']!=f['story_id']:return x
     active=[s for s in x['sources'] if s['id'] in source_ids]
     claims=[c for c in x['topic_source_claims'] if c.get('claim_id') in claim_ids]
