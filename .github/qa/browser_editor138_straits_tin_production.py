@@ -147,7 +147,14 @@ with sync_playwright() as pw:
     p.wait_for_function("y=>atlasStoryBridge.currentYear()===y",arg=y)
     print('PASS EVENT ENTRY SCROLL ROUTE RETURN REFRESH',os.environ['ATLAS_DEVICE'],rid,ss,event,json.dumps(dict(before=original,returned=returned,refreshed=refreshed),ensure_ascii=False),flush=True)
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    import sierra_palm_browser_expectations as other_batch
+    import editor141_round2_joint_browser_expectations as joint
+    response=ctx.request.get(new+f['catalog_path']);assert response.ok
+    joint.catalog_before_tin(response.body())
+    oldcat=ctx.request.get(base+f['catalog_path']).json();full=response.json()
+    assert len(full['routes'])==107 and len(full['sources'])==311
+    live=other_batch.restore_catalog(full)
+    assert len(live['routes'])==105 and len(live['sources'])==302
     assert len(oldcat['routes'])==101 and len(live['routes'])==105
     assert len(oldcat['sources'])==301 and len(live['sources'])==302
     assert exact.restore_catalog(live)==oldcat
@@ -157,12 +164,14 @@ with sync_playwright() as pw:
     load(base,1937);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1937);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
-    assert exact.checked_public_rows(after,live)==set(ids)
-    assert [q for q in after if q['route']['id'] not in ids]==before
+    other_ids=other_batch.checked_public_rows(after,full)
+    assert other_ids==set(other_batch.f['route_ids'])
+    assert exact.checked_public_rows(after,full)==set(ids)
+    assert [q for q in after if q['route']['id'] not in set(ids)|other_ids]==before
     for y in range(1936,1940):
       for mode in ('showYearEventsOnly','showRollingFourYears','showDecadeEventsToYear'):
         load(new,y);click('#'+mode)
-        for r in live['routes']:
+        for r in full['routes']:
           count=int(y in r['valid_years']);rid=r['id']
           assert p.locator(f'#map [data-route-id="{rid}"]').count()==count,(y,mode,rid)
           assert p.locator(f'#map [data-route-visual-id="{rid}"]').count()==count
@@ -174,7 +183,7 @@ with sync_playwright() as pw:
         hits,fr=simultaneous(routes,y)
         if initial is None:initial=fr
         else:same_frame(initial,fr)
-        for other in [q for q in live['routes'] if y in q['valid_years']]:
+        for other in [q for q in full['routes'] if y in q['valid_years']]:
           assert p.locator(f'#map [data-route-id="{other["id"]}"]').count()==1
           assert p.locator(f'#map [data-long-route-endpoint="{other["id"]}"]').count()==2
         pointer(hits[i]);archive(r,y)

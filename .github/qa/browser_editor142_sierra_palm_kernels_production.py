@@ -144,7 +144,14 @@ with sync_playwright() as pw:
     click('.major-story-header [data-story-return]')
     p.wait_for_function('([id,y])=>atlasStoryBridge.selectedEventId()===id&&atlasStoryBridge.currentYear()===y',arg=[event,y])
  try:
-    oldcat=ctx.request.get(base+f['catalog_path']).json();live=ctx.request.get(new+f['catalog_path']).json()
+    import straits_tin_browser_expectations as other_batch
+    import editor141_round2_joint_browser_expectations as joint
+    response=ctx.request.get(new+f['catalog_path']);assert response.ok
+    joint.catalog_before_tin(response.body())
+    oldcat=ctx.request.get(base+f['catalog_path']).json();full=response.json()
+    assert len(full['routes'])==107 and len(full['sources'])==311
+    live=other_batch.restore_catalog(full)
+    assert len(live['routes'])==103 and len(live['sources'])==310
     assert len(oldcat['routes'])==101 and len(live['routes'])==103
     assert len(oldcat['sources'])==301 and len(live['sources'])==301+len(f['sources'])
     assert live['routes']==oldcat['routes']+routes and live['sources']==oldcat['sources']+f['sources']
@@ -156,8 +163,10 @@ with sync_playwright() as pw:
     load(base,1926);before=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     load(new,1926);after=p.evaluate("atlasStoryBridge.publicRouteAuditCatalog()")
     assert p.evaluate("matchMedia('(pointer:coarse)').matches")==touch
-    assert exact.checked_public_rows(after,live)==set(ids)
-    assert [q for q in after if q['route']['id'] not in ids]==before
+    other_ids=other_batch.checked_public_rows(after,full)
+    assert other_ids==set(other_batch.f['route_ids'])
+    assert exact.checked_public_rows(after,full)==set(ids)
+    assert [q for q in after if q['route']['id'] not in set(ids)|other_ids]==before
     def drawn():
       return p.evaluate("""()=>Array.from(document.querySelectorAll('#map [data-route-id]')).map(e=>({id:e.getAttribute('data-route-id'),d:e.getAttribute('d')}))""")
     def view():
@@ -187,7 +196,7 @@ with sync_playwright() as pw:
         else:
           same_frame(initial[1],fr)
           assert hits==initial[0],(y,hits,initial[0])
-        for rr in routes:
+        for rr in [q for q in full['routes'] if y in q['valid_years']]:
           assert p.locator(f'#map [data-route-id="{rr["id"]}"]').count()==1
           assert p.locator(f'#map [data-long-route-endpoint="{rr["id"]}"]').count()==2
         p.screenshot(path=str(out/f'editor142-sierra-palm-{os.environ["ATLAS_DEVICE"]}-{y}-{rid}-coexist.png'))

@@ -229,7 +229,11 @@ with sync_playwright() as pw:
     assert y==1928 and actual_joint==JOINT_1928,(y,actual_joint,JOINT_1928)
     official=ctx.request.get(palm_formal+'data/long-running-routes.json').json()
     assert len(official['routes'])==101 and len(official['sources'])==301
-    assert palmchecked(live)==palm['routes'] and palmrestore(live)==official
+    import straits_tin_browser_expectations as tin
+    import editor141_round2_joint_browser_expectations as joint
+    joint.assert_joint()
+    assert tin.checked_routes(live)==tin.f['routes'] and len(tin.f['routes'])==4 and len(tin.f['sources'])==1
+    assert palmchecked(live)==palm['routes'] and palmrestore(tin.restore_catalog(live))==official
     assert len(palm['routes'])==2 and len(palm['sources'])==9
     assert [r['id'] for r in palm['routes']]==PALM_1928
     assert [r['id'] for r in official['routes'] if y in r['valid_years']]==FORMAL_1928
